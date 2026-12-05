@@ -20,7 +20,7 @@ export function ItemRow({
   delay?: number
 }) {
   return (
-    <ul lang="ja" className={cn('flex flex-wrap gap-1.5 font-jp', className)}>
+    <ul lang="ja" className={cn('flex flex-wrap justify-center gap-1.5 font-jp', className)}>
       {items.map((i, n) => (
         <li
           key={i.id}
@@ -28,8 +28,8 @@ export function ItemRow({
           className={cn(
             entrance === 'pop' && 'animate-pop',
             entrance === 'rise' && 'animate-rise',
-            'flex min-w-12 items-center justify-center rounded-xl bg-secondary py-1.5 text-[30px] leading-tight whitespace-nowrap',
-            i.kind === 'kanji' ? 'flex-1 px-2' : 'flex-[1_0_auto] px-3',
+            'flex min-w-11 items-center justify-center rounded-xl bg-secondary py-1.5 text-[30px] leading-tight whitespace-nowrap',
+            i.kind === 'kanji' ? 'max-w-20 flex-1 px-2' : 'flex-[1_0_auto] px-3',
           )}
         >
           {itemText(i)}

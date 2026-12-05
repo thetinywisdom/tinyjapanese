@@ -54,11 +54,17 @@ export function ReadingQuestionView({
         onSubmit(value)
       }}
     >
-      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+      {/* The word's line is tall enough for furigana, so the card keeps one height with or without it. */}
+      <Card className="items-center gap-0 rounded-3xl px-5 py-5 text-center">
         <label htmlFor={id} className="text-[13px] text-muted-foreground">
           Type the reading of the highlighted part
         </label>
-        <Highlighted word={q.word} highlight={highlight} furigana={q.type === 'reading' ? q.furigana : undefined} className="text-[44px] leading-tight tracking-[0.02em]" />
+        <Highlighted
+          word={q.word}
+          highlight={highlight}
+          furigana={q.type === 'reading' ? q.furigana : undefined}
+          className="text-[44px] leading-[1.9] tracking-[0.02em]"
+        />
         {/* Most screen readers don't say what is marked, so the field says it. */}
         <span id={`${id}-part`} className="sr-only">
           In {q.word}, the highlighted part is {part}.

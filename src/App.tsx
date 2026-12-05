@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
@@ -18,9 +18,40 @@ const Review = lazy(() => import('./pages/Review'))
 const ProgressPage = lazy(() => import('./pages/Progress'))
 const About = lazy(() => import('./pages/About'))
 
+/**
+ * After going to another page, focus moves to its heading and the tab takes its name, as a
+ * full page load would. Lazy pages arrive a moment later, so it waits a few frames for them.
+ */
+function useFocusOnNavigate(pathname: string) {
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) {
+      first.current = false
+      return
+    }
+    let frame = 0
+    let tries = 0
+    const find = () => {
+      const h1 = document.querySelector<HTMLElement>('main h1')
+      if (!h1) {
+        if (++tries < 60) frame = requestAnimationFrame(find)
+        return
+      }
+      const name = h1.textContent?.trim()
+      document.title = name && name !== 'Tiny Japanese' ? `${name} · Tiny Japanese` : 'Tiny Japanese'
+      if (!h1.hasAttribute('tabindex')) h1.tabIndex = -1
+      h1.classList.add('outline-none')
+      h1.focus({ preventScroll: true })
+    }
+    frame = requestAnimationFrame(find)
+    return () => cancelAnimationFrame(frame)
+  }, [pathname])
+}
+
 export function AppRoutes() {
   // A new key per page clears a load error once the learner goes somewhere else.
   const { pathname } = useLocation()
+  useFocusOnNavigate(pathname)
   return (
     <RouteErrorBoundary key={pathname}>
       <Suspense fallback={null}>

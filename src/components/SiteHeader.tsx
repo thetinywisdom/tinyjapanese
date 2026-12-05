@@ -1,12 +1,8 @@
 import { Menu, Settings } from 'lucide-react'
+import { useRef } from 'react'
 import { Link, NavLink } from 'react-router'
 import { Button } from '@/components/ui/button'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
 import { ThemeToggle } from './ThemeToggle'
 
@@ -18,6 +14,7 @@ const NAV = [
 ]
 
 export function SiteHeader() {
+  const picked = useRef(false)
   return (
     <header className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
       <Link to="/" className="flex items-center gap-2 rounded-md font-extrabold tracking-[-0.2px]">
@@ -48,9 +45,16 @@ export function SiteHeader() {
               <Menu aria-hidden="true" />
             </Button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
+          {/* A page picked from the menu takes the focus; Escape gives it back to the menu button. */}
+          <DropdownMenuContent
+            align="end"
+            onCloseAutoFocus={(e) => {
+              if (picked.current) e.preventDefault()
+              picked.current = false
+            }}
+          >
             {NAV.map((item) => (
-              <DropdownMenuItem key={item.to} asChild>
+              <DropdownMenuItem key={item.to} asChild onSelect={() => (picked.current = true)}>
                 <Link to={item.to}>{item.label}</Link>
               </DropdownMenuItem>
             ))}

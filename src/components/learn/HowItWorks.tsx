@@ -70,7 +70,7 @@ export function HowItWorks({
         </p>
         {q.type === 'reading' && (
           <div className="text-center">
-            <Highlighted word={q.word} highlight={q.highlight} furigana={q.furigana} revealed className="text-[34px]" />
+            <Highlighted word={q.word} highlight={q.highlight} furigana={q.furigana} revealed className="block text-[34px] leading-[1.9]" />
             <p className="text-sm">
               <span lang="ja" className="font-jp">
                 {q.wordReading}
@@ -81,8 +81,14 @@ export function HowItWorks({
         )}
         {q.type !== 'reading' && (
           <div className="text-center">
-            <p lang="ja" className="font-jp text-[34px]">
-              {(word ?? meaningWord)?.furigana ? <Pieces text={(word ?? meaningWord)!.furigana!} /> : q.type === 'meaning' ? q.prompt : q.word}
+            <p lang="ja" className="font-jp text-[34px] leading-[1.9]">
+              {(word ?? meaningWord)?.furigana ? (
+                <Pieces text={(word ?? meaningWord)!.furigana!} />
+              ) : q.type === 'meaning' ? (
+                q.prompt
+              ) : (
+                q.word
+              )}
             </p>
             <p className="text-sm">
               {(word ?? meaningWord) && (
@@ -106,7 +112,13 @@ export function HowItWorks({
       </Card>
       <p className="text-center text-[13px] text-muted-foreground">This one comes back later in this practice.</p>
       <div className="mt-auto pt-2">
-        <Button ref={button} type="button" aria-describedby={id} onClick={onContinue} className="h-12 w-full rounded-full text-[15px] font-bold">
+        <Button
+          ref={button}
+          type="button"
+          aria-describedby={id}
+          onClick={onContinue}
+          className="h-12 w-full rounded-full text-[15px] font-bold"
+        >
           Continue
         </Button>
       </div>
