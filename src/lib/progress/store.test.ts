@@ -109,3 +109,11 @@ test('with no room for a copy, damaged data stays in place and is reported as no
   expect(progress).toEqual(emptyProgress())
   expect(storage.getItem(STORAGE_KEY)).toBe('not json at all')
 })
+
+test('never saves over progress from a newer version', () => {
+  const storage = new MemoryStorage()
+  const newer = JSON.stringify({ version: 2, items: { 'kanji:日': {} }, settings: {}, updatedAt: 9 })
+  storage.setItem(STORAGE_KEY, newer)
+  expect(saveProgress(emptyProgress(), storage)).toBe(false)
+  expect(storage.getItem(STORAGE_KEY)).toBe(newer)
+})

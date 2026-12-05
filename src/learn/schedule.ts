@@ -1,0 +1,41 @@
+import type { ItemProgress } from '@/lib/progress/types'
+
+/** Gaps between reviews, in days. A right answer climbs one step, a miss drops two. */
+export const LADDER = [1, 3, 7, 16, 35, 75, 160] as const
+export const DAY = 86_400_000
+/** An item is ready once its predicted memory falls below this. */
+const READY_BELOW = 0.9
+const KNOWN_FROM_DAYS = 21
+
+export function learnItem(id: string, now: number): ItemProgress {
+  return { id, learnedAt: now, dueAt: now + LADDER[0] * DAY, intervalDays: LADDER[0], streak: 0, lapses: 0, lastReviewedAt: null }
+}
+
+/** Predicted chance of remembering now: 90% exactly one gap after the last time it was seen, lower after. */
+export function recall(item: ItemProgress, now: number): number {
+  const elapsedDays = Math.max(0, now - (item.lastReviewedAt ?? item.learnedAt)) / DAY
+  return 0.9 ** (elapsedDays / item.intervalDays)
+}
+
+export function isReady(item: ItemProgress, now: number): boolean {
+  return recall(item, now) < READY_BELOW
+}
+
+export function reviewItem(item: ItemProgress, firstTryRight: boolean, now: number): ItemProgress {
+  const streak = firstTryRight ? Math.min(item.streak + 1, LADDER.length - 1) : Math.max(item.streak - 2, 0)
+  const intervalDays = LADDER[streak]
+  return { ...item, streak, intervalDays, lapses: item.lapses + (firstTryRight ? 0 : 1), dueAt: now + intervalDays * DAY, lastReviewedAt: now }
+}
+
+/** The ready items most at risk of being forgotten, at most `size` of them. A long break never makes this longer. */
+export function pickRound(items: ItemProgress[], now: number, size = 10): ItemProgress[] {
+  return items
+    .filter((i) => isReady(i, now))
+    .sort((a, b) => recall(a, now) - recall(b, now))
+    .slice(0, size)
+}
+
+export function itemState(item: ItemProgress | undefined): 'new' | 'learning' | 'known' {
+  if (!item) return 'new'
+  return item.intervalDays >= KNOWN_FROM_DAYS ? 'known' : 'learning'
+}

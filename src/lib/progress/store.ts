@@ -88,9 +88,22 @@ function keepCopy(storage: Storage, text: string): boolean {
   }
 }
 
+/** The version of the stored document, or 0 when there is none or it can't be read. */
+function storedVersion(text: string | null): number {
+  if (text === null) return 0
+  try {
+    const v = (JSON.parse(text) as { version?: unknown } | null)?.version
+    return typeof v === 'number' ? v : 0
+  } catch {
+    return 0
+  }
+}
+
+/** Saves progress; refuses (false) to overwrite data written by a newer version of the app. */
 export function saveProgress(progress: Progress, storage: Storage | undefined = defaultStorage()): boolean {
   try {
     if (!storage) return false
+    if (storedVersion(storage.getItem(STORAGE_KEY)) > progress.version) return false
     storage.setItem(STORAGE_KEY, JSON.stringify(progress))
     return true
   } catch {
