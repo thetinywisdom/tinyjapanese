@@ -68,6 +68,17 @@ test('after a right answer, focus moves to Next and the field keeps only its gre
   expect(screen.getByText('Right')).toBeInTheDocument()
 })
 
+test('a right typed answer is marked once, inside the field, like a right choice', async () => {
+  const { user } = setup()
+  await user.type(input(), 'nichi{Enter}')
+  expect(document.querySelectorAll('[data-check]')).toHaveLength(1)
+  expect(input().parentElement!.querySelector('[data-check]')).not.toBeNull()
+  expect(screen.getByRole('status').querySelector('[data-check]')).toBeNull()
+  // The check says it; a screen reader hears it.
+  expect(screen.getByText('Right')).toHaveClass('sr-only')
+  expect(screen.getByRole('status')).toHaveTextContent('Right')
+})
+
 test('the whole word typed is right, with a note on how the part is said', async () => {
   const five = course.kanji.find((k) => k.char === '五')!
   const q = readingQuestions(five).find((x) => x.word === '五時')!

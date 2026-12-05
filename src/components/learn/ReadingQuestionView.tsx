@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input'
 import type { ReadingQuestion, WordReadingQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import { Highlighted } from './Highlighted'
-import { RightMark } from './RightMark'
+import { CheckBadge, STREAK_FROM } from './RightMark'
 import type { Phase } from './practice-state'
 
 /** Romaji becomes kana as it is typed; an unfinished syllable ("ch", a lone "n") waits. */
@@ -60,33 +60,40 @@ export function ReadingQuestionView({
         <Highlighted word={q.word} highlight={highlight} className="text-[44px] leading-tight tracking-[0.02em]" />
         {meaning && <p className="text-[13px] text-muted-foreground">{meaning}</p>}
       </Card>
-      <Input
-        ref={input}
-        id={id}
-        lang="ja"
-        autoComplete="off"
-        autoCapitalize="none"
-        autoCorrect="off"
-        spellCheck={false}
-        enterKeyHint="done"
-        readOnly={right}
-        value={value}
-        onCompositionStart={() => (composing.current = true)}
-        onCompositionEnd={(e) => {
-          composing.current = false
-          setValue(asKana(e.currentTarget.value))
-        }}
-        onChange={(e) => setValue(composing.current ? e.target.value : asKana(e.target.value))}
-        className={cn(
-          'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 font-jp text-[22px] transition-[border-color,box-shadow] duration-150',
-          right && 'border-correct',
-        )}
-      />
+      {/* A right answer is checked inside the field, the way a right choice is checked on the choice. */}
+      <div className="relative">
+        <Input
+          ref={input}
+          id={id}
+          lang="ja"
+          autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="done"
+          readOnly={right}
+          value={value}
+          onCompositionStart={() => (composing.current = true)}
+          onCompositionEnd={(e) => {
+            composing.current = false
+            setValue(asKana(e.currentTarget.value))
+          }}
+          onChange={(e) => setValue(composing.current ? e.target.value : asKana(e.target.value))}
+          className={cn(
+            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 font-jp text-[22px] transition-[border-color,box-shadow] duration-150',
+            right && 'border-correct pe-14',
+          )}
+        />
+        {right && <CheckBadge className="absolute end-4 top-1/2 size-6 -translate-y-1/2" />}
+      </div>
       <p role="status" className="flex min-h-5 flex-col items-center gap-1.5 text-center text-sm empty:min-h-0">
         {note}
-        {right && <RightMark streak={phase.streak} />}
+        {right && <span className="sr-only">Right</span>}
+        {right && phase.streak >= STREAK_FROM && (
+          <span className="animate-rise-sm text-sm font-bold text-muted-foreground">{phase.streak} in a row</span>
+        )}
         {saidDifferently && (
-          <span lang="ja" className="animate-rise-sm font-jp text-muted-foreground [animation-delay:140ms]">
+          <span lang="ja" className="animate-rise-sm font-jp text-muted-foreground [animation-delay:60ms]">
             In {q.word} it's said {q.highlight.sound}.
           </span>
         )}
