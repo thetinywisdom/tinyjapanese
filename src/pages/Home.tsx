@@ -9,6 +9,7 @@ import { counts } from '@/learn/counts'
 import { describeItems } from '@/learn/describe'
 import { courseItem, nextLesson } from '@/learn/lesson'
 import { pickRound } from '@/learn/schedule'
+import type { StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
 
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
@@ -25,14 +26,55 @@ function HomeCard({ title, children }: { title: string; children: React.ReactNod
   )
 }
 
+/** The first visit: where to start. One tap each; the test is for anyone unsure. */
+function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
+  const option = 'h-auto w-full flex-col items-start gap-0.5 rounded-2xl bg-card px-4 py-3 text-left whitespace-normal'
+  return (
+    <HomeCard title="Where would you like to start?">
+      <div className="grid gap-2">
+        <Button variant="outline" className={option} onClick={() => onPick('kana')}>
+          <span className="text-[15px] font-bold">From the very beginning</span>
+          <span className="text-sm font-normal text-muted-foreground">Learn hiragana and katakana first</span>
+        </Button>
+        <Button variant="outline" className={option} onClick={() => onPick('N5')}>
+          <span className="text-[15px] font-bold">I can read kana</span>
+          <span className="text-sm font-normal text-muted-foreground">Start with the first kanji</span>
+        </Button>
+      </div>
+      <Button asChild variant="secondary" className={bigButton}>
+        <Link to="/placement">Not sure? Take a short test</Link>
+      </Button>
+    </HomeCard>
+  )
+}
+
 export default function Home() {
-  const { progress } = useProgress()
+  const { progress, update } = useProgress()
+  const setStart = (startLevel: StartLevel) => update((p) => ({ ...p, settings: { ...p.settings, startLevel } }))
+  const start = progress.settings.startLevel
   const [now] = useState(() => Date.now())
   const upcoming = nextLesson(course, progress)
-  const round = pickRound(Object.values(progress.items).filter((i) => courseItem(course, i.id)), now)
+  const round = pickRound(
+    Object.values(progress.items).filter((i) => courseItem(course, i.id)),
+    now,
+  )
   const ready = round.length > 0
-  const readyKinds = [round.some((i) => i.id.startsWith('kanji:')) && 'kanji', round.some((i) => i.id.startsWith('word:')) && 'words'].filter(Boolean)
-  const { kanjiLearned, kanjiTotal } = counts(course, progress)
+  const readyKinds = [
+    round.some((i) => i.id.startsWith('kana:')) && 'kana',
+    round.some((i) => i.id.startsWith('kanji:')) && 'kanji',
+    round.some((i) => i.id.startsWith('word:')) && 'words',
+  ].filter(Boolean)
+  const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress)
+  const choosing = start === null && Object.keys(progress.items).length === 0
+  const onKana = start === 'kana' && kanaLearned < kanaTotal
+
+  if (choosing)
+    return (
+      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-4 px-4 pb-8 sm:px-6">
+        <h1 className="sr-only">Tiny Japanese</h1>
+        <StartChoice onPick={setStart} />
+      </main>
+    )
 
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 pb-8 sm:px-6">
@@ -64,8 +106,19 @@ export default function Home() {
           )}
         </HomeCard>
       </div>
-      <ProgressMeter done={kanjiLearned} total={kanjiTotal} text="N5 kanji learned" />
-      <p className="mt-4 text-center text-[13px] text-muted-foreground">Can't read kana yet? Kana lessons are coming next.</p>
+      {onKana ? (
+        <ProgressMeter done={kanaLearned} total={kanaTotal} text="kana learned" />
+      ) : (
+        <ProgressMeter done={kanjiLearned} total={kanjiTotal} text="N5 kanji learned" />
+      )}
+      {start !== 'kana' && kanaLearned < kanaTotal && (
+        <p className="mt-4 text-center text-[13px] text-muted-foreground">
+          Can't read kana yet?{' '}
+          <Button variant="link" className="h-auto p-0 text-[13px] font-bold text-foreground underline" onClick={() => setStart('kana')}>
+            Learn kana first
+          </Button>
+        </p>
+      )}
     </main>
   )
 }

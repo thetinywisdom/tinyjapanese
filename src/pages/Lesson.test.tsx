@@ -24,7 +24,7 @@ test('a whole lesson: teach, practise, then the learner chooses', async () => {
   await throughCards(user)
   for (const q of lessonQuestions(nextLesson(course, emptyProgress()), course, seeded(1))) {
     if (q.type === 'meaning') await user.click(screen.getByRole('button', { name: q.answer }))
-    else await user.type(screen.getByRole('textbox'), toRomaji(q.accepted[0]) + '{Enter}')
+    else if (q.type !== 'kana-pick') await user.type(screen.getByRole('textbox'), toRomaji(q.accepted[0]) + '{Enter}')
     await user.click(screen.getByRole('button', { name: 'Next' }))
   }
   expect(screen.getByText('You learned 5 kanji')).toBeInTheDocument()
@@ -145,7 +145,12 @@ test('Next tells a screen reader which card is now on top', async () => {
   renderWithProgress(<Lesson seed={1} />, '/learn')
   await user.click(screen.getByRole('button', { name: 'Next' }))
   const second = nextLesson(course, emptyProgress())[1]
-  const [text, meaning] = second.kind === 'kanji' ? [second.kanji.char, second.kanji.meaning] : [second.word.word, second.word.meaning]
+  const [text, meaning] =
+    second.kind === 'kanji'
+      ? [second.kanji.char, second.kanji.meaning]
+      : second.kind === 'word'
+        ? [second.word.word, second.word.meaning]
+        : ['', '']
   expect(screen.getByText(`Card 2 of 5: ${text}, ${meaning}`).closest('[role="status"]')).not.toBeNull()
 })
 

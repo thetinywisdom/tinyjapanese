@@ -1,6 +1,7 @@
 import course from '@/content/course'
 import { emptyProgress } from '@/lib/progress/store'
 import type { Progress } from '@/lib/progress/types'
+import { itemText } from './describe'
 import { lessonQuestions, nextLesson, reviewQuestions } from './lesson'
 import { seeded } from './random'
 import { learnItem } from './schedule'
@@ -13,7 +14,7 @@ const withLearned = (ids: string[]): Progress => ({
 
 test('a fresh learner starts with the numbers', () => {
   const items = nextLesson(course, emptyProgress())
-  expect(items.map((i) => (i.kind === 'kanji' ? i.kanji.char : i.word.word)).join('')).toBe('一二三四五')
+  expect(items.map(itemText).join('')).toBe('一二三四五')
 })
 
 test('a word whose kanji are all learned comes first, kanji fill the rest', () => {

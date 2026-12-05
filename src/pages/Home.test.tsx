@@ -2,12 +2,66 @@ import { screen, within } from '@testing-library/react'
 import course from '@/content/course'
 import { DAY, learnItem } from '@/learn/schedule'
 import { kanjiId, wordId } from '@/learn/questions'
+import userEvent from '@testing-library/user-event'
+import kanaCourse from '@/content/kana-course'
+import { emptyProgress, STORAGE_KEY } from '@/lib/progress/store'
+import type { ItemProgress, StartLevel } from '@/lib/progress/types'
 import { renderWithProgress, seedProgress } from '@/test/progress'
 import Home from './Home'
 
 beforeEach(() => localStorage.clear())
 
+const startAt = (startLevel: StartLevel, items: ItemProgress[] = []) =>
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      ...emptyProgress(),
+      settings: { theme: 'system', startLevel },
+      items: Object.fromEntries(items.map((i) => [i.id, i])),
+    }),
+  )
+
+test('a brand-new learner first chooses where to start', async () => {
+  const user = userEvent.setup()
+  renderWithProgress(<Home />)
+  const card = screen.getByRole('region', { name: 'Where would you like to start?' })
+  expect(screen.queryByText('Learn new')).not.toBeInTheDocument()
+  expect(within(card).getByRole('link', { name: /Not sure\? Take a short test/ })).toHaveAttribute('href', '/placement')
+  await user.click(within(card).getByRole('button', { name: /From the very beginning/ }))
+  expect(screen.getByText('Your next 5 hiragana')).toBeInTheDocument()
+  for (const c of 'あいうえお') expect(screen.getByText(c)).toBeInTheDocument()
+  expect(screen.getByText('0 of 208 kana learned')).toBeInTheDocument()
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.startLevel).toBe('kana')
+})
+
+test('a learner who can read kana starts with kanji', async () => {
+  const user = userEvent.setup()
+  renderWithProgress(<Home />)
+  await user.click(screen.getByRole('button', { name: /I can read kana/ }))
+  expect(screen.getByText('Your next 5 kanji')).toBeInTheDocument()
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.startLevel).toBe('N5')
+})
+
+test('once every kana is learned, lessons move on to kanji', () => {
+  startAt(
+    'kana',
+    kanaCourse.map((k) => learnItem(`kana:${k.char}`, Date.now())),
+  )
+  renderWithProgress(<Home />)
+  expect(screen.getByText('Your next 5 kanji')).toBeInTheDocument()
+  expect(screen.getByText('0 of 79 N5 kanji learned')).toBeInTheDocument()
+})
+
+test('a kanji learner who skipped kana can still go back to it', async () => {
+  const user = userEvent.setup()
+  startAt('N5')
+  renderWithProgress(<Home />)
+  await user.click(screen.getByRole('button', { name: 'Learn kana first' }))
+  expect(screen.getByText('Your next 5 hiragana')).toBeInTheDocument()
+})
+
 test('a new learner sees the next 5 kanji and nothing to review', () => {
+  startAt('N5')
   renderWithProgress(<Home />)
   expect(screen.getByText('Learn new')).toBeInTheDocument()
   expect(screen.getByText('Your next 5 kanji')).toBeInTheDocument()
@@ -16,7 +70,6 @@ test('a new learner sees the next 5 kanji and nothing to review', () => {
   expect(screen.getByText('Nothing to review right now')).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Start a round' })).not.toBeInTheDocument()
   expect(screen.getByText('0 of 79 N5 kanji learned')).toBeInTheDocument()
-  expect(screen.getByText("Can't read kana yet? Kana lessons are coming next.")).toBeInTheDocument()
 })
 
 test('ready reviews are offered without a number', () => {
@@ -46,4 +99,10 @@ test('the review card says what is ready: kanji, words, or both', () => {
   seedProgress([learnItem(wordId(word.id), Date.now() - 2 * DAY), learnItem(kanjiId('一'), Date.now() - 2 * DAY)])
   renderWithProgress(<Home />)
   expect(within(screen.getByRole('region', { name: 'Review' })).getByText('Some kanji and words are ready to review')).toBeInTheDocument()
+})
+
+test('ready kana are named on the review card', () => {
+  startAt('kana', [learnItem('kana:あ', Date.now() - 2 * DAY)])
+  renderWithProgress(<Home />)
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByText('Some kana are ready to review')).toBeInTheDocument()
 })

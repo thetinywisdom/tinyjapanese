@@ -1,6 +1,6 @@
 import { toKana } from 'wanakana'
 import { toHiragana } from '@/content/kana'
-import type { ReadingQuestion, WordReadingQuestion } from './questions'
+import type { KanaSoundQuestion, ReadingQuestion, WordReadingQuestion } from './questions'
 
 export type Verdict =
   | { kind: 'right'; sound: string }
@@ -18,6 +18,8 @@ export function toAnswerKana(typed: string): string {
     .toLowerCase()
     .replace(/\s+/g, '')
     .replace(/[。、.,!?]+$/u, '')
+    // A Japanese keyboard takes "nn" for ん; at the very end, so does the learner.
+    .replace(/nn$/, 'n')
   return toHiragana(toKana(plain))
 }
 
@@ -36,7 +38,7 @@ function lengthOnly(a: string, b: string): boolean {
   return diff.length === 1 && diff[0] === 'っつ'
 }
 
-export function judgeReading(typed: string, q: ReadingQuestion | WordReadingQuestion): Verdict {
+export function judgeReading(typed: string, q: ReadingQuestion | WordReadingQuestion | KanaSoundQuestion): Verdict {
   const expected = q.type === 'reading' ? q.highlight.sound : q.accepted[0]
   const a = toAnswerKana(typed)
   if (a && q.accepted.includes(a)) return { kind: 'right', sound: expected }

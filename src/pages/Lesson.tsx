@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
 import { Deck } from '@/components/learn/Deck'
 import { ItemRow } from '@/components/learn/ItemRow'
+import { KanaCard } from '@/components/learn/KanaCard'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { TeachCard } from '@/components/learn/TeachCard'
 import { WordCard } from '@/components/learn/WordCard'
@@ -26,7 +27,12 @@ type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'prac
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
 /** A card as a screen reader hears it: the kanji or word, then its meaning. */
-const cardName = (it: LessonItem) => (it.kind === 'kanji' ? `${it.kanji.char}, ${it.kanji.meaning}` : `${it.word.word}, ${it.word.meaning}`)
+const cardName = (it: LessonItem) =>
+  it.kind === 'kanji'
+    ? `${it.kanji.char}, ${it.kanji.meaning}`
+    : it.kind === 'kana'
+      ? `${it.kana.char}, ${it.kana.romaji}`
+      : `${it.word.word}, ${it.word.meaning}`
 
 /**
  * A lesson: a teach card per item, then a practice of all of them. Items are
@@ -80,7 +86,13 @@ export default function Lesson({ seed }: { seed?: number }) {
           total={items.length}
           render={(i, fresh) => {
             const it = items[i]
-            return it.kind === 'kanji' ? <TeachCard kanji={it.kanji} fresh={fresh} /> : <WordCard word={it.word} />
+            return it.kind === 'kanji' ? (
+              <TeachCard kanji={it.kanji} fresh={fresh} />
+            ) : it.kind === 'kana' ? (
+              <KanaCard kana={it.kana} fresh={fresh} />
+            ) : (
+              <WordCard word={it.word} />
+            )
           }}
         />
         <div className="mt-auto flex gap-2.5 pt-2">
@@ -115,7 +127,8 @@ export default function Lesson({ seed }: { seed?: number }) {
           <ItemRow items={items} entrance="rise" delay={60} className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
           {/* After the tiles, so the screen builds top to bottom. */}
           <p className="max-w-[34ch] animate-rise text-sm text-muted-foreground [animation-delay:300ms]">
-            Type each reading and pick each meaning. If you miss one, it comes back later in this practice.
+            {items[0].kind === 'kana' ? 'Type each sound and pick each kana.' : 'Type each reading and pick each meaning.'} If you miss one,
+            it comes back later in this practice.
           </p>
         </Card>
         <div className="mt-auto pt-2">
@@ -138,7 +151,14 @@ export default function Lesson({ seed }: { seed?: number }) {
           questions={step.questions}
           onFinish={() => {
             const now = Date.now()
-            update((p) => ({ ...p, items: learnAll(p.items, items.map((i) => i.id), now) }))
+            update((p) => ({
+              ...p,
+              items: learnAll(
+                p.items,
+                items.map((i) => i.id),
+                now,
+              ),
+            }))
             setStep({ kind: 'done' })
           }}
         />
@@ -147,7 +167,8 @@ export default function Lesson({ seed }: { seed?: number }) {
   }
 
   const upcoming = nextLesson(course, progress)
-  const { kanjiLearned, kanjiTotal } = counts(course, progress)
+  const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress)
+  const kana = items[0].kind === 'kana'
   return (
     <main className={`${wide} justify-center`}>
       <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
@@ -158,12 +179,16 @@ export default function Lesson({ seed }: { seed?: number }) {
         <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
       </Card>
       <Card className="rounded-3xl px-5 py-5">
-        <ProgressMeter
-          done={kanjiLearned}
-          from={kanjiLearned - items.filter((i) => i.kind === 'kanji').length}
-          total={kanjiTotal}
-          text="N5 kanji learned"
-        />
+        {kana ? (
+          <ProgressMeter done={kanaLearned} from={kanaLearned - items.length} total={kanaTotal} text="kana learned" />
+        ) : (
+          <ProgressMeter
+            done={kanjiLearned}
+            from={kanjiLearned - items.filter((i) => i.kind === 'kanji').length}
+            total={kanjiTotal}
+            text="N5 kanji learned"
+          />
+        )}
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
         {upcoming.length > 0 && (

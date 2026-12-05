@@ -35,3 +35,30 @@ test('learned out of total, and every kanji with its state', () => {
   const legend = screen.getByRole('list', { name: 'What the tiles mean' })
   for (const s of ['Not started', 'Learning', 'Well known']) expect(within(legend).getByText(s)).toBeInTheDocument()
 })
+
+test('a kana learner sees hiragana and katakana before the kanji', () => {
+  const now = Date.now()
+  localStorage.setItem(
+    'tj.progress',
+    JSON.stringify({
+      version: 1,
+      settings: { theme: 'system', startLevel: 'kana' },
+      updatedAt: 0,
+      items: { 'kana:あ': learnItem('kana:あ', now) },
+    }),
+  )
+  renderWithProgress(<ProgressPage />, '/progress')
+  expect(screen.getByText('1 of 208 kana learned')).toBeInTheDocument()
+  const hira = screen.getByRole('list', { name: 'Hiragana' })
+  expect(within(hira).getAllByRole('img')).toHaveLength(104)
+  expect(within(hira).getByRole('img', { name: 'あ, learning' })).toBeInTheDocument()
+  expect(within(screen.getByRole('list', { name: 'Katakana' })).getAllByRole('img')).toHaveLength(104)
+  const lists = screen.getAllByRole('list').map((l) => l.getAttribute('aria-label'))
+  expect(lists.indexOf('Hiragana')).toBeLessThan(lists.indexOf('N5 kanji'))
+})
+
+test('a learner who started with kanji sees no kana grids', () => {
+  seedProgress([learnItem(kanjiId('一'), Date.now())])
+  renderWithProgress(<ProgressPage />, '/progress')
+  expect(screen.queryByRole('list', { name: 'Hiragana' })).not.toBeInTheDocument()
+})

@@ -1,6 +1,7 @@
 import { soundVariants } from '@/content/check'
 import { toHiragana } from '@/content/kana'
-import type { CourseKanji, Furigana, Highlight, Word } from '@/content/types'
+import kanaCourse from '@/content/kana-course'
+import type { CourseKanji, Furigana, Highlight, Kana, Word } from '@/content/types'
 import { shuffle, type Rng } from './random'
 
 export interface ReadingQuestion {
@@ -37,9 +38,29 @@ export interface MeaningQuestion {
   furigana?: Furigana
 }
 
-export type Question = ReadingQuestion | WordReadingQuestion | MeaningQuestion
+/** Type the sound of a kana. */
+export interface KanaSoundQuestion {
+  type: 'kana-sound'
+  itemId: string
+  kana: string
+  romaji: string
+  /** As hiragana: the kana, and for ぢ, づ and を the kana that sounds the same. */
+  accepted: string[]
+}
+
+/** Pick the kana for a sound, from four of the same script. */
+export interface KanaPickQuestion {
+  type: 'kana-pick'
+  itemId: string
+  romaji: string
+  choices: string[]
+  answer: string
+}
+
+export type Question = ReadingQuestion | WordReadingQuestion | MeaningQuestion | KanaSoundQuestion | KanaPickQuestion
 
 export const kanjiId = (char: string) => `kanji:${char}`
+export const kanaId = (char: string) => `kana:${char}`
 export const wordId = (id: string) => `word:${id}`
 
 export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
@@ -110,5 +131,57 @@ export function wordQuestions(w: Word, pool: string[], rng: Rng): Question[] {
   return [
     { type: 'word-reading', itemId: id, word: w.word, accepted: [toHiragana(w.reading)], meaning: w.meaning },
     { ...meaningQuestion(id, w.word, w.meaning, pool, rng), furigana: w.furigana },
+  ]
+}
+
+/** Kana that are easy to mix up, each listed with the ones it looks like. */
+const LOOKALIKES = [
+  'シツ',
+  'ソンリ',
+  'ぬめ',
+  'われね',
+  'はほ',
+  'さきち',
+  'いり',
+  'あおめ',
+  'クワケタ',
+  'ウワフ',
+  'コユロ',
+  'チテ',
+  'ナメ',
+  'ルレ',
+  'るろ',
+  'まも',
+  'こに',
+  'けは',
+  'くへ',
+  'ツシ',
+  'ノメ',
+  'ヌス',
+  'セヒ',
+]
+const lookalikes = (c: string) => [...new Set(LOOKALIKES.filter((g) => g.includes(c)).flatMap((g) => [...g]))].filter((x) => x !== c)
+
+/** Sounds typed for a kana that are right too: ぢ, づ and を sound like じ, ず and お. */
+const SAME_SOUND: Record<string, string> = { ぢ: 'じ', づ: 'ず', を: 'お' }
+
+/** Type its sound, and pick it from four kana of the same script, lookalikes first. */
+export function kanaQuestions(k: Kana, rng: Rng): Question[] {
+  const id = kanaId(k.char)
+  const h = toHiragana(k.char)
+  const sameSound = [...h].map((c) => SAME_SOUND[c] ?? c).join('')
+  const pool = kanaCourse.filter((x) => x.script === k.script && x.romaji !== k.romaji && [...x.char].length === [...k.char].length)
+  const near = shuffle(
+    lookalikes(k.char).filter((c) => pool.some((x) => x.char === c)),
+    rng,
+  ).slice(0, 2)
+  const rest = shuffle(
+    pool.map((x) => x.char).filter((c) => !near.includes(c)),
+    rng,
+  )
+  const choices = shuffle([k.char, ...near, ...rest].slice(0, 4), rng)
+  return [
+    { type: 'kana-sound', itemId: id, kana: k.char, romaji: k.romaji, accepted: [...new Set([h, sameSound])] },
+    { type: 'kana-pick', itemId: id, romaji: k.romaji, choices, answer: k.char },
   ]
 }

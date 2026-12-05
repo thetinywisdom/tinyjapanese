@@ -1,6 +1,7 @@
+import kana from '@/content/kana-course'
 import type { Course } from '@/content/types'
 import type { Progress } from '@/lib/progress/types'
-import { kanjiId, wordId } from './questions'
+import { kanaId, kanjiId, wordId } from './questions'
 
 /** How far the learner is through the course. Ids the course doesn't know are ignored. */
 export function counts(course: Course, progress: Progress) {
@@ -13,5 +14,7 @@ export function counts(course: Course, progress: Progress) {
     kanjiTotal: course.kanji.length,
     wordsKnown: taught + covered,
     wordsTotal: course.words.length + Object.keys(course.covered).length,
+    kanaLearned: kana.filter((k) => has(kanaId(k.char))).length,
+    kanaTotal: kana.length,
   }
 }

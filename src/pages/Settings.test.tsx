@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router'
 import userEvent from '@testing-library/user-event'
 import { ProgressProvider } from '@/lib/progress/useProgress'
 import { emptyProgress, STORAGE_KEY } from '@/lib/progress/store'
@@ -7,7 +8,9 @@ import Settings from './Settings'
 function renderSettings(storage: Storage = localStorage) {
   return render(
     <ProgressProvider storage={storage}>
-      <Settings />
+      <MemoryRouter>
+        <Settings />
+      </MemoryRouter>
     </ProgressProvider>,
   )
 }
@@ -68,10 +71,23 @@ test('the practice history switch is not there outside the preview', () => {
 test('in the preview, the switch fills in practice history so a review is ready', async () => {
   render(
     <ProgressProvider storage={localStorage}>
-      <Settings preview />
+      <MemoryRouter>
+        <Settings preview />
+      </MemoryRouter>
     </ProgressProvider>,
   )
   await userEvent.click(screen.getByRole('button', { name: 'Fill in practice history' }))
   expect(Object.keys(JSON.parse(localStorage.getItem(STORAGE_KEY)!).items)).toHaveLength(10)
   expect(screen.getByText('Practice history filled in. Open Review to see a kanji become well known.')).toBeInTheDocument()
+})
+
+test('where lessons start can be changed, or found again with the test', async () => {
+  const user = userEvent.setup()
+  renderSettings()
+  const group = screen.getByRole('radiogroup', { name: 'Where lessons start' })
+  await user.click(within(group).getByRole('radio', { name: /Kana/ }))
+  expect(JSON.parse(localStorage.getItem('tj.progress')!).settings.startLevel).toBe('kana')
+  await user.click(within(group).getByRole('radio', { name: /N5 kanji/ }))
+  expect(JSON.parse(localStorage.getItem('tj.progress')!).settings.startLevel).toBe('N5')
+  expect(screen.getByRole('link', { name: 'Take the short test' })).toHaveAttribute('href', '/placement')
 })

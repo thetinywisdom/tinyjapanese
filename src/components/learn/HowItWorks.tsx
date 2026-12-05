@@ -3,8 +3,9 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import course from '@/content/course'
+import kanaCourse from '@/content/kana-course'
 import type { CourseKanji } from '@/content/types'
-import { wordId, type Question } from '@/learn/questions'
+import { wordId, type KanaPickQuestion, type KanaSoundQuestion, type Question } from '@/learn/questions'
 import { Highlighted } from './Highlighted'
 import { readingSummary } from '@/learn/describe'
 import { Parts } from './KanjiFacts'
@@ -28,6 +29,71 @@ function KanjiLine({ kanji }: { kanji: CourseKanji }) {
   )
 }
 
+const kanaOf = (c: string) => kanaCourse.find((k) => k.char === c)
+
+/** A missed kana: the right one with its sound, and the one picked by mistake with its own. */
+function KanaHow({
+  q,
+  typed,
+  picked,
+  close,
+}: {
+  q: KanaSoundQuestion | KanaPickQuestion
+  typed?: string
+  picked?: string
+  close: boolean
+}) {
+  const right = q.type === 'kana-sound' ? q.kana : q.answer
+  const k = kanaOf(right)
+  const wrong = q.type === 'kana-pick' && picked ? kanaOf(picked) : undefined
+  return (
+    <>
+      <p className="text-xl">
+        {close && 'Close! '}
+        {q.type === 'kana-pick' ? 'You picked ' : 'You typed '}
+        <s className="text-muted-foreground" lang={q.type === 'kana-pick' ? 'ja' : undefined}>
+          {q.type === 'kana-pick' ? picked : typed}
+        </s>
+        {". It's "}
+        <u className="decoration-primary decoration-[3px] underline-offset-4" lang={q.type === 'kana-pick' ? 'ja' : undefined}>
+          {q.type === 'kana-pick' ? right : q.romaji}
+        </u>
+        .
+      </p>
+      <div className="text-center">
+        <p lang="ja" className="font-jp text-[72px] leading-[1.4]">
+          {right}
+        </p>
+        <p className="text-sm">
+          <span lang="ja" className="font-jp">
+            {right}
+          </span>{' '}
+          sounds like {q.romaji}
+        </p>
+        {k?.example && (
+          <p className="mt-1 text-sm text-muted-foreground">
+            <span lang="ja" className="font-jp text-foreground">
+              {k.example.kana}
+            </span>{' '}
+            · “{k.example.meaning}”
+          </p>
+        )}
+      </div>
+      {wrong && (
+        <>
+          <Separator />
+          <p className="text-sm">
+            <span lang="ja" className="font-jp text-[22px]">
+              {wrong.char}
+            </span>{' '}
+            is {wrong.romaji}
+          </p>
+        </>
+      )}
+    </>
+  )
+}
+
 /** What a wrong answer opens: the right answer in its word, and what the card taught. Nothing red, no score. */
 export function HowItWorks({
   question: q,
@@ -45,6 +111,28 @@ export function HowItWorks({
   const id = useId()
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => button.current?.focus(), [])
+
+  if (q.type === 'kana-sound' || q.type === 'kana-pick')
+    return (
+      <div className="flex flex-1 animate-rise flex-col gap-3">
+        <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
+          <h2 className="text-base font-extrabold">Here's how it works</h2>
+          <KanaHow q={q} typed={typed} picked={picked} close={close} />
+        </Card>
+        <p className="text-center text-[13px] text-muted-foreground">This one comes back later in this practice.</p>
+        <div className="mt-auto pt-2">
+          <Button
+            ref={button}
+            type="button"
+            aria-describedby={id}
+            onClick={onContinue}
+            className="h-12 w-full rounded-full text-[15px] font-bold"
+          >
+            Continue
+          </Button>
+        </div>
+      </div>
+    )
 
   const word = q.type === 'meaning' ? null : q.type === 'word-reading' ? course.words.find((w) => wordId(w.id) === q.itemId) : null
   const kanji =

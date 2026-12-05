@@ -3,7 +3,7 @@ import { toKana } from 'wanakana'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
-import type { ReadingQuestion, WordReadingQuestion } from '@/learn/questions'
+import type { KanaSoundQuestion, ReadingQuestion, WordReadingQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import { Highlighted } from './Highlighted'
 import { CheckBadge, STREAK_FROM } from './RightMark'
@@ -17,7 +17,7 @@ export function ReadingQuestionView({
   phase,
   onSubmit,
 }: {
-  question: ReadingQuestion | WordReadingQuestion
+  question: ReadingQuestion | WordReadingQuestion | KanaSoundQuestion
   phase: Phase
   onSubmit: (text: string) => void
 }) {
@@ -41,10 +41,14 @@ export function ReadingQuestionView({
     if (note) setValue('')
   }
 
-  const highlight = q.type === 'reading' ? q.highlight : { start: 0, end: [...q.word].length, sound: q.accepted[0] }
-  const meaning = q.type === 'reading' ? q.wordMeaning : q.meaning
-  const part = [...q.word].slice(highlight.start, highlight.end).join('')
+  // A kana's sound is typed as romaji and stays romaji: turned into kana, it would show the answer.
+  const kana = q.type === 'kana-sound'
+  const word = kana ? q.kana : q.word
+  const highlight = q.type === 'reading' ? q.highlight : { start: 0, end: [...word].length, sound: q.accepted[0] }
+  const meaning = q.type === 'reading' ? q.wordMeaning : q.type === 'word-reading' ? q.meaning : ''
+  const part = [...word].slice(highlight.start, highlight.end).join('')
   const saidDifferently = right && q.type === 'reading' && q.word !== q.kanji && phase.typed !== q.highlight.sound
+  const convert = (raw: string) => (kana ? raw : asKana(raw))
 
   return (
     <form
@@ -57,17 +61,23 @@ export function ReadingQuestionView({
       {/* The word's line is tall enough for furigana, so the card keeps one height with or without it. */}
       <Card className="items-center gap-0 rounded-3xl px-5 py-5 text-center">
         <label htmlFor={id} className="text-[13px] text-muted-foreground">
-          Type the reading of the highlighted part
+          {kana ? 'Type its sound in romaji' : 'Type the reading of the highlighted part'}
         </label>
-        <Highlighted
-          word={q.word}
-          highlight={highlight}
-          furigana={q.type === 'reading' ? q.furigana : undefined}
-          className="text-[44px] leading-[1.9] tracking-[0.02em]"
-        />
+        {kana ? (
+          <p lang="ja" className="font-jp text-[72px] leading-[1.6]">
+            {q.kana}
+          </p>
+        ) : (
+          <Highlighted
+            word={q.word}
+            highlight={highlight}
+            furigana={q.type === 'reading' ? q.furigana : undefined}
+            className="text-[44px] leading-[1.9] tracking-[0.02em]"
+          />
+        )}
         {/* Most screen readers don't say what is marked, so the field says it. */}
         <span id={`${id}-part`} className="sr-only">
-          In {q.word}, the highlighted part is {part}.
+          {kana ? `The kana is ${q.kana}.` : `In ${word}, the highlighted part is ${part}.`}
         </span>
         {meaning && <p className="text-[13px] text-muted-foreground">{meaning}</p>}
       </Card>
@@ -77,7 +87,7 @@ export function ReadingQuestionView({
           ref={input}
           id={id}
           aria-describedby={`${id}-part`}
-          lang="ja"
+          lang={kana ? 'en' : 'ja'}
           autoComplete="off"
           autoCapitalize="none"
           autoCorrect="off"
@@ -88,11 +98,12 @@ export function ReadingQuestionView({
           onCompositionStart={() => (composing.current = true)}
           onCompositionEnd={(e) => {
             composing.current = false
-            setValue(asKana(e.currentTarget.value))
+            setValue(convert(e.currentTarget.value))
           }}
-          onChange={(e) => setValue(composing.current ? e.target.value : asKana(e.target.value))}
+          onChange={(e) => setValue(composing.current ? e.target.value : convert(e.target.value))}
           className={cn(
-            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 font-jp text-[22px] transition-[border-color,box-shadow] duration-150',
+            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 text-[22px] transition-[border-color,box-shadow] duration-150',
+            !kana && 'font-jp',
             right && 'border-correct pe-14',
           )}
         />
@@ -110,7 +121,8 @@ export function ReadingQuestionView({
           </span>
         )}
       </p>
-      {!right && (
+      {!right && kana && <p className="text-center text-[13px] text-muted-foreground">Type it in Latin letters, the way it sounds.</p>}
+      {!right && !kana && (
         <p className="text-center text-[13px] text-muted-foreground">
           Type in romaji: ni becomes{' '}
           <span lang="ja" className="font-jp">

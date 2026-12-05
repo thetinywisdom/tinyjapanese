@@ -72,3 +72,17 @@ export interface Course {
   covered: Record<string, string>
   examples: Record<string, Example[]>
 }
+
+/** One kana as the kana course teaches it. */
+export interface Kana {
+  /** あ, or a combination such as きゃ. */
+  char: string
+  romaji: string
+  script: 'hiragana' | 'katakana'
+  /** The first kana of its lesson's row: か for かきくけこ. */
+  row: string
+  /** For katakana, the hiragana with the same sound. */
+  twin?: string
+  /** A word that uses it, written in this script. */
+  example: { kana: string; meaning: string } | null
+}

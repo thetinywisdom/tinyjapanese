@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type ChangeEvent } from 'react'
+import { Link } from 'react-router'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import {
   AlertDialog,
@@ -17,10 +18,16 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import course from '@/content/course'
 import { previewHistory } from '@/learn/preview'
 import { exportBackup, importBackup, type ImportResult } from '@/lib/progress/backup'
-import type { Progress } from '@/lib/progress/types'
+import type { Progress, StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
 import type { ThemeChoice } from '@/lib/theme'
 import { cn } from '@/lib/utils'
+
+/** Where Learn new starts. Later levels join as their lessons arrive. */
+const STARTS: { value: StartLevel; label: string; hint: string }[] = [
+  { value: 'kana', label: 'Kana', hint: 'Hiragana and katakana, then the first kanji' },
+  { value: 'N5', label: 'N5 kanji', hint: 'For learners who can read kana' },
+]
 
 const THEMES: { value: ThemeChoice; label: string }[] = [
   { value: 'dark', label: 'Dark' },
@@ -114,22 +121,44 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
 
       <Card>
         <CardHeader>
+          <CardTitle>Where lessons start</CardTitle>
+          <CardDescription>Learn new teaches from here. Anything you've already learned stays learned.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-4">
+          <RadioGroup
+            aria-label="Where lessons start"
+            value={progress.settings.startLevel ?? (Object.keys(progress.items).length ? 'N5' : '')}
+            onValueChange={(v) => update((p) => ({ ...p, settings: { ...p.settings, startLevel: v as StartLevel } }))}
+            className="grid gap-3"
+          >
+            {STARTS.map((s) => (
+              <div key={s.value} className="flex items-start gap-2">
+                <RadioGroupItem id={`start-${s.value}`} value={s.value} className="mt-0.5" />
+                <Label htmlFor={`start-${s.value}`} className="flex flex-col items-start gap-0.5">
+                  {s.label}
+                  <span className="text-sm font-normal text-muted-foreground">{s.hint}</span>
+                </Label>
+              </div>
+            ))}
+          </RadioGroup>
+          <p className="text-sm text-muted-foreground">
+            Not sure?{' '}
+            <Link to="/placement" className="font-bold text-foreground underline underline-offset-4">
+              Take the short test
+            </Link>
+          </p>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Your progress</CardTitle>
-          <CardDescription>
-            Progress stays on this device. Back it up to keep a copy, or to move it to another browser.
-          </CardDescription>
+          <CardDescription>Progress stays on this device. Back it up to keep a copy, or to move it to another browser.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-3">
             <Button onClick={backUp}>Back up progress</Button>
-            <input
-              ref={fileRef}
-              id={fileId}
-              type="file"
-              accept="application/json,.json"
-              className="peer sr-only"
-              onChange={chooseFile}
-            />
+            <input ref={fileRef} id={fileId} type="file" accept="application/json,.json" className="peer sr-only" onChange={chooseFile} />
             <label
               htmlFor={fileId}
               className={cn(
