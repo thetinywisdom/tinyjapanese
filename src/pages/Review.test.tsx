@@ -52,3 +52,24 @@ test('a direct link with nothing ready says so and points to learning', () => {
   )
   expect(screen.getByRole('link', { name: 'learn something new' })).toHaveAttribute('href', '/learn')
 })
+
+test('an item that becomes well known turns solid with a flourish, and the round says so', async () => {
+  const user = userEvent.setup()
+  const now = Date.now()
+  seedProgress([{ ...learnItem(kanjiId('一'), now - 100 * DAY), streak: 3, intervalDays: 16, lastReviewedAt: now - 40 * DAY }])
+  renderWithProgress(<Review />, '/review')
+  while (!roundOver()) await answer(user)
+  expect(screen.getByRole('img', { name: '一, well known' })).toHaveAttribute('data-effect', 'master')
+  expect(screen.getByText(/Now well known/)).toHaveTextContent('Now well known: 一')
+})
+
+test('an item still learning shows its tile, filled a step more, with no flourish', async () => {
+  const user = userEvent.setup()
+  seedProgress(learned(1))
+  renderWithProgress(<Review />, '/review')
+  while (!roundOver()) await answer(user)
+  const tile = screen.getByRole('img', { name: '一, learning' })
+  expect(tile).not.toHaveAttribute('data-effect')
+  expect(tile.querySelector('[data-fill]')).toHaveStyle({ height: '40%' })
+  expect(screen.queryByText(/Now well known/)).not.toBeInTheDocument()
+})

@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
-import { ItemRow } from '@/components/learn/ItemRow'
+import { entranceDelay } from '@/components/learn/ItemRow'
+import { ItemTile, TILE_STATES } from '@/components/learn/ItemTile'
 import { Practice } from '@/components/learn/Practice'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import course from '@/content/course'
+import { itemText } from '@/learn/describe'
 import { courseItem, reviewQuestions, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
-import { pickRound, reviewItem } from '@/learn/schedule'
-import type { Progress } from '@/lib/progress/types'
+import { fillLevel, itemState, pickRound, reviewItem } from '@/learn/schedule'
+import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
+import { cn } from '@/lib/utils'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
@@ -18,6 +21,8 @@ const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
 interface Round {
   items: LessonItem[]
   questions: Question[]
+  /** Each item as it was before the round, to tell what this round made well known. */
+  before: ItemProgress[]
 }
 
 /** The ready items most at risk, each asked as one block: its meaning and one reading. */
@@ -27,7 +32,7 @@ function makeRound(progress: Progress, seed: number): Round | null {
   if (!picked.length) return null
   const rng = seeded(seed)
   const items = picked.map((p) => courseItem(course, p.id)!)
-  return { items, questions: items.flatMap((item, i) => reviewQuestions(item, picked[i], course, rng)) }
+  return { items, before: picked, questions: items.flatMap((item, i) => reviewQuestions(item, picked[i], course, rng)) }
 }
 
 export default function Review({ seed }: { seed?: number }) {
@@ -76,13 +81,43 @@ export default function Review({ seed }: { seed?: number }) {
   }
 
   const another = makeRound(progress, base + count + 1)
+  const results = round.items.map((item, i) => {
+    const before = round.before[i]
+    const after = progress.items[item.id] ?? before
+    return { item, after, mastered: itemState(before) !== 'known' && itemState(after) === 'known', from: fillLevel(before) }
+  })
+  const mastered = results.filter((r) => r.mastered)
   return (
     <main className={`${column} justify-center`}>
       <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
           Round done
         </h1>
-        <ItemRow items={round.items} className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+        <ul aria-label="This round" className="my-1 flex flex-wrap justify-center gap-1.5">
+          {results.map(({ item, after, mastered: now, from }) => {
+            const n = mastered.findIndex((m) => m.item === item)
+            return (
+              <li key={item.id}>
+                <ItemTile
+                  text={itemText(item)}
+                  level={fillLevel(after)}
+                  label={`${itemText(item)}, ${TILE_STATES[itemState(after)].label}`}
+                  // Mastered tiles go one after another, once the screen has settled.
+                  effect={now ? { kind: 'master', from, delay: 300 + entranceDelay(n) * 3 } : undefined}
+                  className={cn('h-14 text-[28px]', item.kind === 'kanji' ? 'w-14' : 'px-3')}
+                />
+              </li>
+            )
+          })}
+        </ul>
+        {mastered.length > 0 && (
+          <p className="text-[15px] font-bold">
+            Now well known:{' '}
+            <span lang="ja" className="font-jp">
+              {mastered.map((m) => itemText(m.item)).join(' ')}
+            </span>
+          </p>
+        )}
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
         {another && (

@@ -1,3 +1,4 @@
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
@@ -17,6 +18,7 @@ import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
 import { learnItem } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
+import { cn } from '@/lib/utils'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice'; questions: Question[] } | { kind: 'done' }
 
@@ -70,19 +72,29 @@ export default function Lesson({ seed }: { seed?: number }) {
         <Deck
           index={step.index}
           total={items.length}
-          render={(i) => {
+          render={(i, fresh) => {
             const it = items[i]
-            return it.kind === 'kanji' ? <TeachCard kanji={it.kanji} /> : <WordCard word={it.word} />
+            return it.kind === 'kanji' ? <TeachCard kanji={it.kanji} fresh={fresh} /> : <WordCard word={it.word} />
           }}
         />
-        <div className="mt-auto pt-2">
+        <div className="mt-auto flex gap-2.5 pt-2">
           <Button
-            className={bigButton}
+            variant="secondary"
+            aria-label="Previous card"
+            disabled={step.index === 0}
+            className="size-12 shrink-0 rounded-full"
+            onClick={() => setStep({ kind: 'teach', index: step.index - 1 })}
+          >
+            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
+          </Button>
+          <Button
+            className={cn(bigButton, 'flex-1')}
             onClick={() =>
               setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })
             }
           >
             {last ? `Practise these ${items.length}` : 'Next'}
+            {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
         </div>
       </main>

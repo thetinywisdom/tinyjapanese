@@ -90,3 +90,32 @@ test('the cards underneath move up one place on Next, rather than being swapped'
   expect(back).toBeInTheDocument()
   expect(back).toHaveAttribute('data-peek', '1')
 })
+
+test('a new kanji unlocks on its card the first time only; Previous goes back without replaying it', async () => {
+  const user = userEvent.setup()
+  const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
+  const prev = () => screen.getByRole('button', { name: 'Previous card' })
+  const top = () => container.querySelector('[data-top]') as HTMLElement
+  expect(prev()).toBeDisabled()
+  expect(top().querySelector('[data-effect="unlock"]')).not.toBeNull()
+  expect(within(top()).getByText('Unlocked · level 1 of 5')).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  // The tossed copy of the card doesn't unlock all over again.
+  expect(container.querySelector('[data-leaving] [data-effect]')).toBeNull()
+  await user.click(prev())
+  expect(screen.getByText('1 of 5')).toBeInTheDocument()
+  expect(top().querySelector('[data-effect]')).toBeNull()
+})
+
+test('going back brings the card back on top, and the current one sinks under it', async () => {
+  const user = userEvent.setup()
+  const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  await waitFor(() => expect(container.querySelector('[data-leaving]')).toBeNull())
+  await user.click(screen.getByRole('button', { name: 'Previous card' }))
+  const sinking = container.querySelector('[data-leaving="back"]') as HTMLElement
+  const top = container.querySelector('[data-top]') as HTMLElement
+  expect(sinking).toHaveClass('animate-deck-sink')
+  expect(top).toHaveClass('animate-deck-return')
+  expect(sinking.compareDocumentPosition(top) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+})
