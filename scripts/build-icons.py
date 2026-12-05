@@ -1,12 +1,12 @@
-"""Draw the app icons: the orange dot from the Wonder header on the dark background.
+"""Draw the app icons: the teal dot from the header on the dark background.
 
 Run once: python3 scripts/build-icons.py
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-BG = (0x18, 0x17, 0x16, 255)
-DOT = (0xED, 0x73, 0x3B, 255)
+BG = (0x12, 0x18, 0x16, 255)
+DOT = (0x4F, 0xC1, 0xAD, 255)
 OUT = Path(__file__).resolve().parent.parent / "public" / "icons"
 
 

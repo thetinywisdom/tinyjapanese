@@ -34,6 +34,8 @@ const PAIRS: [string, string][] = [
   ['incorrect', 'background'],
   ['correct', 'card'],
   ['incorrect', 'card'],
+  // Kanji on a well-known (solid) tile on the Progress page.
+  ['background', 'correct'],
 ]
 
 // Focus rings and control borders are non-text: WCAG 1.4.11 asks for 3:1.
@@ -41,6 +43,12 @@ const NON_TEXT: [string, string][] = [
   ['ring', 'background'],
   ['ring', 'card'],
   ['muted-foreground', 'card'],
+  // Progress bars, the logo dot and the edge of a well-known tile.
+  ['primary', 'background'],
+  ['correct', 'background'],
+  // The edge of a text field.
+  ['input', 'card'],
+  ['input', 'background'],
 ]
 
 describe.each([
@@ -70,4 +78,9 @@ test('an unchecked radio button has a border strong enough to see', () => {
   const radio = readFileSync(join(src, 'components/ui/radio-group.tsx'), 'utf8')
   expect(radio).toMatch(/\bborder-muted-foreground\b/)
   expect(radio).not.toMatch(/(^|[\s"])border-input\b/)
+})
+
+test('colour blends mix in oklab: an oklch blend of near-greys loses its hue and shows pink', () => {
+  const oklch = sources.filter((f) => /color-mix\(in[_ ]oklch/.test(readFileSync(join(src, f), 'utf8')))
+  expect(oklch).toEqual([])
 })

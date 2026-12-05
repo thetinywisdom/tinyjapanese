@@ -23,8 +23,8 @@ export default defineConfig({
         start_url: '/tinyjapanese/',
         scope: '/tinyjapanese/',
         display: 'standalone',
-        background_color: '#181716',
-        theme_color: '#181716',
+        background_color: '#121816',
+        theme_color: '#121816',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

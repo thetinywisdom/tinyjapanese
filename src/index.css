@@ -38,54 +38,54 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Colours from the Wonder design. Wonder's orange is shadcn's primary;
-   shadcn's accent is the soft hover colour (Wonder's secondary). */
+/* Teal, one colour: teal marks every action, and a well-known kanji is a full teal tile.
+   The neutrals lean slightly teal. shadcn's accent is the soft hover colour. */
 :root {
-    --background: #efeeeb;
-    --foreground: #1a1a1a;
-    --card: #f6f6f3;
-    --card-foreground: #1a1a1a;
-    --popover: #f6f6f3;
-    --popover-foreground: #1a1a1a;
-    --primary: #eb692d;
-    --primary-foreground: #1a1a1a;
-    --secondary: #e3e2dd;
-    --secondary-foreground: #1a1a1a;
-    --muted: #deddd8;
-    --muted-foreground: #6b6b6b;
-    --accent: #e3e2dd;
-    --accent-foreground: #1a1a1a;
-    --destructive: #a13f12;
-    --border: #d9d8d3;
-    --input: #d9d8d3;
-    /* Darker than --primary so focus rings reach 3:1 on the light background. */
-    --ring: #c2501a;
-    --correct: #1d7247;
-    --incorrect: #a13f12;
+    --background: #f4f7f6;
+    --foreground: #142220;
+    --card: #ffffff;
+    --card-foreground: #142220;
+    --popover: #ffffff;
+    --popover-foreground: #142220;
+    --primary: #11766b;
+    --primary-foreground: #ffffff;
+    --secondary: #e2eae8;
+    --secondary-foreground: #142220;
+    --muted: #e2eae8;
+    --muted-foreground: #56645f;
+    --accent: #e2eae8;
+    --accent-foreground: #142220;
+    --destructive: #b42318;
+    --border: #d3dedb;
+    /* Text-field edges: 3:1 on the page and on cards. */
+    --input: #7c8d88;
+    --ring: #11766b;
+    --correct: #0f6b61;
+    --incorrect: #b42318;
     --radius: 0.75rem;
 }
 
 .dark {
-    --background: #181716;
-    --foreground: #edece8;
-    --card: #201f1d;
-    --card-foreground: #edece8;
-    --popover: #201f1d;
-    --popover-foreground: #edece8;
-    --primary: #ed733b;
-    --primary-foreground: #181716;
-    --secondary: #2b2927;
-    --secondary-foreground: #edece8;
-    --muted: #2b2927;
-    --muted-foreground: #aba8a0;
-    --accent: #2b2927;
-    --accent-foreground: #edece8;
-    --destructive: #f08a5d;
-    --border: #363330;
-    --input: #363330;
-    --ring: #ed733b;
-    --correct: #4fb37f;
-    --incorrect: #f08a5d;
+    --background: #121816;
+    --foreground: #e6efec;
+    --card: #1a2220;
+    --card-foreground: #e6efec;
+    --popover: #1a2220;
+    --popover-foreground: #e6efec;
+    --primary: #4fc1ad;
+    --primary-foreground: #121816;
+    --secondary: #24302d;
+    --secondary-foreground: #e6efec;
+    --muted: #24302d;
+    --muted-foreground: #9fb0ab;
+    --accent: #24302d;
+    --accent-foreground: #e6efec;
+    --destructive: #f59e98;
+    --border: #2f3d39;
+    --input: #63776f;
+    --ring: #4fc1ad;
+    --correct: #4fc1ad;
+    --incorrect: #f59e98;
 }
 
 @layer base {

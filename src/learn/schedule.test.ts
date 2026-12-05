@@ -1,5 +1,5 @@
 import type { ItemProgress } from '@/lib/progress/types'
-import { DAY, isReady, itemState, learnItem, pickRound, recall, reviewItem } from './schedule'
+import { DAY, isReady, itemState, learnItem, pickRound, recall, reviewItem, fillLevel } from './schedule'
 
 const t0 = Date.UTC(2026, 11, 5)
 
@@ -51,4 +51,10 @@ test('back after a long break: still a round of 10, most at risk first', () => {
 
 test('nothing ready gives an empty round', () => {
   expect(pickRound([learnItem('kanji:日', t0)], t0 + 1)).toEqual([])
+})
+
+test('fill level: a fifth more at each step while learning, full once well known', () => {
+  const at = (streak: number) => fillLevel({ ...learnItem('kanji:日', 0), streak })
+  expect([0, 1, 2, 3, 4, 5, 6].map(at)).toEqual([1, 2, 3, 4, 5, 5, 5])
+  expect(fillLevel(undefined)).toBe(0)
 })

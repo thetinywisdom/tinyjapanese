@@ -39,3 +39,9 @@ export function itemState(item: ItemProgress | undefined): 'new' | 'learning' | 
   if (!item) return 'new'
   return item.intervalDays >= KNOWN_FROM_DAYS ? 'known' : 'learning'
 }
+
+export const FILL_LEVELS = 5
+/** How full an item's tile is, 0 to 5: a fifth more at each step while learning, full from well known on. */
+export function fillLevel(item: ItemProgress | undefined): number {
+  return item ? Math.min(item.streak + 1, FILL_LEVELS) : 0
+}

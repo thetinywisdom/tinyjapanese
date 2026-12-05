@@ -2,17 +2,23 @@ import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import course from '@/content/course'
 import { counts } from '@/learn/counts'
 import { kanjiId } from '@/learn/questions'
-import { itemState } from '@/learn/schedule'
+import { FILL_LEVELS, fillLevel, itemState } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const STATES = {
-  new: { label: 'not started', means: 'not learned yet', tile: 'border border-dashed border-muted-foreground text-muted-foreground' },
-  learning: { label: 'learning', means: 'comes back for review often', tile: 'bg-secondary' },
-  known: { label: 'well known', means: 'comes back only every 3 weeks or more', tile: 'border-2 border-correct bg-correct/15' },
+  new: { label: 'not started', means: 'not learned yet', tile: 'border border-dashed border-muted-foreground text-muted-foreground', sample: 0 },
+  learning: { label: 'learning', means: 'fills up as you get it right in reviews', tile: 'bg-secondary', sample: 2 },
+  known: { label: 'well known', means: 'comes back only every 3 weeks or more', tile: 'bg-correct text-background', sample: FILL_LEVELS },
 } as const
 
-const tileBase = 'flex aspect-square items-center justify-center rounded-xl font-jp text-2xl'
+const tileBase = 'relative flex aspect-square items-center justify-center overflow-hidden rounded-xl font-jp text-2xl'
+
+/** A learning tile fills from the bottom, a fifth per step; a well-known one is solid green instead. */
+function Fill({ level }: { level: number }) {
+  if (level === 0 || level === FILL_LEVELS) return null
+  return <span aria-hidden="true" data-fill className="absolute inset-x-0 bottom-0 bg-primary/30" style={{ height: `${(level / FILL_LEVELS) * 100}%` }} />
+}
 
 /** How far through N5 the learner is. Shows what is learned, never what is owed. */
 export default function Progress() {
@@ -27,11 +33,13 @@ export default function Progress() {
       </div>
       <ul aria-label="N5 kanji" className="grid grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-2">
         {course.kanji.map((k) => {
-          const s = STATES[itemState(progress.items[kanjiId(k.char)])]
+          const item = progress.items[kanjiId(k.char)]
+          const s = STATES[itemState(item)]
           return (
             <li key={k.char}>
               <span role="img" lang="ja" aria-label={`${k.char}, ${s.label}`} className={cn(tileBase, s.tile)}>
-                {k.char}
+                <Fill level={fillLevel(item)} />
+                <span className="relative">{k.char}</span>
               </span>
             </li>
           )
@@ -42,7 +50,8 @@ export default function Progress() {
           <li key={s.label} className="flex items-center gap-3">
             {/* A sample tile, drawn exactly like the ones in the grid. */}
             <span aria-hidden="true" lang="ja" className={cn(tileBase, s.tile, 'size-10 shrink-0 text-lg')}>
-              字
+              <Fill level={s.sample} />
+              <span className="relative">字</span>
             </span>
             <span>
               <span className="block font-semibold">{s.label[0].toUpperCase() + s.label.slice(1)}</span>
