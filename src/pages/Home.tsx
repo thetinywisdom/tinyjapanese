@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import { ItemRow } from '@/components/learn/ItemRow'
-import { KanjiProgress } from '@/components/learn/KanjiProgress'
+import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardTitle } from '@/components/ui/card'
 import course from '@/content/course'
@@ -62,7 +62,7 @@ export default function Home() {
           )}
         </HomeCard>
       </div>
-      <KanjiProgress learned={kanjiLearned} total={kanjiTotal} />
+      <ProgressMeter done={kanjiLearned} total={kanjiTotal} text="N5 kanji learned" />
       <p className="mt-4 text-center text-[13px] text-muted-foreground">Can't read kana yet? Kana lessons are coming next.</p>
     </main>
   )

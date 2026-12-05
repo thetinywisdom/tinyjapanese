@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
 import { ItemRow } from '@/components/learn/ItemRow'
-import { KanjiProgress } from '@/components/learn/KanjiProgress'
+import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { TeachCard } from '@/components/learn/TeachCard'
 import { WordCard } from '@/components/learn/WordCard'
 import { Button } from '@/components/ui/button'
@@ -109,7 +109,7 @@ export default function Lesson({ seed }: { seed?: number }) {
         <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
       </Card>
       <Card className="rounded-3xl px-5 py-5">
-        <KanjiProgress learned={kanjiLearned} total={kanjiTotal} />
+        <ProgressMeter done={kanjiLearned} total={kanjiTotal} text="N5 kanji learned" />
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
         {upcoming.length > 0 && (

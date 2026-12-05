@@ -9,7 +9,7 @@ test('renders the home page', () => {
   expect(screen.getByRole('heading', { level: 1, name: /tiny japanese/i })).toBeInTheDocument()
 })
 
-test('/learn starts a lesson', () => {
+test('/learn starts a lesson', async () => {
   renderWithProgress(<AppRoutes />, '/learn')
-  expect(screen.getByRole('heading', { level: 1, name: 'Lesson' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { level: 1, name: 'Lesson' })).toBeInTheDocument()
 })
