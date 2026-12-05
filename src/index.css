@@ -138,7 +138,8 @@
 @keyframes tj-fade-out {
     to { opacity: 0; }
 }
-/* Teach cards: the top card is tossed off to the left with a tilt; the next rises from where it peeked out. */
+/* Teach cards: the top card is tossed off to the left with a tilt; the next rises from where it peeked out,
+   a little quicker, since it is a small move mostly hidden under the toss. */
 @keyframes tj-deck-out {
     to { opacity: 0; translate: -70% 3%; rotate: -8deg; }
 }
@@ -161,7 +162,7 @@
     animation: tj-deck-out 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 @utility animate-deck-in {
-    animation: tj-deck-in 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation: tj-deck-in 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 /* A right answer. The check lands with a bounce (small things need more to read as alive),
    its tick draws as the pop peaks, and the ring bursts off it once on impact. */

@@ -52,7 +52,7 @@ test('leaving halfway keeps nothing, and the same lesson is offered again', asyn
 test('teach cards as a deck: the next ones peek out underneath, and Next tosses the top card away', async () => {
   const user = userEvent.setup()
   const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
-  const peeking = () => container.querySelectorAll('[data-peek][data-shown]').length
+  const peeking = () => container.querySelectorAll('[data-peek]').length
   expect(peeking()).toBe(2)
   await user.click(screen.getByRole('button', { name: 'Next' }))
   // The old card leaves on top of the new one, hidden from screen readers and out of reach.
@@ -64,4 +64,29 @@ test('teach cards as a deck: the next ones peek out underneath, and Next tosses 
   for (let i = 0; i < 3; i++) await user.click(screen.getByRole('button', { name: 'Next' }))
   // The last card: nothing left underneath.
   expect(peeking()).toBe(0)
+})
+
+test('the tossed card is out of the layout, so nothing below it moves after the toss', async () => {
+  const user = userEvent.setup()
+  const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  expect(container.querySelector('[data-leaving]')).toHaveClass('absolute')
+})
+
+test('two quick Nexts toss both cards; the first is not cut short', async () => {
+  const user = userEvent.setup()
+  const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  expect(container.querySelectorAll('[data-leaving]')).toHaveLength(2)
+  await waitFor(() => expect(container.querySelector('[data-leaving]')).toBeNull())
+})
+
+test('the cards underneath move up one place on Next, rather than being swapped', async () => {
+  const user = userEvent.setup()
+  const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
+  const back = container.querySelector('[data-peek="2"]')
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  expect(back).toBeInTheDocument()
+  expect(back).toHaveAttribute('data-peek', '1')
 })
