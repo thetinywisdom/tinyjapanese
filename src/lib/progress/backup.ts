@@ -21,5 +21,8 @@ export function importBackup(text: string): ImportResult {
   const { version, progress } = data as { version?: unknown; progress?: unknown }
   if (typeof version === 'number' && version > VERSION) return { ok: false, reason: 'newer-version' }
   const parsed = version === VERSION ? parseProgress(progress) : null
-  return parsed ? { ok: true, progress: parsed } : { ok: false, reason: 'invalid' }
+  // A backup that lost items while reading would quietly replace real progress with less.
+  const rawCount = Object.keys((progress as { items?: object } | null)?.items ?? {}).length
+  if (!parsed || Object.keys(parsed.items).length !== rawCount) return { ok: false, reason: 'invalid' }
+  return { ok: true, progress: parsed }
 }

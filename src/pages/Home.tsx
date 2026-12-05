@@ -40,7 +40,7 @@ export default function Home() {
         <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-16">
           <div className="flex flex-col items-start gap-6">
             <p className="text-sm font-semibold text-muted-foreground">
-              <span lang="ja" className="font-jp font-medium text-primary">
+              <span lang="ja" className="font-jp font-medium text-foreground dark:text-primary">
                 こつこつ
               </span>{' '}
               · little by little

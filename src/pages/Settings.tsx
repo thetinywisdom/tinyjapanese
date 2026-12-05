@@ -126,7 +126,7 @@ export default function Settings() {
               htmlFor={fileId}
               className={cn(
                 buttonVariants({ variant: 'secondary' }),
-                'peer-focus-visible:border-ring peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50',
+                'peer-focus-visible:border-ring peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring',
               )}
             >
               Restore from a file

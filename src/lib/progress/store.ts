@@ -69,12 +69,23 @@ export function loadProgress(storage: Storage | undefined = defaultStorage()): {
   if (parsed) return { progress: parsed, status: 'ok' }
 
   // Never wipe what we can't read: keep the raw text under a backup key.
+  return { progress: emptyProgress(), status: keepCopy(storage, text) ? 'corrupt' : 'corrupt-unkept' }
+}
+
+const CORRUPT_PREFIX = `${STORAGE_KEY}.corrupt-`
+
+/** Copies unreadable text aside once; true when a copy exists afterwards. */
+function keepCopy(storage: Storage, text: string): boolean {
   try {
-    storage.setItem(`${STORAGE_KEY}.corrupt-${Date.now()}`, text)
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i)
+      if (key?.startsWith(CORRUPT_PREFIX) && storage.getItem(key) === text) return true
+    }
+    storage.setItem(`${CORRUPT_PREFIX}${Date.now()}`, text)
+    return true
   } catch {
-    // Storage full: the original stays under STORAGE_KEY until the next save.
+    return false
   }
-  return { progress: emptyProgress(), status: 'corrupt' }
 }
 
 export function saveProgress(progress: Progress, storage: Storage | undefined = defaultStorage()): boolean {

@@ -5,6 +5,18 @@ import { useProgress } from '@/lib/progress/useProgress'
 /** Tells the learner when progress can't be saved or had to start fresh. */
 export function ProgressNotice() {
   const { saved, status } = useProgress()
+  if (status === 'corrupt-unkept') {
+    return (
+      <Alert role="status">
+        <TriangleAlert aria-hidden="true" />
+        <AlertTitle>Your saved progress couldn't be read</AlertTitle>
+        <AlertDescription>
+          There's no room on this device to keep a copy, so Tiny Japanese has left it as it is. You can keep learning, but
+          it won't be remembered after you close this tab.
+        </AlertDescription>
+      </Alert>
+    )
+  }
   if (!saved) {
     return (
       <Alert role="status">

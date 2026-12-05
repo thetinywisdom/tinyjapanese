@@ -30,3 +30,15 @@ test('refuses a damaged backup', () => {
   const text = JSON.stringify({ app: 'tinyjapanese', version: 1, progress: { ...progress, items: 'broken' } })
   expect(importBackup(text)).toEqual({ ok: false, reason: 'invalid' })
 })
+
+test('refuses a backup with broken items rather than restoring part of it', () => {
+  const items = { ...progress.items, 'kanji:月': { id: 'kanji:月', dueAt: 'soon' } }
+  const text = JSON.stringify({ app: 'tinyjapanese', version: 1, progress: { ...progress, items } })
+  expect(importBackup(text)).toEqual({ ok: false, reason: 'invalid' })
+})
+
+test('refuses a backup whose items are all broken', () => {
+  const items = { 'kanji:日': { id: 'kanji:日' } }
+  const text = JSON.stringify({ app: 'tinyjapanese', version: 1, progress: { ...progress, items } })
+  expect(importBackup(text)).toEqual({ ok: false, reason: 'invalid' })
+})

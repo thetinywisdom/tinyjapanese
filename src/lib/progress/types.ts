@@ -27,4 +27,8 @@ export interface Progress {
   updatedAt: number
 }
 
-export type LoadStatus = 'ok' | 'empty' | 'corrupt' | 'unavailable'
+/**
+ * 'corrupt': unreadable data was copied aside, so saving may replace it.
+ * 'corrupt-unkept': no room for a copy; the original must never be saved over.
+ */
+export type LoadStatus = 'ok' | 'empty' | 'corrupt' | 'corrupt-unkept' | 'unavailable'

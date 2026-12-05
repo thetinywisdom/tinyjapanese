@@ -58,7 +58,8 @@
     --destructive: #a13f12;
     --border: #d9d8d3;
     --input: #d9d8d3;
-    --ring: #eb692d;
+    /* Darker than --primary so focus rings reach 3:1 on the light background. */
+    --ring: #c2501a;
     --correct: #1d7247;
     --incorrect: #a13f12;
     --radius: 0.75rem;
@@ -89,7 +90,7 @@
 
 @layer base {
     * {
-        @apply border-border outline-ring/50;
+        @apply border-border outline-ring;
     }
     html {
         @apply font-sans antialiased;

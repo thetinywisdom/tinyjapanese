@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { globSync } from 'node:fs'
 
 const css = readFileSync(join(import.meta.dirname, '..', 'index.css'), 'utf8')
 
@@ -35,6 +36,13 @@ const PAIRS: [string, string][] = [
   ['incorrect', 'card'],
 ]
 
+// Focus rings and control borders are non-text: WCAG 1.4.11 asks for 3:1.
+const NON_TEXT: [string, string][] = [
+  ['ring', 'background'],
+  ['ring', 'card'],
+  ['muted-foreground', 'card'],
+]
+
 describe.each([
   ['light', ':root'],
   ['dark', '.dark'],
@@ -45,4 +53,21 @@ describe.each([
     expect(vars[bg], `--${bg}`).toBeDefined()
     expect(ratio(vars[fg], vars[bg])).toBeGreaterThanOrEqual(4.5)
   })
+  test.each(NON_TEXT)('%s on %s reaches 3:1', (fg, bg) => {
+    expect(ratio(vars[fg], vars[bg])).toBeGreaterThanOrEqual(3)
+  })
+})
+
+const src = join(import.meta.dirname, '..')
+const sources = globSync('**/*.{tsx,css}', { cwd: src }).filter((f) => !f.endsWith('.test.tsx'))
+
+test('focus rings are drawn at full strength, never faded', () => {
+  const faded = sources.filter((f) => /(ring|outline)-ring\/\d+/.test(readFileSync(join(src, f), 'utf8')))
+  expect(faded).toEqual([])
+})
+
+test('an unchecked radio button has a border strong enough to see', () => {
+  const radio = readFileSync(join(src, 'components/ui/radio-group.tsx'), 'utf8')
+  expect(radio).toMatch(/\bborder-muted-foreground\b/)
+  expect(radio).not.toMatch(/(^|[\s"])border-input\b/)
 })
