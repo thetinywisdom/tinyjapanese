@@ -52,12 +52,12 @@ export function practiceReducer(s: PracticeState, a: PracticeAction): PracticeSt
   const q = s.queue[s.pos]
   if (a.type === 'next') return s.phase.kind === 'ask' ? s : advance(s)
   if (a.type === 'pick') {
-    if (s.phase.kind !== 'ask' || (q.type !== 'meaning' && q.type !== 'kana-pick')) return s
+    if (s.phase.kind !== 'ask' || (q.type !== 'meaning' && q.type !== 'kana-pick' && q.type !== 'grammar-blank')) return s
     return a.choice === q.answer ? right(s, { picked: a.choice }) : miss(s, { kind: 'how', close: false, picked: a.choice })
   }
   // submit: Enter in the reading field
   if (s.phase.kind === 'right') return advance(s)
-  if (s.phase.kind !== 'ask' || q.type === 'meaning' || q.type === 'kana-pick') return s
+  if (s.phase.kind !== 'ask' || q.type === 'meaning' || q.type === 'kana-pick' || q.type === 'grammar-blank') return s
   const typed = toAnswerKana(a.text)
   if (!typed) return s
   const v = judgeReading(a.text, q)

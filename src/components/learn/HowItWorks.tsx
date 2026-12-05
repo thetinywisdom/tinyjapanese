@@ -7,6 +7,8 @@ import kanaCourse from '@/content/kana-course'
 import type { CourseKanji } from '@/content/types'
 import { wordId, type KanaPickQuestion, type KanaSoundQuestion, type Question } from '@/learn/questions'
 import { explain, type VerbFormQuestion } from '@/learn/verbs'
+import { grammarNow, type GrammarPattern } from '@/content/grammar'
+import { grammarId, splitFurigana } from '@/learn/grammar'
 import { Highlighted } from './Highlighted'
 import { readingSummary } from '@/learn/describe'
 import { Parts } from './KanjiFacts'
@@ -56,9 +58,50 @@ function VerbHow({ q, typed, close }: { q: VerbFormQuestion; typed?: string; clo
         </p>
       </div>
       <Separator />
-      <p className="text-[15px]">
-        {explain(q.verb, q.form)}
+      <p className="text-[15px]">{explain(q.verb, q.form)}</p>
+    </>
+  )
+}
+
+/** A missed grammar question: the right answer, the sentence with the pattern marked, and how the pattern works. */
+function GrammarHow({ pattern: p, picked, blank }: { pattern: GrammarPattern; picked?: string; blank: boolean }) {
+  const e = p.examples[blank ? p.blank.example : 0]
+  const [before, form, after] = splitFurigana(e.furigana, e.at, e.at + e.form.length)
+  return (
+    <>
+      <p className="text-xl">
+        You picked{' '}
+        <s className="text-muted-foreground" lang={blank ? 'ja' : undefined}>
+          {picked}
+        </s>
+        {blank ? ". It's " : '. It means '}
+        <u className="decoration-primary decoration-[3px] underline-offset-4" lang={blank ? 'ja' : undefined}>
+          {blank ? p.blank.answer : p.meaning}
+        </u>
+        .
       </p>
+      <div className="text-center">
+        <p lang="ja" className="font-jp text-[22px] leading-[2]">
+          <Pieces text={before} />
+          <span className="font-bold text-primary">
+            <Pieces text={form} />
+          </span>
+          <Pieces text={after} />
+        </p>
+        <p className="text-sm text-muted-foreground">{e.en}</p>
+      </div>
+      <Separator />
+      <div className="grid gap-1 text-[15px]">
+        <p>
+          <span lang="ja" className="font-jp font-bold">
+            {p.pattern}
+          </span>{' '}
+          · {p.meaning}
+        </p>
+        <p lang="ja" className="font-jp text-sm text-muted-foreground">
+          {p.attach}
+        </p>
+      </div>
     </>
   )
 }
@@ -146,16 +189,19 @@ export function HowItWorks({
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => button.current?.focus(), [])
 
-  if (q.type === 'kana-sound' || q.type === 'kana-pick' || q.type === 'verb-form')
+  const grammar = q.itemId.startsWith('grammar:') ? grammarNow()?.find((p) => grammarId(p.id) === q.itemId) : undefined
+  if (q.type === 'kana-sound' || q.type === 'kana-pick' || q.type === 'verb-form' || q.type === 'grammar-blank' || grammar)
     return (
       <div className="flex flex-1 animate-rise flex-col gap-3">
         <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
           <h2 className="text-base font-extrabold">Here's how it works</h2>
-          {q.type === 'verb-form' ? (
+          {grammar ? (
+            <GrammarHow pattern={grammar} picked={picked} blank={q.type === 'grammar-blank'} />
+          ) : q.type === 'verb-form' ? (
             <VerbHow q={q} typed={typed} close={close} />
-          ) : (
+          ) : q.type === 'kana-sound' || q.type === 'kana-pick' ? (
             <KanaHow q={q} typed={typed} picked={picked} close={close} />
-          )}
+          ) : null}
         </Card>
         <p className="text-center text-[13px] text-muted-foreground">This one comes back later in this practice.</p>
         <div className="mt-auto pt-2">

@@ -130,3 +130,12 @@ test('ready verb forms are named on the review card', async () => {
   renderWithProgress(<Home />)
   expect(await screen.findByText('Some verb forms are ready to review')).toBeInTheDocument()
 })
+
+test('a learner who reads kana also has grammar: the next three patterns, and how far through N5', async () => {
+  startAt('N5', [learnItem('grammar:n5-desu', Date.now())])
+  renderWithProgress(<Home />)
+  const card = await screen.findByRole('region', { name: 'Grammar' })
+  expect(within(card).getByText('〜ではありません, 〜でした, 〜だ')).toBeInTheDocument()
+  expect(within(card).getByRole('progressbar', { name: '1 of 94 N5 grammar patterns learned' })).toBeInTheDocument()
+  expect(within(card).getByRole('link', { name: 'Learn 3 patterns' })).toHaveAttribute('href', '/grammar')
+})

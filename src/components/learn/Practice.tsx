@@ -52,7 +52,7 @@ export function Practice({
       <Progress value={((pos + (phase.kind === 'right' ? 1 : 0)) / queue.length) * 100} aria-label="Practice progress" className="h-1" />
       {phase.kind === 'how' ? (
         <HowItWorks key={`how-${pos}`} question={q} typed={phase.typed} picked={phase.picked} close={phase.close} onContinue={next} />
-      ) : q.type === 'meaning' || q.type === 'kana-pick' ? (
+      ) : q.type === 'meaning' || q.type === 'kana-pick' || q.type === 'grammar-blank' ? (
         <MeaningQuestionView key={pos} question={q} phase={phase} onPick={(choice) => dispatch({ type: 'pick', choice })} onNext={next} />
       ) : (
         <ReadingQuestionView key={pos} question={q} phase={phase} onSubmit={(text) => dispatch({ type: 'submit', text })} />

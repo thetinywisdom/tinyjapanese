@@ -6,6 +6,8 @@ import type { LessonItem } from './lesson'
 export function describeItems(items: LessonItem[]): string {
   const form = items.find((i) => i.kind === 'form')
   if (form?.kind === 'form') return `the ${form.form.name}`
+  const grammar = items.filter((i) => i.kind === 'grammar').length
+  if (grammar) return `${grammar} grammar ${grammar === 1 ? 'pattern' : 'patterns'}`
   const kana = items.filter((i) => i.kind === 'kana')
   if (kana.length) return `${kana.length} ${kana[0].kana.script}`
   const k = items.filter((i) => i.kind === 'kanji').length
@@ -17,7 +19,15 @@ export function describeItems(items: LessonItem[]): string {
 }
 
 export const itemText = (i: LessonItem) =>
-  i.kind === 'kanji' ? i.kanji.char : i.kind === 'kana' ? i.kana.char : i.kind === 'form' ? i.form.ending : i.word.word
+  i.kind === 'kanji'
+    ? i.kanji.char
+    : i.kind === 'kana'
+      ? i.kana.char
+      : i.kind === 'form'
+        ? i.form.ending
+        : i.kind === 'grammar'
+          ? i.pattern.pattern
+          : i.word.word
 
 /** A one-line summary of a kanji's readings: "kun やすむ · on きゅう". */
 export function readingSummary(kanji: CourseKanji): string {

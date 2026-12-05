@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import type { GrammarBlankQuestion } from '@/learn/grammar'
 import type { KanaPickQuestion, MeaningQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import type { Phase } from './practice-state'
@@ -13,7 +14,7 @@ export function MeaningQuestionView({
   onPick,
   onNext,
 }: {
-  question: MeaningQuestion | KanaPickQuestion
+  question: MeaningQuestion | KanaPickQuestion | GrammarBlankQuestion
   phase: Phase
   onPick: (choice: string) => void
   onNext: () => void
@@ -28,11 +29,38 @@ export function MeaningQuestionView({
     if (right) next.current?.focus()
   }, [right])
   const kana = q.type === 'kana-pick'
+  const blank = q.type === 'grammar-blank'
+  const text = (f: GrammarBlankQuestion['before']) => f.map(([t]) => t).join('')
 
   return (
     <div className="flex flex-1 flex-col gap-3">
       <Card ref={card} tabIndex={-1} className="items-center gap-2 rounded-3xl px-5 py-5 text-center outline-none">
-        {kana ? (
+        {q.type === 'grammar-blank' ? (
+          <>
+            <p id={`${q.itemId}-prompt`} className="text-[13px] text-muted-foreground">
+              Fill the gap
+            </p>
+            <p id={`${q.itemId}-text`} className="sr-only">
+              {text(q.before)}, gap, {text(q.after)}. {q.en}
+            </p>
+            {/* The gap sits in the sentence; a right answer fills it. */}
+            <p aria-hidden="true" lang="ja" className="my-1 font-jp text-[24px] leading-[2]">
+              <Pieces text={q.before} />
+              <span
+                className={cn(
+                  'mx-1 inline-block min-w-16 border-b-2 px-1 text-center leading-[1.25]',
+                  right ? 'animate-rise-sm border-correct font-bold text-primary' : 'border-muted-foreground',
+                )}
+              >
+                {right ? q.answer : '\u00a0'}
+              </span>
+              <Pieces text={q.after} />
+            </p>
+            <p aria-hidden="true" className="text-[13px] text-muted-foreground">
+              {q.en}
+            </p>
+          </>
+        ) : kana ? (
           <>
             <p id={`${q.itemId}-prompt`} className="sr-only">
               Which one is {q.romaji}?
@@ -52,7 +80,10 @@ export function MeaningQuestionView({
             <p
               id={`${q.itemId}-text`}
               lang="ja"
-              className={cn('my-2 font-jp leading-none', [...q.prompt].length > 2 ? 'text-[56px]' : 'text-[96px]')}
+              className={cn(
+                'my-2 font-jp leading-none',
+                [...q.prompt].length > 5 ? 'text-[36px] leading-tight' : [...q.prompt].length > 2 ? 'text-[56px]' : 'text-[96px]',
+              )}
             >
               {q.furigana ? <Pieces text={q.furigana} /> : q.prompt}
             </p>
@@ -61,7 +92,7 @@ export function MeaningQuestionView({
       </Card>
       <ul
         aria-labelledby={kana ? `${q.itemId}-prompt` : `${q.itemId}-prompt ${q.itemId}-text`}
-        className={cn('grid gap-2', kana && 'grid-cols-2')}
+        className={cn('grid gap-2', (kana || blank) && 'grid-cols-2')}
       >
         {q.choices.map((c) => {
           const chosen = right && c === phase.picked
@@ -72,15 +103,16 @@ export function MeaningQuestionView({
                 variant="outline"
                 disabled={right}
                 onClick={() => onPick(c)}
-                lang={kana ? 'ja' : undefined}
+                lang={kana || blank ? 'ja' : undefined}
                 className={cn(
                   'h-auto min-h-12 w-full justify-start rounded-2xl bg-card px-4 py-2 text-left text-[15px] font-semibold whitespace-normal',
                   kana && 'relative h-20 justify-center font-jp text-[36px] font-normal',
+                  blank && 'relative min-h-14 justify-center text-center font-jp text-[18px] font-normal',
                   chosen && 'border-2 border-correct disabled:opacity-100',
                 )}
               >
                 {c}
-                {chosen && <CheckBadge className={kana ? 'absolute end-2 top-2 size-6' : 'ms-auto size-6'} />}
+                {chosen && <CheckBadge className={kana || blank ? 'absolute end-2 top-2 size-6' : 'ms-auto size-6'} />}
               </Button>
             </li>
           )

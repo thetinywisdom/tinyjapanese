@@ -1,15 +1,53 @@
 const CREDITS = [
-  { name: 'JMdict', href: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project', by: 'Electronic Dictionary Research and Development Group', use: 'Word meanings and readings', licence: 'by-sa-4' },
-  { name: 'KANJIDIC2', href: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', by: 'EDRDG', use: 'Kanji meanings, readings, grades, JLPT levels', licence: 'by-sa-4' },
+  {
+    name: 'JMdict',
+    href: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project',
+    by: 'Electronic Dictionary Research and Development Group',
+    use: 'Word meanings and readings',
+    licence: 'by-sa-4',
+  },
+  {
+    name: 'KANJIDIC2',
+    href: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project',
+    by: 'EDRDG',
+    use: 'Kanji meanings, readings, grades, JLPT levels',
+    licence: 'by-sa-4',
+  },
   { name: 'KRADFILE', href: 'https://www.edrdg.org/krad/kradinf.html', by: 'EDRDG', use: 'Kanji parts', licence: 'by-sa-4' },
-  { name: 'Tanaka Corpus', href: 'https://www.edrdg.org/wiki/index.php/Tanaka_Corpus', by: 'EDRDG', use: 'Example sentences', licence: 'by-sa-4' },
+  {
+    name: 'Tanaka Corpus',
+    href: 'https://www.edrdg.org/wiki/index.php/Tanaka_Corpus',
+    by: 'EDRDG',
+    use: 'Example sentences',
+    licence: 'by-sa-4',
+  },
+  {
+    name: 'Tatoeba',
+    href: 'https://tatoeba.org/',
+    by: 'Tatoeba contributors',
+    use: 'Grammar example sentences and their translations',
+    licence: 'by-2-fr',
+  },
   { name: 'KanjiVG', href: 'https://kanjivg.tagaini.net/', by: 'Ulrich Apel', use: 'Stroke order', licence: 'by-sa-3' },
-  { name: 'Zen Maru Gothic', href: 'https://fonts.google.com/specimen/Zen+Maru+Gothic', by: 'Yoshimichi Ohira', use: 'Japanese typeface', licence: 'ofl' },
-  { name: 'Nunito', href: 'https://fonts.google.com/specimen/Nunito', by: 'Vernon Adams and others', use: 'Latin typeface', licence: 'ofl' },
+  {
+    name: 'Zen Maru Gothic',
+    href: 'https://fonts.google.com/specimen/Zen+Maru+Gothic',
+    by: 'Yoshimichi Ohira',
+    use: 'Japanese typeface',
+    licence: 'ofl',
+  },
+  {
+    name: 'Nunito',
+    href: 'https://fonts.google.com/specimen/Nunito',
+    by: 'Vernon Adams and others',
+    use: 'Latin typeface',
+    licence: 'ofl',
+  },
 ] as const
 
 const LICENCES = {
   'by-sa-4': { name: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/' },
+  'by-2-fr': { name: 'CC BY 2.0 FR', href: 'https://creativecommons.org/licenses/by/2.0/fr/' },
   'by-sa-3': { name: 'CC BY-SA 3.0', href: 'https://creativecommons.org/licenses/by-sa/3.0/' },
   ofl: { name: 'SIL OFL 1.1', href: 'https://openfontlicense.org/' },
 }

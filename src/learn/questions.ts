@@ -3,6 +3,7 @@ import { toHiragana } from '@/content/kana'
 import kanaCourse from '@/content/kana-course'
 import type { CourseKanji, Furigana, Highlight, Kana, Word } from '@/content/types'
 import { shuffle, type Rng } from './random'
+import type { GrammarBlankQuestion } from './grammar'
 import type { VerbFormQuestion } from './verbs'
 
 export interface ReadingQuestion {
@@ -58,7 +59,7 @@ export interface KanaPickQuestion {
   answer: string
 }
 
-export type Question = ReadingQuestion | WordReadingQuestion | MeaningQuestion | KanaSoundQuestion | KanaPickQuestion | VerbFormQuestion
+export type Question = ReadingQuestion | WordReadingQuestion | MeaningQuestion | KanaSoundQuestion | KanaPickQuestion | VerbFormQuestion | GrammarBlankQuestion
 
 /** The questions answered by typing. */
 export type TypedQuestion = ReadingQuestion | WordReadingQuestion | KanaSoundQuestion | VerbFormQuestion

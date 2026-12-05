@@ -24,7 +24,7 @@ test('a whole lesson: teach, practise, then the learner chooses', async () => {
   await throughCards(user)
   for (const q of lessonQuestions(nextLesson(course, emptyProgress()), course, seeded(1))) {
     if (q.type === 'meaning') await user.click(screen.getByRole('button', { name: q.answer }))
-    else if (q.type !== 'kana-pick') await user.type(screen.getByRole('textbox'), toRomaji(q.accepted[0]) + '{Enter}')
+    else if (q.type !== 'kana-pick' && q.type !== 'grammar-blank') await user.type(screen.getByRole('textbox'), toRomaji(q.accepted[0]) + '{Enter}')
     await user.click(screen.getByRole('button', { name: 'Next' }))
   }
   expect(screen.getByText('You learned 5 kanji')).toBeInTheDocument()

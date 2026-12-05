@@ -36,7 +36,9 @@ const cardName = (it: LessonItem) =>
       ? `${it.kana.char}, ${it.kana.romaji}`
       : it.kind === 'form'
         ? `the ${it.form.name}`
-        : `${it.word.word}, ${it.word.meaning}`
+        : it.kind === 'grammar'
+          ? `${it.pattern.pattern}, ${it.pattern.meaning}`
+          : `${it.word.word}, ${it.word.meaning}`
 
 /**
  * A lesson: a teach card per item, then a practice of all of them. Items are
@@ -191,7 +193,7 @@ function LessonPage({ seed }: { seed?: number }) {
   return (
     <main className={`${wide} justify-center`}>
       <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
-        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned {describeItems(items)}
         </h1>
         <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />

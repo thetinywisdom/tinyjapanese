@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
+import { grammarCounts, nextGrammar } from '@/learn/grammar'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardTitle } from '@/components/ui/card'
@@ -79,12 +80,16 @@ function HomePage() {
     round.some((i) => i.id.startsWith('kanji:')) && 'kanji',
     round.some((i) => i.id.startsWith('word:')) && 'words',
     round.some((i) => i.id.startsWith('form:')) && 'verb forms',
+    round.some((i) => i.id.startsWith('grammar:')) && 'grammar patterns',
   ].filter(Boolean)
   const level = currentLevel(course, progress)
   const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress, level)
   const choosing = start === null && Object.keys(progress.items).length === 0
   const onKana = start === 'kana' && kanaLearned < kanaTotal
   const form = nextForm(progress)
+  const grammarNext = nextGrammar(progress)
+  const grammarLevel = grammarNext[0]?.level ?? 'N4'
+  const grammarCount = grammarCounts(progress, grammarLevel)
 
   if (choosing)
     return (
@@ -129,27 +134,49 @@ function HomePage() {
       ) : (
         <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji learned`} />
       )}
-      {/* A second path, once kana can be read: verb forms, one a lesson. */}
+      {/* Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson. */}
       {!onKana && (
-        <HomeCard title="Verb forms">
-          {form ? (
-            <CardDescription className="-mt-2">
-              Next: the {form.name} (
-              <span lang="ja" className="font-jp">
-                〜{form.ending}
-              </span>
-              )
-            </CardDescription>
-          ) : (
-            <CardDescription className="-mt-2">You've learned every verb form.</CardDescription>
-          )}
-          <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="verb forms learned" />
-          {form && (
-            <Button asChild variant="secondary" className={`${bigButton} mt-1`}>
-              <Link to="/verbs">Learn it</Link>
-            </Button>
-          )}
-        </HomeCard>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <HomeCard title="Verb forms">
+            {form ? (
+              <CardDescription className="-mt-2">
+                Next: the {form.name} (
+                <span lang="ja" className="font-jp">
+                  〜{form.ending}
+                </span>
+                )
+              </CardDescription>
+            ) : (
+              <CardDescription className="-mt-2">You've learned every verb form.</CardDescription>
+            )}
+            <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="verb forms learned" />
+            {form && (
+              <Button asChild variant="secondary" className={`${bigButton} mt-auto`}>
+                <Link to="/verbs">Learn it</Link>
+              </Button>
+            )}
+          </HomeCard>
+          <HomeCard title="Grammar">
+            {grammarNext.length ? (
+              <CardDescription className="-mt-2">
+                Next:{' '}
+                <span lang="ja" className="font-jp">
+                  {grammarNext.map((p) => p.pattern).join(', ')}
+                </span>
+              </CardDescription>
+            ) : (
+              <CardDescription className="-mt-2">You've learned every N5 and N4 grammar pattern.</CardDescription>
+            )}
+            <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar patterns learned`} />
+            {grammarNext.length > 0 && (
+              <Button asChild variant="secondary" className={`${bigButton} mt-auto`}>
+                <Link to="/grammar">
+                  Learn {grammarNext.length} {grammarNext.length === 1 ? 'pattern' : 'patterns'}
+                </Link>
+              </Button>
+            )}
+          </HomeCard>
+        </div>
       )}
       {start !== 'kana' && kanaLearned < kanaTotal && (
         <p className="mt-4 text-center text-[13px] text-muted-foreground">

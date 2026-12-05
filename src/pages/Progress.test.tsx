@@ -72,3 +72,11 @@ test('verb forms have their own tiles, after the kanji levels', async () => {
   expect(within(forms).getByRole('img', { name: 'te-form, て, not started' })).toBeInTheDocument()
   expect(screen.getByRole('progressbar', { name: '1 of 16 verb forms learned' })).toBeInTheDocument()
 })
+
+test('grammar shows how far through each level, after verb forms', async () => {
+  seedProgress([learnItem('grammar:n5-desu', Date.now())])
+  renderWithProgress(<ProgressPage />, '/progress')
+  const section = await screen.findByRole('region', { name: 'Grammar' })
+  expect(within(section).getByRole('progressbar', { name: '1 of 94 N5 grammar patterns learned' })).toBeInTheDocument()
+  expect(within(section).getByRole('progressbar', { name: '0 of 121 N4 grammar patterns learned' })).toBeInTheDocument()
+})

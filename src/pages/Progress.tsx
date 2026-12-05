@@ -7,6 +7,8 @@ import { JLPT_LEVELS } from '@/content/types'
 import { counts } from '@/learn/counts'
 import { kanaId, kanjiId } from '@/learn/questions'
 import { FORMS, formId, formsLearned } from '@/learn/verbs'
+import { GRAMMAR_LEVELS } from '@/content/grammar'
+import { grammarCounts } from '@/learn/grammar'
 import { FILL_LEVELS, fillLevel, itemState } from '@/learn/schedule'
 import type { Progress as ProgressDoc } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
@@ -110,6 +112,19 @@ export default function Progress() {
               )
             })}
           </ul>
+        </section>
+      ) : null}
+      {start !== 'kana' || Object.keys(progress.items).some((id) => id.startsWith('grammar:')) ? (
+        <section aria-labelledby="progress-grammar" className="flex flex-col gap-4">
+          <h2 id="progress-grammar" className={section}>
+            Grammar
+          </h2>
+          <div className="grid gap-4">
+            {GRAMMAR_LEVELS.map((l) => {
+              const g = grammarCounts(progress, l)
+              return <ProgressMeter key={l} done={g.learned} total={g.total} text={`${l} grammar patterns learned`} />
+            })}
+          </div>
         </section>
       ) : null}
       <ul aria-label="What the tiles mean" className="grid gap-3 text-sm sm:grid-cols-3">

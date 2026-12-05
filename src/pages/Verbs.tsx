@@ -111,7 +111,7 @@ export default function Verbs({ seed }: { seed?: number }) {
   return (
     <main className={`${wide} justify-center`}>
       <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
-        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned the {form.name}
         </h1>
         <div className="my-1 animate-pop">

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useGrammar } from '@/content/grammar'
 import { needsAllLevels, useAllLevels } from '@/content/levels'
 import { useProgress } from '@/lib/progress/useProgress'
 
@@ -11,6 +12,9 @@ export function LevelGate({ children, always = false }: { children: ReactNode; a
   const { progress } = useProgress()
   const needed = always || needsAllLevels(progress)
   const ready = useAllLevels(needed)
-  if (needed && !ready) return null
+  // Grammar loads on demand too: a learner with patterns to review waits for it.
+  const needsGrammar = Object.keys(progress.items).some((id) => id.startsWith('grammar:'))
+  const grammar = useGrammar(needsGrammar)
+  if ((needed && !ready) || (needsGrammar && !grammar)) return null
   return children
 }

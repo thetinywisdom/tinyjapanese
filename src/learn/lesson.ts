@@ -6,16 +6,24 @@ import { kanaId, kanaQuestions, kanjiId, meaningQuestion, readingQuestions, word
 import { shuffle, type Rng } from './random'
 import { FORMS, formId, formQuestion, type VerbForm } from './verbs'
 import { VERBS } from '@/content/verbs'
+import { grammarNow, type GrammarPattern } from '@/content/grammar'
+import { blankQuestion, grammarId, grammarMeaning, grammarQuestions } from './grammar'
 
 export type LessonItem =
   | { kind: 'kanji'; id: string; kanji: CourseKanji }
   | { kind: 'word'; id: string; word: Word }
   | { kind: 'kana'; id: string; kana: Kana }
   | { kind: 'form'; id: string; form: VerbForm }
+  | { kind: 'grammar'; id: string; pattern: GrammarPattern }
 
 const meaningPool = (course: Course) => [...course.kanji.map((k) => k.meaning), ...course.words.map((w) => w.meaning)]
 
 export function courseItem(course: Course, id: string): LessonItem | null {
+  if (id.startsWith('grammar:')) {
+    // Grammar loads on demand: until it has, a learned pattern can't be reviewed yet.
+    const pattern = grammarNow()?.find((p) => grammarId(p.id) === id)
+    return pattern ? { kind: 'grammar', id, pattern } : null
+  }
   if (id.startsWith('form:')) {
     const form = FORMS.find((f) => formId(f.key) === id)
     return form ? { kind: 'form', id, form } : null
@@ -73,7 +81,9 @@ export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): 
           ? kanaQuestions(item.kana, rng)
           : item.kind === 'form'
             ? item.form.practice(rng)
-            : wordQuestions(item.word, meaningPool(course), rng),
+            : item.kind === 'grammar'
+              ? grammarQuestions(item.pattern, grammarNow() ?? [item.pattern], rng)
+              : wordQuestions(item.word, meaningPool(course), rng),
     ),
     rng,
   )
@@ -84,6 +94,10 @@ export function reviewQuestions(item: LessonItem, progress: ItemProgress, course
   if (item.kind === 'word') return wordQuestions(item.word, meaningPool(course), rng)
   if (item.kind === 'kana') return [kanaQuestions(item.kana, rng)[0]]
   // A verb form on any practice verb: knowing the form means making it for verbs not seen before.
+  if (item.kind === 'grammar') {
+    const all = grammarNow() ?? [item.pattern]
+    return [(progress.reviews ?? 0) % 2 === 0 ? blankQuestion(item.pattern, rng) : grammarMeaning(item.pattern, all, rng)]
+  }
   if (item.kind === 'form') return [formQuestion(item.form.key, VERBS[Math.floor(rng() * VERBS.length)])]
   const readings = readingQuestions(item.kanji)
   const reading = readings[(progress.reviews ?? 0) % readings.length]

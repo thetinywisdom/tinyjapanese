@@ -1,0 +1,47 @@
+import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { loadGrammar } from '@/content/grammar'
+import course from '@/content/course'
+import { grammarId } from '@/learn/grammar'
+import { courseItem, lessonQuestions } from '@/learn/lesson'
+import { seeded } from '@/learn/random'
+import { DAY, learnItem } from '@/learn/schedule'
+import { renderWithProgress, seedProgress, storedItems } from '@/test/progress'
+import Grammar from './Grammar'
+import Review from './Review'
+
+beforeEach(() => localStorage.clear())
+
+test('a grammar lesson teaches three patterns, each with examples, then practises and saves them', async () => {
+  const user = userEvent.setup()
+  await loadGrammar()
+  renderWithProgress(<Grammar seed={2} />, '/grammar')
+  expect(await screen.findByRole('heading', { level: 1, name: 'Learn grammar' })).toBeInTheDocument()
+  const card = screen.getByRole('article', { name: '〜です' })
+  expect(within(card).getByText('is, am, are (polite)')).toBeInTheDocument()
+  expect(within(card).getByText('noun / adjective + です')).toBeInTheDocument()
+  expect(within(card).getAllByRole('listitem')).toHaveLength(3)
+  expect(within(card).getByText('I am a student.')).toBeInTheDocument()
+  // Each example links to its sentence on Tatoeba, where it comes from.
+  expect(within(card).getByRole('link', { name: 'Example 1 on Tatoeba' })).toHaveAttribute(
+    'href',
+    'https://tatoeba.org/en/sentences/show/157843',
+  )
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  await user.click(screen.getByRole('button', { name: 'Practise these 3' }))
+  const items = ['n5-desu', 'n5-dewa-arimasen', 'n5-deshita'].map((id) => courseItem(course, grammarId(id))!)
+  for (const q of lessonQuestions(items, course, seeded(2))) {
+    await user.click(screen.getByRole('button', { name: q.type === 'grammar-blank' || q.type === 'meaning' ? q.answer : '' }))
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+  }
+  expect(await screen.findByRole('heading', { level: 1, name: 'You learned 3 grammar patterns' })).toBeInTheDocument()
+  expect(screen.getByRole('progressbar', { name: '3 of 94 N5 grammar patterns learned' })).toBeInTheDocument()
+  expect(Object.keys(storedItems()).sort()).toEqual(['grammar:n5-deshita', 'grammar:n5-desu', 'grammar:n5-dewa-arimasen'])
+})
+
+test('a learned pattern comes back in review once grammar has loaded', async () => {
+  seedProgress([{ ...learnItem('grammar:n5-desu', Date.now() - 40 * DAY), reviews: 0 }])
+  renderWithProgress(<Review seed={1} />, '/review')
+  expect(await screen.findByText('Fill the gap')).toBeInTheDocument()
+})
