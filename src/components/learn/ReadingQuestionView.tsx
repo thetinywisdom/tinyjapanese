@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input'
 import type { ReadingQuestion, WordReadingQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import { Highlighted } from './Highlighted'
+import { RightMark } from './RightMark'
 import type { Phase } from './practice-state'
 
 /** Romaji becomes kana as it is typed; an unfinished syllable ("ch", a lone "n") waits. */
@@ -77,20 +78,17 @@ export function ReadingQuestionView({
         }}
         onChange={(e) => setValue(composing.current ? e.target.value : asKana(e.target.value))}
         className={cn(
-          'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 font-jp text-[22px]',
+          'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 font-jp text-[22px] transition-[border-color,box-shadow] duration-150',
           right && 'border-correct',
         )}
       />
-      <p role="status" className="min-h-5 text-center text-sm empty:min-h-0">
+      <p role="status" className="flex min-h-5 flex-col items-center gap-1.5 text-center text-sm empty:min-h-0">
         {note}
-        {right && <span className="inline-block animate-rise-sm font-bold text-correct">Right</span>}
+        {right && <RightMark streak={phase.streak} />}
         {saidDifferently && (
-          <>
-            {' '}
-            <span lang="ja" className="font-jp">
-              In {q.word} it's said {q.highlight.sound}.
-            </span>
-          </>
+          <span lang="ja" className="animate-rise-sm font-jp text-muted-foreground [animation-delay:140ms]">
+            In {q.word} it's said {q.highlight.sound}.
+          </span>
         )}
       </p>
       {!right && (

@@ -119,14 +119,31 @@
 @keyframes tj-rise {
     from { opacity: 0; translate: 0 var(--rise, 8px); }
 }
-@keyframes tj-slide {
-    from { opacity: 0; translate: 16px 0; }
-}
 @keyframes tj-pop {
     from { opacity: 0; scale: 0.9; }
 }
+@keyframes tj-check-pop {
+    from { opacity: 0; scale: 0.5; }
+}
+@keyframes tj-check-draw {
+    from { stroke-dashoffset: 1; }
+}
+@keyframes tj-ring {
+    from { opacity: 0.35; scale: 1; }
+    to { opacity: 0; scale: 2.2; }
+}
 @keyframes tj-fade {
     from { opacity: 0; }
+}
+@keyframes tj-fade-out {
+    to { opacity: 0; }
+}
+/* Teach cards: the top card is tossed off to the left with a tilt; the next rises from where it peeked out. */
+@keyframes tj-deck-out {
+    to { opacity: 0; translate: -70% 3%; rotate: -8deg; }
+}
+@keyframes tj-deck-in {
+    from { translate: 0 8px; scale: 0.95 1; }
 }
 @keyframes tj-bar {
     from { transform: var(--bar-from); }
@@ -140,9 +157,23 @@
     --rise: 4px;
     animation: tj-rise 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
-/* The next teach card comes in from the side you're moving toward. */
-@utility animate-slide {
-    animation: tj-slide 220ms cubic-bezier(0.23, 1, 0.32, 1) both;
+@utility animate-deck-out {
+    animation: tj-deck-out 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@utility animate-deck-in {
+    animation: tj-deck-in 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* A right answer. The check lands with a bounce (small things need more to read as alive),
+   its tick draws as the pop peaks, and the ring bursts off it once on impact. */
+@utility animate-check-pop {
+    animation: tj-check-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@utility animate-check-draw {
+    stroke-dasharray: 1;
+    animation: tj-check-draw 200ms cubic-bezier(0.23, 1, 0.32, 1) 100ms both;
+}
+@utility animate-ring {
+    animation: tj-ring 400ms cubic-bezier(0.23, 1, 0.32, 1) 80ms both;
 }
 /* A learned kanji at the end of a lesson: a small, happy pop. */
 @utility animate-pop {
@@ -165,10 +196,26 @@
     /* Asked for less motion: entrances become a short fade, with no movement. */
     .animate-rise,
     .animate-rise-sm,
-    .animate-slide,
-    .animate-pop {
+    .animate-pop,
+    .animate-check-pop {
         animation-name: tj-fade !important;
         animation-duration: 200ms !important;
+    }
+    /* The old teach card fades away where it is; the next one doesn't move. */
+    .animate-deck-out {
+        animation-name: tj-fade-out !important;
+        animation-duration: 150ms !important;
+    }
+    .animate-deck-in {
+        animation: none !important;
+    }
+    /* The tick is simply there, and the ring doesn't burst. */
+    .animate-check-draw {
+        animation: none !important;
+    }
+    .animate-ring {
+        animation: none !important;
+        opacity: 0;
     }
     /* The bar just shows its new value. */
     .animate-bar {

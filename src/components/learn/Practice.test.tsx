@@ -76,3 +76,29 @@ test('the whole word typed is right, with a note on how the part is said', async
   expect(screen.getByText('Right')).toBeInTheDocument()
   expect(screen.getByText("In 五時 it's said ご.")).toBeInTheDocument()
 })
+
+test('a right answer fills the progress bar straight away, before Next', async () => {
+  const { user } = setup()
+  const bar = () => screen.getByRole('progressbar', { name: 'Practice progress' })
+  expect(bar()).toHaveAttribute('aria-valuenow', '0')
+  await user.type(input(), 'nichi{Enter}')
+  expect(Number(bar().getAttribute('aria-valuenow'))).toBeCloseTo(100 / 3)
+})
+
+test('three right in a row says so; a miss starts the count again', async () => {
+  const { user } = setup()
+  await user.type(input(), 'nichi{Enter}')
+  expect(screen.queryByText(/in a row/)).not.toBeInTheDocument()
+  await user.type(input(), '{Enter}hi{Enter}')
+  expect(screen.queryByText(/in a row/)).not.toBeInTheDocument()
+  await user.type(input(), '{Enter}bi{Enter}')
+  expect(screen.getByText('3 in a row')).toBeInTheDocument()
+})
+
+test('a miss resets the run', async () => {
+  const { user } = setup()
+  await user.type(input(), 'nichi{Enter}{Enter}hi{Enter}{Enter}mizu{Enter}')
+  await user.click(screen.getByRole('button', { name: 'Continue' }))
+  await user.type(input(), 'nichi{Enter}')
+  expect(screen.queryByText(/in a row/)).not.toBeInTheDocument()
+})

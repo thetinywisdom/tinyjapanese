@@ -3,7 +3,7 @@ import type { Question } from '@/learn/questions'
 
 export type Phase =
   | { kind: 'ask'; note?: string }
-  | { kind: 'right'; typed?: string; picked?: string }
+  | { kind: 'right'; typed?: string; picked?: string; /** Right answers in a row, this one included. */ streak: number }
   | { kind: 'how'; close: boolean; typed?: string; picked?: string }
 
 export interface PracticeState {
@@ -11,21 +11,28 @@ export interface PracticeState {
   pos: number
   phase: Phase
   missed: string[]
+  /** Right answers in a row; a miss starts it again. */
+  streak: number
   done: boolean
 }
 
 export type PracticeAction = { type: 'submit'; text: string } | { type: 'pick'; choice: string } | { type: 'next' }
 
-export const startPractice = (questions: Question[]): PracticeState => ({ queue: questions, pos: 0, phase: { kind: 'ask' }, missed: [], done: questions.length === 0 })
+export const startPractice = (questions: Question[]): PracticeState => ({ queue: questions, pos: 0, phase: { kind: 'ask' }, missed: [], streak: 0, done: questions.length === 0 })
 
 function advance(s: PracticeState): PracticeState {
   if (s.pos + 1 >= s.queue.length) return { ...s, done: true }
   return { ...s, pos: s.pos + 1, phase: { kind: 'ask' } }
 }
 
+function right(s: PracticeState, answer: { typed?: string; picked?: string }): PracticeState {
+  const streak = s.streak + 1
+  return { ...s, streak, phase: { kind: 'right', ...answer, streak } }
+}
+
 function miss(s: PracticeState, phase: Phase): PracticeState {
   const q = s.queue[s.pos]
-  return { ...s, phase, queue: [...s.queue, q], missed: s.missed.includes(q.itemId) ? s.missed : [...s.missed, q.itemId] }
+  return { ...s, phase, streak: 0, queue: [...s.queue, q], missed: s.missed.includes(q.itemId) ? s.missed : [...s.missed, q.itemId] }
 }
 
 /**
@@ -39,7 +46,7 @@ export function practiceReducer(s: PracticeState, a: PracticeAction): PracticeSt
   if (a.type === 'next') return s.phase.kind === 'ask' ? s : advance(s)
   if (a.type === 'pick') {
     if (s.phase.kind !== 'ask' || q.type !== 'meaning') return s
-    return a.choice === q.answer ? { ...s, phase: { kind: 'right', picked: a.choice } } : miss(s, { kind: 'how', close: false, picked: a.choice })
+    return a.choice === q.answer ? right(s, { picked: a.choice }) : miss(s, { kind: 'how', close: false, picked: a.choice })
   }
   // submit: Enter in the reading field
   if (s.phase.kind === 'right') return advance(s)
@@ -47,7 +54,7 @@ export function practiceReducer(s: PracticeState, a: PracticeAction): PracticeSt
   const typed = toAnswerKana(a.text)
   if (!typed) return s
   const v = judgeReading(a.text, q)
-  if (v.kind === 'right') return { ...s, phase: { kind: 'right', typed } }
+  if (v.kind === 'right') return right(s, { typed })
   if (v.kind === 'other-reading' && q.type === 'reading')
     return { ...s, phase: { kind: 'ask', note: `That's a reading of ${q.kanji} too. In this word it's ${v.expected}.` } }
   return miss(s, { kind: 'how', close: v.kind === 'close', typed })

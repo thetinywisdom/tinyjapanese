@@ -1,9 +1,11 @@
+import { Check } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import type { MeaningQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import type { Phase } from './practice-state'
+import { RightMark } from './RightMark'
 
 export function MeaningQuestionView({
   question: q,
@@ -51,14 +53,14 @@ export function MeaningQuestionView({
                 )}
               >
                 {c}
-                {chosen && <span className="ms-auto animate-rise-sm ps-3 text-[13px] font-bold text-correct">Right</span>}
+                {chosen && <Check aria-hidden="true" strokeWidth={3} className="ms-auto size-5 shrink-0 text-correct" />}
               </Button>
             </li>
           )
         })}
       </ul>
-      <p role="status" className="sr-only">
-        {right ? 'Right' : ''}
+      <p role="status" className="flex justify-center pt-1 empty:hidden">
+        {right && <RightMark streak={phase.streak} />}
       </p>
       {right && (
         <div className="mt-auto pt-2">

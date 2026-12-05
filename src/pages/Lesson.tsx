@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
+import { Deck } from '@/components/learn/Deck'
 import { ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { TeachCard } from '@/components/learn/TeachCard'
@@ -56,7 +57,6 @@ export default function Lesson({ seed }: { seed?: number }) {
   }
 
   if (step.kind === 'teach') {
-    const item = items[step.index]
     const last = step.index === items.length - 1
     return (
       <main className={wide}>
@@ -67,9 +67,14 @@ export default function Lesson({ seed }: { seed?: number }) {
           </span>
         </div>
         <Progress value={((step.index + 1) / items.length) * 100} aria-label="Lesson progress" className="h-1" />
-        <div key={step.index} className="animate-slide">
-          {item.kind === 'kanji' ? <TeachCard kanji={item.kanji} /> : <WordCard word={item.word} />}
-        </div>
+        <Deck
+          index={step.index}
+          total={items.length}
+          render={(i) => {
+            const it = items[i]
+            return it.kind === 'kanji' ? <TeachCard kanji={it.kanji} /> : <WordCard word={it.word} />
+          }}
+        />
         <div className="mt-auto pt-2">
           <Button
             className={bigButton}
