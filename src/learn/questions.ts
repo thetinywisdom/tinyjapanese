@@ -1,0 +1,94 @@
+import { soundVariants } from '@/content/check'
+import { toHiragana } from '@/content/kana'
+import type { CourseKanji, Highlight, Word } from '@/content/types'
+import { shuffle, type Rng } from './random'
+
+export interface ReadingQuestion {
+  type: 'reading'
+  itemId: string
+  kanji: string
+  word: string
+  wordReading: string
+  wordMeaning: string
+  highlight: Highlight
+  /** Answers that are right: the sound in the word, the stored reading, and for a lone kanji all its readings. */
+  accepted: string[]
+  /** The kanji's other readings: typing one gets a gentle note, not a miss. */
+  others: string[]
+}
+
+export interface WordReadingQuestion {
+  type: 'word-reading'
+  itemId: string
+  word: string
+  accepted: string[]
+  meaning: string
+}
+
+export interface MeaningQuestion {
+  type: 'meaning'
+  itemId: string
+  prompt: string
+  choices: string[]
+  answer: string
+}
+
+export type Question = ReadingQuestion | WordReadingQuestion | MeaningQuestion
+
+export const kanjiId = (char: string) => `kanji:${char}`
+export const wordId = (id: string) => `word:${id}`
+
+export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
+  const all = k.readings.map((r) => toHiragana(r.kana))
+  return k.readings.flatMap((r, i) => {
+    const h = k.highlights[i]
+    if (!r.example || !h) return []
+    const kana = toHiragana(r.kana)
+    const accepted = new Set([h.sound, kana])
+    if (r.example.word === k.char) for (const a of all) accepted.add(a)
+    const others = new Set(all.filter((a) => a !== kana).flatMap((a) => soundVariants(a)))
+    for (const a of accepted) others.delete(a)
+    return [
+      {
+        type: 'reading' as const,
+        itemId: kanjiId(k.char),
+        kanji: k.char,
+        word: r.example.word,
+        wordReading: r.example.reading,
+        wordMeaning: r.example.meaning ?? '',
+        highlight: h,
+        accepted: [...accepted],
+        others: [...others],
+      },
+    ]
+  })
+}
+
+const meaningWords = (m: string) =>
+  m
+    .toLowerCase()
+    .split(/[;,]/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+
+/** The right meaning plus three others, never two that share a word. */
+export function meaningQuestion(itemId: string, prompt: string, answer: string, pool: string[], rng: Rng): MeaningQuestion {
+  const used = new Set(meaningWords(answer))
+  const picked: string[] = []
+  for (const m of shuffle([...new Set(pool)], rng)) {
+    if (picked.length === 3) break
+    const ws = meaningWords(m)
+    if (m === answer || ws.some((w) => used.has(w))) continue
+    picked.push(m)
+    for (const w of ws) used.add(w)
+  }
+  return { type: 'meaning', itemId, prompt, choices: shuffle([answer, ...picked], rng), answer }
+}
+
+export function wordQuestions(w: Word, pool: string[], rng: Rng): Question[] {
+  const id = wordId(w.id)
+  return [
+    { type: 'word-reading', itemId: id, word: w.word, accepted: [toHiragana(w.reading)], meaning: w.meaning },
+    meaningQuestion(id, w.word, w.meaning, pool, rng),
+  ]
+}
