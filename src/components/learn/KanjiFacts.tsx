@@ -45,12 +45,12 @@ function KunOn() {
     <Sheet>
       <SheetTrigger asChild>
         <Button
-          variant="secondary"
+          variant="ghost"
           size="icon-sm"
           aria-label="What are kun and on?"
-          className="relative rounded-full text-primary after:absolute after:-inset-1.5"
+          className="relative rounded-full text-muted-foreground after:absolute after:-inset-1.5 hover:bg-transparent hover:text-foreground"
         >
-          <Info className="size-[18px]" strokeWidth={2.25} aria-hidden="true" />
+          <Info className="size-[18px]" strokeWidth={2} aria-hidden="true" />
         </Button>
       </SheetTrigger>
       <SheetContent side="bottom" showCloseButton={false} className="gap-3 px-6 pt-6 pb-7 text-[15px] leading-relaxed">
