@@ -67,10 +67,10 @@ export default function Placement({ seed }: { seed?: number }) {
     return (
       <main className={column}>
         <Card className="gap-3 rounded-3xl px-5 py-5 text-center">
-          <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+          <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
             Start with {startName(start as Stage)}
           </h1>
-          <p className="text-[15px]">{summary(results)}</p>
+          <p className="animate-rise text-[15px] [animation-delay:60ms]">{summary(results)}</p>
           {passedAll && (
             <p className="text-sm text-muted-foreground">You know a lot already. Lessons skip anything you've learned as you go.</p>
           )}

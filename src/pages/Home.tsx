@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
-import { ItemRow } from '@/components/learn/ItemRow'
+import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardTitle } from '@/components/ui/card'
@@ -11,6 +11,7 @@ import { courseItem, nextLesson } from '@/learn/lesson'
 import { pickRound } from '@/learn/schedule'
 import type { StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
+import { cn } from '@/lib/utils'
 
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
 
@@ -32,16 +33,27 @@ function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
   return (
     <HomeCard title="Where would you like to start?">
       <div className="grid gap-2">
-        <Button variant="outline" className={option} onClick={() => onPick('kana')}>
+        {/* The first visit only: the choices arrive one after another, never holding up a tap. */}
+        <Button
+          variant="outline"
+          className={cn(option, 'animate-rise')}
+          style={{ animationDelay: `${entranceDelay(1)}ms` }}
+          onClick={() => onPick('kana')}
+        >
           <span className="text-[15px] font-bold">From the very beginning</span>
           <span className="text-sm font-normal text-muted-foreground">Learn hiragana and katakana first</span>
         </Button>
-        <Button variant="outline" className={option} onClick={() => onPick('N5')}>
+        <Button
+          variant="outline"
+          className={cn(option, 'animate-rise')}
+          style={{ animationDelay: `${entranceDelay(2)}ms` }}
+          onClick={() => onPick('N5')}
+        >
           <span className="text-[15px] font-bold">I can read kana</span>
           <span className="text-sm font-normal text-muted-foreground">Start with the first kanji</span>
         </Button>
       </div>
-      <Button asChild variant="secondary" className={bigButton}>
+      <Button asChild variant="secondary" className={cn(bigButton, 'animate-rise')} style={{ animationDelay: `${entranceDelay(3)}ms` }}>
         <Link to="/placement">Not sure? Take a short test</Link>
       </Button>
     </HomeCard>
