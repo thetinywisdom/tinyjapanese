@@ -148,9 +148,9 @@
 @utility animate-pop {
     animation: tj-pop 300ms cubic-bezier(0.34, 1.36, 0.64, 1) both;
 }
-/* The N5 bar at the end of a lesson, after the kanji have popped in. */
+/* The N5 bar at the end of a lesson, starting as the last kanji lands. */
 @utility animate-bar {
-    animation: tj-bar 600ms cubic-bezier(0.23, 1, 0.32, 1) 600ms both;
+    animation: tj-bar 400ms cubic-bezier(0.23, 1, 0.32, 1) 420ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -169,5 +169,9 @@
     .animate-pop {
         animation-name: tj-fade !important;
         animation-duration: 200ms !important;
+    }
+    /* The bar just shows its new value. */
+    .animate-bar {
+        animation: none !important;
     }
 }

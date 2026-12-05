@@ -84,3 +84,8 @@ test('colour blends mix in oklab: an oklch blend of near-greys loses its hue and
   const oklch = sources.filter((f) => /color-mix\(in[_ ]oklch/.test(readFileSync(join(src, f), 'utf8')))
   expect(oklch).toEqual([])
 })
+
+test('with reduced motion, the end-of-lesson bar shows its new value at once instead of waiting and jumping', () => {
+  const reduce = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
+  expect(reduce).toMatch(/\.animate-bar\s*\{\s*animation:\s*none\s*!important/)
+})

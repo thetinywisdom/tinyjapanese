@@ -2,14 +2,29 @@ import { itemText } from '@/learn/describe'
 import type { LessonItem } from '@/learn/lesson'
 import { cn } from '@/lib/utils'
 
-/** The items of a lesson as a row of tiles. `entrance` brings them in one after another. */
-export function ItemRow({ items, className, entrance }: { items: LessonItem[]; className?: string; entrance?: 'pop' | 'rise' }) {
+/** When the nth tile starts its entrance: 60ms after the first, each gap a little shorter than the last. */
+export function entranceDelay(n: number): number {
+  return Math.round((60 * (1 - 0.82 ** n)) / (1 - 0.82))
+}
+
+/** The items of a lesson as a row of tiles. `entrance` brings them in one after another, `delay` ms after it shows. */
+export function ItemRow({
+  items,
+  className,
+  entrance,
+  delay = 0,
+}: {
+  items: LessonItem[]
+  className?: string
+  entrance?: 'pop' | 'rise'
+  delay?: number
+}) {
   return (
     <ul lang="ja" className={cn('flex flex-wrap gap-1.5 font-jp', className)}>
       {items.map((i, n) => (
         <li
           key={i.id}
-          style={entrance && { animationDelay: `${(entrance === 'pop' ? 60 : 40) * n + (entrance === 'rise' ? 100 : 0)}ms` }}
+          style={entrance && { animationDelay: `${delay + entranceDelay(n)}ms` }}
           className={cn(
             entrance === 'pop' && 'animate-pop',
             entrance === 'rise' && 'animate-rise',

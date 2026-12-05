@@ -91,8 +91,9 @@ export default function Lesson({ seed }: { seed?: number }) {
           <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
             Time to practise
           </h1>
-          <ItemRow items={items} entrance="rise" className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
-          <p className="max-w-[34ch] text-sm text-muted-foreground">
+          <ItemRow items={items} entrance="rise" delay={60} className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+          {/* After the tiles, so the screen builds top to bottom. */}
+          <p className="max-w-[34ch] animate-rise text-sm text-muted-foreground [animation-delay:300ms]">
             Type each reading and pick each meaning. If you miss one, it comes back later in this practice.
           </p>
         </Card>
