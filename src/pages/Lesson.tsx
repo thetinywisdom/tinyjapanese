@@ -16,7 +16,7 @@ import { describeItems } from '@/learn/describe'
 import { lessonQuestions, nextLesson, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
-import { learnItem } from '@/learn/schedule'
+import { learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
@@ -138,7 +138,7 @@ export default function Lesson({ seed }: { seed?: number }) {
           questions={step.questions}
           onFinish={() => {
             const now = Date.now()
-            update((p) => ({ ...p, items: { ...p.items, ...Object.fromEntries(items.map((i) => [i.id, learnItem(i.id, now)])) } }))
+            update((p) => ({ ...p, items: learnAll(p.items, items.map((i) => i.id), now) }))
             setStep({ kind: 'done' })
           }}
         />

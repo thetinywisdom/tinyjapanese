@@ -187,7 +187,16 @@ const n5 = kanji
 const courseKanji: CourseKanji[] = n5.map((k) => ({ ...k, highlights: k.readings.map((r) => highlightFor(k, r)) }))
 
 const n5Chars = new Set(n5.map((k) => k.char))
-const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[;,]/).map((x) => x.trim()).filter(Boolean))
+/** The words of a meaning as a learner reads them: "to leave" and "leave (a place)" are both "leave". */
+const meaningWords = (m: string) =>
+  new Set(
+    m
+      .toLowerCase()
+      .replace(/\([^)]*\)/g, '')
+      .split(/[;,]/)
+      .map((x) => x.trim().replace(/^to /, ''))
+      .filter(Boolean),
+  )
 const shareWord = (a: string, b: string) => {
   const wa = meaningWords(a)
   return [...meaningWords(b)].some((x) => wa.has(x))
@@ -196,7 +205,10 @@ const covered: Record<string, string> = {}
 const taught: Word[] = []
 for (const w of words) {
   if (w.level !== 'N5' || w.kanji.length === 0 || !w.kanji.every((c) => n5Chars.has(c))) continue
-  const alone = n5.find((k) => k.char === w.word && shareWord(k.meaning, w.meaning))
+  // A lone kanji word is learned with its kanji only when the card teaches its reading (話 はなし is not).
+  const alone = n5.find(
+    (k) => k.char === w.word && shareWord(k.meaning, w.meaning) && k.readings.some((r) => toHiragana(r.kana) === toHiragana(w.reading)),
+  )
   const onCard = n5.find((k) => k.readings.some((r) => r.example?.word === w.word))
   const by = alone ?? onCard
   if (by) covered[w.id] = by.char

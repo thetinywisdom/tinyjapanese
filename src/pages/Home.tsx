@@ -29,7 +29,9 @@ export default function Home() {
   const { progress } = useProgress()
   const [now] = useState(() => Date.now())
   const upcoming = nextLesson(course, progress)
-  const ready = pickRound(Object.values(progress.items).filter((i) => courseItem(course, i.id)), now).length > 0
+  const round = pickRound(Object.values(progress.items).filter((i) => courseItem(course, i.id)), now)
+  const ready = round.length > 0
+  const readyKinds = [round.some((i) => i.id.startsWith('kanji:')) && 'kanji', round.some((i) => i.id.startsWith('word:')) && 'words'].filter(Boolean)
   const { kanjiLearned, kanjiTotal } = counts(course, progress)
 
   return (
@@ -52,7 +54,7 @@ export default function Home() {
         <HomeCard title="Review">
           {ready ? (
             <>
-              <CardDescription className="-mt-2">Some kanji are ready to review</CardDescription>
+              <CardDescription className="-mt-2">Some {readyKinds.join(' and ')} are ready to review</CardDescription>
               <Button asChild variant="secondary" className={`${bigButton} mt-auto`}>
                 <Link to="/review">Start a round</Link>
               </Button>

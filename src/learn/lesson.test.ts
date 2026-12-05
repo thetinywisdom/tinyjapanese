@@ -21,7 +21,12 @@ test('a word whose kanji are all learned comes first, kanji fill the rest', () =
   expect(items).toHaveLength(5)
   expect(items[0]).toMatchObject({ kind: 'word', id: expect.stringMatching(/^word:/) })
   expect(items[0].kind === 'word' && items[0].word.word).toBe('一人')
-  expect(items.slice(1).map((i) => (i.kind === 'kanji' ? i.kanji.char : '?')).join('')).toBe('二三四五')
+  expect(
+    items
+      .slice(1)
+      .map((i) => (i.kind === 'kanji' ? i.kanji.char : '?'))
+      .join(''),
+  ).toBe('二三四五')
 })
 
 test('nothing left gives an empty lesson', () => {
@@ -37,11 +42,11 @@ test('a lesson asks every reading and the meaning of each kanji', () => {
   expect(qs.filter((q) => q.type === 'meaning')).toHaveLength(1)
 })
 
-test('reviews ask the meaning and a different reading each time', () => {
+test('reviews ask the meaning and a different reading each time, even at the top of the ladder', () => {
   const day = course.kanji.find((k) => k.char === '日')!
   const item = { kind: 'kanji' as const, id: 'kanji:日', kanji: day }
-  const asked = [0, 1, 2].map((streak) => {
-    const qs = reviewQuestions(item, { ...learnItem('kanji:日', t0), streak }, course, seeded(1))
+  const asked = [0, 1, 2].map((reviews) => {
+    const qs = reviewQuestions(item, { ...learnItem('kanji:日', t0), streak: 6, reviews }, course, seeded(1))
     expect(qs.map((q) => q.type).sort()).toEqual(['meaning', 'reading'])
     const r = qs.find((q) => q.type === 'reading')
     return r?.type === 'reading' ? r.word + r.highlight.start : ''

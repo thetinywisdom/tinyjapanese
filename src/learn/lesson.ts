@@ -48,6 +48,6 @@ export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): 
 export function reviewQuestions(item: LessonItem, progress: ItemProgress, course: Course, rng: Rng): Question[] {
   if (item.kind === 'word') return wordQuestions(item.word, meaningPool(course), rng)
   const readings = readingQuestions(item.kanji)
-  const reading = readings[(progress.streak + progress.lapses) % readings.length]
+  const reading = readings[(progress.reviews ?? 0) % readings.length]
   return shuffle([reading, meaningOf(item, course, rng)], rng)
 }

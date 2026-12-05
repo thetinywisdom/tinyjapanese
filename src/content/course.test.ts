@@ -11,7 +11,12 @@ test('teaches the 79 N5 kanji once each, numbers first', () => {
   expect(course.kanji).toHaveLength(79)
   expect(course.kanji.every((x) => x.level === 'N5')).toBe(true)
   expect(new Set(course.kanji.map((x) => x.char)).size).toBe(79)
-  expect(course.kanji.slice(0, 13).map((x) => x.char).join('')).toBe('一二三四五六七八九十百千万')
+  expect(
+    course.kanji
+      .slice(0, 13)
+      .map((x) => x.char)
+      .join(''),
+  ).toBe('一二三四五六七八九十百千万')
 })
 
 test('every reading has an example word with a meaning and a highlight', () => {
@@ -31,9 +36,9 @@ test('highlights the part of the word each reading covers, as it is said there',
   expect(hl('出', 'しゅつ')?.sound).toBe('しゅっ')
 })
 
-test('95 N5 words: 23 taught on their own, 72 learned with a kanji', () => {
-  expect(course.words).toHaveLength(23)
-  expect(Object.keys(course.covered)).toHaveLength(72)
+test('95 N5 words: 24 taught on their own, 71 learned with a kanji', () => {
+  expect(course.words).toHaveLength(24)
+  expect(Object.keys(course.covered)).toHaveLength(71)
   const ids = new Set([...course.words.map((w) => w.id), ...Object.keys(course.covered)])
   expect(ids.size).toBe(95)
   const chars = new Set(course.kanji.map((x) => x.char))
@@ -61,3 +66,17 @@ import wordsData from './data/words.json'
 function wordId(word: string): string {
   return (wordsData as { id: string; word: string; level: string }[]).find((w) => w.word === word && w.level === 'N5')!.id
 }
+
+test('a lone kanji word counts as learned with its kanji only when the card teaches that reading', () => {
+  // 話 alone is はなし, which the 話 card doesn't teach (it teaches はなす and わ), so it is a word of its own.
+  expect(course.words.some((w) => w.word === '話' && w.reading === 'はなし')).toBe(true)
+  for (const [id, char] of Object.entries(course.covered)) {
+    const w = (wordsData as { id: string; word: string; reading: string }[]).find((x) => `word:${x.id}` === id || x.id === id)
+    if (!w || w.word !== char) continue
+    const k = course.kanji.find((x) => x.char === char)!
+    expect(
+      k.readings.map((r) => r.kana),
+      `${w.word} ${w.reading}`,
+    ).toContain(w.reading)
+  }
+})

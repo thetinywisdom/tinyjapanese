@@ -17,7 +17,9 @@ function parseItem(id: string, raw: unknown): ItemProgress | null {
   const { learnedAt, dueAt, intervalDays, streak, lapses, lastReviewedAt } = raw
   if (![learnedAt, dueAt, intervalDays, streak, lapses].every(isNumber)) return null
   if (lastReviewedAt !== null && !isNumber(lastReviewedAt)) return null
-  return { id, learnedAt, dueAt, intervalDays, streak, lapses, lastReviewedAt } as ItemProgress
+  const item = { id, learnedAt, dueAt, intervalDays, streak, lapses, lastReviewedAt } as ItemProgress
+  if (isNumber(raw.reviews)) item.reviews = raw.reviews
+  return item
 }
 
 function parseSettings(raw: unknown): Settings {
@@ -59,6 +61,9 @@ export function loadProgress(storage: Storage | undefined = defaultStorage()): {
     return { progress: emptyProgress(), status: 'unavailable' }
   }
   if (text === null) return { progress: emptyProgress(), status: 'empty' }
+
+  // A newer version's data is fine, just not ours to read: leave it exactly as it is.
+  if (storedVersion(text) > 1) return { progress: emptyProgress(), status: 'newer' }
 
   let parsed: Progress | null = null
   try {

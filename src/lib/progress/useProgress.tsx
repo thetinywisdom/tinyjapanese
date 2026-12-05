@@ -17,7 +17,7 @@ export function ProgressProvider({ storage, children }: { storage?: Storage; chi
   const [initial] = useState(() => (storage ? loadProgress(storage) : loadProgress()))
   const [progress, setProgress] = useState(initial.progress)
   // Unreadable data with no copy kept stays untouched: changes live in this tab only.
-  const canSave = initial.status !== 'unavailable' && initial.status !== 'corrupt-unkept'
+  const canSave = initial.status !== 'unavailable' && initial.status !== 'corrupt-unkept' && initial.status !== 'newer'
   const [saved, setSaved] = useState(canSave)
 
   const update = useCallback(

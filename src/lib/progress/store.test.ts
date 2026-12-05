@@ -52,12 +52,12 @@ test('damaged progress is kept aside and the app starts fresh', () => {
   expect(storage.getItem(backups[0])).toBe('not json at all')
 })
 
-test('progress from a future version is kept aside, not wiped', () => {
+test('progress from a newer version is left as it is and reported as newer', () => {
   const storage = new MemoryStorage()
   const raw = JSON.stringify({ version: 2, items: {}, settings: {}, updatedAt: 1 })
   storage.setItem(STORAGE_KEY, raw)
-  expect(loadProgress(storage).status).toBe('corrupt')
-  expect([...storage.data.values()]).toContain(raw)
+  expect(loadProgress(storage).status).toBe('newer')
+  expect([...storage.data.entries()]).toEqual([[STORAGE_KEY, raw]])
 })
 
 test('one broken item is dropped and the rest are kept', () => {

@@ -49,7 +49,20 @@ export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
     if (!r.example || !h) return []
     const kana = toHiragana(r.kana)
     const accepted = new Set([h.sound, kana])
-    if (r.example.word === k.char) for (const a of all) accepted.add(a)
+    // A kanji on its own takes each reading that stands on its own: not one that needs kana after
+    // it (上 alone is never あがる), nor a voiced form heard only inside a word (日 alone is never び).
+    if (r.example.word === k.char)
+      k.readings.forEach((other, j) => {
+        const a = toHiragana(other.kana)
+        const span = k.highlights[j]
+        const needsKana =
+          span !== null &&
+          span !== undefined &&
+          span.end - span.start > 1 &&
+          [...(other.example?.word ?? '')].length === span.end - span.start
+        const voiced = all.some((b) => b !== a && soundVariants(b).includes(a))
+        if (!needsKana && !voiced) accepted.add(a)
+      })
     const others = new Set(all.filter((a) => a !== kana).flatMap((a) => soundVariants(a)))
     for (const a of accepted) others.delete(a)
     return [

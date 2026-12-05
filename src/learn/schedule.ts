@@ -11,6 +11,11 @@ export function learnItem(id: string, now: number): ItemProgress {
   return { id, learnedAt: now, dueAt: now + LADDER[0] * DAY, intervalDays: LADDER[0], streak: 0, lapses: 0, lastReviewedAt: null }
 }
 
+/** Learns each of `ids` now. One already learned keeps its progress, so a lesson never resets it. */
+export function learnAll(items: Record<string, ItemProgress>, ids: string[], now: number): Record<string, ItemProgress> {
+  return { ...Object.fromEntries(ids.map((id) => [id, learnItem(id, now)])), ...items }
+}
+
 /** Predicted chance of remembering now: 90% exactly one gap after the last time it was seen, lower after. */
 export function recall(item: ItemProgress, now: number): number {
   const elapsedDays = Math.max(0, now - (item.lastReviewedAt ?? item.learnedAt)) / DAY
@@ -24,7 +29,15 @@ export function isReady(item: ItemProgress, now: number): boolean {
 export function reviewItem(item: ItemProgress, firstTryRight: boolean, now: number): ItemProgress {
   const streak = firstTryRight ? Math.min(item.streak + 1, LADDER.length - 1) : Math.max(item.streak - 2, 0)
   const intervalDays = LADDER[streak]
-  return { ...item, streak, intervalDays, lapses: item.lapses + (firstTryRight ? 0 : 1), dueAt: now + intervalDays * DAY, lastReviewedAt: now }
+  return {
+    ...item,
+    streak,
+    intervalDays,
+    lapses: item.lapses + (firstTryRight ? 0 : 1),
+    dueAt: now + intervalDays * DAY,
+    lastReviewedAt: now,
+    reviews: (item.reviews ?? 0) + 1,
+  }
 }
 
 /** The ready items most at risk of being forgotten, at most `size` of them. A long break never makes this longer. */

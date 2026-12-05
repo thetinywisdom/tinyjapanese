@@ -24,7 +24,7 @@ test('another reading of the same kanji is not wrong', () => {
 })
 
 test('a near miss is close, a different reading is wrong', () => {
-  expect(judgeReading('nitchi', nichi)).toEqual({ kind: 'close', expected: 'にち' })
+  expect(judgeReading('nicchi', nichi)).toEqual({ kind: 'close', expected: 'にち' })
   expect(judgeReading('getsu', nichi)).toEqual({ kind: 'wrong', expected: 'にち' })
   expect(judgeReading('', nichi).kind).toBe('wrong')
 })
@@ -37,8 +37,17 @@ test('the sound in the word and the stored reading are both right', () => {
   expect(judgeReading('shuxtu', shutsu)).toEqual({ kind: 'right', sound: 'しゅっ' })
 })
 
-test('a kanji on its own accepts any of its readings', () => {
+test('a kanji on its own accepts any of its readings that stand on their own', () => {
   expect(judgeReading('juu', q('十', 'とお')).kind).toBe('right')
+})
+
+test('a kanji on its own does not accept a reading that needs kana after it, nor a voiced form', () => {
+  // 上 alone is うえ or じょう, never あがる (that's 上がる).
+  expect(judgeReading('agaru', q('上', 'うえ')).kind).toBe('other-reading')
+  expect(judgeReading('jou', q('上', 'うえ')).kind).toBe('right')
+  // 日 alone is ひ or にち; び is only how ひ is said inside a word.
+  expect(judgeReading('bi', q('日', 'ひ')).kind).toBe('other-reading')
+  expect(judgeReading('nichi', q('日', 'ひ')).kind).toBe('right')
 })
 
 test('a trailing n becomes ん', () => {
@@ -66,4 +75,12 @@ test('full-width letters, spaces and a trailing full stop from a phone keyboard 
   expect(toAnswerKana('nichi.')).toBe('にち')
   expect(toAnswerKana('にち。')).toBe('にち')
   expect(toAnswerKana('ＮＩＣＨＩ ')).toBe('にち')
+})
+
+test('"Close!" is only for a missed or extra long vowel or small っ', () => {
+  expect(judgeReading('jo', q('上', 'じょう')).kind).toBe('close')
+  expect(judgeReading('joou', q('上', 'じょう')).kind).toBe('close')
+  // One kana off in any other way is just wrong: に for にち, ご for ごじ.
+  expect(judgeReading('ni', nichi).kind).toBe('wrong')
+  expect(judgeReading('michi', nichi).kind).toBe('wrong')
 })

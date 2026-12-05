@@ -21,16 +21,19 @@ export function toAnswerKana(typed: string): string {
   return toHiragana(toKana(plain))
 }
 
-function distance(a: string, b: string): number {
-  const x = [...a]
-  const y = [...b]
-  let prev = Array.from({ length: y.length + 1 }, (_, j) => j)
-  for (let i = 1; i <= x.length; i++) {
-    const row = [i]
-    for (let j = 1; j <= y.length; j++) row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1))
-    prev = row
+/** Kana whose only job is to lengthen a sound: a long vowel, or the small っ before a doubled one. */
+const LENGTHENERS = new Set(['あ', 'い', 'う', 'え', 'お', 'ー', 'っ'])
+
+/** True when two answers differ only by one long vowel or small っ, added, dropped or swapped for つ. */
+function lengthOnly(a: string, b: string): boolean {
+  const [x, y] = [[...a], [...b]]
+  if (Math.abs(x.length - y.length) === 1) {
+    const [short, long] = x.length < y.length ? [x, y] : [y, x]
+    return long.some((c, i) => LENGTHENERS.has(c) && [...long.slice(0, i), ...long.slice(i + 1)].join('') === short.join(''))
   }
-  return prev[y.length]
+  if (x.length !== y.length) return false
+  const diff = x.flatMap((c, i) => (c === y[i] ? [] : [[c, y[i]].sort().join('')]))
+  return diff.length === 1 && diff[0] === 'っつ'
 }
 
 export function judgeReading(typed: string, q: ReadingQuestion | WordReadingQuestion): Verdict {
@@ -40,6 +43,6 @@ export function judgeReading(typed: string, q: ReadingQuestion | WordReadingQues
   // Typing the whole word (ごじ for the 五 in 五時) shows the part was read right too.
   if (a && q.type === 'reading' && a === toHiragana(q.wordReading)) return { kind: 'right', sound: expected }
   if (a && q.type === 'reading' && q.others.includes(a)) return { kind: 'other-reading', expected }
-  if (a && [...expected].length >= 2 && distance(a, expected) === 1) return { kind: 'close', expected }
+  if (a && lengthOnly(a, expected)) return { kind: 'close', expected }
   return { kind: 'wrong', expected }
 }

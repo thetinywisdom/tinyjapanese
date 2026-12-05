@@ -36,3 +36,14 @@ test('with everything learned there is no lesson to start', () => {
   expect(screen.getByText("You've learned every N5 kanji and word. N4 is coming.")).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Start lesson' })).not.toBeInTheDocument()
 })
+
+test('the review card says what is ready: kanji, words, or both', () => {
+  const word = course.words[0]
+  seedProgress([learnItem(wordId(word.id), Date.now() - 2 * DAY)])
+  const first = renderWithProgress(<Home />)
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByText('Some words are ready to review')).toBeInTheDocument()
+  first.unmount()
+  seedProgress([learnItem(wordId(word.id), Date.now() - 2 * DAY), learnItem(kanjiId('一'), Date.now() - 2 * DAY)])
+  renderWithProgress(<Home />)
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByText('Some kanji and words are ready to review')).toBeInTheDocument()
+})
