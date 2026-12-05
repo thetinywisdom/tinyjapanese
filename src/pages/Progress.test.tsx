@@ -21,7 +21,7 @@ test('learned out of total, and every kanji with its state', () => {
   const c = counts(course, p)
   renderWithProgress(<ProgressPage />, '/progress')
   expect(screen.getByText('23 of 79 N5 kanji learned')).toBeInTheDocument()
-  expect(screen.getByText(`${c.wordsKnown} of 95 words you can read`)).toBeInTheDocument()
+  expect(screen.getByText(`${c.wordsKnown} of 95 N5 words you can read`)).toBeInTheDocument()
   const grid = screen.getByRole('list', { name: 'N5 kanji' })
   expect(within(grid).getAllByRole('img')).toHaveLength(79)
   expect(within(grid).getByRole('img', { name: '日, well known' })).toBeInTheDocument()

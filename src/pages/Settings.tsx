@@ -27,6 +27,8 @@ import { cn } from '@/lib/utils'
 const STARTS: { value: StartLevel; label: string; hint: string }[] = [
   { value: 'kana', label: 'Kana', hint: 'Hiragana and katakana, then the first kanji' },
   { value: 'N5', label: 'N5 kanji', hint: 'For learners who can read kana' },
+  { value: 'N4', label: 'N4 kanji', hint: 'Skips N5: its kanji count as known' },
+  { value: 'N3', label: 'N3 kanji', hint: 'Skips N5 and N4' },
 ]
 
 const THEMES: { value: ThemeChoice; label: string }[] = [

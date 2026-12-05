@@ -20,3 +20,6 @@ export const itemText = (i: LessonItem) => (i.kind === 'kanji' ? i.kanji.char : 
 export function readingSummary(kanji: CourseKanji): string {
   return kanji.readings.map((r) => `${r.kind} ${toHiragana(r.kana)}`).join(' · ')
 }
+
+/** Shown once every lesson is learned. */
+export const allLearnedText = "You've learned every kanji and word up to N3. N2 is coming."

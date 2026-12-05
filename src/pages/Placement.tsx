@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
@@ -12,7 +13,7 @@ import { cn } from '@/lib/utils'
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
 /** Kana first, then each kanji level the app teaches, in order. */
-const STAGES: Stage[] = ['kana', ...new Set(course.kanji.map((k) => k.level))]
+const stagesNow = (): Stage[] => ['kana', ...new Set(course.kanji.map((k) => k.level))]
 const stageName = (s: Stage) => (s === 'kana' ? 'Kana' : `${s} kanji`)
 const startName = (s: Stage) => (s === 'kana' ? 'kana' : `${s} kanji`)
 
@@ -28,12 +29,12 @@ function summary(results: { stage: Stage; right: number }[]) {
  * A short test that suggests where to start: a few kana, then a few kanji of each level,
  * stopping at the first stage the learner doesn't pass. No marks, no right or wrong shown.
  */
-export default function Placement({ seed }: { seed?: number }) {
+function PlacementPage({ seed }: { seed?: number }) {
   const { progress, update } = useProgress()
   const navigate = useNavigate()
   const [stages] = useState(() => {
     const rng = seeded(seed ?? Date.now())
-    return STAGES.map((stage) => ({ stage, questions: placementStage(stage, course, rng) }))
+    return stagesNow().map((stage) => ({ stage, questions: placementStage(stage, course, rng) }))
   })
   const [started, setStarted] = useState(false)
   const [at, setAt] = useState({ stage: 0, question: 0 })
@@ -150,5 +151,13 @@ export default function Placement({ seed }: { seed?: number }) {
         Not sure
       </Button>
     </main>
+  )
+}
+
+export default function Placement({ seed }: { seed?: number }) {
+  return (
+    <LevelGate always>
+      <PlacementPage seed={seed} />
+    </LevelGate>
   )
 }

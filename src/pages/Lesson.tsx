@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, PencilLine } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
@@ -8,17 +8,19 @@ import { KanaCard } from '@/components/learn/KanaCard'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { TeachCard } from '@/components/learn/TeachCard'
 import { WordCard } from '@/components/learn/WordCard'
+import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import course from '@/content/course'
-import { counts } from '@/learn/counts'
-import { describeItems } from '@/learn/describe'
+import { counts, currentLevel } from '@/learn/counts'
+import { allLearnedText, describeItems, itemText } from '@/learn/describe'
 import { lessonQuestions, nextLesson, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
+import { reportUrl } from '@/lib/report'
 import { cn } from '@/lib/utils'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice'; questions: Question[] } | { kind: 'done' }
@@ -39,7 +41,7 @@ const cardName = (it: LessonItem) =>
  * saved as learned only when the practice ends, so leaving halfway keeps
  * nothing and the same lesson is offered next time.
  */
-export default function Lesson({ seed }: { seed?: number }) {
+function LessonPage({ seed }: { seed?: number }) {
   const { progress, update } = useProgress()
   const [items, setItems] = useState<LessonItem[]>(() => nextLesson(course, progress))
   const [step, setStep] = useState<Step>({ kind: 'teach', index: 0 })
@@ -57,7 +59,7 @@ export default function Lesson({ seed }: { seed?: number }) {
       <main className={wide}>
         <h1 className="sr-only">Lesson</h1>
         <Card className="rounded-3xl px-5 py-5 text-center">
-          <p className="text-base font-bold">You've learned every N5 kanji and word. N4 is coming.</p>
+          <p className="text-base font-bold">{allLearnedText}</p>
         </Card>
         <Button asChild variant="secondary" className={bigButton}>
           <Link to="/">Done</Link>
@@ -95,6 +97,17 @@ export default function Lesson({ seed }: { seed?: number }) {
             )
           }}
         />
+        <p className="-mt-1 text-center">
+          <a
+            href={reportUrl(itemText(items[step.index]), items[step.index].id)}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-11 items-center px-2 text-[13px] font-semibold text-muted-foreground underline-offset-4 hover:underline"
+          >
+            Report a mistake on this card
+            <span className="sr-only"> (opens GitHub in a new tab)</span>
+          </a>
+        </p>
         <div className="mt-auto flex gap-2.5 pt-2">
           <Button
             variant="secondary"
@@ -167,8 +180,12 @@ export default function Lesson({ seed }: { seed?: number }) {
   }
 
   const upcoming = nextLesson(course, progress)
-  const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress)
+  const lastKanji = [...items].reverse().find((i) => i.kind === 'kanji')
+  const level = lastKanji?.kind === 'kanji' ? lastKanji.kanji.level : currentLevel(course, progress)
+  const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress, level)
   const kana = items[0].kind === 'kana'
+  // Kanji and kana have strokes to practise; words are made of them.
+  const written = items.flatMap((i) => (i.kind === 'kanji' ? [i.kanji.char] : i.kind === 'kana' ? [i.kana.char] : []))
   return (
     <main className={`${wide} justify-center`}>
       <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
@@ -177,6 +194,14 @@ export default function Lesson({ seed }: { seed?: number }) {
         </h1>
         <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
         <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
+        {written.length > 0 && (
+          <Button asChild variant="outline" size="sm" className="mt-2 rounded-full">
+            <Link to={`/write?c=${encodeURIComponent(written.join(''))}`}>
+              <PencilLine aria-hidden="true" />
+              Practise writing them
+            </Link>
+          </Button>
+        )}
       </Card>
       <Card className="rounded-3xl px-5 py-5">
         {kana ? (
@@ -186,7 +211,7 @@ export default function Lesson({ seed }: { seed?: number }) {
             done={kanjiLearned}
             from={kanjiLearned - items.filter((i) => i.kind === 'kanji').length}
             total={kanjiTotal}
-            text="N5 kanji learned"
+            text={`${level} kanji learned`}
           />
         )}
       </Card>
@@ -208,5 +233,13 @@ export default function Lesson({ seed }: { seed?: number }) {
         </Button>
       </div>
     </main>
+  )
+}
+
+export default function Lesson({ seed }: { seed?: number }) {
+  return (
+    <LevelGate>
+      <LessonPage seed={seed} />
+    </LevelGate>
   )
 }

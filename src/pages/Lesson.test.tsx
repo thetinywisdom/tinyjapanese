@@ -35,6 +35,11 @@ test('a whole lesson: teach, practise, then the learner chooses', async () => {
   expect(fill.style.getPropertyValue('--bar-from')).toBe('translateX(-100%)')
   expect(screen.getByRole('button', { name: 'Learn 5 more' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Done for today' })).toHaveAttribute('href', '/')
+  // The kanji just learned can be practised by hand.
+  expect(screen.getByRole('link', { name: 'Practise writing them' })).toHaveAttribute(
+    'href',
+    `/write?c=${encodeURIComponent('一二三四五')}`,
+  )
   const items = Object.values(storedItems())
   expect(items).toHaveLength(5)
   expect(items.every((i) => i.intervalDays === 1)).toBe(true)
@@ -164,4 +169,13 @@ test('a teach card has furigana over its example sentence and example words', ()
   expect([...top.querySelectorAll('[data-sentence] rt')].map((r) => r.textContent)).toEqual(sentenceRt)
   const exampleRt = first.kanji.readings.flatMap((r) => r.example?.furigana ?? []).flatMap(([, r]) => (r ? [r] : []))
   expect([...top.querySelectorAll('dl rt')].map((r) => r.textContent)).toEqual(exampleRt)
+})
+
+test('each teach card has a way to report a mistake in it, naming the card', () => {
+  renderWithProgress(<Lesson seed={1} />, '/learn')
+  const link = screen.getByRole('link', { name: /Report a mistake/ })
+  const url = new URL(link.getAttribute('href')!)
+  expect(url.origin + url.pathname).toBe('https://github.com/thetinywisdom/tinyjapanese/issues/new')
+  expect(url.searchParams.get('title')).toBe('Mistake on the card for 一')
+  expect(url.searchParams.get('body')).toContain('kanji:一')
 })

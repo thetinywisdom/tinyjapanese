@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { entranceDelay } from '@/components/learn/ItemRow'
 import { ItemTile, TILE_STATES } from '@/components/learn/ItemTile'
 import { Practice } from '@/components/learn/Practice'
+import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import course from '@/content/course'
@@ -38,7 +39,7 @@ function makeRound(progress: Progress, seed: number): Round | null {
   return { items, before: picked, questions: items.flatMap((item, i) => reviewQuestions(item, picked[i], course, rng)) }
 }
 
-export default function Review({ seed }: { seed?: number }) {
+function ReviewPage({ seed }: { seed?: number }) {
   const { progress, update } = useProgress()
   const [base] = useState(() => seed ?? Date.now())
   const [count, setCount] = useState(0)
@@ -140,5 +141,13 @@ export default function Review({ seed }: { seed?: number }) {
         </Button>
       </div>
     </main>
+  )
+}
+
+export default function Review({ seed }: { seed?: number }) {
+  return (
+    <LevelGate>
+      <ReviewPage seed={seed} />
+    </LevelGate>
   )
 }

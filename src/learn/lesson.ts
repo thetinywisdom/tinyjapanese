@@ -1,5 +1,6 @@
 import kanaCourse, { kanaLessons } from '@/content/kana-course'
-import type { Course, CourseKanji, Kana, Word } from '@/content/types'
+import { courseLevelOfWord } from '@/content/levels'
+import { JLPT_LEVELS, type Course, type CourseKanji, type JlptLevel, type Kana, type Word } from '@/content/types'
 import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { kanaId, kanaQuestions, kanjiId, meaningQuestion, readingQuestions, wordId, wordQuestions, type Question } from './questions'
 import { shuffle, type Rng } from './random'
@@ -24,10 +25,16 @@ export function courseItem(course: Course, id: string): LessonItem | null {
   return word ? { kind: 'word', id, word } : null
 }
 
-/** The next items to teach. Starting from kana: the next row of the kana table until all are learned.
+/** The next items to teach, at most two of them words. Starting from kana: the next row of the kana table until all are learned.
  * Then words whose kanji are all learned first, then kanji in teaching order. */
 export function nextLesson(course: Course, progress: Progress, size = 5): LessonItem[] {
   const learned = (id: string) => id in progress.items
+  // Starting at a later level skips the earlier ones: their kanji count as known, nothing of them is taught.
+  const start = progress.settings.startLevel
+  const from = start && start !== 'kana' ? JLPT_LEVELS.indexOf(start) : 0
+  const skipped = (l: JlptLevel) => JLPT_LEVELS.indexOf(l) < from
+  const skippedKanji = new Set(course.kanji.filter((k) => skipped(k.level)).map((k) => k.char))
+  const known = (c: string) => skippedKanji.has(c) || learned(kanjiId(c))
   if (progress.settings.startLevel === 'kana') {
     const row = kanaLessons()
       .map((l) => l.filter((c) => !learned(kanaId(c))))
@@ -35,12 +42,14 @@ export function nextLesson(course: Course, progress: Progress, size = 5): Lesson
     if (row) return row.map((c) => ({ kind: 'kana', id: kanaId(c), kana: kanaCourse.find((k) => k.char === c)! }))
   }
   const words: LessonItem[] = course.words
-    .filter((w) => !learned(wordId(w.id)) && w.kanji.every((c) => learned(kanjiId(c))))
+    .filter((w) => !learned(wordId(w.id)) && !skipped(courseLevelOfWord(w)) && w.kanji.every(known))
     .map((word) => ({ kind: 'word', id: wordId(word.id), word }))
   const kanji: LessonItem[] = course.kanji
-    .filter((k) => !learned(kanjiId(k.char)))
+    .filter((k) => !known(k.char))
     .map((k) => ({ kind: 'kanji', id: kanjiId(k.char), kanji: k }))
-  return [...words, ...kanji].slice(0, size)
+  // At most two words a lesson, so new kanji keep coming when many words open up at once (a new level).
+  const first = [...words.slice(0, 2), ...kanji].slice(0, size)
+  return [...first, ...words.slice(2)].slice(0, size)
 }
 
 function meaningOf(item: Extract<LessonItem, { kind: 'kanji' | 'word' }>, course: Course, rng: Rng): Question {

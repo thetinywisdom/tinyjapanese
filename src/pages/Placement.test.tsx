@@ -11,7 +11,7 @@ beforeEach(() => localStorage.clear())
 
 async function begin(user: ReturnType<typeof userEvent.setup>) {
   renderWithProgress(<Placement seed={1} />, '/placement')
-  expect(screen.getByRole('heading', { level: 1, name: 'A short test' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { level: 1, name: 'A short test' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Start the test' }))
 }
 

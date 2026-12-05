@@ -7,6 +7,8 @@ import kanaCourse from '@/content/kana-course'
 import { emptyProgress, STORAGE_KEY } from '@/lib/progress/store'
 import type { ItemProgress, StartLevel } from '@/lib/progress/types'
 import { renderWithProgress, seedProgress } from '@/test/progress'
+import { loadAllLevels } from '@/content/levels'
+import { allLearnedText } from '@/learn/describe'
 import Home from './Home'
 
 beforeEach(() => localStorage.clear())
@@ -82,11 +84,12 @@ test('ready reviews are offered without a number', () => {
   expect(screen.getByText('1 of 79 N5 kanji learned')).toBeInTheDocument()
 })
 
-test('with everything learned there is no lesson to start', () => {
+test('with everything learned there is no lesson to start', async () => {
+  await loadAllLevels()
   const now = Date.now()
   seedProgress([...course.kanji.map((k) => learnItem(kanjiId(k.char), now)), ...course.words.map((w) => learnItem(wordId(w.id), now))])
   renderWithProgress(<Home />)
-  expect(screen.getByText("You've learned every N5 kanji and word. N4 is coming.")).toBeInTheDocument()
+  expect(await screen.findByText(allLearnedText)).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Start lesson' })).not.toBeInTheDocument()
 })
 

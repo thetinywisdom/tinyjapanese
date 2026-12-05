@@ -174,19 +174,25 @@ function highlightFor(k: Kanji, r: KanjiReading): Highlight | null {
 }
 
 const NUMBERS = [...'一二三四五六七八九十百千万']
-const known5 = new Set(kanji.map((k) => k.char))
-const kanjiParts = (k: Kanji) => k.parts.filter((p) => p.char !== k.char && known5.has(p.char)).length
-const n5 = kanji
-  .filter((k) => k.level === 'N5')
-  .sort((a, b) => {
-    const na = NUMBERS.indexOf(a.char)
-    const nb = NUMBERS.indexOf(b.char)
-    if (na >= 0 || nb >= 0) return (na < 0 ? 99 : na) - (nb < 0 ? 99 : nb)
-    return (a.grade ?? 99) - (b.grade ?? 99) || kanjiParts(a) - kanjiParts(b) || a.char.codePointAt(0)! - b.char.codePointAt(0)!
-  })
-const courseKanji: CourseKanji[] = n5.map((k) => ({ ...k, highlights: k.readings.map((r) => highlightFor(k, r)) }))
+/** The levels that have teaching material, each its own course. */
+const COURSE_LEVELS: JlptLevel[] = ['N5', 'N4', 'N3']
+const allKanji = new Set(kanji.map((k) => k.char))
 
-const n5Chars = new Set(n5.map((k) => k.char))
+/** A level's kanji in teaching order: simpler (lower grade) first, then those built from fewer other kanji. */
+function levelKanji(level: JlptLevel): Kanji[] {
+  const kanjiParts = (k: Kanji) => k.parts.filter((p) => p.char !== k.char && allKanji.has(p.char)).length
+  return kanji
+    .filter((k) => k.level === level)
+    .sort((a, b) => {
+      if (level === 'N5') {
+        const na = NUMBERS.indexOf(a.char)
+        const nb = NUMBERS.indexOf(b.char)
+        if (na >= 0 || nb >= 0) return (na < 0 ? 99 : na) - (nb < 0 ? 99 : nb)
+      }
+      return (a.grade ?? 99) - (b.grade ?? 99) || kanjiParts(a) - kanjiParts(b) || a.char.codePointAt(0)! - b.char.codePointAt(0)!
+    })
+}
+
 /** The words of a meaning as a learner reads them: "to leave" and "leave (a place)" are both "leave". */
 const meaningWords = (m: string) =>
   new Set(
@@ -201,19 +207,33 @@ const shareWord = (a: string, b: string) => {
   const wa = meaningWords(a)
   return [...meaningWords(b)].some((x) => wa.has(x))
 }
-const covered: Record<string, string> = {}
-const taught: Word[] = []
-for (const w of words) {
-  if (w.level !== 'N5' || w.kanji.length === 0 || !w.kanji.every((c) => n5Chars.has(c))) continue
-  // A lone kanji word is learned with its kanji only when the card teaches its reading (話 はなし is not).
-  const alone = n5.find(
-    (k) => k.char === w.word && shareWord(k.meaning, w.meaning) && k.readings.some((r) => toHiragana(r.kana) === toHiragana(w.reading)),
-  )
-  const onCard = n5.find((k) => k.readings.some((r) => r.example?.word === w.word))
-  const by = alone ?? onCard
-  if (by) covered[w.id] = by.char
-  else taught.push(w)
+/** The course a word belongs to: the later of its own level and its hardest kanji's. Null past N3 or with a kanji no course teaches. */
+function wordCourse(w: Word): JlptLevel | null {
+  if (w.kanji.length === 0) return null
+  const levels = w.kanji.map((c) => byChar.get(c)?.level)
+  if (levels.some((l) => !l || !COURSE_LEVELS.includes(l))) return null
+  const idx = Math.max(levelIndex(w.level), ...levels.map((l) => levelIndex(l!)))
+  return idx <= levelIndex('N3') ? JLPT_LEVELS[idx] : null
 }
+
+/** A level's words: covered by the kanji card that teaches them, or taught as their own items. */
+function levelWords(level: JlptLevel, levelK: Kanji[]) {
+  const covered: Record<string, string> = {}
+  const taught: Word[] = []
+  for (const w of words) {
+    if (wordCourse(w) !== level) continue
+    // A lone kanji word is learned with its kanji only when the card teaches its reading (話 はなし is not).
+    const alone = levelK.find(
+      (k) => k.char === w.word && shareWord(k.meaning, w.meaning) && k.readings.some((r) => toHiragana(r.kana) === toHiragana(w.reading)),
+    )
+    const onCard = levelK.find((k) => k.readings.some((r) => r.example?.word === w.word))
+    const by = alone ?? onCard
+    if (by) covered[w.id] = by.char
+    else taught.push(w)
+  }
+  return { covered, taught }
+}
+
 // ── Furigana ──────────────────────────────────────────────────────────────
 // Sentences are split into words by kuromoji (IPAdic), here at build time only.
 // N5 words and the course's example words override how it splits or reads them
@@ -222,53 +242,56 @@ for (const w of words) {
 const tokenizer = await new Promise<kuromoji.Tokenizer<kuromoji.IpadicFeatures>>((done, fail) =>
   kuromoji.builder({ dicPath: join(root, 'node_modules', 'kuromoji', 'dict') }).build((err, t) => (err ? fail(err) : done(t))),
 )
-const lexicon = new Map<string, string>()
-for (const k of n5) for (const r of k.readings) if (r.example && !lexicon.has(r.example.word)) lexicon.set(r.example.word, toHiragana(r.example.reading))
-for (const w of words) if (w.level === 'N5' && !lexicon.has(w.word)) lexicon.set(w.word, toHiragana(w.reading))
 // Hand fixes (scripts/furigana-fixes.json) for words the analyser reads as one where a learner reads the parts.
 const fixes = new Map(
   Object.entries(JSON.parse(readFileSync(join(root, 'scripts', 'furigana-fixes.json'), 'utf8')) as Record<string, string>).map(([k, v]) => [k, parseFurigana(v)]),
 )
-const furiganaOf = (ja: string) =>
-  applyFixes(
-    sentenceFurigana(
-      tokenizer.tokenize(ja).map((t) => ({ surface: t.surface_form, reading: t.reading && t.reading !== '*' ? t.reading : '' })),
-      lexicon,
-      readingsOf,
-    ),
-    fixes,
+
+function buildCourse(level: JlptLevel): Course {
+  const levelK = levelKanji(level)
+  const { covered, taught } = levelWords(level, levelK)
+  const courseKanji: CourseKanji[] = levelK.map((k) => ({ ...k, highlights: k.readings.map((r) => highlightFor(k, r)) }))
+  // The words a learner at this level knows override how the analyser splits or reads them.
+  const lexicon = new Map<string, string>()
+  for (const k of kanji.filter((x) => levelIndex(x.level) <= levelIndex(level)))
+    for (const r of k.readings) if (r.example && !lexicon.has(r.example.word)) lexicon.set(r.example.word, toHiragana(r.example.reading))
+  for (const w of words) if (levelIndex(w.level) <= levelIndex(level) && !lexicon.has(w.word)) lexicon.set(w.word, toHiragana(w.reading))
+  const furiganaOf = (ja: string) =>
+    applyFixes(
+      sentenceFurigana(
+        tokenizer.tokenize(ja).map((t) => ({ surface: t.surface_form, reading: t.reading && t.reading !== '*' ? t.reading : '' })),
+        lexicon,
+        readingsOf,
+      ),
+      fixes,
+    )
+
+  for (const k of courseKanji)
+    k.readings = k.readings.map((r) => (r.example ? { ...r, example: { ...r.example, furigana: wordFurigana(r.example.word, r.example.reading, readingsOf) } } : r))
+  const taughtWithFurigana = taught.map((w) => ({ ...w, furigana: wordFurigana(w.word, w.reading, readingsOf) }))
+  const courseExamples = Object.fromEntries(
+    levelK
+      .filter((k) => examples[k.char])
+      // Some source sentences spell a reading out in brackets, 年（とし）; furigana does that job now.
+      .map((k) => [k.char, examples[k.char].map((e) => ({ ...e, ja: e.ja.replace(/（[ぁ-ゖ]+）/g, '') })).map((e) => ({ ...e, furigana: furiganaOf(e.ja) }))]),
   )
-
-for (const k of courseKanji)
-  k.readings = k.readings.map((r) => (r.example ? { ...r, example: { ...r.example, furigana: wordFurigana(r.example.word, r.example.reading, readingsOf) } } : r))
-const taughtWithFurigana = taught.map((w) => ({ ...w, furigana: wordFurigana(w.word, w.reading, readingsOf) }))
-const courseExamples = Object.fromEntries(
-  n5
-    .filter((k) => examples[k.char])
-    // Some source sentences spell a reading out in brackets, 年（とし）; furigana does that job now.
-    .map((k) => [k.char, examples[k.char].map((e) => ({ ...e, ja: e.ja.replace(/（[ぁ-ゖ]+）/g, '') })).map((e) => ({ ...e, furigana: furiganaOf(e.ja) }))]),
-)
-const unread = [
-  ...courseKanji.flatMap((k) => k.readings.flatMap((r) => (r.example?.furigana ? missingFurigana(r.example.furigana) : []))),
-  ...taughtWithFurigana.flatMap((w) => missingFurigana(w.furigana)),
-  ...Object.values(courseExamples).flatMap((list) => list.flatMap((e) => missingFurigana(e.furigana))),
-]
-console.log(`furigana: ${unread.length} kanji runs without a reading${unread.length ? `: ${unread.join(' ')}` : ''}`)
-// One reading over kanji with kana between them (木の下) is worth a look: add a fix if a learner would read the parts.
-const spanning = new Set(Object.values(courseExamples).flatMap((list) => list.flatMap((e) => e.furigana.filter(([t, r]) => r && /[^\u3400-\u9fff々][\u3400-\u9fff々]/u.test(t.slice(1))).map(([t, r]) => `${t}[${r}]`))))
-if (spanning.size) console.log(`furigana: check these: ${[...spanning].join(' ')}`)
-
-const course: Course = {
-  level: 'N5',
-  kanji: courseKanji,
-  words: taughtWithFurigana,
-  covered,
-  examples: courseExamples,
+  const unread = [
+    ...courseKanji.flatMap((k) => k.readings.flatMap((r) => (r.example?.furigana ? missingFurigana(r.example.furigana) : []))),
+    ...taughtWithFurigana.flatMap((w) => missingFurigana(w.furigana)),
+    ...Object.values(courseExamples).flatMap((list) => list.flatMap((e) => missingFurigana(e.furigana))),
+  ]
+  console.log(`${level} furigana: ${unread.length} kanji runs without a reading${unread.length ? `: ${unread.slice(0, 40).join(' ')}` : ''}`)
+  if (level === 'N5') {
+    // One reading over kanji with kana between them (木の下) is worth a look: add a fix if a learner would read the parts.
+    const spanning = new Set(Object.values(courseExamples).flatMap((list) => list.flatMap((e) => e.furigana.filter(([t, r]) => r && /[^\u3400-\u9fff々][\u3400-\u9fff々]/u.test(t.slice(1))).map(([t, r]) => `${t}[${r}]`))))
+    if (spanning.size) console.log(`furigana: check these: ${[...spanning].join(' ')}`)
+  }
+  console.log(`${level} course: ${courseKanji.length} kanji, ${taught.length} words taught, ${Object.keys(covered).length} covered, missing highlights ${courseKanji.flatMap((k) => k.highlights.filter((h) => !h)).length}`)
+  return { level, kanji: courseKanji, words: taughtWithFurigana, covered, examples: courseExamples }
 }
 
 writeLines('kanji.json', kanji)
 writeLines('words.json', words)
 writeLines('examples.json', examples)
-writeFileSync(join(outDir, 'course-n5.json'), `${JSON.stringify(course, null, 1)}\n`)
-console.log(`N5 course: ${courseKanji.length} kanji, ${taught.length} words taught, ${Object.keys(covered).length} covered, missing highlights ${courseKanji.flatMap((k) => k.highlights.filter((h) => !h)).length}`)
+for (const level of COURSE_LEVELS) writeFileSync(join(outDir, `course-${level.toLowerCase()}.json`), `${JSON.stringify(buildCourse(level), null, 1)}\n`)
 console.log(`kanji ${kanji.length}, words ${words.length}, kanji with examples ${Object.keys(examples).length}`)

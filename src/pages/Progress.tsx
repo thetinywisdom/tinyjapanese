@@ -2,6 +2,8 @@ import { ItemTile, TILE_STATES } from '@/components/learn/ItemTile'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import course from '@/content/course'
 import kana from '@/content/kana-course'
+import { COURSE_LEVELS, useAllLevels } from '@/content/levels'
+import { JLPT_LEVELS } from '@/content/types'
 import { counts } from '@/learn/counts'
 import { kanaId, kanjiId } from '@/learn/questions'
 import { FILL_LEVELS, fillLevel, itemState } from '@/learn/schedule'
@@ -38,30 +40,47 @@ function Grid({ name, chars, id, progress }: { name: string; chars: string[]; id
 
 const section = 'text-lg font-extrabold'
 
-/** How far through kana and N5 the learner is. Shows what is learned, never what is owed. */
+/** How far through kana and each level the learner is. Shows what is learned, never what is owed. */
 export default function Progress() {
   const { progress } = useProgress()
-  const c = counts(course, progress)
-  const showKana = progress.settings.startLevel === 'kana' || c.kanaLearned > 0
+  // Every level is shown; N4 and N3 join once they load.
+  useAllLevels(true)
+  const kanaCount = counts(course, progress)
+  const showKana = progress.settings.startLevel === 'kana' || kanaCount.kanaLearned > 0
   const script = (s: string) => kana.filter((k) => k.script === s).map((k) => k.char)
+  const start = progress.settings.startLevel
+  const from = start && start !== 'kana' ? JLPT_LEVELS.indexOf(start) : 0
+  const levels = COURSE_LEVELS.filter((l) => course.kanji.some((k) => k.level === l))
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 pb-8 sm:px-6">
       <h1 className="text-[32px] leading-tight font-extrabold tracking-[-0.02em]">Progress</h1>
-      <div className="grid gap-4">
-        {showKana && <ProgressMeter done={c.kanaLearned} total={c.kanaTotal} text="kana learned" />}
-        <ProgressMeter done={c.kanjiLearned} total={c.kanjiTotal} text="N5 kanji learned" />
-        <ProgressMeter done={c.wordsKnown} total={c.wordsTotal} text="words you can read" />
-      </div>
       {showKana && (
-        <>
-          <h2 className={section}>Hiragana</h2>
+        <section aria-labelledby="progress-kana" className="flex flex-col gap-4">
+          <h2 id="progress-kana" className={section}>
+            Kana
+          </h2>
+          <ProgressMeter done={kanaCount.kanaLearned} total={kanaCount.kanaTotal} text="kana learned" />
           <Grid name="Hiragana" chars={script('hiragana')} id={kanaId} progress={progress} />
-          <h2 className={section}>Katakana</h2>
           <Grid name="Katakana" chars={script('katakana')} id={kanaId} progress={progress} />
-          <h2 className={section}>N5 kanji</h2>
-        </>
+        </section>
       )}
-      <Grid name="N5 kanji" chars={course.kanji.map((k) => k.char)} id={kanjiId} progress={progress} />
+      {levels.map((level) => {
+        const c = counts(course, progress, level)
+        const skipped = JLPT_LEVELS.indexOf(level) < from
+        return (
+          <section key={level} aria-labelledby={`progress-${level}`} className="flex flex-col gap-4">
+            <h2 id={`progress-${level}`} className={section}>
+              {level}
+            </h2>
+            {skipped && <p className="-mt-2 text-sm text-muted-foreground">You started at {start}, so lessons treat these kanji as known.</p>}
+            <div className="grid gap-4">
+              <ProgressMeter done={c.kanjiLearned} total={c.kanjiTotal} text={`${level} kanji learned`} />
+              <ProgressMeter done={c.wordsKnown} total={c.wordsTotal} text={`${level} words you can read`} />
+            </div>
+            <Grid name={`${level} kanji`} chars={course.kanji.filter((k) => k.level === level).map((k) => k.char)} id={kanjiId} progress={progress} />
+          </section>
+        )
+      })}
       <ul aria-label="What the tiles mean" className="grid gap-3 text-sm sm:grid-cols-3">
         {Object.values(STATES).map((s) => (
           <li key={s.label} className="flex items-center gap-3">

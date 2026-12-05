@@ -2,10 +2,12 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
+import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardTitle } from '@/components/ui/card'
 import course from '@/content/course'
-import { counts } from '@/learn/counts'
+import { counts, currentLevel } from '@/learn/counts'
+import { allLearnedText } from '@/learn/describe'
 import { describeItems } from '@/learn/describe'
 import { courseItem, nextLesson } from '@/learn/lesson'
 import { pickRound } from '@/learn/schedule'
@@ -60,7 +62,7 @@ function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
   )
 }
 
-export default function Home() {
+function HomePage() {
   const { progress, update } = useProgress()
   const setStart = (startLevel: StartLevel) => update((p) => ({ ...p, settings: { ...p.settings, startLevel } }))
   const start = progress.settings.startLevel
@@ -76,7 +78,8 @@ export default function Home() {
     round.some((i) => i.id.startsWith('kanji:')) && 'kanji',
     round.some((i) => i.id.startsWith('word:')) && 'words',
   ].filter(Boolean)
-  const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress)
+  const level = currentLevel(course, progress)
+  const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress, level)
   const choosing = start === null && Object.keys(progress.items).length === 0
   const onKana = start === 'kana' && kanaLearned < kanaTotal
 
@@ -102,7 +105,7 @@ export default function Home() {
               </Button>
             </>
           ) : (
-            <CardDescription className="-mt-2">You've learned every N5 kanji and word. N4 is coming.</CardDescription>
+            <CardDescription className="-mt-2">{allLearnedText}</CardDescription>
           )}
         </HomeCard>
         <HomeCard title="Review">
@@ -121,7 +124,7 @@ export default function Home() {
       {onKana ? (
         <ProgressMeter done={kanaLearned} total={kanaTotal} text="kana learned" />
       ) : (
-        <ProgressMeter done={kanjiLearned} total={kanjiTotal} text="N5 kanji learned" />
+        <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji learned`} />
       )}
       {start !== 'kana' && kanaLearned < kanaTotal && (
         <p className="mt-4 text-center text-[13px] text-muted-foreground">
@@ -132,5 +135,13 @@ export default function Home() {
         </p>
       )}
     </main>
+  )
+}
+
+export default function Home() {
+  return (
+    <LevelGate>
+      <HomePage />
+    </LevelGate>
   )
 }
