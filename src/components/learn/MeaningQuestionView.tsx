@@ -51,7 +51,7 @@ export function MeaningQuestionView({
                 )}
               >
                 {c}
-                {chosen && <span className="ms-auto ps-3 text-[13px] font-bold text-correct">Right</span>}
+                {chosen && <span className="ms-auto animate-rise-sm ps-3 text-[13px] font-bold text-correct">Right</span>}
               </Button>
             </li>
           )

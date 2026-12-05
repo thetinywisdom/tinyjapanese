@@ -67,7 +67,9 @@ export default function Lesson({ seed }: { seed?: number }) {
           </span>
         </div>
         <Progress value={((step.index + 1) / items.length) * 100} aria-label="Lesson progress" className="h-1" />
-        {item.kind === 'kanji' ? <TeachCard kanji={item.kanji} /> : <WordCard word={item.word} />}
+        <div key={step.index} className="animate-slide">
+          {item.kind === 'kanji' ? <TeachCard kanji={item.kanji} /> : <WordCard word={item.word} />}
+        </div>
         <div className="mt-auto pt-2">
           <Button
             className={bigButton}
@@ -86,10 +88,10 @@ export default function Lesson({ seed }: { seed?: number }) {
     return (
       <main className={`${wide} justify-center`}>
         <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
-          <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+          <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
             Time to practise
           </h1>
-          <ItemRow items={items} className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+          <ItemRow items={items} entrance="rise" className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
           <p className="max-w-[34ch] text-sm text-muted-foreground">
             Type each reading and pick each meaning. If you miss one, it comes back later in this practice.
           </p>
@@ -127,11 +129,11 @@ export default function Lesson({ seed }: { seed?: number }) {
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
           You learned {describeItems(items)}
         </h1>
-        <ItemRow items={items} className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+        <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
         <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
       </Card>
       <Card className="rounded-3xl px-5 py-5">
-        <ProgressMeter done={kanjiLearned} total={kanjiTotal} text="N5 kanji learned" />
+        <ProgressMeter done={kanjiLearned} from={kanjiLearned - items.filter((i) => i.kind === 'kanji').length} total={kanjiTotal} text="N5 kanji learned" />
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
         {upcoming.length > 0 && (

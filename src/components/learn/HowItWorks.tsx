@@ -52,7 +52,7 @@ export function HowItWorks({
   const expected = q.type === 'reading' ? q.highlight.sound : q.type === 'word-reading' ? q.accepted[0] : q.answer
 
   return (
-    <div className="flex flex-1 flex-col gap-3">
+    <div className="flex flex-1 animate-rise flex-col gap-3">
       <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
         <h2 className="text-base font-extrabold">Here's how it works</h2>
         <p className="text-xl">

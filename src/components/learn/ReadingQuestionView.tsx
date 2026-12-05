@@ -83,7 +83,7 @@ export function ReadingQuestionView({
       />
       <p role="status" className="min-h-5 text-center text-sm empty:min-h-0">
         {note}
-        {right && <span className="font-bold text-correct">Right</span>}
+        {right && <span className="inline-block animate-rise-sm font-bold text-correct">Right</span>}
         {saidDifferently && (
           <>
             {' '}
