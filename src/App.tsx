@@ -1,6 +1,9 @@
+import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router'
-import { AppRouter } from './router'
+import { AppRouter, isPreview } from './router'
 import Home from './pages/Home'
+
+const PwaUpdater = lazy(() => import('./components/PwaUpdater'))
 
 export function AppRoutes() {
   return (
@@ -14,6 +17,11 @@ export default function App() {
   return (
     <AppRouter>
       <AppRoutes />
+      {!isPreview && (
+        <Suspense fallback={null}>
+          <PwaUpdater />
+        </Suspense>
+      )}
     </AppRouter>
   )
 }
