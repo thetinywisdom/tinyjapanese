@@ -62,3 +62,13 @@ test('a learner who started with kanji sees no kana grids', () => {
   renderWithProgress(<ProgressPage />, '/progress')
   expect(screen.queryByRole('list', { name: 'Hiragana' })).not.toBeInTheDocument()
 })
+
+test('verb forms have their own tiles, after the kanji levels', async () => {
+  seedProgress([learnItem('form:masu', Date.now())])
+  renderWithProgress(<ProgressPage />, '/progress')
+  const forms = await screen.findByRole('list', { name: 'Verb forms' })
+  expect(within(forms).getAllByRole('img')).toHaveLength(16)
+  expect(within(forms).getByRole('img', { name: 'polite form, ます, learning' })).toBeInTheDocument()
+  expect(within(forms).getByRole('img', { name: 'te-form, て, not started' })).toBeInTheDocument()
+  expect(screen.getByRole('progressbar', { name: '1 of 16 verb forms learned' })).toBeInTheDocument()
+})

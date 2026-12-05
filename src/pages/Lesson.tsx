@@ -34,7 +34,9 @@ const cardName = (it: LessonItem) =>
     ? `${it.kanji.char}, ${it.kanji.meaning}`
     : it.kind === 'kana'
       ? `${it.kana.char}, ${it.kana.romaji}`
-      : `${it.word.word}, ${it.word.meaning}`
+      : it.kind === 'form'
+        ? `the ${it.form.name}`
+        : `${it.word.word}, ${it.word.meaning}`
 
 /**
  * A lesson: a teach card per item, then a practice of all of them. Items are
@@ -92,9 +94,9 @@ function LessonPage({ seed }: { seed?: number }) {
               <TeachCard kanji={it.kanji} fresh={fresh} />
             ) : it.kind === 'kana' ? (
               <KanaCard kana={it.kana} fresh={fresh} />
-            ) : (
+            ) : it.kind === 'word' ? (
               <WordCard word={it.word} />
-            )
+            ) : null
           }}
         />
         <p className="-mt-1 text-center">

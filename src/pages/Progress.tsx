@@ -6,6 +6,7 @@ import { COURSE_LEVELS, useAllLevels } from '@/content/levels'
 import { JLPT_LEVELS } from '@/content/types'
 import { counts } from '@/learn/counts'
 import { kanaId, kanjiId } from '@/learn/questions'
+import { FORMS, formId, formsLearned } from '@/learn/verbs'
 import { FILL_LEVELS, fillLevel, itemState } from '@/learn/schedule'
 import type { Progress as ProgressDoc } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
@@ -72,15 +73,45 @@ export default function Progress() {
             <h2 id={`progress-${level}`} className={section}>
               {level}
             </h2>
-            {skipped && <p className="-mt-2 text-sm text-muted-foreground">You started at {start}, so lessons treat these kanji as known.</p>}
+            {skipped && (
+              <p className="-mt-2 text-sm text-muted-foreground">You started at {start}, so lessons treat these kanji as known.</p>
+            )}
             <div className="grid gap-4">
               <ProgressMeter done={c.kanjiLearned} total={c.kanjiTotal} text={`${level} kanji learned`} />
               <ProgressMeter done={c.wordsKnown} total={c.wordsTotal} text={`${level} words you can read`} />
             </div>
-            <Grid name={`${level} kanji`} chars={course.kanji.filter((k) => k.level === level).map((k) => k.char)} id={kanjiId} progress={progress} />
+            <Grid
+              name={`${level} kanji`}
+              chars={course.kanji.filter((k) => k.level === level).map((k) => k.char)}
+              id={kanjiId}
+              progress={progress}
+            />
           </section>
         )
       })}
+      {start !== 'kana' || Object.keys(progress.items).some((id) => id.startsWith('form:')) ? (
+        <section aria-labelledby="progress-verbs" className="flex flex-col gap-4">
+          <h2 id="progress-verbs" className={section}>
+            Verb forms
+          </h2>
+          <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="verb forms learned" />
+          <ul aria-label="Verb forms" className="flex flex-wrap gap-2">
+            {FORMS.map((f) => {
+              const item = progress.items[formId(f.key)]
+              return (
+                <li key={f.key}>
+                  <ItemTile
+                    text={f.ending}
+                    level={fillLevel(item)}
+                    label={`${f.name}, ${f.ending}, ${STATES[itemState(item)].label}`}
+                    className="h-12 min-w-12 px-3 text-lg"
+                  />
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      ) : null}
       <ul aria-label="What the tiles mean" className="grid gap-3 text-sm sm:grid-cols-3">
         {Object.values(STATES).map((s) => (
           <li key={s.label} className="flex items-center gap-3">

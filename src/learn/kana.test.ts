@@ -16,7 +16,7 @@ const starting = (startLevel: StartLevel | null, learned: string[] = []): Progre
   items: Object.fromEntries(learned.map((id) => [id, learnItem(id, t0)])),
 })
 const text = (p: Progress) =>
-  nextLesson(course, p).map((i) => (i.kind === 'kana' ? i.kana.char : i.kind === 'kanji' ? i.kanji.char : i.word.word))
+  nextLesson(course, p).map((i) => (i.kind === 'kana' ? i.kana.char : i.kind === 'kanji' ? i.kanji.char : i.kind === 'word' ? i.word.word : ''))
 
 test('a kana lesson asks the sound of each kana and to pick it from four', () => {
   const [sound, pick] = kanaQuestions(k('カ'), seeded(1))

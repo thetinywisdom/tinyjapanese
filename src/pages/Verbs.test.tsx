@@ -1,0 +1,58 @@
+import { screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { toRomaji } from 'wanakana'
+import { FORMS } from '@/learn/verbs'
+import { seeded } from '@/learn/random'
+import { learnItem } from '@/learn/schedule'
+import { renderWithProgress, seedProgress, storedItems } from '@/test/progress'
+import Verbs from './Verbs'
+
+beforeEach(() => localStorage.clear())
+
+test('a verb form lesson teaches the form for each kind of verb before asking it, then saves it', async () => {
+  const user = userEvent.setup()
+  renderWithProgress(<Verbs seed={3} />, '/verbs')
+  expect(screen.getByRole('heading', { level: 1, name: 'Learn the polite form' })).toBeInTheDocument()
+  // The first lesson starts with the three kinds of verbs.
+  expect(screen.getByRole('heading', { level: 2, name: 'Three kinds of verbs' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  expect(screen.getByRole('heading', { level: 2, name: 'ru-verbs' })).toBeInTheDocument()
+  expect(screen.getByText('Drop る, then add ます.')).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  expect(screen.getByRole('heading', { level: 2, name: 'u-verbs' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  expect(screen.getByRole('heading', { level: 2, name: 'する and 来る' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Practise it' }))
+  for (const q of FORMS[0].practice(seeded(3))) {
+    expect(screen.getByText(`Type its ${q.formName}`)).toBeInTheDocument()
+    await user.type(screen.getByRole('textbox'), toRomaji(q.answer.kana) + '{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+  }
+  expect(await screen.findByRole('heading', { level: 1, name: 'You learned the polite form' })).toBeInTheDocument()
+  expect(screen.getByRole('progressbar', { name: '1 of 16 verb forms learned' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Learn the polite negative' })).toBeInTheDocument()
+  expect(Object.keys(storedItems())).toEqual(['form:masu'])
+})
+
+test('the next lesson is the first form not learned yet, without the three kinds again', () => {
+  seedProgress([learnItem('form:masu', 1)])
+  renderWithProgress(<Verbs seed={1} />, '/verbs')
+  expect(screen.getByRole('heading', { level: 1, name: 'Learn the polite negative' })).toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: 'Three kinds of verbs' })).not.toBeInTheDocument()
+})
+
+test('the te-form card for u-verbs shows each ending by last sound, and 行く', async () => {
+  seedProgress(['masu', 'masen', 'mashita', 'masendeshita', 'nai'].map((f) => learnItem(`form:${f}`, 1)))
+  renderWithProgress(<Verbs seed={1} />, '/verbs')
+  await userEvent.click(screen.getByRole('button', { name: 'Next' }))
+  const table = screen.getByRole('table', { name: 'u-verb endings' })
+  expect(within(table).getAllByRole('row')).toHaveLength(6)
+  expect(within(table).getByText('んで')).toBeInTheDocument()
+  expect(screen.getByText(/行く is the one exception/)).toBeInTheDocument()
+})
+
+test('with every form learned, it says so', () => {
+  seedProgress(FORMS.map((f) => learnItem(`form:${f.key}`, 1)))
+  renderWithProgress(<Verbs />, '/verbs')
+  expect(screen.getByText("You've learned all 16 verb forms. They'll keep coming back in reviews.")).toBeInTheDocument()
+})

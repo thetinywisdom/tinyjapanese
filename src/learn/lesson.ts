@@ -4,15 +4,22 @@ import { JLPT_LEVELS, type Course, type CourseKanji, type JlptLevel, type Kana, 
 import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { kanaId, kanaQuestions, kanjiId, meaningQuestion, readingQuestions, wordId, wordQuestions, type Question } from './questions'
 import { shuffle, type Rng } from './random'
+import { FORMS, formId, formQuestion, type VerbForm } from './verbs'
+import { VERBS } from '@/content/verbs'
 
 export type LessonItem =
   | { kind: 'kanji'; id: string; kanji: CourseKanji }
   | { kind: 'word'; id: string; word: Word }
   | { kind: 'kana'; id: string; kana: Kana }
+  | { kind: 'form'; id: string; form: VerbForm }
 
 const meaningPool = (course: Course) => [...course.kanji.map((k) => k.meaning), ...course.words.map((w) => w.meaning)]
 
 export function courseItem(course: Course, id: string): LessonItem | null {
+  if (id.startsWith('form:')) {
+    const form = FORMS.find((f) => formId(f.key) === id)
+    return form ? { kind: 'form', id, form } : null
+  }
   if (id.startsWith('kana:')) {
     const kana = kanaCourse.find((k) => kanaId(k.char) === id)
     return kana ? { kind: 'kana', id, kana } : null
@@ -44,9 +51,7 @@ export function nextLesson(course: Course, progress: Progress, size = 5): Lesson
   const words: LessonItem[] = course.words
     .filter((w) => !learned(wordId(w.id)) && !skipped(courseLevelOfWord(w)) && w.kanji.every(known))
     .map((word) => ({ kind: 'word', id: wordId(word.id), word }))
-  const kanji: LessonItem[] = course.kanji
-    .filter((k) => !known(k.char))
-    .map((k) => ({ kind: 'kanji', id: kanjiId(k.char), kanji: k }))
+  const kanji: LessonItem[] = course.kanji.filter((k) => !known(k.char)).map((k) => ({ kind: 'kanji', id: kanjiId(k.char), kanji: k }))
   // At most two words a lesson, so new kanji keep coming when many words open up at once (a new level).
   const first = [...words.slice(0, 2), ...kanji].slice(0, size)
   return [...first, ...words.slice(2)].slice(0, size)
@@ -66,7 +71,9 @@ export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): 
         ? [...readingQuestions(item.kanji), meaningOf(item, course, rng)]
         : item.kind === 'kana'
           ? kanaQuestions(item.kana, rng)
-          : wordQuestions(item.word, meaningPool(course), rng),
+          : item.kind === 'form'
+            ? item.form.practice(rng)
+            : wordQuestions(item.word, meaningPool(course), rng),
     ),
     rng,
   )
@@ -76,6 +83,8 @@ export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): 
 export function reviewQuestions(item: LessonItem, progress: ItemProgress, course: Course, rng: Rng): Question[] {
   if (item.kind === 'word') return wordQuestions(item.word, meaningPool(course), rng)
   if (item.kind === 'kana') return [kanaQuestions(item.kana, rng)[0]]
+  // A verb form on any practice verb: knowing the form means making it for verbs not seen before.
+  if (item.kind === 'form') return [formQuestion(item.form.key, VERBS[Math.floor(rng() * VERBS.length)])]
   const readings = readingQuestions(item.kanji)
   const reading = readings[(progress.reviews ?? 0) % readings.length]
   return shuffle([reading, meaningOf(item, course, rng)], rng)

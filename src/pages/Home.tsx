@@ -2,6 +2,7 @@ import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
+import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card, CardDescription, CardTitle } from '@/components/ui/card'
@@ -77,11 +78,13 @@ function HomePage() {
     round.some((i) => i.id.startsWith('kana:')) && 'kana',
     round.some((i) => i.id.startsWith('kanji:')) && 'kanji',
     round.some((i) => i.id.startsWith('word:')) && 'words',
+    round.some((i) => i.id.startsWith('form:')) && 'verb forms',
   ].filter(Boolean)
   const level = currentLevel(course, progress)
   const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress, level)
   const choosing = start === null && Object.keys(progress.items).length === 0
   const onKana = start === 'kana' && kanaLearned < kanaTotal
+  const form = nextForm(progress)
 
   if (choosing)
     return (
@@ -125,6 +128,28 @@ function HomePage() {
         <ProgressMeter done={kanaLearned} total={kanaTotal} text="kana learned" />
       ) : (
         <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji learned`} />
+      )}
+      {/* A second path, once kana can be read: verb forms, one a lesson. */}
+      {!onKana && (
+        <HomeCard title="Verb forms">
+          {form ? (
+            <CardDescription className="-mt-2">
+              Next: the {form.name} (
+              <span lang="ja" className="font-jp">
+                〜{form.ending}
+              </span>
+              )
+            </CardDescription>
+          ) : (
+            <CardDescription className="-mt-2">You've learned every verb form.</CardDescription>
+          )}
+          <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="verb forms learned" />
+          {form && (
+            <Button asChild variant="secondary" className={`${bigButton} mt-1`}>
+              <Link to="/verbs">Learn it</Link>
+            </Button>
+          )}
+        </HomeCard>
       )}
       {start !== 'kana' && kanaLearned < kanaTotal && (
         <p className="mt-4 text-center text-[13px] text-muted-foreground">

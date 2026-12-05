@@ -109,3 +109,24 @@ test('ready kana are named on the review card', () => {
   renderWithProgress(<Home />)
   expect(within(screen.getByRole('region', { name: 'Review' })).getByText('Some kana are ready to review')).toBeInTheDocument()
 })
+
+test('a learner who reads kana has a second path: verb forms, one form a lesson', async () => {
+  startAt('N5', [learnItem('form:masu', Date.now())])
+  renderWithProgress(<Home />)
+  const card = await screen.findByRole('region', { name: 'Verb forms' })
+  expect(within(card).getByText(/Next: the polite negative/)).toBeInTheDocument()
+  expect(within(card).getByRole('progressbar', { name: '1 of 16 verb forms learned' })).toBeInTheDocument()
+  expect(within(card).getByRole('link', { name: 'Learn it' })).toHaveAttribute('href', '/verbs')
+})
+
+test('verb forms wait until kana can be read', () => {
+  startAt('kana')
+  renderWithProgress(<Home />)
+  expect(screen.queryByRole('region', { name: 'Verb forms' })).not.toBeInTheDocument()
+})
+
+test('ready verb forms are named on the review card', async () => {
+  startAt('N5', [{ ...learnItem('form:masu', Date.now() - 40 * DAY), dueAt: 0 }])
+  renderWithProgress(<Home />)
+  expect(await screen.findByText('Some verb forms are ready to review')).toBeInTheDocument()
+})

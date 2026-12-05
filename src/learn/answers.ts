@@ -1,6 +1,6 @@
 import { toKana } from 'wanakana'
 import { toHiragana } from '@/content/kana'
-import type { KanaSoundQuestion, ReadingQuestion, WordReadingQuestion } from './questions'
+import type { TypedQuestion } from './questions'
 
 export type Verdict =
   | { kind: 'right'; sound: string }
@@ -38,7 +38,7 @@ function lengthOnly(a: string, b: string): boolean {
   return diff.length === 1 && diff[0] === 'っつ'
 }
 
-export function judgeReading(typed: string, q: ReadingQuestion | WordReadingQuestion | KanaSoundQuestion): Verdict {
+export function judgeReading(typed: string, q: TypedQuestion): Verdict {
   const expected = q.type === 'reading' ? q.highlight.sound : q.accepted[0]
   const a = toAnswerKana(typed)
   if (a && q.accepted.includes(a)) return { kind: 'right', sound: expected }

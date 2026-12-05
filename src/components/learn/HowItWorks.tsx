@@ -6,10 +6,11 @@ import course from '@/content/course'
 import kanaCourse from '@/content/kana-course'
 import type { CourseKanji } from '@/content/types'
 import { wordId, type KanaPickQuestion, type KanaSoundQuestion, type Question } from '@/learn/questions'
+import { explain, type VerbFormQuestion } from '@/learn/verbs'
 import { Highlighted } from './Highlighted'
 import { readingSummary } from '@/learn/describe'
 import { Parts } from './KanjiFacts'
-import { Pieces } from './Ruby'
+import { Pieces, Ruby } from './Ruby'
 
 const kanjiByChar = (c: string) => course.kanji.find((k) => k.char === c)
 
@@ -26,6 +27,39 @@ function KanjiLine({ kanji }: { kanji: CourseKanji }) {
         </span>
       </span>
     </div>
+  )
+}
+
+/** A missed verb form: the right one with readings, then the step that makes it. */
+function VerbHow({ q, typed, close }: { q: VerbFormQuestion; typed?: string; close: boolean }) {
+  return (
+    <>
+      <p className="text-xl">
+        {close && 'Close! '}You typed{' '}
+        <s className="text-muted-foreground" lang="ja">
+          {typed}
+        </s>
+        {". It's "}
+        <u className="decoration-primary decoration-[3px] underline-offset-4" lang="ja">
+          {q.answer.kana}
+        </u>
+        .
+      </p>
+      <div className="text-center">
+        <Ruby text={q.answer.furigana} className="block text-[34px] leading-[1.9]" />
+        <p className="text-sm text-muted-foreground">
+          The {q.formName} of{' '}
+          <span lang="ja" className="font-jp text-foreground">
+            {q.verb.word}
+          </span>
+          , {q.verb.meaning}
+        </p>
+      </div>
+      <Separator />
+      <p className="text-[15px]">
+        {explain(q.verb, q.form)}
+      </p>
+    </>
   )
 }
 
@@ -112,12 +146,16 @@ export function HowItWorks({
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => button.current?.focus(), [])
 
-  if (q.type === 'kana-sound' || q.type === 'kana-pick')
+  if (q.type === 'kana-sound' || q.type === 'kana-pick' || q.type === 'verb-form')
     return (
       <div className="flex flex-1 animate-rise flex-col gap-3">
         <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
           <h2 className="text-base font-extrabold">Here's how it works</h2>
-          <KanaHow q={q} typed={typed} picked={picked} close={close} />
+          {q.type === 'verb-form' ? (
+            <VerbHow q={q} typed={typed} close={close} />
+          ) : (
+            <KanaHow q={q} typed={typed} picked={picked} close={close} />
+          )}
         </Card>
         <p className="text-center text-[13px] text-muted-foreground">This one comes back later in this practice.</p>
         <div className="mt-auto pt-2">
