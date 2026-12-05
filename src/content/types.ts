@@ -5,7 +5,7 @@ export const JLPT_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1']
 export interface KanjiReading {
   kind: 'on' | 'kun'
   kana: string
-  example: { word: string; reading: string; meaning: string | null } | null
+  example: { word: string; reading: string; meaning: string | null; furigana?: Furigana } | null
 }
 
 export interface KanjiPart {
@@ -30,12 +30,17 @@ export interface Word {
   meaning: string
   level: JlptLevel
   kanji: string[]
+  furigana?: Furigana
 }
 
 export interface Example {
   ja: string
   en: string
+  furigana?: Furigana
 }
+
+/** Text split into pieces, each kanji piece with the reading shown over it: [['五', 'ご'], ['時', 'じ'], ['です']]. */
+export type Furigana = [text: string, reading?: string][]
 
 export interface Problem {
   severity: 'error' | 'warning'

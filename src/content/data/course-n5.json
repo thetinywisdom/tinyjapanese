@@ -12,7 +12,17 @@
      "example": {
       "word": "一番",
       "reading": "いちばん",
-      "meaning": "number one; first; first place"
+      "meaning": "number one; first; first place",
+      "furigana": [
+       [
+        "一",
+        "いち"
+       ],
+       [
+        "番",
+        "ばん"
+       ]
+      ]
      }
     },
     {
@@ -21,7 +31,16 @@
      "example": {
       "word": "一つ",
       "reading": "ひとつ",
-      "meaning": "one; for one thing"
+      "meaning": "one; for one thing",
+      "furigana": [
+       [
+        "一",
+        "ひと"
+       ],
+       [
+        "つ"
+       ]
+      ]
      }
     }
    ],
@@ -57,7 +76,17 @@
      "example": {
       "word": "二月",
       "reading": "にがつ",
-      "meaning": "February"
+      "meaning": "February",
+      "furigana": [
+       [
+        "二",
+        "に"
+       ],
+       [
+        "月",
+        "がつ"
+       ]
+      ]
      }
     },
     {
@@ -66,7 +95,16 @@
      "example": {
       "word": "二つ",
       "reading": "ふたつ",
-      "meaning": "two"
+      "meaning": "two",
+      "furigana": [
+       [
+        "二",
+        "ふた"
+       ],
+       [
+        "つ"
+       ]
+      ]
      }
     }
    ],
@@ -102,7 +140,17 @@
      "example": {
       "word": "三月",
       "reading": "さんがつ",
-      "meaning": "March"
+      "meaning": "March",
+      "furigana": [
+       [
+        "三",
+        "さん"
+       ],
+       [
+        "月",
+        "がつ"
+       ]
+      ]
      }
     },
     {
@@ -111,7 +159,16 @@
      "example": {
       "word": "三つ",
       "reading": "みっつ",
-      "meaning": "three; three years of age"
+      "meaning": "three; three years of age",
+      "furigana": [
+       [
+        "三",
+        "みっ"
+       ],
+       [
+        "つ"
+       ]
+      ]
      }
     }
    ],
@@ -151,7 +208,13 @@
      "example": {
       "word": "四",
       "reading": "よん",
-      "meaning": "four; 4"
+      "meaning": "four; 4",
+      "furigana": [
+       [
+        "四",
+        "よん"
+       ]
+      ]
      }
     },
     {
@@ -160,7 +223,17 @@
      "example": {
       "word": "四月",
       "reading": "しがつ",
-      "meaning": "April"
+      "meaning": "April",
+      "furigana": [
+       [
+        "四",
+        "し"
+       ],
+       [
+        "月",
+        "がつ"
+       ]
+      ]
      }
     }
    ],
@@ -200,7 +273,17 @@
      "example": {
       "word": "五時",
       "reading": "ごじ",
-      "meaning": "five o'clock"
+      "meaning": "five o'clock",
+      "furigana": [
+       [
+        "五",
+        "ご"
+       ],
+       [
+        "時",
+        "じ"
+       ]
+      ]
      }
     },
     {
@@ -209,7 +292,16 @@
      "example": {
       "word": "五つ",
       "reading": "いつつ",
-      "meaning": "five; five years of age"
+      "meaning": "five; five years of age",
+      "furigana": [
+       [
+        "五",
+        "いつ"
+       ],
+       [
+        "つ"
+       ]
+      ]
      }
     }
    ],
@@ -245,7 +337,17 @@
      "example": {
       "word": "六時",
       "reading": "ろくじ",
-      "meaning": "six o'clock"
+      "meaning": "six o'clock",
+      "furigana": [
+       [
+        "六",
+        "ろく"
+       ],
+       [
+        "時",
+        "じ"
+       ]
+      ]
      }
     },
     {
@@ -254,7 +356,16 @@
      "example": {
       "word": "六つ",
       "reading": "むっつ",
-      "meaning": "six; six years of age"
+      "meaning": "six; six years of age",
+      "furigana": [
+       [
+        "六",
+        "むっ"
+       ],
+       [
+        "つ"
+       ]
+      ]
      }
     }
    ],
@@ -294,7 +405,16 @@
      "example": {
       "word": "七つ",
       "reading": "ななつ",
-      "meaning": "seven; seven years of age"
+      "meaning": "seven; seven years of age",
+      "furigana": [
+       [
+        "七",
+        "なな"
+       ],
+       [
+        "つ"
+       ]
+      ]
      }
     },
     {
@@ -303,7 +423,17 @@
      "example": {
       "word": "七時",
       "reading": "しちじ",
-      "meaning": "seven o'clock"
+      "meaning": "seven o'clock",
+      "furigana": [
+       [
+        "七",
+        "しち"
+       ],
+       [
+        "時",
+        "じ"
+       ]
+      ]
      }
     }
    ],
@@ -347,7 +477,17 @@
      "example": {
       "word": "八時",
       "reading": "はちじ",
-      "meaning": "eight o'clock"
+      "meaning": "eight o'clock",
+      "furigana": [
+       [
+        "八",
+        "はち"
+       ],
+       [
+        "時",
+        "じ"
+       ]
+      ]
      }
     },
     {
@@ -356,7 +496,16 @@
      "example": {
       "word": "八つ",
       "reading": "やっつ",
-      "meaning": "eight; eight years of age"
+      "meaning": "eight; eight years of age",
+      "furigana": [
+       [
+        "八",
+        "やっ"
+       ],
+       [
+        "つ"
+       ]
+      ]
      }
     }
    ],
@@ -392,7 +541,17 @@
      "example": {
       "word": "九十",
       "reading": "きゅうじゅう",
-      "meaning": "ninety; 90"
+      "meaning": "ninety; 90",
+      "furigana": [
+       [
+        "九",
+        "きゅう"
+       ],
+       [
+        "十",
+        "じゅう"
+       ]
+      ]
      }
     },
     {
@@ -401,7 +560,17 @@
      "example": {
       "word": "九時",
       "reading": "くじ",
-      "meaning": "nine o'clock"
+      "meaning": "nine o'clock",
+      "furigana": [
+       [
+        "九",
+        "く"
+       ],
+       [
+        "時",
+        "じ"
+       ]
+      ]
      }
     },
     {
@@ -410,7 +579,16 @@
      "example": {
       "word": "九つ",
       "reading": "ここのつ",
-      "meaning": "nine; nine years of age"
+      "meaning": "nine; nine years of age",
+      "furigana": [
+       [
+        "九",
+        "ここの"
+       ],
+       [
+        "つ"
+       ]
+      ]
      }
     }
    ],
@@ -451,7 +629,17 @@
      "example": {
       "word": "十時",
       "reading": "じゅうじ",
-      "meaning": "ten o'clock"
+      "meaning": "ten o'clock",
+      "furigana": [
+       [
+        "十",
+        "じゅう"
+       ],
+       [
+        "時",
+        "じ"
+       ]
+      ]
      }
     },
     {
@@ -460,7 +648,13 @@
      "example": {
       "word": "十",
       "reading": "とお",
-      "meaning": "ten; 10"
+      "meaning": "ten; 10",
+      "furigana": [
+       [
+        "十",
+        "とお"
+       ]
+      ]
      }
     }
    ],
@@ -496,7 +690,17 @@
      "example": {
       "word": "百円",
       "reading": "ひゃくえん",
-      "meaning": "100 yen"
+      "meaning": "100 yen",
+      "furigana": [
+       [
+        "百",
+        "ひゃく"
+       ],
+       [
+        "円",
+        "えん"
+       ]
+      ]
      }
     }
    ],
@@ -531,7 +735,17 @@
      "example": {
       "word": "千円",
       "reading": "せんえん",
-      "meaning": "1000 yen"
+      "meaning": "1000 yen",
+      "furigana": [
+       [
+        "千",
+        "せん"
+       ],
+       [
+        "円",
+        "えん"
+       ]
+      ]
      }
     }
    ],
@@ -566,7 +780,21 @@
      "example": {
       "word": "一万円",
       "reading": "いちまんえん",
-      "meaning": "10,000 yen"
+      "meaning": "10,000 yen",
+      "furigana": [
+       [
+        "一",
+        "いち"
+       ],
+       [
+        "万",
+        "まん"
+       ],
+       [
+        "円",
+        "えん"
+       ]
+      ]
      }
     }
    ],
@@ -605,7 +833,13 @@
      "example": {
       "word": "人",
       "reading": "ひと",
-      "meaning": "person; someone"
+      "meaning": "person; someone",
+      "furigana": [
+       [
+        "人",
+        "ひと"
+       ]
+      ]
      }
     },
     {
@@ -614,7 +848,17 @@
      "example": {
       "word": "三人",
       "reading": "さんにん",
-      "meaning": "three people"
+      "meaning": "three people",
+      "furigana": [
+       [
+        "三",
+        "さん"
+       ],
+       [
+        "人",
+        "にん"
+       ]
+      ]
      }
     },
     {
@@ -623,7 +867,13 @@
      "example": {
       "word": "日本人",
       "reading": "にほんじん",
-      "meaning": "Japanese person"
+      "meaning": "Japanese person",
+      "furigana": [
+       [
+        "日本人",
+        "にほんじん"
+       ]
+      ]
      }
     }
    ],
@@ -664,7 +914,16 @@
      "example": {
       "word": "入る",
       "reading": "はいる",
-      "meaning": "to enter; to come in"
+      "meaning": "to enter; to come in",
+      "furigana": [
+       [
+        "入",
+        "はい"
+       ],
+       [
+        "る"
+       ]
+      ]
      }
     },
     {
@@ -673,7 +932,16 @@
      "example": {
       "word": "入れる",
       "reading": "いれる",
-      "meaning": "to put in; to let in"
+      "meaning": "to put in; to let in",
+      "furigana": [
+       [
+        "入",
+        "い"
+       ],
+       [
+        "れる"
+       ]
+      ]
      }
     },
     {
@@ -682,7 +950,17 @@
      "example": {
       "word": "入学",
       "reading": "にゅうがく",
-      "meaning": "school entry; to enter a school"
+      "meaning": "school entry; to enter a school",
+      "furigana": [
+       [
+        "入",
+        "にゅう"
+       ],
+       [
+        "学",
+        "がく"
+       ]
+      ]
      }
     }
    ],
@@ -723,7 +1001,21 @@
      "example": {
       "word": "土曜日",
       "reading": "どようび",
-      "meaning": "Saturday"
+      "meaning": "Saturday",
+      "furigana": [
+       [
+        "土",
+        "ど"
+       ],
+       [
+        "曜",
+        "よう"
+       ],
+       [
+        "日",
+        "び"
+       ]
+      ]
      }
     },
     {
@@ -732,7 +1024,13 @@
      "example": {
       "word": "土",
       "reading": "つち",
-      "meaning": "earth; soil; dirt"
+      "meaning": "earth; soil; dirt",
+      "furigana": [
+       [
+        "土",
+        "つち"
+       ]
+      ]
      }
     }
    ],
@@ -768,7 +1066,16 @@
      "example": {
       "word": "大きい",
       "reading": "おおきい",
-      "meaning": "big; large"
+      "meaning": "big; large",
+      "furigana": [
+       [
+        "大",
+        "おお"
+       ],
+       [
+        "きい"
+       ]
+      ]
      }
     },
     {
@@ -777,7 +1084,17 @@
      "example": {
       "word": "大学",
       "reading": "だいがく",
-      "meaning": "university; college"
+      "meaning": "university; college",
+      "furigana": [
+       [
+        "大",
+        "だい"
+       ],
+       [
+        "学",
+        "がく"
+       ]
+      ]
      }
     }
    ],
@@ -813,7 +1130,13 @@
      "example": {
       "word": "女",
       "reading": "おんな",
-      "meaning": "woman; female"
+      "meaning": "woman; female",
+      "furigana": [
+       [
+        "女",
+        "おんな"
+       ]
+      ]
      }
     },
     {
@@ -822,7 +1145,17 @@
      "example": {
       "word": "女子",
       "reading": "じょし",
-      "meaning": "woman; girl"
+      "meaning": "woman; girl",
+      "furigana": [
+       [
+        "女",
+        "じょ"
+       ],
+       [
+        "子",
+        "し"
+       ]
+      ]
      }
     }
    ],
@@ -858,7 +1191,17 @@
      "example": {
       "word": "子供",
       "reading": "こども",
-      "meaning": "child; children"
+      "meaning": "child; children",
+      "furigana": [
+       [
+        "子",
+        "こ"
+       ],
+       [
+        "供",
+        "ども"
+       ]
+      ]
      }
     },
     {
@@ -867,7 +1210,17 @@
      "example": {
       "word": "女子",
       "reading": "じょし",
-      "meaning": "woman; girl"
+      "meaning": "woman; girl",
+      "furigana": [
+       [
+        "女",
+        "じょ"
+       ],
+       [
+        "子",
+        "し"
+       ]
+      ]
      }
     }
    ],
@@ -903,7 +1256,16 @@
      "example": {
       "word": "小さい",
       "reading": "ちいさい",
-      "meaning": "small; little"
+      "meaning": "small; little",
+      "furigana": [
+       [
+        "小",
+        "ちい"
+       ],
+       [
+        "さい"
+       ]
+      ]
      }
     },
     {
@@ -912,7 +1274,21 @@
      "example": {
       "word": "小学校",
       "reading": "しょうがっこう",
-      "meaning": "primary school; elementary school"
+      "meaning": "primary school; elementary school",
+      "furigana": [
+       [
+        "小",
+        "しょう"
+       ],
+       [
+        "学",
+        "がっ"
+       ],
+       [
+        "校",
+        "こう"
+       ]
+      ]
      }
     }
    ],
@@ -948,7 +1324,13 @@
      "example": {
       "word": "山",
       "reading": "やま",
-      "meaning": "mountain; hill"
+      "meaning": "mountain; hill",
+      "furigana": [
+       [
+        "山",
+        "やま"
+       ]
+      ]
      }
     },
     {
@@ -957,7 +1339,21 @@
      "example": {
       "word": "富士山",
       "reading": "ふじさん",
-      "meaning": "Mount Fuji; Mt. Fuji; Fujiyama"
+      "meaning": "Mount Fuji; Mt. Fuji; Fujiyama",
+      "furigana": [
+       [
+        "富",
+        "ふ"
+       ],
+       [
+        "士",
+        "じ"
+       ],
+       [
+        "山",
+        "さん"
+       ]
+      ]
      }
     }
    ],
@@ -993,7 +1389,13 @@
      "example": {
       "word": "川",
       "reading": "かわ",
-      "meaning": "river; stream"
+      "meaning": "river; stream",
+      "furigana": [
+       [
+        "川",
+        "かわ"
+       ]
+      ]
      }
     }
    ],
@@ -1024,7 +1426,13 @@
      "example": {
       "word": "日",
       "reading": "ひ",
-      "meaning": "day; days"
+      "meaning": "day; days",
+      "furigana": [
+       [
+        "日",
+        "ひ"
+       ]
+      ]
      }
     },
     {
@@ -1033,7 +1441,21 @@
      "example": {
       "word": "日曜日",
       "reading": "にちようび",
-      "meaning": "Sunday"
+      "meaning": "Sunday",
+      "furigana": [
+       [
+        "日",
+        "にち"
+       ],
+       [
+        "曜",
+        "よう"
+       ],
+       [
+        "日",
+        "び"
+       ]
+      ]
      }
     },
     {
@@ -1042,7 +1464,21 @@
      "example": {
       "word": "日曜日",
       "reading": "にちようび",
-      "meaning": "Sunday"
+      "meaning": "Sunday",
+      "furigana": [
+       [
+        "日",
+        "にち"
+       ],
+       [
+        "曜",
+        "よう"
+       ],
+       [
+        "日",
+        "び"
+       ]
+      ]
      }
     }
    ],
@@ -1083,7 +1519,13 @@
      "example": {
       "word": "月",
       "reading": "つき",
-      "meaning": "Moon"
+      "meaning": "Moon",
+      "furigana": [
+       [
+        "月",
+        "つき"
+       ]
+      ]
      }
     },
     {
@@ -1092,7 +1534,21 @@
      "example": {
       "word": "月曜日",
       "reading": "げつようび",
-      "meaning": "Monday"
+      "meaning": "Monday",
+      "furigana": [
+       [
+        "月",
+        "げつ"
+       ],
+       [
+        "曜",
+        "よう"
+       ],
+       [
+        "日",
+        "び"
+       ]
+      ]
      }
     },
     {
@@ -1101,7 +1557,17 @@
      "example": {
       "word": "一月",
       "reading": "いちがつ",
-      "meaning": "January"
+      "meaning": "January",
+      "furigana": [
+       [
+        "一",
+        "いち"
+       ],
+       [
+        "月",
+        "がつ"
+       ]
+      ]
      }
     }
    ],
@@ -1142,7 +1608,13 @@
      "example": {
       "word": "木",
       "reading": "き",
-      "meaning": "tree; shrub"
+      "meaning": "tree; shrub",
+      "furigana": [
+       [
+        "木",
+        "き"
+       ]
+      ]
      }
     },
     {
@@ -1151,7 +1623,21 @@
      "example": {
       "word": "木曜日",
       "reading": "もくようび",
-      "meaning": "Thursday"
+      "meaning": "Thursday",
+      "furigana": [
+       [
+        "木",
+        "もく"
+       ],
+       [
+        "曜",
+        "よう"
+       ],
+       [
+        "日",
+        "び"
+       ]
+      ]
      }
     }
    ],
@@ -1187,7 +1673,17 @@
      "example": {
       "word": "元気",
       "reading": "げんき",
-      "meaning": "lively; full of spirit"
+      "meaning": "lively; full of spirit",
+      "furigana": [
+       [
+        "元",
+        "げん"
+       ],
+       [
+        "気",
+        "き"
+       ]
+      ]
      }
     }
    ],
@@ -1226,7 +1722,13 @@
      "example": {
       "word": "水",
       "reading": "みず",
-      "meaning": "water (esp. cool or cold); fluid (esp. in an animal tissue)"
+      "meaning": "water (esp. cool or cold); fluid (esp. in an animal tissue)",
+      "furigana": [
+       [
+        "水",
+        "みず"
+       ]
+      ]
      }
     },
     {
@@ -1235,7 +1737,21 @@
      "example": {
       "word": "水曜日",
       "reading": "すいようび",
-      "meaning": "Wednesday"
+      "meaning": "Wednesday",
+      "furigana": [
+       [
+        "水",
+        "すい"
+       ],
+       [
+        "曜",
+        "よう"
+       ],
+       [
+        "日",
+        "び"
+       ]
+      ]
      }
     }
    ],
@@ -1271,7 +1787,13 @@
      "example": {
       "word": "火",
       "reading": "ひ",
-      "meaning": "fire; flame"
+      "meaning": "fire; flame",
+      "furigana": [
+       [
+        "火",
+        "ひ"
+       ]
+      ]
      }
     },
     {
@@ -1280,7 +1802,21 @@
      "example": {
       "word": "火曜日",
       "reading": "かようび",
-      "meaning": "Tuesday"
+      "meaning": "Tuesday",
+      "furigana": [
+       [
+        "火",
+        "か"
+       ],
+       [
+        "曜",
+        "よう"
+       ],
+       [
+        "日",
+        "び"
+       ]
+      ]
      }
     }
    ],
@@ -1316,7 +1852,17 @@
      "example": {
       "word": "先生",
       "reading": "せんせい",
-      "meaning": "teacher; instructor"
+      "meaning": "teacher; instructor",
+      "furigana": [
+       [
+        "先",
+        "せん"
+       ],
+       [
+        "生",
+        "せい"
+       ]
+      ]
      }
     },
     {
@@ -1325,7 +1871,16 @@
      "example": {
       "word": "生まれる",
       "reading": "うまれる",
-      "meaning": "to be born"
+      "meaning": "to be born",
+      "furigana": [
+       [
+        "生",
+        "う"
+       ],
+       [
+        "まれる"
+       ]
+      ]
      }
     },
     {
@@ -1334,7 +1889,16 @@
      "example": {
       "word": "生きる",
       "reading": "いきる",
-      "meaning": "to live; to exist"
+      "meaning": "to live; to exist",
+      "furigana": [
+       [
+        "生",
+        "い"
+       ],
+       [
+        "きる"
+       ]
+      ]
      }
     }
    ],
@@ -1375,7 +1939,13 @@
      "example": {
       "word": "白",
       "reading": "しろ",
-      "meaning": "white"
+      "meaning": "white",
+      "furigana": [
+       [
+        "白",
+        "しろ"
+       ]
+      ]
      }
     },
     {
@@ -1384,7 +1954,17 @@
      "example": {
       "word": "白紙",
       "reading": "はくし",
-      "meaning": "white paper; flyleaf"
+      "meaning": "white paper; flyleaf",
+      "furigana": [
+       [
+        "白",
+        "はく"
+       ],
+       [
+        "紙",
+        "し"
+       ]
+      ]
      }
     }
    ],
@@ -1420,7 +2000,13 @@
      "example": {
       "word": "車",
       "reading": "くるま",
-      "meaning": "car; automobile"
+      "meaning": "car; automobile",
+      "furigana": [
+       [
+        "車",
+        "くるま"
+       ]
+      ]
      }
     },
     {
@@ -1429,7 +2015,17 @@
      "example": {
       "word": "電車",
       "reading": "でんしゃ",
-      "meaning": "train; electric train"
+      "meaning": "train; electric train",
+      "furigana": [
+       [
+        "電",
+        "でん"
+       ],
+       [
+        "車",
+        "しゃ"
+       ]
+      ]
      }
     }
    ],
@@ -1465,7 +2061,13 @@
      "example": {
       "word": "雨",
       "reading": "あめ",
-      "meaning": "rain; rainy day"
+      "meaning": "rain; rainy day",
+      "furigana": [
+       [
+        "雨",
+        "あめ"
+       ]
+      ]
      }
     }
    ],
@@ -1496,7 +2098,13 @@
      "example": {
       "word": "上",
       "reading": "うえ",
-      "meaning": "above; over"
+      "meaning": "above; over",
+      "furigana": [
+       [
+        "上",
+        "うえ"
+       ]
+      ]
      }
     },
     {
@@ -1505,7 +2113,16 @@
      "example": {
       "word": "上がる",
       "reading": "あがる",
-      "meaning": "to rise; to go up"
+      "meaning": "to rise; to go up",
+      "furigana": [
+       [
+        "上",
+        "あ"
+       ],
+       [
+        "がる"
+       ]
+      ]
      }
     },
     {
@@ -1514,7 +2131,17 @@
      "example": {
       "word": "以上",
       "reading": "いじょう",
-      "meaning": "not less than ...; ... and over"
+      "meaning": "not less than ...; ... and over",
+      "furigana": [
+       [
+        "以",
+        "い"
+       ],
+       [
+        "上",
+        "じょう"
+       ]
+      ]
      }
     }
    ],
@@ -1559,7 +2186,13 @@
      "example": {
       "word": "下",
       "reading": "した",
-      "meaning": "below; down"
+      "meaning": "below; down",
+      "furigana": [
+       [
+        "下",
+        "した"
+       ]
+      ]
      }
     },
     {
@@ -1568,7 +2201,17 @@
      "example": {
       "word": "地下",
       "reading": "ちか",
-      "meaning": "underground; below the ground"
+      "meaning": "underground; below the ground",
+      "furigana": [
+       [
+        "地",
+        "ち"
+       ],
+       [
+        "下",
+        "か"
+       ]
+      ]
      }
     }
    ],
@@ -1612,7 +2255,13 @@
      "example": {
       "word": "中",
       "reading": "なか",
-      "meaning": "inside; interior"
+      "meaning": "inside; interior",
+      "furigana": [
+       [
+        "中",
+        "なか"
+       ]
+      ]
      }
     },
     {
@@ -1621,7 +2270,17 @@
      "example": {
       "word": "中国",
       "reading": "ちゅうごく",
-      "meaning": "China"
+      "meaning": "China",
+      "furigana": [
+       [
+        "中",
+        "ちゅう"
+       ],
+       [
+        "国",
+        "ごく"
+       ]
+      ]
      }
     }
    ],
@@ -1661,7 +2320,16 @@
      "example": {
       "word": "休む",
       "reading": "やすむ",
-      "meaning": "to rest; to take a day off"
+      "meaning": "to rest; to take a day off",
+      "furigana": [
+       [
+        "休",
+        "やす"
+       ],
+       [
+        "む"
+       ]
+      ]
      }
     },
     {
@@ -1670,7 +2338,13 @@
      "example": {
       "word": "休日",
       "reading": "きゅうじつ",
-      "meaning": "holiday; day off"
+      "meaning": "holiday; day off",
+      "furigana": [
+       [
+        "休日",
+        "きゅうじつ"
+       ]
+      ]
      }
     }
    ],
@@ -1710,7 +2384,13 @@
      "example": {
       "word": "先",
       "reading": "さき",
-      "meaning": "ahead; first; (the) future"
+      "meaning": "ahead; first; (the) future",
+      "furigana": [
+       [
+        "先",
+        "さき"
+       ]
+      ]
      }
     },
     {
@@ -1719,7 +2399,17 @@
      "example": {
       "word": "先生",
       "reading": "せんせい",
-      "meaning": "teacher; instructor"
+      "meaning": "teacher; instructor",
+      "furigana": [
+       [
+        "先",
+        "せん"
+       ],
+       [
+        "生",
+        "せい"
+       ]
+      ]
      }
     }
    ],
@@ -1763,7 +2453,17 @@
      "example": {
       "word": "百円",
       "reading": "ひゃくえん",
-      "meaning": "100 yen"
+      "meaning": "100 yen",
+      "furigana": [
+       [
+        "百",
+        "ひゃく"
+       ],
+       [
+        "円",
+        "えん"
+       ]
+      ]
      }
     }
    ],
@@ -1806,7 +2506,16 @@
      "example": {
       "word": "出る",
       "reading": "でる",
-      "meaning": "to leave; to exit"
+      "meaning": "to leave; to exit",
+      "furigana": [
+       [
+        "出",
+        "で"
+       ],
+       [
+        "る"
+       ]
+      ]
      }
     },
     {
@@ -1815,7 +2524,16 @@
      "example": {
       "word": "出す",
       "reading": "だす",
-      "meaning": "to take out; to get out"
+      "meaning": "to take out; to get out",
+      "furigana": [
+       [
+        "出",
+        "だ"
+       ],
+       [
+        "す"
+       ]
+      ]
      }
     },
     {
@@ -1824,7 +2542,17 @@
      "example": {
       "word": "出発",
       "reading": "しゅっぱつ",
-      "meaning": "departure; to depart"
+      "meaning": "departure; to depart",
+      "furigana": [
+       [
+        "出",
+        "しゅっ"
+       ],
+       [
+        "発",
+        "ぱつ"
+       ]
+      ]
      }
     }
    ],
@@ -1873,7 +2601,16 @@
      "example": {
       "word": "見る",
       "reading": "みる",
-      "meaning": "to see; to look"
+      "meaning": "to see; to look",
+      "furigana": [
+       [
+        "見",
+        "み"
+       ],
+       [
+        "る"
+       ]
+      ]
      }
     },
     {
@@ -1882,7 +2619,17 @@
      "example": {
       "word": "意見",
       "reading": "いけん",
-      "meaning": "opinion"
+      "meaning": "opinion",
+      "furigana": [
+       [
+        "意",
+        "い"
+       ],
+       [
+        "見",
+        "けん"
+       ]
+      ]
      }
     }
    ],
@@ -1926,7 +2673,13 @@
      "example": {
       "word": "右",
       "reading": "みぎ",
-      "meaning": "right; right-hand side"
+      "meaning": "right; right-hand side",
+      "furigana": [
+       [
+        "右",
+        "みぎ"
+       ]
+      ]
      }
     },
     {
@@ -1935,7 +2688,13 @@
      "example": {
       "word": "左右",
       "reading": "さゆう",
-      "meaning": "left and right; right and left"
+      "meaning": "left and right; right and left",
+      "furigana": [
+       [
+        "左右",
+        "さゆう"
+       ]
+      ]
      }
     }
    ],
@@ -1979,7 +2738,17 @@
      "example": {
       "word": "名前",
       "reading": "なまえ",
-      "meaning": "name; given name"
+      "meaning": "name; given name",
+      "furigana": [
+       [
+        "名",
+        "な"
+       ],
+       [
+        "前",
+        "まえ"
+       ]
+      ]
      }
     },
     {
@@ -1988,7 +2757,17 @@
      "example": {
       "word": "有名",
       "reading": "ゆうめい",
-      "meaning": "famous; well-known"
+      "meaning": "famous; well-known",
+      "furigana": [
+       [
+        "有",
+        "ゆう"
+       ],
+       [
+        "名",
+        "めい"
+       ]
+      ]
      }
     }
    ],
@@ -2028,7 +2807,17 @@
      "example": {
       "word": "学生",
       "reading": "がくせい",
-      "meaning": "student (esp. a university student)"
+      "meaning": "student (esp. a university student)",
+      "furigana": [
+       [
+        "学",
+        "がく"
+       ],
+       [
+        "生",
+        "せい"
+       ]
+      ]
      }
     },
     {
@@ -2037,7 +2826,16 @@
      "example": {
       "word": "学ぶ",
       "reading": "まなぶ",
-      "meaning": "to learn; to study; to take lessons in"
+      "meaning": "to learn; to study; to take lessons in",
+      "furigana": [
+       [
+        "学",
+        "まな"
+       ],
+       [
+        "ぶ"
+       ]
+      ]
      }
     }
    ],
@@ -2081,7 +2879,13 @@
      "example": {
       "word": "左",
       "reading": "ひだり",
-      "meaning": "left; left-hand side"
+      "meaning": "left; left-hand side",
+      "furigana": [
+       [
+        "左",
+        "ひだり"
+       ]
+      ]
      }
     },
     {
@@ -2090,7 +2894,13 @@
      "example": {
       "word": "左右",
       "reading": "さゆう",
-      "meaning": "left and right; right and left"
+      "meaning": "left and right; right and left",
+      "furigana": [
+       [
+        "左右",
+        "さゆう"
+       ]
+      ]
      }
     }
    ],
@@ -2134,7 +2944,13 @@
      "example": {
       "word": "年",
       "reading": "とし",
-      "meaning": "year; age"
+      "meaning": "year; age",
+      "furigana": [
+       [
+        "年",
+        "とし"
+       ]
+      ]
      }
     },
     {
@@ -2143,7 +2959,17 @@
      "example": {
       "word": "来年",
       "reading": "らいねん",
-      "meaning": "next year"
+      "meaning": "next year",
+      "furigana": [
+       [
+        "来",
+        "らい"
+       ],
+       [
+        "年",
+        "ねん"
+       ]
+      ]
      }
     }
    ],
@@ -2187,7 +3013,13 @@
      "example": {
       "word": "本",
       "reading": "ほん",
-      "meaning": "book; volume"
+      "meaning": "book; volume",
+      "furigana": [
+       [
+        "本",
+        "ほん"
+       ]
+      ]
      }
     }
    ],
@@ -2222,7 +3054,17 @@
      "example": {
       "word": "学校",
       "reading": "がっこう",
-      "meaning": "school"
+      "meaning": "school",
+      "furigana": [
+       [
+        "学",
+        "がっ"
+       ],
+       [
+        "校",
+        "こう"
+       ]
+      ]
      }
     }
    ],
@@ -2261,7 +3103,13 @@
      "example": {
       "word": "男",
       "reading": "おとこ",
-      "meaning": "man; male"
+      "meaning": "man; male",
+      "furigana": [
+       [
+        "男",
+        "おとこ"
+       ]
+      ]
      }
     },
     {
@@ -2270,7 +3118,17 @@
      "example": {
       "word": "男性",
       "reading": "だんせい",
-      "meaning": "man; male"
+      "meaning": "man; male",
+      "furigana": [
+       [
+        "男",
+        "だん"
+       ],
+       [
+        "性",
+        "せい"
+       ]
+      ]
      }
     }
    ],
@@ -2310,7 +3168,16 @@
      "example": {
       "word": "お金",
       "reading": "おかね",
-      "meaning": "money"
+      "meaning": "money",
+      "furigana": [
+       [
+        "お"
+       ],
+       [
+        "金",
+        "かね"
+       ]
+      ]
      }
     },
     {
@@ -2319,7 +3186,21 @@
      "example": {
       "word": "金曜日",
       "reading": "きんようび",
-      "meaning": "Friday"
+      "meaning": "Friday",
+      "furigana": [
+       [
+        "金",
+        "きん"
+       ],
+       [
+        "曜",
+        "よう"
+       ],
+       [
+        "日",
+        "び"
+       ]
+      ]
      }
     }
    ],
@@ -2371,7 +3252,17 @@
      "example": {
       "word": "天気",
       "reading": "てんき",
-      "meaning": "weather; fair weather"
+      "meaning": "weather; fair weather",
+      "furigana": [
+       [
+        "天",
+        "てん"
+       ],
+       [
+        "気",
+        "き"
+       ]
+      ]
      }
     }
    ],
@@ -2410,7 +3301,13 @@
      "example": {
       "word": "北",
       "reading": "きた",
-      "meaning": "north; the North"
+      "meaning": "north; the North",
+      "furigana": [
+       [
+        "北",
+        "きた"
+       ]
+      ]
      }
     },
     {
@@ -2419,7 +3316,17 @@
      "example": {
       "word": "東北",
       "reading": "とうほく",
-      "meaning": "north-east"
+      "meaning": "north-east",
+      "furigana": [
+       [
+        "東",
+        "とう"
+       ],
+       [
+        "北",
+        "ほく"
+       ]
+      ]
      }
     }
    ],
@@ -2459,7 +3366,13 @@
      "example": {
       "word": "後",
       "reading": "あと",
-      "meaning": "after; later; behind"
+      "meaning": "after; later; behind",
+      "furigana": [
+       [
+        "後",
+        "あと"
+       ]
+      ]
      }
     },
     {
@@ -2468,7 +3381,17 @@
      "example": {
       "word": "午後",
       "reading": "ごご",
-      "meaning": "afternoon; p.m."
+      "meaning": "afternoon; p.m.",
+      "furigana": [
+       [
+        "午",
+        "ご"
+       ],
+       [
+        "後",
+        "ご"
+       ]
+      ]
      }
     }
    ],
@@ -2512,7 +3435,13 @@
      "example": {
       "word": "母",
       "reading": "はは",
-      "meaning": "mother"
+      "meaning": "mother",
+      "furigana": [
+       [
+        "母",
+        "はは"
+       ]
+      ]
      }
     }
    ],
@@ -2547,7 +3476,13 @@
      "example": {
       "word": "父",
       "reading": "ちち",
-      "meaning": "father"
+      "meaning": "father",
+      "furigana": [
+       [
+        "父",
+        "ちち"
+       ]
+      ]
      }
     }
    ],
@@ -2578,7 +3513,16 @@
      "example": {
       "word": "行く",
       "reading": "いく",
-      "meaning": "to go; to move (towards)"
+      "meaning": "to go; to move (towards)",
+      "furigana": [
+       [
+        "行",
+        "い"
+       ],
+       [
+        "く"
+       ]
+      ]
      }
     },
     {
@@ -2587,7 +3531,17 @@
      "example": {
       "word": "銀行",
       "reading": "ぎんこう",
-      "meaning": "bank; banking institution"
+      "meaning": "bank; banking institution",
+      "furigana": [
+       [
+        "銀",
+        "ぎん"
+       ],
+       [
+        "行",
+        "こう"
+       ]
+      ]
      }
     },
     {
@@ -2596,7 +3550,17 @@
      "example": {
       "word": "行事",
       "reading": "ぎょうじ",
-      "meaning": "event; function"
+      "meaning": "event; function",
+      "furigana": [
+       [
+        "行",
+        "ぎょう"
+       ],
+       [
+        "事",
+        "じ"
+       ]
+      ]
      }
     }
    ],
@@ -2641,7 +3605,13 @@
      "example": {
       "word": "西",
       "reading": "にし",
-      "meaning": "west"
+      "meaning": "west",
+      "furigana": [
+       [
+        "西",
+        "にし"
+       ]
+      ]
      }
     },
     {
@@ -2650,7 +3620,17 @@
      "example": {
       "word": "西洋",
       "reading": "せいよう",
-      "meaning": "the West; the Occident"
+      "meaning": "the West; the Occident",
+      "furigana": [
+       [
+        "西",
+        "せい"
+       ],
+       [
+        "洋",
+        "よう"
+       ]
+      ]
      }
     }
    ],
@@ -2686,7 +3666,16 @@
      "example": {
       "word": "長い",
       "reading": "ながい",
-      "meaning": "long (distance, length); long (time)"
+      "meaning": "long (distance, length); long (time)",
+      "furigana": [
+       [
+        "長",
+        "なが"
+       ],
+       [
+        "い"
+       ]
+      ]
      }
     },
     {
@@ -2695,7 +3684,17 @@
      "example": {
       "word": "社長",
       "reading": "しゃちょう",
-      "meaning": "company president; manager"
+      "meaning": "company president; manager",
+      "furigana": [
+       [
+        "社",
+        "しゃ"
+       ],
+       [
+        "長",
+        "ちょう"
+       ]
+      ]
      }
     }
    ],
@@ -2731,7 +3730,16 @@
      "example": {
       "word": "食べる",
       "reading": "たべる",
-      "meaning": "to eat; to live on (e.g. a salary)"
+      "meaning": "to eat; to live on (e.g. a salary)",
+      "furigana": [
+       [
+        "食",
+        "た"
+       ],
+       [
+        "べる"
+       ]
+      ]
      }
     },
     {
@@ -2740,7 +3748,17 @@
      "example": {
       "word": "食堂",
       "reading": "しょくどう",
-      "meaning": "dining room; dining hall"
+      "meaning": "dining room; dining hall",
+      "furigana": [
+       [
+        "食",
+        "しょく"
+       ],
+       [
+        "堂",
+        "どう"
+       ]
+      ]
      }
     }
    ],
@@ -2776,7 +3794,17 @@
      "example": {
       "word": "友達",
       "reading": "ともだち",
-      "meaning": "friend; companion"
+      "meaning": "friend; companion",
+      "furigana": [
+       [
+        "友",
+        "とも"
+       ],
+       [
+        "達",
+        "だち"
+       ]
+      ]
      }
     },
     {
@@ -2785,7 +3813,17 @@
      "example": {
       "word": "友人",
       "reading": "ゆうじん",
-      "meaning": "friend"
+      "meaning": "friend",
+      "furigana": [
+       [
+        "友",
+        "ゆう"
+       ],
+       [
+        "人",
+        "じん"
+       ]
+      ]
      }
     }
    ],
@@ -2829,7 +3867,13 @@
      "example": {
       "word": "国",
       "reading": "くに",
-      "meaning": "country; state"
+      "meaning": "country; state",
+      "furigana": [
+       [
+        "国",
+        "くに"
+       ]
+      ]
      }
     },
     {
@@ -2838,7 +3882,17 @@
      "example": {
       "word": "外国",
       "reading": "がいこく",
-      "meaning": "foreign country"
+      "meaning": "foreign country",
+      "furigana": [
+       [
+        "外",
+        "がい"
+       ],
+       [
+        "国",
+        "こく"
+       ]
+      ]
      }
     }
    ],
@@ -2882,7 +3936,13 @@
      "example": {
       "word": "外",
       "reading": "そと",
-      "meaning": "outside; exterior"
+      "meaning": "outside; exterior",
+      "furigana": [
+       [
+        "外",
+        "そと"
+       ]
+      ]
      }
     },
     {
@@ -2891,7 +3951,17 @@
      "example": {
       "word": "外国",
       "reading": "がいこく",
-      "meaning": "foreign country"
+      "meaning": "foreign country",
+      "furigana": [
+       [
+        "外",
+        "がい"
+       ],
+       [
+        "国",
+        "こく"
+       ]
+      ]
      }
     }
    ],
@@ -2931,7 +4001,16 @@
      "example": {
       "word": "書く",
       "reading": "かく",
-      "meaning": "to write; to compose"
+      "meaning": "to write; to compose",
+      "furigana": [
+       [
+        "書",
+        "か"
+       ],
+       [
+        "く"
+       ]
+      ]
      }
     },
     {
@@ -2940,7 +4019,21 @@
      "example": {
       "word": "図書館",
       "reading": "としょかん",
-      "meaning": "library"
+      "meaning": "library",
+      "furigana": [
+       [
+        "図",
+        "と"
+       ],
+       [
+        "書",
+        "しょ"
+       ],
+       [
+        "館",
+        "かん"
+       ]
+      ]
      }
     }
    ],
@@ -2980,7 +4073,17 @@
      "example": {
       "word": "毎日",
       "reading": "まいにち",
-      "meaning": "every day; daily"
+      "meaning": "every day; daily",
+      "furigana": [
+       [
+        "毎",
+        "まい"
+       ],
+       [
+        "日",
+        "にち"
+       ]
+      ]
      }
     }
    ],
@@ -3015,7 +4118,16 @@
      "example": {
       "word": "高い",
       "reading": "たかい",
-      "meaning": "high; tall"
+      "meaning": "high; tall",
+      "furigana": [
+       [
+        "高",
+        "たか"
+       ],
+       [
+        "い"
+       ]
+      ]
      }
     },
     {
@@ -3024,7 +4136,17 @@
      "example": {
       "word": "高校",
       "reading": "こうこう",
-      "meaning": "senior high school; high school"
+      "meaning": "senior high school; high school",
+      "furigana": [
+       [
+        "高",
+        "こう"
+       ],
+       [
+        "校",
+        "こう"
+       ]
+      ]
      }
     }
    ],
@@ -3072,7 +4194,13 @@
      "example": {
       "word": "今",
       "reading": "いま",
-      "meaning": "now; the present time"
+      "meaning": "now; the present time",
+      "furigana": [
+       [
+        "今",
+        "いま"
+       ]
+      ]
      }
     },
     {
@@ -3081,7 +4209,17 @@
      "example": {
       "word": "今週",
       "reading": "こんしゅう",
-      "meaning": "this week"
+      "meaning": "this week",
+      "furigana": [
+       [
+        "今",
+        "こん"
+       ],
+       [
+        "週",
+        "しゅう"
+       ]
+      ]
      }
     }
    ],
@@ -3121,7 +4259,13 @@
      "example": {
       "word": "何",
       "reading": "なに",
-      "meaning": "what"
+      "meaning": "what",
+      "furigana": [
+       [
+        "何",
+        "なに"
+       ]
+      ]
      }
     },
     {
@@ -3130,7 +4274,17 @@
      "example": {
       "word": "何時",
       "reading": "なんじ",
-      "meaning": "what time"
+      "meaning": "what time",
+      "furigana": [
+       [
+        "何",
+        "なん"
+       ],
+       [
+        "時",
+        "じ"
+       ]
+      ]
      }
     }
    ],
@@ -3178,7 +4332,13 @@
      "example": {
       "word": "前",
       "reading": "まえ",
-      "meaning": "in front (of); before (e.g. a building)"
+      "meaning": "in front (of); before (e.g. a building)",
+      "furigana": [
+       [
+        "前",
+        "まえ"
+       ]
+      ]
      }
     },
     {
@@ -3187,7 +4347,17 @@
      "example": {
       "word": "午前",
       "reading": "ごぜん",
-      "meaning": "morning; a.m."
+      "meaning": "morning; a.m.",
+      "furigana": [
+       [
+        "午",
+        "ご"
+       ],
+       [
+        "前",
+        "ぜん"
+       ]
+      ]
      }
     }
    ],
@@ -3235,7 +4405,17 @@
      "example": {
       "word": "午前",
       "reading": "ごぜん",
-      "meaning": "morning; a.m."
+      "meaning": "morning; a.m.",
+      "furigana": [
+       [
+        "午",
+        "ご"
+       ],
+       [
+        "前",
+        "ぜん"
+       ]
+      ]
      }
     }
    ],
@@ -3274,7 +4454,17 @@
      "example": {
       "word": "半分",
       "reading": "はんぶん",
-      "meaning": "half"
+      "meaning": "half",
+      "furigana": [
+       [
+        "半",
+        "はん"
+       ],
+       [
+        "分",
+        "ぶん"
+       ]
+      ]
      }
     }
    ],
@@ -3317,7 +4507,13 @@
      "example": {
       "word": "南",
       "reading": "みなみ",
-      "meaning": "south"
+      "meaning": "south",
+      "furigana": [
+       [
+        "南",
+        "みなみ"
+       ]
+      ]
      }
     },
     {
@@ -3326,7 +4522,17 @@
      "example": {
       "word": "南米",
       "reading": "なんべい",
-      "meaning": "South America"
+      "meaning": "South America",
+      "furigana": [
+       [
+        "南",
+        "なん"
+       ],
+       [
+        "米",
+        "べい"
+       ]
+      ]
      }
     }
    ],
@@ -3374,7 +4580,16 @@
      "example": {
       "word": "聞く",
       "reading": "きく",
-      "meaning": "to hear; to listen (e.g. to music)"
+      "meaning": "to hear; to listen (e.g. to music)",
+      "furigana": [
+       [
+        "聞",
+        "き"
+       ],
+       [
+        "く"
+       ]
+      ]
      }
     },
     {
@@ -3383,7 +4598,17 @@
      "example": {
       "word": "新聞",
       "reading": "しんぶん",
-      "meaning": "newspaper"
+      "meaning": "newspaper",
+      "furigana": [
+       [
+        "新",
+        "しん"
+       ],
+       [
+        "聞",
+        "ぶん"
+       ]
+      ]
      }
     }
    ],
@@ -3423,7 +4648,16 @@
      "example": {
       "word": "読む",
       "reading": "よむ",
-      "meaning": "to read; to recite (e.g. a sutra)"
+      "meaning": "to read; to recite (e.g. a sutra)",
+      "furigana": [
+       [
+        "読",
+        "よ"
+       ],
+       [
+        "む"
+       ]
+      ]
      }
     },
     {
@@ -3432,7 +4666,17 @@
      "example": {
       "word": "読書",
       "reading": "どくしょ",
-      "meaning": "reading (books)"
+      "meaning": "reading (books)",
+      "furigana": [
+       [
+        "読",
+        "どく"
+       ],
+       [
+        "書",
+        "しょ"
+       ]
+      ]
      }
     }
    ],
@@ -3480,7 +4724,13 @@
      "example": {
       "word": "間",
       "reading": "あいだ",
-      "meaning": "space (between); gap"
+      "meaning": "space (between); gap",
+      "furigana": [
+       [
+        "間",
+        "あいだ"
+       ]
+      ]
      }
     },
     {
@@ -3489,7 +4739,17 @@
      "example": {
       "word": "時間",
       "reading": "じかん",
-      "meaning": "time; hour"
+      "meaning": "time; hour",
+      "furigana": [
+       [
+        "時",
+        "じ"
+       ],
+       [
+        "間",
+        "かん"
+       ]
+      ]
      }
     }
    ],
@@ -3529,7 +4789,17 @@
      "example": {
       "word": "時間",
       "reading": "じかん",
-      "meaning": "time; hour"
+      "meaning": "time; hour",
+      "furigana": [
+       [
+        "時",
+        "じ"
+       ],
+       [
+        "間",
+        "かん"
+       ]
+      ]
      }
     },
     {
@@ -3538,7 +4808,13 @@
      "example": {
       "word": "時",
       "reading": "とき",
-      "meaning": "time; hour; moment"
+      "meaning": "time; hour; moment",
+      "furigana": [
+       [
+        "時",
+        "とき"
+       ]
+      ]
      }
     }
    ],
@@ -3582,7 +4858,16 @@
      "example": {
       "word": "来る",
       "reading": "くる",
-      "meaning": "to come (spatially or temporally); to approach"
+      "meaning": "to come (spatially or temporally); to approach",
+      "furigana": [
+       [
+        "来",
+        "く"
+       ],
+       [
+        "る"
+       ]
+      ]
      }
     },
     {
@@ -3591,7 +4876,17 @@
      "example": {
       "word": "来年",
       "reading": "らいねん",
-      "meaning": "next year"
+      "meaning": "next year",
+      "furigana": [
+       [
+        "来",
+        "らい"
+       ],
+       [
+        "年",
+        "ねん"
+       ]
+      ]
      }
     }
    ],
@@ -3643,7 +4938,16 @@
      "example": {
       "word": "話す",
       "reading": "はなす",
-      "meaning": "to talk; to speak"
+      "meaning": "to talk; to speak",
+      "furigana": [
+       [
+        "話",
+        "はな"
+       ],
+       [
+        "す"
+       ]
+      ]
      }
     },
     {
@@ -3652,7 +4956,17 @@
      "example": {
       "word": "会話",
       "reading": "かいわ",
-      "meaning": "conversation; to converse; to have a conversation"
+      "meaning": "conversation; to converse; to have a conversation",
+      "furigana": [
+       [
+        "会",
+        "かい"
+       ],
+       [
+        "話",
+        "わ"
+       ]
+      ]
      }
     }
    ],
@@ -3696,7 +5010,13 @@
      "example": {
       "word": "日本語",
       "reading": "にほんご",
-      "meaning": "Japanese (language)"
+      "meaning": "Japanese (language)",
+      "furigana": [
+       [
+        "日本語",
+        "にほんご"
+       ]
+      ]
      }
     }
    ],
@@ -3735,7 +5055,17 @@
      "example": {
       "word": "電話",
       "reading": "でんわ",
-      "meaning": "telephone; to call"
+      "meaning": "telephone; to call",
+      "furigana": [
+       [
+        "電",
+        "でん"
+       ],
+       [
+        "話",
+        "わ"
+       ]
+      ]
      }
     }
    ],
@@ -3774,7 +5104,13 @@
      "example": {
       "word": "東",
       "reading": "ひがし",
-      "meaning": "east"
+      "meaning": "east",
+      "furigana": [
+       [
+        "東",
+        "ひがし"
+       ]
+      ]
      }
     },
     {
@@ -3783,7 +5119,17 @@
      "example": {
       "word": "東京",
       "reading": "とうきょう",
-      "meaning": "Tokyo"
+      "meaning": "Tokyo",
+      "furigana": [
+       [
+        "東",
+        "とう"
+       ],
+       [
+        "京",
+        "きょう"
+       ]
+      ]
      }
     }
    ],
@@ -3834,6 +5180,15 @@
    "level": "N5",
    "kanji": [
     "白"
+   ],
+   "furigana": [
+    [
+     "白",
+     "しろ"
+    ],
+    [
+     "い"
+    ]
    ]
   },
   {
@@ -3844,6 +5199,16 @@
    "level": "N5",
    "kanji": [
     "時"
+   ],
+   "furigana": [
+    [
+     "時",
+     "とき"
+    ],
+    [
+     "々",
+     "どき"
+    ]
    ]
   },
   {
@@ -3855,6 +5220,16 @@
    "kanji": [
     "一",
     "日"
+   ],
+   "furigana": [
+    [
+     "一",
+     "いち"
+    ],
+    [
+     "日",
+     "にち"
+    ]
    ]
   },
   {
@@ -3865,6 +5240,15 @@
    "level": "N5",
    "kanji": [
     "後"
+   ],
+   "furigana": [
+    [
+     "後",
+     "うし"
+    ],
+    [
+     "ろ"
+    ]
    ]
   },
   {
@@ -3875,6 +5259,18 @@
    "level": "N5",
    "kanji": [
     "母"
+   ],
+   "furigana": [
+    [
+     "お"
+    ],
+    [
+     "母",
+     "かあ"
+    ],
+    [
+     "さん"
+    ]
    ]
   },
   {
@@ -3885,6 +5281,18 @@
    "level": "N5",
    "kanji": [
     "父"
+   ],
+   "furigana": [
+    [
+     "お"
+    ],
+    [
+     "父",
+     "とう"
+    ],
+    [
+     "さん"
+    ]
    ]
   },
   {
@@ -3896,6 +5304,19 @@
    "kanji": [
     "男",
     "子"
+   ],
+   "furigana": [
+    [
+     "男",
+     "おとこ"
+    ],
+    [
+     "の"
+    ],
+    [
+     "子",
+     "こ"
+    ]
    ]
   },
   {
@@ -3907,6 +5328,12 @@
    "kanji": [
     "大",
     "人"
+   ],
+   "furigana": [
+    [
+     "大人",
+     "おとな"
+    ]
    ]
   },
   {
@@ -3918,6 +5345,19 @@
    "kanji": [
     "女",
     "子"
+   ],
+   "furigana": [
+    [
+     "女",
+     "おんな"
+    ],
+    [
+     "の"
+    ],
+    [
+     "子",
+     "こ"
+    ]
    ]
   },
   {
@@ -3930,6 +5370,20 @@
     "外",
     "国",
     "人"
+   ],
+   "furigana": [
+    [
+     "外",
+     "がい"
+    ],
+    [
+     "国",
+     "こく"
+    ],
+    [
+     "人",
+     "じん"
+    ]
    ]
   },
   {
@@ -3941,6 +5395,12 @@
    "kanji": [
     "今",
     "日"
+   ],
+   "furigana": [
+    [
+     "今日",
+     "きょう"
+    ]
    ]
   },
   {
@@ -3952,6 +5412,12 @@
    "kanji": [
     "今",
     "年"
+   ],
+   "furigana": [
+    [
+     "今年",
+     "ことし"
+    ]
    ]
   },
   {
@@ -3963,6 +5429,16 @@
    "kanji": [
     "今",
     "月"
+   ],
+   "furigana": [
+    [
+     "今",
+     "こん"
+    ],
+    [
+     "月",
+     "げつ"
+    ]
    ]
   },
   {
@@ -3974,6 +5450,16 @@
    "kanji": [
     "先",
     "月"
+   ],
+   "furigana": [
+    [
+     "先",
+     "せん"
+    ],
+    [
+     "月",
+     "げつ"
+    ]
    ]
   },
   {
@@ -3985,6 +5471,16 @@
    "kanji": [
     "電",
     "気"
+   ],
+   "furigana": [
+    [
+     "電",
+     "でん"
+    ],
+    [
+     "気",
+     "き"
+    ]
    ]
   },
   {
@@ -3996,6 +5492,12 @@
    "kanji": [
     "一",
     "人"
+   ],
+   "furigana": [
+    [
+     "一人",
+     "ひとり"
+    ]
    ]
   },
   {
@@ -4007,6 +5509,12 @@
    "kanji": [
     "二",
     "人"
+   ],
+   "furigana": [
+    [
+     "二人",
+     "ふたり"
+    ]
    ]
   },
   {
@@ -4017,6 +5525,15 @@
    "level": "N5",
    "kanji": [
     "休"
+   ],
+   "furigana": [
+    [
+     "休",
+     "やす"
+    ],
+    [
+     "み"
+    ]
    ]
   },
   {
@@ -4027,6 +5544,15 @@
    "level": "N5",
    "kanji": [
     "四"
+   ],
+   "furigana": [
+    [
+     "四",
+     "よっ"
+    ],
+    [
+     "つ"
+    ]
    ]
   },
   {
@@ -4038,6 +5564,16 @@
    "kanji": [
     "来",
     "月"
+   ],
+   "furigana": [
+    [
+     "来",
+     "らい"
+    ],
+    [
+     "月",
+     "げつ"
+    ]
    ]
   },
   {
@@ -4048,6 +5584,15 @@
    "level": "N5",
    "kanji": [
     "上"
+   ],
+   "furigana": [
+    [
+     "上",
+     "あ"
+    ],
+    [
+     "げる"
+    ]
    ]
   },
   {
@@ -4058,6 +5603,15 @@
    "level": "N5",
    "kanji": [
     "出"
+   ],
+   "furigana": [
+    [
+     "出",
+     "で"
+    ],
+    [
+     "かける"
+    ]
    ]
   },
   {
@@ -4068,6 +5622,15 @@
    "level": "N5",
    "kanji": [
     "見"
+   ],
+   "furigana": [
+    [
+     "見",
+     "み"
+    ],
+    [
+     "せる"
+    ]
    ]
   }
  ],
@@ -4149,731 +5712,4069 @@
   "一": [
    {
     "ja": "一番好きな色は青です。",
-    "en": "My favorite color is blue."
+    "en": "My favorite color is blue.",
+    "furigana": [
+     [
+      "一",
+      "いち"
+     ],
+     [
+      "番",
+      "ばん"
+     ],
+     [
+      "好",
+      "す"
+     ],
+     [
+      "きな"
+     ],
+     [
+      "色",
+      "いろ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "青",
+      "あお"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "りんごを一つください。",
-    "en": "One apple, please."
+    "en": "One apple, please.",
+    "furigana": [
+     [
+      "りんごを"
+     ],
+     [
+      "一",
+      "ひと"
+     ],
+     [
+      "つください。"
+     ]
+    ]
    }
   ],
   "二": [
    {
     "ja": "二月は寒いです。",
-    "en": "February is cold."
+    "en": "February is cold.",
+    "furigana": [
+     [
+      "二",
+      "に"
+     ],
+     [
+      "月",
+      "がつ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "寒",
+      "さむ"
+     ],
+     [
+      "いです。"
+     ]
+    ]
    },
    {
     "ja": "りんごを二つください。",
-    "en": "Two apples, please."
+    "en": "Two apples, please.",
+    "furigana": [
+     [
+      "りんごを"
+     ],
+     [
+      "二",
+      "ふた"
+     ],
+     [
+      "つください。"
+     ]
+    ]
    }
   ],
   "三": [
    {
     "ja": "三人で映画を見ます。",
-    "en": "The three of us will watch a movie."
+    "en": "The three of us will watch a movie.",
+    "furigana": [
+     [
+      "三",
+      "さん"
+     ],
+     [
+      "人",
+      "にん"
+     ],
+     [
+      "で"
+     ],
+     [
+      "映",
+      "えい"
+     ],
+     [
+      "画",
+      "が"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    },
    {
     "ja": "みかんを三つください。",
-    "en": "Three mandarins, please."
+    "en": "Three mandarins, please.",
+    "furigana": [
+     [
+      "みかんを"
+     ],
+     [
+      "三",
+      "みっ"
+     ],
+     [
+      "つください。"
+     ]
+    ]
    }
   ],
   "四": [
    {
     "ja": "答えは四です。",
-    "en": "The answer is four."
+    "en": "The answer is four.",
+    "furigana": [
+     [
+      "答",
+      "こた"
+     ],
+     [
+      "えは"
+     ],
+     [
+      "四",
+      "よん"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "四月に日本へ行きます。",
-    "en": "I'm going to Japan in April."
+    "en": "I'm going to Japan in April.",
+    "furigana": [
+     [
+      "四",
+      "し"
+     ],
+     [
+      "月",
+      "がつ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "日",
+      "にっ"
+     ],
+     [
+      "本",
+      "ぽん"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    }
   ],
   "五": [
    {
     "ja": "五時に会いましょう。",
-    "en": "Let's meet at five."
+    "en": "Let's meet at five.",
+    "furigana": [
+     [
+      "五",
+      "ご"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "会",
+      "あ"
+     ],
+     [
+      "いましょう。"
+     ]
+    ]
    },
    {
     "ja": "みかんを五つください。",
-    "en": "Five mandarins, please."
+    "en": "Five mandarins, please.",
+    "furigana": [
+     [
+      "みかんを"
+     ],
+     [
+      "五",
+      "いつ"
+     ],
+     [
+      "つください。"
+     ]
+    ]
    }
   ],
   "六": [
    {
     "ja": "六時に起きます。",
-    "en": "I get up at six."
+    "en": "I get up at six.",
+    "furigana": [
+     [
+      "六",
+      "ろく"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "起",
+      "お"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    },
    {
     "ja": "卵を六つ買いました。",
-    "en": "I bought six eggs."
+    "en": "I bought six eggs.",
+    "furigana": [
+     [
+      "卵",
+      "たまご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "六",
+      "むっ"
+     ],
+     [
+      "つ"
+     ],
+     [
+      "買",
+      "か"
+     ],
+     [
+      "いました。"
+     ]
+    ]
    }
   ],
   "七": [
    {
     "ja": "みかんを七つください。",
-    "en": "Seven mandarins, please."
+    "en": "Seven mandarins, please.",
+    "furigana": [
+     [
+      "みかんを"
+     ],
+     [
+      "七",
+      "なな"
+     ],
+     [
+      "つください。"
+     ]
+    ]
    },
    {
     "ja": "七時に起きます。",
-    "en": "I get up at seven."
+    "en": "I get up at seven.",
+    "furigana": [
+     [
+      "七",
+      "しち"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "起",
+      "お"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    }
   ],
   "八": [
    {
     "ja": "八時に学校へ行きます。",
-    "en": "I go to school at eight."
+    "en": "I go to school at eight.",
+    "furigana": [
+     [
+      "八",
+      "はち"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "学",
+      "がっ"
+     ],
+     [
+      "校",
+      "こう"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    },
    {
     "ja": "みかんを八つください。",
-    "en": "Eight mandarins, please."
+    "en": "Eight mandarins, please.",
+    "furigana": [
+     [
+      "みかんを"
+     ],
+     [
+      "八",
+      "やっ"
+     ],
+     [
+      "つください。"
+     ]
+    ]
    }
   ],
   "九": [
    {
     "ja": "九番のバスに乗ります。",
-    "en": "I'll take the number nine bus."
+    "en": "I'll take the number nine bus.",
+    "furigana": [
+     [
+      "九",
+      "きゅう"
+     ],
+     [
+      "番",
+      "ばん"
+     ],
+     [
+      "のバスに"
+     ],
+     [
+      "乗",
+      "の"
+     ],
+     [
+      "ります。"
+     ]
+    ]
    },
    {
     "ja": "九時に寝ます。",
-    "en": "I go to bed at nine."
+    "en": "I go to bed at nine.",
+    "furigana": [
+     [
+      "九",
+      "く"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "寝",
+      "ね"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    }
   ],
   "十": [
    {
     "ja": "十時に寝ます。",
-    "en": "I go to bed at ten."
+    "en": "I go to bed at ten.",
+    "furigana": [
+     [
+      "十",
+      "じゅう"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "寝",
+      "ね"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    },
    {
-    "ja": "娘は今年で十（とお）になります。",
-    "en": "She turns ten this year."
+    "ja": "娘は今年で十になります。",
+    "en": "She turns ten this year.",
+    "furigana": [
+     [
+      "娘",
+      "むすめ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "今年",
+      "ことし"
+     ],
+     [
+      "で"
+     ],
+     [
+      "十",
+      "じゅう"
+     ],
+     [
+      "になります。"
+     ]
+    ]
    }
   ],
   "百": [
    {
     "ja": "これは百円です。",
-    "en": "This is 100 yen."
+    "en": "This is 100 yen.",
+    "furigana": [
+     [
+      "これは"
+     ],
+     [
+      "百",
+      "ひゃく"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "千": [
    {
     "ja": "これは千円です。",
-    "en": "This is 1,000 yen."
+    "en": "This is 1,000 yen.",
+    "furigana": [
+     [
+      "これは"
+     ],
+     [
+      "千",
+      "せん"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "万": [
    {
     "ja": "これは一万円です。",
-    "en": "This is 10,000 yen."
+    "en": "This is 10,000 yen.",
+    "furigana": [
+     [
+      "これは"
+     ],
+     [
+      "一",
+      "いち"
+     ],
+     [
+      "万",
+      "まん"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "人": [
    {
     "ja": "あの人は先生です。",
-    "en": "That person is a teacher."
+    "en": "That person is a teacher.",
+    "furigana": [
+     [
+      "あの"
+     ],
+     [
+      "人",
+      "ひと"
+     ],
+     [
+      "は"
+     ],
+     [
+      "先",
+      "せん"
+     ],
+     [
+      "生",
+      "せい"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "日本人の友達がいます。",
-    "en": "I have a Japanese friend."
+    "en": "I have a Japanese friend.",
+    "furigana": [
+     [
+      "日本人",
+      "にほんじん"
+     ],
+     [
+      "の"
+     ],
+     [
+      "友",
+      "とも"
+     ],
+     [
+      "達",
+      "だち"
+     ],
+     [
+      "がいます。"
+     ]
+    ]
    }
   ],
   "入": [
    {
     "ja": "部屋に入ってください。",
-    "en": "Please come in."
+    "en": "Please come in.",
+    "furigana": [
+     [
+      "部屋",
+      "へや"
+     ],
+     [
+      "に"
+     ],
+     [
+      "入",
+      "はい"
+     ],
+     [
+      "ってください。"
+     ]
+    ]
    },
    {
     "ja": "四月に大学へ入学します。",
-    "en": "I'll enter university in April."
+    "en": "I'll enter university in April.",
+    "furigana": [
+     [
+      "四",
+      "し"
+     ],
+     [
+      "月",
+      "がつ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "大",
+      "だい"
+     ],
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "入",
+      "にゅう"
+     ],
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "します。"
+     ]
+    ]
    }
   ],
   "土": [
    {
     "ja": "土曜日に公園へ行きます。",
-    "en": "I'll go to the park on Saturday."
+    "en": "I'll go to the park on Saturday.",
+    "furigana": [
+     [
+      "土",
+      "ど"
+     ],
+     [
+      "曜",
+      "よう"
+     ],
+     [
+      "日",
+      "び"
+     ],
+     [
+      "に"
+     ],
+     [
+      "公",
+      "こう"
+     ],
+     [
+      "園",
+      "えん"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    },
    {
     "ja": "庭の土を触りました。",
-    "en": "I touched the soil in the garden."
+    "en": "I touched the soil in the garden.",
+    "furigana": [
+     [
+      "庭",
+      "にわ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "土",
+      "ど"
+     ],
+     [
+      "を"
+     ],
+     [
+      "触",
+      "さわ"
+     ],
+     [
+      "りました。"
+     ]
+    ]
    }
   ],
   "大": [
    {
     "ja": "この犬は大きいです。",
-    "en": "This dog is big."
+    "en": "This dog is big.",
+    "furigana": [
+     [
+      "この"
+     ],
+     [
+      "犬",
+      "いぬ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "大",
+      "おお"
+     ],
+     [
+      "きいです。"
+     ]
+    ]
    },
    {
     "ja": "大学で日本語を勉強します。",
-    "en": "I study Japanese at university."
+    "en": "I study Japanese at university.",
+    "furigana": [
+     [
+      "大",
+      "だい"
+     ],
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "で"
+     ],
+     [
+      "日本語",
+      "にほんご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "勉",
+      "べん"
+     ],
+     [
+      "強",
+      "きょう"
+     ],
+     [
+      "します。"
+     ]
+    ]
    }
   ],
   "女": [
    {
     "ja": "あの女の人は医者です。",
-    "en": "That woman is a doctor."
+    "en": "That woman is a doctor.",
+    "furigana": [
+     [
+      "あの"
+     ],
+     [
+      "女",
+      "おんな"
+     ],
+     [
+      "の"
+     ],
+     [
+      "人",
+      "ひと"
+     ],
+     [
+      "は"
+     ],
+     [
+      "医",
+      "い"
+     ],
+     [
+      "者",
+      "しゃ"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "このクラスは女子が多いです。",
-    "en": "There are many girls in this class."
+    "en": "There are many girls in this class.",
+    "furigana": [
+     [
+      "このクラスは"
+     ],
+     [
+      "女",
+      "じょ"
+     ],
+     [
+      "子",
+      "し"
+     ],
+     [
+      "が"
+     ],
+     [
+      "多",
+      "おお"
+     ],
+     [
+      "いです。"
+     ]
+    ]
    }
   ],
   "子": [
    {
     "ja": "子供が公園で遊んでいます。",
-    "en": "Children are playing in the park."
+    "en": "Children are playing in the park.",
+    "furigana": [
+     [
+      "子",
+      "こ"
+     ],
+     [
+      "供",
+      "ども"
+     ],
+     [
+      "が"
+     ],
+     [
+      "公",
+      "こう"
+     ],
+     [
+      "園",
+      "えん"
+     ],
+     [
+      "で"
+     ],
+     [
+      "遊",
+      "あそ"
+     ],
+     [
+      "んでいます。"
+     ]
+    ]
    },
    {
     "ja": "姉は女子大生です。",
-    "en": "My older sister is a women's-college student."
+    "en": "My older sister is a women's-college student.",
+    "furigana": [
+     [
+      "姉",
+      "あね"
+     ],
+     [
+      "は"
+     ],
+     [
+      "女",
+      "じょ"
+     ],
+     [
+      "子",
+      "し"
+     ],
+     [
+      "大",
+      "だい"
+     ],
+     [
+      "生",
+      "せい"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "小": [
    {
     "ja": "小さい猫を飼っています。",
-    "en": "I have a small cat."
+    "en": "I have a small cat.",
+    "furigana": [
+     [
+      "小",
+      "ちい"
+     ],
+     [
+      "さい"
+     ],
+     [
+      "猫",
+      "ねこ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "飼",
+      "か"
+     ],
+     [
+      "っています。"
+     ]
+    ]
    },
    {
     "ja": "小学校は駅の近くです。",
-    "en": "The elementary school is near the station."
+    "en": "The elementary school is near the station.",
+    "furigana": [
+     [
+      "小",
+      "しょう"
+     ],
+     [
+      "学",
+      "がっ"
+     ],
+     [
+      "校",
+      "こう"
+     ],
+     [
+      "は"
+     ],
+     [
+      "駅",
+      "えき"
+     ],
+     [
+      "の"
+     ],
+     [
+      "近",
+      "ちか"
+     ],
+     [
+      "くです。"
+     ]
+    ]
    }
   ],
   "山": [
    {
     "ja": "週末、山に登ります。",
-    "en": "I'll climb a mountain this weekend."
+    "en": "I'll climb a mountain this weekend.",
+    "furigana": [
+     [
+      "週",
+      "しゅう"
+     ],
+     [
+      "末",
+      "まつ"
+     ],
+     [
+      "、"
+     ],
+     [
+      "山",
+      "やま"
+     ],
+     [
+      "に"
+     ],
+     [
+      "登",
+      "のぼ"
+     ],
+     [
+      "ります。"
+     ]
+    ]
    },
    {
     "ja": "富士山を見ました。",
-    "en": "I saw Mt. Fuji."
+    "en": "I saw Mt. Fuji.",
+    "furigana": [
+     [
+      "富",
+      "ふ"
+     ],
+     [
+      "士",
+      "じ"
+     ],
+     [
+      "山",
+      "さん"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "ました。"
+     ]
+    ]
    }
   ],
   "川": [
    {
     "ja": "川で魚を見ました。",
-    "en": "I saw fish in the river."
+    "en": "I saw fish in the river.",
+    "furigana": [
+     [
+      "川",
+      "かわ"
+     ],
+     [
+      "で"
+     ],
+     [
+      "魚",
+      "さかな"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "ました。"
+     ]
+    ]
    }
   ],
   "日": [
    {
     "ja": "今日はいい日です。",
-    "en": "Today is a nice day."
+    "en": "Today is a nice day.",
+    "furigana": [
+     [
+      "今日",
+      "きょう"
+     ],
+     [
+      "はいい"
+     ],
+     [
+      "日",
+      "ひ"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "日曜日に友達と会います。",
-    "en": "I'll see a friend on Sunday."
+    "en": "I'll see a friend on Sunday.",
+    "furigana": [
+     [
+      "日",
+      "にち"
+     ],
+     [
+      "曜",
+      "よう"
+     ],
+     [
+      "日",
+      "び"
+     ],
+     [
+      "に"
+     ],
+     [
+      "友",
+      "とも"
+     ],
+     [
+      "達",
+      "だち"
+     ],
+     [
+      "と"
+     ],
+     [
+      "会",
+      "あ"
+     ],
+     [
+      "います。"
+     ]
+    ]
    }
   ],
   "月": [
    {
     "ja": "月がきれいです。",
-    "en": "The moon is beautiful."
+    "en": "The moon is beautiful.",
+    "furigana": [
+     [
+      "月",
+      "つき"
+     ],
+     [
+      "がきれいです。"
+     ]
+    ]
    },
    {
     "ja": "月曜日にテストがあります。",
-    "en": "There's a test on Monday."
+    "en": "There's a test on Monday.",
+    "furigana": [
+     [
+      "月",
+      "げつ"
+     ],
+     [
+      "曜",
+      "よう"
+     ],
+     [
+      "日",
+      "び"
+     ],
+     [
+      "にテストがあります。"
+     ]
+    ]
    }
   ],
   "木": [
    {
     "ja": "木の下で休みます。",
-    "en": "I'll rest under the tree."
+    "en": "I'll rest under the tree.",
+    "furigana": [
+     [
+      "木",
+      "き"
+     ],
+     [
+      "の"
+     ],
+     [
+      "下",
+      "した"
+     ],
+     [
+      "で"
+     ],
+     [
+      "休",
+      "やす"
+     ],
+     [
+      "みます。"
+     ]
+    ]
    },
    {
     "ja": "木曜日に会いましょう。",
-    "en": "Let's meet on Thursday."
+    "en": "Let's meet on Thursday.",
+    "furigana": [
+     [
+      "木",
+      "もく"
+     ],
+     [
+      "曜",
+      "よう"
+     ],
+     [
+      "日",
+      "び"
+     ],
+     [
+      "に"
+     ],
+     [
+      "会",
+      "あ"
+     ],
+     [
+      "いましょう。"
+     ]
+    ]
    }
   ],
   "気": [
    {
     "ja": "祖母はとても元気です。",
-    "en": "My grandmother is very well."
+    "en": "My grandmother is very well.",
+    "furigana": [
+     [
+      "祖母",
+      "そぼ"
+     ],
+     [
+      "はとても"
+     ],
+     [
+      "元",
+      "げん"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "水": [
    {
     "ja": "水をください。",
-    "en": "Water, please."
+    "en": "Water, please.",
+    "furigana": [
+     [
+      "水",
+      "みず"
+     ],
+     [
+      "をください。"
+     ]
+    ]
    },
    {
     "ja": "水曜日は休みです。",
-    "en": "Wednesday is a day off."
+    "en": "Wednesday is a day off.",
+    "furigana": [
+     [
+      "水",
+      "すい"
+     ],
+     [
+      "曜",
+      "よう"
+     ],
+     [
+      "日",
+      "び"
+     ],
+     [
+      "は"
+     ],
+     [
+      "休",
+      "やす"
+     ],
+     [
+      "みです。"
+     ]
+    ]
    }
   ],
   "火": [
    {
     "ja": "火を消してください。",
-    "en": "Please put the fire out."
+    "en": "Please put the fire out.",
+    "furigana": [
+     [
+      "火",
+      "ひ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "消",
+      "け"
+     ],
+     [
+      "してください。"
+     ]
+    ]
    },
    {
     "ja": "火曜日に来てください。",
-    "en": "Please come on Tuesday."
+    "en": "Please come on Tuesday.",
+    "furigana": [
+     [
+      "火",
+      "か"
+     ],
+     [
+      "曜",
+      "よう"
+     ],
+     [
+      "日",
+      "び"
+     ],
+     [
+      "に"
+     ],
+     [
+      "来",
+      "き"
+     ],
+     [
+      "てください。"
+     ]
+    ]
    }
   ],
   "生": [
    {
     "ja": "先生は教室にいます。",
-    "en": "The teacher is in the classroom."
+    "en": "The teacher is in the classroom.",
+    "furigana": [
+     [
+      "先",
+      "せん"
+     ],
+     [
+      "生",
+      "せい"
+     ],
+     [
+      "は"
+     ],
+     [
+      "教",
+      "きょう"
+     ],
+     [
+      "室",
+      "しつ"
+     ],
+     [
+      "にいます。"
+     ]
+    ]
    },
    {
     "ja": "東京で生まれました。",
-    "en": "I was born in Tokyo."
+    "en": "I was born in Tokyo.",
+    "furigana": [
+     [
+      "東",
+      "とう"
+     ],
+     [
+      "京",
+      "きょう"
+     ],
+     [
+      "で"
+     ],
+     [
+      "生",
+      "う"
+     ],
+     [
+      "まれました。"
+     ]
+    ]
    }
   ],
   "白": [
    {
     "ja": "白い花が好きです。",
-    "en": "I like white flowers."
+    "en": "I like white flowers.",
+    "furigana": [
+     [
+      "白",
+      "しろ"
+     ],
+     [
+      "い"
+     ],
+     [
+      "花",
+      "はな"
+     ],
+     [
+      "が"
+     ],
+     [
+      "好",
+      "す"
+     ],
+     [
+      "きです。"
+     ]
+    ]
    },
    {
     "ja": "白紙に名前を書いてください。",
-    "en": "Please write your name on a blank sheet."
+    "en": "Please write your name on a blank sheet.",
+    "furigana": [
+     [
+      "白",
+      "はく"
+     ],
+     [
+      "紙",
+      "し"
+     ],
+     [
+      "に"
+     ],
+     [
+      "名",
+      "な"
+     ],
+     [
+      "前",
+      "まえ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "書",
+      "か"
+     ],
+     [
+      "いてください。"
+     ]
+    ]
    }
   ],
   "車": [
    {
     "ja": "車でスーパーへ行きます。",
-    "en": "I'll go to the supermarket by car."
+    "en": "I'll go to the supermarket by car.",
+    "furigana": [
+     [
+      "車",
+      "くるま"
+     ],
+     [
+      "でスーパーへ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    },
    {
     "ja": "電車は八時に来ます。",
-    "en": "The train comes at eight."
+    "en": "The train comes at eight.",
+    "furigana": [
+     [
+      "電",
+      "でん"
+     ],
+     [
+      "車",
+      "しゃ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "八",
+      "はち"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "来",
+      "き"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    }
   ],
   "雨": [
    {
     "ja": "雨が降っています。",
-    "en": "It's raining."
+    "en": "It's raining.",
+    "furigana": [
+     [
+      "雨",
+      "あめ"
+     ],
+     [
+      "が"
+     ],
+     [
+      "降",
+      "ふ"
+     ],
+     [
+      "っています。"
+     ]
+    ]
    }
   ],
   "上": [
    {
     "ja": "本は机の上です。",
-    "en": "The book is on the desk."
+    "en": "The book is on the desk.",
+    "furigana": [
+     [
+      "本",
+      "ほん"
+     ],
+     [
+      "は"
+     ],
+     [
+      "机",
+      "つくえ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "上",
+      "うえ"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "料理が上手ですね。",
-    "en": "You're good at cooking."
+    "en": "You're good at cooking.",
+    "furigana": [
+     [
+      "料",
+      "りょう"
+     ],
+     [
+      "理",
+      "り"
+     ],
+     [
+      "が"
+     ],
+     [
+      "上手",
+      "じょうず"
+     ],
+     [
+      "ですね。"
+     ]
+    ]
    }
   ],
   "下": [
    {
     "ja": "猫は机の下にいます。",
-    "en": "The cat is under the desk."
+    "en": "The cat is under the desk.",
+    "furigana": [
+     [
+      "猫",
+      "ねこ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "机",
+      "つくえ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "下",
+      "した"
+     ],
+     [
+      "にいます。"
+     ]
+    ]
    },
    {
     "ja": "地下鉄で行きます。",
-    "en": "I'll go by subway."
+    "en": "I'll go by subway.",
+    "furigana": [
+     [
+      "地",
+      "ち"
+     ],
+     [
+      "下",
+      "か"
+     ],
+     [
+      "鉄",
+      "てつ"
+     ],
+     [
+      "で"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    }
   ],
   "中": [
    {
     "ja": "鍵はかばんの中です。",
-    "en": "The key is in the bag."
+    "en": "The key is in the bag.",
+    "furigana": [
+     [
+      "鍵",
+      "かぎ"
+     ],
+     [
+      "はかばんの"
+     ],
+     [
+      "中",
+      "なか"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "中国の映画を見ました。",
-    "en": "I saw a Chinese movie."
+    "en": "I saw a Chinese movie.",
+    "furigana": [
+     [
+      "中",
+      "ちゅう"
+     ],
+     [
+      "国",
+      "ごく"
+     ],
+     [
+      "の"
+     ],
+     [
+      "映",
+      "えい"
+     ],
+     [
+      "画",
+      "が"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "ました。"
+     ]
+    ]
    }
   ],
   "休": [
    {
     "ja": "日曜日は家で休みます。",
-    "en": "I rest at home on Sunday."
+    "en": "I rest at home on Sunday.",
+    "furigana": [
+     [
+      "日",
+      "にち"
+     ],
+     [
+      "曜",
+      "よう"
+     ],
+     [
+      "日",
+      "び"
+     ],
+     [
+      "は"
+     ],
+     [
+      "家",
+      "いえ"
+     ],
+     [
+      "で"
+     ],
+     [
+      "休",
+      "やす"
+     ],
+     [
+      "みます。"
+     ]
+    ]
    },
    {
     "ja": "明日は休日です。",
-    "en": "Tomorrow is a holiday."
+    "en": "Tomorrow is a holiday.",
+    "furigana": [
+     [
+      "明日",
+      "あした"
+     ],
+     [
+      "は"
+     ],
+     [
+      "休日",
+      "きゅうじつ"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "先": [
    {
     "ja": "先に入ってください。",
-    "en": "Please go in first."
+    "en": "Please go in first.",
+    "furigana": [
+     [
+      "先",
+      "さき"
+     ],
+     [
+      "に"
+     ],
+     [
+      "入",
+      "はい"
+     ],
+     [
+      "ってください。"
+     ]
+    ]
    },
    {
     "ja": "先生は日本語を教えます。",
-    "en": "The teacher teaches Japanese."
+    "en": "The teacher teaches Japanese.",
+    "furigana": [
+     [
+      "先",
+      "せん"
+     ],
+     [
+      "生",
+      "せい"
+     ],
+     [
+      "は"
+     ],
+     [
+      "日本語",
+      "にほんご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "教",
+      "おし"
+     ],
+     [
+      "えます。"
+     ]
+    ]
    }
   ],
   "円": [
    {
     "ja": "この本は五百円です。",
-    "en": "This book is 500 yen."
+    "en": "This book is 500 yen.",
+    "furigana": [
+     [
+      "この"
+     ],
+     [
+      "本",
+      "ほん"
+     ],
+     [
+      "は"
+     ],
+     [
+      "五",
+      "ご"
+     ],
+     [
+      "百",
+      "ひゃく"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "出": [
    {
     "ja": "朝、家を出ます。",
-    "en": "I leave the house in the morning."
+    "en": "I leave the house in the morning.",
+    "furigana": [
+     [
+      "朝",
+      "あさ"
+     ],
+     [
+      "、"
+     ],
+     [
+      "家",
+      "いえ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "出",
+      "で"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    },
    {
     "ja": "宿題を出してください。",
-    "en": "Please turn in the homework."
+    "en": "Please turn in the homework.",
+    "furigana": [
+     [
+      "宿",
+      "しゅく"
+     ],
+     [
+      "題",
+      "だい"
+     ],
+     [
+      "を"
+     ],
+     [
+      "出",
+      "だ"
+     ],
+     [
+      "してください。"
+     ]
+    ]
    }
   ],
   "見": [
    {
     "ja": "今夜、映画を見ます。",
-    "en": "I'll watch a movie tonight."
+    "en": "I'll watch a movie tonight.",
+    "furigana": [
+     [
+      "今",
+      "こん"
+     ],
+     [
+      "夜",
+      "や"
+     ],
+     [
+      "、"
+     ],
+     [
+      "映",
+      "えい"
+     ],
+     [
+      "画",
+      "が"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    },
    {
     "ja": "先生の意見を聞きました。",
-    "en": "I listened to the teacher's opinion."
+    "en": "I listened to the teacher's opinion.",
+    "furigana": [
+     [
+      "先",
+      "せん"
+     ],
+     [
+      "生",
+      "せい"
+     ],
+     [
+      "の"
+     ],
+     [
+      "意",
+      "い"
+     ],
+     [
+      "見",
+      "けん"
+     ],
+     [
+      "を"
+     ],
+     [
+      "聞",
+      "き"
+     ],
+     [
+      "きました。"
+     ]
+    ]
    }
   ],
   "右": [
    {
     "ja": "右に曲がってください。",
-    "en": "Please turn right."
+    "en": "Please turn right.",
+    "furigana": [
+     [
+      "右",
+      "みぎ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "曲",
+      "ま"
+     ],
+     [
+      "がってください。"
+     ]
+    ]
    },
    {
     "ja": "左右を見てください。",
-    "en": "Please look left and right."
+    "en": "Please look left and right.",
+    "furigana": [
+     [
+      "左右",
+      "さゆう"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "てください。"
+     ]
+    ]
    }
   ],
   "名": [
    {
     "ja": "名前を書いてください。",
-    "en": "Please write your name."
+    "en": "Please write your name.",
+    "furigana": [
+     [
+      "名",
+      "な"
+     ],
+     [
+      "前",
+      "まえ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "書",
+      "か"
+     ],
+     [
+      "いてください。"
+     ]
+    ]
    },
    {
     "ja": "有名な店です。",
-    "en": "It's a famous shop."
+    "en": "It's a famous shop.",
+    "furigana": [
+     [
+      "有",
+      "ゆう"
+     ],
+     [
+      "名",
+      "めい"
+     ],
+     [
+      "な"
+     ],
+     [
+      "店",
+      "みせ"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "学": [
    {
     "ja": "私は学生です。",
-    "en": "I am a student."
+    "en": "I am a student.",
+    "furigana": [
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "は"
+     ],
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "生",
+      "せい"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "大学で日本語を学びます。",
-    "en": "I study Japanese at university."
+    "en": "I study Japanese at university.",
+    "furigana": [
+     [
+      "大",
+      "だい"
+     ],
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "で"
+     ],
+     [
+      "日本語",
+      "にほんご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "学",
+      "まな"
+     ],
+     [
+      "びます。"
+     ]
+    ]
    }
   ],
   "左": [
    {
     "ja": "左に曲がってください。",
-    "en": "Please turn left."
+    "en": "Please turn left.",
+    "furigana": [
+     [
+      "左",
+      "ひだり"
+     ],
+     [
+      "に"
+     ],
+     [
+      "曲",
+      "ま"
+     ],
+     [
+      "がってください。"
+     ]
+    ]
    },
    {
     "ja": "左右をよく見てください。",
-    "en": "Please look carefully left and right."
+    "en": "Please look carefully left and right.",
+    "furigana": [
+     [
+      "左右",
+      "さゆう"
+     ],
+     [
+      "をよく"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "てください。"
+     ]
+    ]
    }
   ],
   "年": [
    {
-    "ja": "兄と私は年（とし）が三つ違います。",
-    "en": "My older brother and I are three years apart."
+    "ja": "兄と私は年が三つ違います。",
+    "en": "My older brother and I are three years apart.",
+    "furigana": [
+     [
+      "兄",
+      "あに"
+     ],
+     [
+      "と"
+     ],
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "は"
+     ],
+     [
+      "年",
+      "とし"
+     ],
+     [
+      "が"
+     ],
+     [
+      "三",
+      "みっ"
+     ],
+     [
+      "つ"
+     ],
+     [
+      "違",
+      "ちが"
+     ],
+     [
+      "います。"
+     ]
+    ]
    },
    {
     "ja": "来年、大学を卒業します。",
-    "en": "I'll graduate next year."
+    "en": "I'll graduate next year.",
+    "furigana": [
+     [
+      "来",
+      "らい"
+     ],
+     [
+      "年",
+      "ねん"
+     ],
+     [
+      "、"
+     ],
+     [
+      "大",
+      "だい"
+     ],
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "を"
+     ],
+     [
+      "卒",
+      "そつ"
+     ],
+     [
+      "業",
+      "ぎょう"
+     ],
+     [
+      "します。"
+     ]
+    ]
    },
    {
     "ja": "年に一度、実家に帰ります。",
-    "en": "I go back to my parents' house once a year."
+    "en": "I go back to my parents' house once a year.",
+    "furigana": [
+     [
+      "年",
+      "とし"
+     ],
+     [
+      "に"
+     ],
+     [
+      "一",
+      "いち"
+     ],
+     [
+      "度",
+      "ど"
+     ],
+     [
+      "、"
+     ],
+     [
+      "実",
+      "じっ"
+     ],
+     [
+      "家",
+      "か"
+     ],
+     [
+      "に"
+     ],
+     [
+      "帰",
+      "かえ"
+     ],
+     [
+      "ります。"
+     ]
+    ]
    }
   ],
   "本": [
    {
     "ja": "この本を読みました。",
-    "en": "I read this book."
+    "en": "I read this book.",
+    "furigana": [
+     [
+      "この"
+     ],
+     [
+      "本",
+      "ほん"
+     ],
+     [
+      "を"
+     ],
+     [
+      "読",
+      "よ"
+     ],
+     [
+      "みました。"
+     ]
+    ]
    }
   ],
   "校": [
    {
     "ja": "学校で日本語を勉強します。",
-    "en": "I study Japanese at school."
+    "en": "I study Japanese at school.",
+    "furigana": [
+     [
+      "学",
+      "がっ"
+     ],
+     [
+      "校",
+      "こう"
+     ],
+     [
+      "で"
+     ],
+     [
+      "日本語",
+      "にほんご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "勉",
+      "べん"
+     ],
+     [
+      "強",
+      "きょう"
+     ],
+     [
+      "します。"
+     ]
+    ]
    }
   ],
   "男": [
    {
     "ja": "あの男の人は父です。",
-    "en": "That man is my father."
+    "en": "That man is my father.",
+    "furigana": [
+     [
+      "あの"
+     ],
+     [
+      "男",
+      "おとこ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "人",
+      "ひと"
+     ],
+     [
+      "は"
+     ],
+     [
+      "父",
+      "ちち"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "男性の先生です。",
-    "en": "He is a male teacher."
+    "en": "He is a male teacher.",
+    "furigana": [
+     [
+      "男",
+      "だん"
+     ],
+     [
+      "性",
+      "せい"
+     ],
+     [
+      "の"
+     ],
+     [
+      "先",
+      "せん"
+     ],
+     [
+      "生",
+      "せい"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "金": [
    {
     "ja": "お金を忘れました。",
-    "en": "I forgot my money."
+    "en": "I forgot my money.",
+    "furigana": [
+     [
+      "お"
+     ],
+     [
+      "金",
+      "かね"
+     ],
+     [
+      "を"
+     ],
+     [
+      "忘",
+      "わす"
+     ],
+     [
+      "れました。"
+     ]
+    ]
    },
    {
     "ja": "金曜日に映画を見ます。",
-    "en": "I'll see a movie on Friday."
+    "en": "I'll see a movie on Friday.",
+    "furigana": [
+     [
+      "金",
+      "きん"
+     ],
+     [
+      "曜",
+      "よう"
+     ],
+     [
+      "日",
+      "び"
+     ],
+     [
+      "に"
+     ],
+     [
+      "映",
+      "えい"
+     ],
+     [
+      "画",
+      "が"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    }
   ],
   "天": [
    {
     "ja": "今日の天気はいいです。",
-    "en": "The weather is nice today."
+    "en": "The weather is nice today.",
+    "furigana": [
+     [
+      "今日",
+      "きょう"
+     ],
+     [
+      "の"
+     ],
+     [
+      "天",
+      "てん"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "はいいです。"
+     ]
+    ]
    }
   ],
   "北": [
    {
     "ja": "北の窓を開けます。",
-    "en": "I'll open the north window."
+    "en": "I'll open the north window.",
+    "furigana": [
+     [
+      "北",
+      "きた"
+     ],
+     [
+      "の"
+     ],
+     [
+      "窓",
+      "まど"
+     ],
+     [
+      "を"
+     ],
+     [
+      "開",
+      "あ"
+     ],
+     [
+      "けます。"
+     ]
+    ]
    },
    {
-    "ja": "東北（とうほく）の冬は寒いです。",
-    "en": "Winter in Tohoku is cold."
+    "ja": "東北の冬は寒いです。",
+    "en": "Winter in Tohoku is cold.",
+    "furigana": [
+     [
+      "東",
+      "とう"
+     ],
+     [
+      "北",
+      "ほく"
+     ],
+     [
+      "の"
+     ],
+     [
+      "冬",
+      "ふゆ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "寒",
+      "さむ"
+     ],
+     [
+      "いです。"
+     ]
+    ]
    }
   ],
   "後": [
    {
     "ja": "後で電話します。",
-    "en": "I'll call later."
+    "en": "I'll call later.",
+    "furigana": [
+     [
+      "後",
+      "あと"
+     ],
+     [
+      "で"
+     ],
+     [
+      "電",
+      "でん"
+     ],
+     [
+      "話",
+      "わ"
+     ],
+     [
+      "します。"
+     ]
+    ]
    },
    {
     "ja": "午後三時に会いましょう。",
-    "en": "Let's meet at 3 p.m."
+    "en": "Let's meet at 3 p.m.",
+    "furigana": [
+     [
+      "午",
+      "ご"
+     ],
+     [
+      "後",
+      "ご"
+     ],
+     [
+      "三",
+      "さん"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "会",
+      "あ"
+     ],
+     [
+      "いましょう。"
+     ]
+    ]
    }
   ],
   "母": [
    {
     "ja": "母は料理が上手です。",
-    "en": "My mother is good at cooking."
+    "en": "My mother is good at cooking.",
+    "furigana": [
+     [
+      "母",
+      "はは"
+     ],
+     [
+      "は"
+     ],
+     [
+      "料",
+      "りょう"
+     ],
+     [
+      "理",
+      "り"
+     ],
+     [
+      "が"
+     ],
+     [
+      "上手",
+      "じょうず"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "父": [
    {
     "ja": "父は会社で働いています。",
-    "en": "My father works at a company."
+    "en": "My father works at a company.",
+    "furigana": [
+     [
+      "父",
+      "ちち"
+     ],
+     [
+      "は"
+     ],
+     [
+      "会",
+      "かい"
+     ],
+     [
+      "社",
+      "しゃ"
+     ],
+     [
+      "で"
+     ],
+     [
+      "働",
+      "はたら"
+     ],
+     [
+      "いています。"
+     ]
+    ]
    }
   ],
   "行": [
    {
     "ja": "明日、学校へ行きます。",
-    "en": "I'll go to school tomorrow."
+    "en": "I'll go to school tomorrow.",
+    "furigana": [
+     [
+      "明日",
+      "あした"
+     ],
+     [
+      "、"
+     ],
+     [
+      "学",
+      "がっ"
+     ],
+     [
+      "校",
+      "こう"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    },
    {
     "ja": "銀行は駅の前です。",
-    "en": "The bank is in front of the station."
+    "en": "The bank is in front of the station.",
+    "furigana": [
+     [
+      "銀",
+      "ぎん"
+     ],
+     [
+      "行",
+      "こう"
+     ],
+     [
+      "は"
+     ],
+     [
+      "駅",
+      "えき"
+     ],
+     [
+      "の"
+     ],
+     [
+      "前",
+      "まえ"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "西": [
    {
     "ja": "西の空が赤いです。",
-    "en": "The western sky is red."
+    "en": "The western sky is red.",
+    "furigana": [
+     [
+      "西",
+      "にし"
+     ],
+     [
+      "の"
+     ],
+     [
+      "空",
+      "そら"
+     ],
+     [
+      "が"
+     ],
+     [
+      "赤",
+      "あか"
+     ],
+     [
+      "いです。"
+     ]
+    ]
    },
    {
     "ja": "西洋の音楽が好きです。",
-    "en": "I like Western music."
+    "en": "I like Western music.",
+    "furigana": [
+     [
+      "西",
+      "せい"
+     ],
+     [
+      "洋",
+      "よう"
+     ],
+     [
+      "の"
+     ],
+     [
+      "音",
+      "おん"
+     ],
+     [
+      "楽",
+      "がく"
+     ],
+     [
+      "が"
+     ],
+     [
+      "好",
+      "す"
+     ],
+     [
+      "きです。"
+     ]
+    ]
    }
   ],
   "長": [
    {
     "ja": "この道は長いです。",
-    "en": "This road is long."
+    "en": "This road is long.",
+    "furigana": [
+     [
+      "この"
+     ],
+     [
+      "道",
+      "みち"
+     ],
+     [
+      "は"
+     ],
+     [
+      "長",
+      "なが"
+     ],
+     [
+      "いです。"
+     ]
+    ]
    },
    {
     "ja": "社長は今日いません。",
-    "en": "The company president is out today."
+    "en": "The company president is out today.",
+    "furigana": [
+     [
+      "社",
+      "しゃ"
+     ],
+     [
+      "長",
+      "ちょう"
+     ],
+     [
+      "は"
+     ],
+     [
+      "今日",
+      "きょう"
+     ],
+     [
+      "いません。"
+     ]
+    ]
    }
   ],
   "食": [
    {
     "ja": "朝ごはんを食べます。",
-    "en": "I eat breakfast."
+    "en": "I eat breakfast.",
+    "furigana": [
+     [
+      "朝",
+      "あさ"
+     ],
+     [
+      "ごはんを"
+     ],
+     [
+      "食",
+      "た"
+     ],
+     [
+      "べます。"
+     ]
+    ]
    },
    {
     "ja": "食堂は二階です。",
-    "en": "The cafeteria is on the second floor."
+    "en": "The cafeteria is on the second floor.",
+    "furigana": [
+     [
+      "食",
+      "しょく"
+     ],
+     [
+      "堂",
+      "どう"
+     ],
+     [
+      "は"
+     ],
+     [
+      "二",
+      "に"
+     ],
+     [
+      "階",
+      "かい"
+     ],
+     [
+      "です。"
+     ]
+    ]
    }
   ],
   "友": [
    {
     "ja": "友達と映画を見ます。",
-    "en": "I'll see a movie with a friend."
+    "en": "I'll see a movie with a friend.",
+    "furigana": [
+     [
+      "友",
+      "とも"
+     ],
+     [
+      "達",
+      "だち"
+     ],
+     [
+      "と"
+     ],
+     [
+      "映",
+      "えい"
+     ],
+     [
+      "画",
+      "が"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    },
    {
     "ja": "大学の友人に会いました。",
-    "en": "I met a friend from university."
+    "en": "I met a friend from university.",
+    "furigana": [
+     [
+      "大",
+      "だい"
+     ],
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "の"
+     ],
+     [
+      "友",
+      "ゆう"
+     ],
+     [
+      "人",
+      "じん"
+     ],
+     [
+      "に"
+     ],
+     [
+      "会",
+      "あ"
+     ],
+     [
+      "いました。"
+     ]
+    ]
    }
   ],
   "国": [
    {
     "ja": "どこの国から来ましたか。",
-    "en": "Which country are you from?"
+    "en": "Which country are you from?",
+    "furigana": [
+     [
+      "どこの"
+     ],
+     [
+      "国",
+      "くに"
+     ],
+     [
+      "から"
+     ],
+     [
+      "来",
+      "き"
+     ],
+     [
+      "ましたか。"
+     ]
+    ]
    },
    {
     "ja": "外国へ行きたいです。",
-    "en": "I want to go abroad."
+    "en": "I want to go abroad.",
+    "furigana": [
+     [
+      "外",
+      "がい"
+     ],
+     [
+      "国",
+      "こく"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きたいです。"
+     ]
+    ]
    }
   ],
   "外": [
    {
     "ja": "外は雨です。",
-    "en": "It's raining outside."
+    "en": "It's raining outside.",
+    "furigana": [
+     [
+      "外",
+      "そと"
+     ],
+     [
+      "は"
+     ],
+     [
+      "雨",
+      "あめ"
+     ],
+     [
+      "です。"
+     ]
+    ]
    },
    {
     "ja": "外国の映画を見ました。",
-    "en": "I saw a foreign movie."
+    "en": "I saw a foreign movie.",
+    "furigana": [
+     [
+      "外",
+      "がい"
+     ],
+     [
+      "国",
+      "こく"
+     ],
+     [
+      "の"
+     ],
+     [
+      "映",
+      "えい"
+     ],
+     [
+      "画",
+      "が"
+     ],
+     [
+      "を"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "ました。"
+     ]
+    ]
    }
   ],
   "書": [
    {
     "ja": "母に手紙を書きます。",
-    "en": "I'll write a letter to my mother."
+    "en": "I'll write a letter to my mother.",
+    "furigana": [
+     [
+      "母",
+      "はは"
+     ],
+     [
+      "に"
+     ],
+     [
+      "手",
+      "て"
+     ],
+     [
+      "紙",
+      "がみ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "書",
+      "か"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    },
    {
     "ja": "図書館で本を借ります。",
-    "en": "I'll borrow a book at the library."
+    "en": "I'll borrow a book at the library.",
+    "furigana": [
+     [
+      "図",
+      "と"
+     ],
+     [
+      "書",
+      "しょ"
+     ],
+     [
+      "館",
+      "かん"
+     ],
+     [
+      "で"
+     ],
+     [
+      "本",
+      "ほん"
+     ],
+     [
+      "を"
+     ],
+     [
+      "借",
+      "か"
+     ],
+     [
+      "ります。"
+     ]
+    ]
    }
   ],
   "毎": [
    {
     "ja": "毎日日本語を勉強します。",
-    "en": "I study Japanese every day."
+    "en": "I study Japanese every day.",
+    "furigana": [
+     [
+      "毎",
+      "まい"
+     ],
+     [
+      "日",
+      "にち"
+     ],
+     [
+      "日本語",
+      "にほんご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "勉",
+      "べん"
+     ],
+     [
+      "強",
+      "きょう"
+     ],
+     [
+      "します。"
+     ]
+    ]
    }
   ],
   "高": [
    {
     "ja": "このビルは高いです。",
-    "en": "This building is tall."
+    "en": "This building is tall.",
+    "furigana": [
+     [
+      "このビルは"
+     ],
+     [
+      "高",
+      "たか"
+     ],
+     [
+      "いです。"
+     ]
+    ]
    },
    {
     "ja": "高校で英語を勉強しました。",
-    "en": "I studied English in high school."
+    "en": "I studied English in high school.",
+    "furigana": [
+     [
+      "高",
+      "こう"
+     ],
+     [
+      "校",
+      "こう"
+     ],
+     [
+      "で"
+     ],
+     [
+      "英",
+      "えい"
+     ],
+     [
+      "語",
+      "ご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "勉",
+      "べん"
+     ],
+     [
+      "強",
+      "きょう"
+     ],
+     [
+      "しました。"
+     ]
+    ]
    }
   ],
   "今": [
    {
     "ja": "今、家にいます。",
-    "en": "I'm at home now."
+    "en": "I'm at home now.",
+    "furigana": [
+     [
+      "今",
+      "いま"
+     ],
+     [
+      "、"
+     ],
+     [
+      "家",
+      "いえ"
+     ],
+     [
+      "にいます。"
+     ]
+    ]
    },
    {
     "ja": "今週は試験があります。",
-    "en": "There's an exam this week."
+    "en": "There's an exam this week.",
+    "furigana": [
+     [
+      "今",
+      "こん"
+     ],
+     [
+      "週",
+      "しゅう"
+     ],
+     [
+      "は"
+     ],
+     [
+      "試",
+      "し"
+     ],
+     [
+      "験",
+      "けん"
+     ],
+     [
+      "があります。"
+     ]
+    ]
    }
   ],
   "何": [
    {
     "ja": "何を食べますか。",
-    "en": "What will you eat?"
+    "en": "What will you eat?",
+    "furigana": [
+     [
+      "何",
+      "なに"
+     ],
+     [
+      "を"
+     ],
+     [
+      "食",
+      "た"
+     ],
+     [
+      "べますか。"
+     ]
+    ]
    },
    {
     "ja": "今、何時ですか。",
-    "en": "What time is it now?"
+    "en": "What time is it now?",
+    "furigana": [
+     [
+      "今",
+      "いま"
+     ],
+     [
+      "、"
+     ],
+     [
+      "何",
+      "なん"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "ですか。"
+     ]
+    ]
    }
   ],
   "前": [
    {
     "ja": "駅の前で待ちます。",
-    "en": "I'll wait in front of the station."
+    "en": "I'll wait in front of the station.",
+    "furigana": [
+     [
+      "駅",
+      "えき"
+     ],
+     [
+      "の"
+     ],
+     [
+      "前",
+      "まえ"
+     ],
+     [
+      "で"
+     ],
+     [
+      "待",
+      "ま"
+     ],
+     [
+      "ちます。"
+     ]
+    ]
    },
    {
     "ja": "午前中に銀行へ行きます。",
-    "en": "I'll go to the bank in the morning."
+    "en": "I'll go to the bank in the morning.",
+    "furigana": [
+     [
+      "午",
+      "ご"
+     ],
+     [
+      "前",
+      "ぜん"
+     ],
+     [
+      "中",
+      "ちゅう"
+     ],
+     [
+      "に"
+     ],
+     [
+      "銀",
+      "ぎん"
+     ],
+     [
+      "行",
+      "こう"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    }
   ],
   "午": [
    {
     "ja": "午前十時に駅で会います。",
-    "en": "I'll meet you at the station at 10 a.m."
+    "en": "I'll meet you at the station at 10 a.m.",
+    "furigana": [
+     [
+      "午",
+      "ご"
+     ],
+     [
+      "前",
+      "ぜん"
+     ],
+     [
+      "十",
+      "じゅう"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "駅",
+      "えき"
+     ],
+     [
+      "で"
+     ],
+     [
+      "会",
+      "あ"
+     ],
+     [
+      "います。"
+     ]
+    ]
    }
   ],
   "半": [
    {
     "ja": "このケーキを半分ください。",
-    "en": "Half of this cake, please."
+    "en": "Half of this cake, please.",
+    "furigana": [
+     [
+      "このケーキを"
+     ],
+     [
+      "半",
+      "はん"
+     ],
+     [
+      "分",
+      "ぶん"
+     ],
+     [
+      "ください。"
+     ]
+    ]
    },
    {
     "ja": "三時半に来てください。",
-    "en": "Please come at half past three."
+    "en": "Please come at half past three.",
+    "furigana": [
+     [
+      "三",
+      "さん"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "半",
+      "はん"
+     ],
+     [
+      "に"
+     ],
+     [
+      "来",
+      "き"
+     ],
+     [
+      "てください。"
+     ]
+    ]
    }
   ],
   "南": [
    {
     "ja": "南の部屋は明るいです。",
-    "en": "The south-facing room is bright."
+    "en": "The south-facing room is bright.",
+    "furigana": [
+     [
+      "南",
+      "みなみ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "部屋",
+      "へや"
+     ],
+     [
+      "は"
+     ],
+     [
+      "明",
+      "あか"
+     ],
+     [
+      "るいです。"
+     ]
+    ]
    }
   ],
   "聞": [
    {
     "ja": "音楽を聞きます。",
-    "en": "I listen to music."
+    "en": "I listen to music.",
+    "furigana": [
+     [
+      "音",
+      "おん"
+     ],
+     [
+      "楽",
+      "がく"
+     ],
+     [
+      "を"
+     ],
+     [
+      "聞",
+      "き"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    },
    {
     "ja": "朝、新聞を読みます。",
-    "en": "I read the newspaper in the morning."
+    "en": "I read the newspaper in the morning.",
+    "furigana": [
+     [
+      "朝",
+      "あさ"
+     ],
+     [
+      "、"
+     ],
+     [
+      "新",
+      "しん"
+     ],
+     [
+      "聞",
+      "ぶん"
+     ],
+     [
+      "を"
+     ],
+     [
+      "読",
+      "よ"
+     ],
+     [
+      "みます。"
+     ]
+    ]
    }
   ],
   "読": [
    {
     "ja": "夜、本を読みます。",
-    "en": "I read a book at night."
+    "en": "I read a book at night.",
+    "furigana": [
+     [
+      "夜",
+      "よる"
+     ],
+     [
+      "、"
+     ],
+     [
+      "本",
+      "ほん"
+     ],
+     [
+      "を"
+     ],
+     [
+      "読",
+      "よ"
+     ],
+     [
+      "みます。"
+     ]
+    ]
    },
    {
     "ja": "読書が好きです。",
-    "en": "I like reading."
+    "en": "I like reading.",
+    "furigana": [
+     [
+      "読",
+      "どく"
+     ],
+     [
+      "書",
+      "しょ"
+     ],
+     [
+      "が"
+     ],
+     [
+      "好",
+      "す"
+     ],
+     [
+      "きです。"
+     ]
+    ]
    }
   ],
   "間": [
    {
     "ja": "三時から五時の間、家にいます。",
-    "en": "I'll be home between 3 and 5."
+    "en": "I'll be home between 3 and 5.",
+    "furigana": [
+     [
+      "三",
+      "さん"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "から"
+     ],
+     [
+      "五",
+      "ご"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "間",
+      "あいだ"
+     ],
+     [
+      "、"
+     ],
+     [
+      "家",
+      "いえ"
+     ],
+     [
+      "にいます。"
+     ]
+    ]
    },
    {
     "ja": "時間がありません。",
-    "en": "I don't have time."
+    "en": "I don't have time.",
+    "furigana": [
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "間",
+      "かん"
+     ],
+     [
+      "がありません。"
+     ]
+    ]
    }
   ],
   "時": [
    {
     "ja": "今、何時ですか。",
-    "en": "What time is it now?"
+    "en": "What time is it now?",
+    "furigana": [
+     [
+      "今",
+      "いま"
+     ],
+     [
+      "、"
+     ],
+     [
+      "何",
+      "なん"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "ですか。"
+     ]
+    ]
    },
    {
     "ja": "学生の時、京都に住んでいました。",
-    "en": "I lived in Kyoto when I was a student."
+    "en": "I lived in Kyoto when I was a student.",
+    "furigana": [
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "生",
+      "せい"
+     ],
+     [
+      "の"
+     ],
+     [
+      "時",
+      "とき"
+     ],
+     [
+      "、"
+     ],
+     [
+      "京",
+      "きょう"
+     ],
+     [
+      "都",
+      "と"
+     ],
+     [
+      "に"
+     ],
+     [
+      "住",
+      "す"
+     ],
+     [
+      "んでいました。"
+     ]
+    ]
    }
   ],
   "来": [
    {
     "ja": "友達が家に来ます。",
-    "en": "A friend is coming to my house."
+    "en": "A friend is coming to my house.",
+    "furigana": [
+     [
+      "友",
+      "とも"
+     ],
+     [
+      "達",
+      "だち"
+     ],
+     [
+      "が"
+     ],
+     [
+      "家",
+      "いえ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "来",
+      "き"
+     ],
+     [
+      "ます。"
+     ]
+    ]
    },
    {
     "ja": "来年、また日本へ行きます。",
-    "en": "I'll go to Japan again next year."
+    "en": "I'll go to Japan again next year.",
+    "furigana": [
+     [
+      "来",
+      "らい"
+     ],
+     [
+      "年",
+      "ねん"
+     ],
+     [
+      "、また"
+     ],
+     [
+      "日",
+      "にっ"
+     ],
+     [
+      "本",
+      "ぽん"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    }
   ],
   "話": [
    {
     "ja": "友達と日本語を話します。",
-    "en": "I speak Japanese with my friends."
+    "en": "I speak Japanese with my friends.",
+    "furigana": [
+     [
+      "友",
+      "とも"
+     ],
+     [
+      "達",
+      "だち"
+     ],
+     [
+      "と"
+     ],
+     [
+      "日本語",
+      "にほんご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "話",
+      "はな"
+     ],
+     [
+      "します。"
+     ]
+    ]
    },
    {
     "ja": "会話の練習をします。",
-    "en": "I'll practice conversation."
+    "en": "I'll practice conversation.",
+    "furigana": [
+     [
+      "会",
+      "かい"
+     ],
+     [
+      "話",
+      "わ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "練",
+      "れん"
+     ],
+     [
+      "習",
+      "しゅう"
+     ],
+     [
+      "をします。"
+     ]
+    ]
    }
   ],
   "語": [
    {
     "ja": "日本語を勉強しています。",
-    "en": "I'm studying Japanese."
+    "en": "I'm studying Japanese.",
+    "furigana": [
+     [
+      "日本語",
+      "にほんご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "勉",
+      "べん"
+     ],
+     [
+      "強",
+      "きょう"
+     ],
+     [
+      "しています。"
+     ]
+    ]
    }
   ],
   "電": [
    {
     "ja": "後で電話します。",
-    "en": "I'll call you later."
+    "en": "I'll call you later.",
+    "furigana": [
+     [
+      "後",
+      "あと"
+     ],
+     [
+      "で"
+     ],
+     [
+      "電",
+      "でん"
+     ],
+     [
+      "話",
+      "わ"
+     ],
+     [
+      "します。"
+     ]
+    ]
    },
    {
     "ja": "電車で学校へ行きます。",
-    "en": "I go to school by train."
+    "en": "I go to school by train.",
+    "furigana": [
+     [
+      "電",
+      "でん"
+     ],
+     [
+      "車",
+      "しゃ"
+     ],
+     [
+      "で"
+     ],
+     [
+      "学",
+      "がっ"
+     ],
+     [
+      "校",
+      "こう"
+     ],
+     [
+      "へ"
+     ],
+     [
+      "行",
+      "い"
+     ],
+     [
+      "きます。"
+     ]
+    ]
    }
   ],
   "東": [
    {
     "ja": "東の空が明るいです。",
-    "en": "The eastern sky is bright."
+    "en": "The eastern sky is bright.",
+    "furigana": [
+     [
+      "東",
+      "ひがし"
+     ],
+     [
+      "の"
+     ],
+     [
+      "空",
+      "そら"
+     ],
+     [
+      "が"
+     ],
+     [
+      "明",
+      "あか"
+     ],
+     [
+      "るいです。"
+     ]
+    ]
    },
    {
     "ja": "東京に住んでいます。",
-    "en": "I live in Tokyo."
+    "en": "I live in Tokyo.",
+    "furigana": [
+     [
+      "東",
+      "とう"
+     ],
+     [
+      "京",
+      "きょう"
+     ],
+     [
+      "に"
+     ],
+     [
+      "住",
+      "す"
+     ],
+     [
+      "んでいます。"
+     ]
+    ]
    }
   ]
  }

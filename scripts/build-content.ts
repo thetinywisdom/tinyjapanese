@@ -14,7 +14,9 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { gunzipSync } from 'node:zlib'
+import kuromoji from 'kuromoji'
 import { alignReading, candidateReadings } from '../src/content/align'
+import { applyFixes, missingFurigana, parseFurigana, sentenceFurigana, wordFurigana } from '../src/content/furigana'
 import { soundVariants } from '../src/content/check'
 import { kanjiIn, toHiragana } from '../src/content/kana'
 import { STAND_INS } from '../src/content/stand-ins'
@@ -200,12 +202,56 @@ for (const w of words) {
   if (by) covered[w.id] = by.char
   else taught.push(w)
 }
+// ── Furigana ──────────────────────────────────────────────────────────────
+// Sentences are split into words by kuromoji (IPAdic), here at build time only.
+// N5 words and the course's example words override how it splits or reads them
+// (一人 ひとり, not いちにん). Only these: rare dictionary words would win where a
+// learner reads the parts (木の下 is き・の・した, not このした).
+const tokenizer = await new Promise<kuromoji.Tokenizer<kuromoji.IpadicFeatures>>((done, fail) =>
+  kuromoji.builder({ dicPath: join(root, 'node_modules', 'kuromoji', 'dict') }).build((err, t) => (err ? fail(err) : done(t))),
+)
+const lexicon = new Map<string, string>()
+for (const k of n5) for (const r of k.readings) if (r.example && !lexicon.has(r.example.word)) lexicon.set(r.example.word, toHiragana(r.example.reading))
+for (const w of words) if (w.level === 'N5' && !lexicon.has(w.word)) lexicon.set(w.word, toHiragana(w.reading))
+// Hand fixes (scripts/furigana-fixes.json) for words the analyser reads as one where a learner reads the parts.
+const fixes = new Map(
+  Object.entries(JSON.parse(readFileSync(join(root, 'scripts', 'furigana-fixes.json'), 'utf8')) as Record<string, string>).map(([k, v]) => [k, parseFurigana(v)]),
+)
+const furiganaOf = (ja: string) =>
+  applyFixes(
+    sentenceFurigana(
+      tokenizer.tokenize(ja).map((t) => ({ surface: t.surface_form, reading: t.reading && t.reading !== '*' ? t.reading : '' })),
+      lexicon,
+      readingsOf,
+    ),
+    fixes,
+  )
+
+for (const k of courseKanji)
+  k.readings = k.readings.map((r) => (r.example ? { ...r, example: { ...r.example, furigana: wordFurigana(r.example.word, r.example.reading, readingsOf) } } : r))
+const taughtWithFurigana = taught.map((w) => ({ ...w, furigana: wordFurigana(w.word, w.reading, readingsOf) }))
+const courseExamples = Object.fromEntries(
+  n5
+    .filter((k) => examples[k.char])
+    // Some source sentences spell a reading out in brackets, 年（とし）; furigana does that job now.
+    .map((k) => [k.char, examples[k.char].map((e) => ({ ...e, ja: e.ja.replace(/（[ぁ-ゖ]+）/g, '') })).map((e) => ({ ...e, furigana: furiganaOf(e.ja) }))]),
+)
+const unread = [
+  ...courseKanji.flatMap((k) => k.readings.flatMap((r) => (r.example?.furigana ? missingFurigana(r.example.furigana) : []))),
+  ...taughtWithFurigana.flatMap((w) => missingFurigana(w.furigana)),
+  ...Object.values(courseExamples).flatMap((list) => list.flatMap((e) => missingFurigana(e.furigana))),
+]
+console.log(`furigana: ${unread.length} kanji runs without a reading${unread.length ? `: ${unread.join(' ')}` : ''}`)
+// One reading over kanji with kana between them (木の下) is worth a look: add a fix if a learner would read the parts.
+const spanning = new Set(Object.values(courseExamples).flatMap((list) => list.flatMap((e) => e.furigana.filter(([t, r]) => r && /[^\u3400-\u9fff々][\u3400-\u9fff々]/u.test(t.slice(1))).map(([t, r]) => `${t}[${r}]`))))
+if (spanning.size) console.log(`furigana: check these: ${[...spanning].join(' ')}`)
+
 const course: Course = {
   level: 'N5',
   kanji: courseKanji,
-  words: taught,
+  words: taughtWithFurigana,
   covered,
-  examples: Object.fromEntries(n5.filter((k) => examples[k.char]).map((k) => [k.char, examples[k.char]])),
+  examples: courseExamples,
 }
 
 writeLines('kanji.json', kanji)

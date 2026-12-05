@@ -10,8 +10,8 @@ export function ItemRow({ items, className }: { items: LessonItem[]; className?:
         <li
           key={i.id}
           className={cn(
-            'flex min-w-12 items-center justify-center rounded-xl bg-secondary py-1.5 leading-tight whitespace-nowrap',
-            i.kind === 'kanji' ? 'flex-1 px-2 text-[30px]' : 'flex-[1_0_auto] px-3 text-xl',
+            'flex min-w-12 items-center justify-center rounded-xl bg-secondary py-1.5 text-[30px] leading-tight whitespace-nowrap',
+            i.kind === 'kanji' ? 'flex-1 px-2' : 'flex-[1_0_auto] px-3',
           )}
         >
           {itemText(i)}

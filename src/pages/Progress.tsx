@@ -7,9 +7,9 @@ import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const STATES = {
-  new: { label: 'not started', tile: 'border border-dashed border-muted-foreground text-muted-foreground' },
-  learning: { label: 'learning', tile: 'bg-secondary' },
-  known: { label: 'well known', tile: 'bg-primary/18 border-b-[3px] border-primary' },
+  new: { label: 'not started', means: 'not learned yet', tile: 'border border-dashed border-muted-foreground text-muted-foreground' },
+  learning: { label: 'learning', means: 'comes back for review often', tile: 'bg-secondary' },
+  known: { label: 'well known', means: 'comes back only every 3 weeks or more', tile: 'border-2 border-correct bg-correct/15' },
 } as const
 
 const tileBase = 'flex aspect-square items-center justify-center rounded-xl font-jp text-2xl'
@@ -37,11 +37,17 @@ export default function Progress() {
           )
         })}
       </ul>
-      <ul aria-label="What the tiles mean" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <ul aria-label="What the tiles mean" className="grid gap-3 text-sm sm:grid-cols-3">
         {Object.values(STATES).map((s) => (
-          <li key={s.label} className="flex items-center gap-2">
-            <span aria-hidden="true" className={cn(tileBase, s.tile, 'size-6 text-sm')} />
-            <span>{s.label[0].toUpperCase() + s.label.slice(1)}</span>
+          <li key={s.label} className="flex items-center gap-3">
+            {/* A sample tile, drawn exactly like the ones in the grid. */}
+            <span aria-hidden="true" lang="ja" className={cn(tileBase, s.tile, 'size-10 shrink-0 text-lg')}>
+              字
+            </span>
+            <span>
+              <span className="block font-semibold">{s.label[0].toUpperCase() + s.label.slice(1)}</span>
+              <span className="block text-muted-foreground">{s.means}</span>
+            </span>
           </li>
         ))}
       </ul>

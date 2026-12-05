@@ -51,7 +51,10 @@ test('a lone kanji word and a teach-card example word are covered by their kanji
 })
 
 test('carries the example sentences for each kanji', () => {
-  expect(course.examples['日']).toEqual((examplesData as Record<string, unknown>)['日'])
+  expect(course.examples['日']).toMatchObject((examplesData as Record<string, unknown>)['日'] as object)
+  // Each sentence also carries furigana that spells it out exactly.
+  for (const ex of course.examples['日']) expect(ex.furigana!.map(([t]) => t).join('')).toBe(ex.ja)
+  expect(course.examples['日'][0].furigana).toContainEqual(['今日', 'きょう'])
 })
 
 import wordsData from './data/words.json'
