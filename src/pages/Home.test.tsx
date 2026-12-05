@@ -32,7 +32,7 @@ test('a brand-new learner first chooses where to start', async () => {
   await user.click(within(card).getByRole('button', { name: /From the very beginning/ }))
   expect(screen.getByText('Your next 5 hiragana')).toBeInTheDocument()
   for (const c of 'あいうえお') expect(screen.getByText(c)).toBeInTheDocument()
-  expect(screen.getByText('0 of 208 kana learned')).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Learn new' })).getByText('0 of 208 kana learned')).toBeInTheDocument()
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.startLevel).toBe('kana')
 })
 
@@ -51,7 +51,8 @@ test('once every kana is learned, lessons move on to kanji', () => {
   )
   renderWithProgress(<Home />)
   expect(screen.getByText('Your next 5 kanji')).toBeInTheDocument()
-  expect(screen.getByText('0 of 79 N5 kanji learned')).toBeInTheDocument()
+  // Each path's card holds its own progress, as the verb and grammar cards do.
+  expect(within(screen.getByRole('region', { name: 'Learn new' })).getByText('0 of 79 N5 kanji learned')).toBeInTheDocument()
 })
 
 test('a kanji learner who skipped kana can still go back to it', async () => {
@@ -116,7 +117,7 @@ test('a learner who reads kana has a second path: verb forms, one form a lesson'
   const card = await screen.findByRole('region', { name: 'Verb forms' })
   expect(within(card).getByText(/Next: the polite negative/)).toBeInTheDocument()
   expect(within(card).getByRole('progressbar', { name: '1 of 16 verb forms learned' })).toBeInTheDocument()
-  expect(within(card).getByRole('link', { name: 'Learn it' })).toHaveAttribute('href', '/verbs')
+  expect(within(card).getByRole('link', { name: 'Learn this form' })).toHaveAttribute('href', '/verbs')
 })
 
 test('verb forms wait until kana can be read', () => {

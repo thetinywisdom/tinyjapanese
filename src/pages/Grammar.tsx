@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Deck } from '@/components/learn/Deck'
 import { GrammarCard } from '@/components/learn/GrammarCard'
+import { ItemRow } from '@/components/learn/ItemRow'
 import { Practice } from '@/components/learn/Practice'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { Button } from '@/components/ui/button'
@@ -134,22 +135,11 @@ function GrammarPage({ seed }: { seed?: number }) {
   const upcoming = lessonItems(progress)
   return (
     <main className={`${wide} justify-center`}>
-      <Card className="items-center gap-3 rounded-3xl px-5 py-5 text-center">
+      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned {items.length} grammar {items.length === 1 ? 'pattern' : 'patterns'}
         </h1>
-        <ul className="flex flex-wrap justify-center gap-2">
-          {items.map((i, n) => (
-            <li
-              key={i.id}
-              lang="ja"
-              className="animate-pop rounded-xl bg-secondary px-3 py-1.5 font-jp text-lg"
-              style={{ animationDelay: `${n * 60}ms` }}
-            >
-              {i.pattern.pattern}
-            </li>
-          ))}
-        </ul>
+        <ItemRow items={items} entrance="pop" className="my-1 w-full [&>li]:flex-none [&>li]:text-xl" />
         <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
       </Card>
       <Card className="rounded-3xl px-5 py-5">

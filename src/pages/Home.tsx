@@ -99,6 +99,11 @@ function HomePage() {
       </main>
     )
 
+  const pathMeter = onKana ? (
+    <ProgressMeter done={kanaLearned} total={kanaTotal} text="kana learned" />
+  ) : (
+    <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji learned`} />
+  )
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 pb-8 sm:px-6">
       <h1 className="sr-only">Tiny Japanese</h1>
@@ -108,12 +113,16 @@ function HomePage() {
             <>
               <CardDescription className="-mt-2">Your next {describeItems(upcoming)}</CardDescription>
               <ItemRow items={upcoming} />
+              {pathMeter}
               <Button asChild className={`${bigButton} mt-auto`}>
                 <Link to="/learn">Start lesson</Link>
               </Button>
             </>
           ) : (
-            <CardDescription className="-mt-2">{allLearnedText}</CardDescription>
+            <>
+              <CardDescription className="-mt-2">{allLearnedText}</CardDescription>
+              {pathMeter}
+            </>
           )}
         </HomeCard>
         <HomeCard title="Review">
@@ -129,11 +138,6 @@ function HomePage() {
           )}
         </HomeCard>
       </div>
-      {onKana ? (
-        <ProgressMeter done={kanaLearned} total={kanaTotal} text="kana learned" />
-      ) : (
-        <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji learned`} />
-      )}
       {/* Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson. */}
       {!onKana && (
         <div className="grid gap-4 sm:grid-cols-2">
@@ -152,7 +156,7 @@ function HomePage() {
             <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="verb forms learned" />
             {form && (
               <Button asChild variant="secondary" className={`${bigButton} mt-auto`}>
-                <Link to="/verbs">Learn it</Link>
+                <Link to="/verbs">Learn this form</Link>
               </Button>
             )}
           </HomeCard>
