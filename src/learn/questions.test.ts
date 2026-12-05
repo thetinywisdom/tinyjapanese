@@ -2,8 +2,15 @@ import course from '@/content/course'
 import { meaningQuestion, readingQuestions } from './questions'
 import { seeded } from './random'
 
-const words = (m: string) => m.split(/[;,]/).map((x) => x.trim().toLowerCase()).filter(Boolean)
-const pool = course.kanji.map((k) => k.meaning)
+/** The words of a meaning as a learner reads them: "to leave" and "leave (a place)" are both "leave". */
+const words = (m: string) =>
+  m
+    .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
+    .split(/[;,]/)
+    .map((x) => x.trim().replace(/^to /, ''))
+    .filter(Boolean)
+const pool = [...course.kanji.map((k) => k.meaning), ...course.words.map((w) => w.meaning)]
 
 test('日 gives one reading question per reading, with its highlight', () => {
   const k = course.kanji.find((x) => x.char === '日')!
@@ -15,15 +22,29 @@ test('日 gives one reading question per reading, with its highlight', () => {
   expect(qs[1].others).not.toContain('にち')
 })
 
-test.each(course.kanji.map((k) => [k.char, k.meaning]))('%s: four distinct choices, none sharing a word', (char, meaning) => {
-  const q = meaningQuestion(`kanji:${char}`, char, meaning, pool, seeded(1))
-  expect(q.choices).toHaveLength(4)
-  expect(new Set(q.choices).size).toBe(4)
-  expect(q.choices).toContain(meaning)
-  const seen = new Set<string>()
-  for (const c of q.choices) for (const w of words(c)) {
-    expect(seen.has(w), `${char}: "${w}" twice in ${q.choices.join(' | ')}`).toBe(false)
-    seen.add(w)
+test.each([...course.kanji.map((k) => [k.char, k.meaning]), ...course.words.map((w) => [w.word, w.meaning])])(
+  '%s: four distinct choices, none sharing a word',
+  (char, meaning) => {
+    for (let seed = 1; seed <= 20; seed++) {
+      const q = meaningQuestion(`item:${char}`, char, meaning, pool, seeded(seed))
+      expect(q.choices).toHaveLength(4)
+      expect(new Set(q.choices).size).toBe(4)
+      expect(q.choices).toContain(meaning)
+      const seen = new Set<string>()
+      for (const c of q.choices)
+        for (const w of words(c)) {
+          expect(seen.has(w), `${char}: "${w}" twice in ${q.choices.join(' | ')}`).toBe(false)
+          seen.add(w)
+        }
+    }
+  },
+)
+
+test('"to leave" and "leave" are the same word, so 出 never offers another right answer', () => {
+  const other = 'to go out (e.g. to a party); to leave'
+  for (let seed = 0; seed < 300; seed++) {
+    const q = meaningQuestion('kanji:出', '出', 'exit; leave; put out', [other, 'water', 'fire', 'tree', 'gold', 'sky'], seeded(seed))
+    expect(q.choices).not.toContain(other)
   }
 })
 

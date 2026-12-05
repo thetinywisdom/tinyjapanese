@@ -139,3 +139,12 @@ test('a kanji card explains what kun and on mean, in a sheet opened from the inf
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(info).toHaveFocus()
 })
+
+test('Next tells a screen reader which card is now on top', async () => {
+  const user = userEvent.setup()
+  renderWithProgress(<Lesson seed={1} />, '/learn')
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  const second = nextLesson(course, emptyProgress())[1]
+  const [text, meaning] = second.kind === 'kanji' ? [second.kanji.char, second.kanji.meaning] : [second.word.word, second.word.meaning]
+  expect(screen.getByText(`Card 2 of 5: ${text}, ${meaning}`).closest('[role="status"]')).not.toBeNull()
+})

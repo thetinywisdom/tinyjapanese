@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import course from '@/content/course'
-import { meaningQuestion, readingQuestions, type ReadingQuestion } from '@/learn/questions'
+import { meaningQuestion, readingQuestions, type Question, type ReadingQuestion } from '@/learn/questions'
 import { Practice } from './Practice'
 
 const day = course.kanji.find((k) => k.char === '日')!
@@ -10,7 +10,7 @@ const questions = readingQuestions(day)
 const nichi = questions.find((q) => q.highlight.sound === 'にち')!
 const order = (first: ReadingQuestion) => [first, ...questions.filter((q) => q !== first)]
 
-function setup(qs = order(nichi)) {
+function setup(qs: Question[] = order(nichi)) {
   const onFinish = vi.fn()
   render(<Practice questions={qs} onFinish={onFinish} />)
   return { onFinish, user: userEvent.setup() }
@@ -121,4 +121,37 @@ test('a right choice is marked once, on the choice itself', async () => {
   expect(screen.getByRole('status')).toHaveClass('sr-only')
   expect(screen.getByRole('status')).toHaveTextContent('Right')
   expect(document.querySelectorAll('[data-check]')).toHaveLength(1)
+})
+
+test('extra Enters after Continue never pick a choice on a meaning question that comes next', async () => {
+  const q = meaningQuestion('kanji:水', '水', 'water', ['water', 'fire', 'tree', 'gold'], () => 0.5)
+  const { user } = setup([nichi, q])
+  await user.type(input(), 'mizu{Enter}')
+  await user.keyboard('{Enter}{Enter}')
+  expect(screen.queryByText("Here's how it works")).not.toBeInTheDocument()
+  expect(position()).toBe('2 of 3')
+  for (const b of screen.getAllByRole('button', { name: /water|fire|tree|gold/ })) expect(b).toBeEnabled()
+})
+
+test('a held-down Enter on Next never picks a choice on the meaning question after it', async () => {
+  const a = meaningQuestion('kanji:水', '水', 'water', ['water', 'fire', 'tree', 'gold'], () => 0.5)
+  const b = meaningQuestion('kanji:火', '火', 'fire', ['water', 'fire', 'tree', 'gold'], () => 0.5)
+  render(<Practice questions={[a, b]} onFinish={() => {}} />)
+  const user = userEvent.setup()
+  await user.click(screen.getByRole('button', { name: 'water' }))
+  await user.keyboard('{Enter>3/}')
+  expect(screen.queryByText("Here's how it works")).not.toBeInTheDocument()
+  expect(position()).toBe('2 of 2')
+  expect(screen.getByRole('button', { name: 'fire' })).toBeEnabled()
+})
+
+test('a screen reader hears the word and which part is highlighted', async () => {
+  setup()
+  expect(input()).toHaveAccessibleDescription('In 日曜日, the highlighted part is 日.')
+})
+
+test('the choices are named by the question and the prompt', () => {
+  const q = meaningQuestion('kanji:水', '水', 'water', ['water', 'fire', 'tree', 'gold'], () => 0.5)
+  render(<Practice questions={[q]} onFinish={() => {}} />)
+  expect(screen.getByRole('list', { name: 'What does it mean? 水' })).toBeInTheDocument()
 })

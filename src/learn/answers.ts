@@ -8,9 +8,17 @@ export type Verdict =
   | { kind: 'close'; expected: string }
   | { kind: 'wrong'; expected: string }
 
-/** What the learner typed, as hiragana: romaji in any case, katakana or hiragana. */
+/**
+ * What the learner typed, as hiragana: romaji in any case, katakana or hiragana. What a phone
+ * keyboard adds on its own goes first: full-width letters, spaces, a full stop at the end.
+ */
 export function toAnswerKana(typed: string): string {
-  return toHiragana(toKana(typed.trim().toLowerCase()))
+  const plain = typed
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[。、.,!?]+$/u, '')
+  return toHiragana(toKana(plain))
 }
 
 function distance(a: string, b: string): number {

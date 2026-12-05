@@ -25,6 +25,8 @@ type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'prac
 // On phones the action sits at the bottom of the screen; on wider screens it follows the card.
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+/** A card as a screen reader hears it: the kanji or word, then its meaning. */
+const cardName = (it: LessonItem) => (it.kind === 'kanji' ? `${it.kanji.char}, ${it.kanji.meaning}` : `${it.word.word}, ${it.word.meaning}`)
 
 /**
  * A lesson: a teach card per item, then a practice of all of them. Items are
@@ -69,6 +71,10 @@ export default function Lesson({ seed }: { seed?: number }) {
           </span>
         </div>
         <Progress value={((step.index + 1) / items.length) * 100} aria-label="Lesson progress" className="h-1" />
+        {/* Next keeps focus on the button, so the new card is announced here. */}
+        <p role="status" className="sr-only">
+          Card {step.index + 1} of {items.length}: {cardName(items[step.index])}
+        </p>
         <Deck
           index={step.index}
           total={items.length}
@@ -89,9 +95,7 @@ export default function Lesson({ seed }: { seed?: number }) {
           </Button>
           <Button
             className={cn(bigButton, 'flex-1')}
-            onClick={() =>
-              setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })
-            }
+            onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
           >
             {last ? `Practise these ${items.length}` : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
@@ -115,7 +119,10 @@ export default function Lesson({ seed }: { seed?: number }) {
           </p>
         </Card>
         <div className="mt-auto pt-2">
-          <Button className={bigButton} onClick={() => setStep({ kind: 'practice', questions: lessonQuestions(items, course, seeded(base + round)) })}>
+          <Button
+            className={bigButton}
+            onClick={() => setStep({ kind: 'practice', questions: lessonQuestions(items, course, seeded(base + round)) })}
+          >
             Start practice
           </Button>
         </div>
@@ -151,7 +158,12 @@ export default function Lesson({ seed }: { seed?: number }) {
         <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
       </Card>
       <Card className="rounded-3xl px-5 py-5">
-        <ProgressMeter done={kanjiLearned} from={kanjiLearned - items.filter((i) => i.kind === 'kanji').length} total={kanjiTotal} text="N5 kanji learned" />
+        <ProgressMeter
+          done={kanjiLearned}
+          from={kanjiLearned - items.filter((i) => i.kind === 'kanji').length}
+          total={kanjiTotal}
+          text="N5 kanji learned"
+        />
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
         {upcoming.length > 0 && (

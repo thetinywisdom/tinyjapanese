@@ -59,3 +59,11 @@ test('the whole word typed for its highlighted part counts as right', () => {
   expect(judgeReading('goji', q)).toEqual({ kind: 'right', sound: 'ご' })
   expect(judgeReading('ごじ', q)).toEqual({ kind: 'right', sound: 'ご' })
 })
+
+test('full-width letters, spaces and a trailing full stop from a phone keyboard still read right', () => {
+  expect(toAnswerKana('ｎｉｃｈｉ')).toBe('にち')
+  expect(toAnswerKana('ni chi')).toBe('にち')
+  expect(toAnswerKana('nichi.')).toBe('にち')
+  expect(toAnswerKana('にち。')).toBe('にち')
+  expect(toAnswerKana('ＮＩＣＨＩ ')).toBe('にち')
+})

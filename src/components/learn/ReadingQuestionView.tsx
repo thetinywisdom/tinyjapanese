@@ -43,6 +43,7 @@ export function ReadingQuestionView({
 
   const highlight = q.type === 'reading' ? q.highlight : { start: 0, end: [...q.word].length, sound: q.accepted[0] }
   const meaning = q.type === 'reading' ? q.wordMeaning : q.meaning
+  const part = [...q.word].slice(highlight.start, highlight.end).join('')
   const saidDifferently = right && q.type === 'reading' && q.word !== q.kanji && phase.typed !== q.highlight.sound
 
   return (
@@ -58,6 +59,10 @@ export function ReadingQuestionView({
           Type the reading of the highlighted part
         </label>
         <Highlighted word={q.word} highlight={highlight} className="text-[44px] leading-tight tracking-[0.02em]" />
+        {/* Most screen readers don't say what is marked, so the field says it. */}
+        <span id={`${id}-part`} className="sr-only">
+          In {q.word}, the highlighted part is {part}.
+        </span>
         {meaning && <p className="text-[13px] text-muted-foreground">{meaning}</p>}
       </Card>
       {/* A right answer is checked inside the field, the way a right choice is checked on the choice. */}
@@ -65,6 +70,7 @@ export function ReadingQuestionView({
         <Input
           ref={input}
           id={id}
+          aria-describedby={`${id}-part`}
           lang="ja"
           autoComplete="off"
           autoCapitalize="none"

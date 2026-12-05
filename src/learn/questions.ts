@@ -64,11 +64,13 @@ export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
   })
 }
 
+/** The words of a meaning as a learner reads them: "to leave" and "leave (a place)" are both "leave". */
 const meaningWords = (m: string) =>
   m
     .toLowerCase()
+    .replace(/\([^)]*\)/g, '')
     .split(/[;,]/)
-    .map((x) => x.trim())
+    .map((x) => x.trim().replace(/^to /, ''))
     .filter(Boolean)
 
 /** The right meaning plus three others, never two that share a word. */

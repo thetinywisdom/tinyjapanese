@@ -17,31 +17,36 @@ export function MeaningQuestionView({
   onPick: (choice: string) => void
   onNext: () => void
 }) {
-  const first = useRef<HTMLButtonElement>(null)
+  const card = useRef<HTMLDivElement>(null)
   const next = useRef<HTMLButtonElement>(null)
   const right = phase.kind === 'right'
-  useEffect(() => first.current?.focus(), [])
+  // Focus starts on the question, not on a choice: an extra or held-down Enter from the last
+  // question must never pick an answer the learner didn't choose.
+  useEffect(() => card.current?.focus(), [])
   useEffect(() => {
     if (right) next.current?.focus()
   }, [right])
 
   return (
     <div className="flex flex-1 flex-col gap-3">
-      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+      <Card ref={card} tabIndex={-1} className="items-center gap-2 rounded-3xl px-5 py-5 text-center outline-none">
         <p id={`${q.itemId}-prompt`} className="text-[13px] text-muted-foreground">
           What does it mean?
         </p>
-        <p lang="ja" className={cn('my-2 font-jp leading-none', [...q.prompt].length > 2 ? 'text-[56px]' : 'text-[96px]')}>
+        <p
+          id={`${q.itemId}-text`}
+          lang="ja"
+          className={cn('my-2 font-jp leading-none', [...q.prompt].length > 2 ? 'text-[56px]' : 'text-[96px]')}
+        >
           {q.prompt}
         </p>
       </Card>
-      <ul aria-labelledby={`${q.itemId}-prompt`} className="grid gap-2">
-        {q.choices.map((c, i) => {
+      <ul aria-labelledby={`${q.itemId}-prompt ${q.itemId}-text`} className="grid gap-2">
+        {q.choices.map((c) => {
           const chosen = right && c === phase.picked
           return (
             <li key={c}>
               <Button
-                ref={i === 0 ? first : undefined}
                 type="button"
                 variant="outline"
                 disabled={right}
