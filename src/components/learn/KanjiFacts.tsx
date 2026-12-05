@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react'
 import type { CourseKanji } from '@/content/types'
 import { toHiragana } from '@/content/kana'
 
@@ -21,6 +22,36 @@ export function Parts({ kanji }: { kanji: CourseKanji }) {
 
 /** Each reading with its example word, the word's reading when it differs, and its meaning. */
 export function Readings({ kanji }: { kanji: CourseKanji }) {
+  return (
+    <div className="grid gap-1">
+      <ReadingList kanji={kanji} />
+      <KunOn />
+    </div>
+  )
+}
+
+/** What kun and on mean, closed until asked for: a beginner needs it once, everyone else never. */
+function KunOn() {
+  return (
+    <details className="group text-[13px]">
+      <summary className="flex min-h-10 w-fit cursor-pointer list-none items-center gap-1 font-semibold text-muted-foreground [&::-webkit-details-marker]:hidden">
+        What are kun and on?
+        <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180" strokeWidth={2.5} aria-hidden="true" />
+      </summary>
+      <div className="grid gap-1 rounded-xl bg-secondary px-3 py-2.5 leading-relaxed">
+        <p>Most kanji can be read in more than one way.</p>
+        <p>
+          <b>kun</b> is the native Japanese reading. It is often used when the kanji stands on its own or is followed by kana.
+        </p>
+        <p>
+          <b>on</b> is the reading that came from Chinese. It is mostly used in words made of two or more kanji.
+        </p>
+      </div>
+    </details>
+  )
+}
+
+function ReadingList({ kanji }: { kanji: CourseKanji }) {
   return (
     <dl className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-2 gap-y-2 text-sm">
       {kanji.readings.map((r) => (

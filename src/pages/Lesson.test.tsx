@@ -121,3 +121,14 @@ test('going back brings the card back on top, and the current one sinks under it
   expect(top).toHaveClass('origin-bottom')
   expect(sinking.compareDocumentPosition(top) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })
+
+test("a kanji card explains what kun and on mean, for anyone who hasn't met them yet", async () => {
+  const user = userEvent.setup()
+  const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
+  const top = container.querySelector('[data-top]') as HTMLElement
+  const help = within(top).getByText('What are kun and on?')
+  expect(within(top).getByText(/the native Japanese reading/)).not.toBeVisible()
+  await user.click(help)
+  expect(within(top).getByText(/the native Japanese reading/)).toBeVisible()
+  expect(within(top).getByText(/came from Chinese/)).toBeVisible()
+})
