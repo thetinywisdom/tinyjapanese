@@ -1,7 +1,11 @@
 /**
  * Builds src/content/data/*.json from the earlier site's data.
  *
- *   npx tsx scripts/build-content.ts <path-to-earlier-repo>
+ *   npx tsx scripts/build-content.ts <path-to-earlier-repo> [path-to-JMdict_e.gz]
+ *
+ * JMdict (https://www.edrdg.org/pub/Nihongo/JMdict_e.gz, cached in fonts-src/)
+ * supplies meanings for example words that words.json lacks. Without it those
+ * meanings stay null and the content check fails for N5–N3.
  *
  * The earlier repo is only read, never changed. Hand fixes go in
  * scripts/content-overrides.json ({ "<kanji>": Partial<Kanji> }) and are
@@ -9,9 +13,12 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
+import { gunzipSync } from 'node:zlib'
+import { alignReading, candidateReadings } from '../src/content/align'
+import { soundVariants } from '../src/content/check'
 import { kanjiIn, toHiragana } from '../src/content/kana'
 import { STAND_INS } from '../src/content/stand-ins'
-import { JLPT_LEVELS, type Example, type JlptLevel, type Kanji, type KanjiPart, type KanjiReading, type Word } from '../src/content/types'
+import { JLPT_LEVELS, type Example, type JlptLevel, type Kanji, type KanjiPart, type KanjiReading, type Word, type Course, type CourseKanji, type Highlight } from '../src/content/types'
 
 interface StudyReading { type: 'on' | 'kun'; kana: string; anchor: string; anchorReading: string }
 interface StudyEntry { meaning: string; primary: string; readings: StudyReading[] }
@@ -32,6 +39,28 @@ const study = read<{ kanji: Record<string, StudyEntry> }>('kanji-study.json').ka
 const radicals = read<{ kanji: Record<string, RadicalEntry>; radicalNames: Record<string, string> }>('kanji-radicals.json')
 const sourceWords = read<{ entries: SourceWord[] }>('words.json').entries
 const sourceExamples = read<{ byKanji: Record<string, Example[]> }>('examples.json').byKanji
+const jmdictPath = process.argv[3]
+
+/** keb|reb → up to three English glosses from the first sense. */
+function readJmdict(path: string): Map<string, string> {
+  const xml = gunzipSync(readFileSync(path)).toString('utf8')
+  const out = new Map<string, string>()
+  for (const [, body] of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)) {
+    const sense = /<sense>([\s\S]*?)<\/sense>/.exec(body)?.[1]
+    if (!sense) continue
+    const glosses = [...sense.matchAll(/<gloss>([^<]*)<\/gloss>/g)].map((m) => m[1]).slice(0, 3)
+    if (!glosses.length) continue
+    const kebs = [...body.matchAll(/<keb>([^<]*)<\/keb>/g)].map((m) => m[1])
+    const rebs = [...body.matchAll(/<reb>([^<]*)<\/reb>/g)].map((m) => m[1])
+    for (const k of kebs) for (const r of rebs) if (!out.has(`${k}|${r}`)) out.set(`${k}|${r}`, glosses.join('; '))
+  }
+  return out
+}
+const jmdict = jmdictPath ? readJmdict(resolve(jmdictPath)) : new Map<string, string>()
+const wordMeaning = new Map(sourceWords.map((w) => [`${w.dictionary}|${toHiragana(w.reading)}`, w.meaning]))
+const exampleMeaning = (word: string, reading: string): string | null =>
+  wordMeaning.get(`${word}|${toHiragana(reading)}`) ?? jmdict.get(`${word}|${toHiragana(reading)}`) ?? null
+
 const overrides = JSON.parse(readFileSync(join(root, 'scripts', 'content-overrides.json'), 'utf8')) as Record<string, Partial<Kanji>>
 
 function partsOf(entry: RadicalEntry): KanjiPart[] {
@@ -56,7 +85,11 @@ function dictionaryReadings(entry: RadicalEntry): KanjiReading[] {
 const kanji: Kanji[] = Object.entries(radicals.kanji).map(([char, entry]) => {
   const s = study[char]
   const readings: KanjiReading[] = s
-    ? s.readings.map((r) => ({ kind: r.type, kana: toHiragana(r.kana), example: { word: r.anchor, reading: r.anchorReading } }))
+    ? s.readings.map((r) => ({
+        kind: r.type,
+        kana: toHiragana(r.kana),
+        example: { word: r.anchor, reading: r.anchorReading, meaning: exampleMeaning(r.anchor, r.anchorReading) },
+      }))
     : dictionaryReadings(entry)
   const base: Kanji = {
     char,
@@ -68,6 +101,10 @@ const kanji: Kanji[] = Object.entries(radicals.kanji).map(([char, entry]) => {
     teachable: readings.length > 0 && readings.every((r) => r.example !== null),
   }
   const fixed = { ...base, ...overrides[char] }
+  // Overridden examples get their meanings the same way.
+  fixed.readings = fixed.readings.map((r) =>
+    r.example && !r.example.meaning ? { ...r, example: { ...r.example, meaning: exampleMeaning(r.example.word, r.example.reading) } } : r,
+  )
   fixed.teachable = fixed.readings.length > 0 && fixed.readings.every((r) => r.example !== null)
   return fixed
 })
@@ -105,7 +142,75 @@ function writeLines(name: string, value: unknown[] | Record<string, unknown>) {
   writeFileSync(join(outDir, name), `${open}\n${lines.join(',\n')}\n${close}\n`)
 }
 
+// ── The N5 course ─────────────────────────────────────────────────────────
+const byChar = new Map(kanji.map((k) => [k.char, k]))
+const readingsOf = (c: string) => {
+  const k = byChar.get(c)
+  return k ? candidateReadings(k) : []
+}
+
+function highlightFor(k: Kanji, r: KanjiReading): Highlight | null {
+  if (!r.example) return null
+  const word = [...r.example.word]
+  // Only the kanji being taught must match its own readings; the others may take any sound (日本人: 日 is said に).
+  const segs = alignReading(r.example.word, r.example.reading, readingsOf, (c) => c !== k.char)
+  if (!segs) return null
+  const kana = toHiragana(r.kana)
+  for (let i = 0; i < word.length; i++) {
+    if (word[i] !== k.char) continue
+    const seg = segs[i]
+    if (soundVariants(kana).includes(seg)) return { start: i, end: i + 1, sound: seg }
+    // A kun reading with okurigana covers the kana that follow the kanji.
+    if (r.kind === 'kun' && kana.startsWith(seg)) {
+      let end = i + 1
+      let said = seg
+      while (end < word.length && said.length < kana.length && segs[end] === kana[said.length]) said += segs[end++]
+      if (said === kana) return { start: i, end, sound: said }
+    }
+  }
+  return null
+}
+
+const NUMBERS = [...'一二三四五六七八九十百千万']
+const known5 = new Set(kanji.map((k) => k.char))
+const kanjiParts = (k: Kanji) => k.parts.filter((p) => p.char !== k.char && known5.has(p.char)).length
+const n5 = kanji
+  .filter((k) => k.level === 'N5')
+  .sort((a, b) => {
+    const na = NUMBERS.indexOf(a.char)
+    const nb = NUMBERS.indexOf(b.char)
+    if (na >= 0 || nb >= 0) return (na < 0 ? 99 : na) - (nb < 0 ? 99 : nb)
+    return (a.grade ?? 99) - (b.grade ?? 99) || kanjiParts(a) - kanjiParts(b) || a.char.codePointAt(0)! - b.char.codePointAt(0)!
+  })
+const courseKanji: CourseKanji[] = n5.map((k) => ({ ...k, highlights: k.readings.map((r) => highlightFor(k, r)) }))
+
+const n5Chars = new Set(n5.map((k) => k.char))
+const meaningWords = (m: string) => new Set(m.toLowerCase().split(/[;,]/).map((x) => x.trim()).filter(Boolean))
+const shareWord = (a: string, b: string) => {
+  const wa = meaningWords(a)
+  return [...meaningWords(b)].some((x) => wa.has(x))
+}
+const covered: Record<string, string> = {}
+const taught: Word[] = []
+for (const w of words) {
+  if (w.level !== 'N5' || w.kanji.length === 0 || !w.kanji.every((c) => n5Chars.has(c))) continue
+  const alone = n5.find((k) => k.char === w.word && shareWord(k.meaning, w.meaning))
+  const onCard = n5.find((k) => k.readings.some((r) => r.example?.word === w.word))
+  const by = alone ?? onCard
+  if (by) covered[w.id] = by.char
+  else taught.push(w)
+}
+const course: Course = {
+  level: 'N5',
+  kanji: courseKanji,
+  words: taught,
+  covered,
+  examples: Object.fromEntries(n5.filter((k) => examples[k.char]).map((k) => [k.char, examples[k.char]])),
+}
+
 writeLines('kanji.json', kanji)
 writeLines('words.json', words)
 writeLines('examples.json', examples)
+writeFileSync(join(outDir, 'course-n5.json'), `${JSON.stringify(course, null, 1)}\n`)
+console.log(`N5 course: ${courseKanji.length} kanji, ${taught.length} words taught, ${Object.keys(covered).length} covered, missing highlights ${courseKanji.flatMap((k) => k.highlights.filter((h) => !h)).length}`)
 console.log(`kanji ${kanji.length}, words ${words.length}, kanji with examples ${Object.keys(examples).length}`)

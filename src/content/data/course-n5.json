@@ -1,0 +1,4880 @@
+{
+ "level": "N5",
+ "kanji": [
+  {
+   "char": "一",
+   "level": "N5",
+   "meaning": "one",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "いち",
+     "example": {
+      "word": "一番",
+      "reading": "いちばん",
+      "meaning": "number one; first; first place"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "ひとつ",
+     "example": {
+      "word": "一つ",
+      "reading": "ひとつ",
+      "meaning": "one; for one thing"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "いち"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "ひとつ"
+    }
+   ]
+  },
+  {
+   "char": "二",
+   "level": "N5",
+   "meaning": "two",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "に",
+     "example": {
+      "word": "二月",
+      "reading": "にがつ",
+      "meaning": "February"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "ふたつ",
+     "example": {
+      "word": "二つ",
+      "reading": "ふたつ",
+      "meaning": "two"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "二",
+     "name": "two"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "に"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "ふたつ"
+    }
+   ]
+  },
+  {
+   "char": "三",
+   "level": "N5",
+   "meaning": "three",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "さん",
+     "example": {
+      "word": "三月",
+      "reading": "さんがつ",
+      "meaning": "March"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "みっつ",
+     "example": {
+      "word": "三つ",
+      "reading": "みっつ",
+      "meaning": "three; three years of age"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "さん"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "みっつ"
+    }
+   ]
+  },
+  {
+   "char": "四",
+   "level": "N5",
+   "meaning": "four",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "よん",
+     "example": {
+      "word": "四",
+      "reading": "よん",
+      "meaning": "four; 4"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "し",
+     "example": {
+      "word": "四月",
+      "reading": "しがつ",
+      "meaning": "April"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "儿",
+     "name": "legs"
+    },
+    {
+     "char": "囗",
+     "name": "enclosure"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "よん"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "し"
+    }
+   ]
+  },
+  {
+   "char": "五",
+   "level": "N5",
+   "meaning": "five",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ご",
+     "example": {
+      "word": "五時",
+      "reading": "ごじ",
+      "meaning": "five o'clock"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "いつつ",
+     "example": {
+      "word": "五つ",
+      "reading": "いつつ",
+      "meaning": "five; five years of age"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "五",
+     "name": "five"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ご"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "いつつ"
+    }
+   ]
+  },
+  {
+   "char": "六",
+   "level": "N5",
+   "meaning": "six",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ろく",
+     "example": {
+      "word": "六時",
+      "reading": "ろくじ",
+      "meaning": "six o'clock"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "むっつ",
+     "example": {
+      "word": "六つ",
+      "reading": "むっつ",
+      "meaning": "six; six years of age"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ハ",
+     "name": "eight"
+    },
+    {
+     "char": "亠",
+     "name": "lid"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ろく"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "むっつ"
+    }
+   ]
+  },
+  {
+   "char": "七",
+   "level": "N5",
+   "meaning": "seven",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "なな",
+     "example": {
+      "word": "七つ",
+      "reading": "ななつ",
+      "meaning": "seven; seven years of age"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しち",
+     "example": {
+      "word": "七時",
+      "reading": "しちじ",
+      "meaning": "seven o'clock"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "乙",
+     "name": "second"
+    },
+    {
+     "char": "匕",
+     "name": "spoon"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "なな"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しち"
+    }
+   ]
+  },
+  {
+   "char": "八",
+   "level": "N5",
+   "meaning": "eight",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "はち",
+     "example": {
+      "word": "八時",
+      "reading": "はちじ",
+      "meaning": "eight o'clock"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "やっつ",
+     "example": {
+      "word": "八つ",
+      "reading": "やっつ",
+      "meaning": "eight; eight years of age"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ハ",
+     "name": "eight"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "はち"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "やっつ"
+    }
+   ]
+  },
+  {
+   "char": "九",
+   "level": "N5",
+   "meaning": "nine",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "きゅう",
+     "example": {
+      "word": "九十",
+      "reading": "きゅうじゅう",
+      "meaning": "ninety; 90"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "く",
+     "example": {
+      "word": "九時",
+      "reading": "くじ",
+      "meaning": "nine o'clock"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "ここのつ",
+     "example": {
+      "word": "九つ",
+      "reading": "ここのつ",
+      "meaning": "nine; nine years of age"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "九",
+     "name": "nine"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "きゅう"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "く"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "ここのつ"
+    }
+   ]
+  },
+  {
+   "char": "十",
+   "level": "N5",
+   "meaning": "ten",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "じゅう",
+     "example": {
+      "word": "十時",
+      "reading": "じゅうじ",
+      "meaning": "ten o'clock"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "とお",
+     "example": {
+      "word": "十",
+      "reading": "とお",
+      "meaning": "ten; 10"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "十",
+     "name": "ten"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "じゅう"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "とお"
+    }
+   ]
+  },
+  {
+   "char": "百",
+   "level": "N5",
+   "meaning": "hundred",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ひゃく",
+     "example": {
+      "word": "百円",
+      "reading": "ひゃくえん",
+      "meaning": "100 yen"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "白",
+     "name": "white"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ひゃく"
+    }
+   ]
+  },
+  {
+   "char": "千",
+   "level": "N5",
+   "meaning": "thousand",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "せん",
+     "example": {
+      "word": "千円",
+      "reading": "せんえん",
+      "meaning": "1000 yen"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "十",
+     "name": "ten"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "せん"
+    }
+   ]
+  },
+  {
+   "char": "万",
+   "level": "N5",
+   "meaning": "ten thousand",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "まん",
+     "example": {
+      "word": "一万円",
+      "reading": "いちまんえん",
+      "meaning": "10,000 yen"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "まん"
+    }
+   ]
+  },
+  {
+   "char": "人",
+   "level": "N5",
+   "meaning": "person",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ひと",
+     "example": {
+      "word": "人",
+      "reading": "ひと",
+      "meaning": "person; someone"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "にん",
+     "example": {
+      "word": "三人",
+      "reading": "さんにん",
+      "meaning": "three people"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "じん",
+     "example": {
+      "word": "日本人",
+      "reading": "にほんじん",
+      "meaning": "Japanese person"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "人",
+     "name": "person"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ひと"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "にん"
+    },
+    {
+     "start": 2,
+     "end": 3,
+     "sound": "じん"
+    }
+   ]
+  },
+  {
+   "char": "入",
+   "level": "N5",
+   "meaning": "enter",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "はいる",
+     "example": {
+      "word": "入る",
+      "reading": "はいる",
+      "meaning": "to enter; to come in"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "いれる",
+     "example": {
+      "word": "入れる",
+      "reading": "いれる",
+      "meaning": "to put in; to let in"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "にゅう",
+     "example": {
+      "word": "入学",
+      "reading": "にゅうがく",
+      "meaning": "school entry; to enter a school"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "入",
+     "name": "enter"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "はいる"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "いれる"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "にゅう"
+    }
+   ]
+  },
+  {
+   "char": "土",
+   "level": "N5",
+   "meaning": "soil; earth",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ど",
+     "example": {
+      "word": "土曜日",
+      "reading": "どようび",
+      "meaning": "Saturday"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "つち",
+     "example": {
+      "word": "土",
+      "reading": "つち",
+      "meaning": "earth; soil; dirt"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "土",
+     "name": "earth"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ど"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "つち"
+    }
+   ]
+  },
+  {
+   "char": "大",
+   "level": "N5",
+   "meaning": "big",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "おおきい",
+     "example": {
+      "word": "大きい",
+      "reading": "おおきい",
+      "meaning": "big; large"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "だい",
+     "example": {
+      "word": "大学",
+      "reading": "だいがく",
+      "meaning": "university; college"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "大",
+     "name": "big"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "おおきい"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "だい"
+    }
+   ]
+  },
+  {
+   "char": "女",
+   "level": "N5",
+   "meaning": "woman",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "おんな",
+     "example": {
+      "word": "女",
+      "reading": "おんな",
+      "meaning": "woman; female"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "じょ",
+     "example": {
+      "word": "女子",
+      "reading": "じょし",
+      "meaning": "woman; girl"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "女",
+     "name": "woman"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "おんな"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "じょ"
+    }
+   ]
+  },
+  {
+   "char": "子",
+   "level": "N5",
+   "meaning": "child",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "こ",
+     "example": {
+      "word": "子供",
+      "reading": "こども",
+      "meaning": "child; children"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "し",
+     "example": {
+      "word": "女子",
+      "reading": "じょし",
+      "meaning": "woman; girl"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "子",
+     "name": "child"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "こ"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "し"
+    }
+   ]
+  },
+  {
+   "char": "小",
+   "level": "N5",
+   "meaning": "small",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ちいさい",
+     "example": {
+      "word": "小さい",
+      "reading": "ちいさい",
+      "meaning": "small; little"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しょう",
+     "example": {
+      "word": "小学校",
+      "reading": "しょうがっこう",
+      "meaning": "primary school; elementary school"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "小",
+     "name": "small"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "ちいさい"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しょう"
+    }
+   ]
+  },
+  {
+   "char": "山",
+   "level": "N5",
+   "meaning": "mountain",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "やま",
+     "example": {
+      "word": "山",
+      "reading": "やま",
+      "meaning": "mountain; hill"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "さん",
+     "example": {
+      "word": "富士山",
+      "reading": "ふじさん",
+      "meaning": "Mount Fuji; Mt. Fuji; Fujiyama"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "山",
+     "name": "mountain"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "やま"
+    },
+    {
+     "start": 2,
+     "end": 3,
+     "sound": "さん"
+    }
+   ]
+  },
+  {
+   "char": "川",
+   "level": "N5",
+   "meaning": "river",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "かわ",
+     "example": {
+      "word": "川",
+      "reading": "かわ",
+      "meaning": "river; stream"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "川",
+     "name": "river"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "かわ"
+    }
+   ]
+  },
+  {
+   "char": "日",
+   "level": "N5",
+   "meaning": "day; sun",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ひ",
+     "example": {
+      "word": "日",
+      "reading": "ひ",
+      "meaning": "day; days"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "にち",
+     "example": {
+      "word": "日曜日",
+      "reading": "にちようび",
+      "meaning": "Sunday"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "び",
+     "example": {
+      "word": "日曜日",
+      "reading": "にちようび",
+      "meaning": "Sunday"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "日",
+     "name": "sun"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ひ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "にち"
+    },
+    {
+     "start": 2,
+     "end": 3,
+     "sound": "び"
+    }
+   ]
+  },
+  {
+   "char": "月",
+   "level": "N5",
+   "meaning": "month; moon",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "つき",
+     "example": {
+      "word": "月",
+      "reading": "つき",
+      "meaning": "Moon"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "げつ",
+     "example": {
+      "word": "月曜日",
+      "reading": "げつようび",
+      "meaning": "Monday"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "がつ",
+     "example": {
+      "word": "一月",
+      "reading": "いちがつ",
+      "meaning": "January"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "月",
+     "name": "moon"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "つき"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "げつ"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "がつ"
+    }
+   ]
+  },
+  {
+   "char": "木",
+   "level": "N5",
+   "meaning": "tree; wood",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "き",
+     "example": {
+      "word": "木",
+      "reading": "き",
+      "meaning": "tree; shrub"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "もく",
+     "example": {
+      "word": "木曜日",
+      "reading": "もくようび",
+      "meaning": "Thursday"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "木",
+     "name": "tree"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "き"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "もく"
+    }
+   ]
+  },
+  {
+   "char": "気",
+   "level": "N5",
+   "meaning": "spirit; feeling",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "き",
+     "example": {
+      "word": "元気",
+      "reading": "げんき",
+      "meaning": "lively; full of spirit"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "气",
+     "name": "vapor"
+    },
+    {
+     "char": "丶",
+     "name": "dot"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "き"
+    }
+   ]
+  },
+  {
+   "char": "水",
+   "level": "N5",
+   "meaning": "water",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "みず",
+     "example": {
+      "word": "水",
+      "reading": "みず",
+      "meaning": "water (esp. cool or cold); fluid (esp. in an animal tissue)"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "すい",
+     "example": {
+      "word": "水曜日",
+      "reading": "すいようび",
+      "meaning": "Wednesday"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "水",
+     "name": "water"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "みず"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "すい"
+    }
+   ]
+  },
+  {
+   "char": "火",
+   "level": "N5",
+   "meaning": "fire",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ひ",
+     "example": {
+      "word": "火",
+      "reading": "ひ",
+      "meaning": "fire; flame"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "か",
+     "example": {
+      "word": "火曜日",
+      "reading": "かようび",
+      "meaning": "Tuesday"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "火",
+     "name": "fire"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ひ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "か"
+    }
+   ]
+  },
+  {
+   "char": "生",
+   "level": "N5",
+   "meaning": "life; birth; student",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "せい",
+     "example": {
+      "word": "先生",
+      "reading": "せんせい",
+      "meaning": "teacher; instructor"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "うまれる",
+     "example": {
+      "word": "生まれる",
+      "reading": "うまれる",
+      "meaning": "to be born"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "いきる",
+     "example": {
+      "word": "生きる",
+      "reading": "いきる",
+      "meaning": "to live; to exist"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "生",
+     "name": "life"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "せい"
+    },
+    {
+     "start": 0,
+     "end": 4,
+     "sound": "うまれる"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "いきる"
+    }
+   ]
+  },
+  {
+   "char": "白",
+   "level": "N5",
+   "meaning": "white",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "しろ",
+     "example": {
+      "word": "白",
+      "reading": "しろ",
+      "meaning": "white"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "はく",
+     "example": {
+      "word": "白紙",
+      "reading": "はくし",
+      "meaning": "white paper; flyleaf"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "白",
+     "name": "white"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しろ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "はく"
+    }
+   ]
+  },
+  {
+   "char": "車",
+   "level": "N5",
+   "meaning": "car; vehicle",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "くるま",
+     "example": {
+      "word": "車",
+      "reading": "くるま",
+      "meaning": "car; automobile"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しゃ",
+     "example": {
+      "word": "電車",
+      "reading": "でんしゃ",
+      "meaning": "train; electric train"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "車",
+     "name": "vehicle"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "くるま"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "しゃ"
+    }
+   ]
+  },
+  {
+   "char": "雨",
+   "level": "N5",
+   "meaning": "rain",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "あめ",
+     "example": {
+      "word": "雨",
+      "reading": "あめ",
+      "meaning": "rain; rainy day"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "雨",
+     "name": "rain"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "あめ"
+    }
+   ]
+  },
+  {
+   "char": "上",
+   "level": "N5",
+   "meaning": "above; up",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "うえ",
+     "example": {
+      "word": "上",
+      "reading": "うえ",
+      "meaning": "above; over"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "あがる",
+     "example": {
+      "word": "上がる",
+      "reading": "あがる",
+      "meaning": "to rise; to go up"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "じょう",
+     "example": {
+      "word": "以上",
+      "reading": "いじょう",
+      "meaning": "not less than ...; ... and over"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "卜",
+     "name": "divination"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "うえ"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "あがる"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "じょう"
+    }
+   ]
+  },
+  {
+   "char": "下",
+   "level": "N5",
+   "meaning": "below; down",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "した",
+     "example": {
+      "word": "下",
+      "reading": "した",
+      "meaning": "below; down"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "か",
+     "example": {
+      "word": "地下",
+      "reading": "ちか",
+      "meaning": "underground; below the ground"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "卜",
+     "name": "divination"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "した"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "か"
+    }
+   ]
+  },
+  {
+   "char": "中",
+   "level": "N5",
+   "meaning": "inside; middle",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "なか",
+     "example": {
+      "word": "中",
+      "reading": "なか",
+      "meaning": "inside; interior"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ちゅう",
+     "example": {
+      "word": "中国",
+      "reading": "ちゅうごく",
+      "meaning": "China"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "なか"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ちゅう"
+    }
+   ]
+  },
+  {
+   "char": "休",
+   "level": "N5",
+   "meaning": "rest",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "やすむ",
+     "example": {
+      "word": "休む",
+      "reading": "やすむ",
+      "meaning": "to rest; to take a day off"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "きゅう",
+     "example": {
+      "word": "休日",
+      "reading": "きゅうじつ",
+      "meaning": "holiday; day off"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "亻",
+     "name": "person"
+    },
+    {
+     "char": "木",
+     "name": "tree"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "やすむ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "きゅう"
+    }
+   ]
+  },
+  {
+   "char": "先",
+   "level": "N5",
+   "meaning": "ahead; previous",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "さき",
+     "example": {
+      "word": "先",
+      "reading": "さき",
+      "meaning": "ahead; first; (the) future"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "せん",
+     "example": {
+      "word": "先生",
+      "reading": "せんせい",
+      "meaning": "teacher; instructor"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "儿",
+     "name": "legs"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "さき"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "せん"
+    }
+   ]
+  },
+  {
+   "char": "円",
+   "level": "N5",
+   "meaning": "yen; circle",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "えん",
+     "example": {
+      "word": "百円",
+      "reading": "ひゃくえん",
+      "meaning": "100 yen"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "冂",
+     "name": "open box"
+    },
+    {
+     "char": "亠",
+     "name": "lid"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "｜",
+     "name": "line"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "えん"
+    }
+   ]
+  },
+  {
+   "char": "出",
+   "level": "N5",
+   "meaning": "exit; leave; put out",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "でる",
+     "example": {
+      "word": "出る",
+      "reading": "でる",
+      "meaning": "to leave; to exit"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "だす",
+     "example": {
+      "word": "出す",
+      "reading": "だす",
+      "meaning": "to take out; to get out"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しゅつ",
+     "example": {
+      "word": "出発",
+      "reading": "しゅっぱつ",
+      "meaning": "departure; to depart"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "山",
+     "name": "mountain"
+    },
+    {
+     "char": "凵",
+     "name": "container"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "でる"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "だす"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しゅっ"
+    }
+   ]
+  },
+  {
+   "char": "見",
+   "level": "N5",
+   "meaning": "see; look",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "みる",
+     "example": {
+      "word": "見る",
+      "reading": "みる",
+      "meaning": "to see; to look"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "けん",
+     "example": {
+      "word": "意見",
+      "reading": "いけん",
+      "meaning": "opinion"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "見",
+     "name": "see"
+    },
+    {
+     "char": "目",
+     "name": "eye"
+    },
+    {
+     "char": "儿",
+     "name": "legs"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "みる"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "けん"
+    }
+   ]
+  },
+  {
+   "char": "右",
+   "level": "N5",
+   "meaning": "right",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "みぎ",
+     "example": {
+      "word": "右",
+      "reading": "みぎ",
+      "meaning": "right; right-hand side"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "う",
+     "example": {
+      "word": "左右",
+      "reading": "さゆう",
+      "meaning": "left and right; right and left"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "みぎ"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "う"
+    }
+   ]
+  },
+  {
+   "char": "名",
+   "level": "N5",
+   "meaning": "name",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "な",
+     "example": {
+      "word": "名前",
+      "reading": "なまえ",
+      "meaning": "name; given name"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "めい",
+     "example": {
+      "word": "有名",
+      "reading": "ゆうめい",
+      "meaning": "famous; well-known"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "夕",
+     "name": "evening"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "な"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "めい"
+    }
+   ]
+  },
+  {
+   "char": "学",
+   "level": "N5",
+   "meaning": "study; learning",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "がく",
+     "example": {
+      "word": "学生",
+      "reading": "がくせい",
+      "meaning": "student (esp. a university student)"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "まなぶ",
+     "example": {
+      "word": "学ぶ",
+      "reading": "まなぶ",
+      "meaning": "to learn; to study; to take lessons in"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "子",
+     "name": "child"
+    },
+    {
+     "char": "小",
+     "name": "small (top)"
+    },
+    {
+     "char": "冖",
+     "name": "cover"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "がく"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "まなぶ"
+    }
+   ]
+  },
+  {
+   "char": "左",
+   "level": "N5",
+   "meaning": "left",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ひだり",
+     "example": {
+      "word": "左",
+      "reading": "ひだり",
+      "meaning": "left; left-hand side"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "さ",
+     "example": {
+      "word": "左右",
+      "reading": "さゆう",
+      "meaning": "left and right; right and left"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "工",
+     "name": "work"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ひだり"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "さ"
+    }
+   ]
+  },
+  {
+   "char": "年",
+   "level": "N5",
+   "meaning": "year",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "とし",
+     "example": {
+      "word": "年",
+      "reading": "とし",
+      "meaning": "year; age"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ねん",
+     "example": {
+      "word": "来年",
+      "reading": "らいねん",
+      "meaning": "next year"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "干",
+     "name": "dry"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "とし"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ねん"
+    }
+   ]
+  },
+  {
+   "char": "本",
+   "level": "N5",
+   "meaning": "book; origin",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ほん",
+     "example": {
+      "word": "本",
+      "reading": "ほん",
+      "meaning": "book; volume"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "木",
+     "name": "tree"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ほん"
+    }
+   ]
+  },
+  {
+   "char": "校",
+   "level": "N5",
+   "meaning": "school",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "こう",
+     "example": {
+      "word": "学校",
+      "reading": "がっこう",
+      "meaning": "school"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "父",
+     "name": "father"
+    },
+    {
+     "char": "木",
+     "name": "tree"
+    },
+    {
+     "char": "亠",
+     "name": "lid"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "こう"
+    }
+   ]
+  },
+  {
+   "char": "男",
+   "level": "N5",
+   "meaning": "man",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "おとこ",
+     "example": {
+      "word": "男",
+      "reading": "おとこ",
+      "meaning": "man; male"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "だん",
+     "example": {
+      "word": "男性",
+      "reading": "だんせい",
+      "meaning": "man; male"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "田",
+     "name": "field"
+    },
+    {
+     "char": "力",
+     "name": "power"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "おとこ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "だん"
+    }
+   ]
+  },
+  {
+   "char": "金",
+   "level": "N5",
+   "meaning": "gold; money",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "かね",
+     "example": {
+      "word": "お金",
+      "reading": "おかね",
+      "meaning": "money"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "きん",
+     "example": {
+      "word": "金曜日",
+      "reading": "きんようび",
+      "meaning": "Friday"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "金",
+     "name": "metal"
+    },
+    {
+     "char": "王",
+     "name": "king"
+    },
+    {
+     "char": "ハ",
+     "name": "eight"
+    },
+    {
+     "char": "人",
+     "name": "person (roof)"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "かね"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "きん"
+    }
+   ]
+  },
+  {
+   "char": "天",
+   "level": "N5",
+   "meaning": "sky; heaven",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "てん",
+     "example": {
+      "word": "天気",
+      "reading": "てんき",
+      "meaning": "weather; fair weather"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "大",
+     "name": "big"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    }
+   ],
+   "grade": 1,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "てん"
+    }
+   ]
+  },
+  {
+   "char": "北",
+   "level": "N5",
+   "meaning": "north",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "きた",
+     "example": {
+      "word": "北",
+      "reading": "きた",
+      "meaning": "north; the North"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ほく",
+     "example": {
+      "word": "東北",
+      "reading": "とうほく",
+      "meaning": "north-east"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "匕",
+     "name": "spoon"
+    },
+    {
+     "char": "爿",
+     "name": "split wood"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "きた"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ほく"
+    }
+   ]
+  },
+  {
+   "char": "後",
+   "level": "N5",
+   "meaning": "after; behind",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "あと",
+     "example": {
+      "word": "後",
+      "reading": "あと",
+      "meaning": "after; later; behind"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ご",
+     "example": {
+      "word": "午後",
+      "reading": "ごご",
+      "meaning": "afternoon; p.m."
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "夂",
+     "name": "go"
+    },
+    {
+     "char": "幺",
+     "name": "thread"
+    },
+    {
+     "char": "彳",
+     "name": "step"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "あと"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ご"
+    }
+   ]
+  },
+  {
+   "char": "母",
+   "level": "N5",
+   "meaning": "mother",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "はは",
+     "example": {
+      "word": "母",
+      "reading": "はは",
+      "meaning": "mother"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "母",
+     "name": "mother"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "はは"
+    }
+   ]
+  },
+  {
+   "char": "父",
+   "level": "N5",
+   "meaning": "father",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ちち",
+     "example": {
+      "word": "父",
+      "reading": "ちち",
+      "meaning": "father"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "父",
+     "name": "father"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ちち"
+    }
+   ]
+  },
+  {
+   "char": "行",
+   "level": "N5",
+   "meaning": "go; line; act",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "いく",
+     "example": {
+      "word": "行く",
+      "reading": "いく",
+      "meaning": "to go; to move (towards)"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "こう",
+     "example": {
+      "word": "銀行",
+      "reading": "ぎんこう",
+      "meaning": "bank; banking institution"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ぎょう",
+     "example": {
+      "word": "行事",
+      "reading": "ぎょうじ",
+      "meaning": "event; function"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "行",
+     "name": "go"
+    },
+    {
+     "char": "彳",
+     "name": "step"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "いく"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "こう"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ぎょう"
+    }
+   ]
+  },
+  {
+   "char": "西",
+   "level": "N5",
+   "meaning": "west",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "にし",
+     "example": {
+      "word": "西",
+      "reading": "にし",
+      "meaning": "west"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "せい",
+     "example": {
+      "word": "西洋",
+      "reading": "せいよう",
+      "meaning": "the West; the Occident"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "西",
+     "name": "west"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "にし"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "せい"
+    }
+   ]
+  },
+  {
+   "char": "長",
+   "level": "N5",
+   "meaning": "long; chief",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ながい",
+     "example": {
+      "word": "長い",
+      "reading": "ながい",
+      "meaning": "long (distance, length); long (time)"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ちょう",
+     "example": {
+      "word": "社長",
+      "reading": "しゃちょう",
+      "meaning": "company president; manager"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "長",
+     "name": "long"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "ながい"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ちょう"
+    }
+   ]
+  },
+  {
+   "char": "食",
+   "level": "N5",
+   "meaning": "eat; food",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "たべる",
+     "example": {
+      "word": "食べる",
+      "reading": "たべる",
+      "meaning": "to eat; to live on (e.g. a salary)"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しょく",
+     "example": {
+      "word": "食堂",
+      "reading": "しょくどう",
+      "meaning": "dining room; dining hall"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "食",
+     "name": "eat"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "たべる"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しょく"
+    }
+   ]
+  },
+  {
+   "char": "友",
+   "level": "N5",
+   "meaning": "friend",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "とも",
+     "example": {
+      "word": "友達",
+      "reading": "ともだち",
+      "meaning": "friend; companion"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ゆう",
+     "example": {
+      "word": "友人",
+      "reading": "ゆうじん",
+      "meaning": "friend"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "又",
+     "name": "again"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "とも"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ゆう"
+    }
+   ]
+  },
+  {
+   "char": "国",
+   "level": "N5",
+   "meaning": "country",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "くに",
+     "example": {
+      "word": "国",
+      "reading": "くに",
+      "meaning": "country; state"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "こく",
+     "example": {
+      "word": "外国",
+      "reading": "がいこく",
+      "meaning": "foreign country"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "王",
+     "name": "king"
+    },
+    {
+     "char": "囗",
+     "name": "enclosure"
+    },
+    {
+     "char": "丶",
+     "name": "dot"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "くに"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "こく"
+    }
+   ]
+  },
+  {
+   "char": "外",
+   "level": "N5",
+   "meaning": "outside",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "そと",
+     "example": {
+      "word": "外",
+      "reading": "そと",
+      "meaning": "outside; exterior"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "がい",
+     "example": {
+      "word": "外国",
+      "reading": "がいこく",
+      "meaning": "foreign country"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "卜",
+     "name": "divination"
+    },
+    {
+     "char": "夕",
+     "name": "evening"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "そと"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "がい"
+    }
+   ]
+  },
+  {
+   "char": "書",
+   "level": "N5",
+   "meaning": "write",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "かく",
+     "example": {
+      "word": "書く",
+      "reading": "かく",
+      "meaning": "to write; to compose"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しょ",
+     "example": {
+      "word": "図書館",
+      "reading": "としょかん",
+      "meaning": "library"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "聿",
+     "name": "brush"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "かく"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "しょ"
+    }
+   ]
+  },
+  {
+   "char": "毎",
+   "level": "N5",
+   "meaning": "every",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "まい",
+     "example": {
+      "word": "毎日",
+      "reading": "まいにち",
+      "meaning": "every day; daily"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "母",
+     "name": "mother"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "まい"
+    }
+   ]
+  },
+  {
+   "char": "高",
+   "level": "N5",
+   "meaning": "high; expensive",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "たかい",
+     "example": {
+      "word": "高い",
+      "reading": "たかい",
+      "meaning": "high; tall"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "こう",
+     "example": {
+      "word": "高校",
+      "reading": "こうこう",
+      "meaning": "senior high school; high school"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "高",
+     "name": "tall"
+    },
+    {
+     "char": "亠",
+     "name": "lid"
+    },
+    {
+     "char": "冂",
+     "name": "open box"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "たかい"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "こう"
+    }
+   ]
+  },
+  {
+   "char": "今",
+   "level": "N5",
+   "meaning": "now",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "いま",
+     "example": {
+      "word": "今",
+      "reading": "いま",
+      "meaning": "now; the present time"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "こん",
+     "example": {
+      "word": "今週",
+      "reading": "こんしゅう",
+      "meaning": "this week"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "人",
+     "name": "person (roof)"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "いま"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "こん"
+    }
+   ]
+  },
+  {
+   "char": "何",
+   "level": "N5",
+   "meaning": "what",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "なに",
+     "example": {
+      "word": "何",
+      "reading": "なに",
+      "meaning": "what"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "なん",
+     "example": {
+      "word": "何時",
+      "reading": "なんじ",
+      "meaning": "what time"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "亻",
+     "name": "person"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "亅",
+     "name": "hook"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "なに"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "なん"
+    }
+   ]
+  },
+  {
+   "char": "前",
+   "level": "N5",
+   "meaning": "before; in front",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "まえ",
+     "example": {
+      "word": "前",
+      "reading": "まえ",
+      "meaning": "in front (of); before (e.g. a building)"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ぜん",
+     "example": {
+      "word": "午前",
+      "reading": "ごぜん",
+      "meaning": "morning; a.m."
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "刂",
+     "name": "sword"
+    },
+    {
+     "char": "月",
+     "name": "moon"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "まえ"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ぜん"
+    }
+   ]
+  },
+  {
+   "char": "午",
+   "level": "N5",
+   "meaning": "noon",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ご",
+     "example": {
+      "word": "午前",
+      "reading": "ごぜん",
+      "meaning": "morning; a.m."
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "干",
+     "name": "dry"
+    },
+    {
+     "char": "十",
+     "name": "ten"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ご"
+    }
+   ]
+  },
+  {
+   "char": "半",
+   "level": "N5",
+   "meaning": "half",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "はん",
+     "example": {
+      "word": "半分",
+      "reading": "はんぶん",
+      "meaning": "half"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    },
+    {
+     "char": "十",
+     "name": "ten"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "はん"
+    }
+   ]
+  },
+  {
+   "char": "南",
+   "level": "N5",
+   "meaning": "south",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "みなみ",
+     "example": {
+      "word": "南",
+      "reading": "みなみ",
+      "meaning": "south"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "なん",
+     "example": {
+      "word": "南米",
+      "reading": "なんべい",
+      "meaning": "South America"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "干",
+     "name": "dry"
+    },
+    {
+     "char": "十",
+     "name": "ten"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    },
+    {
+     "char": "冂",
+     "name": "open box"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "みなみ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "なん"
+    }
+   ]
+  },
+  {
+   "char": "聞",
+   "level": "N5",
+   "meaning": "hear; ask",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "きく",
+     "example": {
+      "word": "聞く",
+      "reading": "きく",
+      "meaning": "to hear; to listen (e.g. to music)"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ぶん",
+     "example": {
+      "word": "新聞",
+      "reading": "しんぶん",
+      "meaning": "newspaper"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "耳",
+     "name": "ear"
+    },
+    {
+     "char": "門",
+     "name": "gate"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "きく"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ぶん"
+    }
+   ]
+  },
+  {
+   "char": "読",
+   "level": "N5",
+   "meaning": "read",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "よむ",
+     "example": {
+      "word": "読む",
+      "reading": "よむ",
+      "meaning": "to read; to recite (e.g. a sutra)"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "どく",
+     "example": {
+      "word": "読書",
+      "reading": "どくしょ",
+      "meaning": "reading (books)"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "言",
+     "name": "say"
+    },
+    {
+     "char": "士",
+     "name": "scholar"
+    },
+    {
+     "char": "儿",
+     "name": "legs"
+    },
+    {
+     "char": "冖",
+     "name": "cover"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "よむ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "どく"
+    }
+   ]
+  },
+  {
+   "char": "間",
+   "level": "N5",
+   "meaning": "interval; between",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "あいだ",
+     "example": {
+      "word": "間",
+      "reading": "あいだ",
+      "meaning": "space (between); gap"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "かん",
+     "example": {
+      "word": "時間",
+      "reading": "じかん",
+      "meaning": "time; hour"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "門",
+     "name": "gate"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "あいだ"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "かん"
+    }
+   ]
+  },
+  {
+   "char": "時",
+   "level": "N5",
+   "meaning": "time; hour",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "じ",
+     "example": {
+      "word": "時間",
+      "reading": "じかん",
+      "meaning": "time; hour"
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "とき",
+     "example": {
+      "word": "時",
+      "reading": "とき",
+      "meaning": "time; hour; moment"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "寸",
+     "name": "inch"
+    },
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "日",
+     "name": "sun"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "じ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "とき"
+    }
+   ]
+  },
+  {
+   "char": "来",
+   "level": "N5",
+   "meaning": "come",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "くる",
+     "example": {
+      "word": "来る",
+      "reading": "くる",
+      "meaning": "to come (spatially or temporally); to approach"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "らい",
+     "example": {
+      "word": "来年",
+      "reading": "らいねん",
+      "meaning": "next year"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    },
+    {
+     "char": "米",
+     "name": "rice"
+    },
+    {
+     "char": "亠",
+     "name": "lid"
+    },
+    {
+     "char": "木",
+     "name": "tree"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "くる"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "らい"
+    }
+   ]
+  },
+  {
+   "char": "話",
+   "level": "N5",
+   "meaning": "talk; story",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "はなす",
+     "example": {
+      "word": "話す",
+      "reading": "はなす",
+      "meaning": "to talk; to speak"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "わ",
+     "example": {
+      "word": "会話",
+      "reading": "かいわ",
+      "meaning": "conversation; to converse; to have a conversation"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "言",
+     "name": "say"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "舌",
+     "name": "tongue"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "はなす"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "わ"
+    }
+   ]
+  },
+  {
+   "char": "語",
+   "level": "N5",
+   "meaning": "language; word",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ご",
+     "example": {
+      "word": "日本語",
+      "reading": "にほんご",
+      "meaning": "Japanese (language)"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "言",
+     "name": "say"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "五",
+     "name": "five"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 2,
+     "end": 3,
+     "sound": "ご"
+    }
+   ]
+  },
+  {
+   "char": "電",
+   "level": "N5",
+   "meaning": "electricity",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "でん",
+     "example": {
+      "word": "電話",
+      "reading": "でんわ",
+      "meaning": "telephone; to call"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "雨",
+     "name": "rain"
+    },
+    {
+     "char": "田",
+     "name": "field"
+    },
+    {
+     "char": "乙",
+     "name": "second"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "でん"
+    }
+   ]
+  },
+  {
+   "char": "東",
+   "level": "N5",
+   "meaning": "east",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ひがし",
+     "example": {
+      "word": "東",
+      "reading": "ひがし",
+      "meaning": "east"
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "とう",
+     "example": {
+      "word": "東京",
+      "reading": "とうきょう",
+      "meaning": "Tokyo"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "木",
+     "name": "tree"
+    },
+    {
+     "char": "田",
+     "name": "field"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ひがし"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "とう"
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "id": "1474910",
+   "word": "白い",
+   "reading": "しろい",
+   "meaning": "white; blank (e.g. paper)",
+   "level": "N5",
+   "kanji": [
+    "白"
+   ]
+  },
+  {
+   "id": "1598680",
+   "word": "時々",
+   "reading": "ときどき",
+   "meaning": "sometimes; occasionally",
+   "level": "N5",
+   "kanji": [
+    "時"
+   ]
+  },
+  {
+   "id": "1576260",
+   "word": "一日",
+   "reading": "いちにち",
+   "meaning": "one day; all day (long)",
+   "level": "N5",
+   "kanji": [
+    "一",
+    "日"
+   ]
+  },
+  {
+   "id": "1269410",
+   "word": "後ろ",
+   "reading": "うしろ",
+   "meaning": "back; behind",
+   "level": "N5",
+   "kanji": [
+    "後"
+   ]
+  },
+  {
+   "id": "1002650",
+   "word": "お母さん",
+   "reading": "おかあさん",
+   "meaning": "mother; mom",
+   "level": "N5",
+   "kanji": [
+    "母"
+   ]
+  },
+  {
+   "id": "1002590",
+   "word": "お父さん",
+   "reading": "おとうさん",
+   "meaning": "father; dad",
+   "level": "N5",
+   "kanji": [
+    "父"
+   ]
+  },
+  {
+   "id": "1420010",
+   "word": "男の子",
+   "reading": "おとこのこ",
+   "meaning": "boy; son",
+   "level": "N5",
+   "kanji": [
+    "男",
+    "子"
+   ]
+  },
+  {
+   "id": "1414170",
+   "word": "大人",
+   "reading": "おとな",
+   "meaning": "adult; grown-up",
+   "level": "N5",
+   "kanji": [
+    "大",
+    "人"
+   ]
+  },
+  {
+   "id": "1344970",
+   "word": "女の子",
+   "reading": "おんなのこ",
+   "meaning": "girl; daughter",
+   "level": "N5",
+   "kanji": [
+    "女",
+    "子"
+   ]
+  },
+  {
+   "id": "1203650",
+   "word": "外国人",
+   "reading": "がいこくじん",
+   "meaning": "foreigner; foreign citizen",
+   "level": "N5",
+   "kanji": [
+    "外",
+    "国",
+    "人"
+   ]
+  },
+  {
+   "id": "1579110",
+   "word": "今日",
+   "reading": "きょう",
+   "meaning": "today; this day",
+   "level": "N5",
+   "kanji": [
+    "今",
+    "日"
+   ]
+  },
+  {
+   "id": "1579130",
+   "word": "今年",
+   "reading": "ことし",
+   "meaning": "this year",
+   "level": "N5",
+   "kanji": [
+    "今",
+    "年"
+   ]
+  },
+  {
+   "id": "1289100",
+   "word": "今月",
+   "reading": "こんげつ",
+   "meaning": "this month",
+   "level": "N5",
+   "kanji": [
+    "今",
+    "月"
+   ]
+  },
+  {
+   "id": "1387500",
+   "word": "先月",
+   "reading": "せんげつ",
+   "meaning": "last month",
+   "level": "N5",
+   "kanji": [
+    "先",
+    "月"
+   ]
+  },
+  {
+   "id": "1443000",
+   "word": "電気",
+   "reading": "でんき",
+   "meaning": "electricity; (electric) light",
+   "level": "N5",
+   "kanji": [
+    "電",
+    "気"
+   ]
+  },
+  {
+   "id": "1576150",
+   "word": "一人",
+   "reading": "ひとり",
+   "meaning": "one person; being alone",
+   "level": "N5",
+   "kanji": [
+    "一",
+    "人"
+   ]
+  },
+  {
+   "id": "1582670",
+   "word": "二人",
+   "reading": "ふたり",
+   "meaning": "two persons; two people",
+   "level": "N5",
+   "kanji": [
+    "二",
+    "人"
+   ]
+  },
+  {
+   "id": "1227500",
+   "word": "休み",
+   "reading": "やすみ",
+   "meaning": "rest; recess",
+   "level": "N5",
+   "kanji": [
+    "休"
+   ]
+  },
+  {
+   "id": "1307040",
+   "word": "四つ",
+   "reading": "よっつ",
+   "meaning": "four; 4",
+   "level": "N5",
+   "kanji": [
+    "四"
+   ]
+  },
+  {
+   "id": "1547900",
+   "word": "来月",
+   "reading": "らいげつ",
+   "meaning": "next month",
+   "level": "N5",
+   "kanji": [
+    "来",
+    "月"
+   ]
+  },
+  {
+   "id": "1352320",
+   "word": "上げる",
+   "reading": "あげる",
+   "meaning": "to raise; to elevate",
+   "level": "N5",
+   "kanji": [
+    "上"
+   ]
+  },
+  {
+   "id": "1598550",
+   "word": "出かける",
+   "reading": "でかける",
+   "meaning": "to go out (e.g. on an excursion or outing); to leave",
+   "level": "N5",
+   "kanji": [
+    "出"
+   ]
+  },
+  {
+   "id": "1259210",
+   "word": "見せる",
+   "reading": "みせる",
+   "meaning": "to show; to display",
+   "level": "N5",
+   "kanji": [
+    "見"
+   ]
+  }
+ ],
+ "covered": {
+  "1001820": "金",
+  "1160790": "一",
+  "1160820": "一",
+  "1162130": "月",
+  "1171010": "右",
+  "1171900": "雨",
+  "1184140": "下",
+  "1203250": "外",
+  "1203620": "国",
+  "1206730": "校",
+  "1206900": "学",
+  "1227560": "休",
+  "1243600": "九",
+  "1259290": "見",
+  "1268070": "五",
+  "1268990": "後",
+  "1269060": "前",
+  "1269320": "後",
+  "1283190": "高",
+  "1288850": "今",
+  "1290800": "左",
+  "1299740": "三",
+  "1302680": "山",
+  "1315920": "間",
+  "1319220": "七",
+  "1323080": "車",
+  "1338180": "出",
+  "1338240": "出",
+  "1343950": "書",
+  "1344930": "女",
+  "1347750": "小",
+  "1352130": "上",
+  "1352290": "上",
+  "1358280": "食",
+  "1371260": "水",
+  "1378690": "生",
+  "1380840": "西",
+  "1387210": "先",
+  "1387990": "生",
+  "1392580": "前",
+  "1413240": "大",
+  "1419990": "男",
+  "1423310": "中",
+  "1429750": "長",
+  "1438690": "天",
+  "1443530": "車",
+  "1443840": "電",
+  "1447440": "東",
+  "1456360": "読",
+  "1459870": "南",
+  "1465590": "入",
+  "1465610": "入",
+  "1468060": "年",
+  "1474900": "白",
+  "1478750": "半",
+  "1520670": "北",
+  "1522150": "本",
+  "1524720": "毎",
+  "1531710": "名",
+  "1534520": "木",
+  "1547720": "来",
+  "1548220": "年",
+  "1562350": "話",
+  "1578850": "行",
+  "1580640": "人",
+  "1583095": "八",
+  "1584460": "万",
+  "1585315": "六",
+  "1588880": "大",
+  "1591110": "聞",
+  "1592250": "国",
+  "1600900": "話"
+ },
+ "examples": {
+  "一": [
+   {
+    "ja": "一番好きな色は青です。",
+    "en": "My favorite color is blue."
+   },
+   {
+    "ja": "りんごを一つください。",
+    "en": "One apple, please."
+   }
+  ],
+  "二": [
+   {
+    "ja": "二月は寒いです。",
+    "en": "February is cold."
+   },
+   {
+    "ja": "りんごを二つください。",
+    "en": "Two apples, please."
+   }
+  ],
+  "三": [
+   {
+    "ja": "三人で映画を見ます。",
+    "en": "The three of us will watch a movie."
+   },
+   {
+    "ja": "みかんを三つください。",
+    "en": "Three mandarins, please."
+   }
+  ],
+  "四": [
+   {
+    "ja": "答えは四です。",
+    "en": "The answer is four."
+   },
+   {
+    "ja": "四月に日本へ行きます。",
+    "en": "I'm going to Japan in April."
+   }
+  ],
+  "五": [
+   {
+    "ja": "五時に会いましょう。",
+    "en": "Let's meet at five."
+   },
+   {
+    "ja": "みかんを五つください。",
+    "en": "Five mandarins, please."
+   }
+  ],
+  "六": [
+   {
+    "ja": "六時に起きます。",
+    "en": "I get up at six."
+   },
+   {
+    "ja": "卵を六つ買いました。",
+    "en": "I bought six eggs."
+   }
+  ],
+  "七": [
+   {
+    "ja": "みかんを七つください。",
+    "en": "Seven mandarins, please."
+   },
+   {
+    "ja": "七時に起きます。",
+    "en": "I get up at seven."
+   }
+  ],
+  "八": [
+   {
+    "ja": "八時に学校へ行きます。",
+    "en": "I go to school at eight."
+   },
+   {
+    "ja": "みかんを八つください。",
+    "en": "Eight mandarins, please."
+   }
+  ],
+  "九": [
+   {
+    "ja": "九番のバスに乗ります。",
+    "en": "I'll take the number nine bus."
+   },
+   {
+    "ja": "九時に寝ます。",
+    "en": "I go to bed at nine."
+   }
+  ],
+  "十": [
+   {
+    "ja": "十時に寝ます。",
+    "en": "I go to bed at ten."
+   },
+   {
+    "ja": "娘は今年で十（とお）になります。",
+    "en": "She turns ten this year."
+   }
+  ],
+  "百": [
+   {
+    "ja": "これは百円です。",
+    "en": "This is 100 yen."
+   }
+  ],
+  "千": [
+   {
+    "ja": "これは千円です。",
+    "en": "This is 1,000 yen."
+   }
+  ],
+  "万": [
+   {
+    "ja": "これは一万円です。",
+    "en": "This is 10,000 yen."
+   }
+  ],
+  "人": [
+   {
+    "ja": "あの人は先生です。",
+    "en": "That person is a teacher."
+   },
+   {
+    "ja": "日本人の友達がいます。",
+    "en": "I have a Japanese friend."
+   }
+  ],
+  "入": [
+   {
+    "ja": "部屋に入ってください。",
+    "en": "Please come in."
+   },
+   {
+    "ja": "四月に大学へ入学します。",
+    "en": "I'll enter university in April."
+   }
+  ],
+  "土": [
+   {
+    "ja": "土曜日に公園へ行きます。",
+    "en": "I'll go to the park on Saturday."
+   },
+   {
+    "ja": "庭の土を触りました。",
+    "en": "I touched the soil in the garden."
+   }
+  ],
+  "大": [
+   {
+    "ja": "この犬は大きいです。",
+    "en": "This dog is big."
+   },
+   {
+    "ja": "大学で日本語を勉強します。",
+    "en": "I study Japanese at university."
+   }
+  ],
+  "女": [
+   {
+    "ja": "あの女の人は医者です。",
+    "en": "That woman is a doctor."
+   },
+   {
+    "ja": "このクラスは女子が多いです。",
+    "en": "There are many girls in this class."
+   }
+  ],
+  "子": [
+   {
+    "ja": "子供が公園で遊んでいます。",
+    "en": "Children are playing in the park."
+   },
+   {
+    "ja": "姉は女子大生です。",
+    "en": "My older sister is a women's-college student."
+   }
+  ],
+  "小": [
+   {
+    "ja": "小さい猫を飼っています。",
+    "en": "I have a small cat."
+   },
+   {
+    "ja": "小学校は駅の近くです。",
+    "en": "The elementary school is near the station."
+   }
+  ],
+  "山": [
+   {
+    "ja": "週末、山に登ります。",
+    "en": "I'll climb a mountain this weekend."
+   },
+   {
+    "ja": "富士山を見ました。",
+    "en": "I saw Mt. Fuji."
+   }
+  ],
+  "川": [
+   {
+    "ja": "川で魚を見ました。",
+    "en": "I saw fish in the river."
+   }
+  ],
+  "日": [
+   {
+    "ja": "今日はいい日です。",
+    "en": "Today is a nice day."
+   },
+   {
+    "ja": "日曜日に友達と会います。",
+    "en": "I'll see a friend on Sunday."
+   }
+  ],
+  "月": [
+   {
+    "ja": "月がきれいです。",
+    "en": "The moon is beautiful."
+   },
+   {
+    "ja": "月曜日にテストがあります。",
+    "en": "There's a test on Monday."
+   }
+  ],
+  "木": [
+   {
+    "ja": "木の下で休みます。",
+    "en": "I'll rest under the tree."
+   },
+   {
+    "ja": "木曜日に会いましょう。",
+    "en": "Let's meet on Thursday."
+   }
+  ],
+  "気": [
+   {
+    "ja": "祖母はとても元気です。",
+    "en": "My grandmother is very well."
+   }
+  ],
+  "水": [
+   {
+    "ja": "水をください。",
+    "en": "Water, please."
+   },
+   {
+    "ja": "水曜日は休みです。",
+    "en": "Wednesday is a day off."
+   }
+  ],
+  "火": [
+   {
+    "ja": "火を消してください。",
+    "en": "Please put the fire out."
+   },
+   {
+    "ja": "火曜日に来てください。",
+    "en": "Please come on Tuesday."
+   }
+  ],
+  "生": [
+   {
+    "ja": "先生は教室にいます。",
+    "en": "The teacher is in the classroom."
+   },
+   {
+    "ja": "東京で生まれました。",
+    "en": "I was born in Tokyo."
+   }
+  ],
+  "白": [
+   {
+    "ja": "白い花が好きです。",
+    "en": "I like white flowers."
+   },
+   {
+    "ja": "白紙に名前を書いてください。",
+    "en": "Please write your name on a blank sheet."
+   }
+  ],
+  "車": [
+   {
+    "ja": "車でスーパーへ行きます。",
+    "en": "I'll go to the supermarket by car."
+   },
+   {
+    "ja": "電車は八時に来ます。",
+    "en": "The train comes at eight."
+   }
+  ],
+  "雨": [
+   {
+    "ja": "雨が降っています。",
+    "en": "It's raining."
+   }
+  ],
+  "上": [
+   {
+    "ja": "本は机の上です。",
+    "en": "The book is on the desk."
+   },
+   {
+    "ja": "料理が上手ですね。",
+    "en": "You're good at cooking."
+   }
+  ],
+  "下": [
+   {
+    "ja": "猫は机の下にいます。",
+    "en": "The cat is under the desk."
+   },
+   {
+    "ja": "地下鉄で行きます。",
+    "en": "I'll go by subway."
+   }
+  ],
+  "中": [
+   {
+    "ja": "鍵はかばんの中です。",
+    "en": "The key is in the bag."
+   },
+   {
+    "ja": "中国の映画を見ました。",
+    "en": "I saw a Chinese movie."
+   }
+  ],
+  "休": [
+   {
+    "ja": "日曜日は家で休みます。",
+    "en": "I rest at home on Sunday."
+   },
+   {
+    "ja": "明日は休日です。",
+    "en": "Tomorrow is a holiday."
+   }
+  ],
+  "先": [
+   {
+    "ja": "先に入ってください。",
+    "en": "Please go in first."
+   },
+   {
+    "ja": "先生は日本語を教えます。",
+    "en": "The teacher teaches Japanese."
+   }
+  ],
+  "円": [
+   {
+    "ja": "この本は五百円です。",
+    "en": "This book is 500 yen."
+   }
+  ],
+  "出": [
+   {
+    "ja": "朝、家を出ます。",
+    "en": "I leave the house in the morning."
+   },
+   {
+    "ja": "宿題を出してください。",
+    "en": "Please turn in the homework."
+   }
+  ],
+  "見": [
+   {
+    "ja": "今夜、映画を見ます。",
+    "en": "I'll watch a movie tonight."
+   },
+   {
+    "ja": "先生の意見を聞きました。",
+    "en": "I listened to the teacher's opinion."
+   }
+  ],
+  "右": [
+   {
+    "ja": "右に曲がってください。",
+    "en": "Please turn right."
+   },
+   {
+    "ja": "左右を見てください。",
+    "en": "Please look left and right."
+   }
+  ],
+  "名": [
+   {
+    "ja": "名前を書いてください。",
+    "en": "Please write your name."
+   },
+   {
+    "ja": "有名な店です。",
+    "en": "It's a famous shop."
+   }
+  ],
+  "学": [
+   {
+    "ja": "私は学生です。",
+    "en": "I am a student."
+   },
+   {
+    "ja": "大学で日本語を学びます。",
+    "en": "I study Japanese at university."
+   }
+  ],
+  "左": [
+   {
+    "ja": "左に曲がってください。",
+    "en": "Please turn left."
+   },
+   {
+    "ja": "左右をよく見てください。",
+    "en": "Please look carefully left and right."
+   }
+  ],
+  "年": [
+   {
+    "ja": "兄と私は年（とし）が三つ違います。",
+    "en": "My older brother and I are three years apart."
+   },
+   {
+    "ja": "来年、大学を卒業します。",
+    "en": "I'll graduate next year."
+   },
+   {
+    "ja": "年に一度、実家に帰ります。",
+    "en": "I go back to my parents' house once a year."
+   }
+  ],
+  "本": [
+   {
+    "ja": "この本を読みました。",
+    "en": "I read this book."
+   }
+  ],
+  "校": [
+   {
+    "ja": "学校で日本語を勉強します。",
+    "en": "I study Japanese at school."
+   }
+  ],
+  "男": [
+   {
+    "ja": "あの男の人は父です。",
+    "en": "That man is my father."
+   },
+   {
+    "ja": "男性の先生です。",
+    "en": "He is a male teacher."
+   }
+  ],
+  "金": [
+   {
+    "ja": "お金を忘れました。",
+    "en": "I forgot my money."
+   },
+   {
+    "ja": "金曜日に映画を見ます。",
+    "en": "I'll see a movie on Friday."
+   }
+  ],
+  "天": [
+   {
+    "ja": "今日の天気はいいです。",
+    "en": "The weather is nice today."
+   }
+  ],
+  "北": [
+   {
+    "ja": "北の窓を開けます。",
+    "en": "I'll open the north window."
+   },
+   {
+    "ja": "東北（とうほく）の冬は寒いです。",
+    "en": "Winter in Tohoku is cold."
+   }
+  ],
+  "後": [
+   {
+    "ja": "後で電話します。",
+    "en": "I'll call later."
+   },
+   {
+    "ja": "午後三時に会いましょう。",
+    "en": "Let's meet at 3 p.m."
+   }
+  ],
+  "母": [
+   {
+    "ja": "母は料理が上手です。",
+    "en": "My mother is good at cooking."
+   }
+  ],
+  "父": [
+   {
+    "ja": "父は会社で働いています。",
+    "en": "My father works at a company."
+   }
+  ],
+  "行": [
+   {
+    "ja": "明日、学校へ行きます。",
+    "en": "I'll go to school tomorrow."
+   },
+   {
+    "ja": "銀行は駅の前です。",
+    "en": "The bank is in front of the station."
+   }
+  ],
+  "西": [
+   {
+    "ja": "西の空が赤いです。",
+    "en": "The western sky is red."
+   },
+   {
+    "ja": "西洋の音楽が好きです。",
+    "en": "I like Western music."
+   }
+  ],
+  "長": [
+   {
+    "ja": "この道は長いです。",
+    "en": "This road is long."
+   },
+   {
+    "ja": "社長は今日いません。",
+    "en": "The company president is out today."
+   }
+  ],
+  "食": [
+   {
+    "ja": "朝ごはんを食べます。",
+    "en": "I eat breakfast."
+   },
+   {
+    "ja": "食堂は二階です。",
+    "en": "The cafeteria is on the second floor."
+   }
+  ],
+  "友": [
+   {
+    "ja": "友達と映画を見ます。",
+    "en": "I'll see a movie with a friend."
+   },
+   {
+    "ja": "大学の友人に会いました。",
+    "en": "I met a friend from university."
+   }
+  ],
+  "国": [
+   {
+    "ja": "どこの国から来ましたか。",
+    "en": "Which country are you from?"
+   },
+   {
+    "ja": "外国へ行きたいです。",
+    "en": "I want to go abroad."
+   }
+  ],
+  "外": [
+   {
+    "ja": "外は雨です。",
+    "en": "It's raining outside."
+   },
+   {
+    "ja": "外国の映画を見ました。",
+    "en": "I saw a foreign movie."
+   }
+  ],
+  "書": [
+   {
+    "ja": "母に手紙を書きます。",
+    "en": "I'll write a letter to my mother."
+   },
+   {
+    "ja": "図書館で本を借ります。",
+    "en": "I'll borrow a book at the library."
+   }
+  ],
+  "毎": [
+   {
+    "ja": "毎日日本語を勉強します。",
+    "en": "I study Japanese every day."
+   }
+  ],
+  "高": [
+   {
+    "ja": "このビルは高いです。",
+    "en": "This building is tall."
+   },
+   {
+    "ja": "高校で英語を勉強しました。",
+    "en": "I studied English in high school."
+   }
+  ],
+  "今": [
+   {
+    "ja": "今、家にいます。",
+    "en": "I'm at home now."
+   },
+   {
+    "ja": "今週は試験があります。",
+    "en": "There's an exam this week."
+   }
+  ],
+  "何": [
+   {
+    "ja": "何を食べますか。",
+    "en": "What will you eat?"
+   },
+   {
+    "ja": "今、何時ですか。",
+    "en": "What time is it now?"
+   }
+  ],
+  "前": [
+   {
+    "ja": "駅の前で待ちます。",
+    "en": "I'll wait in front of the station."
+   },
+   {
+    "ja": "午前中に銀行へ行きます。",
+    "en": "I'll go to the bank in the morning."
+   }
+  ],
+  "午": [
+   {
+    "ja": "午前十時に駅で会います。",
+    "en": "I'll meet you at the station at 10 a.m."
+   }
+  ],
+  "半": [
+   {
+    "ja": "このケーキを半分ください。",
+    "en": "Half of this cake, please."
+   },
+   {
+    "ja": "三時半に来てください。",
+    "en": "Please come at half past three."
+   }
+  ],
+  "南": [
+   {
+    "ja": "南の部屋は明るいです。",
+    "en": "The south-facing room is bright."
+   }
+  ],
+  "聞": [
+   {
+    "ja": "音楽を聞きます。",
+    "en": "I listen to music."
+   },
+   {
+    "ja": "朝、新聞を読みます。",
+    "en": "I read the newspaper in the morning."
+   }
+  ],
+  "読": [
+   {
+    "ja": "夜、本を読みます。",
+    "en": "I read a book at night."
+   },
+   {
+    "ja": "読書が好きです。",
+    "en": "I like reading."
+   }
+  ],
+  "間": [
+   {
+    "ja": "三時から五時の間、家にいます。",
+    "en": "I'll be home between 3 and 5."
+   },
+   {
+    "ja": "時間がありません。",
+    "en": "I don't have time."
+   }
+  ],
+  "時": [
+   {
+    "ja": "今、何時ですか。",
+    "en": "What time is it now?"
+   },
+   {
+    "ja": "学生の時、京都に住んでいました。",
+    "en": "I lived in Kyoto when I was a student."
+   }
+  ],
+  "来": [
+   {
+    "ja": "友達が家に来ます。",
+    "en": "A friend is coming to my house."
+   },
+   {
+    "ja": "来年、また日本へ行きます。",
+    "en": "I'll go to Japan again next year."
+   }
+  ],
+  "話": [
+   {
+    "ja": "友達と日本語を話します。",
+    "en": "I speak Japanese with my friends."
+   },
+   {
+    "ja": "会話の練習をします。",
+    "en": "I'll practice conversation."
+   }
+  ],
+  "語": [
+   {
+    "ja": "日本語を勉強しています。",
+    "en": "I'm studying Japanese."
+   }
+  ],
+  "電": [
+   {
+    "ja": "後で電話します。",
+    "en": "I'll call you later."
+   },
+   {
+    "ja": "電車で学校へ行きます。",
+    "en": "I go to school by train."
+   }
+  ],
+  "東": [
+   {
+    "ja": "東の空が明るいです。",
+    "en": "The eastern sky is bright."
+   },
+   {
+    "ja": "東京に住んでいます。",
+    "en": "I live in Tokyo."
+   }
+  ]
+ }
+}

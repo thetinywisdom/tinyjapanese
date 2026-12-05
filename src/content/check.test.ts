@@ -16,24 +16,24 @@ describe('soundVariants', () => {
 
 describe('checkContent', () => {
   test('accepts a sound change in the example word', () => {
-    const one = kanji({ char: '一', readings: [{ kind: 'on', kana: 'いち', example: { word: '一緒', reading: 'いっしょ' } }] })
+    const one = kanji({ char: '一', readings: [{ kind: 'on', kana: 'いち', example: { word: '一緒', reading: 'いっしょ', meaning: 'x' } }] })
     expect(checkContent([one], [])).toEqual([])
   })
 
   test('flags a reading that does not appear in its example', () => {
-    const day = kanji({ char: '日', readings: [{ kind: 'on', kana: 'にち', example: { word: '日本', reading: 'にほん' } }] })
+    const day = kanji({ char: '日', readings: [{ kind: 'on', kana: 'にち', example: { word: '日本', reading: 'にほん', meaning: 'x' } }] })
     const problems = checkContent([day], [])
     expect(problems).toHaveLength(1)
     expect(problems[0]).toMatchObject({ severity: 'error', code: 'example-reading-mismatch', item: '日' })
   })
 
   test('accepts the same example with the matching reading', () => {
-    const day = kanji({ char: '日', readings: [{ kind: 'on', kana: 'に', example: { word: '日本', reading: 'にほん' } }] })
+    const day = kanji({ char: '日', readings: [{ kind: 'on', kana: 'に', example: { word: '日本', reading: 'にほん', meaning: 'x' } }] })
     expect(checkContent([day], [])).toEqual([])
   })
 
   test('flags an example word without the kanji', () => {
-    const day = kanji({ char: '日', readings: [{ kind: 'on', kana: 'に', example: { word: '本', reading: 'にほん' } }] })
+    const day = kanji({ char: '日', readings: [{ kind: 'on', kana: 'に', example: { word: '本', reading: 'にほん', meaning: 'x' } }] })
     expect(checkContent([day], []).map((p) => p.code)).toContain('example-missing-kanji')
   })
 
@@ -71,4 +71,9 @@ describe('checkContent', () => {
     const problems = checkContent([kanji({ char: '一' })], [w])
     expect(problems).toEqual([expect.objectContaining({ severity: 'warning', code: 'unknown-kanji-in-word', item: '1' })])
   })
+})
+
+test('flags an N5 example word with no meaning', () => {
+  const day = kanji({ char: '日', readings: [{ kind: 'kun', kana: 'ひ', example: { word: '日', reading: 'ひ', meaning: null } }] })
+  expect(checkContent([day], [])).toEqual([expect.objectContaining({ severity: 'error', code: 'missing-example-meaning', item: '日' })])
 })

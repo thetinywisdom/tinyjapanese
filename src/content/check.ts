@@ -50,6 +50,8 @@ export function checkContent(kanji: Kanji[], words: Word[]): Problem[] {
     }
     for (const r of k.readings) {
       if (!r.example) continue
+      if (TEACH_FIRST.has(k.level) && !r.example.meaning)
+        add('error', 'missing-example-meaning', k.char, `example ${r.example.word} for ${r.kana} has no meaning`)
       if (!r.example.word.includes(k.char)) {
         add('error', 'example-missing-kanji', k.char, `example ${r.example.word} for ${r.kana} does not contain ${k.char}`)
         continue

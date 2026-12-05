@@ -5,7 +5,7 @@ export const JLPT_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1']
 export interface KanjiReading {
   kind: 'on' | 'kun'
   kana: string
-  example: { word: string; reading: string } | null
+  example: { word: string; reading: string; meaning: string | null } | null
 }
 
 export interface KanjiPart {
@@ -42,4 +42,28 @@ export interface Problem {
   code: string
   item: string
   message: string
+}
+
+/** The part of an example word a reading covers: characters start..end (end exclusive), said as `sound`. */
+export interface Highlight {
+  start: number
+  end: number
+  sound: string
+}
+
+export interface CourseKanji extends Kanji {
+  /** One per reading, in the same order. */
+  highlights: (Highlight | null)[]
+}
+
+/** Everything one level's course shows. */
+export interface Course {
+  level: JlptLevel
+  /** In teaching order. */
+  kanji: CourseKanji[]
+  /** Words taught as their own items. */
+  words: Word[]
+  /** Word id → the kanji whose lesson teaches it. */
+  covered: Record<string, string>
+  examples: Record<string, Example[]>
 }
