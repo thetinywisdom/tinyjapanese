@@ -88,7 +88,7 @@ export function Deck({ index, total, render }: { index: number; total: number; r
       ))}
       {/* A card sinking back into the deck goes under the one coming back; a tossed card goes over the next. */}
       {out.list.filter((o) => o.dir === 'back').map(leaving)}
-      <div key={index} data-top className={cn('relative', moving && (dir === 'next' ? 'animate-deck-in' : 'animate-deck-return'))}>
+      <div key={index} data-top className={cn('relative origin-bottom', moving && (dir === 'next' ? 'animate-deck-in' : 'animate-deck-return'))}>
         {render(index, fresh)}
       </div>
       {out.list.filter((o) => o.dir === 'next').map(leaving)}

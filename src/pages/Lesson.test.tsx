@@ -117,5 +117,7 @@ test('going back brings the card back on top, and the current one sinks under it
   const top = container.querySelector('[data-top]') as HTMLElement
   expect(sinking).toHaveClass('animate-deck-sink')
   expect(top).toHaveClass('animate-deck-return')
+  // It comes back along the arc it was tossed on, pivoting from its bottom edge like the toss.
+  expect(top).toHaveClass('origin-bottom')
   expect(sinking.compareDocumentPosition(top) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })

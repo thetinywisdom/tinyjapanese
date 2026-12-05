@@ -89,3 +89,13 @@ test('with reduced motion, the end-of-lesson bar shows its new value at once ins
   const reduce = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
   expect(reduce).toMatch(/\.animate-bar\s*\{\s*animation:\s*none\s*!important/)
 })
+
+test('with reduced motion, a mastered tile fades its text with its background, so light text never sits on a light tile', () => {
+  const reduce = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
+  expect(reduce).toMatch(/\.animate-master-ink\s*\{\s*animation-name:\s*tj-master-ink-fade\s*!important;\s*animation-duration:\s*200ms\s*!important/)
+  expect(reduce).toMatch(/\.animate-master-cover\s*\{\s*animation-name:\s*tj-fade-out\s*!important;\s*animation-duration:\s*200ms\s*!important/)
+})
+
+test('an unlocking tile grows from 90%, not further: it is a big tile', () => {
+  expect(css).toMatch(/@keyframes tj-unlock-bg\s*\{\s*from\s*\{\s*opacity:\s*0;\s*scale:\s*0\.9;/)
+})

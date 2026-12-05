@@ -18,6 +18,9 @@ import { cn } from '@/lib/utils'
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
 
+/** When the nth tile mastered this round starts: once the screen has settled, then one after another. */
+const masterDelay = (n: number) => 300 + entranceDelay(n) * 3
+
 interface Round {
   items: LessonItem[]
   questions: Question[]
@@ -95,7 +98,6 @@ export default function Review({ seed }: { seed?: number }) {
         </h1>
         <ul aria-label="This round" className="my-1 flex flex-wrap justify-center gap-1.5">
           {results.map(({ item, after, mastered: now, from }) => {
-            const n = mastered.findIndex((m) => m.item === item)
             return (
               <li key={item.id}>
                 <ItemTile
@@ -103,7 +105,7 @@ export default function Review({ seed }: { seed?: number }) {
                   level={fillLevel(after)}
                   label={`${itemText(item)}, ${TILE_STATES[itemState(after)].label}`}
                   // Mastered tiles go one after another, once the screen has settled.
-                  effect={now ? { kind: 'master', from, delay: 300 + entranceDelay(n) * 3 } : undefined}
+                  effect={now ? { kind: 'master', from, delay: masterDelay(mastered.findIndex((m) => m.item === item)) } : undefined}
                   className={cn('h-14 text-[28px]', item.kind === 'kanji' ? 'w-14' : 'px-3')}
                 />
               </li>
@@ -111,7 +113,8 @@ export default function Review({ seed }: { seed?: number }) {
           })}
         </ul>
         {mastered.length > 0 && (
-          <p className="text-[15px] font-bold">
+          // Arrives as the last mastered tile pops, 300ms into its run.
+          <p className="animate-rise text-[15px] font-bold" style={{ animationDelay: `${masterDelay(mastered.length - 1) + 300}ms` }}>
             Now well known:{' '}
             <span lang="ja" className="font-jp">
               {mastered.map((m) => itemText(m.item)).join(' ')}
