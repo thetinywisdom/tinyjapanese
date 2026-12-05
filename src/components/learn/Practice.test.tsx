@@ -60,3 +60,19 @@ test('an item missed once is reported as not right first time', async () => {
   }
   expect(onFinish).toHaveBeenCalledWith({ 'kanji:日': false })
 })
+
+test('after a right answer, focus moves to Next and the field keeps only its green border', async () => {
+  const { user } = setup()
+  await user.type(input(), 'nichi{Enter}')
+  expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+  expect(screen.getByText('Right')).toBeInTheDocument()
+})
+
+test('the whole word typed is right, with a note on how the part is said', async () => {
+  const five = course.kanji.find((k) => k.char === '五')!
+  const q = readingQuestions(five).find((x) => x.word === '五時')!
+  render(<Practice questions={[q]} onFinish={() => {}} />)
+  await userEvent.setup().type(input(), 'goji{Enter}')
+  expect(screen.getByText('Right')).toBeInTheDocument()
+  expect(screen.getByText("In 五時 it's said ご.")).toBeInTheDocument()
+})

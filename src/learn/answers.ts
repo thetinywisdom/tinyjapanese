@@ -29,6 +29,8 @@ export function judgeReading(typed: string, q: ReadingQuestion | WordReadingQues
   const expected = q.type === 'reading' ? q.highlight.sound : q.accepted[0]
   const a = toAnswerKana(typed)
   if (a && q.accepted.includes(a)) return { kind: 'right', sound: expected }
+  // Typing the whole word (ごじ for the 五 in 五時) shows the part was read right too.
+  if (a && q.type === 'reading' && a === toHiragana(q.wordReading)) return { kind: 'right', sound: expected }
   if (a && q.type === 'reading' && q.others.includes(a)) return { kind: 'other-reading', expected }
   if (a && [...expected].length >= 2 && distance(a, expected) === 1) return { kind: 'close', expected }
   return { kind: 'wrong', expected }

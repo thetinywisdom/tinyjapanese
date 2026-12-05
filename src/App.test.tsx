@@ -11,5 +11,5 @@ test('renders the home page', () => {
 
 test('/learn starts a lesson', async () => {
   renderWithProgress(<AppRoutes />, '/learn')
-  expect(await screen.findByRole('heading', { level: 1, name: 'Lesson' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { level: 1, name: 'Learn' })).toBeInTheDocument()
 })

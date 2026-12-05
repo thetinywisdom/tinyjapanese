@@ -13,6 +13,8 @@ beforeEach(() => localStorage.clear())
 async function throughCards(user: ReturnType<typeof userEvent.setup>) {
   for (let i = 0; i < 4; i++) await user.click(screen.getByRole('button', { name: 'Next' }))
   await user.click(screen.getByRole('button', { name: 'Practise these 5' }))
+  expect(screen.getByRole('heading', { level: 1, name: 'Time to practise' })).toHaveFocus()
+  await user.click(screen.getByRole('button', { name: 'Start practice' }))
 }
 
 test('a whole lesson: teach, practise, then the learner chooses', async () => {

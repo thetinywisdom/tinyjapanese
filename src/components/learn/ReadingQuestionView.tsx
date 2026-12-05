@@ -23,11 +23,16 @@ export function ReadingQuestionView({
   const [value, setValue] = useState('')
   const composing = useRef(false)
   const input = useRef<HTMLInputElement>(null)
+  const next = useRef<HTMLButtonElement>(null)
   const id = useId()
   const right = phase.kind === 'right'
   const note = phase.kind === 'ask' ? phase.note : undefined
 
   useEffect(() => input.current?.focus(), [])
+  // A right answer hands focus to Next: Enter moves on, and the field shows only its green border.
+  useEffect(() => {
+    if (right) next.current?.focus()
+  }, [right])
   // After "that's a reading too", clear the field for another try.
   const [seenPhase, setSeenPhase] = useState(phase)
   if (phase !== seenPhase) {
@@ -73,7 +78,7 @@ export function ReadingQuestionView({
         onChange={(e) => setValue(composing.current ? e.target.value : asKana(e.target.value))}
         className={cn(
           'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 font-jp text-[22px]',
-          right && 'border-correct focus-visible:border-correct',
+          right && 'border-correct',
         )}
       />
       <p role="status" className="min-h-5 text-center text-sm empty:min-h-0">
@@ -98,7 +103,7 @@ export function ReadingQuestionView({
         </p>
       )}
       <div className="mt-auto pt-2">
-        <Button type="submit" className="h-12 w-full rounded-full text-[15px] font-bold">
+        <Button ref={next} type="submit" className="h-12 w-full rounded-full text-[15px] font-bold">
           {right ? 'Next' : 'Check'}
         </Button>
       </div>

@@ -17,7 +17,7 @@ import { seeded } from '@/learn/random'
 import { learnItem } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
 
-type Step = { kind: 'teach'; index: number } | { kind: 'practice'; questions: Question[] } | { kind: 'done' }
+type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice'; questions: Question[] } | { kind: 'done' }
 
 // On phones the action sits at the bottom of the screen; on wider screens it follows the card.
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
@@ -34,10 +34,11 @@ export default function Lesson({ seed }: { seed?: number }) {
   const [step, setStep] = useState<Step>({ kind: 'teach', index: 0 })
   const [base] = useState(() => seed ?? Date.now())
   const [round, setRound] = useState(0)
-  const doneHeading = useRef<HTMLHeadingElement>(null)
+  const heading = useRef<HTMLHeadingElement>(null)
 
+  // The break between learning and practising, and the lesson's end, each start with their heading.
   useEffect(() => {
-    if (step.kind === 'done') doneHeading.current?.focus()
+    if (step.kind === 'done' || step.kind === 'ready') heading.current?.focus()
   }, [step.kind])
 
   if (!items.length) {
@@ -60,7 +61,7 @@ export default function Lesson({ seed }: { seed?: number }) {
     return (
       <main className={wide}>
         <div className="flex items-center justify-between">
-          <h1 className="text-[15px] font-extrabold">Lesson</h1>
+          <h1 className="text-[15px] font-extrabold">Learn</h1>
           <span className="text-sm font-semibold text-muted-foreground">
             {step.index + 1} of {items.length}
           </span>
@@ -71,10 +72,31 @@ export default function Lesson({ seed }: { seed?: number }) {
           <Button
             className={bigButton}
             onClick={() =>
-              setStep(last ? { kind: 'practice', questions: lessonQuestions(items, course, seeded(base + round)) } : { kind: 'teach', index: step.index + 1 })
+              setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })
             }
           >
             {last ? `Practise these ${items.length}` : 'Next'}
+          </Button>
+        </div>
+      </main>
+    )
+  }
+
+  if (step.kind === 'ready') {
+    return (
+      <main className={`${wide} justify-center`}>
+        <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
+          <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+            Time to practise
+          </h1>
+          <ItemRow items={items} className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+          <p className="max-w-[34ch] text-sm text-muted-foreground">
+            Type each reading and pick each meaning. If you miss one, it comes back later in this practice.
+          </p>
+        </Card>
+        <div className="mt-auto pt-2">
+          <Button className={bigButton} onClick={() => setStep({ kind: 'practice', questions: lessonQuestions(items, course, seeded(base + round)) })}>
+            Start practice
           </Button>
         </div>
       </main>
@@ -102,7 +124,7 @@ export default function Lesson({ seed }: { seed?: number }) {
   return (
     <main className={`${wide} justify-center`}>
       <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
-        <h1 ref={doneHeading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
           You learned {describeItems(items)}
         </h1>
         <ItemRow items={items} className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />

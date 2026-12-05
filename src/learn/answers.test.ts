@@ -52,3 +52,10 @@ test('a word question takes the whole reading', () => {
   if (reading.type !== 'word-reading') return
   expect(judgeReading(w.reading, reading).kind).toBe('right')
 })
+
+test('the whole word typed for its highlighted part counts as right', () => {
+  const five = course.kanji.find((k) => k.char === '五')!
+  const q = readingQuestions(five).find((x) => x.word === '五時')!
+  expect(judgeReading('goji', q)).toEqual({ kind: 'right', sound: 'ご' })
+  expect(judgeReading('ごじ', q)).toEqual({ kind: 'right', sound: 'ご' })
+})
