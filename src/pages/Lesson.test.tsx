@@ -29,7 +29,9 @@ test('a whole lesson: teach, practise, then the learner chooses', async () => {
   }
   expect(screen.getByText('You learned 5 kanji')).toBeInTheDocument()
   // The N5 bar grows from where it was before this lesson (0) to 5.
-  const fill = screen.getByRole('progressbar', { name: '5 of 79 N5 kanji learned' }).querySelector('[data-slot="progress-indicator"]') as HTMLElement
+  const fill = screen
+    .getByRole('progressbar', { name: '5 of 79 N5 kanji learned' })
+    .querySelector('[data-slot="progress-indicator"]') as HTMLElement
   expect(fill.style.getPropertyValue('--bar-from')).toBe('translateX(-100%)')
   expect(screen.getByRole('button', { name: 'Learn 5 more' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Done for today' })).toHaveAttribute('href', '/')
@@ -122,13 +124,18 @@ test('going back brings the card back on top, and the current one sinks under it
   expect(sinking.compareDocumentPosition(top) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 })
 
-test("a kanji card explains what kun and on mean, for anyone who hasn't met them yet", async () => {
+test('a kanji card explains what kun and on mean, in a sheet opened from the info button next to Readings', async () => {
   const user = userEvent.setup()
   const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
   const top = container.querySelector('[data-top]') as HTMLElement
-  const help = within(top).getByText('What are kun and on?')
-  expect(within(top).getByText(/the native Japanese reading/)).not.toBeVisible()
-  await user.click(help)
-  expect(within(top).getByText(/the native Japanese reading/)).toBeVisible()
-  expect(within(top).getByText(/came from Chinese/)).toBeVisible()
+  expect(within(top).getByText('Readings')).toBeInTheDocument()
+  const info = within(top).getByRole('button', { name: 'What are kun and on?' })
+  expect(screen.queryByText(/the native Japanese reading/)).toBeNull()
+  await user.click(info)
+  const sheet = screen.getByRole('dialog', { name: 'Two kinds of reading' })
+  expect(within(sheet).getByText(/the native Japanese reading/)).toBeVisible()
+  expect(within(sheet).getByText(/came from Chinese/)).toBeVisible()
+  await user.click(within(sheet).getByRole('button', { name: 'Got it' }))
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+  expect(info).toHaveFocus()
 })

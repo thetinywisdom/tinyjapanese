@@ -1,4 +1,7 @@
-import { ChevronDown } from 'lucide-react'
+import { Info } from 'lucide-react'
+import { useId } from 'react'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import type { CourseKanji } from '@/content/types'
 import { toHiragana } from '@/content/kana'
 
@@ -22,32 +25,48 @@ export function Parts({ kanji }: { kanji: CourseKanji }) {
 
 /** Each reading with its example word, the word's reading when it differs, and its meaning. */
 export function Readings({ kanji }: { kanji: CourseKanji }) {
+  const id = useId()
   return (
-    <div className="grid gap-1">
+    <section aria-labelledby={id} className="grid gap-2">
+      <div className="flex items-center gap-1.5">
+        <h2 id={id} className="text-[15px] font-extrabold">
+          Readings
+        </h2>
+        <KunOn />
+      </div>
       <ReadingList kanji={kanji} />
-      <KunOn />
-    </div>
+    </section>
   )
 }
 
-/** What kun and on mean, closed until asked for: a beginner needs it once, everyone else never. */
+/** What kun and on mean, in a sheet from the info button: a beginner needs it once, everyone else never. */
 function KunOn() {
   return (
-    <details className="group text-[13px]">
-      <summary className="flex min-h-10 w-fit cursor-pointer list-none items-center gap-1 font-semibold text-muted-foreground [&::-webkit-details-marker]:hidden">
-        What are kun and on?
-        <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180" strokeWidth={2.5} aria-hidden="true" />
-      </summary>
-      <div className="grid gap-1 rounded-xl bg-secondary px-3 py-2.5 leading-relaxed">
-        <p>Most kanji can be read in more than one way.</p>
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button
+          variant="secondary"
+          size="icon-sm"
+          aria-label="What are kun and on?"
+          className="relative rounded-full text-primary after:absolute after:-inset-1.5"
+        >
+          <Info className="size-[18px]" strokeWidth={2.25} aria-hidden="true" />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="bottom" showCloseButton={false} className="gap-3 px-6 pt-6 pb-7 text-[15px] leading-relaxed">
+        <SheetTitle className="text-[19px]">Two kinds of reading</SheetTitle>
+        <SheetDescription className="text-[15px] text-foreground">Most kanji can be read in more than one way.</SheetDescription>
         <p>
           <b>kun</b> is the native Japanese reading. It is often used when the kanji stands on its own or is followed by kana.
         </p>
         <p>
           <b>on</b> is the reading that came from Chinese. It is mostly used in words made of two or more kanji.
         </p>
-      </div>
-    </details>
+        <SheetClose asChild>
+          <Button className="mt-2 h-12 w-full rounded-full text-[15px] font-bold">Got it</Button>
+        </SheetClose>
+      </SheetContent>
+    </Sheet>
   )
 }
 
