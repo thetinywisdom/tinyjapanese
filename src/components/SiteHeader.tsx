@@ -1,0 +1,65 @@
+import { Menu } from 'lucide-react'
+import { Link, NavLink } from 'react-router'
+import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
+import { cn } from '@/lib/utils'
+import { ThemeToggle } from './ThemeToggle'
+
+const NAV = [
+  { to: '/learn', label: 'Learn' },
+  { to: '/diary', label: 'Diary' },
+  { to: '/progress', label: 'Progress' },
+  { to: '/about', label: 'About' },
+]
+
+export function SiteHeader() {
+  return (
+    <header className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
+      <Link to="/" className="flex items-center gap-2 rounded-md font-extrabold tracking-[-0.2px]">
+        <span aria-hidden="true" className="size-2.5 rounded-full bg-primary" />
+        Tiny Japanese
+      </Link>
+      <nav aria-label="Main" className="flex items-center gap-1">
+        <ul className="hidden items-center gap-1 sm:flex">
+          {NAV.map((item) => (
+            <li key={item.to}>
+              <NavLink
+                to={item.to}
+                className={({ isActive }) =>
+                  cn(
+                    'rounded-full px-3 py-2 text-sm font-semibold transition-colors',
+                    isActive ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                  )
+                }
+              >
+                {item.label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" className="rounded-full sm:hidden" aria-label="Menu">
+              <Menu aria-hidden="true" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            {NAV.map((item) => (
+              <DropdownMenuItem key={item.to} asChild>
+                <Link to={item.to}>{item.label}</Link>
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+        <div className="ml-1 sm:ml-2">
+          <ThemeToggle />
+        </div>
+      </nav>
+    </header>
+  )
+}

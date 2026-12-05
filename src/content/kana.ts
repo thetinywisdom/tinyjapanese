@@ -13,7 +13,7 @@ export function toHiragana(s: string): string {
 }
 
 /** Matches one CJK ideograph (a kanji), including 々. */
-export const KANJI_RE = /[㐀-䶿一-鿿豈-﫿々]/u
+export const KANJI_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3005]/u
 
 export function kanjiIn(s: string): string[] {
   return [...new Set([...s].filter((ch) => KANJI_RE.test(ch) && ch !== '々'))]
