@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/sonner'
 import { ProgressProvider, useProgress } from '@/lib/progress/useProgress'
 import { ThemeProvider } from '@/lib/theme-context'
 import ComingSoon from '@/pages/ComingSoon'
+import Lesson from '@/pages/Lesson'
 import DesignPreview from '@/pages/DesignPreview'
 import Home from '@/pages/Home'
 import Settings from '@/pages/Settings'
@@ -19,7 +20,7 @@ export function AppRoutes() {
       <Route path="/" element={<Home />} />
       <Route path="/design" element={<DesignPreview />} />
       <Route path="/settings" element={<Settings />} />
-      <Route path="/learn" element={<ComingSoon title="Learn" />} />
+      <Route path="/learn" element={<Lesson />} />
       <Route path="/diary" element={<ComingSoon title="Diary" />} />
       <Route path="/progress" element={<ComingSoon title="Progress" />} />
       <Route path="/about" element={<ComingSoon title="About" />} />

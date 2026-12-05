@@ -1,0 +1,114 @@
+import { useEffect, useId, useRef } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import course from '@/content/course'
+import type { CourseKanji } from '@/content/types'
+import { wordId, type Question } from '@/learn/questions'
+import { Highlighted } from './Highlighted'
+import { readingSummary } from '@/learn/describe'
+import { Parts } from './KanjiFacts'
+
+const kanjiByChar = (c: string) => course.kanji.find((k) => k.char === c)
+
+function KanjiLine({ kanji }: { kanji: CourseKanji }) {
+  return (
+    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-2 text-sm">
+      <span lang="ja" className="font-jp text-[22px]">
+        {kanji.char}
+      </span>
+      <span>
+        {kanji.meaning}.{' '}
+        <span lang="ja" className="font-jp">
+          {readingSummary(kanji)}
+        </span>
+      </span>
+    </div>
+  )
+}
+
+/** What a wrong answer opens: the right answer in its word, and what the card taught. Nothing red, no score. */
+export function HowItWorks({
+  question: q,
+  typed,
+  picked,
+  close,
+  onContinue,
+}: {
+  question: Question
+  typed?: string
+  picked?: string
+  close: boolean
+  onContinue: () => void
+}) {
+  const id = useId()
+  const button = useRef<HTMLButtonElement>(null)
+  useEffect(() => button.current?.focus(), [])
+
+  const word = q.type === 'meaning' ? null : q.type === 'word-reading' ? course.words.find((w) => wordId(w.id) === q.itemId) : null
+  const kanji =
+    q.type === 'reading' ? kanjiByChar(q.kanji) : q.type === 'meaning' && q.itemId.startsWith('kanji:') ? kanjiByChar(q.prompt) : undefined
+  const meaningWord = q.type === 'meaning' && !kanji ? course.words.find((w) => wordId(w.id) === q.itemId) : undefined
+  const expected = q.type === 'reading' ? q.highlight.sound : q.type === 'word-reading' ? q.accepted[0] : q.answer
+
+  return (
+    <div className="flex flex-1 flex-col gap-3">
+      <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
+        <h2 className="text-base font-extrabold">Here's how it works</h2>
+        <p className="text-xl">
+          {close && 'Close! '}
+          {q.type === 'meaning' ? 'You picked ' : 'You typed '}
+          <s className="text-muted-foreground" lang={q.type === 'meaning' ? undefined : 'ja'}>
+            {q.type === 'meaning' ? picked : typed}
+          </s>
+          {". It's "}
+          <u className="decoration-primary decoration-[3px] underline-offset-4" lang={q.type === 'meaning' ? undefined : 'ja'}>
+            {expected}
+          </u>
+          .
+        </p>
+        {q.type === 'reading' && (
+          <div className="text-center">
+            <Highlighted word={q.word} highlight={q.highlight} className="text-[34px]" />
+            <p className="text-sm">
+              <span lang="ja" className="font-jp">
+                {q.wordReading}
+              </span>
+              {q.wordMeaning && <span className="text-muted-foreground"> · {q.wordMeaning}</span>}
+            </p>
+          </div>
+        )}
+        {q.type !== 'reading' && (
+          <div className="text-center">
+            <p lang="ja" className="font-jp text-[34px]">
+              {q.type === 'meaning' ? q.prompt : q.word}
+            </p>
+            <p className="text-sm">
+              {(word ?? meaningWord) && (
+                <span lang="ja" className="font-jp">
+                  {(word ?? meaningWord)!.reading}{' '}
+                </span>
+              )}
+              <span className="text-muted-foreground">· {q.type === 'meaning' ? q.answer : q.meaning}</span>
+            </p>
+          </div>
+        )}
+        <Separator />
+        {kanji ? (
+          <>
+            <KanjiLine kanji={kanji} />
+            <Parts kanji={kanji} />
+          </>
+        ) : (
+          (word ?? meaningWord)?.kanji.map((c) => kanjiByChar(c)).map((k) => k && <KanjiLine key={k.char} kanji={k} />)
+        )}
+      </Card>
+      <p className="text-center text-[13px] text-muted-foreground">This one comes back later in this practice.</p>
+      <div className="mt-auto pt-2">
+        <Button ref={button} type="button" aria-describedby={id} onClick={onContinue} className="h-12 w-full rounded-full text-[15px] font-bold">
+          Continue
+        </Button>
+      </div>
+    </div>
+  )
+}

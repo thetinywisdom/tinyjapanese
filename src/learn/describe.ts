@@ -1,0 +1,20 @@
+import { toHiragana } from '@/content/kana'
+import type { CourseKanji } from '@/content/types'
+import type { LessonItem } from './lesson'
+
+/** "5 kanji", "3 kanji and 2 words", "1 word". */
+export function describeItems(items: LessonItem[]): string {
+  const k = items.filter((i) => i.kind === 'kanji').length
+  const w = items.length - k
+  const words = `${w} ${w === 1 ? 'word' : 'words'}`
+  if (!w) return `${k} kanji`
+  if (!k) return words
+  return `${k} kanji and ${words}`
+}
+
+export const itemText = (i: LessonItem) => (i.kind === 'kanji' ? i.kanji.char : i.word.word)
+
+/** A one-line summary of a kanji's readings: "kun やすむ · on きゅう". */
+export function readingSummary(kanji: CourseKanji): string {
+  return kanji.readings.map((r) => `${r.kind} ${toHiragana(r.kana)}`).join(' · ')
+}

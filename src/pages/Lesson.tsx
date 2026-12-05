@@ -1,0 +1,133 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router'
+import { Practice } from '@/components/learn/Practice'
+import { ItemRow } from '@/components/learn/ItemRow'
+import { KanjiProgress } from '@/components/learn/KanjiProgress'
+import { TeachCard } from '@/components/learn/TeachCard'
+import { WordCard } from '@/components/learn/WordCard'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
+import course from '@/content/course'
+import { counts } from '@/learn/counts'
+import { describeItems } from '@/learn/describe'
+import { lessonQuestions, nextLesson, type LessonItem } from '@/learn/lesson'
+import type { Question } from '@/learn/questions'
+import { seeded } from '@/learn/random'
+import { learnItem } from '@/learn/schedule'
+import { useProgress } from '@/lib/progress/useProgress'
+
+type Step = { kind: 'teach'; index: number } | { kind: 'practice'; questions: Question[] } | { kind: 'done' }
+
+// On phones the action sits at the bottom of the screen; on wider screens it follows the card.
+const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+
+/**
+ * A lesson: a teach card per item, then a practice of all of them. Items are
+ * saved as learned only when the practice ends, so leaving halfway keeps
+ * nothing and the same lesson is offered next time.
+ */
+export default function Lesson({ seed }: { seed?: number }) {
+  const { progress, update } = useProgress()
+  const [items, setItems] = useState<LessonItem[]>(() => nextLesson(course, progress))
+  const [step, setStep] = useState<Step>({ kind: 'teach', index: 0 })
+  const [base] = useState(() => seed ?? Date.now())
+  const [round, setRound] = useState(0)
+  const doneHeading = useRef<HTMLHeadingElement>(null)
+
+  useEffect(() => {
+    if (step.kind === 'done') doneHeading.current?.focus()
+  }, [step.kind])
+
+  if (!items.length) {
+    return (
+      <main className={wide}>
+        <h1 className="sr-only">Lesson</h1>
+        <Card className="rounded-3xl px-5 py-5 text-center">
+          <p className="text-base font-bold">You've learned every N5 kanji and word. N4 is coming.</p>
+        </Card>
+        <Button asChild variant="secondary" className={bigButton}>
+          <Link to="/">Done</Link>
+        </Button>
+      </main>
+    )
+  }
+
+  if (step.kind === 'teach') {
+    const item = items[step.index]
+    const last = step.index === items.length - 1
+    return (
+      <main className={wide}>
+        <div className="flex items-center justify-between">
+          <h1 className="text-[15px] font-extrabold">Lesson</h1>
+          <span className="text-sm font-semibold text-muted-foreground">
+            {step.index + 1} of {items.length}
+          </span>
+        </div>
+        <Progress value={((step.index + 1) / items.length) * 100} aria-label="Lesson progress" className="h-1" />
+        {item.kind === 'kanji' ? <TeachCard kanji={item.kanji} /> : <WordCard word={item.word} />}
+        <div className="mt-auto pt-2">
+          <Button
+            className={bigButton}
+            onClick={() =>
+              setStep(last ? { kind: 'practice', questions: lessonQuestions(items, course, seeded(base + round)) } : { kind: 'teach', index: step.index + 1 })
+            }
+          >
+            {last ? `Practise these ${items.length}` : 'Next'}
+          </Button>
+        </div>
+      </main>
+    )
+  }
+
+  if (step.kind === 'practice') {
+    return (
+      <main className={wide}>
+        <h1 className="sr-only">Practice</h1>
+        <Practice
+          questions={step.questions}
+          onFinish={() => {
+            const now = Date.now()
+            update((p) => ({ ...p, items: { ...p.items, ...Object.fromEntries(items.map((i) => [i.id, learnItem(i.id, now)])) } }))
+            setStep({ kind: 'done' })
+          }}
+        />
+      </main>
+    )
+  }
+
+  const upcoming = nextLesson(course, progress)
+  const { kanjiLearned, kanjiTotal } = counts(course, progress)
+  return (
+    <main className={`${wide} justify-center`}>
+      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+        <h1 ref={doneHeading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+          You learned {describeItems(items)}
+        </h1>
+        <ItemRow items={items} className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+        <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
+      </Card>
+      <Card className="rounded-3xl px-5 py-5">
+        <KanjiProgress learned={kanjiLearned} total={kanjiTotal} />
+      </Card>
+      <div className="mt-auto grid gap-2 pt-2">
+        {upcoming.length > 0 && (
+          <Button
+            className={bigButton}
+            onClick={() => {
+              setItems(upcoming)
+              setRound((r) => r + 1)
+              setStep({ kind: 'teach', index: 0 })
+            }}
+          >
+            Learn {upcoming.length} more
+          </Button>
+        )}
+        <Button asChild variant="secondary" className={bigButton}>
+          <Link to="/">Done for today</Link>
+        </Button>
+      </div>
+    </main>
+  )
+}

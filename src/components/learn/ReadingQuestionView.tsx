@@ -1,0 +1,107 @@
+import { useEffect, useId, useRef, useState } from 'react'
+import { toKana } from 'wanakana'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import type { ReadingQuestion, WordReadingQuestion } from '@/learn/questions'
+import { cn } from '@/lib/utils'
+import { Highlighted } from './Highlighted'
+import type { Phase } from './practice-state'
+
+/** Romaji becomes kana as it is typed; an unfinished syllable ("ch", a lone "n") waits. */
+const asKana = (raw: string) => toKana(raw.toLowerCase(), { IMEMode: true })
+
+export function ReadingQuestionView({
+  question: q,
+  phase,
+  onSubmit,
+}: {
+  question: ReadingQuestion | WordReadingQuestion
+  phase: Phase
+  onSubmit: (text: string) => void
+}) {
+  const [value, setValue] = useState('')
+  const composing = useRef(false)
+  const input = useRef<HTMLInputElement>(null)
+  const id = useId()
+  const right = phase.kind === 'right'
+  const note = phase.kind === 'ask' ? phase.note : undefined
+
+  useEffect(() => input.current?.focus(), [])
+  // After "that's a reading too", clear the field for another try.
+  const [seenPhase, setSeenPhase] = useState(phase)
+  if (phase !== seenPhase) {
+    setSeenPhase(phase)
+    if (note) setValue('')
+  }
+
+  const highlight = q.type === 'reading' ? q.highlight : { start: 0, end: [...q.word].length, sound: q.accepted[0] }
+  const meaning = q.type === 'reading' ? q.wordMeaning : q.meaning
+  const saidDifferently = right && q.type === 'reading' && q.word !== q.kanji && phase.typed !== q.highlight.sound
+
+  return (
+    <form
+      className="flex flex-1 flex-col gap-3"
+      onSubmit={(e) => {
+        e.preventDefault()
+        onSubmit(value)
+      }}
+    >
+      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+        <label htmlFor={id} className="text-[13px] text-muted-foreground">
+          Type the reading of the highlighted part
+        </label>
+        <Highlighted word={q.word} highlight={highlight} className="text-[44px] leading-tight tracking-[0.02em]" />
+        {meaning && <p className="text-[13px] text-muted-foreground">{meaning}</p>}
+      </Card>
+      <Input
+        ref={input}
+        id={id}
+        lang="ja"
+        autoComplete="off"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
+        enterKeyHint="done"
+        readOnly={right}
+        value={value}
+        onCompositionStart={() => (composing.current = true)}
+        onCompositionEnd={(e) => {
+          composing.current = false
+          setValue(asKana(e.currentTarget.value))
+        }}
+        onChange={(e) => setValue(composing.current ? e.target.value : asKana(e.target.value))}
+        className={cn(
+          'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 font-jp text-[22px]',
+          right && 'border-correct focus-visible:border-correct',
+        )}
+      />
+      <p role="status" className="min-h-5 text-center text-sm empty:min-h-0">
+        {note}
+        {right && <span className="font-bold text-correct">Right</span>}
+        {saidDifferently && (
+          <>
+            {' '}
+            <span lang="ja" className="font-jp">
+              In {q.word} it's said {q.highlight.sound}.
+            </span>
+          </>
+        )}
+      </p>
+      {!right && (
+        <p className="text-center text-[13px] text-muted-foreground">
+          Type in romaji: ni becomes{' '}
+          <span lang="ja" className="font-jp">
+            に
+          </span>
+          . A Japanese keyboard works too.
+        </p>
+      )}
+      <div className="mt-auto pt-2">
+        <Button type="submit" className="h-12 w-full rounded-full text-[15px] font-bold">
+          {right ? 'Next' : 'Check'}
+        </Button>
+      </div>
+    </form>
+  )
+}

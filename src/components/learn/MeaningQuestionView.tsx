@@ -1,0 +1,72 @@
+import { useEffect, useRef } from 'react'
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import type { MeaningQuestion } from '@/learn/questions'
+import { cn } from '@/lib/utils'
+import type { Phase } from './practice-state'
+
+export function MeaningQuestionView({
+  question: q,
+  phase,
+  onPick,
+  onNext,
+}: {
+  question: MeaningQuestion
+  phase: Phase
+  onPick: (choice: string) => void
+  onNext: () => void
+}) {
+  const first = useRef<HTMLButtonElement>(null)
+  const next = useRef<HTMLButtonElement>(null)
+  const right = phase.kind === 'right'
+  useEffect(() => first.current?.focus(), [])
+  useEffect(() => {
+    if (right) next.current?.focus()
+  }, [right])
+
+  return (
+    <div className="flex flex-1 flex-col gap-3">
+      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+        <p id={`${q.itemId}-prompt`} className="text-[13px] text-muted-foreground">
+          What does it mean?
+        </p>
+        <p lang="ja" className={cn('my-2 font-jp leading-none', [...q.prompt].length > 2 ? 'text-[56px]' : 'text-[96px]')}>
+          {q.prompt}
+        </p>
+      </Card>
+      <ul aria-labelledby={`${q.itemId}-prompt`} className="grid gap-2">
+        {q.choices.map((c, i) => {
+          const chosen = right && c === phase.picked
+          return (
+            <li key={c}>
+              <Button
+                ref={i === 0 ? first : undefined}
+                type="button"
+                variant="outline"
+                disabled={right}
+                onClick={() => onPick(c)}
+                className={cn(
+                  'h-auto min-h-12 w-full justify-start rounded-2xl bg-card px-4 py-2 text-left text-[15px] font-semibold whitespace-normal',
+                  chosen && 'border-2 border-correct disabled:opacity-100',
+                )}
+              >
+                {c}
+                {chosen && <span className="ms-auto ps-3 text-[13px] font-bold text-correct">Right</span>}
+              </Button>
+            </li>
+          )
+        })}
+      </ul>
+      <p role="status" className="sr-only">
+        {right ? 'Right' : ''}
+      </p>
+      {right && (
+        <div className="mt-auto pt-2">
+          <Button ref={next} type="button" onClick={onNext} className="h-12 w-full rounded-full text-[15px] font-bold">
+            Next
+          </Button>
+        </div>
+      )}
+    </div>
+  )
+}

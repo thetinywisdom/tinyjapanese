@@ -1,0 +1,45 @@
+import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { toRomaji } from 'wanakana'
+import course from '@/content/course'
+import { emptyProgress } from '@/lib/progress/store'
+import { lessonQuestions, nextLesson } from '@/learn/lesson'
+import { seeded } from '@/learn/random'
+import { renderWithProgress, storedItems } from '@/test/progress'
+import Lesson from './Lesson'
+
+beforeEach(() => localStorage.clear())
+
+async function throughCards(user: ReturnType<typeof userEvent.setup>) {
+  for (let i = 0; i < 4; i++) await user.click(screen.getByRole('button', { name: 'Next' }))
+  await user.click(screen.getByRole('button', { name: 'Practise these 5' }))
+}
+
+test('a whole lesson: teach, practise, then the learner chooses', async () => {
+  const user = userEvent.setup()
+  renderWithProgress(<Lesson seed={1} />, '/learn')
+  expect(screen.getByText('一')).toBeInTheDocument()
+  await throughCards(user)
+  for (const q of lessonQuestions(nextLesson(course, emptyProgress()), course, seeded(1))) {
+    if (q.type === 'meaning') await user.click(screen.getByRole('button', { name: q.answer }))
+    else await user.type(screen.getByRole('textbox'), toRomaji(q.accepted[0]) + '{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Next' }))
+  }
+  expect(screen.getByText('You learned 5 kanji')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Learn 5 more' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Done for today' })).toHaveAttribute('href', '/')
+  const items = Object.values(storedItems())
+  expect(items).toHaveLength(5)
+  expect(items.every((i) => i.intervalDays === 1)).toBe(true)
+})
+
+test('leaving halfway keeps nothing, and the same lesson is offered again', async () => {
+  const user = userEvent.setup()
+  const first = renderWithProgress(<Lesson seed={1} />, '/learn')
+  await throughCards(user)
+  first.unmount()
+  expect(Object.keys(storedItems())).toHaveLength(0)
+  renderWithProgress(<Lesson seed={1} />, '/learn')
+  expect(screen.getByText('一')).toBeInTheDocument()
+  expect(screen.getByText('1 of 5')).toBeInTheDocument()
+})
