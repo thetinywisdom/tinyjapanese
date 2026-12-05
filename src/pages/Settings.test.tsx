@@ -59,3 +59,19 @@ test('changing the theme saves it', async () => {
   await userEvent.click(screen.getByRole('radio', { name: 'Light' }))
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.theme).toBe('light')
 })
+
+test('the practice history switch is not there outside the preview', () => {
+  renderSettings()
+  expect(screen.queryByRole('button', { name: 'Fill in practice history' })).not.toBeInTheDocument()
+})
+
+test('in the preview, the switch fills in practice history so a review is ready', async () => {
+  render(
+    <ProgressProvider storage={localStorage}>
+      <Settings preview />
+    </ProgressProvider>,
+  )
+  await userEvent.click(screen.getByRole('button', { name: 'Fill in practice history' }))
+  expect(Object.keys(JSON.parse(localStorage.getItem(STORAGE_KEY)!).items)).toHaveLength(10)
+  expect(screen.getByText('Practice history filled in. Open Review to see a kanji become well known.')).toBeInTheDocument()
+})

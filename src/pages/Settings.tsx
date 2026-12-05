@@ -14,6 +14,8 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import course from '@/content/course'
+import { previewHistory } from '@/learn/preview'
 import { exportBackup, importBackup, type ImportResult } from '@/lib/progress/backup'
 import type { Progress } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
@@ -38,7 +40,8 @@ function localDate(d = new Date()): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
-export default function Settings() {
+/** `preview`: the preview build, which can fill in made-up practice history to show what a review looks like. */
+export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1' }: { preview?: boolean }) {
   const { progress, update } = useProgress()
   const [pending, setPending] = useState<Progress | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -68,6 +71,11 @@ export default function Settings() {
     } else {
       setError(REASONS[result.reason])
     }
+  }
+
+  function fillHistory() {
+    update((p) => ({ ...p, items: previewHistory(course, Date.now()) }))
+    setDone('Practice history filled in. Open Review to see a kanji become well known.')
   }
 
   function replace() {
@@ -131,6 +139,11 @@ export default function Settings() {
             >
               Restore from a file
             </label>
+            {preview && (
+              <Button variant="outline" onClick={fillHistory}>
+                Fill in practice history
+              </Button>
+            )}
           </div>
           <p role="status" className="text-sm font-semibold text-correct">
             {done}
