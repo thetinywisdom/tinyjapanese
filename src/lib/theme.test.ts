@@ -1,4 +1,4 @@
-import { applyTheme, readSavedTheme, resolveTheme } from './theme'
+import { applyTheme, resolveTheme } from './theme'
 
 test('resolves the theme choice', () => {
   expect(resolveTheme('system', true)).toBe('dark')
@@ -14,12 +14,3 @@ test('applyTheme toggles the dark class on the root element', () => {
   expect(document.documentElement.classList.contains('dark')).toBe(false)
 })
 
-test('reads the saved theme choice, defaulting to dark', () => {
-  localStorage.removeItem('tj.progress')
-  expect(readSavedTheme()).toBe('dark')
-  localStorage.setItem('tj.progress', JSON.stringify({ settings: { theme: 'light' } }))
-  expect(readSavedTheme()).toBe('light')
-  localStorage.setItem('tj.progress', '{broken')
-  expect(readSavedTheme()).toBe('dark')
-  localStorage.removeItem('tj.progress')
-})

@@ -1,4 +1,4 @@
-import { Menu } from 'lucide-react'
+import { Menu, Settings } from 'lucide-react'
 import { Link, NavLink } from 'react-router'
 import { Button } from '@/components/ui/button'
 import {
@@ -56,9 +56,12 @@ export function SiteHeader() {
             ))}
           </DropdownMenuContent>
         </DropdownMenu>
-        <div className="ml-1 sm:ml-2">
-          <ThemeToggle />
-        </div>
+        <Button asChild variant="ghost" size="icon" className="ml-1 rounded-full sm:ml-2">
+          <Link to="/settings" aria-label="Settings">
+            <Settings aria-hidden="true" />
+          </Link>
+        </Button>
+        <ThemeToggle />
       </nav>
     </header>
   )

@@ -1,0 +1,30 @@
+import type { ThemeChoice } from '@/lib/theme'
+
+/** 'kana:あ' | 'kanji:日' | 'word:1381390' | 'form:te' | 'grammar:<slug>' */
+export type ItemId = string
+
+export interface ItemProgress {
+  id: ItemId
+  learnedAt: number
+  dueAt: number
+  intervalDays: number
+  streak: number
+  lapses: number
+  lastReviewedAt: number | null
+}
+
+export type StartLevel = 'kana' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
+
+export interface Settings {
+  theme: ThemeChoice
+  startLevel: StartLevel | null
+}
+
+export interface Progress {
+  version: 1
+  items: Record<ItemId, ItemProgress>
+  settings: Settings
+  updatedAt: number
+}
+
+export type LoadStatus = 'ok' | 'empty' | 'corrupt' | 'unavailable'

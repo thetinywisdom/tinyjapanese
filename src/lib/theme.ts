@@ -23,12 +23,3 @@ export function applyTheme(choice: ThemeChoice): void {
   requestAnimationFrame(() => style.remove())
 }
 
-/** The theme saved in progress settings, as the inline script in index.html reads it. */
-export function readSavedTheme(): ThemeChoice {
-  try {
-    const theme = JSON.parse(localStorage.getItem('tj.progress') ?? '{}')?.settings?.theme
-    return theme === 'light' || theme === 'system' ? theme : 'dark'
-  } catch {
-    return 'dark'
-  }
-}

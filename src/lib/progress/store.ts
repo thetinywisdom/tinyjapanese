@@ -1,0 +1,88 @@
+import type { ItemProgress, LoadStatus, Progress, Settings } from './types'
+
+export const STORAGE_KEY = 'tj.progress'
+
+const THEMES = ['dark', 'light', 'system']
+const START_LEVELS = ['kana', 'N5', 'N4', 'N3', 'N2', 'N1']
+
+export function emptyProgress(): Progress {
+  return { version: 1, items: {}, settings: { theme: 'dark', startLevel: null }, updatedAt: 0 }
+}
+
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
+const isNumber = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+
+function parseItem(id: string, raw: unknown): ItemProgress | null {
+  if (!isRecord(raw) || raw.id !== id) return null
+  const { learnedAt, dueAt, intervalDays, streak, lapses, lastReviewedAt } = raw
+  if (![learnedAt, dueAt, intervalDays, streak, lapses].every(isNumber)) return null
+  if (lastReviewedAt !== null && !isNumber(lastReviewedAt)) return null
+  return { id, learnedAt, dueAt, intervalDays, streak, lapses, lastReviewedAt } as ItemProgress
+}
+
+function parseSettings(raw: unknown): Settings {
+  const s = isRecord(raw) ? raw : {}
+  return {
+    theme: THEMES.includes(s.theme as string) ? (s.theme as Settings['theme']) : 'dark',
+    startLevel: START_LEVELS.includes(s.startLevel as string) ? (s.startLevel as Settings['startLevel']) : null,
+  }
+}
+
+/**
+ * Reads stored progress. Returns null for a wrong shape or another version;
+ * individual broken items are dropped so one bad entry never costs the rest.
+ */
+export function parseProgress(raw: unknown): Progress | null {
+  if (!isRecord(raw) || raw.version !== 1 || !isRecord(raw.items)) return null
+  const items: Progress['items'] = {}
+  for (const [id, value] of Object.entries(raw.items)) {
+    const item = parseItem(id, value)
+    if (item) items[id] = item
+  }
+  return { version: 1, items, settings: parseSettings(raw.settings), updatedAt: isNumber(raw.updatedAt) ? raw.updatedAt : 0 }
+}
+
+function defaultStorage(): Storage | undefined {
+  try {
+    return globalThis.localStorage
+  } catch {
+    return undefined
+  }
+}
+
+export function loadProgress(storage: Storage | undefined = defaultStorage()): { progress: Progress; status: LoadStatus } {
+  let text: string | null
+  try {
+    if (!storage) throw new Error('no storage')
+    text = storage.getItem(STORAGE_KEY)
+  } catch {
+    return { progress: emptyProgress(), status: 'unavailable' }
+  }
+  if (text === null) return { progress: emptyProgress(), status: 'empty' }
+
+  let parsed: Progress | null = null
+  try {
+    parsed = parseProgress(JSON.parse(text))
+  } catch {
+    parsed = null
+  }
+  if (parsed) return { progress: parsed, status: 'ok' }
+
+  // Never wipe what we can't read: keep the raw text under a backup key.
+  try {
+    storage.setItem(`${STORAGE_KEY}.corrupt-${Date.now()}`, text)
+  } catch {
+    // Storage full: the original stays under STORAGE_KEY until the next save.
+  }
+  return { progress: emptyProgress(), status: 'corrupt' }
+}
+
+export function saveProgress(progress: Progress, storage: Storage | undefined = defaultStorage()): boolean {
+  try {
+    if (!storage) return false
+    storage.setItem(STORAGE_KEY, JSON.stringify(progress))
+    return true
+  } catch {
+    return false
+  }
+}

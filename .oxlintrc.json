@@ -18,7 +18,8 @@
     {
       "files": [
         "src/components/ui/**",
-        "src/lib/theme-context.tsx"
+        "src/lib/theme-context.tsx",
+        "src/lib/progress/useProgress.tsx"
       ],
       "rules": {
         "react/only-export-components": "off"
