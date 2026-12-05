@@ -1,4 +1,4 @@
-import { useEffect, useReducer } from 'react'
+import { useEffect, useReducer, useRef } from 'react'
 import { Progress } from '@/components/ui/progress'
 import type { Question } from '@/learn/questions'
 import { HowItWorks } from './HowItWorks'
@@ -7,9 +7,29 @@ import { firstTry, practiceReducer, startPractice } from './practice-state'
 import { ReadingQuestionView } from './ReadingQuestionView'
 
 /** Asks each question in turn. A missed question explains itself and comes back at the end. */
-export function Practice({ questions, onFinish }: { questions: Question[]; onFinish: (firstTry: Record<string, boolean>) => void }) {
+export function Practice({
+  questions,
+  onFinish,
+  onItemDone,
+}: {
+  questions: Question[]
+  onFinish: (firstTry: Record<string, boolean>) => void
+  /** Called once per item, when its last question is answered right. */
+  onItemDone?: (itemId: string, firstTry: boolean) => void
+}) {
   const [state, dispatch] = useReducer(practiceReducer, questions, startPractice)
   const { queue, pos, phase, done } = state
+  const reported = useRef(new Set<string>())
+
+  useEffect(() => {
+    if (phase.kind !== 'right') return
+    const id = queue[pos].itemId
+    if (reported.current.has(id) || queue.slice(pos + 1).some((q) => q.itemId === id)) return
+    reported.current.add(id)
+    onItemDone?.(id, !state.missed.includes(id))
+    // Runs when a question is answered right; the other values belong to that same state.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pos, phase.kind])
 
   useEffect(() => {
     if (done) onFinish(firstTry(state))
