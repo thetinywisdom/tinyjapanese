@@ -1,11 +1,10 @@
-import { Check } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import type { MeaningQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import type { Phase } from './practice-state'
-import { RightMark } from './RightMark'
+import { CheckBadge, STREAK_FROM } from './RightMark'
 
 export function MeaningQuestionView({
   question: q,
@@ -53,14 +52,15 @@ export function MeaningQuestionView({
                 )}
               >
                 {c}
-                {chosen && <Check aria-hidden="true" strokeWidth={3} className="ms-auto size-5 shrink-0 text-correct" />}
+                {chosen && <CheckBadge className="ms-auto size-6" />}
               </Button>
             </li>
           )
         })}
       </ul>
-      <p role="status" className="flex justify-center pt-1 empty:hidden">
-        {right && <RightMark streak={phase.streak} />}
+      {/* The check on the choice says it; a screen reader hears it here. */}
+      <p role="status" className="sr-only">
+        {right ? `Right${phase.streak >= STREAK_FROM ? `, ${phase.streak} in a row` : ''}` : ''}
       </p>
       {right && (
         <div className="mt-auto pt-2">

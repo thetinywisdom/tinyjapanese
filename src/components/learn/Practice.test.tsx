@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import course from '@/content/course'
-import { readingQuestions, type ReadingQuestion } from '@/learn/questions'
+import { meaningQuestion, readingQuestions, type ReadingQuestion } from '@/learn/questions'
 import { Practice } from './Practice'
 
 const day = course.kanji.find((k) => k.char === '日')!
@@ -101,4 +101,13 @@ test('a miss resets the run', async () => {
   await user.click(screen.getByRole('button', { name: 'Continue' }))
   await user.type(input(), 'nichi{Enter}')
   expect(screen.queryByText(/in a row/)).not.toBeInTheDocument()
+})
+
+test('a right choice is marked once, on the choice itself', async () => {
+  const q = meaningQuestion('kanji:日', '日', 'day, sun', ['day, sun', 'water', 'fire', 'tree'], () => 0.5)
+  render(<Practice questions={[q, ...questions]} onFinish={() => {}} />)
+  await userEvent.setup().click(screen.getByRole('button', { name: 'day, sun' }))
+  expect(screen.getByRole('status')).toHaveClass('sr-only')
+  expect(screen.getByRole('status')).toHaveTextContent('Right')
+  expect(document.querySelectorAll('[data-check]')).toHaveLength(1)
 })
