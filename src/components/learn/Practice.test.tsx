@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import course from '@/content/course'
-import { meaningQuestion, readingQuestions, type Question, type ReadingQuestion } from '@/learn/questions'
+import { meaningQuestion, readingQuestions, wordQuestions, type Question, type ReadingQuestion } from '@/learn/questions'
 import { Practice } from './Practice'
 
 const day = course.kanji.find((k) => k.char === '日')!
@@ -154,4 +154,24 @@ test('the choices are named by the question and the prompt', () => {
   const q = meaningQuestion('kanji:水', '水', 'water', ['water', 'fire', 'tree', 'gold'], () => 0.5)
   render(<Practice questions={[q]} onFinish={() => {}} />)
   expect(screen.getByRole('list', { name: 'What does it mean? 水' })).toBeInTheDocument()
+})
+
+test('a reading question has furigana over the rest of the word only', () => {
+  setup()
+  const mark = document.querySelector('form mark')!
+  expect(mark.querySelector('rt')).toBeNull()
+  expect([...document.querySelectorAll('form rt')].map((r) => r.textContent)).toEqual(['よう', 'び'])
+})
+
+test('a whole-word reading question has no furigana, which would give the answer away', () => {
+  const white = course.words.find((w) => w.word === '白い')!
+  render(<Practice questions={[wordQuestions(white, ['white; blank (e.g. paper)'], () => 0.5)[0]]} onFinish={() => {}} />)
+  expect(document.querySelector('rt')).toBeNull()
+})
+
+test('a meaning question on a word shows its furigana', () => {
+  const white = course.words.find((w) => w.word === '白い')!
+  const q = wordQuestions(white, ['white; blank (e.g. paper)', 'water', 'fire', 'tree'], () => 0.5)[1]
+  render(<Practice questions={[q]} onFinish={() => {}} />)
+  expect([...document.querySelectorAll('rt')].map((r) => r.textContent)).toEqual(['しろ'])
 })

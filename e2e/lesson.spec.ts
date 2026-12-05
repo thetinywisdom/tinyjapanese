@@ -6,7 +6,17 @@ import course from '../src/content/data/course-n5.json' with { type: 'json' }
 async function answerRight(page: Page) {
   const mark = page.locator('form mark')
   if (await mark.count()) {
-    const [word, start, part] = await mark.evaluate((m) => [m.parentElement!.textContent!, [...(m.previousSibling?.textContent ?? '')].length, m.textContent!] as const)
+    // Text as written, without the furigana over it.
+    const [word, start, part] = await mark.evaluate((m) => {
+      const plain = (n: Node) => {
+        const c = n.cloneNode(true)
+        if (c instanceof Element) c.querySelectorAll('rt, rp').forEach((r) => r.remove())
+        return c.textContent ?? ''
+      }
+      let at = 0
+      for (let n = m.previousSibling; n; n = n.previousSibling) at += [...plain(n)].length
+      return [plain(m.parentElement!), at, plain(m)] as const
+    })
     let sound = course.words.find((w) => w.word === word)?.reading
     for (const k of course.kanji)
       k.readings.forEach((r, i) => {
@@ -16,7 +26,11 @@ async function answerRight(page: Page) {
     await page.getByRole('textbox').pressSequentially(toRomaji(sound!))
     await page.getByRole('textbox').press('Enter')
   } else {
-    const prompt = await page.getByText('What does it mean?').evaluate((e) => e.nextElementSibling!.textContent!)
+    const prompt = await page.getByText('What does it mean?').evaluate((e) => {
+      const c = e.nextElementSibling!.cloneNode(true) as Element
+      c.querySelectorAll('rt, rp').forEach((r) => r.remove())
+      return c.textContent!
+    })
     const meaning = course.kanji.find((k) => k.char === prompt)?.meaning ?? course.words.find((w) => w.word === prompt)!.meaning
     await page.getByRole('button', { name: meaning, exact: true }).click()
   }

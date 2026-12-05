@@ -1,0 +1,67 @@
+import { render } from '@testing-library/react'
+import { Highlighted } from './Highlighted'
+import { Ruby } from './Ruby'
+
+const rts = (el: Element) => [...el.querySelectorAll('rt')].map((r) => r.textContent)
+const base = (el: Element) => {
+  const copy = el.cloneNode(true) as Element
+  copy.querySelectorAll('rt, rp').forEach((r) => r.remove())
+  return copy.textContent
+}
+
+test('furigana sits over each kanji, and the text reads as written', () => {
+  const { container } = render(<Ruby text={[['六', 'ろく'], ['時', 'じ'], ['に'], ['起', 'お'], ['きます']]} />)
+  expect(rts(container)).toEqual(['ろく', 'じ', 'お'])
+  expect(base(container)).toBe('六時に起きます')
+})
+
+test('a reading question shows furigana over the rest of the word, never over the part asked', () => {
+  const { container } = render(
+    <Highlighted
+      word="日曜日"
+      highlight={{ start: 0, end: 1, sound: 'にち' }}
+      furigana={[
+        ['日', 'にち'],
+        ['曜', 'よう'],
+        ['日', 'び'],
+      ]}
+    />,
+  )
+  expect(rts(container.querySelector('mark')!)).toEqual([])
+  expect(base(container.querySelector('mark')!)).toBe('日')
+  expect(rts(container)).toEqual(['よう', 'び'])
+  expect(base(container)).toBe('日曜日')
+})
+
+test('a reading shared by several kanji is left off when one of them is asked', () => {
+  const { container } = render(
+    <Highlighted word="今日は" highlight={{ start: 0, end: 1, sound: 'きょ' }} furigana={[['今日', 'きょう'], ['は']]} />,
+  )
+  expect(rts(container)).toEqual([])
+  expect(base(container.querySelector('mark')!)).toBe('今')
+  expect(base(container)).toBe('今日は')
+})
+
+test('once the answer is shown, the asked part gets its furigana too', () => {
+  const { container } = render(
+    <Highlighted
+      word="五時"
+      highlight={{ start: 0, end: 1, sound: 'ご' }}
+      furigana={[
+        ['五', 'ご'],
+        ['時', 'じ'],
+      ]}
+      revealed
+    />,
+  )
+  expect(rts(container.querySelector('mark')!)).toEqual(['ご'])
+  expect(rts(container)).toEqual(['ご', 'じ'])
+})
+
+test('a word card has furigana over its word', async () => {
+  const { WordCard } = await import('./WordCard')
+  const course = (await import('@/content/course')).default
+  const white = course.words.find((w) => w.word === '白い')!
+  const { container } = render(<WordCard word={white} />)
+  expect(rts(container)).toContain('しろ')
+})

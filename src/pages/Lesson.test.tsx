@@ -20,7 +20,7 @@ async function throughCards(user: ReturnType<typeof userEvent.setup>) {
 test('a whole lesson: teach, practise, then the learner chooses', async () => {
   const user = userEvent.setup()
   renderWithProgress(<Lesson seed={1} />, '/learn')
-  expect(screen.getByText('一')).toBeInTheDocument()
+  expect(screen.getByText('Card 1 of 5: 一, one')).toBeInTheDocument()
   await throughCards(user)
   for (const q of lessonQuestions(nextLesson(course, emptyProgress()), course, seeded(1))) {
     if (q.type === 'meaning') await user.click(screen.getByRole('button', { name: q.answer }))
@@ -47,7 +47,7 @@ test('leaving halfway keeps nothing, and the same lesson is offered again', asyn
   first.unmount()
   expect(Object.keys(storedItems())).toHaveLength(0)
   renderWithProgress(<Lesson seed={1} />, '/learn')
-  expect(screen.getByText('一')).toBeInTheDocument()
+  expect(screen.getByText('Card 1 of 5: 一, one')).toBeInTheDocument()
   expect(screen.getByText('1 of 5')).toBeInTheDocument()
 })
 
@@ -147,4 +147,16 @@ test('Next tells a screen reader which card is now on top', async () => {
   const second = nextLesson(course, emptyProgress())[1]
   const [text, meaning] = second.kind === 'kanji' ? [second.kanji.char, second.kanji.meaning] : [second.word.word, second.word.meaning]
   expect(screen.getByText(`Card 2 of 5: ${text}, ${meaning}`).closest('[role="status"]')).not.toBeNull()
+})
+
+test('a teach card has furigana over its example sentence and example words', () => {
+  const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
+  const top = container.querySelector('[data-top]') as HTMLElement
+  const first = nextLesson(course, emptyProgress())[0]
+  if (first.kind !== 'kanji') throw new Error('the first lesson starts with a kanji')
+  const sentence = course.examples[first.kanji.char][0]
+  const sentenceRt = sentence.furigana!.flatMap(([, r]) => (r ? [r] : []))
+  expect([...top.querySelectorAll('[data-sentence] rt')].map((r) => r.textContent)).toEqual(sentenceRt)
+  const exampleRt = first.kanji.readings.flatMap((r) => r.example?.furigana ?? []).flatMap(([, r]) => (r ? [r] : []))
+  expect([...top.querySelectorAll('dl rt')].map((r) => r.textContent)).toEqual(exampleRt)
 })

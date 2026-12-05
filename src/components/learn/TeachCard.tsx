@@ -5,6 +5,7 @@ import type { CourseKanji } from '@/content/types'
 import { cn } from '@/lib/utils'
 import { ItemTile } from './ItemTile'
 import { Parts, Readings } from './KanjiFacts'
+import { Pieces } from './Ruby'
 
 /** A new kanji. Its tile is the one it gets on the Progress page; `fresh` unlocks it, the first time the card shows. */
 export function TeachCard({ kanji, fresh = false }: { kanji: CourseKanji; fresh?: boolean }) {
@@ -27,9 +28,9 @@ export function TeachCard({ kanji, fresh = false }: { kanji: CourseKanji; fresh?
       {sentence && (
         <>
           <Separator />
-          <div>
-            <p lang="ja" className="font-jp text-[17px]">
-              {sentence.ja}
+          <div data-sentence>
+            <p lang="ja" className="font-jp text-[17px] leading-loose">
+              {sentence.furigana ? <Pieces text={sentence.furigana} /> : sentence.ja}
             </p>
             <p className="text-[13px] text-muted-foreground">{sentence.en}</p>
           </div>

@@ -1,6 +1,6 @@
 import { soundVariants } from '@/content/check'
 import { toHiragana } from '@/content/kana'
-import type { CourseKanji, Highlight, Word } from '@/content/types'
+import type { CourseKanji, Furigana, Highlight, Word } from '@/content/types'
 import { shuffle, type Rng } from './random'
 
 export interface ReadingQuestion {
@@ -11,6 +11,8 @@ export interface ReadingQuestion {
   wordReading: string
   wordMeaning: string
   highlight: Highlight
+  /** Readings over the word's kanji; the part asked about hides its own. */
+  furigana?: Furigana
   /** Answers that are right: the sound in the word, the stored reading, and for a lone kanji all its readings. */
   accepted: string[]
   /** The kanji's other readings: typing one gets a gentle note, not a miss. */
@@ -31,6 +33,8 @@ export interface MeaningQuestion {
   prompt: string
   choices: string[]
   answer: string
+  /** Readings over a word prompt. A kanji on its own has several, so it has none. */
+  furigana?: Furigana
 }
 
 export type Question = ReadingQuestion | WordReadingQuestion | MeaningQuestion
@@ -57,6 +61,7 @@ export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
         wordReading: r.example.reading,
         wordMeaning: r.example.meaning ?? '',
         highlight: h,
+        furigana: r.example.furigana,
         accepted: [...accepted],
         others: [...others],
       },
@@ -91,6 +96,6 @@ export function wordQuestions(w: Word, pool: string[], rng: Rng): Question[] {
   const id = wordId(w.id)
   return [
     { type: 'word-reading', itemId: id, word: w.word, accepted: [toHiragana(w.reading)], meaning: w.meaning },
-    meaningQuestion(id, w.word, w.meaning, pool, rng),
+    { ...meaningQuestion(id, w.word, w.meaning, pool, rng), furigana: w.furigana },
   ]
 }

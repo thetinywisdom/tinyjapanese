@@ -5,6 +5,7 @@ import type { MeaningQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import type { Phase } from './practice-state'
 import { CheckBadge, STREAK_FROM } from './RightMark'
+import { Pieces } from './Ruby'
 
 export function MeaningQuestionView({
   question: q,
@@ -38,7 +39,7 @@ export function MeaningQuestionView({
           lang="ja"
           className={cn('my-2 font-jp leading-none', [...q.prompt].length > 2 ? 'text-[56px]' : 'text-[96px]')}
         >
-          {q.prompt}
+          {q.furigana ? <Pieces text={q.furigana} /> : q.prompt}
         </p>
       </Card>
       <ul aria-labelledby={`${q.itemId}-prompt ${q.itemId}-text`} className="grid gap-2">

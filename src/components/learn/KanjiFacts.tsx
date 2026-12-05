@@ -3,6 +3,7 @@ import { useId } from 'react'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import type { CourseKanji } from '@/content/types'
+import { Pieces } from './Ruby'
 import { toHiragana } from '@/content/kana'
 
 /** The parts a kanji is built from, with their names. A kanji that is its own only part has none to show. */
@@ -84,19 +85,9 @@ function ReadingList({ kanji }: { kanji: CourseKanji }) {
               <>
                 {' · '}
                 <span lang="ja" className="font-jp">
-                  {r.example.word}
-                </span>{' '}
-                {toHiragana(r.example.reading) !== toHiragana(r.kana) && (
-                  <span lang="ja" className="font-jp text-muted-foreground">
-                    {r.example.reading}
-                  </span>
-                )}
-                {r.example.meaning && (
-                  <span className="text-muted-foreground">
-                    {toHiragana(r.example.reading) !== toHiragana(r.kana) ? ', ' : ''}
-                    {r.example.meaning}
-                  </span>
-                )}
+                  {r.example.furigana ? <Pieces text={r.example.furigana} /> : r.example.word}
+                </span>
+                {r.example.meaning && <span className="text-muted-foreground"> {r.example.meaning}</span>}
               </>
             )}
           </dd>

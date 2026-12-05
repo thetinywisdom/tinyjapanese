@@ -8,6 +8,7 @@ import { wordId, type Question } from '@/learn/questions'
 import { Highlighted } from './Highlighted'
 import { readingSummary } from '@/learn/describe'
 import { Parts } from './KanjiFacts'
+import { Pieces } from './Ruby'
 
 const kanjiByChar = (c: string) => course.kanji.find((k) => k.char === c)
 
@@ -69,7 +70,7 @@ export function HowItWorks({
         </p>
         {q.type === 'reading' && (
           <div className="text-center">
-            <Highlighted word={q.word} highlight={q.highlight} className="text-[34px]" />
+            <Highlighted word={q.word} highlight={q.highlight} furigana={q.furigana} revealed className="text-[34px]" />
             <p className="text-sm">
               <span lang="ja" className="font-jp">
                 {q.wordReading}
@@ -81,7 +82,7 @@ export function HowItWorks({
         {q.type !== 'reading' && (
           <div className="text-center">
             <p lang="ja" className="font-jp text-[34px]">
-              {q.type === 'meaning' ? q.prompt : q.word}
+              {(word ?? meaningWord)?.furigana ? <Pieces text={(word ?? meaningWord)!.furigana!} /> : q.type === 'meaning' ? q.prompt : q.word}
             </p>
             <p className="text-sm">
               {(word ?? meaningWord) && (

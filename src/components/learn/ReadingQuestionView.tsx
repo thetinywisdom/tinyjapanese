@@ -58,7 +58,7 @@ export function ReadingQuestionView({
         <label htmlFor={id} className="text-[13px] text-muted-foreground">
           Type the reading of the highlighted part
         </label>
-        <Highlighted word={q.word} highlight={highlight} className="text-[44px] leading-tight tracking-[0.02em]" />
+        <Highlighted word={q.word} highlight={highlight} furigana={q.type === 'reading' ? q.furigana : undefined} className="text-[44px] leading-tight tracking-[0.02em]" />
         {/* Most screen readers don't say what is marked, so the field says it. */}
         <span id={`${id}-part`} className="sr-only">
           In {q.word}, the highlighted part is {part}.
