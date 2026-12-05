@@ -47,7 +47,7 @@ test('the te-form card for u-verbs shows each ending by last sound, and 行く',
   await userEvent.click(screen.getByRole('button', { name: 'Next' }))
   const table = screen.getByRole('table', { name: 'u-verb endings' })
   expect(within(table).getAllByRole('row')).toHaveLength(6)
-  expect(within(table).getByText('んで')).toBeInTheDocument()
+  expect(within(table).getByRole('cell', { name: 'んで' })).toBeInTheDocument()
   expect(screen.getByText(/行く is the one exception/)).toBeInTheDocument()
 })
 
