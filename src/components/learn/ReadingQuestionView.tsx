@@ -54,6 +54,15 @@ export function ReadingQuestionView({
   const part = [...word].slice(highlight.start, highlight.end).join('')
   const saidDifferently = right && q.type === 'reading' && q.word !== q.kanji && phase.typed !== q.highlight.sound
   const convert = (raw: string) => (kana ? raw : asKana(raw))
+  // Once the keyboard has opened, scroll just enough that Check shows above it.
+  const keepInView = () =>
+    setTimeout(() => {
+      const button = next.current
+      const view = window.visualViewport
+      if (!button || !view) return
+      const hidden = button.getBoundingClientRect().bottom + 12 - (view.offsetTop + view.height)
+      if (hidden > 0) window.scrollBy({ top: hidden, behavior: 'smooth' })
+    }, 350)
 
   return (
     <form
@@ -111,6 +120,7 @@ export function ReadingQuestionView({
           enterKeyHint="done"
           readOnly={right}
           value={value}
+          onFocus={keepInView}
           onCompositionStart={() => (composing.current = true)}
           onCompositionEnd={(e) => {
             composing.current = false
@@ -140,7 +150,9 @@ export function ReadingQuestionView({
           </span>
         )}
       </p>
-      <div className="mt-auto pt-2">
+      {/* On a phone the keyboard covers the bottom of the screen, so Check sits right under the field, where it stays
+          in view above the keyboard. */}
+      <div className="mt-auto pt-2 pointer-coarse:mt-0">
         <Button ref={next} type="submit" className="h-13 w-full rounded-full text-base font-bold">
           {right ? 'Next' : 'Check'}
         </Button>

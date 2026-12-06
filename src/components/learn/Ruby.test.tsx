@@ -71,3 +71,15 @@ test('neighbouring kanji share one run of reading; kana between them keep runs a
   expect(joinRuns([['お'], ['母', 'かあ'], ['さん']])).toEqual([['お'], ['母', 'かあ'], ['さん']])
   expect(joinRuns([['見', 'み'], ['る'], ['人', 'ひと']])).toEqual([['見', 'み'], ['る'], ['人', 'ひと']])
 })
+
+test('each reading sits over its own kanji where it fits, and shares only where it would push kanji apart', async () => {
+  const { groupRun } = await import('./Ruby')
+  // 40px kanji, 12px readings: び and か each fit.
+  expect(groupRun([['鼻', 'び'], ['科', 'か']], 40, 12)).toEqual([['鼻', 'び'], ['科', 'か']])
+  // 20px kanji: がく (24px) is wider than 学, so the run shares one reading.
+  expect(groupRun([['学', 'がく'], ['生', 'せい']], 20, 12)).toEqual([['学生', 'がくせい']])
+  // Only the reading that doesn't fit borrows from its neighbour.
+  expect(groupRun([['耳', 'み'], ['鼻', 'び'], ['科', 'か']], 20, 12)).toEqual([['耳', 'み'], ['鼻', 'び'], ['科', 'か']])
+  expect(groupRun([['東', 'とう'], ['京', 'きょう'], ['都', 'と']], 32, 12)).toEqual([['東', 'とう'], ['京都', 'きょうと']])
+  expect(groupRun([['日', 'ひ'], ['曜', 'よう']], 20, 12)).toEqual([['日曜', 'ひよう']])
+})
