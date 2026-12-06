@@ -28,7 +28,7 @@ export function KanaCard({ kana, fresh = false }: { kana: Kana; fresh?: boolean 
           text={kana.char}
           level={1}
           effect={fresh ? { kind: 'unlock' } : undefined}
-          className="size-32 rounded-[30px] text-[76px] leading-none"
+          className="size-32 rounded-[30px] text-[72px] leading-none"
         />
         <p className={cn('text-xs font-bold text-primary', fresh && 'animate-rise [animation-delay:550ms]')}>
           Unlocked · level 1 of 5
@@ -38,7 +38,7 @@ export function KanaCard({ kana, fresh = false }: { kana: Kana; fresh?: boolean 
         <p id={sound} className="text-xs text-muted-foreground">
           Sounds like
         </p>
-        <p aria-labelledby={sound} className="text-[28px] leading-tight font-bold">
+        <p aria-labelledby={sound} className="text-2xl font-bold">
           {kana.romaji}
         </p>
       </div>

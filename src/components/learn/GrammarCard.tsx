@@ -12,10 +12,10 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
     <Card role="article" aria-labelledby={id} className="gap-3 rounded-3xl px-5 py-5">
       <div className="grid gap-1">
         <p className="text-xs font-bold text-primary">{p.level} grammar</p>
-        <h2 id={id} lang="ja" className="font-jp text-[28px] leading-tight">
+        <h2 id={id} lang="ja" className="font-jp text-3xl">
           {p.pattern}
         </h2>
-        <p className="text-xl font-bold">{p.meaning}</p>
+        <p className="text-2xl font-bold">{p.meaning}</p>
       </div>
       <div className="grid gap-1 text-base">
         <p lang="ja" className="font-jp">

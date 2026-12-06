@@ -4,11 +4,12 @@ import { Link } from 'react-router'
 import { entranceDelay } from '@/components/learn/ItemRow'
 import { ItemTile, TILE_STATES } from '@/components/learn/ItemTile'
 import { Practice } from '@/components/learn/Practice'
+import { Pieces } from '@/components/learn/Ruby'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import course from '@/content/course'
-import { itemText } from '@/learn/describe'
+import { itemFurigana, itemText } from '@/learn/describe'
 import { courseItem, reviewQuestions, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
@@ -60,16 +61,13 @@ function ReviewPage({ seed }: { seed?: number }) {
           <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
             <Leaf className="size-7" strokeWidth={2} />
           </span>
-          <p className="text-xl font-bold">You're all caught up</p>
-          <p className="max-w-[32ch] text-base text-muted-foreground">
-            Nothing to review right now. Come back later, or{' '}
-            <Link to="/learn" className="font-bold text-foreground underline underline-offset-4">
-              learn something new
-            </Link>
-            .
-          </p>
+          <p className="text-2xl font-bold">You're all caught up</p>
         </Card>
-        <div className="mt-auto pt-2 sm:mt-0">
+        {/* Nothing left to do: settled, plus one way forward (design system, tone by moment). */}
+        <div className="mt-auto grid gap-2 pt-2 sm:mt-0">
+          <Button asChild className={bigButton}>
+            <Link to="/learn">Start lesson</Link>
+          </Button>
           <Button asChild variant="secondary" className={bigButton}>
             <Link to="/">Back to home</Link>
           </Button>
@@ -114,11 +112,12 @@ function ReviewPage({ seed }: { seed?: number }) {
               <li key={item.id}>
                 <ItemTile
                   text={itemText(item)}
+                  furigana={itemFurigana(item)}
                   level={fillLevel(after)}
                   label={`${itemText(item)}, ${TILE_STATES[itemState(after)].label}`}
                   // Mastered tiles go one after another, once the screen has settled.
                   effect={now ? { kind: 'master', from, delay: masterDelay(mastered.findIndex((m) => m.item === item)) } : undefined}
-                  className={cn('h-14 text-[28px]', item.kind === 'kanji' ? 'w-14' : 'px-3')}
+                  className={cn('h-14 text-xl leading-9 whitespace-nowrap', [...itemText(item)].length === 1 ? 'w-14' : 'min-w-14 px-3')}
                 />
               </li>
             )
@@ -128,8 +127,16 @@ function ReviewPage({ seed }: { seed?: number }) {
           // Arrives as the last mastered tile pops, 300ms into its run.
           <p className="animate-rise text-base font-bold" style={{ animationDelay: `${masterDelay(mastered.length - 1) + 300}ms` }}>
             Now mastered:{' '}
-            <span lang="ja" className="font-jp">
-              {mastered.map((m) => itemText(m.item)).join(' ')}
+            <span lang="ja" className="font-jp text-xl">
+              {mastered.map((m, i) => {
+                const f = itemFurigana(m.item)
+                return (
+                  <span key={m.item.id}>
+                    {i > 0 && ' '}
+                    {f ? <Pieces text={f} /> : itemText(m.item)}
+                  </span>
+                )
+              })}
             </span>
           </p>
         )}

@@ -36,7 +36,7 @@ function KanjiLine({ kanji }: { kanji: CourseKanji }) {
 function VerbHow({ q, typed, close }: { q: VerbFormQuestion; typed?: string; close: boolean }) {
   return (
     <>
-      <p className="text-xl">
+      <p className="text-2xl">
         {close && 'Close! '}You typed{' '}
         <s className="text-muted-foreground" lang="ja">
           {typed}
@@ -69,7 +69,7 @@ function GrammarHow({ pattern: p, picked, blank }: { pattern: GrammarPattern; pi
   const [before, form, after] = splitFurigana(e.furigana, e.at, e.at + e.form.length)
   return (
     <>
-      <p className="text-xl">
+      <p className="text-2xl">
         You picked{' '}
         <s className="text-muted-foreground" lang={blank ? 'ja' : undefined}>
           {picked}
@@ -125,7 +125,7 @@ function KanaHow({
   const wrong = q.type === 'kana-pick' && picked ? kanaOf(picked) : undefined
   return (
     <>
-      <p className="text-xl">
+      <p className="text-2xl">
         {close && 'Close! '}
         {q.type === 'kana-pick' ? 'You picked ' : 'You typed '}
         <s className="text-muted-foreground" lang={q.type === 'kana-pick' ? 'ja' : undefined}>
@@ -194,7 +194,7 @@ export function HowItWorks({
     return (
       <div className="flex flex-1 animate-rise flex-col gap-3">
         <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-          <h2 className="text-base font-bold">Here's how it works</h2>
+          <h2 className="text-xs font-semibold text-muted-foreground">Here's how it works</h2>
           {grammar ? (
             <GrammarHow pattern={grammar} picked={picked} blank={q.type === 'grammar-blank'} />
           ) : q.type === 'verb-form' ? (
@@ -227,8 +227,8 @@ export function HowItWorks({
   return (
     <div className="flex flex-1 animate-rise flex-col gap-3">
       <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-        <h2 className="text-base font-bold">Here's how it works</h2>
-        <p className="text-xl">
+        <h2 className="text-xs font-semibold text-muted-foreground">Here's how it works</h2>
+        <p className="text-2xl">
           {close && 'Close! '}
           {q.type === 'meaning' ? 'You picked ' : 'You typed '}
           <s className="text-muted-foreground" lang={q.type === 'meaning' ? undefined : 'ja'}>

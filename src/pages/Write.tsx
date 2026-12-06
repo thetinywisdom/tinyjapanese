@@ -115,7 +115,8 @@ export default function Write() {
   const [loaded, setLoaded] = useState<{ char: string; strokes: string[] | null } | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const char = chars[index]
-  const strokes = loaded?.char === char ? loaded.strokes : undefined
+  // With no character asked for, nothing has loaded either: no strokes (this used to crash the page).
+  const strokes = loaded && loaded.char === char ? loaded.strokes : undefined
 
   useEffect(() => {
     if (!char) return
@@ -139,13 +140,17 @@ export default function Write() {
   if (!char)
     return (
       <main className={column}>
-        <Card className="gap-3 rounded-3xl px-5 py-5">
-          <h1 className="text-2xl font-bold">Writing practice</h1>
-          <p className="text-base">There's nothing to write here yet. Finish a lesson, then choose Practice writing.</p>
-        </Card>
-        <div className="mt-auto pt-2">
+        <div className="grid gap-2 pt-4">
+          <h1 className="text-3xl font-bold tracking-[-0.01em]">Writing practice</h1>
+          <p className="text-base text-muted-foreground">Finish a lesson, then choose Practice writing them.</p>
+        </div>
+        {/* Nothing to write yet: one way forward, and the way back (design system: no dead end). */}
+        <div className="mt-auto grid gap-2 pt-2">
           <Button asChild className={bigButton}>
-            <Link to="/">Home</Link>
+            <Link to="/learn">Start lesson</Link>
+          </Button>
+          <Button asChild variant="secondary" className={bigButton}>
+            <Link to="/">Back to home</Link>
           </Button>
         </div>
       </main>
@@ -187,10 +192,10 @@ export default function Write() {
             {strokes ? `${strokes.length} ${strokes.length === 1 ? 'stroke' : 'strokes'}` : ' '}
           </p>
           <div className="flex gap-1">
-            <Button type="button" variant="ghost" size="sm" disabled={!strokes} onClick={() => setPlay((p) => p + 1)}>
+            <Button type="button" variant="ghost" className="h-11 rounded-full text-base" disabled={!strokes} onClick={() => setPlay((p) => p + 1)}>
               Watch again
             </Button>
-            <Button type="button" variant="ghost" size="sm" disabled={!strokes} onClick={() => setClear((c) => c + 1)}>
+            <Button type="button" variant="ghost" className="h-11 rounded-full text-base" disabled={!strokes} onClick={() => setClear((c) => c + 1)}>
               Clear
             </Button>
           </div>

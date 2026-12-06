@@ -21,7 +21,7 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
   await user.click(screen.getByRole('button', { name: 'Next' }))
   expect(screen.getByRole('heading', { level: 2, name: 'u-verbs' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Next' }))
-  expect(screen.getByRole('heading', { level: 2, name: 'する and 来る' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 2, name: /^する and 来/ })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Practice it' }))
   for (const q of FORMS[0].practice(seeded(3))) {
     expect(screen.getByText(`Type its ${q.formName}`)).toBeInTheDocument()
@@ -29,7 +29,7 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
     await user.click(screen.getByRole('button', { name: 'Next' }))
   }
   expect(await screen.findByRole('heading', { level: 1, name: 'You learned the polite form' })).toBeInTheDocument()
-  expect(screen.getByRole('progressbar', { name: '1 of 16 verb forms learned' })).toBeInTheDocument()
+  expect(screen.getByRole('progressbar', { name: 'Verb forms: 1 of 16' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Learn the polite negative' })).toBeInTheDocument()
   expect(Object.keys(storedItems())).toEqual(['form:masu'])
 })
@@ -48,7 +48,8 @@ test('the te-form card for u-verbs shows each ending by last sound, and 行く',
   const table = screen.getByRole('table', { name: 'u-verb endings' })
   expect(within(table).getAllByRole('row')).toHaveLength(6)
   expect(within(table).getByRole('cell', { name: 'んで' })).toBeInTheDocument()
-  expect(screen.getByText(/行く is the one exception/)).toBeInTheDocument()
+  // 行く carries its reading, so its text is split across ruby pieces.
+  expect(screen.getByText((_, el) => el?.tagName === 'P' && /is the one exception/.test(el.textContent ?? ''))).toBeInTheDocument()
 })
 
 test('with every form learned, it says so', () => {

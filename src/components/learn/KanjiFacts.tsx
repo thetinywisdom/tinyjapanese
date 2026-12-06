@@ -30,7 +30,8 @@ export function Readings({ kanji }: { kanji: CourseKanji }) {
   return (
     <section aria-labelledby={id} className="grid gap-2">
       <div className="flex items-center gap-1.5">
-        <h2 id={id} className="text-base font-bold">
+        {/* A label, not a heading the size of the rows under it (design system, text ladder). */}
+        <h2 id={id} className="text-xs font-semibold text-muted-foreground">
           Readings
         </h2>
         <KunOn />

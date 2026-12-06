@@ -1,3 +1,6 @@
+import { Group, RowCard } from '@/components/GroupedList'
+import { cn } from '@/lib/utils'
+
 const CREDITS = [
   {
     name: 'JMdict',
@@ -52,46 +55,47 @@ const LICENCES = {
   ofl: { name: 'SIL OFL 1.1', href: 'https://openfontlicense.org/' },
 }
 
-const link = 'font-semibold underline underline-offset-4'
+const link = 'underline underline-offset-4'
 
 export default function About() {
   return (
-    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 pb-8 sm:px-6">
-      <h1 className="text-3xl leading-tight font-bold tracking-[-0.02em]">About</h1>
-      <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-        Tiny Japanese is a free app for learning Japanese, from zero to N1, at your own pace. There is no account: your progress stays on
-        this device.
-      </p>
-      <section aria-labelledby="credits" className="grid gap-3">
-        <h2 id="credits" className="text-xl font-bold">
-          Credits
-        </h2>
-        <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-          Tiny Japanese is built on freely licensed Japanese language data. Thank you to everyone who made and maintains it.
+    <main className="mx-auto flex w-full max-w-[480px] flex-col gap-8 px-4 pt-8 pb-12 sm:px-6">
+      <div className="grid gap-2">
+        <h1 className="text-3xl font-bold tracking-[-0.01em]">About</h1>
+        <p className="text-base text-muted-foreground">
+          Tiny Japanese is a free app for learning Japanese, from zero to N1, at your own pace. There is no account: your progress stays on
+          this device.
         </p>
-        <ul className="grid gap-3">
+      </div>
+      <Group label="Credits" labelId="credits">
+        <RowCard>
           {CREDITS.map((c) => {
             const l = LICENCES[c.licence]
             return (
-              <li key={c.name} className="rounded-2xl bg-card px-4 py-3 text-base ring-1 ring-foreground/10">
-                <a href={c.href} className={link}>
-                  {c.name}
-                </a>{' '}
-                <span className="text-muted-foreground">({c.by})</span>
-                <p className="mt-1">
+              <li
+                key={c.name}
+                className="relative grid gap-0.5 px-4 py-3 text-base after:absolute after:start-4 after:end-0 after:bottom-0 after:h-px after:bg-border last:after:hidden"
+              >
+                <span>
+                  <a href={c.href} className={cn(link, 'font-medium')}>
+                    {c.name}
+                  </a>{' '}
+                  <span className="text-muted-foreground">({c.by})</span>
+                </span>
+                <span className="text-muted-foreground">
                   {c.use} ·{' '}
                   <a href={l.href} className={link}>
                     {l.name}
                   </a>
-                </p>
+                </span>
               </li>
             )
           })}
-        </ul>
-        <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
-          The lessons made from these sources are shared under the same licence, CC BY-SA 4.0.
+        </RowCard>
+        <p className="px-1 pt-1 text-xs text-muted-foreground">
+          Thank you to everyone who made and maintains these. The lessons made from them are shared under the same licence, CC BY-SA 4.0.
         </p>
-      </section>
+      </Group>
     </main>
   )
 }

@@ -36,7 +36,7 @@ test('a grammar lesson teaches three patterns, each with examples, then practice
     await user.click(screen.getByRole('button', { name: 'Next' }))
   }
   expect(await screen.findByRole('heading', { level: 1, name: 'You learned 3 grammar patterns' })).toBeInTheDocument()
-  expect(screen.getByRole('progressbar', { name: '3 of 94 N5 grammar patterns learned' })).toBeInTheDocument()
+  expect(screen.getByRole('progressbar', { name: 'N5 grammar: 3 of 94' })).toBeInTheDocument()
   expect(Object.keys(storedItems()).sort()).toEqual(['grammar:n5-deshita', 'grammar:n5-desu', 'grammar:n5-dewa-arimasen'])
 })
 

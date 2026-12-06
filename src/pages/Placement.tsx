@@ -41,21 +41,20 @@ const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** What each area's test says about itself, and how it names its stages. */
 const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) => string; known: (s: Stage) => string }> = {
   kanji: {
-    title: 'A short test',
-    intro: 'A few kana, then a few kanji, to find a good place to start. It takes about two minutes.',
+    title: 'Kana and kanji test',
+    intro: 'A few kana, then a few kanji. About 2 minutes.',
     stageName: (s) => (s === 'kana' ? 'Kana' : `${s} kanji`),
     known: (s) => (s === 'kana' ? 'kana' : `${s} kanji`),
   },
   verbs: {
     title: 'Verb forms test',
-    intro:
-      'One verb at a time: pick the form asked for. The polite and plain forms first, then the rest. It takes about two minutes.',
+    intro: 'Pick the form asked for, one verb at a time. About 2 minutes.',
     stageName: (s) => `${s} verb forms`,
     known: (s) => `${s} verb forms`,
   },
   grammar: {
     title: 'Grammar test',
-    intro: 'A few sentences with a gap: pick what fills it. N5 patterns first, then N4. It takes about three minutes.',
+    intro: 'Pick what fills the gap in each sentence. About 3 minutes.',
     stageName: (s) => `${s} grammar`,
     known: (s) => `${s} patterns`,
   },
@@ -163,13 +162,11 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
   if (!started)
     return (
       <main className={column}>
-        <Card className="animate-rise gap-3 rounded-3xl px-5 py-5">
-          <h1 className="text-2xl font-bold">{info.title}</h1>
-          <p className="text-base">{info.intro}</p>
-          <p className="text-base text-muted-foreground">
-            Tap Not sure for anything you don't know, and Back to change an answer. Nothing here counts against you.
-          </p>
-        </Card>
+        {/* A page, not a card: the title says where you are, one line says what it is (design system, Hierarchy). */}
+        <div className="grid animate-rise gap-2 pt-4">
+          <h1 className="text-3xl font-bold tracking-[-0.01em]">{info.title}</h1>
+          <p className="text-base text-muted-foreground">{info.intro} Nothing here counts against you.</p>
+        </div>
         <div className="mt-auto grid gap-2 pt-2">
           <Button className={bigButton} onClick={() => setStarted(true)}>
             Start the test
@@ -208,7 +205,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
     <main className={column}>
       <h1 className="sr-only">{info.title}</h1>
       <div className="flex items-center gap-2 text-base font-bold">
-        <Button type="button" variant="ghost" size="sm" onClick={back} className="-ml-2 rounded-full font-bold">
+        <Button type="button" variant="ghost" onClick={back} className="-ml-3 h-11 rounded-full px-3 text-base font-bold">
           <ChevronLeft className="size-4" strokeWidth={2.5} aria-hidden="true" />
           Back
         </Button>
@@ -362,8 +359,9 @@ function Result({
               )}
             </ul>
             <p className="text-base text-muted-foreground">
-              These {placed.length} {placed.length === 1 ? one : `${one}s`} count as mastered. They come back in Review now and
-              then, so you catch anything you only half know. Any you missed stay in your lessons.
+              {placed.length === 1
+                ? `This ${one} counts as mastered and comes back in Review now and then.`
+                : `These ${placed.length} ${one}s count as mastered and come back in Review now and then.`}
             </p>
           </>
         ) : (

@@ -35,7 +35,7 @@ test('a kana lesson teaches each kana with its sound and a word, then practices 
     await user.click(screen.getByRole('button', { name: 'Next' }))
   }
   expect(screen.getByText('You learned 5 hiragana')).toBeInTheDocument()
-  expect(screen.getByRole('progressbar', { name: '5 of 208 kana learned' })).toBeInTheDocument()
+  expect(screen.getByRole('progressbar', { name: 'Kana: 5 of 208' })).toBeInTheDocument()
   expect(Object.keys(storedItems()).sort()).toEqual(['kana:あ', 'kana:い', 'kana:う', 'kana:え', 'kana:お'])
 })
 

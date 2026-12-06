@@ -20,7 +20,7 @@ const firstN4 = (n4 as { kanji: { char: string; meaning: string }[] }).kanji[0]
 test('starting at N4, Home offers N4 and measures N4', async () => {
   save('N4', [])
   renderWithProgress(<Home />)
-  expect(await screen.findByText('0 of 166 N4 kanji learned')).toBeInTheDocument()
+  expect(await screen.findByRole('progressbar', { name: 'N4 kanji: 0 of 166' })).toBeInTheDocument()
   expect(screen.getByText(firstN4.char)).toBeInTheDocument()
 })
 

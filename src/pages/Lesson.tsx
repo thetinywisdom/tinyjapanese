@@ -20,7 +20,7 @@ import { allLearnedText, describeItems, itemText } from '@/learn/describe'
 import { lessonQuestions, nextLesson, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
-import { learnAll } from '@/learn/schedule'
+import { fillLevel, learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
@@ -127,16 +127,10 @@ function LessonPage({ seed }: { seed?: number }) {
           <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
             Time to practice
           </h1>
-          <ItemRow
-            items={items}
-            entrance="rise"
-            delay={60}
-            className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent [&>li]:px-1"
-          />
+          <ItemRow items={items} entrance="rise" delay={60} className="w-full" />
           {/* After the tiles, so the screen builds top to bottom. */}
           <p className="max-w-[34ch] animate-rise text-base text-muted-foreground [animation-delay:300ms]">
-            {items[0].kind === 'kana' ? 'Type each sound and pick each kana.' : 'Type each reading and pick each meaning.'} If you miss one,
-            it comes back later in this practice.
+            {items[0].kind === 'kana' ? 'Type each sound and pick each kana.' : 'Type each reading and pick each meaning.'}
           </p>
         </Card>
         {/* Back goes to the last card, for one more look before practicing. */}
@@ -198,10 +192,9 @@ function LessonPage({ seed }: { seed?: number }) {
         <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold text-balance outline-none">
           You learned {describeItems(items)}
         </h1>
-        <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent [&>li]:px-1" />
-        <p className="text-xs text-muted-foreground">They'll come back for review when they're due.</p>
+        <ItemRow items={items} levelOf={(i) => fillLevel(progress.items[i.id])} entrance="pop" className="my-1 w-full" />
         {written.length > 0 && (
-          <Button asChild variant="outline" size="sm" className="mt-2 rounded-full">
+          <Button asChild variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground">
             <Link to={`/write?c=${encodeURIComponent(written.join(''))}`}>
               <PencilLine aria-hidden="true" />
               Practice writing them
@@ -211,13 +204,13 @@ function LessonPage({ seed }: { seed?: number }) {
       </Card>
       <Card className="rounded-3xl px-5 py-5">
         {kana ? (
-          <ProgressMeter done={kanaLearned} from={kanaLearned - items.length} total={kanaTotal} text="kana learned" />
+          <ProgressMeter done={kanaLearned} from={kanaLearned - items.length} total={kanaTotal} text="Kana" />
         ) : (
           <ProgressMeter
             done={kanjiLearned}
             from={kanjiLearned - items.filter((i) => i.kind === 'kanji').length}
             total={kanjiTotal}
-            text={`${level} kanji learned`}
+            text={`${level} kanji`}
           />
         )}
       </Card>
@@ -235,7 +228,7 @@ function LessonPage({ seed }: { seed?: number }) {
           </Button>
         )}
         <Button asChild variant="secondary" className={bigButton}>
-          <Link to="/">Done for today</Link>
+          <Link to="/">Done</Link>
         </Button>
       </div>
     </main>

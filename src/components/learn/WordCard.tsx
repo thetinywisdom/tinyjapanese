@@ -11,7 +11,7 @@ export function WordCard({ word }: { word: Word }) {
       <p lang="ja" className="text-center font-jp text-[56px] leading-tight">
         {word.furigana ? <Pieces text={word.furigana} /> : word.word}
       </p>
-      <p className="text-center text-xl font-bold">{word.meaning}</p>
+      <p className="text-center text-2xl font-bold">{word.meaning}</p>
       <Separator />
       <ul aria-label="Kanji in this word" className="flex flex-wrap gap-2">
         {kanji.map((k) => (

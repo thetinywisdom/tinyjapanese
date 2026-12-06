@@ -84,7 +84,7 @@ export function MeaningQuestionView({
               lang="ja"
               className={cn(
                 'my-2 font-jp leading-none',
-                [...q.prompt].length > 5 ? 'text-[36px] leading-tight' : [...q.prompt].length > 2 ? 'text-[56px]' : 'text-[96px]',
+                [...q.prompt].length > 5 ? 'text-[40px] leading-tight' : [...q.prompt].length > 2 ? 'text-[56px]' : 'text-[96px]',
               )}
             >
               {q.furigana ? <Pieces text={q.furigana} /> : q.prompt}
@@ -108,7 +108,7 @@ export function MeaningQuestionView({
                 lang={kana || blank ? 'ja' : undefined}
                 className={cn(
                   'h-auto min-h-12 w-full justify-start rounded-2xl bg-card px-4 py-2 text-left text-base font-semibold whitespace-normal',
-                  kana && 'relative h-20 justify-center font-jp text-[36px] font-normal',
+                  kana && 'relative h-20 justify-center font-jp text-[40px] font-normal',
                   blank && 'relative min-h-14 justify-center text-center font-jp text-xl font-normal',
                   chosen && 'border-2 border-mastered-edge disabled:opacity-100',
                 )}

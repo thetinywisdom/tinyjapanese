@@ -112,12 +112,11 @@ export default function Verbs({ seed }: { seed?: number }) {
           You learned the {form.name}
         </h1>
         <div className="my-1 animate-pop">
-          <ItemTile text={form.ending} level={1} className="h-14 min-w-14 px-3 text-2xl" />
+          <ItemTile text={form.ending} level={1} className="h-11 min-w-11 px-3 text-xl" />
         </div>
-        <p className="text-xs text-muted-foreground">It'll come back for review when it's due.</p>
       </Card>
       <Card className="rounded-3xl px-5 py-5">
-        <ProgressMeter done={learned} from={learned - 1} total={FORMS.length} text="verb forms learned" />
+        <ProgressMeter done={learned} from={learned - 1} total={FORMS.length} text="Verb forms" />
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
         {upcoming && (
@@ -133,7 +132,7 @@ export default function Verbs({ seed }: { seed?: number }) {
           </Button>
         )}
         <Button asChild variant="secondary" className={bigButton}>
-          <Link to="/">Done for today</Link>
+          <Link to="/">Done</Link>
         </Button>
       </div>
     </main>

@@ -74,7 +74,7 @@ export function ReadingQuestionView({
               : 'Type the reading of the highlighted part'}
         </label>
         {verb ? (
-          <Ruby text={verb.furigana} className="text-[44px] leading-[1.9] tracking-[0.02em]" />
+          <Ruby text={verb.furigana} className="text-[40px] leading-[1.9] tracking-[0.02em]" />
         ) : kana ? (
           <p lang="ja" className="font-jp text-[72px] leading-[1.6]">
             {q.kana}
@@ -84,7 +84,7 @@ export function ReadingQuestionView({
             word={word}
             highlight={highlight}
             furigana={q.type === 'reading' ? q.furigana : undefined}
-            className="text-[44px] leading-[1.9] tracking-[0.02em]"
+            className="text-[40px] leading-[1.9] tracking-[0.02em]"
           />
         )}
         {/* Most screen readers don't say what is marked, so the field says it. */}
