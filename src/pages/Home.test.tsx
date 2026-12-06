@@ -2,7 +2,6 @@ import { screen, within } from '@testing-library/react'
 import course from '@/content/course'
 import { DAY, learnItem } from '@/learn/schedule'
 import { kanjiId, wordId } from '@/learn/questions'
-import userEvent from '@testing-library/user-event'
 import kanaCourse from '@/content/kana-course'
 import { emptyProgress, STORAGE_KEY } from '@/lib/progress/store'
 import type { ItemProgress, StartLevel } from '@/lib/progress/types'
@@ -34,12 +33,10 @@ test('once every kana is learned, lessons move on to kanji', () => {
   expect(within(screen.getByRole('region', { name: 'Learn new' })).getByRole('progressbar', { name: 'N5 kanji: 0 of 79' })).toBeInTheDocument()
 })
 
-test('a kanji learner who skipped kana can still go back to it', async () => {
-  const user = userEvent.setup()
+test('Home never offers "Learn kana first": a learner who started past kana chose to (Settings can still change that)', () => {
   startAt('N5')
   renderWithProgress(<Home />)
-  await user.click(screen.getByRole('button', { name: 'Learn kana first' }))
-  expect(screen.getByRole('list', { name: 'Your next 5 hiragana' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Learn kana first' })).not.toBeInTheDocument()
 })
 
 test('a new learner sees the next 5 kanji and nothing to review', () => {

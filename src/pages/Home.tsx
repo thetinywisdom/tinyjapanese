@@ -13,7 +13,6 @@ import { counts, currentLevel } from '@/learn/counts'
 import { allLearnedText, describeItems } from '@/learn/describe'
 import { courseItem, nextLesson, type LessonItem } from '@/learn/lesson'
 import { fillLevel, pickRound } from '@/learn/schedule'
-import type { StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
@@ -61,13 +60,12 @@ function TestLink({ to }: { to: string }) {
 const REVIEW_TILES = 6
 
 function HomePage() {
-  const { progress, update } = useProgress()
+  const { progress } = useProgress()
   const [stagger] = useState(() => !staggered)
   useEffect(() => {
     staggered = true
   }, [])
   const order = (n: number) => (stagger ? n : undefined)
-  const setStart = (startLevel: StartLevel) => update((p) => ({ ...p, settings: { ...p.settings, startLevel } }))
   const start = progress.settings.startLevel
   const [now] = useState(() => Date.now())
   const upcoming = nextLesson(course, progress)
@@ -195,11 +193,6 @@ function HomePage() {
           </HomeGroup>
         )}
       </div>
-      {start !== 'kana' && kanaLearned < kanaTotal && (
-        <Button variant="ghost" className="mx-auto h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setStart('kana')}>
-          Learn kana first
-        </Button>
-      )}
     </main>
   )
 }
