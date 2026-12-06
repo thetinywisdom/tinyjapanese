@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { SessionHeader } from '@/components/learn/SessionHeader'
 import { getStrokes, STROKE_VIEWBOX } from '@/content/strokes'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
@@ -153,19 +154,21 @@ export default function Write() {
   const last = index === chars.length - 1
   return (
     <main className={column}>
-      <div className="flex items-center justify-between text-[15px] font-extrabold">
-        <h1 ref={heading} tabIndex={-1} className="outline-none">
-          Write{' '}
-          <span lang="ja" className="font-jp">
-            {char}
-          </span>
-        </h1>
-        {chars.length > 1 && (
-          <span className="text-sm font-semibold text-muted-foreground">
-            {index + 1} of {chars.length}
-          </span>
-        )}
-      </div>
+      <SessionHeader
+        heading
+        headingRef={heading}
+        title={
+          <>
+            Write{' '}
+            <span lang="ja" className="font-jp">
+              {char}
+            </span>
+          </>
+        }
+        pos={index}
+        total={chars.length}
+        label="Writing progress"
+      />
       <Card className="gap-3 rounded-3xl p-3">
         <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-background">
           {/* A faint cross, as on writing paper, to help place the strokes. */}

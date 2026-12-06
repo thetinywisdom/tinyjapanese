@@ -94,6 +94,8 @@
     }
     html {
         @apply font-sans antialiased;
+        /* The header stays at the top, so a focused or linked-to element never lands under it. */
+        scroll-padding-top: 4.5rem;
         color-scheme: light;
     }
     html.dark {
@@ -119,6 +121,13 @@
 
 @utility font-jp {
     font-family: var(--font-jp);
+}
+
+/* A change of theme: the old page fades into the new one. */
+html.tj-theme-fade::view-transition-old(root),
+html.tj-theme-fade::view-transition-new(root) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Entrances. Movement only for people who haven't asked for less motion; for them a plain fade (below). */
@@ -199,6 +208,78 @@
 @keyframes tj-bar {
     from { transform: var(--bar-from); }
 }
+/* A new page arriving: a short fade and a 4px rise, quick enough never to hold up a tap. */
+@utility animate-page {
+    --rise: 4px;
+    animation: tj-rise 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* A run of right answers: the pill springs in, its flame wiggles once, sparks fly on every fifth. */
+@keyframes tj-streak {
+    from { opacity: 0; scale: 0.8; translate: 0 4px; }
+}
+@keyframes tj-flame {
+    30% { rotate: -14deg; scale: 1.15; }
+    60% { rotate: 10deg; }
+    to { rotate: 0deg; scale: 1; }
+}
+@keyframes tj-spark {
+    0% { opacity: 1; translate: 0 0; scale: 1; }
+    to { opacity: 0; translate: var(--sx) var(--sy); scale: 0.4; }
+}
+@keyframes tj-roll-in {
+    from { translate: 0 100%; opacity: 0; }
+}
+@keyframes tj-roll-out {
+    to { translate: 0 -100%; opacity: 0; }
+}
+@keyframes tj-flame-grow {
+    0% { scale: 2; opacity: 0; }
+    50% { scale: 0.9; opacity: 1; }
+    to { scale: 1; }
+}
+@keyframes tj-wave {
+    0% { opacity: 0; translate: 0 8px; }
+    55% { opacity: 1; translate: 0 -4px; }
+    to { translate: 0 0; }
+}
+@keyframes tj-slide-in {
+    from { opacity: 0; translate: -18px 0; }
+}
+@keyframes tj-sticker {
+    0% { opacity: 0; scale: 1.4; rotate: -16deg; }
+    60% { opacity: 1; scale: 0.94; rotate: -2deg; }
+    to { scale: 1; rotate: -4deg; }
+}
+@keyframes tj-combo {
+    0% { opacity: 0; scale: 1.7; }
+    55% { opacity: 1; scale: 0.92; }
+    to { scale: 1; }
+}
+/* The end of a lesson (Celebration.tsx). Falling things are three layers: an even fall (with any wind), a pendulum sway, and a turn. */
+@keyframes tj-fx-drop {
+    0% { opacity: 0; translate: 0 0; }
+    5% { opacity: 1; }
+    80% { opacity: 1; }
+    to { opacity: 0; translate: var(--wind, 0px) var(--fall); }
+}
+@keyframes tj-fx-sway {
+    from { translate: calc(var(--sway) * -1) 0; rotate: calc(var(--tilt) * -1); }
+    to { translate: var(--sway) 0; rotate: var(--tilt); }
+}
+@keyframes tj-fx-tumble {
+    from { rotate: var(--axis) 0deg; }
+    to { rotate: var(--axis) 360deg; }
+}
+@keyframes tj-fx-hop {
+    0%, 35% { translate: 0 0; }
+    52% { translate: 0 -14px; }
+    68% { translate: 0 0; }
+    78% { translate: 0 -4px; }
+    to { translate: 0 0; }
+}
+@utility animate-streak {
+    animation: tj-streak 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
 /* A panel or a line arriving: rises 8px. */
 @utility animate-rise {
     animation: tj-rise 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
@@ -274,6 +355,14 @@
     animation: tj-bar 400ms cubic-bezier(0.23, 1, 0.32, 1) 420ms both;
 }
 
+/* The tile hop: the learned tiles pop in as usual, then jump once in a wave. */
+[data-slot='card']:has([data-celebrate='hop']) .animate-pop {
+    animation-name: tj-pop, tj-fx-hop;
+    animation-duration: 300ms, 1100ms;
+    animation-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1), cubic-bezier(0.23, 1, 0.32, 1);
+    animation-fill-mode: both;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -284,6 +373,7 @@
         scroll-behavior: auto !important;
     }
     /* Asked for less motion: entrances become a short fade, with no movement. */
+    .animate-page,
     .animate-rise,
     .animate-rise-sm,
     .animate-pop,
@@ -338,6 +428,15 @@
     .animate-ring {
         animation: none !important;
         opacity: 0;
+    }
+    /* The streak pill and the lesson cheer fade in; sparks and rings are [data-fx], below. */
+    .animate-streak {
+        animation-name: tj-fade !important;
+        animation-duration: 200ms !important;
+    }
+    /* Celebrations keep only the cheer; falling and flying pieces don't show. */
+    [data-fx] {
+        display: none;
     }
     /* The bar just shows its new value. */
     .animate-bar {

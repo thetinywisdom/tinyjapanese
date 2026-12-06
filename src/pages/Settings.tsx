@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type ChangeEvent } from 'react'
+import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react'
 import { Link } from 'react-router'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import {
@@ -31,11 +32,18 @@ const STARTS: { value: StartLevel; label: string; hint: string }[] = [
   { value: 'N3', label: 'N3 kanji', hint: 'Skips N5 and N4' },
 ]
 
-const THEMES: { value: ThemeChoice; label: string }[] = [
-  { value: 'dark', label: 'Dark' },
-  { value: 'light', label: 'Light' },
-  { value: 'system', label: 'Match device' },
+const THEMES: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
+  { value: 'dark', label: 'Dark', icon: Moon },
+  { value: 'light', label: 'Light', icon: Sun },
+  { value: 'system', label: 'Match device', icon: Monitor },
 ]
+
+/** A choice as a whole tile to tap; the picked one takes a teal edge and a faint teal wash. */
+const option = cn(
+  'group/option flex cursor-pointer rounded-2xl border border-border bg-card px-4 py-3 leading-snug',
+  'transition-[border-color,background-color,scale] duration-150 ease-out hover:bg-secondary/50 active:scale-[0.98]',
+  'has-data-checked:border-primary has-data-checked:bg-primary/[0.06] has-focus-visible:ring-[3px] has-focus-visible:ring-ring',
+)
 
 const REASONS: Record<Extract<ImportResult, { ok: false }>['reason'], string> = {
   'not-json': "This file isn't a Tiny Japanese backup.",
@@ -109,13 +117,17 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             aria-label="Theme"
             value={progress.settings.theme}
             onValueChange={(v) => update((p) => ({ ...p, settings: { ...p.settings, theme: v as ThemeChoice } }))}
-            className="flex flex-wrap gap-x-6 gap-y-3"
+            className="grid grid-cols-3 gap-2"
           >
             {THEMES.map((t) => (
-              <div key={t.value} className="flex items-center gap-2">
-                <RadioGroupItem id={`theme-${t.value}`} value={t.value} />
-                <Label htmlFor={`theme-${t.value}`}>{t.label}</Label>
-              </div>
+              <Label key={t.value} htmlFor={`theme-${t.value}`} className={cn(option, 'flex-col items-center gap-2 py-3.5 text-center')}>
+                <t.icon
+                  className="size-5 text-muted-foreground transition-colors group-has-data-checked/option:text-primary"
+                  aria-hidden="true"
+                />
+                {t.label}
+                <RadioGroupItem id={`theme-${t.value}`} value={t.value} className="sr-only" />
+              </Label>
             ))}
           </RadioGroup>
         </CardContent>
@@ -131,16 +143,16 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             aria-label="Where lessons start"
             value={progress.settings.startLevel ?? (Object.keys(progress.items).length ? 'N5' : '')}
             onValueChange={(v) => update((p) => ({ ...p, settings: { ...p.settings, startLevel: v as StartLevel } }))}
-            className="grid gap-3"
+            className="grid gap-2"
           >
             {STARTS.map((s) => (
-              <div key={s.value} className="flex items-start gap-2">
+              <Label key={s.value} htmlFor={`start-${s.value}`} className={cn(option, 'items-start gap-3')}>
                 <RadioGroupItem id={`start-${s.value}`} value={s.value} className="mt-0.5" />
-                <Label htmlFor={`start-${s.value}`} className="flex flex-col items-start gap-0.5">
+                <span className="flex flex-col items-start gap-0.5">
                   {s.label}
                   <span className="text-sm font-normal text-muted-foreground">{s.hint}</span>
-                </Label>
-              </div>
+                </span>
+              </Label>
             ))}
           </RadioGroup>
           <p className="text-sm text-muted-foreground">

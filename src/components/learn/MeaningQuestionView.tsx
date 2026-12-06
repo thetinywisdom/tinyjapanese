@@ -6,6 +6,7 @@ import type { KanaPickQuestion, MeaningQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import type { Phase } from './practice-state'
 import { CheckBadge, STREAK_FROM } from './RightMark'
+import { StreakBadge } from './StreakBadge'
 import { Pieces } from './Ruby'
 
 export function MeaningQuestionView({
@@ -33,7 +34,8 @@ export function MeaningQuestionView({
   const text = (f: GrammarBlankQuestion['before']) => f.map(([t]) => t).join('')
 
   return (
-    <div className="flex flex-1 flex-col gap-3">
+    // Each new question arrives with the house's smallest entrance: seen many times a lesson, so 150ms and 4px.
+    <div className="flex flex-1 animate-rise-sm flex-col gap-3">
       <Card ref={card} tabIndex={-1} className="items-center gap-2 rounded-3xl px-5 py-5 text-center outline-none">
         {q.type === 'grammar-blank' ? (
           <>
@@ -122,8 +124,10 @@ export function MeaningQuestionView({
       <p role="status" className="sr-only">
         {right ? `Right${phase.streak >= STREAK_FROM ? `, ${phase.streak} in a row` : ''}` : ''}
       </p>
+      {right && phase.streak >= STREAK_FROM && <StreakBadge streak={phase.streak} className="self-center" />}
       {right && (
-        <div className="mt-auto pt-2">
+        // Next arrives with the check, so the way on is tied to the right answer.
+        <div className="mt-auto animate-rise-sm pt-2">
           <Button ref={next} type="button" onClick={onNext} className="h-12 w-full rounded-full text-[15px] font-bold">
             Next
           </Button>

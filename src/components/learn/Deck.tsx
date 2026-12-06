@@ -24,7 +24,18 @@ interface Out {
  * `render` gets `fresh`: true only while a card is on top for the first time, so a card unlocks
  * once, not again when you come back to it, nor on the copy that is tossed away.
  */
-export function Deck({ index, total, render }: { index: number; total: number; render: (i: number, fresh: boolean) => ReactNode }) {
+export function Deck({
+  index,
+  total,
+  render,
+  corner,
+}: {
+  index: number
+  total: number
+  render: (i: number, fresh: boolean) => ReactNode
+  /** Sits in the top card's top-right corner and travels with it; the copies tossed away don't carry it. */
+  corner?: ReactNode
+}) {
   const [shown, setShown] = useState(index)
   const [dir, setDir] = useState<Dir>('next')
   const [furthest, setFurthest] = useState(index)
@@ -67,7 +78,10 @@ export function Deck({ index, total, render }: { index: number; total: number; r
       data-leaving={o.dir}
       aria-hidden="true"
       inert
-      className={cn('pointer-events-none absolute inset-x-0 top-0 origin-bottom', o.dir === 'next' ? 'animate-deck-out' : 'animate-deck-sink')}
+      className={cn(
+        'pointer-events-none absolute inset-x-0 top-0 origin-bottom',
+        o.dir === 'next' ? 'animate-deck-out' : 'animate-deck-sink',
+      )}
     >
       {render(o.card, false)}
     </div>
@@ -88,8 +102,13 @@ export function Deck({ index, total, render }: { index: number; total: number; r
       ))}
       {/* A card sinking back into the deck goes under the one coming back; a tossed card goes over the next. */}
       {out.list.filter((o) => o.dir === 'back').map(leaving)}
-      <div key={index} data-top className={cn('relative origin-bottom', moving && (dir === 'next' ? 'animate-deck-in' : 'animate-deck-return'))}>
+      <div
+        key={index}
+        data-top
+        className={cn('relative origin-bottom', moving && (dir === 'next' ? 'animate-deck-in' : 'animate-deck-return'))}
+      >
         {render(index, fresh)}
+        {corner && <div className="absolute top-2 right-2">{corner}</div>}
       </div>
       {out.list.filter((o) => o.dir === 'next').map(leaving)}
     </div>

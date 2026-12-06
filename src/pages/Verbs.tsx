@@ -8,7 +8,8 @@ import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { VerbFormCard, type VerbCardKind } from '@/components/learn/VerbFormCard'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
+import { Celebration, celebrationFor } from '@/components/learn/Celebration'
+import { SessionHeader } from '@/components/learn/SessionHeader'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
 import { FORMS, formId, formsLearned, nextForm, type VerbForm } from '@/learn/verbs'
@@ -58,13 +59,7 @@ export default function Verbs({ seed }: { seed?: number }) {
     const last = step.index === cards.length - 1
     return (
       <main className={wide}>
-        <div className="flex items-center justify-between">
-          <h1 className="text-[15px] font-extrabold">Learn the {form.name}</h1>
-          <span className="text-sm font-semibold text-muted-foreground">
-            {step.index + 1} of {cards.length}
-          </span>
-        </div>
-        <Progress value={((step.index + 1) / cards.length) * 100} aria-label="Lesson progress" className="h-1" />
+        <SessionHeader heading title={<>Learn the {form.name}</>} pos={step.index} total={cards.length} label="Lesson progress" />
         <p role="status" className="sr-only">
           Card {step.index + 1} of {cards.length}: {CARD_NAMES[cards[step.index]]}
         </p>
@@ -110,7 +105,9 @@ export default function Verbs({ seed }: { seed?: number }) {
   const upcoming = nextForm(progress)
   return (
     <main className={`${wide} justify-center`}>
-      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+      {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
+      <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
+        <Celebration kind={celebrationFor(base + round)} seed={base + round} />
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned the {form.name}
         </h1>

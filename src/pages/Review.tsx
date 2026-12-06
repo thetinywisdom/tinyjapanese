@@ -1,3 +1,4 @@
+import { Leaf } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { entranceDelay } from '@/components/learn/ItemRow'
@@ -55,15 +56,24 @@ function ReviewPage({ seed }: { seed?: number }) {
     return (
       <main className={column}>
         <h1 className="sr-only">Review</h1>
-        <Card className="rounded-3xl px-5 py-5 text-center">
-          <p className="text-base">
+        <Card className="animate-rise items-center gap-3 rounded-3xl px-5 py-7 text-center">
+          <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
+            <Leaf className="size-7" strokeWidth={2} />
+          </span>
+          <p className="text-lg font-extrabold">You're all caught up</p>
+          <p className="max-w-[32ch] text-[15px] text-muted-foreground">
             Nothing to review right now. Come back later, or{' '}
-            <Link to="/learn" className="font-bold underline underline-offset-4">
+            <Link to="/learn" className="font-bold text-foreground underline underline-offset-4">
               learn something new
             </Link>
             .
           </p>
         </Card>
+        <div className="mt-auto pt-2 sm:mt-0">
+          <Button asChild variant="secondary" className={bigButton}>
+            <Link to="/">Back to home</Link>
+          </Button>
+        </div>
       </main>
     )
   }
@@ -75,6 +85,7 @@ function ReviewPage({ seed }: { seed?: number }) {
         <Practice
           key={count}
           questions={round.questions}
+          leaveNote="Everything you've answered so far is already saved."
           onItemDone={(id, firstTry) =>
             update((p) => (p.items[id] ? { ...p, items: { ...p.items, [id]: reviewItem(p.items[id], firstTry, Date.now()) } } : p))
           }

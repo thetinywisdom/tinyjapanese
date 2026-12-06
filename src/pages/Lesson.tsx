@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
 import { Deck } from '@/components/learn/Deck'
+import { ReportMistake } from '@/components/learn/ReportMistake'
 import { ItemRow } from '@/components/learn/ItemRow'
 import { KanaCard } from '@/components/learn/KanaCard'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
@@ -11,7 +12,8 @@ import { WordCard } from '@/components/learn/WordCard'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
+import { Celebration, celebrationFor } from '@/components/learn/Celebration'
+import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
 import { allLearnedText, describeItems, itemText } from '@/learn/describe'
@@ -20,7 +22,6 @@ import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
-import { reportUrl } from '@/lib/report'
 import { cn } from '@/lib/utils'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice'; questions: Question[] } | { kind: 'done' }
@@ -76,13 +77,7 @@ function LessonPage({ seed }: { seed?: number }) {
     const last = step.index === items.length - 1
     return (
       <main className={wide}>
-        <div className="flex items-center justify-between">
-          <h1 className="text-[15px] font-extrabold">Learn</h1>
-          <span className="text-sm font-semibold text-muted-foreground">
-            {step.index + 1} of {items.length}
-          </span>
-        </div>
-        <Progress value={((step.index + 1) / items.length) * 100} aria-label="Lesson progress" className="h-1" />
+        <SessionHeader heading title="Learn" pos={step.index} total={items.length} label="Lesson progress" />
         {/* Next keeps focus on the button, so the new card is announced here. */}
         <p role="status" className="sr-only">
           Card {step.index + 1} of {items.length}: {cardName(items[step.index])}
@@ -90,6 +85,7 @@ function LessonPage({ seed }: { seed?: number }) {
         <Deck
           index={step.index}
           total={items.length}
+          corner={<ReportMistake text={itemText(items[step.index])} id={items[step.index].id} />}
           render={(i, fresh) => {
             const it = items[i]
             return it.kind === 'kanji' ? (
@@ -101,17 +97,6 @@ function LessonPage({ seed }: { seed?: number }) {
             ) : null
           }}
         />
-        <p className="-mt-1 text-center">
-          <a
-            href={reportUrl(itemText(items[step.index]), items[step.index].id)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center px-2 text-[13px] font-semibold text-muted-foreground underline-offset-4 hover:underline"
-          >
-            Report a mistake on this card
-            <span className="sr-only"> (opens GitHub in a new tab)</span>
-          </a>
-        </p>
         <div className="mt-auto flex gap-2.5 pt-2">
           <Button
             variant="secondary"
@@ -136,21 +121,36 @@ function LessonPage({ seed }: { seed?: number }) {
 
   if (step.kind === 'ready') {
     return (
-      <main className={`${wide} justify-center`}>
+      <main className={wide}>
+        <SessionHeader title="Learn" value={100} label="Lesson progress" />
         <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
           <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
             Time to practise
           </h1>
-          <ItemRow items={items} entrance="rise" delay={60} className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+          <ItemRow
+            items={items}
+            entrance="rise"
+            delay={60}
+            className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent [&>li]:px-1"
+          />
           {/* After the tiles, so the screen builds top to bottom. */}
           <p className="max-w-[34ch] animate-rise text-sm text-muted-foreground [animation-delay:300ms]">
             {items[0].kind === 'kana' ? 'Type each sound and pick each kana.' : 'Type each reading and pick each meaning.'} If you miss one,
             it comes back later in this practice.
           </p>
         </Card>
-        <div className="mt-auto pt-2">
+        {/* Back goes to the last card, for one more look before practising. */}
+        <div className="mt-auto flex gap-2.5 pt-2">
           <Button
-            className={bigButton}
+            variant="secondary"
+            aria-label="Back to the cards"
+            className="size-12 shrink-0 rounded-full"
+            onClick={() => setStep({ kind: 'teach', index: items.length - 1 })}
+          >
+            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
+          </Button>
+          <Button
+            className={cn(bigButton, 'flex-1')}
             onClick={() => setStep({ kind: 'practice', questions: lessonQuestions(items, course, seeded(base + round)) })}
           >
             Start practice
@@ -192,11 +192,13 @@ function LessonPage({ seed }: { seed?: number }) {
   const written = items.flatMap((i) => (i.kind === 'kanji' ? [i.kanji.char] : i.kind === 'kana' ? [i.kana.char] : []))
   return (
     <main className={`${wide} justify-center`}>
-      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+      {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
+      <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
+        <Celebration kind={celebrationFor(base + round)} seed={base + round} />
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned {describeItems(items)}
         </h1>
-        <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+        <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent [&>li]:px-1" />
         <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
         {written.length > 0 && (
           <Button asChild variant="outline" size="sm" className="mt-2 rounded-full">
