@@ -1,6 +1,8 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import course from '@/content/course'
+import { loadGrammar } from '@/content/grammar'
+import { grammarId } from '@/learn/grammar'
 import kanaCourse from '@/content/kana-course'
 import { kanjiId } from '@/learn/questions'
 import { learnItem } from '@/learn/schedule'
@@ -47,4 +49,12 @@ test('with nothing learned there is nothing to practice, and a lesson to start',
   renderWithProgress(<PracticePage />, '/practice')
   expect(screen.getByText('Nothing to practice yet')).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('href', '/learn')
+})
+
+test('every picked area gets a turn, even when one has far more tiles', async () => {
+  const grammar = await loadGrammar()
+  const p = seedProgress([...kanji(40), learnItem('form:masu', Date.now()), learnItem(grammarId(grammar[0].id), Date.now())])
+  const round = makePracticeRound(p, { areas: ['N5', 'verbs', 'grammar'], asks: [] }, 1)!
+  expect(new Set(round.items.map((i) => i.kind))).toEqual(new Set(['kanji', 'form', 'grammar']))
+  expect(round.items).toHaveLength(PRACTICE_ROUND)
 })

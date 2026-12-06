@@ -40,19 +40,37 @@ interface Round {
 
 /** The learned tiles of a choice least likely to be remembered now, asked like Review. Answers count as review. */
 export function makePracticeRound(progress: Progress, choice: PracticeChoice, seed: number, now = Date.now()): Round | null {
-  const ids = sections(progress)
-    .filter((s) => (choice.section ? s.id === choice.section : !choice.areas.length || choice.areas.includes(s.area)))
-    .flatMap((s) => s.tiles.flatMap((t) => (t.item ? [t.item.id] : [])))
-  const known = [...new Set(ids)].map((id) => progress.items[id]).filter((p): p is ItemProgress => !!p && !!courseItem(course, p.id))
+  // One queue per area, least remembered first; the round takes from each in turn, so every picked area shows up.
+  const queues = new Map<string, ItemProgress[]>()
+  const seen = new Set<string>()
+  for (const s of sections(progress).filter((s) => (choice.section ? s.id === choice.section : !choice.areas.length || choice.areas.includes(s.area)))) {
+    for (const t of s.tiles) {
+      const p = t.item && progress.items[t.item.id]
+      if (!p || seen.has(p.id) || !courseItem(course, p.id)) continue
+      seen.add(p.id)
+      queues.set(s.area, [...(queues.get(s.area) ?? []), p])
+    }
+  }
+  for (const q of queues.values()) q.sort((a, b) => recall(a, now) - recall(b, now))
   const allowed = choice.asks.length ? choice.asks.flatMap((a) => ASKED[a]) : null
   const rng = seeded(seed)
   const learned = (id: string) => id in progress.items
   const picked: { item: LessonItem; before: ItemProgress; questions: Question[] }[] = []
-  for (const before of known.sort((a, b) => recall(a, now) - recall(b, now))) {
-    if (picked.length === PRACTICE_ROUND) break
-    const item = courseItem(course, before.id)!
-    const qs = reviewQuestions(item, before, course, rng, learned).filter((q) => !allowed || allowed.includes(q.type))
-    if (qs.length) picked.push({ item, before, questions: qs })
+  const lines = [...queues.values()]
+  while (picked.length < PRACTICE_ROUND && lines.some((q) => q.length)) {
+    for (const q of lines) {
+      if (picked.length === PRACTICE_ROUND) break
+      // Skip what this choice can't ask (e.g. a verb form when only Reading is picked).
+      while (q.length) {
+        const before = q.shift()!
+        const item = courseItem(course, before.id)!
+        const qs = reviewQuestions(item, before, course, rng, learned).filter((x) => !allowed || allowed.includes(x.type))
+        if (qs.length) {
+          picked.push({ item, before, questions: qs })
+          break
+        }
+      }
+    }
   }
   if (!picked.length) return null
   return { items: picked.map((p) => p.item), before: picked.map((p) => p.before), questions: picked.flatMap((p) => p.questions) }
