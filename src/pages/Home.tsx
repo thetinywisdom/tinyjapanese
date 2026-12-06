@@ -235,11 +235,6 @@ function HomePage() {
           </HomeGroup>
         )}
       </div>
-      {start !== 'kana' && kanaLearned < kanaTotal && (
-        <Button variant="ghost" className="mx-auto h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setStart('kana')}>
-          Learn kana first
-        </Button>
-      )}
     </main>
   )
 }
