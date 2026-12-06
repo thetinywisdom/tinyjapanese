@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
@@ -56,25 +56,31 @@ export function AppRoutes() {
   // A new key per page clears a load error once the learner goes somewhere else.
   const { pathname } = useLocation()
   useFocusOnNavigate(pathname)
+  // Every page after the first arrives with a short fade and rise; the first load shows at once.
+  const [arrived] = useState(pathname)
+  const [moved, setMoved] = useState(false)
+  if (!moved && pathname !== arrived) setMoved(true)
   return (
     <RouteErrorBoundary key={pathname}>
-      <Suspense fallback={null}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/design" element={<DesignPreview />} />
-          <Route path="/settings" element={<Settings />} />
-          <Route path="/learn" element={<Lesson />} />
-          <Route path="/review" element={<Review />} />
-          <Route path="/diary" element={<ComingSoon title="Diary" />} />
-          <Route path="/progress" element={<ProgressPage />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/placement" element={<Placement />} />
-          <Route path="/write" element={<Write />} />
-          <Route path="/verbs" element={<Verbs />} />
-          <Route path="/grammar" element={<Grammar />} />
-          <Route path="*" element={<ComingSoon title="Page not found" />} />
-        </Routes>
-      </Suspense>
+      <div className={moved ? 'contents [&>main]:animate-page' : 'contents'}>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/design" element={<DesignPreview />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/learn" element={<Lesson />} />
+            <Route path="/review" element={<Review />} />
+            <Route path="/diary" element={<ComingSoon title="Diary" />} />
+            <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/placement" element={<Placement />} />
+            <Route path="/write" element={<Write />} />
+            <Route path="/verbs" element={<Verbs />} />
+            <Route path="/grammar" element={<Grammar />} />
+            <Route path="*" element={<ComingSoon title="Page not found" />} />
+          </Routes>
+        </Suspense>
+      </div>
     </RouteErrorBoundary>
   )
 }

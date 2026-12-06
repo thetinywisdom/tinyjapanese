@@ -42,6 +42,7 @@ export async function answer(user: UserEvent, right = true) {
       ? a.text
       : screen
           .getAllByRole('button')
+          .filter((b) => b.getAttribute('aria-label') !== 'Leave')
           .map((b) => b.textContent!)
           .find((t) => t !== a.text)!
     await user.click(screen.getByRole('button', { name: choice }))

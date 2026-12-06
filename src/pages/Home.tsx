@@ -1,3 +1,4 @@
+import { Leaf } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link } from 'react-router'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
@@ -19,10 +20,16 @@ import { cn } from '@/lib/utils'
 
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
 
-function HomeCard({ title, children }: { title: string; children: React.ReactNode }) {
+/** A card on Home. `order` brings the cards in one after another, a few frames apart. */
+function HomeCard({ title, order, children }: { title: string; order?: number; children: React.ReactNode }) {
   const id = useId()
   return (
-    <Card role="region" aria-labelledby={id} className="gap-3 rounded-3xl px-5 py-5">
+    <Card
+      role="region"
+      aria-labelledby={id}
+      className={cn('gap-3 rounded-3xl px-5 py-5', order !== undefined && 'animate-rise')}
+      style={order !== undefined ? { animationDelay: `${entranceDelay(order)}ms` } : undefined}
+    >
       <CardTitle id={id} role="heading" aria-level={2} className="text-lg font-extrabold">
         {title}
       </CardTitle>
@@ -108,7 +115,7 @@ function HomePage() {
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 pb-8 sm:px-6">
       <h1 className="sr-only">Tiny Japanese</h1>
       <div className="grid gap-4 sm:grid-cols-2">
-        <HomeCard title="Learn new">
+        <HomeCard title="Learn new" order={0}>
           {upcoming.length ? (
             <>
               <CardDescription className="-mt-2">Your next {describeItems(upcoming)}</CardDescription>
@@ -125,7 +132,7 @@ function HomePage() {
             </>
           )}
         </HomeCard>
-        <HomeCard title="Review">
+        <HomeCard title="Review" order={1}>
           {ready ? (
             <>
               <CardDescription className="-mt-2">Some {readyKinds.join(' and ')} are ready to review</CardDescription>
@@ -134,14 +141,22 @@ function HomePage() {
               </Button>
             </>
           ) : (
-            <CardDescription className="-mt-2">Nothing to review right now</CardDescription>
+            <>
+              <CardDescription className="-mt-2">Nothing to review right now</CardDescription>
+              {/* All caught up: a quiet mark filling the space, nothing to do. */}
+              <div aria-hidden="true" className="my-auto flex justify-center py-3 text-primary/70">
+                <span className="grid size-14 place-items-center rounded-full bg-primary/10">
+                  <Leaf className="size-6" strokeWidth={2} />
+                </span>
+              </div>
+            </>
           )}
         </HomeCard>
       </div>
       {/* Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson. */}
       {!onKana && (
         <div className="grid gap-4 sm:grid-cols-2">
-          <HomeCard title="Verb forms">
+          <HomeCard title="Verb forms" order={2}>
             {form ? (
               <CardDescription className="-mt-2">
                 Next: the {form.name} (
@@ -160,7 +175,7 @@ function HomePage() {
               </Button>
             )}
           </HomeCard>
-          <HomeCard title="Grammar">
+          <HomeCard title="Grammar" order={3}>
             {grammarNext.length ? (
               <CardDescription className="-mt-2">
                 Next:{' '}

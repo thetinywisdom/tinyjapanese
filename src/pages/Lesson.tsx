@@ -11,7 +11,7 @@ import { WordCard } from '@/components/learn/WordCard'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
+import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
 import { allLearnedText, describeItems, itemText } from '@/learn/describe'
@@ -76,13 +76,7 @@ function LessonPage({ seed }: { seed?: number }) {
     const last = step.index === items.length - 1
     return (
       <main className={wide}>
-        <div className="flex items-center justify-between">
-          <h1 className="text-[15px] font-extrabold">Learn</h1>
-          <span className="text-sm font-semibold text-muted-foreground">
-            {step.index + 1} of {items.length}
-          </span>
-        </div>
-        <Progress value={((step.index + 1) / items.length) * 100} aria-label="Lesson progress" className="h-1" />
+        <SessionHeader heading title="Learn" pos={step.index} total={items.length} label="Lesson progress" />
         {/* Next keeps focus on the button, so the new card is announced here. */}
         <p role="status" className="sr-only">
           Card {step.index + 1} of {items.length}: {cardName(items[step.index])}

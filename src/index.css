@@ -121,6 +121,13 @@
     font-family: var(--font-jp);
 }
 
+/* A change of theme: the old page fades into the new one. */
+html.tj-theme-fade::view-transition-old(root),
+html.tj-theme-fade::view-transition-new(root) {
+    animation-duration: 320ms;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 /* Entrances. Movement only for people who haven't asked for less motion; for them a plain fade (below). */
 @keyframes tj-rise {
     from { opacity: 0; translate: 0 var(--rise, 8px); }
@@ -198,6 +205,11 @@
 }
 @keyframes tj-bar {
     from { transform: var(--bar-from); }
+}
+/* A new page arriving: a short fade and a 6px rise, quick enough never to hold up a tap. */
+@utility animate-page {
+    --rise: 6px;
+    animation: tj-rise 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 /* A panel or a line arriving: rises 8px. */
 @utility animate-rise {
@@ -284,6 +296,7 @@
         scroll-behavior: auto !important;
     }
     /* Asked for less motion: entrances become a short fade, with no movement. */
+    .animate-page,
     .animate-rise,
     .animate-rise-sm,
     .animate-pop,
