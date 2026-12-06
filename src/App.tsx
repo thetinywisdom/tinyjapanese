@@ -69,6 +69,8 @@ export function AppRoutes() {
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="/about" element={<About />} />
           <Route path="/placement" element={<Placement />} />
+          <Route path="/placement/verbs" element={<Placement area="verbs" />} />
+          <Route path="/placement/grammar" element={<Placement area="grammar" />} />
           <Route path="/write" element={<Write />} />
           <Route path="/verbs" element={<Verbs />} />
           <Route path="/grammar" element={<Grammar />} />

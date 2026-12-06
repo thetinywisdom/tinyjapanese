@@ -5723,6 +5723,363 @@
   "1591110": "聞",
   "1592250": "国"
  },
+ "coveredWords": {
+  "1001820": {
+   "word": "お金",
+   "reading": "おかね",
+   "meaning": "money"
+  },
+  "1160790": {
+   "word": "一",
+   "reading": "いち",
+   "meaning": "one; 1"
+  },
+  "1160820": {
+   "word": "一つ",
+   "reading": "ひとつ",
+   "meaning": "one; for one thing"
+  },
+  "1162130": {
+   "word": "一月",
+   "reading": "いちがつ",
+   "meaning": "January"
+  },
+  "1171010": {
+   "word": "右",
+   "reading": "みぎ",
+   "meaning": "right; right-hand side"
+  },
+  "1171900": {
+   "word": "雨",
+   "reading": "あめ",
+   "meaning": "rain; rainy day"
+  },
+  "1184140": {
+   "word": "下",
+   "reading": "した",
+   "meaning": "below; down"
+  },
+  "1203250": {
+   "word": "外",
+   "reading": "そと",
+   "meaning": "outside; exterior"
+  },
+  "1203620": {
+   "word": "外国",
+   "reading": "がいこく",
+   "meaning": "foreign country"
+  },
+  "1206730": {
+   "word": "学校",
+   "reading": "がっこう",
+   "meaning": "school"
+  },
+  "1206900": {
+   "word": "学生",
+   "reading": "がくせい",
+   "meaning": "student (esp. a university student)"
+  },
+  "1227560": {
+   "word": "休む",
+   "reading": "やすむ",
+   "meaning": "to rest; to take a day off"
+  },
+  "1243600": {
+   "word": "九つ",
+   "reading": "ここのつ",
+   "meaning": "nine; nine years of age"
+  },
+  "1259290": {
+   "word": "見る",
+   "reading": "みる",
+   "meaning": "to see; to look"
+  },
+  "1268070": {
+   "word": "五つ",
+   "reading": "いつつ",
+   "meaning": "five; five years of age"
+  },
+  "1268990": {
+   "word": "午後",
+   "reading": "ごご",
+   "meaning": "afternoon; p.m."
+  },
+  "1269060": {
+   "word": "午前",
+   "reading": "ごぜん",
+   "meaning": "morning; a.m."
+  },
+  "1269320": {
+   "word": "後",
+   "reading": "あと",
+   "meaning": "after; later; behind"
+  },
+  "1283190": {
+   "word": "高い",
+   "reading": "たかい",
+   "meaning": "high; tall"
+  },
+  "1288850": {
+   "word": "今",
+   "reading": "いま",
+   "meaning": "now; the present time"
+  },
+  "1290800": {
+   "word": "左",
+   "reading": "ひだり",
+   "meaning": "left; left-hand side"
+  },
+  "1299740": {
+   "word": "三つ",
+   "reading": "みっつ",
+   "meaning": "three; three years of age"
+  },
+  "1302680": {
+   "word": "山",
+   "reading": "やま",
+   "meaning": "mountain; hill"
+  },
+  "1315920": {
+   "word": "時間",
+   "reading": "じかん",
+   "meaning": "time; hour"
+  },
+  "1319220": {
+   "word": "七つ",
+   "reading": "ななつ",
+   "meaning": "seven; seven years of age"
+  },
+  "1323080": {
+   "word": "車",
+   "reading": "くるま",
+   "meaning": "car; automobile"
+  },
+  "1338180": {
+   "word": "出す",
+   "reading": "だす",
+   "meaning": "to take out; to get out"
+  },
+  "1338240": {
+   "word": "出る",
+   "reading": "でる",
+   "meaning": "to leave; to exit"
+  },
+  "1343950": {
+   "word": "書く",
+   "reading": "かく",
+   "meaning": "to write; to compose"
+  },
+  "1344930": {
+   "word": "女",
+   "reading": "おんな",
+   "meaning": "woman; female"
+  },
+  "1347750": {
+   "word": "小さい",
+   "reading": "ちいさい",
+   "meaning": "small; little"
+  },
+  "1352130": {
+   "word": "上",
+   "reading": "うえ",
+   "meaning": "above; over"
+  },
+  "1352290": {
+   "word": "上がる",
+   "reading": "あがる",
+   "meaning": "to rise; to go up"
+  },
+  "1358280": {
+   "word": "食べる",
+   "reading": "たべる",
+   "meaning": "to eat; to live on (e.g. a salary)"
+  },
+  "1371260": {
+   "word": "水",
+   "reading": "みず",
+   "meaning": "water (esp. cool or cold); fluid (esp. in an animal tissue)"
+  },
+  "1378690": {
+   "word": "生まれる",
+   "reading": "うまれる",
+   "meaning": "to be born"
+  },
+  "1380840": {
+   "word": "西",
+   "reading": "にし",
+   "meaning": "west"
+  },
+  "1387210": {
+   "word": "先",
+   "reading": "さき",
+   "meaning": "ahead; first; (the) future"
+  },
+  "1387990": {
+   "word": "先生",
+   "reading": "せんせい",
+   "meaning": "teacher; instructor"
+  },
+  "1392580": {
+   "word": "前",
+   "reading": "まえ",
+   "meaning": "in front (of); before (e.g. a building)"
+  },
+  "1413240": {
+   "word": "大学",
+   "reading": "だいがく",
+   "meaning": "university; college"
+  },
+  "1419990": {
+   "word": "男",
+   "reading": "おとこ",
+   "meaning": "man; male"
+  },
+  "1423310": {
+   "word": "中",
+   "reading": "なか",
+   "meaning": "inside; interior"
+  },
+  "1429750": {
+   "word": "長い",
+   "reading": "ながい",
+   "meaning": "long (distance, length); long (time)"
+  },
+  "1438690": {
+   "word": "天気",
+   "reading": "てんき",
+   "meaning": "weather; fair weather"
+  },
+  "1443530": {
+   "word": "電車",
+   "reading": "でんしゃ",
+   "meaning": "train; electric train"
+  },
+  "1443840": {
+   "word": "電話",
+   "reading": "でんわ",
+   "meaning": "telephone; to call"
+  },
+  "1447440": {
+   "word": "東",
+   "reading": "ひがし",
+   "meaning": "east"
+  },
+  "1456360": {
+   "word": "読む",
+   "reading": "よむ",
+   "meaning": "to read; to recite (e.g. a sutra)"
+  },
+  "1459870": {
+   "word": "南",
+   "reading": "みなみ",
+   "meaning": "south"
+  },
+  "1465590": {
+   "word": "入る",
+   "reading": "はいる",
+   "meaning": "to enter; to come in"
+  },
+  "1465610": {
+   "word": "入れる",
+   "reading": "いれる",
+   "meaning": "to put in; to let in"
+  },
+  "1468060": {
+   "word": "年",
+   "reading": "とし",
+   "meaning": "year; age"
+  },
+  "1474900": {
+   "word": "白",
+   "reading": "しろ",
+   "meaning": "white"
+  },
+  "1478750": {
+   "word": "半",
+   "reading": "はん",
+   "meaning": "half; semi-"
+  },
+  "1520670": {
+   "word": "北",
+   "reading": "きた",
+   "meaning": "north; the North"
+  },
+  "1522150": {
+   "word": "本",
+   "reading": "ほん",
+   "meaning": "book; volume"
+  },
+  "1524720": {
+   "word": "毎日",
+   "reading": "まいにち",
+   "meaning": "every day; daily"
+  },
+  "1531710": {
+   "word": "名前",
+   "reading": "なまえ",
+   "meaning": "name; given name"
+  },
+  "1534520": {
+   "word": "木",
+   "reading": "き",
+   "meaning": "tree; shrub"
+  },
+  "1547720": {
+   "word": "来る",
+   "reading": "くる",
+   "meaning": "to come (spatially or temporally); to approach"
+  },
+  "1548220": {
+   "word": "来年",
+   "reading": "らいねん",
+   "meaning": "next year"
+  },
+  "1562350": {
+   "word": "話す",
+   "reading": "はなす",
+   "meaning": "to talk; to speak"
+  },
+  "1578850": {
+   "word": "行く",
+   "reading": "いく",
+   "meaning": "to go; to move (towards)"
+  },
+  "1580640": {
+   "word": "人",
+   "reading": "ひと",
+   "meaning": "person; someone"
+  },
+  "1583095": {
+   "word": "八つ",
+   "reading": "やっつ",
+   "meaning": "eight; eight years of age"
+  },
+  "1584460": {
+   "word": "万",
+   "reading": "まん",
+   "meaning": "10,000; ten thousand"
+  },
+  "1585315": {
+   "word": "六つ",
+   "reading": "むっつ",
+   "meaning": "six; six years of age"
+  },
+  "1588880": {
+   "word": "大きい",
+   "reading": "おおきい",
+   "meaning": "big; large"
+  },
+  "1591110": {
+   "word": "聞く",
+   "reading": "きく",
+   "meaning": "to hear; to listen (e.g. to music)"
+  },
+  "1592250": {
+   "word": "国",
+   "reading": "くに",
+   "meaning": "country; state"
+  }
+ },
  "examples": {
   "一": [
    {

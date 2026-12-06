@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 export const TILE_STATES = {
   new: { label: 'not started', tile: 'border border-dashed border-muted-foreground text-muted-foreground' },
   learning: { label: 'learning', tile: 'bg-secondary' },
-  known: { label: 'well known', tile: 'bg-correct text-background' },
+  known: { label: 'mastered', tile: 'bg-correct text-background' },
 } as const
 
 const stateOf = (level: number) => (level === 0 ? 'new' : level >= FILL_LEVELS ? 'known' : 'learning')

@@ -85,3 +85,22 @@ test('learning items never resets one already learned', () => {
   expect(items['kanji:一']).toBe(old)
   expect(items['kanji:二']).toEqual(learnItem('kanji:二', 5 * DAY))
 })
+
+import { pickRound as pick, placeAll, placeItem, PLACED_SPREAD_DAYS } from './schedule'
+
+test('a placed item is mastered and not due for weeks; a batch comes back a few at a time', () => {
+  const now = Date.UTC(2026, 0, 1)
+  const item = placeItem('form:te', now)
+  expect(itemState(item)).toBe('known')
+  expect(fillLevel(item)).toBe(5)
+  expect(isReady(item, now + 70 * DAY)).toBe(false)
+  const ids = Array.from({ length: 40 }, (_, i) => `grammar:p${i}`)
+  const items = placeAll({ 'grammar:p0': learnItem('grammar:p0', now) }, ids, now)
+  // One already learned keeps its progress.
+  expect(items['grammar:p0'].streak).toBe(0)
+  const ready = (days: number) => pick(Object.values(items).filter((i) => i.id !== 'grammar:p0'), now + days * DAY, 100).length
+  expect(ready(10)).toBe(0)
+  expect(ready(30)).toBeGreaterThan(0)
+  expect(ready(30)).toBeLessThan(ids.length / 2)
+  expect(ready(75 + PLACED_SPREAD_DAYS)).toBe(39)
+})

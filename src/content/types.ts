@@ -70,6 +70,8 @@ export interface Course {
   words: Word[]
   /** Word id → the kanji whose lesson teaches it. */
   covered: Record<string, string>
+  /** Word id → the covered word, to show it on Progress. */
+  coveredWords: Record<string, { word: string; reading: string; meaning: string }>
   examples: Record<string, Example[]>
 }
 

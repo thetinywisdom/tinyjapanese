@@ -84,7 +84,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
 
   function fillHistory() {
     update((p) => ({ ...p, items: previewHistory(course, Date.now()) }))
-    setDone('Practice history filled in. Open Review to see a kanji become well known.')
+    setDone('Practice history filled in. Open Review to see a kanji become mastered.')
   }
 
   function replace() {
@@ -149,6 +149,20 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
               Take the short test
             </Link>
           </p>
+          <div className="grid gap-1 border-t pt-4">
+            <p className="text-sm font-bold">Verb forms and grammar have their own level</p>
+            <p className="text-sm text-muted-foreground">
+              A short test for each marks what you already know as mastered. It comes back in Review now and then.
+            </p>
+            <div className="mt-1 flex flex-wrap gap-2">
+              <Button asChild variant="secondary" size="sm" className="rounded-full font-bold">
+                <Link to="/placement/verbs">Verb forms test</Link>
+              </Button>
+              <Button asChild variant="secondary" size="sm" className="rounded-full font-bold">
+                <Link to="/placement/grammar">Grammar test</Link>
+              </Button>
+            </div>
+          </div>
         </CardContent>
       </Card>
 

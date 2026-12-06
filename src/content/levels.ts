@@ -19,6 +19,7 @@ function add(c: Course) {
   course.kanji.push(...c.kanji)
   course.words.push(...c.words)
   Object.assign(course.covered, c.covered)
+  Object.assign(course.coveredWords, c.coveredWords)
   Object.assign(course.examples, c.examples)
 }
 

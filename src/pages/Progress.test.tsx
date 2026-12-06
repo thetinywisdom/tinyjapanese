@@ -2,7 +2,8 @@ import { screen, within } from '@testing-library/react'
 import course from '@/content/course'
 import { counts } from '@/learn/counts'
 import { kanjiId, wordId } from '@/learn/questions'
-import { DAY, learnItem } from '@/learn/schedule'
+import { DAY, learnItem, placeItem } from '@/learn/schedule'
+import userEvent from '@testing-library/user-event'
 import { renderWithProgress, seedProgress } from '@/test/progress'
 import ProgressPage from './Progress'
 
@@ -24,16 +25,16 @@ test('learned out of total, and every kanji with its state', () => {
   expect(screen.getByText(`${c.wordsKnown} of 95 N5 words you can read`)).toBeInTheDocument()
   const grid = screen.getByRole('list', { name: 'N5 kanji' })
   expect(within(grid).getAllByRole('img')).toHaveLength(79)
-  expect(within(grid).getByRole('img', { name: '日, well known' })).toBeInTheDocument()
+  expect(within(grid).getByRole('img', { name: '日, mastered' })).toBeInTheDocument()
   expect(within(grid).getByRole('img', { name: '一, learning' })).toBeInTheDocument()
   expect(within(grid).getByRole('img', { name: `${course.kanji[78].char}, not started` })).toBeInTheDocument()
   // A tile fills a fifth more at each step; a well-known one is solid green.
   const fill = (name: string) => within(grid).getByRole('img', { name }).querySelector('[data-fill]')
   expect(fill('一, learning')).toHaveStyle({ height: '20%' })
   expect(fill('二, learning')).toHaveStyle({ height: '60%' })
-  expect(within(grid).getByRole('img', { name: '日, well known' })).toHaveClass('bg-correct')
+  expect(within(grid).getByRole('img', { name: '日, mastered' })).toHaveClass('bg-correct')
   const legend = screen.getByRole('list', { name: 'What the tiles mean' })
-  for (const s of ['Not started', 'Learning', 'Well known']) expect(within(legend).getByText(s)).toBeInTheDocument()
+  for (const s of ['Not started', 'Learning', 'Mastered']) expect(within(legend).getByText(s)).toBeInTheDocument()
 })
 
 test('a kana learner sees hiragana and katakana before the kanji', () => {
@@ -68,8 +69,8 @@ test('verb forms have their own tiles, after the kanji levels', async () => {
   renderWithProgress(<ProgressPage />, '/progress')
   const forms = await screen.findByRole('list', { name: 'Verb forms' })
   expect(within(forms).getAllByRole('img')).toHaveLength(16)
-  expect(within(forms).getByRole('img', { name: 'polite form, ます, learning' })).toBeInTheDocument()
-  expect(within(forms).getByRole('img', { name: 'te-form, て, not started' })).toBeInTheDocument()
+  expect(within(forms).getByRole('img', { name: 'ます, polite form, learning' })).toBeInTheDocument()
+  expect(within(forms).getByRole('img', { name: 'て, te-form, not started' })).toBeInTheDocument()
   expect(screen.getByRole('progressbar', { name: '1 of 16 verb forms learned' })).toBeInTheDocument()
 })
 
@@ -79,4 +80,40 @@ test('grammar shows how far through each level, after verb forms', async () => {
   const section = await screen.findByRole('region', { name: 'Grammar' })
   expect(within(section).getByRole('progressbar', { name: '1 of 94 N5 grammar patterns learned' })).toBeInTheDocument()
   expect(within(section).getByRole('progressbar', { name: '0 of 121 N4 grammar patterns learned' })).toBeInTheDocument()
+})
+
+test('each level shows its kanji and its words apart, with an explainer for each', async () => {
+  const user = userEvent.setup()
+  const now = Date.now()
+  seedProgress([learnItem(kanjiId('一'), now)])
+  renderWithProgress(<ProgressPage />, '/progress')
+  const words = screen.getByRole('list', { name: 'N5 words' })
+  expect(within(words).getAllByRole('img')).toHaveLength(95)
+  // 一つ is learned on 一's card, so it counts once 一 is learned.
+  expect(within(words).getByRole('img', { name: /^一つ, ひとつ, .*learning$/ })).toBeInTheDocument()
+  await user.click(screen.getAllByRole('button', { name: 'What are words?' })[0])
+  expect(await screen.findByText(/What kanji build/)).toBeInTheDocument()
+  await user.click(screen.getAllByRole('button', { name: 'What are kanji?' })[0])
+  expect(await screen.findByText(/Single characters that carry a meaning/)).toBeInTheDocument()
+})
+
+test('the menu shows one area at a time, and All brings everything back', async () => {
+  const user = userEvent.setup()
+  seedProgress([learnItem('form:masu', Date.now())])
+  renderWithProgress(<ProgressPage />, '/progress')
+  const menu = screen.getByRole('navigation', { name: 'Show' })
+  await user.click(within(menu).getByRole('radio', { name: 'Verb forms' }))
+  expect(screen.getByRole('list', { name: 'Verb forms' })).toBeInTheDocument()
+  expect(screen.queryByRole('list', { name: 'N5 kanji' })).not.toBeInTheDocument()
+  await user.click(within(menu).getByRole('radio', { name: 'All' }))
+  expect(screen.getByRole('list', { name: 'N5 kanji' })).toBeInTheDocument()
+})
+
+test('patterns passed in a placement test show as mastered', async () => {
+  seedProgress([placeItem('grammar:n5-desu', Date.now())])
+  renderWithProgress(<ProgressPage />, '/progress?show=grammar')
+  const n5 = await screen.findByRole('list', { name: 'N5 grammar' })
+  const tile = within(n5).getAllByRole('img').find((t) => t.getAttribute('aria-label')?.endsWith('mastered'))!
+  expect(tile).toHaveClass('bg-correct')
+  expect(screen.queryByRole('list', { name: 'N5 kanji' })).not.toBeInTheDocument()
 })

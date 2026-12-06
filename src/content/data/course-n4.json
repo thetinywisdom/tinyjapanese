@@ -14076,6 +14076,883 @@
   "2842390": "私",
   "override-sakubun": "作"
  },
+ "coveredWords": {
+  "1151260": {
+   "word": "悪い",
+   "reading": "わるい",
+   "meaning": "bad; poor"
+  },
+  "1153670": {
+   "word": "安い",
+   "reading": "やすい",
+   "meaning": "cheap; inexpensive"
+  },
+  "1153890": {
+   "word": "安心",
+   "reading": "あんしん",
+   "meaning": "relief; to feel relieved"
+  },
+  "1155060": {
+   "word": "以下",
+   "reading": "いか",
+   "meaning": "not exceeding ...; not more than ..."
+  },
+  "1156800": {
+   "word": "意味",
+   "reading": "いみ",
+   "meaning": "meaning"
+  },
+  "1159980": {
+   "word": "医者",
+   "reading": "いしゃ",
+   "meaning": "doctor; physician"
+  },
+  "1169870": {
+   "word": "飲む",
+   "reading": "のむ",
+   "meaning": "to drink; to swallow"
+  },
+  "1172660": {
+   "word": "運ぶ",
+   "reading": "はこぶ",
+   "meaning": "to carry; to transport"
+  },
+  "1172870": {
+   "word": "運転手",
+   "reading": "うんてんしゅ",
+   "meaning": "driver; chauffeur"
+  },
+  "1173720": {
+   "word": "映画",
+   "reading": "えいが",
+   "meaning": "movie; film"
+  },
+  "1173750": {
+   "word": "映画館",
+   "reading": "えいがかん",
+   "meaning": "movie theatre; movie theater"
+  },
+  "1174420": {
+   "word": "英語",
+   "reading": "えいご",
+   "meaning": "English (language)"
+  },
+  "1175140": {
+   "word": "駅",
+   "reading": "えき",
+   "meaning": "railway station; train station"
+  },
+  "1182710": {
+   "word": "屋上",
+   "reading": "おくじょう",
+   "meaning": "rooftop"
+  },
+  "1183720": {
+   "word": "音楽",
+   "reading": "おんがく",
+   "meaning": "music"
+  },
+  "1191320": {
+   "word": "夏",
+   "reading": "なつ",
+   "meaning": "summer"
+  },
+  "1191730": {
+   "word": "家",
+   "reading": "いえ",
+   "meaning": "house; residence"
+  },
+  "1192150": {
+   "word": "家族",
+   "reading": "かぞく",
+   "meaning": "family"
+  },
+  "1193180": {
+   "word": "歌",
+   "reading": "うた",
+   "meaning": "song; singing"
+  },
+  "1194290": {
+   "word": "火曜日",
+   "reading": "かようび",
+   "meaning": "Tuesday"
+  },
+  "1194500": {
+   "word": "花",
+   "reading": "はな",
+   "meaning": "flower; blossom"
+  },
+  "1198180": {
+   "word": "会う",
+   "reading": "あう",
+   "meaning": "to meet; to encounter"
+  },
+  "1198550": {
+   "word": "会社",
+   "reading": "かいしゃ",
+   "meaning": "company; corporation"
+  },
+  "1198660": {
+   "word": "会場",
+   "reading": "かいじょう",
+   "meaning": "assembly hall; meeting place"
+  },
+  "1201190": {
+   "word": "海",
+   "reading": "うみ",
+   "meaning": "sea; ocean"
+  },
+  "1202440": {
+   "word": "開く",
+   "reading": "ひらく",
+   "meaning": "to open; to undo"
+  },
+  "1202450": {
+   "word": "開ける",
+   "reading": "あける",
+   "meaning": "to open (a door, etc.); to unwrap (e.g. parcel, package)"
+  },
+  "1207240": {
+   "word": "楽しい",
+   "reading": "たのしい",
+   "meaning": "enjoyable; fun"
+  },
+  "1213170": {
+   "word": "漢字",
+   "reading": "かんじ",
+   "meaning": "kanji; Chinese character"
+  },
+  "1221270": {
+   "word": "帰る",
+   "reading": "かえる",
+   "meaning": "to return; to come home"
+  },
+  "1223640": {
+   "word": "起きる",
+   "reading": "おきる",
+   "meaning": "to get up; to rise"
+  },
+  "1223660": {
+   "word": "起こす",
+   "reading": "おこす",
+   "meaning": "to wake (someone) up; to cause"
+  },
+  "1228560": {
+   "word": "急",
+   "reading": "きゅう",
+   "meaning": "sudden; abrupt"
+  },
+  "1228650": {
+   "word": "急ぐ",
+   "reading": "いそぐ",
+   "meaning": "to hurry; to rush"
+  },
+  "1231580": {
+   "word": "牛肉",
+   "reading": "ぎゅうにく",
+   "meaning": "beef"
+  },
+  "1231690": {
+   "word": "去年",
+   "reading": "きょねん",
+   "meaning": "last year"
+  },
+  "1236070": {
+   "word": "強い",
+   "reading": "つよい",
+   "meaning": "strong; potent"
+  },
+  "1236900": {
+   "word": "教える",
+   "reading": "おしえる",
+   "meaning": "to teach; to instruct"
+  },
+  "1237150": {
+   "word": "教室",
+   "reading": "きょうしつ",
+   "meaning": "classroom; lecture room"
+  },
+  "1242130": {
+   "word": "近い",
+   "reading": "ちかい",
+   "meaning": "near; close"
+  },
+  "1243490": {
+   "word": "銀行",
+   "reading": "ぎんこう",
+   "meaning": "bank; banking institution"
+  },
+  "1245290": {
+   "word": "空",
+   "reading": "そら",
+   "meaning": "sky; the air"
+  },
+  "1245470": {
+   "word": "空気",
+   "reading": "くうき",
+   "meaning": "air; atmosphere"
+  },
+  "1249900": {
+   "word": "兄",
+   "reading": "あに",
+   "meaning": "older brother; elder brother"
+  },
+  "1249960": {
+   "word": "兄弟",
+   "reading": "きょうだい",
+   "meaning": "brothers and sisters; siblings"
+  },
+  "1252090": {
+   "word": "計画",
+   "reading": "けいかく",
+   "meaning": "a plan; to plan"
+  },
+  "1257330": {
+   "word": "建てる",
+   "reading": "たてる",
+   "meaning": "to build; to construct"
+  },
+  "1258330": {
+   "word": "犬",
+   "reading": "いぬ",
+   "meaning": "dog (Canis (lupus) familiaris); canine"
+  },
+  "1258570": {
+   "word": "研究室",
+   "reading": "けんきゅうしつ",
+   "meaning": "laboratory; seminar room"
+  },
+  "1260720": {
+   "word": "元気",
+   "reading": "げんき",
+   "meaning": "lively; full of spirit"
+  },
+  "1265070": {
+   "word": "古い",
+   "reading": "ふるい",
+   "meaning": "old; aged"
+  },
+  "1275640": {
+   "word": "口",
+   "reading": "くち",
+   "meaning": "mouth; opening"
+  },
+  "1278040": {
+   "word": "工業",
+   "reading": "こうぎょう",
+   "meaning": "(manufacturing) industry"
+  },
+  "1278410": {
+   "word": "広い",
+   "reading": "ひろい",
+   "meaning": "spacious; vast"
+  },
+  "1281020": {
+   "word": "考える",
+   "reading": "かんがえる",
+   "meaning": "to think (about, of); to think over"
+  },
+  "1287410": {
+   "word": "黒",
+   "reading": "くろ",
+   "meaning": "black"
+  },
+  "1289220": {
+   "word": "今週",
+   "reading": "こんしゅう",
+   "meaning": "this week"
+  },
+  "1289520": {
+   "word": "今夜",
+   "reading": "こんや",
+   "meaning": "this evening; tonight"
+  },
+  "1304970": {
+   "word": "仕事",
+   "reading": "しごと",
+   "meaning": "job; work"
+  },
+  "1305990": {
+   "word": "使う",
+   "reading": "つかう",
+   "meaning": "to use (a tool, method, etc.); to make use of"
+  },
+  "1307500": {
+   "word": "始まる",
+   "reading": "はじまる",
+   "meaning": "to begin; to start"
+  },
+  "1307550": {
+   "word": "始める",
+   "reading": "はじめる",
+   "meaning": "to start; to begin"
+  },
+  "1307630": {
+   "word": "姉",
+   "reading": "あね",
+   "meaning": "older sister; elder sister"
+  },
+  "1310620": {
+   "word": "止まる",
+   "reading": "とまる",
+   "meaning": "to stop (moving); to come to a stop"
+  },
+  "1310670": {
+   "word": "止める",
+   "reading": "とめる",
+   "meaning": "to stop; to turn off"
+  },
+  "1310730": {
+   "word": "死ぬ",
+   "reading": "しぬ",
+   "meaning": "to die; to pass away"
+  },
+  "1311530": {
+   "word": "紙",
+   "reading": "かみ",
+   "meaning": "paper"
+  },
+  "1312350": {
+   "word": "試験",
+   "reading": "しけん",
+   "meaning": "exam"
+  },
+  "1315130": {
+   "word": "字",
+   "reading": "じ",
+   "meaning": "character (esp. kanji); letter"
+  },
+  "1315720": {
+   "word": "持つ",
+   "reading": "もつ",
+   "meaning": "to hold (in one's hand); to take"
+  },
+  "1316300": {
+   "word": "時代",
+   "reading": "じだい",
+   "meaning": "period; epoch"
+  },
+  "1318290": {
+   "word": "自転車",
+   "reading": "じてんしゃ",
+   "meaning": "bicycle; bike"
+  },
+  "1320760": {
+   "word": "質問",
+   "reading": "しつもん",
+   "meaning": "a question; to ask a question"
+  },
+  "1321900": {
+   "word": "写真",
+   "reading": "しゃしん",
+   "meaning": "photograph; photo"
+  },
+  "1323560": {
+   "word": "借りる",
+   "reading": "かりる",
+   "meaning": "to borrow; to rent"
+  },
+  "1327190": {
+   "word": "手",
+   "reading": "て",
+   "meaning": "hand; arm"
+  },
+  "1332650": {
+   "word": "秋",
+   "reading": "あき",
+   "meaning": "autumn; fall"
+  },
+  "1333070": {
+   "word": "習う",
+   "reading": "ならう",
+   "meaning": "to take lessons in; to be taught"
+  },
+  "1333550": {
+   "word": "集まる",
+   "reading": "あつまる",
+   "meaning": "to gather; to collect"
+  },
+  "1333560": {
+   "word": "集める",
+   "reading": "あつめる",
+   "meaning": "to collect; to assemble"
+  },
+  "1334040": {
+   "word": "住む",
+   "reading": "すむ",
+   "meaning": "to live (of humans); to reside"
+  },
+  "1335750": {
+   "word": "重い",
+   "reading": "おもい",
+   "meaning": "heavy; weighty"
+  },
+  "1341000": {
+   "word": "春",
+   "reading": "はる",
+   "meaning": "spring; springtime"
+  },
+  "1348910": {
+   "word": "少ない",
+   "reading": "すくない",
+   "meaning": "few; little"
+  },
+  "1357600": {
+   "word": "色",
+   "reading": "いろ",
+   "meaning": "colour; color"
+  },
+  "1358550": {
+   "word": "食堂",
+   "reading": "しょくどう",
+   "meaning": "dining room; dining hall"
+  },
+  "1358680": {
+   "word": "食料品",
+   "reading": "しょくりょうひん",
+   "meaning": "foodstuff; groceries"
+  },
+  "1360480": {
+   "word": "心",
+   "reading": "こころ",
+   "meaning": "mind; heart"
+  },
+  "1361490": {
+   "word": "新しい",
+   "reading": "あたらしい",
+   "meaning": "new; novel"
+  },
+  "1362360": {
+   "word": "新聞",
+   "reading": "しんぶん",
+   "meaning": "newspaper"
+  },
+  "1365040": {
+   "word": "親",
+   "reading": "おや",
+   "meaning": "parent; parents"
+  },
+  "1367300": {
+   "word": "人口",
+   "reading": "じんこう",
+   "meaning": "population"
+  },
+  "1370420": {
+   "word": "図書館",
+   "reading": "としょかん",
+   "meaning": "library"
+  },
+  "1373860": {
+   "word": "世界",
+   "reading": "せかい",
+   "meaning": "the world; society"
+  },
+  "1376600": {
+   "word": "正しい",
+   "reading": "ただしい",
+   "meaning": "right; correct"
+  },
+  "1381380": {
+   "word": "青",
+   "reading": "あお",
+   "meaning": "blue; azure"
+  },
+  "1384830": {
+   "word": "切る",
+   "reading": "きる",
+   "meaning": "to cut; to cut through"
+  },
+  "1402540": {
+   "word": "走る",
+   "reading": "はしる",
+   "meaning": "to run; to run (of a vehicle)"
+  },
+  "1402730": {
+   "word": "送る",
+   "reading": "おくる",
+   "meaning": "to send; to dispatch"
+  },
+  "1404630": {
+   "word": "足",
+   "reading": "あし",
+   "meaning": "foot; paw"
+  },
+  "1404700": {
+   "word": "足す",
+   "reading": "たす",
+   "meaning": "to add (numbers); to add (something)"
+  },
+  "1404975": {
+   "word": "早い",
+   "reading": "はやい",
+   "meaning": "early; soon"
+  },
+  "1407460": {
+   "word": "多い",
+   "reading": "おおい",
+   "meaning": "many; numerous"
+  },
+  "1409140": {
+   "word": "体",
+   "reading": "からだ",
+   "meaning": "body; torso"
+  },
+  "1410590": {
+   "word": "待つ",
+   "reading": "まつ",
+   "meaning": "to wait; to await"
+  },
+  "1411160": {
+   "word": "貸す",
+   "reading": "かす",
+   "meaning": "to lend; to loan"
+  },
+  "1413890": {
+   "word": "大使館",
+   "reading": "たいしかん",
+   "meaning": "embassy"
+  },
+  "1413940": {
+   "word": "大事",
+   "reading": "だいじ",
+   "meaning": "important; serious"
+  },
+  "1414340": {
+   "word": "大切",
+   "reading": "たいせつ",
+   "meaning": "important; significant"
+  },
+  "1414470": {
+   "word": "大体",
+   "reading": "だいたい",
+   "meaning": "roughly; mostly"
+  },
+  "1420410": {
+   "word": "知らせる",
+   "reading": "しらせる",
+   "meaning": "to notify; to advise"
+  },
+  "1420470": {
+   "word": "知る",
+   "reading": "しる",
+   "meaning": "to know; to be aware (of)"
+  },
+  "1421290": {
+   "word": "地図",
+   "reading": "ちず",
+   "meaning": "map; atlas"
+  },
+  "1422970": {
+   "word": "着く",
+   "reading": "つく",
+   "meaning": "to arrive at; to reach"
+  },
+  "1423000": {
+   "word": "着る",
+   "reading": "きる",
+   "meaning": "to wear (from the shoulders down); to put on"
+  },
+  "1426250": {
+   "word": "昼",
+   "reading": "ひる",
+   "meaning": "noon; midday"
+  },
+  "1426530": {
+   "word": "注意",
+   "reading": "ちゅうい",
+   "meaning": "caution; to be careful; to warn"
+  },
+  "1428280": {
+   "word": "朝",
+   "reading": "あさ",
+   "meaning": "morning; breakfast"
+  },
+  "1430250": {
+   "word": "鳥",
+   "reading": "とり",
+   "meaning": "bird; bird meat (esp. chicken meat)"
+  },
+  "1432850": {
+   "word": "通う",
+   "reading": "かよう",
+   "meaning": "to go to and from (a place); to go back and forth between"
+  },
+  "1433030": {
+   "word": "通る",
+   "reading": "とおる",
+   "meaning": "to go by; to go past"
+  },
+  "1440670": {
+   "word": "店員",
+   "reading": "てんいん",
+   "meaning": "employee (of a store); shop assistant"
+  },
+  "1446070": {
+   "word": "冬",
+   "reading": "ふゆ",
+   "meaning": "winter"
+  },
+  "1449540": {
+   "word": "答える",
+   "reading": "こたえる",
+   "meaning": "to answer; to reply"
+  },
+  "1451210": {
+   "word": "動く",
+   "reading": "うごく",
+   "meaning": "to move; to stir"
+  },
+  "1451470": {
+   "word": "動物",
+   "reading": "どうぶつ",
+   "meaning": "animal"
+  },
+  "1451750": {
+   "word": "同じ",
+   "reading": "おなじ",
+   "meaning": "same; identical"
+  },
+  "1454080": {
+   "word": "道",
+   "reading": "みち",
+   "meaning": "road; path"
+  },
+  "1455280": {
+   "word": "特別",
+   "reading": "とくべつ",
+   "meaning": "special; particular"
+  },
+  "1463520": {
+   "word": "肉",
+   "reading": "にく",
+   "meaning": "flesh; meat"
+  },
+  "1473740": {
+   "word": "買う",
+   "reading": "かう",
+   "meaning": "to buy; to purchase"
+  },
+  "1473950": {
+   "word": "売る",
+   "reading": "うる",
+   "meaning": "to sell; to betray"
+  },
+  "1477170": {
+   "word": "発音",
+   "reading": "はつおん",
+   "meaning": "pronunciation; to pronounce"
+  },
+  "1490220": {
+   "word": "病院",
+   "reading": "びょういん",
+   "meaning": "hospital; clinic"
+  },
+  "1490670": {
+   "word": "品物",
+   "reading": "しなもの",
+   "meaning": "article; item"
+  },
+  "1499720": {
+   "word": "風",
+   "reading": "かぜ",
+   "meaning": "wind; breeze"
+  },
+  "1500940": {
+   "word": "服",
+   "reading": "ふく",
+   "meaning": "clothes (esp. Western clothes); clothing"
+  },
+  "1502390": {
+   "word": "物",
+   "reading": "もの",
+   "meaning": "thing; object"
+  },
+  "1509430": {
+   "word": "別",
+   "reading": "べつ",
+   "meaning": "separate; different; another"
+  },
+  "1512670": {
+   "word": "勉強",
+   "reading": "べんきょう",
+   "meaning": "studying; to study"
+  },
+  "1514320": {
+   "word": "歩く",
+   "reading": "あるく",
+   "meaning": "to walk"
+  },
+  "1516925": {
+   "word": "方",
+   "reading": "かた",
+   "meaning": "direction; way"
+  },
+  "1524590": {
+   "word": "妹",
+   "reading": "いもうと",
+   "meaning": "younger sister"
+  },
+  "1526960": {
+   "word": "味",
+   "reading": "あじ",
+   "meaning": "flavor"
+  },
+  "1532350": {
+   "word": "明るい",
+   "reading": "あかるい",
+   "meaning": "light; bright"
+  },
+  "1536010": {
+   "word": "問題",
+   "reading": "もんだい",
+   "meaning": "question (e.g. on a test); problem"
+  },
+  "1536350": {
+   "word": "夜",
+   "reading": "よる",
+   "meaning": "night; evening"
+  },
+  "1541620": {
+   "word": "有名",
+   "reading": "ゆうめい",
+   "meaning": "famous; well-known"
+  },
+  "1542790": {
+   "word": "夕方",
+   "reading": "ゆうがた",
+   "meaning": "early evening (usu. from 3pm to 6pm); dusk"
+  },
+  "1546020": {
+   "word": "洋服",
+   "reading": "ようふく",
+   "meaning": "Western-style clothes (cf. traditional Japanese clothes)"
+  },
+  "1546200": {
+   "word": "用",
+   "reading": "よう",
+   "meaning": "business; task"
+  },
+  "1551530": {
+   "word": "立てる",
+   "reading": "たてる",
+   "meaning": "to stand up; to put up"
+  },
+  "1553170": {
+   "word": "旅行",
+   "reading": "りょこう",
+   "meaning": "a trip; to travel"
+  },
+  "1554310": {
+   "word": "料理",
+   "reading": "りょうり",
+   "meaning": "cooking; to cook"
+  },
+  "1554820": {
+   "word": "力",
+   "reading": "ちから",
+   "meaning": "force; strength"
+  },
+  "1576250": {
+   "word": "一度",
+   "reading": "いちど",
+   "meaning": "once; one time"
+  },
+  "1576900": {
+   "word": "音",
+   "reading": "おと",
+   "meaning": "sound; noise"
+  },
+  "1578010": {
+   "word": "魚",
+   "reading": "さかな",
+   "meaning": "fish"
+  },
+  "1581930": {
+   "word": "弟",
+   "reading": "おとうと",
+   "meaning": "younger brother; little brother"
+  },
+  "1582120": {
+   "word": "店",
+   "reading": "みせ",
+   "meaning": "store; shop"
+  },
+  "1586270": {
+   "word": "開く",
+   "reading": "あく",
+   "meaning": "to open (e.g. doors); to open (e.g. business, etc.)"
+  },
+  "1587040": {
+   "word": "言う",
+   "reading": "いう",
+   "meaning": "to say; to utter"
+  },
+  "1588320": {
+   "word": "写す",
+   "reading": "うつす",
+   "meaning": "to copy; to duplicate"
+  },
+  "1589350": {
+   "word": "思う",
+   "reading": "おもう",
+   "meaning": "to think; to consider"
+  },
+  "1589600": {
+   "word": "終わる",
+   "reading": "おわる",
+   "meaning": "to end; to come to an end"
+  },
+  "1590770": {
+   "word": "代わり",
+   "reading": "かわり",
+   "meaning": "substitute; replacement"
+  },
+  "1596780": {
+   "word": "台風",
+   "reading": "たいふう",
+   "meaning": "typhoon; hurricane"
+  },
+  "1597040": {
+   "word": "立つ",
+   "reading": "たつ",
+   "meaning": "to stand (up); to rise"
+  },
+  "1597890": {
+   "word": "作る",
+   "reading": "つくる",
+   "meaning": "to make; to produce"
+  },
+  "1603990": {
+   "word": "町",
+   "reading": "まち",
+   "meaning": "town; block"
+  },
+  "1604890": {
+   "word": "目",
+   "reading": "め",
+   "meaning": "eye; eyeball"
+  },
+  "1606590": {
+   "word": "別れる",
+   "reading": "わかれる",
+   "meaning": "to part (usu. of people); to part from"
+  },
+  "2013900": {
+   "word": "赤",
+   "reading": "あか",
+   "meaning": "red; crimson"
+  },
+  "2842390": {
+   "word": "私",
+   "reading": "わたし",
+   "meaning": "I; me"
+  },
+  "override-sakubun": {
+   "word": "作文",
+   "reading": "さくぶん",
+   "meaning": "composition; essay"
+  }
+ },
  "examples": {
   "立": [
    {
