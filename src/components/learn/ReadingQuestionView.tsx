@@ -56,7 +56,8 @@ export function ReadingQuestionView({
 
   return (
     <form
-      className="flex flex-1 flex-col gap-3"
+      // Each new question arrives with the house's smallest entrance: seen many times a lesson, so 150ms and 4px.
+      className="flex flex-1 animate-rise-sm flex-col gap-3"
       onSubmit={(e) => {
         e.preventDefault()
         onSubmit(value)
@@ -124,7 +125,11 @@ export function ReadingQuestionView({
         {right && <CheckBadge className="absolute end-4 top-1/2 size-6 -translate-y-1/2" />}
       </div>
       <p role="status" className="flex min-h-5 flex-col items-center gap-1.5 text-center text-sm empty:min-h-0">
-        {note}
+        {note && (
+          <span key={String(note)} className="animate-rise-sm">
+            {note}
+          </span>
+        )}
         {right && <span className="sr-only">Right</span>}
         {right && phase.streak >= STREAK_FROM && (
           <span className="animate-rise-sm text-sm font-bold text-muted-foreground">{phase.streak} in a row</span>
