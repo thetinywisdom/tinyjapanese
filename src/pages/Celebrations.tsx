@@ -13,6 +13,7 @@ import {
   type GinkgoChoice,
   type Season,
 } from '@/components/learn/Celebration'
+import { BackLink } from '@/components/BackLink'
 import { CheckBadge } from '@/components/learn/RightMark'
 import { StreakBadge, STREAK_STYLE, STREAK_STYLES, type StreakStyle } from '@/components/learn/StreakBadge'
 import { Button } from '@/components/ui/button'
@@ -117,6 +118,7 @@ export default function Celebrations() {
   const now = seasonOf(new Date())
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-col gap-4 px-4 pb-8">
+      <BackLink to="/" label="Back" className="mt-1 -mb-2" />
       <h1 className="text-2xl font-bold">Celebrations</h1>
       <StreakStyles />
       <h2 className="mt-6 text-xl font-bold">End of a lesson</h2>
