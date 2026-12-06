@@ -1,53 +1,34 @@
 import { RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
-import { Celebration, CELEBRATIONS, type CelebrationKind } from '@/components/learn/Celebration'
+import {
+  Celebration,
+  DEFAULT_CELEBRATION,
+  GINKGO_STYLE,
+  GINKGO_STYLES,
+  GinkgoDrawing,
+  SEASONAL,
+  seasonOf,
+  type CelebrationKind,
+  type Season,
+} from '@/components/learn/Celebration'
 import { CheckBadge } from '@/components/learn/RightMark'
-import { StreakBadge, STREAK_STYLES, type StreakStyle } from '@/components/learn/StreakBadge'
+import { StreakBadge, STREAK_STYLE, STREAK_STYLES, type StreakStyle } from '@/components/learn/StreakBadge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 
 const NAMES: Record<CelebrationKind, string> = {
-  confetti: 'Confetti',
-  'confetti-flutter': 'Fluttering confetti',
-  'confetti-pop': 'Confetti pop',
-  'confetti-gold': 'Gold confetti',
-  'confetti-teal': 'Teal confetti',
-  'confetti-curtain': 'Confetti sweep',
+  'hop-flutter': 'Tile hop and confetti',
   sakura: 'Sakura',
-  'sakura-breeze': 'Sakura breeze',
-  ume: 'Plum blossoms',
-  'summer-leaves': 'Summer leaves',
-  fireflies: 'Fireflies',
   dandelion: 'Dandelion seeds',
+  'summer-leaves': 'Summer leaves',
   momiji: 'Autumn maple',
   ginkgo: 'Ginkgo',
   snow: 'Snow',
-  'snow-crystals': 'Snowflakes',
-  hop: 'Tile hop',
-  'hop-confetti': 'Hop and confetti',
-  'hop-sakura': 'Hop and sakura',
-  'tile-flip': 'Tile flip',
-  'tile-squash': 'Tile bounce',
-  'tile-wiggle': 'Tile wiggle',
 }
 
-/** The end-of-lesson celebrations in groups, so the list is easy to scan. */
-const GROUPS: { name: string; kinds: CelebrationKind[] }[] = [
-  {
-    name: 'Confetti',
-    kinds: CELEBRATIONS.filter((k) => k.startsWith('confetti')),
-  },
-  {
-    name: 'Seasons',
-    kinds: ['sakura', 'sakura-breeze', 'ume', 'summer-leaves', 'fireflies', 'dandelion', 'momiji', 'ginkgo', 'snow', 'snow-crystals'],
-  },
-  {
-    name: 'Tiles',
-    kinds: ['hop', 'hop-confetti', 'hop-sakura', 'tile-flip', 'tile-squash', 'tile-wiggle'],
-  },
-]
+const SEASON_NAMES: Record<Season, string> = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' }
 
 const STREAK_NAMES: Record<StreakStyle, string> = {
   pill: 'Pill',
@@ -64,7 +45,7 @@ const STREAK_NAMES: Record<StreakStyle, string> = {
 
 /** The ten ways to show a run of right answers, under a stand-in right answer. */
 function StreakStyles() {
-  const [kind, setKind] = useState<StreakStyle>('pill')
+  const [kind, setKind] = useState<StreakStyle>(STREAK_STYLE)
   const [streak, setStreak] = useState(3)
   const [play, setPlay] = useState(0)
   const show = (k: StreakStyle, n = streak) => {
@@ -113,41 +94,60 @@ function StreakStyles() {
   )
 }
 
+/** A chip that plays one celebration. */
+function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
+  return (
+    <Button variant={on ? 'default' : 'secondary'} size="sm" className="rounded-full" aria-pressed={on} onClick={onClick}>
+      {children}
+    </Button>
+  )
+}
+
 /** A page to try the end-of-lesson celebrations and the ten "in a row" styles. */
 export default function Celebrations() {
-  const [kind, setKind] = useState<CelebrationKind>('confetti')
+  const [kind, setKind] = useState<CelebrationKind>(DEFAULT_CELEBRATION)
+  const [ginkgo, setGinkgo] = useState(GINKGO_STYLE)
   const [play, setPlay] = useState(0)
-  const show = (k: CelebrationKind) => {
+  const show = (k: CelebrationKind, g = ginkgo) => {
     setKind(k)
+    setGinkgo(g)
     setPlay((p) => p + 1)
   }
+  const now = seasonOf(new Date())
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-col gap-4 px-4 pb-8">
       <h1 className="text-[22px] font-extrabold">Celebrations</h1>
       <StreakStyles />
       <h2 className="mt-6 text-lg font-extrabold">End of a lesson</h2>
-      <p className="-mt-2 text-sm text-muted-foreground">Tap one to play it. Lessons take turns through all {CELEBRATIONS.length}.</p>
-      {GROUPS.map((g) => (
-        <div key={g.name} className="flex flex-col gap-2">
-          <h3 className="text-[13px] font-bold text-muted-foreground">{g.name}</h3>
+      <p className="-mt-2 text-sm text-muted-foreground">
+        Lessons take turns between the default and what falls this season. It's {SEASON_NAMES[now].toLowerCase()} now, so that's{' '}
+        {SEASONAL[now].map((k) => NAMES[k].toLowerCase()).join(' and ')}.
+      </p>
+      <div className="flex flex-col gap-2">
+        <h3 className="text-[13px] font-bold text-muted-foreground">Default</h3>
+        <div className="flex flex-wrap gap-2">
+          <Chip on={kind === DEFAULT_CELEBRATION} onClick={() => show(DEFAULT_CELEBRATION)}>
+            {NAMES[DEFAULT_CELEBRATION]}
+          </Chip>
+        </div>
+      </div>
+      {(Object.keys(SEASONAL) as Season[]).map((season) => (
+        <div key={season} className="flex flex-col gap-2">
+          <h3 className="text-[13px] font-bold text-muted-foreground">
+            {SEASON_NAMES[season]}
+            {season === now && ' (now)'}
+          </h3>
           <div className="flex flex-wrap gap-2">
-            {g.kinds.map((k) => (
-              <Button
-                key={k}
-                variant={k === kind ? 'default' : 'secondary'}
-                size="sm"
-                className="rounded-full"
-                aria-pressed={k === kind}
-                onClick={() => show(k)}
-              >
-                {CELEBRATIONS.indexOf(k) + 1}. {NAMES[k]}
-              </Button>
+            {SEASONAL[season].map((k) => (
+              <Chip key={k} on={k === kind && (k !== 'ginkgo' || ginkgo === GINKGO_STYLE)} onClick={() => show(k, GINKGO_STYLE)}>
+                {NAMES[k]}
+              </Chip>
             ))}
           </div>
         </div>
       ))}
       <Card key={`${kind}-${play}`} className="relative mt-4 items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
-        {play > 0 && <Celebration kind={kind} seed={play} />}
+        {play > 0 && <Celebration kind={kind} seed={play} ginkgo={ginkgo} />}
         <h2 className="text-[22px] font-extrabold text-balance">You learned 3 kanji and 2 words</h2>
         <ul lang="ja" className="my-1 flex flex-wrap justify-center gap-1.5 font-jp">
           {['不安', '思い出', '王', '耳', '石'].map((t, i) => (
@@ -174,6 +174,35 @@ export default function Celebrations() {
           <Link to="/">Home</Link>
         </Button>
       </div>
+      <section aria-labelledby="ginkgo" className="mt-6 flex flex-col gap-3">
+        <h2 id="ginkgo" className="text-lg font-extrabold">
+          Ginkgo leaves
+        </h2>
+        <p className="-mt-2 text-sm text-muted-foreground">Ten drawings to choose from. Tap one to watch it fall.</p>
+        <ul className="grid grid-cols-5 gap-2">
+          {GINKGO_STYLES.map((g, i) => {
+            const on = kind === 'ginkgo' && ginkgo === i
+            return (
+              <li key={g.name}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => show('ginkgo', i)}
+                  className={cn(
+                    'flex w-full flex-col items-center gap-1 rounded-2xl border-2 bg-card px-1 pt-2 pb-1.5 transition-[border-color,scale] duration-150 ease-out active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none',
+                    on ? 'border-foreground' : 'border-transparent',
+                  )}
+                >
+                  <GinkgoDrawing index={i} className="size-12" />
+                  <span className="text-[11px] leading-tight font-bold">
+                    {i + 1}. {g.name}
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
     </main>
   )
 }

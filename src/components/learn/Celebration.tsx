@@ -3,49 +3,53 @@ import { seeded, type Rng } from '@/learn/random'
 import { cn } from '@/lib/utils'
 
 /**
- * Ways to mark the end of a lesson, so finishing one feels like a small win and the next one
- * still surprises. Each is decoration only: hidden from screen readers, never in the way of a tap,
+ * Ways to mark the end of a lesson, so finishing one feels like a small win. The default is the
+ * learned tiles hopping under fluttering confetti; every other lesson something from the season
+ * falls instead. Each is decoration only: hidden from screen readers, never in the way of a tap,
  * built from transform and opacity, and gone in a few seconds. With reduced motion only the cheer
  * shows, without moving.
  */
-export const CELEBRATIONS = [
-  'confetti',
-  'confetti-flutter',
-  'confetti-pop',
-  'confetti-gold',
-  'confetti-teal',
-  'confetti-curtain',
-  'sakura',
-  'sakura-breeze',
-  'ume',
-  'summer-leaves',
-  'fireflies',
-  'dandelion',
-  'momiji',
-  'ginkgo',
-  'snow',
-  'snow-crystals',
-  'hop',
-  'hop-confetti',
-  'hop-sakura',
-  'tile-flip',
-  'tile-squash',
-  'tile-wiggle',
-] as const
+export const CELEBRATIONS = ['hop-flutter', 'sakura', 'dandelion', 'summer-leaves', 'momiji', 'ginkgo', 'snow'] as const
 export type CelebrationKind = (typeof CELEBRATIONS)[number]
+
+export const DEFAULT_CELEBRATION: CelebrationKind = 'hop-flutter'
+
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter'
+
+/** What falls in each season. */
+export const SEASONAL: Record<Season, CelebrationKind[]> = {
+  spring: ['sakura', 'dandelion'],
+  summer: ['summer-leaves'],
+  autumn: ['momiji', 'ginkgo'],
+  winter: ['snow'],
+}
+
+/** The season in Japan for a date: spring is March to May, and so on. */
+export function seasonOf(date: Date): Season {
+  const m = date.getMonth()
+  if (m >= 2 && m <= 4) return 'spring'
+  if (m >= 5 && m <= 7) return 'summer'
+  if (m >= 8 && m <= 10) return 'autumn'
+  return 'winter'
+}
+
+/**
+ * Picks a celebration for a lesson: the default and the season's falls take turns, so lesson
+ * after lesson alternates between them.
+ */
+export function celebrationFor(seed: number, date = new Date()): CelebrationKind {
+  const n = Math.abs(Math.floor(seed))
+  if (n % 2 === 0) return DEFAULT_CELEBRATION
+  const falls = SEASONAL[seasonOf(date)]
+  return falls[Math.floor(n / 2) % falls.length]
+}
 
 const CHEERS = ['Nice work!', 'Well done!', 'Great job!', 'You did it!', 'Brilliant!']
 
 /** Party colours for the confetti: the app's teal, plus a few warm and cool friends. */
 const COLORS = ['var(--primary)', '#f2b84b', '#f08a8a', '#7cc4f0', '#b9a3f0', '#8fd6a8']
-const GOLD = ['#f2b84b', '#e0a43a', '#f5cf73', '#d9b25a', '#c9912c']
-const TEAL = [
-  'var(--primary)',
-  'color-mix(in oklab, var(--primary), white 35%)',
-  'color-mix(in oklab, var(--primary), black 15%)',
-  '#8fd6a8',
-]
 const PINK = ['#f6b7c8', '#f2a3b9', '#ee8fab', '#f9cbd7']
+const GOLD = ['#f2c230', '#e8b21c', '#f6d55c', '#dca528']
 
 type Vars = CSSProperties & Record<`--${string}`, string>
 type Range = readonly [number, number]
@@ -67,60 +71,32 @@ const leaf = (
     <path d="M12 5v15" stroke="white" strokeOpacity=".45" strokeWidth="1" fill="none" />
   </>
 )
-const ume = (
-  <>
-    {[0, 1, 2, 3, 4].map((i) => {
-      const a = ((i * 72 - 90) * Math.PI) / 180
-      return <circle key={i} cx={12 + Math.cos(a) * 5} cy={12 + Math.sin(a) * 5} r="4.4" />
-    })}
-    <circle cx="12" cy="12" r="2.4" fill="#f2c94c" />
-  </>
-)
+const pointsPath = (pts: [number, number][], close = true) =>
+  pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(2)} ${y.toFixed(2)}`).join('') + (close ? 'Z' : '')
 /** A maple leaf from its points: (angle, distance from the middle). */
-const maplePath = (() => {
-  const pts: [number, number][] = [
-    [-90, 11],
-    [-58, 4.5],
-    [-15, 11],
-    [15, 5],
-    [42, 9],
-    [70, 3.5],
-    [90, 3],
-    [110, 3.5],
-    [138, 9],
-    [165, 5],
-    [-165, 11],
-    [-122, 4.5],
-  ]
-  return (
-    pts
-      .map(([a, r], i) => {
-        const rad = (a * Math.PI) / 180
-        return `${i ? 'L' : 'M'}${(12 + Math.cos(rad) * r).toFixed(2)} ${(12 + Math.sin(rad) * r).toFixed(2)}`
-      })
-      .join('') + 'Z'
-  )
-})()
+const maplePath = pointsPath(
+  (
+    [
+      [-90, 11],
+      [-58, 4.5],
+      [-15, 11],
+      [15, 5],
+      [42, 9],
+      [70, 3.5],
+      [90, 3],
+      [110, 3.5],
+      [138, 9],
+      [165, 5],
+      [-165, 11],
+      [-122, 4.5],
+    ] as [number, number][]
+  ).map(([a, r]) => [12 + Math.cos((a * Math.PI) / 180) * r, 12 + Math.sin((a * Math.PI) / 180) * r]),
+)
 const maple = (
   <>
     <path d={maplePath} strokeLinejoin="round" stroke="currentColor" strokeWidth="1" />
     <path d="M12 14v9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
   </>
-)
-const ginkgo = (
-  <>
-    <path d="M12 15C7 14 3 10 2.5 5 6 3 9.5 3.5 12 7c2.5-3.5 6-4 9.5-2-.5 5-4.5 9-9.5 10Z" />
-    <path d="M12 14v8" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-  </>
-)
-const crystal = (
-  <g stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" fill="none">
-    {[0, 60, 120].map((r) => (
-      <g key={r} transform={`rotate(${r} 12 12)`}>
-        <path d="M12 2v20M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5" />
-      </g>
-    ))}
-  </g>
 )
 const seedHead = (
   <g stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" fill="none">
@@ -133,17 +109,137 @@ const seedHead = (
   </g>
 )
 
+/* Ginkgo: a fan on a long stalk. The blade spreads from one point, its veins fan out with it
+   (there is no middle vein), and its outer edge is wavy, often split by a notch in the middle. */
+
+type Fan = {
+  /** How wide the fan opens, in degrees. */
+  span: number
+  /** Its length from the stalk to the edge. */
+  r: number
+  /** How deep the middle notch is, and how narrow (smaller is narrower). */
+  notch?: number
+  notchWidth?: number
+  /** Ripples along the outer edge: how many, and how deep. */
+  waves?: number
+  wave?: number
+  /** Where the blade meets the stalk. */
+  baseY?: number
+}
+
+function fanPoint(f: Fan, t: number): [number, number] {
+  // t runs 0 to 1 across the outer edge, left to right.
+  const by = f.baseY ?? 15
+  const a = ((-90 - f.span / 2 + t * f.span) * Math.PI) / 180
+  const c = t - 0.5
+  const notch = (f.notch ?? 0) * Math.exp(-(c * c) / (2 * (f.notchWidth ?? 0.04) ** 2))
+  const wave = (f.wave ?? 0) * Math.sin(t * Math.PI * 2 * (f.waves ?? 0))
+  // The edge is rounder at the shoulders and fuller in the middle, like a real leaf.
+  const r = f.r * (0.82 + 0.18 * Math.sin(t * Math.PI)) - notch + wave
+  return [12 + Math.cos(a) * r, by + Math.sin(a) * r]
+}
+
+function fanPath(f: Fan): string {
+  const by = f.baseY ?? 15
+  const edge = Array.from({ length: 61 }, (_, i) => fanPoint(f, i / 60))
+  const [lx, ly] = edge[0]
+  const [rx, ry] = edge[60]
+  // The sides curve in a little on their way up from the stalk.
+  const side = (x: number, y: number) => `${(12 + (x - 12) * 0.35).toFixed(2)} ${(by + (y - by) * 0.7).toFixed(2)}`
+  return (
+    `M12 ${by}Q${side(lx, ly)} ${lx.toFixed(2)} ${ly.toFixed(2)}` +
+    edge
+      .slice(1)
+      .map(([x, y]) => `L${x.toFixed(2)} ${y.toFixed(2)}`)
+      .join('') +
+    `Q${side(rx, ry)} 12 ${by}Z`
+  )
+}
+
+function fanVeins(f: Fan, count: number): string {
+  const by = f.baseY ?? 15
+  return Array.from({ length: count }, (_, i) => {
+    const t = (i + 0.5) / count
+    const [x, y] = fanPoint(f, t)
+    const at = (k: number) => `${(12 + (x - 12) * k).toFixed(2)} ${(by + (y - by) * k).toFixed(2)}`
+    // Veins start a little up the blade, so they don't crowd together at the stalk.
+    return `M${at(0.18)}L${at(0.9)}`
+  }).join('')
+}
+
+function Stalk({ f, width = 1.3 }: { f: Fan; width?: number }) {
+  const by = f.baseY ?? 15
+  return (
+    <path d={`M12 ${by}Q12.6 ${(by + 23) / 2} 11.4 23.2`} stroke="currentColor" strokeWidth={width} strokeLinecap="round" fill="none" />
+  )
+}
+
+function ginkgoLeaf(f: Fan, look: { veins?: number; veinColor?: string; outline?: boolean; edge?: string; fill?: string } = {}) {
+  return (
+    <>
+      <Stalk f={f} />
+      <path
+        d={fanPath(f)}
+        fill={look.outline ? 'none' : (look.fill ?? 'currentColor')}
+        stroke={look.edge ?? (look.outline ? 'currentColor' : 'none')}
+        strokeWidth={look.outline ? 1.3 : 0.8}
+        strokeLinejoin="round"
+      />
+      {look.veins ? (
+        <path
+          d={fanVeins(f, look.veins)}
+          stroke={look.veinColor ?? 'white'}
+          strokeOpacity={look.veinColor ? 0.8 : 0.35}
+          strokeWidth="0.5"
+          strokeLinecap="round"
+          fill="none"
+        />
+      ) : null}
+    </>
+  )
+}
+
+const classic: Fan = { span: 132, r: 11, notch: 3.2, notchWidth: 0.035, waves: 5, wave: 0.35 }
+
+/** Ten drawings of a ginkgo leaf, to choose from. */
+export const GINKGO_STYLES: { name: string; node: ReactNode }[] = [
+  { name: 'Classic', node: ginkgoLeaf(classic, { veins: 14 }) },
+  { name: 'Two lobes', node: ginkgoLeaf({ ...classic, notch: 6.5, notchWidth: 0.05 }, { veins: 14 }) },
+  { name: 'Wide fan', node: ginkgoLeaf({ span: 178, r: 10, waves: 7, wave: 0.3, baseY: 16 }, { veins: 16 }) },
+  {
+    name: 'Fine veins',
+    node: ginkgoLeaf(classic, { veins: 22, veinColor: '#a77a0c' }),
+  },
+  {
+    name: 'Turning',
+    node: (
+      <>
+        <defs>
+          <linearGradient id="tj-ginkgo-turn" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor="#9cbf4a" />
+            <stop offset="0.55" stopColor="#e3c43a" />
+            <stop offset="1" stopColor="#f2c230" />
+          </linearGradient>
+        </defs>
+        {ginkgoLeaf(classic, { veins: 14, fill: 'url(#tj-ginkgo-turn)' })}
+      </>
+    ),
+  },
+  { name: 'Golden edge', node: ginkgoLeaf(classic, { veins: 14, edge: '#b07a12' }) },
+  { name: 'Ruffled', node: ginkgoLeaf({ span: 160, r: 10.8, notch: 2.4, notchWidth: 0.03, waves: 11, wave: 0.7 }, { veins: 16 }) },
+  { name: 'Line drawing', node: ginkgoLeaf(classic, { outline: true, veins: 9, veinColor: 'currentColor' }) },
+  { name: 'Tall', node: ginkgoLeaf({ span: 105, r: 12.5, notch: 2.5, notchWidth: 0.05, waves: 3, wave: 0.4, baseY: 16.5 }, { veins: 11 }) },
+  { name: 'Scalloped', node: ginkgoLeaf({ span: 150, r: 10.8, notch: 4, notchWidth: 0.03, waves: 3, wave: 1.1 }, { veins: 14 }) },
+]
+/** The ginkgo drawing that lessons use. */
+export const GINKGO_STYLE = 0
+
 /** A whole-screen layer for things that fall or fly across it. */
 function Screen({ children }: { children: ReactNode }) {
   return <div className="pointer-events-none fixed inset-0 z-40 overflow-hidden">{children}</div>
 }
 
-type Piece = {
-  node: ReactNode
-  color: string
-  className?: string
-  style?: CSSProperties
-}
+type Piece = { node: ReactNode; color: string; className?: string; style?: CSSProperties }
 type Fall = {
   count: number
   shape: (rng: Rng) => Piece
@@ -163,8 +259,6 @@ type Fall = {
   wind?: Range
   /** Rises from the bottom instead of falling. */
   rise?: boolean
-  /** Starts each piece a little later the further right it is, like a curtain. */
-  sweep?: number
   /** How much of the screen's height it travels (vh). */
   reach?: Range
 }
@@ -182,7 +276,7 @@ function falling(f: Fall, rng: Rng): ReactNode {
       {Array.from({ length: f.count }, (_, i) => {
         const x = between([2, 98])
         const time = between(f.time)
-        const delay = between(f.delay) + (f.sweep ? (x / 100) * f.sweep : 0)
+        const delay = between(f.delay)
         const swing = between(f.swing)
         const turn = between(f.turn ?? [1400, 2400])
         const size = between(f.size)
@@ -242,38 +336,6 @@ function falling(f: Fall, rng: Rng): ReactNode {
 }
 
 const oneOf = (rng: Rng, xs: readonly string[]) => xs[Math.floor(rng() * xs.length)]
-const paper =
-  (colors: readonly string[]) =>
-  (rng: Rng): Piece => ({
-    node: null,
-    color: oneOf(rng, colors),
-    className: 'rounded-[2px] bg-current',
-    style: { height: 'auto', aspectRatio: rng() < 0.5 ? '1 / 1.6' : '1 / 1' },
-  })
-const confettiFlutter = (colors: readonly string[], count = 44): Fall => ({
-  count,
-  shape: paper(colors),
-  size: [7, 11],
-  time: [2600, 3600],
-  delay: [0, 700],
-  sway: [10, 30],
-  swing: [700, 1100],
-  spin: 'flip',
-  turn: [500, 900],
-})
-const sakura = (count: number, extra?: Partial<Fall>): Fall => ({
-  count,
-  shape: (rng) => ({ node: <Svg>{petal}</Svg>, color: oneOf(rng, PINK) }),
-  size: [11, 16],
-  time: [4200, 5600],
-  delay: [0, 1600],
-  sway: [24, 56],
-  swing: [1300, 1900],
-  tilt: [15, 35],
-  spin: 'flip',
-  turn: [1600, 2800],
-  ...extra,
-})
 const leaves = (node: ReactNode, colors: readonly string[], extra?: Partial<Fall>): Fall => ({
   count: 20,
   shape: (rng) => ({ node: <Svg>{node}</Svg>, color: oneOf(rng, colors) }),
@@ -288,134 +350,48 @@ const leaves = (node: ReactNode, colors: readonly string[], extra?: Partial<Fall
   ...extra,
 })
 
-function particles(kind: CelebrationKind, seed: number): ReactNode {
+function particles(kind: CelebrationKind, seed: number, ginkgo: number): ReactNode {
   const rng = seeded(seed)
-  const between = (a: number, b: number) => a + rng() * (b - a)
-
   switch (kind) {
-    case 'confetti':
-    case 'hop-confetti': {
-      const hop = kind === 'hop-confetti'
-      return (
-        <>
-          {hop && <div data-celebrate="hop" />}
-          <Screen>
-            {Array.from({ length: hop ? 24 : 36 }, (_, i) => (
-              <span
-                key={i}
-                data-fx
-                className="absolute top-0 left-0 rounded-[2px]"
-                style={
-                  {
-                    width: `${between(6, 10)}px`,
-                    height: `${between(10, 16)}px`,
-                    background: oneOf(rng, COLORS),
-                    '--x': `${between(0, 100)}vw`,
-                    '--drift': `${between(-60, 60)}px`,
-                    '--fall': `${between(55, 95)}vh`,
-                    '--r': `${between(-540, 540)}deg`,
-                    animation: `tj-fx-fall ${between(1600, 2400)}ms cubic-bezier(0.33, 0, 0.67, 1) ${between(0, 500) + (hop ? 450 : 0)}ms both`,
-                  } as Vars
-                }
-              />
-            ))}
-          </Screen>
-        </>
-      )
-    }
-    case 'confetti-flutter':
-      return falling(confettiFlutter(COLORS), rng)
-    case 'confetti-gold':
-      return falling(confettiFlutter(GOLD, 48), rng)
-    case 'confetti-teal':
-      return falling(confettiFlutter(TEAL, 48), rng)
-    case 'confetti-curtain':
-      // A dense sheet of confetti that sweeps across from left to right.
-      return falling(
-        {
-          ...confettiFlutter(COLORS, 80),
-          time: [1900, 2400],
-          delay: [0, 150],
-          sweep: 450,
-          sway: [6, 16],
-          swing: [500, 800],
-        },
-        rng,
-      )
-    case 'confetti-pop':
-      // One pop from the top of the card: pieces shoot up, slow at the top, then flutter down.
-      return (
-        <div className="pointer-events-none absolute top-14 left-1/2">
-          {Array.from({ length: 40 }, (_, i) => {
-            const angle = between(-Math.PI * 0.9, -Math.PI * 0.1)
-            const power = between(110, 220)
-            return (
-              <span
-                key={i}
-                data-fx
-                className="absolute block"
-                style={
-                  {
-                    '--dx': `${Math.cos(angle) * power * 1.3}px`,
-                    '--dy': `${Math.sin(angle) * power}px`,
-                    animation: `tj-fx-popup ${between(1700, 2300)}ms linear ${between(80, 180)}ms both`,
-                  } as Vars
-                }
-              >
-                <span
-                  className="-mt-1 -ml-1 block rounded-[2px]"
-                  style={
-                    {
-                      width: `${between(6, 9)}px`,
-                      height: `${between(9, 14)}px`,
-                      background: oneOf(rng, COLORS),
-                      '--axis': `${between(-1, 1).toFixed(2)} 1 0.2`,
-                      animation: `tj-fx-tumble ${between(450, 800)}ms linear 0ms 5 both`,
-                    } as Vars
-                  }
-                />
-              </span>
-            )
-          })}
-        </div>
-      )
-    case 'sakura':
-      return falling(sakura(26), rng)
-    case 'hop-sakura':
+    case 'hop-flutter':
+      // The learned tiles hop once in a wave (see index.css) as paper confetti flutters down.
       return (
         <>
           <div data-celebrate="hop" />
-          {falling(sakura(16, { delay: [400, 1800] }), rng)}
+          {falling(
+            {
+              count: 40,
+              shape: (r) => ({
+                node: null,
+                color: oneOf(r, COLORS),
+                className: 'rounded-[2px] bg-current',
+                style: { height: 'auto', aspectRatio: r() < 0.5 ? '1 / 1.6' : '1 / 1' },
+              }),
+              size: [7, 11],
+              time: [2600, 3600],
+              delay: [250, 950],
+              sway: [10, 30],
+              swing: [700, 1100],
+              spin: 'flip',
+              turn: [500, 900],
+            },
+            rng,
+          )}
         </>
       )
-    case 'sakura-breeze':
-      // A spring gust: petals blow in from the left and drift across as they fall.
-      return falling(
-        sakura(30, {
-          wind: [30, 55],
-          time: [3800, 5000],
-          delay: [0, 1400],
-          sway: [10, 24],
-          tilt: [20, 40],
-        }),
-        rng,
-      )
-    case 'ume':
-      // Whole plum blossoms, turning slowly as they fall.
+    case 'sakura':
       return falling(
         {
-          count: 18,
-          shape: (r) => ({
-            node: <Svg>{ume}</Svg>,
-            color: oneOf(r, ['#f2a7b7', '#f7c4cf', '#e88aa0', '#f5b3c2']),
-          }),
-          size: [14, 20],
-          time: [4000, 5200],
-          delay: [0, 1400],
-          sway: [16, 36],
-          swing: [1400, 2000],
-          spin: 'twirl',
-          turn: [2600, 4000],
+          count: 26,
+          shape: (r) => ({ node: <Svg>{petal}</Svg>, color: oneOf(r, PINK) }),
+          size: [11, 16],
+          time: [4200, 5600],
+          delay: [0, 1600],
+          sway: [24, 56],
+          swing: [1300, 1900],
+          tilt: [15, 35],
+          spin: 'flip',
+          turn: [1600, 2800],
         },
         rng,
       )
@@ -424,47 +400,13 @@ function particles(kind: CelebrationKind, seed: number): ReactNode {
     case 'momiji':
       return falling(leaves(maple, ['#e2563c', '#d9412e', '#ef8a3c', '#c7362b', '#f0a23a']), rng)
     case 'ginkgo':
-      return falling(
-        leaves(ginkgo, ['#f2c230', '#e8b21c', '#f6d55c', '#dca528'], {
-          count: 22,
-          turn: [1500, 2600],
-        }),
-        rng,
-      )
-    case 'fireflies':
-      // A summer evening: small lights drift up from below and blink.
-      return falling(
-        {
-          count: 22,
-          shape: (r) => ({
-            node: null,
-            color: '#e2c534',
-            className: 'rounded-full bg-current shadow-[0_0_10px_3px_rgb(226_197_52/0.65)]',
-            style: {
-              animation: `tj-fx-blink ${Math.round(500 + r() * 400)}ms ease-in-out ${Math.round(r() * 600)}ms 6 alternate both`,
-            },
-          }),
-          size: [5, 8],
-          time: [3400, 4400],
-          delay: [0, 900],
-          sway: [20, 50],
-          swing: [1100, 1600],
-          tilt: [0, 0],
-          spin: 'none',
-          rise: true,
-          reach: [45, 85],
-        },
-        rng,
-      )
+      return falling(leaves(GINKGO_STYLES[ginkgo].node, GOLD, { count: 22, size: [18, 26], turn: [1500, 2600] }), rng)
     case 'dandelion':
       // Seeds lifting off and floating up and away on a light wind.
       return falling(
         {
           count: 16,
-          shape: () => ({
-            node: <Svg>{seedHead}</Svg>,
-            color: 'color-mix(in oklab, var(--muted-foreground), transparent 15%)',
-          }),
+          shape: () => ({ node: <Svg>{seedHead}</Svg>, color: 'color-mix(in oklab, var(--muted-foreground), transparent 15%)' }),
           size: [20, 28],
           time: [4400, 5600],
           delay: [0, 1400],
@@ -499,47 +441,26 @@ function particles(kind: CelebrationKind, seed: number): ReactNode {
         },
         rng,
       )
-    case 'snow-crystals':
-      return falling(
-        {
-          count: 20,
-          shape: (r) => ({
-            node: <Svg>{crystal}</Svg>,
-            color: oneOf(r, ['#8fb9e0', '#a8c9ea', '#7aa9d6']),
-          }),
-          size: [14, 22],
-          time: [4800, 6000],
-          delay: [0, 1600],
-          sway: [12, 28],
-          swing: [1700, 2400],
-          tilt: [0, 0],
-          spin: 'twirl',
-          turn: [3500, 5500],
-        },
-        rng,
-      )
-    case 'hop':
-    case 'tile-flip':
-    case 'tile-squash':
-    case 'tile-wiggle':
-      // The tiles do the moving (see index.css).
-      return <div data-celebrate={kind === 'hop' ? 'hop' : kind.slice(5)} />
   }
 }
 
 /** The celebration for a lesson: a cheer above the heading and one of the effects. */
-export function Celebration({ kind, seed = 1 }: { kind: CelebrationKind; seed?: number }) {
+export function Celebration({ kind, seed = 1, ginkgo = GINKGO_STYLE }: { kind: CelebrationKind; seed?: number; ginkgo?: number }) {
   return (
     <>
-      <p className="animate-streak text-sm font-extrabold text-primary">{CHEERS[CELEBRATIONS.indexOf(kind) % CHEERS.length]}</p>
+      <p className="animate-streak text-sm font-extrabold text-primary">{CHEERS[Math.abs(Math.floor(seed)) % CHEERS.length]}</p>
       <div aria-hidden="true" className="contents">
-        {particles(kind, seed)}
+        {particles(kind, seed, ginkgo)}
       </div>
     </>
   )
 }
 
-/** Picks a celebration for a lesson, so they take turns rather than repeat. */
-export function celebrationFor(seed: number): CelebrationKind {
-  return CELEBRATIONS[Math.abs(Math.floor(seed)) % CELEBRATIONS.length]
+/** A still drawing of one ginkgo style, for choosing between them. */
+export function GinkgoDrawing({ index, className }: { index: number; className?: string }) {
+  return (
+    <span aria-hidden="true" className={cn('block text-[#e8b21c]', className)}>
+      <Svg>{GINKGO_STYLES[index].node}</Svg>
+    </span>
+  )
 }

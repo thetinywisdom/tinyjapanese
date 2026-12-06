@@ -1,11 +1,23 @@
 import { render, screen } from '@testing-library/react'
-import { Celebration, CELEBRATIONS, celebrationFor } from './Celebration'
+import { Celebration, CELEBRATIONS, celebrationFor, DEFAULT_CELEBRATION, GINKGO_STYLES, seasonOf } from './Celebration'
 import { streakCheer } from './StreakBadge'
 
-test('there are twenty-two celebrations, and lesson after lesson takes them in turn', () => {
-  expect(new Set(CELEBRATIONS).size).toBe(22)
-  expect(CELEBRATIONS.map((_, i) => celebrationFor(i))).toEqual([...CELEBRATIONS])
-  expect(celebrationFor(1234 + 1)).not.toBe(celebrationFor(1234))
+const day = (month: number) => new Date(2026, month - 1, 15)
+
+test('lessons take turns between the default and what falls this season', () => {
+  expect([0, 2, 4].map((n) => celebrationFor(n, day(12)))).toEqual([DEFAULT_CELEBRATION, DEFAULT_CELEBRATION, DEFAULT_CELEBRATION])
+  expect(celebrationFor(1, day(1))).toBe('snow')
+  expect(celebrationFor(1, day(7))).toBe('summer-leaves')
+  expect([1, 3, 5].map((n) => celebrationFor(n, day(4)))).toEqual(['sakura', 'dandelion', 'sakura'])
+  expect([1, 3].map((n) => celebrationFor(n, day(10)))).toEqual(['momiji', 'ginkgo'])
+})
+
+test('the seasons follow the months in Japan', () => {
+  expect([1, 3, 6, 9, 12].map((m) => seasonOf(day(m)))).toEqual(['winter', 'spring', 'summer', 'autumn', 'winter'])
+})
+
+test('there are ten ginkgo drawings to choose from', () => {
+  expect(new Set(GINKGO_STYLES.map((g) => g.name)).size).toBe(10)
 })
 
 test.each(CELEBRATIONS)('the %s celebration cheers in words and keeps its decoration from screen readers', (kind) => {
