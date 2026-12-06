@@ -327,7 +327,9 @@ function Result({
   const what = area === 'verbs' ? 'verb forms' : 'grammar patterns'
   const one = area === 'verbs' ? 'form' : 'pattern'
   const title = passedAll ? `You know the ${what} well` : `Start with ${start} ${area === 'verbs' ? 'verb forms' : 'grammar'}`
-  const shown = placed.slice(0, TILE_CAP)
+  // A form's exceptions are saved with it but not shown: the result counts forms.
+  const counted = placed.filter((id) => !id.startsWith('exception:'))
+  const shown = counted.slice(0, TILE_CAP)
   // The result as Settings shows it under Find your level.
   const recordResult = (settings: Settings): Settings => ({
     ...settings,
@@ -340,7 +342,7 @@ function Result({
           {title}
         </h1>
         <p className="animate-rise text-base [animation-delay:60ms]">{summary(area, results)}</p>
-        {placed.length > 0 ? (
+        {counted.length > 0 ? (
           <>
             <ul aria-label="Counted as mastered" className="my-1 flex flex-wrap justify-center gap-1.5">
               {shown.map((id, n) => (
@@ -354,16 +356,16 @@ function Result({
                   />
                 </li>
               ))}
-              {placed.length > shown.length && (
+              {counted.length > shown.length && (
                 <li className="flex h-11 items-center px-2 text-base font-semibold text-muted-foreground">
-                  and {placed.length - shown.length} more
+                  and {counted.length - shown.length} more
                 </li>
               )}
             </ul>
             <p className="text-base text-muted-foreground">
-              {placed.length === 1
+              {counted.length === 1
                 ? `This ${one} counts as mastered and comes back in Review now and then.`
-                : `These ${placed.length} ${one}s count as mastered and come back in Review now and then.`}
+                : `These ${counted.length} ${one}s count as mastered and come back in Review now and then.`}
             </p>
           </>
         ) : (
@@ -371,7 +373,7 @@ function Result({
         )}
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
-        {placed.length > 0 ? (
+        {counted.length > 0 ? (
           <Button
             className={bigButton}
             onClick={() => {

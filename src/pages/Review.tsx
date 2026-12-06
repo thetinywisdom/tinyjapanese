@@ -39,7 +39,7 @@ function makeRound(progress: Progress, seed: number): Round | null {
   if (!picked.length) return null
   const rng = seeded(seed)
   const items = picked.map((p) => courseItem(course, p.id)!)
-  return { items, before: picked, questions: items.flatMap((item, i) => reviewQuestions(item, picked[i], course, rng)) }
+  return { items, before: picked, questions: items.flatMap((item, i) => reviewQuestions(item, picked[i], course, rng, (id) => id in progress.items)) }
 }
 
 function ReviewPage({ seed }: { seed?: number }) {

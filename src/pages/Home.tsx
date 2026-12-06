@@ -79,7 +79,7 @@ function HomePage() {
     round.some((i) => i.id.startsWith('kana:')) && 'kana',
     round.some((i) => i.id.startsWith('kanji:')) && 'kanji',
     round.some((i) => i.id.startsWith('word:')) && 'words',
-    round.some((i) => i.id.startsWith('form:')) && 'verb forms',
+    round.some((i) => i.id.startsWith('form:') || i.id.startsWith('exception:')) && 'verb forms',
     round.some((i) => i.id.startsWith('grammar:')) && 'grammar patterns',
   ].filter(Boolean)
   const dueTiles = round

@@ -6,7 +6,7 @@ import type { StartLevel } from '@/lib/progress/types'
 import { blankQuestion, grammarId } from './grammar'
 import { kanaId, kanjiId } from './questions'
 import { shuffle, type Rng } from './random'
-import { conjugate, FORMS, formId, type FormKey } from './verbs'
+import { conjugate, EXCEPTIONS, exceptionId, FORMS, formId, type FormKey } from './verbs'
 
 export const STAGE_SIZE = 8
 /** Right answers out of 8 that pass a stage. */
@@ -99,7 +99,12 @@ export function grammarStage(level: JlptLevel, all: GrammarPattern[], rng: Rng):
 
 /** Every item a stage stands for: the forms or patterns of that level. Kana and kanji stages only pick where lessons start. */
 export function stageItems(area: Area, stage: Stage): string[] {
-  if (area === 'verbs') return FORMS.filter((f) => FORM_LEVEL[f.key] === stage).map((f) => formId(f.key))
+  // A form's exceptions go with the form that teaches them.
+  if (area === 'verbs')
+    return FORMS.filter((f) => FORM_LEVEL[f.key] === stage).flatMap((f) => [
+      formId(f.key),
+      ...EXCEPTIONS.filter((e) => e.lesson === f.key).map((e) => exceptionId(e.key)),
+    ])
   if (area === 'grammar') return GRAMMAR_INDEX.filter((p) => p.level === stage).map((p) => grammarId(p.id))
   return []
 }
@@ -125,7 +130,8 @@ export function placedItems(area: Area, results: StageResult[]): string[] {
   return results
     .filter((r) => r.right >= PASS_MARK)
     .flatMap((r) => {
-      const missed = new Set(r.missed)
+      // A missed form keeps its exceptions to be taught with it.
+      const missed = new Set([...r.missed, ...EXCEPTIONS.filter((e) => r.missed.includes(formId(e.lesson))).map((e) => exceptionId(e.key))])
       return stageItems(area, r.stage).filter((id) => !missed.has(id))
     })
 }

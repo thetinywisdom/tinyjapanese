@@ -88,7 +88,8 @@ test('verb forms passed count as mastered, the missed ones stay to learn, and it
   expect(within(screen.getByRole('list', { name: 'Counted as mastered' })).getAllByRole('img')).toHaveLength(7)
   await user.click(screen.getByRole('button', { name: 'Mark as mastered' }))
   const items = storedItems()
-  expect(Object.keys(items)).toHaveLength(7)
+  // The forms and the exceptions they teach (する, 来る and ある come with N5's polite forms and plain negative).
+  expect(Object.keys(items).filter((id) => id.startsWith('form:'))).toHaveLength(7)
   expect(items[n5[7].itemId]).toBeUndefined()
   for (const item of Object.values(items)) expect(itemState(item)).toBe('known')
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ verbs: 'N4' })

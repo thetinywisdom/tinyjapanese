@@ -37,9 +37,13 @@ import {
 const SQUARES = 7
 const PILL_GAP = 8
 const STACK_ROOM = 44 + 6 + PILL_GAP
-// About 15px a character, or 10px a kana of the furigana over it when that is wider.
-const pillWidth = (t: Tile) =>
-  (t.furigana ?? [[t.text]]).reduce((n, [text, reading]) => n + Math.max([...text].length * 15, reading ? [...reading].length * 10 : 0), 0) + 24 + PILL_GAP
+// A character is as wide as the type: 20px in a tall pill (it carries furigana), 16px otherwise; or 10px a kana
+// of the furigana over it when that is wider. Then 26px of padding and border; never narrower than 44px.
+const pillWidth = (t: Tile, tall: boolean) =>
+  Math.max(
+    44,
+    (t.furigana ?? [[t.text]]).reduce((n, [text, reading]) => n + Math.max([...text].length * (tall ? 20 : 16), reading ? [...reading].length * 10 : 0), 0) + 26,
+  ) + PILL_GAP
 
 /** The +N stack at the end of a row: it opens the section, like the row's title. */
 function StackLink({ section, more, className }: { section: Section; more: number; className?: string }) {
@@ -78,13 +82,14 @@ function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[];
   }
   // As many pills as fit on one line, then the stack; all of them when they fit without it.
   const room = width || 340
-  const total = tiles.reduce((n, t) => n + pillWidth(t), 0)
+  const tall = hasFurigana(section)
+  const total = tiles.reduce((n, t) => n + pillWidth(t, tall), 0)
   let used = 0
   let k = 0
   if (total <= room + PILL_GAP) k = tiles.length
   else
-    while (k < tiles.length && used + pillWidth(tiles[k]) <= room - STACK_ROOM) {
-      used += pillWidth(tiles[k])
+    while (k < tiles.length && used + pillWidth(tiles[k], tall) <= room - STACK_ROOM) {
+      used += pillWidth(tiles[k], tall)
       k++
     }
   const first = tiles.slice(0, Math.max(k, 1))
@@ -92,7 +97,7 @@ function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[];
     <ul ref={ref} aria-label={section.title} className="flex items-center gap-2">
       {first.map((t) => (
         <li key={t.key}>
-          <ProgressTile tile={t} shape="pill" tall={hasFurigana(section)} onOpen={onOpen} />
+          <ProgressTile tile={t} shape="pill" tall={tall} onOpen={onOpen} />
         </li>
       ))}
       {first.length < tiles.length && (

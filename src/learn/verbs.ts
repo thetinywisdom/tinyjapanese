@@ -1,4 +1,4 @@
-import { VERBS, type Verb, type VerbGroup } from '@/content/verbs'
+import { VERBS, verbByWord, verbFurigana, type Verb, type VerbGroup } from '@/content/verbs'
 import type { Furigana } from '@/content/types'
 import { shuffle, type Rng } from './random'
 
@@ -73,6 +73,12 @@ const toTa = (te: string) => te.replace(/て$/, 'た').replace(/で$/, 'だ')
 const ROW_NAME = { i: 'い', a: 'あ', e: 'え', o: 'お' } as const
 
 const isIku = (v: Verb) => v.word === '行く'
+
+/** Forms a verb makes its own way, apart from する and 来る: ある's negatives, くれる's command. */
+const OWN_FORMS: Record<string, Partial<Record<FormKey, string>>> = {
+  ある: { nai: 'ない', nakatta: 'なかった' },
+  くれる: { imperative: 'くれ' },
+}
 const last = (v: Verb) => v.reading.slice(-1)
 
 /** The changed sound for a u-verb: き for く in the い row, いて for く in the te-form. */
@@ -96,6 +102,8 @@ export function conjugate(v: Verb, form: FormKey): Conjugated {
   if (v.word === '来る') {
     return { kana: r.kuru, written: '来' + r.kuru.slice(1), furigana: [['来', r.kuru[0]], [r.kuru.slice(1)]] }
   }
+  const own = OWN_FORMS[v.word]?.[form]
+  if (own) return spell(v, own)
   let kana: string
   if (v.word === 'する') kana = r.suru
   else if (v.group === 'ru') kana = v.reading.slice(0, -1) + r.ru
@@ -114,10 +122,25 @@ function spell(v: Verb, kana: string): Conjugated {
   return { kana, written: head[0] + rest, furigana: [[head[0], head[1]], [rest]] }
 }
 
+/** What the rule for its kind would make: くれろ for くれる's command, 行いて for 行く's te-form. */
+export function byRule(v: Verb, form: FormKey): Conjugated {
+  const r = RULES[form]
+  if (v.group === 'ru') return spell(v, v.reading.slice(0, -1) + r.ru)
+  if (v.group === 'u') {
+    const { change, add } = r.u
+    const te = TE[last(v)]
+    const sound = change === 'te' ? te : change === 'ta' ? toTa(te) : ROWS[change][last(v)]
+    return spell(v, v.reading.slice(0, -1) + sound + add)
+  }
+  return conjugate(v, form)
+}
+
 /** A sentence that shows the one step that makes this form of this verb. */
 export function explain(v: Verb, form: FormKey): string {
   const r = RULES[form]
   const c = conjugate(v, form)
+  const own = OWN_FORMS[v.word]?.[form]
+  if (own) return `${v.word} is the one exception: ${own}, not ${byRule(v, form).written}.`
   if (v.group === 'irregular') return `${v.word} is irregular: ${c.written}${c.written !== c.kana ? `, read ${c.kana}` : ''}.`
   if (v.group === 'ru') return `${v.word} is a ru-verb: drop る, then add ${r.ru}.`
   const { change } = r.u
@@ -235,4 +258,67 @@ export function soundChanges(key: 'te' | 'ta' | 'tara'): { sounds: string; endin
     { sounds: 'ぐ', ending: end('いで'), examples: [v('泳ぐ')] },
     { sounds: 'す', ending: end('して'), examples: [v('話す')] },
   ]
+}
+
+export type ExceptionKey = 'suru' | 'kuru' | 'iku' | 'aru' | 'kureru'
+
+/** A verb that doesn't follow its kind's rule, learned and reviewed as an item of its own. */
+export interface VerbException {
+  key: ExceptionKey
+  verb: Verb
+  /** The forms it makes its own way, in teaching order. */
+  forms: FormKey[]
+  /** The lesson that teaches it: the first of its forms. */
+  lesson: FormKey
+}
+
+const ALL_FORMS = FORMS.map((f) => f.key)
+const own = (word: string, reading: string, meaning: string, group: VerbGroup): Verb => ({
+  id: word,
+  word,
+  reading,
+  meaning,
+  group,
+  furigana: verbFurigana(word, reading),
+})
+
+/** In the order lessons meet them: する and 来る from the first lesson, ある with the plain negative, 行く with the te-form, くれる with the command. */
+export const EXCEPTIONS: VerbException[] = [
+  { key: 'suru', verb: verbByWord('する')!, forms: ALL_FORMS, lesson: 'masu' },
+  { key: 'kuru', verb: verbByWord('来る')!, forms: ALL_FORMS, lesson: 'masu' },
+  // Not in the practice verbs: their other forms are rare or odd (あれる, くれさせる).
+  { key: 'aru', verb: own('ある', 'ある', 'to be, to have (things)', 'u'), forms: ['nai', 'nakatta'], lesson: 'nai' },
+  { key: 'iku', verb: verbByWord('行く')!, forms: ['te', 'ta', 'tara'], lesson: 'te' },
+  { key: 'kureru', verb: own('くれる', 'くれる', 'to give (to me)', 'ru'), forms: ['imperative'], lesson: 'imperative' },
+]
+
+export const exceptionId = (key: ExceptionKey) => `exception:${key}`
+export const exceptionByKey = (key: ExceptionKey) => EXCEPTIONS.find((e) => e.key === key)!
+
+/** The exceptions a form's lesson teaches. */
+export const exceptionsOf = (form: FormKey) => EXCEPTIONS.filter((e) => e.lesson === form)
+
+/** Ask an exception's form; the answer counts toward the exception, not the form. */
+export function exceptionQuestion(e: VerbException, form: FormKey): VerbFormQuestion {
+  return { ...formQuestion(form, e.verb), itemId: exceptionId(e.key) }
+}
+
+/** The forms of an exception a learner has met: those whose lesson is learned, or its own lesson's form. */
+export function metForms(e: VerbException, learned: (id: string) => boolean): FormKey[] {
+  const met = e.forms.filter((f) => learned(formId(f)))
+  return met.length ? met : [e.lesson]
+}
+
+/** A lesson's practice with its exceptions in it: each once, unless the practice already asks that verb. */
+export function lessonPractice(form: VerbForm, rng: Rng): VerbFormQuestion[] {
+  const qs = form.practice(rng)
+  const extra = exceptionsOf(form.key).map((e) => {
+    const i = qs.findIndex((q) => q.verb.word === e.verb.word)
+    if (i >= 0) {
+      qs[i] = exceptionQuestion(e, form.key)
+      return null
+    }
+    return exceptionQuestion(e, form.key)
+  })
+  return shuffle([...qs, ...extra.filter((q): q is VerbFormQuestion => q !== null)], rng)
 }
