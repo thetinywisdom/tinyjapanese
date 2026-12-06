@@ -4,7 +4,7 @@ import { JLPT_LEVELS, type Course, type CourseKanji, type JlptLevel, type Kana, 
 import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { kanaId, kanaQuestions, kanjiId, meaningQuestion, readingQuestions, wordId, wordQuestions, type Question } from './questions'
 import { shuffle, type Rng } from './random'
-import { FORMS, formId, formQuestion, type VerbForm } from './verbs'
+import { EXCEPTIONS, exceptionId, exceptionQuestion, FORMS, formId, formQuestion, metForms, type VerbException, type VerbForm } from './verbs'
 import { VERBS } from '@/content/verbs'
 import { grammarNow, type GrammarPattern } from '@/content/grammar'
 import { blankQuestion, grammarId, grammarMeaning, grammarQuestions } from './grammar'
@@ -14,6 +14,7 @@ export type LessonItem =
   | { kind: 'word'; id: string; word: Word }
   | { kind: 'kana'; id: string; kana: Kana }
   | { kind: 'form'; id: string; form: VerbForm }
+  | { kind: 'exception'; id: string; exception: VerbException }
   | { kind: 'grammar'; id: string; pattern: GrammarPattern }
 
 const meaningPool = (course: Course) => [...course.kanji.map((k) => k.meaning), ...course.words.map((w) => w.meaning)]
@@ -27,6 +28,10 @@ export function courseItem(course: Course, id: string): LessonItem | null {
   if (id.startsWith('form:')) {
     const form = FORMS.find((f) => formId(f.key) === id)
     return form ? { kind: 'form', id, form } : null
+  }
+  if (id.startsWith('exception:')) {
+    const exception = EXCEPTIONS.find((e) => exceptionId(e.key) === id)
+    return exception ? { kind: 'exception', id, exception } : null
   }
   if (id.startsWith('kana:')) {
     const kana = kanaCourse.find((k) => kanaId(k.char) === id)
@@ -81,6 +86,8 @@ export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): 
           ? kanaQuestions(item.kana, rng)
           : item.kind === 'form'
             ? item.form.practice(rng)
+            : item.kind === 'exception'
+              ? [exceptionQuestion(item.exception, item.exception.lesson)]
             : item.kind === 'grammar'
               ? grammarQuestions(item.pattern, grammarNow() ?? [item.pattern], rng)
               : wordQuestions(item.word, meaningPool(course), rng),
@@ -89,8 +96,17 @@ export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): 
   )
 }
 
-/** One review of an item: its meaning and one reading, a different reading each time. */
-export function reviewQuestions(item: LessonItem, progress: ItemProgress, course: Course, rng: Rng): Question[] {
+/**
+ * One review of an item: its meaning and one reading, a different reading each time.
+ * `learned` tells which other items are known, so an exception is only asked in forms already taught.
+ */
+export function reviewQuestions(
+  item: LessonItem,
+  progress: ItemProgress,
+  course: Course,
+  rng: Rng,
+  learned: (id: string) => boolean = () => false,
+): Question[] {
   if (item.kind === 'word') return wordQuestions(item.word, meaningPool(course), rng)
   if (item.kind === 'kana') return [kanaQuestions(item.kana, rng)[0]]
   // A verb form on any practice verb: knowing the form means making it for verbs not seen before.
@@ -99,6 +115,10 @@ export function reviewQuestions(item: LessonItem, progress: ItemProgress, course
     return [(progress.reviews ?? 0) % 2 === 0 ? blankQuestion(item.pattern, rng) : grammarMeaning(item.pattern, all, rng)]
   }
   if (item.kind === 'form') return [formQuestion(item.form.key, VERBS[Math.floor(rng() * VERBS.length)])]
+  if (item.kind === 'exception') {
+    const forms = metForms(item.exception, learned)
+    return [exceptionQuestion(item.exception, forms[Math.floor(rng() * forms.length)])]
+  }
   const readings = readingQuestions(item.kanji)
   const reading = readings[(progress.reviews ?? 0) % readings.length]
   return shuffle([reading, meaningOf(item, course, rng)], rng)

@@ -23,6 +23,6 @@ export const SWATCHES: Record<ColorTheme, Record<'light' | 'dark', Swatch>> = {
   },
   kin: {
     light: { page: '#faf6ef', mastered: '#edb333', onMastered: '#221c12', edge: '#ba8416', soft: '#ece7de', fill: '#e6d2ae', ink: '#221c12', muted: '#665f54' },
-    dark: { page: '#120f0a', mastered: '#d9a00f', onMastered: '#120f0a', edge: '#d9a00f', soft: '#28231c', fill: '#513c0e', ink: '#efebe4', muted: '#b0aaa0' },
+    dark: { page: '#120f0a', mastered: '#ecbd45', onMastered: '#120f0a', edge: '#ecbd45', soft: '#28231c', fill: '#7d6826', ink: '#efebe4', muted: '#b0aaa0' },
   },
 }

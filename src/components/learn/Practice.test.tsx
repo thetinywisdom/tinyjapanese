@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import course from '@/content/course'
 import { meaningQuestion, readingQuestions, wordQuestions, type Question, type ReadingQuestion } from '@/learn/questions'
+import { SETTLE_MS } from './HowItWorks'
 import { Practice } from './Practice'
 
 const day = course.kanji.find((k) => k.char === '日')!
@@ -123,10 +124,28 @@ test('a right choice is marked once, on the choice itself', async () => {
   expect(document.querySelectorAll('[data-check]')).toHaveLength(1)
 })
 
+/** Lets the explanation settle, as a reader would. */
+const later = async () => {
+  const now = performance.now()
+  vi.spyOn(performance, 'now').mockReturnValue(now + SETTLE_MS)
+}
+afterEach(() => vi.restoreAllMocks())
+
+test('a double Enter on a missed answer keeps the explanation on screen; a tap still continues', async () => {
+  const { user } = setup()
+  await user.type(input(), 'mizu{Enter}{Enter}')
+  expect(screen.getByText("Here's how it works")).toBeInTheDocument()
+  await user.keyboard('{Enter>3/}')
+  expect(screen.getByText("Here's how it works")).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Continue' }))
+  expect(screen.queryByText("Here's how it works")).not.toBeInTheDocument()
+})
+
 test('extra Enters after Continue never pick a choice on a meaning question that comes next', async () => {
   const q = meaningQuestion('kanji:水', '水', 'water', ['water', 'fire', 'tree', 'gold'], () => 0.5)
   const { user } = setup([nichi, q])
   await user.type(input(), 'mizu{Enter}')
+  await later()
   await user.keyboard('{Enter}{Enter}')
   expect(screen.queryByText("Here's how it works")).not.toBeInTheDocument()
   expect(position()).toBe('2 of 3')

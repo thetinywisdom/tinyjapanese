@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { toRomaji } from 'wanakana'
-import { FORMS } from '@/learn/verbs'
+import { FORMS, lessonPractice } from '@/learn/verbs'
 import { seeded } from '@/learn/random'
 import { learnItem } from '@/learn/schedule'
 import { renderWithProgress, seedProgress, storedItems } from '@/test/progress'
@@ -23,7 +23,7 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
   await user.click(screen.getByRole('button', { name: 'Next' }))
   expect(screen.getByRole('heading', { level: 2, name: /^する and 来/ })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Practice it' }))
-  for (const q of FORMS[0].practice(seeded(3))) {
+  for (const q of lessonPractice(FORMS[0], seeded(3))) {
     expect(screen.getByText(`Type its ${q.formName}`)).toBeInTheDocument()
     await user.type(screen.getByRole('textbox'), toRomaji(q.answer.kana) + '{Enter}')
     await user.click(screen.getByRole('button', { name: 'Next' }))
@@ -31,7 +31,7 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
   expect(await screen.findByRole('heading', { level: 1, name: 'You learned the polite form' })).toBeInTheDocument()
   expect(screen.getByRole('progressbar', { name: 'Verb forms: 1 of 16' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Learn the polite negative' })).toBeInTheDocument()
-  expect(Object.keys(storedItems())).toEqual(['form:masu'])
+  expect(Object.keys(storedItems())).toEqual(['form:masu', 'exception:suru', 'exception:kuru'])
 })
 
 test('the next lesson is the first form not learned yet, without the three kinds again', () => {

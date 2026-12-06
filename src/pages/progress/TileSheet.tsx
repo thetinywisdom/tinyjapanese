@@ -10,12 +10,14 @@ import type { Furigana, Kana } from '@/content/types'
 import { verbByWord } from '@/content/verbs'
 import { kanjiId } from '@/learn/questions'
 import { DAY, FILL_LEVELS, fillLevel, itemState, PLACED_STREAK } from '@/learn/schedule'
-import { conjugate } from '@/learn/verbs'
+import { byRule, conjugate, FORMS, type FormKey } from '@/learn/verbs'
 import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { cn } from '@/lib/utils'
 import { Pieces } from '@/components/learn/Ruby'
 import { cap, STATE_NAME } from './parts'
 import { furiganaOf, type Tile } from './sections'
+
+const FORM_NAMES = Object.fromEntries(FORMS.map((f) => [f.key, f.name])) as Record<FormKey, string>
 
 /** The sound a kana's row is named by: a, ka… n, kya. */
 function rowName(k: Kana): string {
@@ -48,7 +50,7 @@ function statusLine(t: Tile, now: number): string {
           ? `the ${a.kanji.level} lessons`
           : a.kind === 'word'
             ? `the ${a.level} lessons`
-            : a.kind === 'form'
+            : a.kind === 'form' || a.kind === 'exception'
               ? 'the verb form lessons'
               : `the ${a.level} grammar lessons`
     return `You'll meet it in ${lessons}.`
@@ -178,6 +180,27 @@ function Body({ tile, progress }: { tile: Tile; progress: Progress }) {
       </Part>
     )
   }
+  if (a.kind === 'exception') {
+    const { verb, forms } = a.exception
+    // する and 来る change in every form: three show how. The others break the rule in one or two.
+    const shown: FormKey[] = forms.length > 3 ? ['masu', 'nai', 'te'] : forms
+    return (
+      <Part title="Its own forms">
+        {shown.map((f) => {
+          const rule = byRule(verb, f)
+          const right = conjugate(verb, f)
+          return (
+            <Line
+              key={f}
+              ja={<Ja text={right.furigana} />}
+              about={cap(FORM_NAMES[f])}
+              end={rule.kana !== right.kana ? <s><Ja text={rule.furigana} /></s> : undefined}
+            />
+          )
+        })}
+      </Part>
+    )
+  }
   const g = grammar?.find((p) => p.id === a.id)
   const ex = g?.examples[0]
   return ex ? (
@@ -202,6 +225,8 @@ function heading(t: Tile, grammarMeaning: string | undefined): { title: string; 
       return { title: cap(a.meaning || t.text), sub: [!t.furigana && a.reading !== t.text && a.reading, `${a.level} word`].filter(Boolean).join(' · ') }
     case 'form':
       return { title: cap(a.form.name), sub: 'Verb form' }
+    case 'exception':
+      return { title: cap(a.exception.verb.meaning), sub: 'Verb exception' }
     case 'grammar':
       return { title: cap(grammarMeaning ?? a.pattern), sub: `${a.level} grammar` }
   }

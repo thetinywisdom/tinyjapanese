@@ -30,6 +30,8 @@ export function SessionHeader({
   label,
   confirm,
   headingRef,
+  leaveTo,
+  leaveWhat,
 }: {
   title: ReactNode
   /** The title is the page's h1. */
@@ -42,6 +44,9 @@ export function SessionHeader({
   /** What leaving loses, to ask before going. Left out, the button simply goes home. */
   confirm?: string
   headingRef?: React.Ref<HTMLHeadingElement>
+  /** Where ✕ goes (home unless given), and how its question is worded. */
+  leaveTo?: string
+  leaveWhat?: { title: string; stay: string; leave: string }
 }) {
   // Outside the app's router (a component test), there is nowhere to go back to.
   const routed = useInRouterContext()
@@ -51,7 +56,7 @@ export function SessionHeader({
   return (
     <div className="grid gap-2">
       <div className="flex items-center gap-1 text-base font-bold">
-        {routed && <Leave confirm={confirm} />}
+        {routed && <Leave confirm={confirm} to={leaveTo} what={leaveWhat} />}
         <Title
           ref={heading ? headingRef : undefined}
           tabIndex={heading && headingRef ? -1 : undefined}
@@ -71,32 +76,42 @@ export function SessionHeader({
 }
 
 /** The way home: straight there, or after asking when leaving would lose something. */
-function Leave({ confirm }: { confirm?: string }) {
+export function Leave({
+  confirm,
+  to = '/',
+  what = { title: 'Leave this practice?', stay: 'Keep practicing', leave: 'Leave practice' },
+  className,
+}: {
+  confirm?: string
+  to?: string
+  what?: { title: string; stay: string; leave: string }
+  className?: string
+}) {
   const [asking, setAsking] = useState(false)
   const navigate = useNavigate()
   if (!confirm)
     return (
-      <Button asChild variant="ghost" size="icon" className={leaveButton}>
-        <Link to="/" aria-label="Leave and go home">
+      <Button asChild variant="ghost" size="icon" className={className ?? leaveButton}>
+        <Link to={to} aria-label="Leave and go home">
           <X className="size-[18px]" strokeWidth={2.5} aria-hidden="true" />
         </Link>
       </Button>
     )
   return (
     <>
-      <Button variant="ghost" size="icon" className={leaveButton} aria-label="Leave and go home" onClick={() => setAsking(true)}>
+      <Button variant="ghost" size="icon" className={className ?? leaveButton} aria-label={to === '/' ? 'Leave and go home' : what.leave} onClick={() => setAsking(true)}>
         <X className="size-[18px]" strokeWidth={2.5} aria-hidden="true" />
       </Button>
       <AlertDialog open={asking} onOpenChange={setAsking}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Leave this practice?</AlertDialogTitle>
+            <AlertDialogTitle>{what.title}</AlertDialogTitle>
             <AlertDialogDescription>{confirm}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel variant="default">Keep practicing</AlertDialogCancel>
-            <AlertDialogAction variant="ghost" onClick={() => navigate('/')}>
-              Leave practice
+            <AlertDialogCancel variant="default">{what.stay}</AlertDialogCancel>
+            <AlertDialogAction variant="ghost" onClick={() => navigate(to)}>
+              {what.leave}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

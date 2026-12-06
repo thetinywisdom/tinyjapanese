@@ -333,7 +333,7 @@ const backOf = (s: State): State | null => {
 }
 
 export default function Welcome() {
-  const { update } = useProgress()
+  const { progress, update } = useProgress()
   const navigate = useNavigate()
   const [state, setState] = useState<State>({ k: 'w' })
   const [burst, setBurst] = useState<{ k: number; id: number } | null>(null)
@@ -358,12 +358,16 @@ export default function Welcome() {
   }
   const answer = (i: number, option: string) => {
     if (option !== STAIR[i].answer) return go({ k: 't', i }) // a wrong pick is a "Not yet": it's taught, the climb stops
-    playWin(i)
+    if (progress.settings.sound !== false) playWin(i)
     setBurst({ k: i + 1, id: Date.now() })
     go(i + 1 < N ? { k: 's', i: i + 1 } : { k: 'done' })
   }
   const begin = (startLevel: StartLevel, to: string) => {
-    update((p) => ({ ...p, settings: { ...p.settings, startLevel } }))
+    // The climb is a kana and kanji placement too: Settings' Find your level shows where it put you.
+    update((p) => ({
+      ...p,
+      settings: { ...p.settings, startLevel, placement: { ...p.settings.placement, kana: startLevel === 'kana' ? 'Kana' : startLevel } },
+    }))
     navigate(to, { replace: true })
   }
 
@@ -491,7 +495,7 @@ export default function Welcome() {
             <Button key="first" className={cn(bigButton, 'tj-onb-in')} onClick={() => begin(result.start, '/learn')}>
               Start first lesson
             </Button>
-            <Button key="choose" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => begin(result.start, '/settings')}>
+            <Button key="choose" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => begin(result.start, '/settings#start')}>
               Choose where to start
             </Button>
           </>

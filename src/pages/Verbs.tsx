@@ -12,7 +12,7 @@ import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
-import { FORMS, formId, formsLearned, nextForm, type VerbForm } from '@/learn/verbs'
+import { exceptionId, exceptionsOf, FORMS, formId, formsLearned, lessonPractice, nextForm, type VerbForm } from '@/learn/verbs'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
@@ -92,9 +92,9 @@ export default function Verbs({ seed }: { seed?: number }) {
         <h1 className="sr-only">Practice</h1>
         <Practice
           key={round}
-          questions={form.practice(seeded(base + round))}
+          questions={lessonPractice(form, seeded(base + round))}
           onFinish={() => {
-            update((p) => ({ ...p, items: learnAll(p.items, [formId(form.key)], Date.now()) }))
+            update((p) => ({ ...p, items: learnAll(p.items, [formId(form.key), ...exceptionsOf(form.key).map((e) => exceptionId(e.key))], Date.now()) }))
             setStep({ kind: 'done' })
           }}
         />

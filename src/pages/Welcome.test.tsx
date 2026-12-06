@@ -67,4 +67,10 @@ test('reading every stone starts with N3, the highest start for now', async () =
   expect(screen.getByText('N3 is the highest start for now. N2 and N1 are on the way.')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Choose where to start' }))
   expect(startLevel()).toBe('N3')
+  // The climb counts as the kana and kanji placement.
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ kana: 'N3' })
+  // Settings opens on Where lessons start, with the picked level focused.
+  expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument()
+  expect(document.activeElement).toHaveAttribute('role', 'radio')
+  expect(document.activeElement).toHaveAttribute('data-state', 'checked')
 })

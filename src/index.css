@@ -243,13 +243,13 @@
     --border: #343028;
     --input: #6a6761;
     --ring: #efebe4;
-    --correct: #d9a00f;
+    --correct: #ecbd45;
     --incorrect: #f59e98;
-    --mastered: #d9a00f;
+    --mastered: #ecbd45;
     --on-mastered: #120f0a;
-    --mastered-edge: #d9a00f;
-    --learning: #8d7038;
-    --learning-fill: #513c0e;
+    --mastered-edge: #ecbd45;
+    --learning: #b39a58;
+    --learning-fill: #7d6826;
     --stack: #2d2821;
     --glass: rgba(27,24,18,0.86);
     --scrim: rgba(0,0,0,0.55);

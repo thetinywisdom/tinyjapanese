@@ -7,9 +7,9 @@ import { ItemTile } from '@/components/learn/ItemTile'
 import { Pieces, Ruby } from '@/components/learn/Ruby'
 import { LevelGate } from '@/components/LevelGate'
 import { BackLink } from '@/components/BackLink'
+import { SessionHeader } from '@/components/learn/SessionHeader'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
 import course from '@/content/course'
 import { GRAMMAR_INDEX, useGrammar, type GrammarPattern } from '@/content/grammar'
 import { grammarId } from '@/learn/grammar'
@@ -149,6 +149,8 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
   const [answers, setAnswers] = useState<(string | null | undefined)[][]>(() => stages.map(() => []))
   const [done, setDone] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
+  // Where Not now and leaving go: home on a first visit, else Settings, where the tests live.
+  const exitTo = area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'
 
   useEffect(() => {
     if (done) heading.current?.focus()
@@ -165,7 +167,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
       <main className={column}>
         {/* A page, not a card: the title says where you are, one line says what it is (design system, Hierarchy). */}
         <div className="grid animate-rise gap-2 pt-1">
-          <BackLink to={area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'} label="Back" />
+          <BackLink to={exitTo} label="Back" />
           <h1 className="text-3xl font-bold tracking-[-0.01em]">{info.title}</h1>
           <p className="text-base text-muted-foreground">{info.intro}</p>
         </div>
@@ -174,7 +176,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
             Start the test
           </Button>
           <Button asChild variant="ghost" className={cn(bigButton, 'text-muted-foreground')}>
-            <Link to={area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'}>Not now</Link>
+            <Link to={exitTo}>Not now</Link>
           </Button>
         </div>
       </main>
@@ -206,16 +208,17 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
   return (
     <main className={column}>
       <h1 className="sr-only">{info.title}</h1>
-      <div className="flex items-center gap-2 text-base font-bold">
-        <Button type="button" variant="ghost" onClick={back} className="-ml-3 h-11 rounded-full px-3 text-base font-bold">
-          <ChevronLeft className="size-4" strokeWidth={2.5} aria-hidden="true" />
-          Back
-        </Button>
-        <span className="ml-auto">
-          {info.stageName(stage)} · {at.question + 1} of {questions.length}
-        </span>
-      </div>
-      <Progress value={(at.question / questions.length) * 100} aria-label="Test progress" className="h-1" />
+      {/* The same line as a lesson's: ✕ to leave, where you are, how far along. Back sits below, as in lessons. */}
+      <SessionHeader
+        title={info.stageName(stage)}
+        pos={at.question}
+        total={questions.length}
+        value={(at.question / questions.length) * 100}
+        label="Test progress"
+        confirm="Your answers so far won't be saved."
+        leaveTo={exitTo}
+        leaveWhat={{ title: 'Leave this test?', stay: 'Keep going', leave: 'Leave test' }}
+      />
       <Card key={`${at.stage}-${at.question}`} className="animate-rise items-center gap-2 rounded-3xl px-5 py-5 text-center">
         <Question q={q} stage={stage} />
       </Card>
@@ -244,15 +247,20 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
           </li>
         ))}
       </ul>
-      <Button
-        type="button"
-        variant="ghost"
-        aria-pressed={chosen(null)}
-        onClick={() => answer(null)}
-        className={cn('h-12 rounded-full text-base font-bold text-muted-foreground', chosen(null) && 'bg-muted text-foreground')}
-      >
-        Not sure
-      </Button>
+      <div className="flex gap-3">
+        <Button type="button" variant="secondary" aria-label="Previous question" className="size-12 shrink-0 rounded-full" onClick={back}>
+          <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          aria-pressed={chosen(null)}
+          onClick={() => answer(null)}
+          className={cn('h-12 flex-1 rounded-full text-base font-bold text-muted-foreground', chosen(null) && 'bg-muted text-foreground')}
+        >
+          Not sure
+        </Button>
+      </div>
     </main>
   )
 }
@@ -327,7 +335,9 @@ function Result({
   const what = area === 'verbs' ? 'verb forms' : 'grammar patterns'
   const one = area === 'verbs' ? 'form' : 'pattern'
   const title = passedAll ? `You know the ${what} well` : `Start with ${start} ${area === 'verbs' ? 'verb forms' : 'grammar'}`
-  const shown = placed.slice(0, TILE_CAP)
+  // A form's exceptions are saved with it but not shown: the result counts forms.
+  const counted = placed.filter((id) => !id.startsWith('exception:'))
+  const shown = counted.slice(0, TILE_CAP)
   // The result as Settings shows it under Find your level.
   const recordResult = (settings: Settings): Settings => ({
     ...settings,
@@ -340,7 +350,7 @@ function Result({
           {title}
         </h1>
         <p className="animate-rise text-base [animation-delay:60ms]">{summary(area, results)}</p>
-        {placed.length > 0 ? (
+        {counted.length > 0 ? (
           <>
             <ul aria-label="Counted as mastered" className="my-1 flex flex-wrap justify-center gap-1.5">
               {shown.map((id, n) => (
@@ -354,16 +364,16 @@ function Result({
                   />
                 </li>
               ))}
-              {placed.length > shown.length && (
+              {counted.length > shown.length && (
                 <li className="flex h-11 items-center px-2 text-base font-semibold text-muted-foreground">
-                  and {placed.length - shown.length} more
+                  and {counted.length - shown.length} more
                 </li>
               )}
             </ul>
             <p className="text-base text-muted-foreground">
-              {placed.length === 1
+              {counted.length === 1
                 ? `This ${one} counts as mastered and comes back in Review now and then.`
-                : `These ${placed.length} ${one}s count as mastered and come back in Review now and then.`}
+                : `These ${counted.length} ${one}s count as mastered and come back in Review now and then.`}
             </p>
           </>
         ) : (
@@ -371,7 +381,7 @@ function Result({
         )}
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
-        {placed.length > 0 ? (
+        {counted.length > 0 ? (
           <Button
             className={bigButton}
             onClick={() => {

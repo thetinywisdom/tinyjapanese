@@ -37,6 +37,8 @@ const cardName = (it: LessonItem) =>
       ? `${it.kana.char}, ${it.kana.romaji}`
       : it.kind === 'form'
         ? `the ${it.form.name}`
+        : it.kind === 'exception'
+          ? `${it.exception.verb.word}, ${it.exception.verb.meaning}`
         : it.kind === 'grammar'
           ? `${it.pattern.pattern}, ${it.pattern.meaning}`
           : `${it.word.word}, ${it.word.meaning}`

@@ -10,12 +10,15 @@ import { cn } from '@/lib/utils'
 export function Group({
   label,
   labelId,
+  id,
   extra,
   info,
   children,
 }: {
   label: string
   labelId: string
+  /** For linking to the group: /settings#start. */
+  id?: string
   /** Quiet text on the right of the label, like "On this device only". */
   extra?: ReactNode
   /** An ⓘ button beside the label. */
@@ -23,7 +26,7 @@ export function Group({
   children: ReactNode
 }) {
   return (
-    <section aria-labelledby={labelId} className="flex flex-col gap-2">
+    <section id={id} aria-labelledby={labelId} className="flex scroll-mt-8 flex-col gap-2">
       <div className="flex min-h-4 items-center justify-between gap-3 px-1">
         <h2 id={labelId} className="flex items-center gap-0.5 text-xs font-semibold text-muted-foreground">
           {label}
