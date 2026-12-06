@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
@@ -172,6 +172,9 @@ function KanaHow({
 }
 
 /** What a wrong answer opens: the right answer in its word, and what the card taught. Nothing red, no score. */
+/** How long an explanation stays before Continue works: longer than a double press or a key repeat. */
+export const SETTLE_MS = 700
+
 export function HowItWorks({
   question: q,
   typed,
@@ -188,6 +191,17 @@ export function HowItWorks({
   const id = useId()
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => button.current?.focus(), [])
+  // A double or held-down Enter on the answer would land here and skip the explanation unread:
+  // Continue only works once the explanation has been on screen for a moment.
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = performance.now()
+  }, [])
+  const proceed = (e: MouseEvent<HTMLButtonElement>) => {
+    // detail 0: pressed from the keyboard. A tap or click always works.
+    if (e.detail === 0 && performance.now() - shownAt.current < SETTLE_MS) return
+    onContinue()
+  }
 
   const grammar = q.itemId.startsWith('grammar:') ? grammarNow()?.find((p) => grammarId(p.id) === q.itemId) : undefined
   if (q.type === 'kana-sound' || q.type === 'kana-pick' || q.type === 'verb-form' || q.type === 'grammar-blank' || grammar)
@@ -209,7 +223,7 @@ export function HowItWorks({
             ref={button}
             type="button"
             aria-describedby={id}
-            onClick={onContinue}
+            onClick={proceed}
             className="h-13 w-full rounded-full text-base font-bold"
           >
             Continue
@@ -288,7 +302,7 @@ export function HowItWorks({
           ref={button}
           type="button"
           aria-describedby={id}
-          onClick={onContinue}
+          onClick={proceed}
           className="h-13 w-full rounded-full text-base font-bold"
         >
           Continue
