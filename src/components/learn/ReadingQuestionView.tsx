@@ -55,14 +55,18 @@ export function ReadingQuestionView({
   const saidDifferently = right && q.type === 'reading' && q.word !== q.kanji && phase.typed !== q.highlight.sound
   const convert = (raw: string) => (kana ? raw : asKana(raw))
   // Once the keyboard has opened, scroll just enough that Check shows above it.
-  const keepInView = () =>
-    setTimeout(() => {
+  const scrollTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(scrollTimer.current), [])
+  const keepInView = () => {
+    clearTimeout(scrollTimer.current)
+    scrollTimer.current = setTimeout(() => {
       const button = next.current
-      const view = window.visualViewport
+      const view = typeof window === 'undefined' ? undefined : window.visualViewport
       if (!button || !view) return
       const hidden = button.getBoundingClientRect().bottom + 12 - (view.offsetTop + view.height)
       if (hidden > 0) window.scrollBy({ top: hidden, behavior: 'smooth' })
     }, 350)
+  }
 
   return (
     <form
