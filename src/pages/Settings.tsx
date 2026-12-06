@@ -1,4 +1,5 @@
-import { useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import { Check, Download, Info, Monitor, Moon, Sun, Upload, type LucideIcon } from 'lucide-react'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { ActionRow, Group, LabelRow, LinkRow, RowCard } from '@/components/GroupedList'
@@ -160,6 +161,15 @@ function placementValue(settings: SettingsData, area: keyof SettingsData['placem
 /** `preview`: the preview build, which can fill in made-up practice history to show what a review looks like. */
 export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1' }: { preview?: boolean }) {
   const { progress, update } = useProgress()
+  const { hash } = useLocation()
+  // Arriving from the welcome's "Choose where to start": straight to that group, its picked level focused.
+  useEffect(() => {
+    if (hash !== '#start') return
+    const group = document.getElementById('start')
+    group?.scrollIntoView?.({ block: 'start' })
+    const radio = group?.querySelector<HTMLElement>('[role=radio][data-state=checked]') ?? group?.querySelector<HTMLElement>('[role=radio]')
+    radio?.focus({ preventScroll: true })
+  }, [hash])
   const [pending, setPending] = useState<{ progress: Progress; exportedAt: number | null } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState('')
@@ -259,6 +269,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
       <Group
         label="Where lessons start"
         labelId={`${ids}-start`}
+        id="start"
         info={
           <InfoSheet label="About where lessons start" title="Where do lessons start?">
             {STARTS.map((s) => (

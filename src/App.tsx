@@ -30,8 +30,9 @@ const Welcome = lazy(() => import('./pages/Welcome'))
 /**
  * After going to another page, focus moves to its heading and the tab takes its name, as a
  * full page load would. Lazy pages arrive a moment later, so it waits a few frames for them.
+ * A link to a place on the page (/settings#start) leaves focus to the page, which moves it there.
  */
-function useFocusOnNavigate(pathname: string) {
+function useFocusOnNavigate(pathname: string, hash: string) {
   const first = useRef(true)
   useEffect(() => {
     if (first.current) {
@@ -50,7 +51,7 @@ function useFocusOnNavigate(pathname: string) {
       document.title = name && name !== 'Komichi' ? `${name} · Komichi` : 'Komichi'
       if (!h1.hasAttribute('tabindex')) h1.tabIndex = -1
       h1.classList.add('outline-none')
-      h1.focus({ preventScroll: true })
+      if (!hash) h1.focus({ preventScroll: true })
     }
     frame = requestAnimationFrame(find)
     return () => cancelAnimationFrame(frame)
@@ -59,8 +60,8 @@ function useFocusOnNavigate(pathname: string) {
 
 export function AppRoutes() {
   // A new key per page clears a load error once the learner goes somewhere else.
-  const { pathname } = useLocation()
-  useFocusOnNavigate(pathname)
+  const { pathname, hash } = useLocation()
+  useFocusOnNavigate(pathname, hash)
   // Every page after the first arrives with a short fade and rise; the first load shows at once.
   const [arrived] = useState(pathname)
   const [moved, setMoved] = useState(false)

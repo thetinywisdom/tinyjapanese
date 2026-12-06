@@ -363,7 +363,11 @@ export default function Welcome() {
     go(i + 1 < N ? { k: 's', i: i + 1 } : { k: 'done' })
   }
   const begin = (startLevel: StartLevel, to: string) => {
-    update((p) => ({ ...p, settings: { ...p.settings, startLevel } }))
+    // The climb is a kana and kanji placement too: Settings' Find your level shows where it put you.
+    update((p) => ({
+      ...p,
+      settings: { ...p.settings, startLevel, placement: { ...p.settings.placement, kana: startLevel === 'kana' ? 'Kana' : startLevel } },
+    }))
     navigate(to, { replace: true })
   }
 
@@ -491,7 +495,7 @@ export default function Welcome() {
             <Button key="first" className={cn(bigButton, 'tj-onb-in')} onClick={() => begin(result.start, '/learn')}>
               Start first lesson
             </Button>
-            <Button key="choose" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => begin(result.start, '/settings')}>
+            <Button key="choose" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => begin(result.start, '/settings#start')}>
               Choose where to start
             </Button>
           </>
