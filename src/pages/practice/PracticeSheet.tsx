@@ -4,7 +4,7 @@ import type { Question } from '@/learn/questions'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { useProgress } from '@/lib/progress/useProgress'
-import { Chips } from '../Progress'
+import { Chips } from '../progress/Chips'
 import { AREAS, sections, type Area, type Section } from '../progress/sections'
 
 // Verb forms and grammar keep their own questions (make the form, fill the gap): they come with All.

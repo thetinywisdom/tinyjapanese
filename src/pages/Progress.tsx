@@ -1,15 +1,15 @@
-import { Check, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import { NavDock } from '@/components/NavDock'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
-import { Toggle } from '@/components/ui/toggle'
 import { useAllLevels } from '@/content/levels'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 import { ProgressTile, StackTile, Summary, useScrolledPast, useWidth } from './progress/parts'
+import { Chips } from './progress/Chips'
 import { TileSheet } from './progress/TileSheet'
 import {
   AREAS,
@@ -127,53 +127,6 @@ function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOp
       </Link>
       <RowTiles section={section} tiles={tiles} onOpen={onOpen} />
     </li>
-  )
-}
-
-/** Chips for one group of the filter sheet. Nothing picked means All; All clears the rest. */
-export function Chips<T extends string>({
-  name,
-  options,
-  picked,
-  count,
-  onChange,
-}: {
-  name: string
-  options: { value: T; label: string }[]
-  picked: T[]
-  count: (v: T | null) => number
-  onChange: (next: T[]) => void
-}) {
-  const several = picked.length > 1
-  return (
-    <div role="group" aria-label={name} className="flex flex-wrap gap-2">
-      <Chip label="All" n={count(null)} on={picked.length === 0} onPress={() => onChange([])} />
-      {options.map((o) => {
-        const on = picked.includes(o.value)
-        const n = count(o.value)
-        return (
-          <Chip
-            key={o.value}
-            label={o.label}
-            n={n}
-            on={on}
-            tick={on && several}
-            disabled={!on && n === 0}
-            onPress={() => onChange(on ? picked.filter((p) => p !== o.value) : [...picked, o.value])}
-          />
-        )
-      })}
-    </div>
-  )
-}
-
-function Chip({ label, n, on, tick, disabled, onPress }: { label: string; n: number; on: boolean; tick?: boolean; disabled?: boolean; onPress: () => void }) {
-  return (
-    <Toggle variant="outline" size="lg" pressed={on} disabled={disabled} onPressedChange={onPress} className="gap-1 px-4 font-bold">
-      {tick && <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />}
-      {label}
-      <span className="font-semibold tabular-nums opacity-70">{n.toLocaleString()}</span>
-    </Toggle>
   )
 }
 
