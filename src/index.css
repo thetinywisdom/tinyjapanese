@@ -255,48 +255,41 @@ html.tj-theme-fade::view-transition-new(root) {
     55% { opacity: 1; scale: 0.92; }
     to { scale: 1; }
 }
-/* The end of a lesson: ten ways to celebrate (Celebration.tsx), all transform and opacity. */
+/* The end of a lesson (Celebration.tsx), all transform and opacity. */
 @keyframes tj-fx-fall {
     0% { opacity: 0; translate: var(--x) -24px; rotate: 0deg; }
     8% { opacity: 1; }
     80% { opacity: 1; }
     to { opacity: 0; translate: calc(var(--x) + var(--drift)) var(--fall); rotate: var(--r); }
 }
-@keyframes tj-fx-petal {
-    0% { opacity: 0; translate: var(--x) -24px; rotate: 0deg; }
-    10% { opacity: 0.95; }
-    33% { translate: calc(var(--x) + 28px) calc(var(--fall) * 0.33); }
-    66% { translate: calc(var(--x) - 18px) calc(var(--fall) * 0.66); }
-    85% { opacity: 0.9; }
-    to { opacity: 0; translate: calc(var(--x) + 12px) var(--fall); rotate: var(--r); }
+/* Falling things are three layers: an even fall (with any wind), a pendulum sway, and a turn. */
+@keyframes tj-fx-drop {
+    0% { opacity: 0; translate: 0 0; }
+    5% { opacity: 1; }
+    80% { opacity: 1; }
+    to { opacity: 0; translate: var(--wind, 0px) var(--fall); }
 }
-@keyframes tj-fx-burst {
-    0% { opacity: 0; translate: 0 0; scale: 0.5; }
-    15% { opacity: 1; }
-    to { opacity: 0; translate: var(--dx) var(--dy); scale: 1; rotate: var(--r); }
+@keyframes tj-fx-sway {
+    from { translate: calc(var(--sway) * -1) 0; rotate: calc(var(--tilt) * -1); }
+    to { translate: var(--sway) 0; rotate: var(--tilt); }
 }
-@keyframes tj-fx-cannon {
-    0% { opacity: 0; translate: 0 0; rotate: 0deg; }
-    10% { opacity: 1; }
-    45% { translate: calc(var(--dx) * 0.75) var(--dy); }
+@keyframes tj-fx-tumble {
+    from { rotate: var(--axis) 0deg; }
+    to { rotate: var(--axis) 360deg; }
+}
+@keyframes tj-fx-blink {
+    from { opacity: 0.25; scale: 0.8; }
+    to { opacity: 1; scale: 1; }
+}
+/* Confetti popped from the card: fast up, a pause at the top, then down under gravity. */
+@keyframes tj-fx-popup {
+    0% { opacity: 0; translate: 0 0; animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1); }
+    6% { opacity: 1; }
+    32% { translate: calc(var(--dx) * 0.7) var(--dy); animation-timing-function: cubic-bezier(0.45, 0, 0.85, 0.6); }
     85% { opacity: 1; }
-    to { opacity: 0; translate: var(--dx) calc(var(--dy) + 160px); rotate: var(--r); }
+    to { opacity: 0; translate: var(--dx) calc(var(--dy) + 340px); }
 }
-@keyframes tj-fx-twinkle {
-    0% { opacity: 0; scale: 0.3; rotate: -30deg; }
-    40% { opacity: 1; scale: 1.15; }
-    70% { opacity: 1; scale: 1; }
-    to { opacity: 0; scale: 0.6; rotate: 20deg; }
-}
-@keyframes tj-fx-stamp {
-    0% { opacity: 0; scale: 1.8; rotate: -4deg; }
-    55% { opacity: 1; scale: 0.94; rotate: -12deg; }
-    to { opacity: 1; scale: 1; rotate: -12deg; }
-}
-@keyframes tj-fx-ring {
-    0% { opacity: 0.55; scale: 0.4; }
-    to { opacity: 0; scale: 2.6; }
-}
+/* The tiles' own celebrations: each waits for the pop-in, then plays once in a wave. */
 @keyframes tj-fx-hop {
     0%, 35% { translate: 0 0; }
     52% { translate: 0 -14px; }
@@ -304,10 +297,26 @@ html.tj-theme-fade::view-transition-new(root) {
     78% { translate: 0 -4px; }
     to { translate: 0 0; }
 }
-@keyframes tj-fx-glow {
-    0% { opacity: 0; scale: 0.6; }
-    40% { opacity: 1; }
-    to { opacity: 0; scale: 1.5; }
+@keyframes tj-fx-flip {
+    0%, 30% { transform: perspective(500px) translateY(0) rotateY(0deg); }
+    52% { transform: perspective(500px) translateY(-10px) rotateY(180deg); }
+    75%, to { transform: perspective(500px) translateY(0) rotateY(360deg); }
+}
+@keyframes tj-fx-squash {
+    0%, 30% { transform: translateY(0) scale(1, 1); }
+    38% { transform: translateY(0) scale(1.12, 0.86); }
+    52% { transform: translateY(-16px) scale(0.92, 1.1); }
+    65% { transform: translateY(0) scale(1.1, 0.9); }
+    75% { transform: translateY(-3px) scale(0.98, 1.02); }
+    84%, to { transform: translateY(0) scale(1, 1); }
+}
+@keyframes tj-fx-wiggle {
+    0%, 30% { translate: 0 0; rotate: 0deg; }
+    42% { translate: 0 -10px; rotate: -9deg; }
+    54% { translate: 0 -6px; rotate: 8deg; }
+    64% { translate: 0 0; rotate: -5deg; }
+    74% { rotate: 3deg; }
+    84%, to { translate: 0 0; rotate: 0deg; }
 }
 @utility animate-streak {
     animation: tj-streak 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -387,12 +396,30 @@ html.tj-theme-fade::view-transition-new(root) {
     animation: tj-bar 400ms cubic-bezier(0.23, 1, 0.32, 1) 420ms both;
 }
 
-/* The "hop" celebration: the learned tiles pop in as usual, then jump once in a wave. */
-[data-slot='card']:has([data-celebrate='hop']) .animate-pop {
-    animation-name: tj-pop, tj-fx-hop;
+/* The tile celebrations: the learned tiles pop in as usual, then move once in a wave. */
+[data-slot='card']:has([data-celebrate]) .animate-pop {
     animation-duration: 300ms, 1100ms;
     animation-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1), cubic-bezier(0.23, 1, 0.32, 1);
     animation-fill-mode: both;
+}
+[data-slot='card']:has([data-celebrate='hop']) .animate-pop {
+    animation-name: tj-pop, tj-fx-hop;
+}
+[data-slot='card']:has([data-celebrate='flip']) .animate-pop {
+    animation-name: tj-pop, tj-fx-flip;
+    animation-duration: 300ms, 1300ms;
+    animation-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1), cubic-bezier(0.77, 0, 0.175, 1);
+}
+[data-slot='card']:has([data-celebrate='squash']) .animate-pop {
+    animation-name: tj-pop, tj-fx-squash;
+    animation-duration: 300ms, 1300ms;
+    animation-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1), ease-in-out;
+    transform-origin: 50% 100%;
+}
+[data-slot='card']:has([data-celebrate='wiggle']) .animate-pop {
+    animation-name: tj-pop, tj-fx-wiggle;
+    animation-duration: 300ms, 1300ms;
+    animation-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1), ease-in-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -466,14 +493,9 @@ html.tj-theme-fade::view-transition-new(root) {
         animation-name: tj-fade !important;
         animation-duration: 200ms !important;
     }
-    /* Celebrations keep only what doesn't move: the stamp fades in; particles and rings don't show. */
+    /* Celebrations keep only the cheer; falling and flying pieces don't show. */
     [data-fx] {
         display: none;
-    }
-    [data-fx-keep] {
-        animation-name: tj-fade !important;
-        animation-duration: 300ms !important;
-        rotate: -12deg;
     }
     /* The bar just shows its new value. */
     .animate-bar {

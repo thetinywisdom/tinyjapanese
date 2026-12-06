@@ -10,16 +10,44 @@ import { cn } from '@/lib/utils'
 
 const NAMES: Record<CelebrationKind, string> = {
   confetti: 'Confetti',
-  burst: 'Burst',
-  fireworks: 'Fireworks',
-  sakura: 'Sakura petals',
-  stars: 'Twinkling stars',
-  streamers: 'Party poppers',
+  'confetti-flutter': 'Fluttering confetti',
+  'confetti-pop': 'Confetti pop',
+  'confetti-gold': 'Gold confetti',
+  'confetti-teal': 'Teal confetti',
+  'confetti-curtain': 'Confetti sweep',
+  sakura: 'Sakura',
+  'sakura-breeze': 'Sakura breeze',
+  ume: 'Plum blossoms',
+  'summer-leaves': 'Summer leaves',
+  fireflies: 'Fireflies',
+  dandelion: 'Dandelion seeds',
+  momiji: 'Autumn maple',
+  ginkgo: 'Ginkgo',
+  snow: 'Snow',
+  'snow-crystals': 'Snowflakes',
   hop: 'Tile hop',
-  stamp: 'Hanko stamp',
-  ripples: 'Ripples',
-  bubbles: 'Bubbles',
+  'hop-confetti': 'Hop and confetti',
+  'hop-sakura': 'Hop and sakura',
+  'tile-flip': 'Tile flip',
+  'tile-squash': 'Tile bounce',
+  'tile-wiggle': 'Tile wiggle',
 }
+
+/** The end-of-lesson celebrations in groups, so the list is easy to scan. */
+const GROUPS: { name: string; kinds: CelebrationKind[] }[] = [
+  {
+    name: 'Confetti',
+    kinds: CELEBRATIONS.filter((k) => k.startsWith('confetti')),
+  },
+  {
+    name: 'Seasons',
+    kinds: ['sakura', 'sakura-breeze', 'ume', 'summer-leaves', 'fireflies', 'dandelion', 'momiji', 'ginkgo', 'snow', 'snow-crystals'],
+  },
+  {
+    name: 'Tiles',
+    kinds: ['hop', 'hop-confetti', 'hop-sakura', 'tile-flip', 'tile-squash', 'tile-wiggle'],
+  },
+]
 
 const STREAK_NAMES: Record<StreakStyle, string> = {
   pill: 'Pill',
@@ -85,7 +113,7 @@ function StreakStyles() {
   )
 }
 
-/** A page to try the ten end-of-lesson celebrations and the ten "in a row" styles. */
+/** A page to try the end-of-lesson celebrations and the ten "in a row" styles. */
 export default function Celebrations() {
   const [kind, setKind] = useState<CelebrationKind>('confetti')
   const [play, setPlay] = useState(0)
@@ -98,21 +126,26 @@ export default function Celebrations() {
       <h1 className="text-[22px] font-extrabold">Celebrations</h1>
       <StreakStyles />
       <h2 className="mt-6 text-lg font-extrabold">End of a lesson</h2>
-      <p className="-mt-2 text-sm text-muted-foreground">Tap one to play it. Lessons take turns through all ten.</p>
-      <div className="flex flex-wrap gap-2">
-        {CELEBRATIONS.map((k, i) => (
-          <Button
-            key={k}
-            variant={k === kind ? 'default' : 'secondary'}
-            size="sm"
-            className="rounded-full"
-            aria-pressed={k === kind}
-            onClick={() => show(k)}
-          >
-            {i + 1}. {NAMES[k]}
-          </Button>
-        ))}
-      </div>
+      <p className="-mt-2 text-sm text-muted-foreground">Tap one to play it. Lessons take turns through all {CELEBRATIONS.length}.</p>
+      {GROUPS.map((g) => (
+        <div key={g.name} className="flex flex-col gap-2">
+          <h3 className="text-[13px] font-bold text-muted-foreground">{g.name}</h3>
+          <div className="flex flex-wrap gap-2">
+            {g.kinds.map((k) => (
+              <Button
+                key={k}
+                variant={k === kind ? 'default' : 'secondary'}
+                size="sm"
+                className="rounded-full"
+                aria-pressed={k === kind}
+                onClick={() => show(k)}
+              >
+                {CELEBRATIONS.indexOf(k) + 1}. {NAMES[k]}
+              </Button>
+            ))}
+          </div>
+        </div>
+      ))}
       <Card key={`${kind}-${play}`} className="relative mt-4 items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
         {play > 0 && <Celebration kind={kind} seed={play} />}
         <h2 className="text-[22px] font-extrabold text-balance">You learned 3 kanji and 2 words</h2>
@@ -120,7 +153,10 @@ export default function Celebrations() {
           {['不安', '思い出', '王', '耳', '石'].map((t, i) => (
             <li
               key={t}
-              className={cn('animate-pop rounded-xl px-1 py-1.5 text-[30px] leading-tight')}
+              className={cn(
+                'flex min-w-11 animate-pop items-center justify-center rounded-xl bg-secondary py-1.5 text-[30px] leading-tight whitespace-nowrap',
+                t.length > 1 ? 'flex-[1_0_auto] px-3' : 'max-w-20 flex-1 px-2',
+              )}
               style={{ animationDelay: `${i * 50}ms` }}
             >
               {t}

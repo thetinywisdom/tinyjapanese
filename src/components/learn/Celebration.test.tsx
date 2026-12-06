@@ -2,8 +2,8 @@ import { render, screen } from '@testing-library/react'
 import { Celebration, CELEBRATIONS, celebrationFor } from './Celebration'
 import { streakCheer } from './StreakBadge'
 
-test('there are ten celebrations, and lesson after lesson takes them in turn', () => {
-  expect(new Set(CELEBRATIONS).size).toBe(10)
+test('there are twenty-two celebrations, and lesson after lesson takes them in turn', () => {
+  expect(new Set(CELEBRATIONS).size).toBe(22)
   expect(CELEBRATIONS.map((_, i) => celebrationFor(i))).toEqual([...CELEBRATIONS])
   expect(celebrationFor(1234 + 1)).not.toBe(celebrationFor(1234))
 })
@@ -11,7 +11,7 @@ test('there are ten celebrations, and lesson after lesson takes them in turn', (
 test.each(CELEBRATIONS)('the %s celebration cheers in words and keeps its decoration from screen readers', (kind) => {
   const { container } = render(<Celebration kind={kind} />)
   expect(screen.getByText(/!$/)).toBeVisible()
-  for (const fx of container.querySelectorAll('[data-fx], [data-fx-keep], svg')) expect(fx.closest('[aria-hidden="true"]')).not.toBeNull()
+  for (const fx of container.querySelectorAll('[data-fx], svg')) expect(fx.closest('[aria-hidden="true"]')).not.toBeNull()
 })
 
 test('a longer run earns bigger words', () => {

@@ -16,7 +16,7 @@ const isMilestone = (streak: number) => streak % 5 === 0
 /** Ten ways to say "in a row", to choose from; Practice uses STREAK_STYLE. */
 export const STREAK_STYLES = ['pill', 'roll', 'flame', 'sparks', 'wave', 'shine', 'dots', 'pulse', 'sticker', 'combo'] as const
 export type StreakStyle = (typeof STREAK_STYLES)[number]
-export const STREAK_STYLE: StreakStyle = 'pill'
+export const STREAK_STYLE: StreakStyle = 'wave'
 
 const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)'
 const SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)'
