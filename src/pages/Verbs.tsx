@@ -8,6 +8,7 @@ import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { VerbFormCard, type VerbCardKind } from '@/components/learn/VerbFormCard'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
@@ -104,7 +105,9 @@ export default function Verbs({ seed }: { seed?: number }) {
   const upcoming = nextForm(progress)
   return (
     <main className={`${wide} justify-center`}>
-      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+      {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
+      <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
+        <Celebration kind={celebrationFor(base + round)} seed={base + round} />
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned the {form.name}
         </h1>

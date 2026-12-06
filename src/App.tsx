@@ -21,6 +21,7 @@ const Placement = lazy(() => import('./pages/Placement'))
 const Write = lazy(() => import('./pages/Write'))
 const Verbs = lazy(() => import('./pages/Verbs'))
 const Grammar = lazy(() => import('./pages/Grammar'))
+const Celebrations = lazy(() => import('./pages/Celebrations'))
 
 /**
  * After going to another page, focus moves to its heading and the tab takes its name, as a
@@ -77,6 +78,7 @@ export function AppRoutes() {
             <Route path="/write" element={<Write />} />
             <Route path="/verbs" element={<Verbs />} />
             <Route path="/grammar" element={<Grammar />} />
+          <Route path="/celebrations" element={<Celebrations />} />
             <Route path="*" element={<ComingSoon title="Page not found" />} />
           </Routes>
         </Suspense>

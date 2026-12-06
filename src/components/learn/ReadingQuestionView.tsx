@@ -9,6 +9,7 @@ import { groupName } from '@/learn/verbs'
 import { Highlighted } from './Highlighted'
 import { Ruby } from './Ruby'
 import { CheckBadge, STREAK_FROM } from './RightMark'
+import { StreakBadge } from './StreakBadge'
 import type { Phase } from './practice-state'
 
 /** Romaji becomes kana as it is typed; an unfinished syllable ("ch", a lone "n") waits. */
@@ -131,26 +132,14 @@ export function ReadingQuestionView({
             {note}
           </span>
         )}
-        {right && <span className="sr-only">Right</span>}
-        {right && phase.streak >= STREAK_FROM && (
-          <span className="animate-rise-sm text-sm font-bold text-muted-foreground">{phase.streak} in a row</span>
-        )}
+        {right && <span className="sr-only">{phase.streak >= STREAK_FROM ? `Right, ${phase.streak} in a row` : 'Right'}</span>}
+        {right && phase.streak >= STREAK_FROM && <StreakBadge streak={phase.streak} />}
         {saidDifferently && (
           <span lang="ja" className="animate-rise-sm font-jp text-muted-foreground [animation-delay:60ms]">
             In {q.word} it's said {q.highlight.sound}.
           </span>
         )}
       </p>
-      {!right && kana && <p className="text-center text-[13px] text-muted-foreground">Type it in Latin letters, the way it sounds.</p>}
-      {!right && !kana && (
-        <p className="text-center text-[13px] text-muted-foreground">
-          Type in romaji: {verb ? 'kaite' : 'ni'} becomes{' '}
-          <span lang="ja" className="font-jp">
-            {verb ? 'かいて' : 'に'}
-          </span>
-          . A Japanese keyboard works too.
-        </p>
-      )}
       <div className="mt-auto pt-2">
         <Button ref={next} type="submit" className="h-12 w-full rounded-full text-[15px] font-bold">
           {right ? 'Next' : 'Check'}

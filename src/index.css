@@ -213,6 +213,105 @@ html.tj-theme-fade::view-transition-new(root) {
     --rise: 4px;
     animation: tj-rise 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
+/* A run of right answers: the pill springs in, its flame wiggles once, sparks fly on every fifth. */
+@keyframes tj-streak {
+    from { opacity: 0; scale: 0.8; translate: 0 4px; }
+}
+@keyframes tj-flame {
+    30% { rotate: -14deg; scale: 1.15; }
+    60% { rotate: 10deg; }
+    to { rotate: 0deg; scale: 1; }
+}
+@keyframes tj-spark {
+    0% { opacity: 1; translate: 0 0; scale: 1; }
+    to { opacity: 0; translate: var(--sx) var(--sy); scale: 0.4; }
+}
+@keyframes tj-roll-in {
+    from { translate: 0 100%; opacity: 0; }
+}
+@keyframes tj-roll-out {
+    to { translate: 0 -100%; opacity: 0; }
+}
+@keyframes tj-flame-grow {
+    0% { scale: 2; opacity: 0; }
+    50% { scale: 0.9; opacity: 1; }
+    to { scale: 1; }
+}
+@keyframes tj-wave {
+    0% { opacity: 0; translate: 0 8px; }
+    55% { opacity: 1; translate: 0 -4px; }
+    to { translate: 0 0; }
+}
+@keyframes tj-slide-in {
+    from { opacity: 0; translate: -18px 0; }
+}
+@keyframes tj-sticker {
+    0% { opacity: 0; scale: 1.4; rotate: -16deg; }
+    60% { opacity: 1; scale: 0.94; rotate: -2deg; }
+    to { scale: 1; rotate: -4deg; }
+}
+@keyframes tj-combo {
+    0% { opacity: 0; scale: 1.7; }
+    55% { opacity: 1; scale: 0.92; }
+    to { scale: 1; }
+}
+/* The end of a lesson: ten ways to celebrate (Celebration.tsx), all transform and opacity. */
+@keyframes tj-fx-fall {
+    0% { opacity: 0; translate: var(--x) -24px; rotate: 0deg; }
+    8% { opacity: 1; }
+    80% { opacity: 1; }
+    to { opacity: 0; translate: calc(var(--x) + var(--drift)) var(--fall); rotate: var(--r); }
+}
+@keyframes tj-fx-petal {
+    0% { opacity: 0; translate: var(--x) -24px; rotate: 0deg; }
+    10% { opacity: 0.95; }
+    33% { translate: calc(var(--x) + 28px) calc(var(--fall) * 0.33); }
+    66% { translate: calc(var(--x) - 18px) calc(var(--fall) * 0.66); }
+    85% { opacity: 0.9; }
+    to { opacity: 0; translate: calc(var(--x) + 12px) var(--fall); rotate: var(--r); }
+}
+@keyframes tj-fx-burst {
+    0% { opacity: 0; translate: 0 0; scale: 0.5; }
+    15% { opacity: 1; }
+    to { opacity: 0; translate: var(--dx) var(--dy); scale: 1; rotate: var(--r); }
+}
+@keyframes tj-fx-cannon {
+    0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+    10% { opacity: 1; }
+    45% { translate: calc(var(--dx) * 0.75) var(--dy); }
+    85% { opacity: 1; }
+    to { opacity: 0; translate: var(--dx) calc(var(--dy) + 160px); rotate: var(--r); }
+}
+@keyframes tj-fx-twinkle {
+    0% { opacity: 0; scale: 0.3; rotate: -30deg; }
+    40% { opacity: 1; scale: 1.15; }
+    70% { opacity: 1; scale: 1; }
+    to { opacity: 0; scale: 0.6; rotate: 20deg; }
+}
+@keyframes tj-fx-stamp {
+    0% { opacity: 0; scale: 1.8; rotate: -4deg; }
+    55% { opacity: 1; scale: 0.94; rotate: -12deg; }
+    to { opacity: 1; scale: 1; rotate: -12deg; }
+}
+@keyframes tj-fx-ring {
+    0% { opacity: 0.55; scale: 0.4; }
+    to { opacity: 0; scale: 2.6; }
+}
+@keyframes tj-fx-hop {
+    0%, 35% { translate: 0 0; }
+    52% { translate: 0 -14px; }
+    68% { translate: 0 0; }
+    78% { translate: 0 -4px; }
+    to { translate: 0 0; }
+}
+@keyframes tj-fx-glow {
+    0% { opacity: 0; scale: 0.6; }
+    40% { opacity: 1; }
+    to { opacity: 0; scale: 1.5; }
+}
+@utility animate-streak {
+    animation: tj-streak 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
 /* A panel or a line arriving: rises 8px. */
 @utility animate-rise {
     animation: tj-rise 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
@@ -288,6 +387,14 @@ html.tj-theme-fade::view-transition-new(root) {
     animation: tj-bar 400ms cubic-bezier(0.23, 1, 0.32, 1) 420ms both;
 }
 
+/* The "hop" celebration: the learned tiles pop in as usual, then jump once in a wave. */
+[data-slot='card']:has([data-celebrate='hop']) .animate-pop {
+    animation-name: tj-pop, tj-fx-hop;
+    animation-duration: 300ms, 1100ms;
+    animation-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1), cubic-bezier(0.23, 1, 0.32, 1);
+    animation-fill-mode: both;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -353,6 +460,20 @@ html.tj-theme-fade::view-transition-new(root) {
     .animate-ring {
         animation: none !important;
         opacity: 0;
+    }
+    /* The streak pill and the lesson cheer fade in; sparks and rings are [data-fx], below. */
+    .animate-streak {
+        animation-name: tj-fade !important;
+        animation-duration: 200ms !important;
+    }
+    /* Celebrations keep only what doesn't move: the stamp fades in; particles and rings don't show. */
+    [data-fx] {
+        display: none;
+    }
+    [data-fx-keep] {
+        animation-name: tj-fade !important;
+        animation-duration: 300ms !important;
+        rotate: -12deg;
     }
     /* The bar just shows its new value. */
     .animate-bar {

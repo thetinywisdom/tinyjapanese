@@ -103,7 +103,7 @@ test('three right in a row says so; a miss starts the count again', async () => 
   await user.type(input(), '{Enter}hi{Enter}')
   expect(screen.queryByText(/in a row/)).not.toBeInTheDocument()
   await user.type(input(), '{Enter}bi{Enter}')
-  expect(screen.getByText('3 in a row')).toBeInTheDocument()
+  expect(screen.getByText('Right, 3 in a row')).toBeInTheDocument()
 })
 
 test('a miss resets the run', async () => {

@@ -6,6 +6,7 @@ import type { KanaPickQuestion, MeaningQuestion } from '@/learn/questions'
 import { cn } from '@/lib/utils'
 import type { Phase } from './practice-state'
 import { CheckBadge, STREAK_FROM } from './RightMark'
+import { StreakBadge } from './StreakBadge'
 import { Pieces } from './Ruby'
 
 export function MeaningQuestionView({
@@ -123,6 +124,7 @@ export function MeaningQuestionView({
       <p role="status" className="sr-only">
         {right ? `Right${phase.streak >= STREAK_FROM ? `, ${phase.streak} in a row` : ''}` : ''}
       </p>
+      {right && phase.streak >= STREAK_FROM && <StreakBadge streak={phase.streak} className="self-center" />}
       {right && (
         // Next arrives with the check, so the way on is tied to the right answer.
         <div className="mt-auto animate-rise-sm pt-2">

@@ -12,6 +12,7 @@ import { WordCard } from '@/components/learn/WordCard'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
@@ -191,7 +192,9 @@ function LessonPage({ seed }: { seed?: number }) {
   const written = items.flatMap((i) => (i.kind === 'kanji' ? [i.kanji.char] : i.kind === 'kana' ? [i.kana.char] : []))
   return (
     <main className={`${wide} justify-center`}>
-      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+      {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
+      <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
+        <Celebration kind={celebrationFor(base + round)} seed={base + round} />
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned {describeItems(items)}
         </h1>
