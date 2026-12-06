@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
+import { DOCK_PATHS, NavDock } from '@/components/NavDock'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
 import { SiteHeader } from '@/components/SiteHeader'
 import { Toaster } from '@/components/ui/sonner'
 import { ProgressProvider, useProgress } from '@/lib/progress/useProgress'
 import { ThemeProvider } from '@/lib/theme-context'
+import { cn } from '@/lib/utils'
 import ComingSoon from '@/pages/ComingSoon'
 import DesignPreview from '@/pages/DesignPreview'
 import Home from '@/pages/Home'
@@ -62,9 +64,12 @@ export function AppRoutes() {
   const [arrived] = useState(pathname)
   const [moved, setMoved] = useState(false)
   if (!moved && pathname !== arrived) setMoved(true)
+  // Today and Settings get the dock here; Progress renders its own, holding its filter. Pages with a dock
+  // keep room at the bottom so the last row can scroll clear of it.
+  const docked = pathname === '/' || pathname === '/settings'
   return (
     <RouteErrorBoundary key={pathname}>
-      <div className={moved ? 'contents [&>main]:animate-page' : 'contents'}>
+      <div className={cn('contents', moved && '[&>main]:animate-page', docked && '[&>main]:pb-28!')}>
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -87,6 +92,7 @@ export function AppRoutes() {
           </Routes>
         </Suspense>
       </div>
+      {docked && <NavDock />}
     </RouteErrorBoundary>
   )
 }
@@ -102,6 +108,13 @@ function GlobalNotice() {
   )
 }
 
+/** On pages with a dock, toasts rise above it so Undo never covers the way around. */
+function DockedToaster() {
+  const { pathname } = useLocation()
+  const lift = DOCK_PATHS.includes(pathname) ? { bottom: 104 } : undefined
+  return <Toaster offset={lift} mobileOffset={lift} />
+}
+
 function Shell() {
   const { progress, update } = useProgress()
   return (
@@ -115,7 +128,7 @@ function Shell() {
         <SiteHeader />
         <GlobalNotice />
         <AppRoutes />
-        <Toaster />
+        <DockedToaster />
         {!isPreview && (
           <Suspense fallback={null}>
             <PwaUpdater />

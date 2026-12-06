@@ -1,7 +1,8 @@
-import { Check, ChevronDown, ChevronRight, ListFilter, X } from 'lucide-react'
+import { Check, ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
+import { NavDock } from '@/components/NavDock'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
 import { Toggle } from '@/components/ui/toggle'
@@ -233,43 +234,6 @@ function FilterSheet({
   )
 }
 
-/** The floating filter button. With a filter on it names it, with × beside it to go back to all tiles. */
-function Dock({ filter, onOpen, onClear }: { filter: Filter; onOpen: () => void; onClear: () => void }) {
-  const on = isFiltered(filter)
-  return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-20 flex justify-center px-4">
-      <div className="pointer-events-auto flex items-center rounded-full border border-border bg-card/85 shadow-[0_8px_24px_rgb(0_0_0/0.18)] backdrop-blur-md">
-        <button
-          type="button"
-          aria-haspopup="dialog"
-          onClick={onOpen}
-          className={cn(
-            'flex h-12 items-center gap-2 rounded-full text-base font-bold outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
-            on ? 'pr-1.5 pl-5' : 'px-5',
-          )}
-        >
-          <ListFilter className="size-[18px]" aria-hidden="true" />
-          <span>{dockLabel(filter)}</span>
-          {!on && <ChevronDown className="size-4 text-muted-foreground" strokeWidth={2.5} aria-hidden="true" />}
-        </button>
-        {on && (
-          <>
-            <span aria-hidden="true" className="mx-0.5 my-2.5 w-px self-stretch bg-border" />
-            <button
-              type="button"
-              aria-label="Clear filter, show all tiles"
-              onClick={onClear}
-              className="mr-0.5 flex size-11 items-center justify-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
-            >
-              <X className="size-4" strokeWidth={2.6} aria-hidden="true" />
-            </button>
-          </>
-        )}
-      </div>
-    </div>
-  )
-}
-
 /**
  * How far through kana, each level's kanji and words, verb forms and grammar the learner is.
  * One row per section, the same in every view: a filter only changes which rows and tiles are in it.
@@ -331,7 +295,14 @@ export default function Progress() {
         onStep={(tile) => setOpen((o) => o && { ...o, tile })}
         onClose={() => setOpen(null)}
       />
-      <Dock filter={filter} onOpen={() => setSheet(true)} onClear={clear} />
+      <NavDock
+        filter={{
+          label: isFiltered(filter) ? dockLabel(filter) : null,
+          description: describe(filter),
+          onOpen: () => setSheet(true),
+          onClear: clear,
+        }}
+      />
       <FilterSheet
         open={sheet}
         onOpenChange={setSheet}

@@ -1,8 +1,6 @@
 import { screen, waitFor } from '@testing-library/react'
 import { renderWithProgress } from '@/test/progress'
 import { AppRoutes } from './App'
-import { SiteHeader } from '@/components/SiteHeader'
-import { ThemeProvider } from '@/lib/theme-context'
 
 beforeEach(() => localStorage.clear())
 
@@ -18,12 +16,7 @@ test('/learn starts a lesson', async () => {
 
 test('going to another page moves focus to its heading and names the tab after it', async () => {
   const user = (await import('@testing-library/user-event')).default.setup()
-  renderWithProgress(
-    <ThemeProvider choice="light" onChoiceChange={() => {}}>
-      <SiteHeader />
-      <AppRoutes />
-    </ThemeProvider>,
-  )
+  renderWithProgress(<AppRoutes />)
   await user.click(screen.getByRole('link', { name: 'Settings' }))
   const h1 = await screen.findByRole('heading', { level: 1, name: 'Settings' })
   await waitFor(() => expect(h1).toHaveFocus())
@@ -32,28 +25,24 @@ test('going to another page moves focus to its heading and names the tab after i
 
 test('a page that loads late still gets the focus', async () => {
   const user = (await import('@testing-library/user-event')).default.setup()
-  renderWithProgress(
-    <ThemeProvider choice="light" onChoiceChange={() => {}}>
-      <SiteHeader />
-      <AppRoutes />
-    </ThemeProvider>,
-  )
-  await user.click(screen.getAllByRole('link', { name: 'About' })[0])
+  renderWithProgress(<AppRoutes />, '/settings')
+  await user.click(await screen.findByRole('link', { name: /About and credits/ }))
   const h1 = await screen.findByRole('heading', { level: 1, name: 'About' })
   await waitFor(() => expect(h1).toHaveFocus())
 })
 
-test('a page picked from the phone menu keeps the focus, not the menu button', async () => {
+test('the dock shows on Today, Progress and Settings, and nowhere else', async () => {
   const user = (await import('@testing-library/user-event')).default.setup()
-  renderWithProgress(
-    <ThemeProvider choice="light" onChoiceChange={() => {}}>
-      <SiteHeader />
-      <AppRoutes />
-    </ThemeProvider>,
-  )
-  await user.click(screen.getByRole('button', { name: 'Menu' }))
-  await user.click(await screen.findByRole('menuitem', { name: 'About' }))
-  const h1 = await screen.findByRole('heading', { level: 1, name: 'About' })
-  await new Promise((r) => setTimeout(r, 300))
-  expect(h1).toHaveFocus()
+  renderWithProgress(<AppRoutes />)
+  const main = () => screen.queryByRole('navigation', { name: 'Main' })
+  expect(main()).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Today' })).toHaveAttribute('aria-current', 'page')
+  await user.click(screen.getByRole('link', { name: 'Progress' }))
+  await screen.findByRole('heading', { level: 1, name: 'Progress' })
+  // On Progress the tab holds the filter; Today shrinks to its icon.
+  expect(screen.getByRole('button', { name: /^Progress, showing All tiles/ })).toHaveAttribute('aria-current', 'page')
+  await user.click(screen.getByRole('link', { name: 'Settings' }))
+  await user.click(await screen.findByRole('link', { name: /About and credits/ }))
+  await screen.findByRole('heading', { level: 1, name: 'About' })
+  expect(main()).not.toBeInTheDocument()
 })
