@@ -1,5 +1,6 @@
 import { ChevronDown, House, LayoutGrid, Settings, X } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
 import { cn } from '@/lib/utils'
 
@@ -66,7 +67,9 @@ export function NavDock({ filter }: { filter?: DockFilter }) {
     return () => ro.disconnect()
   }, [tight, key])
 
-  return (
+  // Rendered into <body>: a page's arrival animation leaves a transform on <main>, which would pin a
+  // fixed dock inside it to the bottom of the page instead of the screen.
+  return createPortal(
     <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-30">
       <div ref={box} className="mx-auto flex w-full max-w-[720px] items-center justify-between gap-2 px-4 sm:px-6">
         <nav ref={pill} aria-label="Main" className={cn('pointer-events-auto flex min-w-0 items-center gap-1 rounded-full p-1.5', glass)}>
@@ -142,6 +145,7 @@ export function NavDock({ filter }: { filter?: DockFilter }) {
           <Settings className="size-[22px]" aria-hidden="true" />
         </Link>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

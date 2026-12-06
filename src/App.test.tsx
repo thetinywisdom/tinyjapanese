@@ -45,4 +45,13 @@ test('the dock shows on Today, Progress and Settings, and nowhere else', async (
   await user.click(await screen.findByRole('link', { name: /About and credits/ }))
   await screen.findByRole('heading', { level: 1, name: 'About' })
   expect(main()).not.toBeInTheDocument()
+  // Every page without the dock has a way back.
+  await user.click(screen.getByRole('button', { name: 'Settings' }))
+  expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument()
+})
+
+test('the dock stays on the screen, outside the page, so it never scrolls away with it', () => {
+  renderWithProgress(<AppRoutes />, '/progress')
+  const dock = screen.getByRole('navigation', { name: 'Main' })
+  expect(dock.closest('main')).toBeNull()
 })

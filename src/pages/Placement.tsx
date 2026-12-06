@@ -6,6 +6,7 @@ import { entranceDelay } from '@/components/learn/ItemRow'
 import { ItemTile } from '@/components/learn/ItemTile'
 import { Pieces, Ruby } from '@/components/learn/Ruby'
 import { LevelGate } from '@/components/LevelGate'
+import { BackLink } from '@/components/BackLink'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
@@ -163,7 +164,8 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
     return (
       <main className={column}>
         {/* A page, not a card: the title says where you are, one line says what it is (design system, Hierarchy). */}
-        <div className="grid animate-rise gap-2 pt-4">
+        <div className="grid animate-rise gap-2 pt-1">
+          <BackLink to={area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'} label="Back" />
           <h1 className="text-3xl font-bold tracking-[-0.01em]">{info.title}</h1>
           <p className="text-base text-muted-foreground">{info.intro}</p>
         </div>
