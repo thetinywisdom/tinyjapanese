@@ -34,12 +34,10 @@ test('once every kana is learned, lessons move on to kanji', () => {
   expect(within(screen.getByRole('region', { name: 'Learn new' })).getByRole('progressbar', { name: 'N5 kanji: 0 of 79' })).toBeInTheDocument()
 })
 
-test('a kanji learner who skipped kana can still go back to it', async () => {
-  const user = userEvent.setup()
+test('Today has no Learn kana first: where lessons start lives in Settings', () => {
   startAt('N5')
   renderWithProgress(<Home />)
-  await user.click(screen.getByRole('button', { name: 'Learn kana first' }))
-  expect(screen.getByRole('list', { name: 'Your next 5 hiragana' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Learn kana first' })).not.toBeInTheDocument()
 })
 
 test('a new learner sees the next 5 kanji and nothing to review', () => {

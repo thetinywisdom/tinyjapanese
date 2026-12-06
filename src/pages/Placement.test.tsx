@@ -10,6 +10,12 @@ import Placement from './Placement'
 
 beforeEach(() => localStorage.clear())
 
+/** The test's header: the stage's name, and which question of 8. */
+function expectAt(stage: string, n: number) {
+  expect(screen.getByText(stage)).toBeInTheDocument()
+  expect(screen.getByText(`${n} of 8`)).toBeInTheDocument()
+}
+
 async function begin(user: ReturnType<typeof userEvent.setup>) {
   renderWithProgress(<Placement seed={1} />, '/placement')
   expect(await screen.findByRole('heading', { level: 1, name: 'Kana and kanji test' })).toBeInTheDocument()
@@ -23,12 +29,12 @@ test('knowing the kana but not the kanji suggests starting with N5 kanji', async
   const rng = seeded(1)
   const kanaQs = placementStage('kana', course, rng)
   for (const [i, q] of kanaQs.entries()) {
-    expect(screen.getByText(`Kana · ${i + 1} of 8`)).toBeInTheDocument()
+    expectAt('Kana', i + 1)
     expect(screen.getByText('What sound is this?')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: q.answer }))
   }
   for (let i = 0; i < 8; i++) {
-    expect(screen.getByText(`N5 kanji · ${i + 1} of 8`)).toBeInTheDocument()
+    expectAt('N5 kanji', i + 1)
     await user.click(screen.getByRole('button', { name: 'Not sure' }))
   }
   expect(screen.getByRole('heading', { level: 1, name: 'Start with N5 kanji' })).toHaveFocus()
@@ -53,14 +59,14 @@ test('Back returns to the last question with its answer still picked, and the an
   await begin(user)
   const [first, second] = placementStage('kana', course, seeded(1))
   await user.click(screen.getByRole('button', { name: first.answer }))
-  expect(screen.getByText('Kana · 2 of 8')).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Back' }))
-  expect(screen.getByText('Kana · 1 of 8')).toBeInTheDocument()
+  expectAt('Kana', 2)
+  await user.click(screen.getByRole('button', { name: 'Previous question' }))
+  expectAt('Kana', 1)
   expect(screen.getByRole('button', { name: first.answer })).toHaveAttribute('aria-pressed', 'true')
   await user.click(screen.getByRole('button', { name: 'Not sure' }))
-  expect(screen.getByText('Kana · 2 of 8')).toBeInTheDocument()
+  expectAt('Kana', 2)
   expect(screen.getByRole('button', { name: second.choices[0] })).toHaveAttribute('aria-pressed', 'false')
-  await user.click(screen.getByRole('button', { name: 'Back' }))
+  await user.click(screen.getByRole('button', { name: 'Previous question' }))
   expect(screen.getByRole('button', { name: 'Not sure' })).toHaveAttribute('aria-pressed', 'true')
 })
 
@@ -69,7 +75,7 @@ test('the result can go back to change answers', async () => {
   await begin(user)
   for (let i = 0; i < 8; i++) await user.click(screen.getByRole('button', { name: 'Not sure' }))
   await user.click(screen.getByRole('button', { name: 'Change my answers' }))
-  expect(screen.getByText('Kana · 8 of 8')).toBeInTheDocument()
+  expectAt('Kana', 8)
 })
 
 test('verb forms passed count as mastered, the missed ones stay to learn, and it can be undone', async () => {
@@ -79,7 +85,7 @@ test('verb forms passed count as mastered, the missed ones stay to learn, and it
   const rng = seeded(7)
   const n5 = verbStage('N5', rng)
   for (const [i, q] of n5.entries()) {
-    expect(screen.getByText(`N5 verb forms · ${i + 1} of 8`)).toBeInTheDocument()
+    expectAt('N5 verb forms', i + 1)
     await user.click(screen.getByRole('button', { name: i === 7 ? 'Not sure' : q.answer }))
   }
   for (let i = 0; i < 8; i++) await user.click(screen.getByRole('button', { name: 'Not sure' }))
