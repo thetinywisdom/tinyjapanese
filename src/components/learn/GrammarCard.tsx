@@ -11,17 +11,17 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
   return (
     <Card role="article" aria-labelledby={id} className="gap-3 rounded-3xl px-5 py-5">
       <div className="grid gap-1">
-        <p className="text-[13px] font-extrabold text-primary">{p.level} grammar</p>
-        <h2 id={id} lang="ja" className="font-jp text-[28px] leading-tight">
+        <p className="text-xs font-bold text-primary">{p.level} grammar</p>
+        <h2 id={id} lang="ja" className="font-jp text-3xl">
           {p.pattern}
         </h2>
-        <p className="text-xl font-extrabold">{p.meaning}</p>
+        <p className="text-2xl font-bold">{p.meaning}</p>
       </div>
-      <div className="grid gap-1 text-[15px]">
+      <div className="grid gap-1 text-base">
         <p lang="ja" className="font-jp">
           {p.attach}
         </p>
-        <p className="text-sm text-muted-foreground">{p.note}</p>
+        <p className="text-base text-muted-foreground">{p.note}</p>
       </div>
       <Separator />
       <ul className="grid gap-3">
@@ -29,14 +29,14 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
           const [before, form, after] = splitFurigana(e.furigana, e.at, e.at + e.form.length)
           return (
             <li key={e.sourceId}>
-              <p lang="ja" className="font-jp text-[17px] leading-loose">
+              <p lang="ja" className="font-jp text-xl leading-loose">
                 <Pieces text={before} />
                 <span className="font-bold text-primary">
                   <Pieces text={form} />
                 </span>
                 <Pieces text={after} />
               </p>
-              <p className="text-[13px] text-muted-foreground">{e.en}</p>
+              <p className="text-xs text-muted-foreground">{e.en}</p>
             </li>
           )
         })}

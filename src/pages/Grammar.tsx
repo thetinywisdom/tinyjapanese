@@ -16,12 +16,12 @@ import { GRAMMAR_INDEX, useGrammar } from '@/content/grammar'
 import { grammarCounts, grammarId, nextGrammar } from '@/learn/grammar'
 import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
-import { learnAll } from '@/learn/schedule'
+import { fillLevel, learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'practice' } | { kind: 'done' }
 type GrammarItem = Extract<LessonItem, { kind: 'grammar' }>
@@ -75,7 +75,7 @@ function GrammarPage({ seed }: { seed?: number }) {
           corner={<ReportMistake text={current.pattern} id={items[step.index].id} />}
           render={(i) => <GrammarCard pattern={items[i].pattern} />}
         />
-        <div className="mt-auto flex gap-2.5 pt-2">
+        <div className="mt-auto flex gap-3 pt-2">
           <Button
             variant="secondary"
             aria-label="Previous card"
@@ -89,7 +89,7 @@ function GrammarPage({ seed }: { seed?: number }) {
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'practice' } : { kind: 'teach', index: step.index + 1 })}
           >
-            {last ? `Practise these ${items.length}` : 'Next'}
+            {last ? `Practice these ${items.length}` : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
         </div>
@@ -127,14 +127,13 @@ function GrammarPage({ seed }: { seed?: number }) {
       {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
       <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
         <Celebration kind={celebrationFor(base + round)} seed={base + round} />
-        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
+        <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold text-balance outline-none">
           You learned {items.length} grammar {items.length === 1 ? 'pattern' : 'patterns'}
         </h1>
-        <ItemRow items={items} entrance="pop" className="my-1 w-full [&>li]:flex-none [&>li]:text-xl" />
-        <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
+        <ItemRow items={items} levelOf={(i) => fillLevel(progress.items[i.id])} entrance="pop" className="my-1 w-full" />
       </Card>
       <Card className="rounded-3xl px-5 py-5">
-        <ProgressMeter done={learned} from={learned - items.length} total={total} text={`${level} grammar patterns learned`} />
+        <ProgressMeter done={learned} from={learned - items.length} total={total} text={`${level} grammar`} />
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
         {upcoming.length > 0 && (
@@ -150,7 +149,7 @@ function GrammarPage({ seed }: { seed?: number }) {
           </Button>
         )}
         <Button asChild variant="secondary" className={bigButton}>
-          <Link to="/">Done for today</Link>
+          <Link to="/">Done</Link>
         </Button>
       </div>
     </main>

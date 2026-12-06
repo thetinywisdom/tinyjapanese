@@ -83,7 +83,7 @@ export function AppRoutes() {
             <Route path="/verbs" element={<Verbs />} />
             <Route path="/grammar" element={<Grammar />} />
             <Route path="/celebrations" element={<Celebrations />} />
-            <Route path="*" element={<ComingSoon title="Page not found" />} />
+            <Route path="*" element={<ComingSoon title="Page not found" note={null} />} />
           </Routes>
         </Suspense>
       </div>
@@ -108,6 +108,8 @@ function Shell() {
     <ThemeProvider
       choice={progress.settings.theme}
       onChoiceChange={(theme) => update((p) => ({ ...p, settings: { ...p.settings, theme } }))}
+      color={progress.settings.color}
+      onColorChange={(color) => update((p) => ({ ...p, settings: { ...p.settings, color } }))}
     >
       <AppRouter>
         <SiteHeader />

@@ -12,7 +12,7 @@ import Review from './Review'
 
 beforeEach(() => localStorage.clear())
 
-test('a grammar lesson teaches three patterns, each with examples, then practises and saves them', async () => {
+test('a grammar lesson teaches three patterns, each with examples, then practices and saves them', async () => {
   const user = userEvent.setup()
   await loadGrammar()
   renderWithProgress(<Grammar seed={2} />, '/grammar')
@@ -29,14 +29,14 @@ test('a grammar lesson teaches three patterns, each with examples, then practise
   )
   await user.click(screen.getByRole('button', { name: 'Next' }))
   await user.click(screen.getByRole('button', { name: 'Next' }))
-  await user.click(screen.getByRole('button', { name: 'Practise these 3' }))
+  await user.click(screen.getByRole('button', { name: 'Practice these 3' }))
   const items = ['n5-desu', 'n5-dewa-arimasen', 'n5-deshita'].map((id) => courseItem(course, grammarId(id))!)
   for (const q of lessonQuestions(items, course, seeded(2))) {
     await user.click(screen.getByRole('button', { name: q.type === 'grammar-blank' || q.type === 'meaning' ? q.answer : '' }))
     await user.click(screen.getByRole('button', { name: 'Next' }))
   }
   expect(await screen.findByRole('heading', { level: 1, name: 'You learned 3 grammar patterns' })).toBeInTheDocument()
-  expect(screen.getByRole('progressbar', { name: '3 of 94 N5 grammar patterns learned' })).toBeInTheDocument()
+  expect(screen.getByRole('progressbar', { name: 'N5 grammar: 3 of 94' })).toBeInTheDocument()
   expect(Object.keys(storedItems()).sort()).toEqual(['grammar:n5-deshita', 'grammar:n5-desu', 'grammar:n5-dewa-arimasen'])
 })
 

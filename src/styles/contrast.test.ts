@@ -30,12 +30,10 @@ const PAIRS: [string, string][] = [
   ['muted-foreground', 'background'],
   ['muted-foreground', 'card'],
   ['primary-foreground', 'primary'],
-  ['correct', 'background'],
+  // A character on a Mastered (solid) tile, and the check on a right answer.
+  ['on-mastered', 'mastered'],
   ['incorrect', 'background'],
-  ['correct', 'card'],
   ['incorrect', 'card'],
-  // Kanji on a well-known (solid) tile on the Progress page.
-  ['background', 'correct'],
 ]
 
 // Focus rings and control borders are non-text: WCAG 1.4.11 asks for 3:1.
@@ -43,17 +41,22 @@ const NON_TEXT: [string, string][] = [
   ['ring', 'background'],
   ['ring', 'card'],
   ['muted-foreground', 'card'],
-  // Progress bars, the logo dot and the edge of a well-known tile.
-  ['primary', 'background'],
-  ['correct', 'background'],
+  // The edge of a Mastered tile (Kin's gold fill is light, so it carries a deeper edge).
+  ['mastered-edge', 'background'],
+  ['mastered-edge', 'card'],
   // The edge of a text field.
   ['input', 'card'],
   ['input', 'background'],
 ]
 
+// The colour themes a learner can pick, each light and dark.
 describe.each([
-  ['light', ':root'],
-  ['dark', '.dark'],
+  ['Ai light', ':root'],
+  ['Midori light', ":root[data-theme='midori']"],
+  ['Kin light', ":root[data-theme='kin']"],
+  ['Ai dark', ':root.dark'],
+  ['Midori dark', ":root.dark[data-theme='midori']"],
+  ['Kin dark', ":root.dark[data-theme='kin']"],
 ])('%s theme', (_name, selector) => {
   const vars = block(selector)
   test.each(PAIRS)('%s on %s reaches 4.5:1', (fg, bg) => {

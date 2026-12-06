@@ -32,29 +32,29 @@ import { seeded } from '@/learn/random'
 import { placeAll } from '@/learn/schedule'
 import { FORMS, formId } from '@/learn/verbs'
 import { useProgress } from '@/lib/progress/useProgress'
+import type { Settings } from '@/lib/progress/types'
 import { cn } from '@/lib/utils'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 /** What each area's test says about itself, and how it names its stages. */
 const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) => string; known: (s: Stage) => string }> = {
   kanji: {
-    title: 'A short test',
-    intro: 'A few kana, then a few kanji, to find a good place to start. It takes about two minutes.',
+    title: 'Kana and kanji test',
+    intro: 'A few kana, then a few kanji. About 2 minutes.',
     stageName: (s) => (s === 'kana' ? 'Kana' : `${s} kanji`),
     known: (s) => (s === 'kana' ? 'kana' : `${s} kanji`),
   },
   verbs: {
     title: 'Verb forms test',
-    intro:
-      'One verb at a time: pick the form asked for. The polite and plain forms first, then the rest. It takes about two minutes.',
+    intro: 'Pick the form asked for, one verb at a time. About 2 minutes.',
     stageName: (s) => `${s} verb forms`,
     known: (s) => `${s} verb forms`,
   },
   grammar: {
     title: 'Grammar test',
-    intro: 'A few sentences with a gap: pick what fills it. N5 patterns first, then N4. It takes about three minutes.',
+    intro: 'Pick what fills the gap in each sentence. About 3 minutes.',
     stageName: (s) => `${s} grammar`,
     known: (s) => `${s} patterns`,
   },
@@ -93,29 +93,29 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
   if (q.kind === 'verb')
     return (
       <>
-        <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+        <p id="placement-prompt" className="text-xs text-muted-foreground">
           Which is its {q.formName}?
         </p>
         <Ruby text={q.verb.furigana} className="my-1 text-[48px] leading-[1.6]" />
-        <p className="text-sm text-muted-foreground">{q.verb.meaning}</p>
+        <p className="text-base text-muted-foreground">{q.verb.meaning}</p>
       </>
     )
   if (q.kind === 'blank') {
     const text = (f: typeof q.before) => f.map(([t]) => t).join('')
     return (
       <>
-        <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+        <p id="placement-prompt" className="text-xs text-muted-foreground">
           What fills the gap?
         </p>
         <p className="sr-only">
           {text(q.before)}, gap, {text(q.after)}. {q.en}
         </p>
-        <p aria-hidden="true" lang="ja" className="my-1 font-jp text-[24px] leading-[2]">
+        <p aria-hidden="true" lang="ja" className="my-1 font-jp text-2xl leading-[2]">
           <Pieces text={q.before} />
           <span className="mx-1 inline-block min-w-16 border-b-2 border-muted-foreground px-1 leading-[1.25]">{' '}</span>
           <Pieces text={q.after} />
         </p>
-        <p aria-hidden="true" className="text-[13px] text-muted-foreground">
+        <p aria-hidden="true" className="text-xs text-muted-foreground">
           {q.en}
         </p>
       </>
@@ -123,7 +123,7 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
   }
   return (
     <>
-      <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+      <p id="placement-prompt" className="text-xs text-muted-foreground">
         {stage === 'kana' ? 'What sound is this?' : 'What does it mean?'}
       </p>
       <p lang="ja" className="my-2 font-jp text-[80px] leading-none">
@@ -162,13 +162,11 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
   if (!started)
     return (
       <main className={column}>
-        <Card className="animate-rise gap-3 rounded-3xl px-5 py-5">
-          <h1 className="text-[22px] font-extrabold">{info.title}</h1>
-          <p className="text-[15px]">{info.intro}</p>
-          <p className="text-sm text-muted-foreground">
-            Tap Not sure for anything you don't know, and Back to change an answer. Nothing here counts against you.
-          </p>
-        </Card>
+        {/* A page, not a card: the title says where you are, one line says what it is (design system, Hierarchy). */}
+        <div className="grid animate-rise gap-2 pt-4">
+          <h1 className="text-3xl font-bold tracking-[-0.01em]">{info.title}</h1>
+          <p className="text-base text-muted-foreground">{info.intro}</p>
+        </div>
         <div className="mt-auto grid gap-2 pt-2">
           <Button className={bigButton} onClick={() => setStarted(true)}>
             Start the test
@@ -206,8 +204,8 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
   return (
     <main className={column}>
       <h1 className="sr-only">{info.title}</h1>
-      <div className="flex items-center gap-2 text-[15px] font-extrabold">
-        <Button type="button" variant="ghost" size="sm" onClick={back} className="-ml-2 rounded-full font-bold">
+      <div className="flex items-center gap-2 text-base font-bold">
+        <Button type="button" variant="ghost" onClick={back} className="-ml-3 h-11 rounded-full px-3 text-base font-bold">
           <ChevronLeft className="size-4" strokeWidth={2.5} aria-hidden="true" />
           Back
         </Button>
@@ -232,9 +230,9 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
               aria-pressed={chosen(c)}
               onClick={() => answer(c)}
               className={cn(
-                'h-auto min-h-12 w-full rounded-2xl bg-card px-4 py-2 text-[15px] font-semibold whitespace-normal',
+                'h-auto min-h-12 w-full rounded-2xl bg-card px-4 py-2 text-base font-semibold whitespace-normal',
                 q.kind === 'pick' && stage !== 'kana' ? 'justify-start text-left' : 'justify-center',
-                q.kind !== 'pick' && 'font-jp text-lg',
+                q.kind !== 'pick' && 'font-jp text-xl',
                 chosen(c) && 'border-primary bg-primary/10 hover:bg-primary/15',
               )}
             >
@@ -249,7 +247,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
         variant="ghost"
         aria-pressed={chosen(null)}
         onClick={() => answer(null)}
-        className={cn('h-12 rounded-full text-[15px] font-bold text-muted-foreground', chosen(null) && 'bg-muted text-foreground')}
+        className={cn('h-12 rounded-full text-base font-bold text-muted-foreground', chosen(null) && 'bg-muted text-foreground')}
       >
         Not sure
       </Button>
@@ -286,23 +284,30 @@ function Result({
     return (
       <main className={column}>
         <Card className="gap-3 rounded-3xl px-5 py-5 text-center">
-          <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
+          <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
             Start with {name}
           </h1>
-          <p className="animate-rise text-[15px] [animation-delay:60ms]">{summary(area, results)}</p>
+          <p className="animate-rise text-base [animation-delay:60ms]">{summary(area, results)}</p>
           {passedAll && (
-            <p className="text-sm text-muted-foreground">You know a lot already. Lessons skip anything you've learned as you go.</p>
+            <p className="text-base text-muted-foreground">You know a lot already. Lessons skip anything you've learned as you go.</p>
           )}
         </Card>
         <div className="mt-auto grid gap-2 pt-2">
           <Button
             className={bigButton}
             onClick={() => {
-              const before = progress.settings.startLevel
-              update((p) => ({ ...p, settings: { ...p.settings, startLevel: start } }))
+              const before = progress.settings
+              update((p) => ({
+                ...p,
+                settings: { ...p.settings, startLevel: start, placement: { ...p.settings.placement, kana: start === 'kana' ? 'Kana' : start } },
+              }))
               navigate('/')
               toast(`Lessons start with ${name}`, {
-                action: { label: 'Undo', onClick: () => update((p) => ({ ...p, settings: { ...p.settings, startLevel: before } })) },
+                action: {
+                  label: 'Undo',
+                  onClick: () =>
+                    update((p) => ({ ...p, settings: { ...p.settings, startLevel: before.startLevel, placement: before.placement } })),
+                },
               })
             }}
           >
@@ -321,13 +326,18 @@ function Result({
   const one = area === 'verbs' ? 'form' : 'pattern'
   const title = passedAll ? `You know the ${what} well` : `Start with ${start} ${area === 'verbs' ? 'verb forms' : 'grammar'}`
   const shown = placed.slice(0, TILE_CAP)
+  // The result as Settings shows it under Find your level.
+  const recordResult = (settings: Settings): Settings => ({
+    ...settings,
+    placement: { ...settings.placement, [area]: passedAll ? 'All' : start },
+  })
   return (
     <main className={column}>
       <Card className="items-center gap-3 rounded-3xl px-5 py-5 text-center">
-        <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
+        <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
           {title}
         </h1>
-        <p className="animate-rise text-[15px] [animation-delay:60ms]">{summary(area, results)}</p>
+        <p className="animate-rise text-base [animation-delay:60ms]">{summary(area, results)}</p>
         {placed.length > 0 ? (
           <>
             <ul aria-label="Counted as mastered" className="my-1 flex flex-wrap justify-center gap-1.5">
@@ -338,23 +348,24 @@ function Result({
                     level={5}
                     label={`${tileText(id)}, mastered`}
                     effect={{ kind: 'master', from: 0, delay: 250 + entranceDelay(n) * 2 }}
-                    className="h-11 px-3 text-lg"
+                    className="h-11 px-3 text-xl"
                   />
                 </li>
               ))}
               {placed.length > shown.length && (
-                <li className="flex h-11 items-center px-2 text-sm font-semibold text-muted-foreground">
+                <li className="flex h-11 items-center px-2 text-base font-semibold text-muted-foreground">
                   and {placed.length - shown.length} more
                 </li>
               )}
             </ul>
-            <p className="text-sm text-muted-foreground">
-              These {placed.length} {placed.length === 1 ? one : `${one}s`} count as mastered. They come back in Review now and
-              then, so you catch anything you only half know. Any you missed stay in your lessons.
+            <p className="text-base text-muted-foreground">
+              {placed.length === 1
+                ? `This ${one} counts as mastered and comes back in Review now and then.`
+                : `These ${placed.length} ${one}s count as mastered and come back in Review now and then.`}
             </p>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">Lessons start from the first {one}, and nothing is marked.</p>
+          <p className="text-base text-muted-foreground">Lessons start from the first {one}, and nothing is marked.</p>
         )}
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
@@ -362,13 +373,19 @@ function Result({
           <Button
             className={bigButton}
             onClick={() => {
-              update((p) => ({ ...p, items: placeAll(p.items, placed, Date.now()) }))
+              const before = progress.settings.placement
+              update((p) => ({ ...p, items: placeAll(p.items, placed, Date.now()), settings: recordResult(p.settings) }))
               navigate('/')
               if (!fresh.length) return
               toast(`${fresh.length} ${fresh.length === 1 ? one : `${one}s`} marked as mastered`, {
                 action: {
                   label: 'Undo',
-                  onClick: () => update((p) => ({ ...p, items: Object.fromEntries(Object.entries(p.items).filter(([id]) => !fresh.includes(id))) })),
+                  onClick: () =>
+                    update((p) => ({
+                      ...p,
+                      items: Object.fromEntries(Object.entries(p.items).filter(([id]) => !fresh.includes(id))),
+                      settings: { ...p.settings, placement: before },
+                    })),
                 },
               })
             }}
@@ -377,7 +394,9 @@ function Result({
           </Button>
         ) : (
           <Button asChild className={bigButton}>
-            <Link to={area === 'verbs' ? '/verbs' : '/grammar'}>Start the first lesson</Link>
+            <Link to={area === 'verbs' ? '/verbs' : '/grammar'} onClick={() => update((p) => ({ ...p, settings: recordResult(p.settings) }))}>
+              Start the first lesson
+            </Link>
           </Button>
         )}
         <Button asChild variant="secondary" className={bigButton}>

@@ -17,7 +17,7 @@ import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'practice' } | { kind: 'done' }
 
@@ -64,7 +64,7 @@ export default function Verbs({ seed }: { seed?: number }) {
           Card {step.index + 1} of {cards.length}: {CARD_NAMES[cards[step.index]]}
         </p>
         <Deck index={step.index} total={cards.length} render={(i) => <VerbFormCard form={form} kind={cards[i]} />} />
-        <div className="mt-auto flex gap-2.5 pt-2">
+        <div className="mt-auto flex gap-3 pt-2">
           <Button
             variant="secondary"
             aria-label="Previous card"
@@ -78,7 +78,7 @@ export default function Verbs({ seed }: { seed?: number }) {
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'practice' } : { kind: 'teach', index: step.index + 1 })}
           >
-            {last ? 'Practise it' : 'Next'}
+            {last ? 'Practice it' : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
         </div>
@@ -108,16 +108,15 @@ export default function Verbs({ seed }: { seed?: number }) {
       {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
       <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
         <Celebration kind={celebrationFor(base + round)} seed={base + round} />
-        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
+        <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold text-balance outline-none">
           You learned the {form.name}
         </h1>
         <div className="my-1 animate-pop">
-          <ItemTile text={form.ending} level={1} className="h-14 min-w-14 px-3 text-[22px]" />
+          <ItemTile text={form.ending} level={1} className="h-11 min-w-11 px-3 text-xl" />
         </div>
-        <p className="text-[13px] text-muted-foreground">It'll come back for review when it's due.</p>
       </Card>
       <Card className="rounded-3xl px-5 py-5">
-        <ProgressMeter done={learned} from={learned - 1} total={FORMS.length} text="verb forms learned" />
+        <ProgressMeter done={learned} from={learned - 1} total={FORMS.length} text="Verb forms" />
       </Card>
       <div className="mt-auto grid gap-2 pt-2">
         {upcoming && (
@@ -133,7 +132,7 @@ export default function Verbs({ seed }: { seed?: number }) {
           </Button>
         )}
         <Button asChild variant="secondary" className={bigButton}>
-          <Link to="/">Done for today</Link>
+          <Link to="/">Done</Link>
         </Button>
       </div>
     </main>

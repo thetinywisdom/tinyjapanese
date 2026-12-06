@@ -33,7 +33,7 @@ test('leaving a practice asks first; Keep going stays, Leave goes home', async (
   renderAt(<SessionHeader title="Practice" pos={0} total={3} confirm="Nothing is lost." />)
   await user.click(screen.getByRole('button', { name: 'Leave and go home' }))
   expect(screen.getByRole('alertdialog', { name: 'Leave this practice?' })).toHaveTextContent('Nothing is lost.')
-  await user.click(screen.getByRole('button', { name: 'Keep practising' }))
+  await user.click(screen.getByRole('button', { name: 'Keep practicing' }))
   expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
   expect(screen.getByText('Practice')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Leave and go home' }))

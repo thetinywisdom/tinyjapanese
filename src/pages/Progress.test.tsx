@@ -123,7 +123,7 @@ test('patterns passed in a placement test show as mastered, and the sheet says s
   const tile = within(grid)
     .getAllByRole('button')
     .find((t) => t.getAttribute('aria-label')?.endsWith('mastered'))!
-  expect(tile.querySelector('.bg-correct')).not.toBeNull()
+  expect(tile.querySelector('.bg-mastered')).not.toBeNull()
   await user.click(tile)
   expect(await screen.findByText('You knew it in a placement test. It comes back now and then.')).toBeInTheDocument()
 })

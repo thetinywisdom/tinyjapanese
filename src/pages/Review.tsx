@@ -4,11 +4,13 @@ import { Link } from 'react-router'
 import { entranceDelay } from '@/components/learn/ItemRow'
 import { ItemTile, TILE_STATES } from '@/components/learn/ItemTile'
 import { Practice } from '@/components/learn/Practice'
+import { Pieces } from '@/components/learn/Ruby'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
 import { Card } from '@/components/ui/card'
 import course from '@/content/course'
-import { itemText } from '@/learn/describe'
+import { itemFurigana, itemText } from '@/learn/describe'
 import { courseItem, reviewQuestions, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
@@ -18,7 +20,7 @@ import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 /** When the nth tile mastered this round starts: once the screen has settled, then one after another. */
 const masterDelay = (n: number) => 300 + entranceDelay(n) * 3
@@ -53,28 +55,19 @@ function ReviewPage({ seed }: { seed?: number }) {
   }, [finished])
 
   if (!round) {
+    // Nothing left to do: settled, plus one way forward and the way back (design system, empty state).
     return (
-      <main className={column}>
+      <EmptyState
+        icon={Leaf}
+        title="You're all caught up"
+        titleAs="p"
+        actions={[
+          { to: '/learn', label: 'Start lesson', primary: true },
+          { to: '/', label: 'Back to home' },
+        ]}
+      >
         <h1 className="sr-only">Review</h1>
-        <Card className="animate-rise items-center gap-3 rounded-3xl px-5 py-7 text-center">
-          <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
-            <Leaf className="size-7" strokeWidth={2} />
-          </span>
-          <p className="text-lg font-extrabold">You're all caught up</p>
-          <p className="max-w-[32ch] text-[15px] text-muted-foreground">
-            Nothing to review right now. Come back later, or{' '}
-            <Link to="/learn" className="font-bold text-foreground underline underline-offset-4">
-              learn something new
-            </Link>
-            .
-          </p>
-        </Card>
-        <div className="mt-auto pt-2 sm:mt-0">
-          <Button asChild variant="secondary" className={bigButton}>
-            <Link to="/">Back to home</Link>
-          </Button>
-        </div>
-      </main>
+      </EmptyState>
     )
   }
 
@@ -105,7 +98,7 @@ function ReviewPage({ seed }: { seed?: number }) {
   return (
     <main className={`${column} justify-center`}>
       <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
-        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+        <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold outline-none">
           Round done
         </h1>
         <ul aria-label="This round" className="my-1 flex flex-wrap justify-center gap-1.5">
@@ -114,11 +107,12 @@ function ReviewPage({ seed }: { seed?: number }) {
               <li key={item.id}>
                 <ItemTile
                   text={itemText(item)}
+                  furigana={itemFurigana(item)}
                   level={fillLevel(after)}
                   label={`${itemText(item)}, ${TILE_STATES[itemState(after)].label}`}
                   // Mastered tiles go one after another, once the screen has settled.
                   effect={now ? { kind: 'master', from, delay: masterDelay(mastered.findIndex((m) => m.item === item)) } : undefined}
-                  className={cn('h-14 text-[28px]', item.kind === 'kanji' ? 'w-14' : 'px-3')}
+                  className={cn('h-14 text-xl leading-9 whitespace-nowrap', [...itemText(item)].length === 1 ? 'w-14' : 'min-w-14 px-3')}
                 />
               </li>
             )
@@ -126,10 +120,18 @@ function ReviewPage({ seed }: { seed?: number }) {
         </ul>
         {mastered.length > 0 && (
           // Arrives as the last mastered tile pops, 300ms into its run.
-          <p className="animate-rise text-[15px] font-bold" style={{ animationDelay: `${masterDelay(mastered.length - 1) + 300}ms` }}>
+          <p className="animate-rise text-base font-bold" style={{ animationDelay: `${masterDelay(mastered.length - 1) + 300}ms` }}>
             Now mastered:{' '}
-            <span lang="ja" className="font-jp">
-              {mastered.map((m) => itemText(m.item)).join(' ')}
+            <span lang="ja" className="font-jp text-xl">
+              {mastered.map((m, i) => {
+                const f = itemFurigana(m.item)
+                return (
+                  <span key={m.item.id}>
+                    {i > 0 && ' '}
+                    {f ? <Pieces text={f} /> : itemText(m.item)}
+                  </span>
+                )
+              })}
             </span>
           </p>
         )}

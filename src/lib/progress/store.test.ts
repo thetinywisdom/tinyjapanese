@@ -1,4 +1,4 @@
-import { emptyProgress, loadProgress, saveProgress, STORAGE_KEY } from './store'
+import { emptyProgress, loadProgress, parseProgress, saveProgress, STORAGE_KEY } from './store'
 import type { ItemProgress, Progress } from './types'
 
 class MemoryStorage implements Storage {
@@ -31,7 +31,7 @@ test('an empty browser starts with empty progress', () => {
   const { progress, status } = loadProgress(new MemoryStorage())
   expect(status).toBe('empty')
   expect(progress).toEqual(emptyProgress())
-  expect(progress.settings).toEqual({ theme: 'dark', startLevel: null })
+  expect(progress.settings).toEqual({ theme: 'dark', color: 'ai', startLevel: null, placement: {} })
 })
 
 test('saved progress loads back the same', () => {
@@ -116,4 +116,11 @@ test('never saves over progress from a newer version', () => {
   storage.setItem(STORAGE_KEY, newer)
   expect(saveProgress(emptyProgress(), storage)).toBe(false)
   expect(storage.getItem(STORAGE_KEY)).toBe(newer)
+})
+
+test('the colour theme and placement results are kept, and unknown values fall back', () => {
+  const p = parseProgress({ version: 1, items: {}, settings: { theme: 'light', color: 'kin', placement: { kana: 'N5', verbs: 7, nope: 'x' } } })
+  expect(p?.settings.color).toBe('kin')
+  expect(p?.settings.placement).toEqual({ kana: 'N5' })
+  expect(parseProgress({ version: 1, items: {}, settings: { color: 'teal' } })?.settings.color).toBe('ai')
 })

@@ -1,4 +1,4 @@
-import { Leaf } from 'lucide-react'
+import { ChevronRight, Leaf } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
@@ -7,84 +7,94 @@ import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
 import { grammarCounts, nextGrammar } from '@/learn/grammar'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
-import { Card, CardDescription, CardTitle } from '@/components/ui/card'
+import { RowCard } from '@/components/GroupedList'
+import { Pieces } from '@/components/learn/Ruby'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
-import { allLearnedText } from '@/learn/describe'
-import { describeItems } from '@/learn/describe'
-import { courseItem, nextLesson } from '@/learn/lesson'
-import { pickRound } from '@/learn/schedule'
+import { allLearnedText, describeItems } from '@/learn/describe'
+import { courseItem, nextLesson, type LessonItem } from '@/learn/lesson'
+import { fillLevel, pickRound } from '@/learn/schedule'
 import type { StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
+/** A group's one card (design system, Layout): the content of each Home group sits in it. */
+const groupCard = 'flex flex-col gap-4 rounded-2xl bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]'
 
 /**
- * Home's cards come in one after another only the first time Home shows after the app opens.
+ * Home's groups come in one after another only the first time Home shows after the app opens.
  * Home is seen many times a session; after that the page's own short fade is enough.
  */
 let staggered = false
 
-/** A card on Home. `order` brings the cards in one after another, a few frames apart. */
-function HomeCard({ title, order, children }: { title: string; order?: number; children: React.ReactNode }) {
+/**
+ * A section on Home: one card with its title inside, big and bold (Brian's review: a small grey label above the card
+ * was too easy to miss here). Home's cards are destinations, not a settings list, so they lead with a title.
+ * `order` brings the cards in one after another.
+ */
+function HomeGroup({ label, order, children }: { label: string; order?: number; children: React.ReactNode }) {
   const id = useId()
   return (
-    <Card
-      role="region"
+    <section
       aria-labelledby={id}
-      className={cn('gap-3 rounded-3xl px-5 py-5', order !== undefined && 'animate-rise')}
+      className={cn(groupCard, order !== undefined && 'animate-rise')}
       style={order !== undefined ? { animationDelay: `${entranceDelay(order)}ms` } : undefined}
     >
-      <CardTitle id={id} role="heading" aria-level={2} className="text-lg font-extrabold">
-        {title}
-      </CardTitle>
+      <h2 id={id} className="text-xl font-bold">
+        {label}
+      </h2>
       {children}
-    </Card>
-  )
-}
-
-/** The first visit: where to start. One tap each; the test is for anyone unsure. */
-function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
-  const option = 'h-auto w-full flex-col items-start gap-0.5 rounded-2xl bg-card px-4 py-3 text-left whitespace-normal'
-  return (
-    <HomeCard title="Where would you like to start?">
-      <div className="grid gap-2">
-        {/* The first visit only: the choices arrive one after another, never holding up a tap. */}
-        <Button
-          variant="outline"
-          className={cn(option, 'animate-rise')}
-          style={{ animationDelay: `${entranceDelay(1)}ms` }}
-          onClick={() => onPick('kana')}
-        >
-          <span className="text-[15px] font-bold">From the very beginning</span>
-          <span className="text-sm font-normal text-muted-foreground">Learn hiragana and katakana first</span>
-        </Button>
-        <Button
-          variant="outline"
-          className={cn(option, 'animate-rise')}
-          style={{ animationDelay: `${entranceDelay(2)}ms` }}
-          onClick={() => onPick('N5')}
-        >
-          <span className="text-[15px] font-bold">I can read kana</span>
-          <span className="text-sm font-normal text-muted-foreground">Start with the first kanji</span>
-        </Button>
-      </div>
-      <Button asChild variant="secondary" className={cn(bigButton, 'animate-rise')} style={{ animationDelay: `${entranceDelay(3)}ms` }}>
-        <Link to="/placement">Not sure? Take a short test</Link>
-      </Button>
-    </HomeCard>
+    </section>
   )
 }
 
 /** For a learner who may know some already: a short test marks what they know as mastered. */
 function TestLink({ to }: { to: string }) {
   return (
-    <Button asChild variant="ghost" className="h-10 rounded-full text-[13px] font-bold text-muted-foreground">
-      <Link to={to}>Know some already? Take a short test</Link>
+    <Button asChild variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground">
+      <Link to={to}>Take a short test</Link>
     </Button>
   )
 }
+
+/** The first visit: where to start. One tap each; the test is for anyone unsure. */
+function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
+  const row = cn(
+    'relative flex w-full items-center justify-between gap-3 px-4 py-3 text-start outline-none',
+    'transition-[background-color] duration-150 ease-out hover:bg-secondary/60 focus-visible:bg-secondary/60',
+    'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
+    'after:absolute after:start-4 after:end-0 after:bottom-0 after:h-px after:bg-border in-[li:last-child]:after:hidden',
+  )
+  const choices: { level: StartLevel; label: string; detail: string }[] = [
+    { level: 'kana', label: 'From the very beginning', detail: 'Hiragana and katakana first' },
+    { level: 'N5', label: 'I can read kana', detail: 'Start with the first kanji' },
+  ]
+  return (
+    <>
+      <h1 className="animate-rise text-3xl font-bold tracking-[-0.01em] text-balance">Where would you like to start?</h1>
+      <RowCard className="animate-rise [animation-delay:60ms]">
+        {choices.map((c) => (
+          <li key={c.level}>
+            <button type="button" className={row} onClick={() => onPick(c.level)}>
+              <span className="grid gap-0.5">
+                <span className="text-base font-medium">{c.label}</span>
+                <span className="text-base text-muted-foreground">{c.detail}</span>
+              </span>
+              <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            </button>
+          </li>
+        ))}
+      </RowCard>
+      <Button asChild variant="secondary" className={cn(bigButton, 'animate-rise [animation-delay:110ms]')}>
+        <Link to="/placement">Not sure? Take a short test</Link>
+      </Button>
+    </>
+  )
+}
+
+/** Review's tiles: what is ready, as tiles at their own level, at most a row of them. */
+const REVIEW_TILES = 6
 
 function HomePage() {
   const { progress, update } = useProgress()
@@ -101,7 +111,6 @@ function HomePage() {
     Object.values(progress.items).filter((i) => courseItem(course, i.id)),
     now,
   )
-  const ready = round.length > 0
   const readyKinds = [
     round.some((i) => i.id.startsWith('kana:')) && 'kana',
     round.some((i) => i.id.startsWith('kanji:')) && 'kanji',
@@ -109,6 +118,10 @@ function HomePage() {
     round.some((i) => i.id.startsWith('form:')) && 'verb forms',
     round.some((i) => i.id.startsWith('grammar:')) && 'grammar patterns',
   ].filter(Boolean)
+  const dueTiles = round
+    .slice(0, REVIEW_TILES)
+    .map((i) => courseItem(course, i.id))
+    .filter((i): i is LessonItem => i !== null)
   const level = currentLevel(course, progress)
   const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress, level)
   const choosing = start === null && Object.keys(progress.items).length === 0
@@ -120,26 +133,24 @@ function HomePage() {
 
   if (choosing)
     return (
-      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-4 px-4 pb-8 sm:px-6">
-        <h1 className="sr-only">Tiny Japanese</h1>
+      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-6 px-4 pt-8 pb-8 sm:px-6">
         <StartChoice onPick={setStart} />
       </main>
     )
 
   const pathMeter = onKana ? (
-    <ProgressMeter done={kanaLearned} total={kanaTotal} text="kana learned" />
+    <ProgressMeter done={kanaLearned} total={kanaTotal} text="Kana" />
   ) : (
-    <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji learned`} />
+    <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji`} />
   )
   return (
-    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 pb-8 sm:px-6">
+    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 pt-6 pb-8 sm:px-6">
       <h1 className="sr-only">Tiny Japanese</h1>
       <div className="grid gap-4 sm:grid-cols-2">
-        <HomeCard title="Learn new" order={order(0)}>
+        <HomeGroup label="Learn new" order={order(0)}>
           {upcoming.length ? (
             <>
-              <CardDescription className="-mt-2">Your next {describeItems(upcoming)}</CardDescription>
-              <ItemRow items={upcoming} />
+              <ItemRow items={upcoming} label={`Your next ${describeItems(upcoming)}`} className="justify-start" />
               {pathMeter}
               <Button asChild className={`${bigButton} mt-auto`}>
                 <Link to="/learn">Start lesson</Link>
@@ -147,48 +158,48 @@ function HomePage() {
             </>
           ) : (
             <>
-              <CardDescription className="-mt-2">{allLearnedText}</CardDescription>
+              <p className="text-base">{allLearnedText}</p>
               {pathMeter}
             </>
           )}
-        </HomeCard>
-        <HomeCard title="Review" order={order(1)}>
-          {ready ? (
+        </HomeGroup>
+        <HomeGroup label="Review" order={order(1)}>
+          {round.length ? (
             <>
-              <CardDescription className="-mt-2">Some {readyKinds.join(' and ')} are ready to review</CardDescription>
+              <ItemRow
+                items={dueTiles}
+                label={`Some ${readyKinds.join(' and ')} are ready to review`}
+                levelOf={(i) => fillLevel(progress.items[i.id])}
+                className="justify-start"
+              />
               <Button asChild variant="secondary" className={`${bigButton} mt-auto`}>
-                <Link to="/review">Start a round</Link>
+                <Link to="/review">Start review</Link>
               </Button>
             </>
           ) : (
-            <>
-              <CardDescription className="-mt-2">Nothing to review right now</CardDescription>
-              {/* All caught up: a quiet mark filling the space, nothing to do. */}
-              <div aria-hidden="true" className="my-auto flex justify-center py-3 text-primary/70">
-                <span className="grid size-14 place-items-center rounded-full bg-primary/10">
-                  <Leaf className="size-6" strokeWidth={2} />
-                </span>
-              </div>
-            </>
+            // All caught up: a quiet mark, and nothing to do.
+            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center">
+              <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary/70">
+                <Leaf className="size-6" strokeWidth={2} />
+              </span>
+              <p className="text-base font-medium">You're all caught up</p>
+            </div>
           )}
-        </HomeCard>
-      </div>
-      {/* Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson. */}
-      {!onKana && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <HomeCard title="Verb forms" order={order(2)}>
+        </HomeGroup>
+        {/* Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson. */}
+        {!onKana && (
+          <HomeGroup label="Verb forms" order={order(2)}>
             {form ? (
-              <CardDescription className="-mt-2">
-                Next: the {form.name} (
-                <span lang="ja" className="font-jp">
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span lang="ja" className="font-jp text-xl">
                   〜{form.ending}
                 </span>
-                )
-              </CardDescription>
+                <span className="text-base text-muted-foreground">{form.name}</span>
+              </p>
             ) : (
-              <CardDescription className="-mt-2">You've learned every verb form.</CardDescription>
+              <p className="text-base">You've learned every verb form.</p>
             )}
-            <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="verb forms learned" />
+            <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="Verb forms" />
             {form && (
               <div className="mt-auto grid gap-1">
                 <Button asChild variant="secondary" className={bigButton}>
@@ -197,19 +208,20 @@ function HomePage() {
                 {formsLearned(progress) === 0 && <TestLink to="/placement/verbs" />}
               </div>
             )}
-          </HomeCard>
-          <HomeCard title="Grammar" order={order(3)}>
+          </HomeGroup>
+        )}
+        {!onKana && (
+          <HomeGroup label="Grammar" order={order(3)}>
             {grammarNext.length ? (
-              <CardDescription className="-mt-2">
-                Next:{' '}
-                <span lang="ja" className="font-jp">
-                  {grammarNext.map((p) => p.pattern).join(', ')}
-                </span>
-              </CardDescription>
+              <p lang="ja" className="flex flex-wrap gap-x-3 font-jp text-xl">
+                {grammarNext.map((p) => (
+                  <span key={p.id}>{p.furigana ? <Pieces text={p.furigana} /> : p.pattern}</span>
+                ))}
+              </p>
             ) : (
-              <CardDescription className="-mt-2">You've learned every N5 and N4 grammar pattern.</CardDescription>
+              <p className="text-base">You've learned every N5 and N4 grammar pattern.</p>
             )}
-            <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar patterns learned`} />
+            <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar`} />
             {grammarNext.length > 0 && (
               <div className="mt-auto grid gap-1">
                 <Button asChild variant="secondary" className={bigButton}>
@@ -220,16 +232,13 @@ function HomePage() {
                 {grammarCount.learned === 0 && grammarLevel === 'N5' && <TestLink to="/placement/grammar" />}
               </div>
             )}
-          </HomeCard>
-        </div>
-      )}
+          </HomeGroup>
+        )}
+      </div>
       {start !== 'kana' && kanaLearned < kanaTotal && (
-        <p className="mt-4 text-center text-[13px] text-muted-foreground">
-          Can't read kana yet?{' '}
-          <Button variant="link" className="h-auto p-0 text-[13px] font-bold text-foreground underline" onClick={() => setStart('kana')}>
-            Learn kana first
-          </Button>
-        </p>
+        <Button variant="ghost" className="mx-auto h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setStart('kana')}>
+          Learn kana first
+        </Button>
       )}
     </main>
   )

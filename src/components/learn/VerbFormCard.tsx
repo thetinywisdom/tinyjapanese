@@ -1,8 +1,9 @@
 import { Fragment } from 'react'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
+import type { Furigana } from '@/content/types'
 import { verbByWord, type Verb } from '@/content/verbs'
-import { Pieces } from './Ruby'
+import { Pieces, Ruby } from './Ruby'
 import { conjugate, explain, formRule, soundChanges, type VerbForm } from '@/learn/verbs'
 
 export type VerbCardKind = 'intro' | 'ru' | 'u' | 'irregular'
@@ -18,7 +19,7 @@ function Change({ verb, form }: { verb: Verb; form: VerbForm }) {
   const keep = Math.max(0, rest.length - changed.length)
   return (
     <li className="flex items-baseline gap-3">
-      <span lang="ja" className="w-20 shrink-0 font-jp text-lg leading-[1.9]">
+      <span lang="ja" className="w-20 shrink-0 font-jp text-xl leading-[1.9]">
         <ruby>
           {verb.furigana[0][0]}
           <rt>{verb.furigana[0][1]}</rt>
@@ -48,65 +49,103 @@ function Change({ verb, form }: { verb: Verb; form: VerbForm }) {
 
 const v = (w: string) => verbByWord(w)!
 const EXAMPLES = { ru: ['食べる', '見る'], u: ['書く', '会う', '帰る'], irregular: ['する', '来る'] } as const
-const TITLES = { ru: 'ru-verbs', u: 'u-verbs', irregular: 'する and 来る' } as const
+const TITLES = { ru: 'ru-verbs', u: 'u-verbs', irregular: (
+    <>
+      <Ruby text={[['する']]} /> and <Ruby text={[['来', 'く'], ['る']]} />
+    </>
+  ),
+} as const
+
+/** Example verbs on the intro card, each with its reading over the kanji (design system: furigana on every kanji). */
+const INTRO_FURIGANA: Record<string, Furigana> = {
+  食べる: [['食', 'た'], ['べる']],
+  見る: [['見', 'み'], ['る']],
+  書く: [['書', 'か'], ['く']],
+  飲む: [['飲', 'の'], ['む']],
+  作る: [['作', 'つく'], ['る']],
+  帰る: [['帰', 'かえ'], ['る']],
+  入る: [['入', 'はい'], ['る']],
+  走る: [['走', 'はし'], ['る']],
+  切る: [['切', 'き'], ['る']],
+  来る: [['来', 'く'], ['る']],
+}
+
+function Words({ words }: { words: string[] }) {
+  return (
+    <span lang="ja" className="flex flex-wrap gap-x-4 font-jp text-xl leading-9">
+      {words.map((w) => (
+        <span key={w}>{INTRO_FURIGANA[w] ? <Pieces text={INTRO_FURIGANA[w]} /> : w}</span>
+      ))}
+    </span>
+  )
+}
+
+/**
+ * 行く's one exception, for te, ta and tara: with a reading over every kanji (design system), so it is written
+ * here rather than taken from explain()'s plain sentence.
+ */
+function IkuNote({ form }: { form: VerbForm }) {
+  const iku = v('行く')
+  const c = conjugate(iku, form.key)
+  if (!c.written.startsWith('行っ')) return <p className="text-base">{explain(iku, form.key)}</p>
+  const wrong: Furigana = c.furigana.map(([t, r], i) => (i === 1 ? [t.replace(/^っ/, 'い'), r] : [t, r]))
+  return (
+    <p className="text-base leading-9">
+      <Ruby text={iku.furigana} className="text-xl" /> is the one exception: <Ruby text={c.furigana} className="text-xl" />, not{' '}
+      <Ruby text={wrong} className="text-xl" />.
+    </p>
+  )
+}
 
 /** One card of a verb form lesson: what verbs are (first lesson only), then how each kind makes the form. */
 export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKind }) {
   if (kind === 'intro')
     return (
       <Card className="gap-3 rounded-3xl px-5 py-5">
-        <h2 className="text-xl font-extrabold">Three kinds of verbs</h2>
-        <p className="text-[15px]">A verb's dictionary form ends in an u sound. How it changes depends on its kind:</p>
-        <ul className="grid gap-2 text-[15px]">
-          <li>
-            <span className="font-bold">ru-verbs</span> end in いる or える:{' '}
-            <span lang="ja" className="font-jp">
-              食べる, 見る
+        <h2 className="text-2xl font-bold">Three kinds of verbs</h2>
+        <p className="text-base">A verb's dictionary form ends in an u sound. How it changes depends on its kind.</p>
+        <ul className="grid gap-3 text-base">
+          <li className="grid gap-1">
+            <span>
+              <span className="font-bold">ru-verbs</span> end in いる or える
             </span>
+            <Words words={['食べる', '見る']} />
           </li>
-          <li>
-            <span className="font-bold">u-verbs</span> end in any other u sound:{' '}
-            <span lang="ja" className="font-jp">
-              書く, 飲む, 作る
+          <li className="grid gap-1">
+            <span>
+              <span className="font-bold">u-verbs</span> end in any other u sound
             </span>
-            . A few end in いる or える too:{' '}
-            <span lang="ja" className="font-jp">
-              帰る, 入る, 走る, 切る
-            </span>
+            <Words words={['書く', '飲む', '作る']} />
+            <span className="text-muted-foreground">A few end in いる or える too</span>
+            <Words words={['帰る', '入る', '走る', '切る']} />
           </li>
-          <li>
-            <span className="font-bold">Irregular</span>: just{' '}
-            <span lang="ja" className="font-jp">
-              する
-            </span>{' '}
-            and{' '}
-            <span lang="ja" className="font-jp">
-              来る
-            </span>
+          <li className="grid gap-1">
+            <span className="font-bold">Irregular</span>
+            <Words words={['する', '来る']} />
           </li>
         </ul>
-        <p className="text-sm text-muted-foreground">Practice always says which kind a verb is.</p>
+        <p className="text-base text-muted-foreground">Practice always says which kind a verb is.</p>
       </Card>
     )
 
   const sounds = kind === 'u' && (form.key === 'te' || form.key === 'ta' || form.key === 'tara') ? soundChanges(form.key) : null
   return (
     <Card className="gap-3 rounded-3xl px-5 py-5">
-      <p className="text-[13px] font-extrabold text-primary">
+      <p className="text-xs font-bold text-primary">
         The {form.name} ·{' '}
         <span lang="ja" className="font-jp">
           {form.ending}
         </span>
       </p>
-      <h2 className="-mt-2 text-xl font-extrabold">{TITLES[kind]}</h2>
-      <p className="text-[15px]">
+      <h2 className="-mt-2 text-2xl font-bold">{TITLES[kind]}</h2>
+      <p className="text-base">
         {kind === 'irregular' ? 'These two change in their own way. Learn them as they are.' : formRule(form.key, kind)}
       </p>
       <Separator />
       {sounds ? (
         <>
-          <table aria-label="u-verb endings" className="w-full text-left text-[15px]">
-            <thead className="text-[13px] text-muted-foreground">
+          <table aria-label="u-verb endings" className="w-full text-left text-base">
+            <thead className="text-xs text-muted-foreground">
               <tr>
                 <th className="pe-3 pb-1 font-semibold">Ends in</th>
                 <th className="pe-3 pb-1 font-semibold">Becomes</th>
@@ -132,7 +171,7 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
               ))}
             </tbody>
           </table>
-          <p className="text-sm">{explain(v('行く'), form.key)}</p>
+          <IkuNote form={form} />
         </>
       ) : (
         <ul className="grid gap-1">
@@ -142,10 +181,8 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
         </ul>
       )}
       {kind === 'ru' && (
-        <p className="text-sm text-muted-foreground">
-          <span lang="ja" className="font-jp text-foreground">
-            {conjugate(v('食べる'), form.key).written}
-          </span>{' '}
+        <p className="text-base text-muted-foreground">
+          <Ruby text={conjugate(v('食べる'), form.key).furigana} className="text-xl text-foreground" />{' '}
           means {form.use}.
         </p>
       )}

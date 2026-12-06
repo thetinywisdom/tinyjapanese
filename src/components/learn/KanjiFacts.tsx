@@ -13,8 +13,8 @@ export function Parts({ kanji }: { kanji: CourseKanji }) {
   return (
     <ul aria-label="Parts" className="flex flex-wrap gap-2">
       {parts.map((p) => (
-        <li key={p.char} className="flex items-baseline gap-1.5 rounded-xl bg-secondary px-2.5 py-1.5 text-sm">
-          <span lang="ja" className="font-jp text-lg">
+        <li key={p.char} className="flex items-baseline gap-1.5 rounded-xl bg-secondary px-3 py-1.5 text-base">
+          <span lang="ja" className="font-jp text-xl">
             {p.char}
           </span>
           {p.name}
@@ -30,7 +30,7 @@ export function Readings({ kanji }: { kanji: CourseKanji }) {
   return (
     <section aria-labelledby={id} className="grid gap-2">
       <div className="flex items-center gap-1.5">
-        <h2 id={id} className="text-[15px] font-extrabold">
+        <h2 id={id} className="text-base font-bold">
           Readings
         </h2>
         <KunOn />
@@ -54,9 +54,9 @@ function KunOn() {
           <Info className="size-[18px]" strokeWidth={2} aria-hidden="true" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="bottom" showCloseButton={false} className="gap-3 px-6 pt-6 pb-7 text-[15px] leading-relaxed">
-        <SheetTitle className="text-[19px]">Two kinds of reading</SheetTitle>
-        <SheetDescription className="text-[15px] text-foreground">Most kanji can be read in more than one way.</SheetDescription>
+      <SheetContent side="bottom" showCloseButton={false} className="gap-3 px-6 pt-6 pb-7 text-base leading-relaxed">
+        <SheetTitle className="text-2xl">Two kinds of reading</SheetTitle>
+        <SheetDescription className="text-base text-foreground">Most kanji can be read in more than one way.</SheetDescription>
         <p>
           <b>kun</b> is the native Japanese reading. It is often used when the kanji stands on its own or is followed by kana.
         </p>
@@ -64,7 +64,7 @@ function KunOn() {
           <b>on</b> is the reading that came from Chinese. It is mostly used in words made of two or more kanji.
         </p>
         <SheetClose asChild>
-          <Button className="mt-2 h-12 w-full rounded-full text-[15px] font-bold">Got it</Button>
+          <Button variant="secondary" className="mt-2 h-13 w-full rounded-full text-base font-bold">Close</Button>
         </SheetClose>
       </SheetContent>
     </Sheet>
@@ -73,10 +73,10 @@ function KunOn() {
 
 function ReadingList({ kanji }: { kanji: CourseKanji }) {
   return (
-    <dl className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-2 gap-y-2 text-sm">
+    <dl className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-2 gap-y-2 text-base">
       {kanji.readings.map((r) => (
         <div key={r.kind + r.kana} className="contents">
-          <dt className="text-[13px] text-muted-foreground">{r.kind}</dt>
+          <dt className="text-xs text-muted-foreground">{r.kind}</dt>
           <dd>
             <span lang="ja" className="font-jp">
               {toHiragana(r.kana)}

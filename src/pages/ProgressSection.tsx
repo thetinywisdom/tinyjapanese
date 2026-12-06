@@ -12,14 +12,14 @@ import { TileSheet } from './progress/TileSheet'
 function Grid({ section, onOpen }: { section: Section; onOpen: (t: Tile) => void }) {
   if (section.area === 'kana')
     return (
-      <div className="flex flex-col gap-[18px]">
+      <div className="flex flex-col gap-5">
         {kanaGroups(section.tiles).map((g) => {
           const c = tally(g.rows.flatMap((r) => r.cells.filter((t): t is Tile => t !== null)))
           return (
-            <section key={g.title} aria-label={`${section.title}: ${g.title.toLowerCase()}`} className="flex flex-col gap-2.5">
+            <section key={g.title} aria-label={`${section.title}: ${g.title.toLowerCase()}`} className="flex flex-col gap-3">
               <h2 className="flex items-baseline justify-between">
                 <span className="text-base font-bold">{g.title}</span>
-                <span className="text-[13px] font-normal text-muted-foreground tabular-nums">
+                <span className="text-xs font-normal text-muted-foreground tabular-nums">
                   {c.learned} / {c.total}
                 </span>
               </h2>
@@ -94,20 +94,20 @@ export default function ProgressSection() {
           <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
         </button>
         <span className="text-base font-bold">{section.title}</span>
-        <span className="ml-auto text-[13px] text-muted-foreground tabular-nums">
+        <span className="ml-auto text-xs text-muted-foreground tabular-nums">
           {c.learned} of {c.total} learned
         </span>
       </div>
       <button
         type="button"
         onClick={back}
-        className="mt-1 -ml-2 flex h-11 shrink-0 items-center gap-0.5 self-start rounded-full pr-2 text-[15px] font-bold outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="mt-1 -ml-2 flex h-11 shrink-0 items-center gap-0.5 self-start rounded-full pr-2 text-base font-bold outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
         Progress
       </button>
       <div className="flex h-10 shrink-0 items-center gap-1">
-        <h1 ref={title} className="text-[30px] leading-tight font-extrabold tracking-[-0.02em]">
+        <h1 ref={title} className="text-3xl leading-tight font-bold tracking-[-0.02em]">
           {section.title}
         </h1>
         {section.help === 'kanji' && <KanjiHelp />}

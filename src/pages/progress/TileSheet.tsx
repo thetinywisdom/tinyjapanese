@@ -66,7 +66,7 @@ function Meter({ tile }: { tile: Tile }) {
   return (
     <span aria-hidden="true" className="flex w-[110px] gap-1">
       {Array.from({ length: FILL_LEVELS }, (_, i) => (
-        <span key={i} className={cn('h-1.5 flex-1 rounded-full', i < n ? (tile.state === 'known' ? 'bg-correct' : 'bg-primary/40') : 'bg-border')} />
+        <span key={i} className={cn('h-1.5 flex-1 rounded-full', i < n ? (tile.state === 'known' ? 'bg-mastered' : 'bg-learning') : 'bg-border')} />
       ))}
     </span>
   )
@@ -75,7 +75,7 @@ function Meter({ tile }: { tile: Tile }) {
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-1">
-      <h3 className="mt-4 mb-1 text-[13px] font-bold text-muted-foreground">{title}</h3>
+      <h3 className="mt-4 mb-1 text-xs font-bold text-muted-foreground">{title}</h3>
       {children}
     </section>
   )
@@ -87,13 +87,13 @@ const Ja = ({ text }: { text: Furigana }) => <Pieces text={text} />
 /** A line such as "にち  on  ·  毎日" with まいにち over 毎日. */
 function Line({ ja, about, end }: { ja: React.ReactNode; about?: string; end?: React.ReactNode }) {
   return (
-    <p className="flex items-baseline gap-2.5 py-1 leading-[2.1]">
-      <span lang="ja" className="font-jp text-[17px] font-bold">
+    <p className="flex items-baseline gap-3 py-1 leading-[2.1]">
+      <span lang="ja" className="font-jp text-xl font-bold">
         {ja}
       </span>
-      {about && <span className="text-sm text-muted-foreground">{about}</span>}
+      {about && <span className="text-base text-muted-foreground">{about}</span>}
       {end && (
-        <span lang="ja" className="ml-auto text-right font-jp text-[15px] text-muted-foreground">
+        <span lang="ja" className="ml-auto text-right font-jp text-base text-muted-foreground">
           {end}
         </span>
       )}
@@ -103,10 +103,10 @@ function Line({ ja, about, end }: { ja: React.ReactNode; about?: string; end?: R
 
 function MiniRow({ text, item, about }: { text: string; item: ItemProgress | undefined; about: string }) {
   return (
-    <p className="flex items-center gap-2.5 py-1">
-      <ItemTile text={text} level={fillLevel(item)} className="size-9 text-[17px]" />
-      <span className="text-sm">{about}</span>
-      <span className="ml-auto text-[13px] text-muted-foreground">{STATE_NAME[itemState(item)]}</span>
+    <p className="flex items-center gap-3 py-1">
+      <ItemTile text={text} level={fillLevel(item)} className="size-9 text-xl" />
+      <span className="text-base">{about}</span>
+      <span className="ml-auto text-xs text-muted-foreground">{STATE_NAME[itemState(item)]}</span>
     </p>
   )
 }
@@ -182,10 +182,10 @@ function Body({ tile, progress }: { tile: Tile; progress: Progress }) {
   const ex = g?.examples[0]
   return ex ? (
     <Part title="Example">
-      <p lang="ja" className="font-jp text-[17px] leading-[2.1] font-bold">
+      <p lang="ja" className="font-jp text-xl leading-[2.1] font-bold">
         <Ja text={ex.furigana} />
       </p>
-      <p className="text-sm text-muted-foreground">{ex.en}</p>
+      <p className="text-base text-muted-foreground">{ex.en}</p>
     </Part>
   ) : null
 }
@@ -305,10 +305,10 @@ export function TileSheet({
             </div>
           )}
         </div>
-        <div className="mt-5 flex shrink-0 items-center gap-2.5 px-5">
+        <div className="mt-5 flex shrink-0 items-center gap-3 px-5">
           {tiles.length > 1 && <StepButton by={-1} disabled={at <= 0} onStep={step} />}
           <SheetClose asChild>
-            <Button variant="secondary" className="h-[50px] flex-1 rounded-full text-[15px] font-bold">
+            <Button variant="secondary" className="h-13 flex-1 rounded-full text-base font-bold">
               Close
             </Button>
           </SheetClose>
@@ -327,7 +327,7 @@ function StepButton({ by, disabled, onStep }: { by: 1 | -1; disabled: boolean; o
       aria-label={by === 1 ? 'Next' : 'Previous'}
       disabled={disabled}
       onClick={() => onStep(by)}
-      className="size-[50px] shrink-0 rounded-full disabled:opacity-35"
+      className="size-13 shrink-0 rounded-full disabled:opacity-35"
     >
       <Icon className="size-5" strokeWidth={2.5} aria-hidden="true" />
     </Button>
@@ -347,23 +347,23 @@ function Content({ tile, position, progress, grammarMeaning }: { tile: Tile; pos
           level={fillLevel(tile.item)}
           className={cn(
             'h-[76px] shrink-0',
-            long ? 'min-w-[76px] px-3 text-[26px]' : 'w-[76px] text-[38px]',
-            [...tile.text].length > 3 && 'text-[20px]',
+            long ? 'min-w-[76px] px-3 text-3xl' : 'w-[76px] text-4xl',
+            [...tile.text].length > 3 && 'text-xl',
             tile.furigana && 'leading-[2.3]',
           )}
         />
         <div className="flex min-w-0 flex-col gap-0.5">
-          <SheetTitle className="text-[22px] leading-tight">{title}</SheetTitle>
-          <SheetDescription className="text-sm">{sub}</SheetDescription>
+          <SheetTitle className="text-2xl leading-tight">{title}</SheetTitle>
+          <SheetDescription className="text-base">{sub}</SheetDescription>
         </div>
-        {position && <span className="ml-auto self-start pt-1 text-[13px] whitespace-nowrap text-muted-foreground tabular-nums">{position}</span>}
+        {position && <span className="ml-auto self-start pt-1 text-xs whitespace-nowrap text-muted-foreground tabular-nums">{position}</span>}
       </div>
-      <div className="mt-4 flex flex-col gap-1.5 rounded-2xl bg-background px-3.5 py-3">
+      <div className="mt-4 flex flex-col gap-1.5 rounded-2xl bg-background px-4 py-3">
         <p className="flex items-center justify-between">
-          <span className="text-[15px] font-bold">{STATE_NAME[tile.state]}</span>
+          <span className="text-base font-bold">{STATE_NAME[tile.state]}</span>
           {tile.state !== 'new' && <Meter tile={tile} />}
         </p>
-        <p className="text-[13px] text-muted-foreground">{statusLine(tile, now)}</p>
+        <p className="text-xs text-muted-foreground">{statusLine(tile, now)}</p>
       </div>
       <Body tile={tile} progress={progress} />
     </>

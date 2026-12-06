@@ -28,22 +28,22 @@ export function KanaCard({ kana, fresh = false }: { kana: Kana; fresh?: boolean 
           text={kana.char}
           level={1}
           effect={fresh ? { kind: 'unlock' } : undefined}
-          className="size-32 rounded-[30px] text-[76px] leading-none"
+          className="size-32 rounded-[30px] text-[72px] leading-none"
         />
-        <p className={cn('text-[13px] font-extrabold text-primary', fresh && 'animate-rise [animation-delay:550ms]')}>
+        <p className={cn('text-xs font-bold text-primary', fresh && 'animate-rise [animation-delay:550ms]')}>
           Unlocked · level 1 of 5
         </p>
       </div>
       <div className="text-center">
-        <p id={sound} className="text-[13px] text-muted-foreground">
+        <p id={sound} className="text-xs text-muted-foreground">
           Sounds like
         </p>
-        <p aria-labelledby={sound} className="text-[28px] leading-tight font-extrabold">
+        <p aria-labelledby={sound} className="text-2xl font-bold">
           {kana.romaji}
         </p>
       </div>
       {kana.twin && (
-        <p className="text-center text-sm text-muted-foreground">
+        <p className="text-center text-base text-muted-foreground">
           Same sound as{' '}
           <span lang="ja" className="font-jp text-base text-foreground">
             {kana.twin}
@@ -57,9 +57,9 @@ export function KanaCard({ kana, fresh = false }: { kana: Kana; fresh?: boolean 
             <Highlighted
               word={kana.example.kana}
               highlight={spanOf(kana.example.kana, kana.char)}
-              className="block text-[34px] leading-[1.6]"
+              className="block text-3xl leading-[1.6]"
             />
-            <p className="text-sm text-muted-foreground">“{kana.example.meaning}”</p>
+            <p className="text-base text-muted-foreground">“{kana.example.meaning}”</p>
           </div>
         </>
       )}

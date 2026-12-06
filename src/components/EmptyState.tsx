@@ -1,0 +1,47 @@
+import type { LucideIcon } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+
+export type EmptyAction = { to: string; label: string; primary?: boolean }
+
+/**
+ * A page with nothing in it yet (design system: no dead end). Its mark, title, a line at most, and the ways forward,
+ * all centred on the screen, so every empty page looks the same.
+ */
+export function EmptyState({
+  icon: Icon,
+  title,
+  titleAs = 'h1',
+  note,
+  actions,
+  children,
+}: {
+  icon: LucideIcon
+  title: string
+  /** The page's own heading by default; a page whose h1 is elsewhere passes 'p'. */
+  titleAs?: 'h1' | 'p'
+  note?: ReactNode
+  actions: EmptyAction[]
+  children?: ReactNode
+}) {
+  const Title = titleAs
+  return (
+    <main className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-[480px] flex-col items-center justify-center gap-2 px-4 pb-16 text-center sm:px-6">
+      {children}
+      <span aria-hidden="true" className="animate-rise mb-4 grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
+        <Icon className="size-7" strokeWidth={2} />
+      </span>
+      <Title className="animate-rise text-3xl font-bold tracking-[-0.01em] text-balance">{title}</Title>
+      {note && <p className="animate-rise text-base text-pretty text-muted-foreground">{note}</p>}
+      <div className="animate-rise mt-6 grid w-full max-w-80 gap-2 [animation-delay:60ms]">
+        {actions.map((a) => (
+          <Button key={a.to} asChild variant={a.primary ? 'default' : 'secondary'} className={cn('h-13 w-full rounded-full text-base font-bold')}>
+            <Link to={a.to}>{a.label}</Link>
+          </Button>
+        ))}
+      </div>
+    </main>
+  )
+}

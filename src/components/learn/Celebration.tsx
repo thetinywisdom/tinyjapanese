@@ -47,7 +47,7 @@ export function celebrationFor(seed: number, date = new Date()): CelebrationKind
 const CHEERS = ['Nice work!', 'Well done!', 'Great job!', 'You did it!', 'Brilliant!']
 
 /** Party colours for the confetti: the app's teal, plus a few warm and cool friends. */
-const COLORS = ['var(--primary)', '#f2b84b', '#f08a8a', '#7cc4f0', '#b9a3f0', '#8fd6a8']
+const COLORS = ['var(--mastered)', '#f2b84b', '#f08a8a', '#7cc4f0', '#b9a3f0', '#8fd6a8']
 const PINK = ['#f6b7c8', '#f2a3b9', '#ee8fab', '#f9cbd7']
 const GOLD = ['#f2c230', '#e8b21c', '#f6d55c', '#dca528']
 
@@ -460,7 +460,7 @@ function particles(kind: CelebrationKind, seed: number, ginkgo: GinkgoChoice): R
 export function Celebration({ kind, seed = 1, ginkgo = 'mix' }: { kind: CelebrationKind; seed?: number; ginkgo?: GinkgoChoice }) {
   return (
     <>
-      <p className="animate-streak text-sm font-extrabold text-primary">{CHEERS[Math.abs(Math.floor(seed)) % CHEERS.length]}</p>
+      <p className="animate-streak text-base font-bold text-foreground">{CHEERS[Math.abs(Math.floor(seed)) % CHEERS.length]}</p>
       <div aria-hidden="true" className="contents">
         {particles(kind, seed, ginkgo)}
       </div>

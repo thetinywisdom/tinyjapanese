@@ -28,8 +28,9 @@ export function ProgressTile({
   const long = [...tile.text].length > 1
   const look = cn(
     shape === 'square'
-      ? cn('aspect-square w-full', long ? 'text-lg' : 'text-[22px]')
-      : cn('min-w-11 px-3 text-[15px] whitespace-nowrap', tall ? 'h-[52px] leading-[2.5]' : 'h-11'),
+      ? cn('aspect-square w-full', long ? 'text-xl' : 'text-2xl')
+      : // Japanese that carries furigana is set at 20px or more (design system, Typography).
+        cn('min-w-11 px-3 whitespace-nowrap', tall ? 'h-14 text-xl leading-9' : 'h-11 text-base'),
     className,
   )
   if (!onOpen) return <ItemTile text={tile.text} furigana={tile.furigana} level={fillLevel(tile.item)} label={label} className={look} />
@@ -54,7 +55,7 @@ export function StackTile({ more, className }: { more: number; className?: strin
     <span aria-hidden="true" className={cn('relative mt-1.5 mr-1.5 block aspect-square', className)}>
       <span className="absolute inset-0 translate-x-1.5 -translate-y-1.5 rounded-xl bg-border" />
       <span className="absolute inset-0 translate-x-[3px] -translate-y-[3px] rounded-xl bg-[color-mix(in_oklab,var(--muted),var(--border))]" />
-      <span className="absolute inset-0 flex items-center justify-center rounded-xl bg-muted text-[13px] font-extrabold tabular-nums">
+      <span className="absolute inset-0 flex items-center justify-center rounded-xl bg-muted text-xs font-bold tabular-nums">
         +{more.toLocaleString()}
       </span>
     </span>
@@ -67,8 +68,8 @@ export function StateBar({ tiles, className }: { tiles: Tile[]; className?: stri
   const pct = (n: number) => (c.total ? `${(n / c.total) * 100}%` : '0%')
   return (
     <div aria-hidden="true" className={cn('flex h-2.5 overflow-hidden rounded-full bg-muted', className)}>
-      <span className="bg-correct" style={{ width: pct(c.known) }} />
-      <span className="bg-primary/40" style={{ width: pct(c.learning) }} />
+      <span className="bg-mastered" style={{ width: pct(c.known) }} />
+      <span className="bg-learning" style={{ width: pct(c.learning) }} />
     </div>
   )
 }
@@ -77,12 +78,12 @@ export function StateBar({ tiles, className }: { tiles: Tile[]; className?: stri
 export function StateCounts({ tiles }: { tiles: Tile[] }) {
   const c = tally(tiles)
   const items: [string, number, string][] = [
-    ['mastered', c.known, 'bg-correct'],
-    ['learning', c.learning, 'bg-primary/40'],
+    ['mastered', c.known, 'bg-mastered'],
+    ['learning', c.learning, 'bg-learning'],
     ['not started', c.new, 'border-[1.5px] border-dashed border-muted-foreground'],
   ]
   return (
-    <ul aria-label="What the tiles mean" className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-muted-foreground">
+    <ul aria-label="What the tiles mean" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
       {items.map(([name, n, dot]) => (
         <li key={name} className="flex items-center gap-1.5">
           <span aria-hidden="true" className={cn('size-2 rounded-full', dot)} />
@@ -99,11 +100,11 @@ export function StateCounts({ tiles }: { tiles: Tile[] }) {
 export function Summary({ tiles, scope, size = 'lg' }: { tiles: Tile[]; scope?: string; size?: 'lg' | 'md' }) {
   const c = tally(tiles)
   return (
-    <div className={cn('flex flex-col bg-card', size === 'lg' ? 'gap-3 rounded-3xl px-[18px] py-4' : 'gap-2.5 rounded-[20px] px-4 py-3.5')}>
-      {scope && <p className="text-[13px] font-bold text-muted-foreground">{scope}</p>}
+    <div className={cn('flex flex-col bg-card', size === 'lg' ? 'gap-3 rounded-3xl px-5 py-4' : 'gap-3 rounded-[20px] px-4 py-4')}>
+      {scope && <p className="text-xs font-bold text-muted-foreground">{scope}</p>}
       <p className="flex items-baseline gap-2">
-        <span className={cn('leading-none font-extrabold tabular-nums', size === 'lg' ? 'text-[40px]' : 'text-[28px]')}>{c.learned.toLocaleString()}</span>
-        <span className="text-[15px] text-muted-foreground">of {c.total.toLocaleString()} learned</span>
+        <span className={cn('leading-none font-bold tabular-nums', size === 'lg' ? 'text-4xl' : 'text-[28px]')}>{c.learned.toLocaleString()}</span>
+        <span className="text-base text-muted-foreground">of {c.total.toLocaleString()} learned</span>
       </p>
       <StateBar tiles={tiles} />
       <StateCounts tiles={tiles} />
@@ -128,13 +129,13 @@ export function Explain({ label, title, description, children }: { label: string
           <Info className="size-[18px]" strokeWidth={2} aria-hidden="true" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="bottom" showCloseButton={false} className="gap-3 px-6 pt-6 pb-7 text-[15px] leading-relaxed">
-        <SheetTitle className="text-[19px]">{title}</SheetTitle>
-        <SheetDescription className="text-[15px] text-foreground">{description}</SheetDescription>
+      <SheetContent side="bottom" showCloseButton={false} className="gap-3 px-6 pt-6 pb-7 text-base leading-relaxed">
+        <SheetTitle className="text-2xl">{title}</SheetTitle>
+        <SheetDescription className="text-base text-foreground">{description}</SheetDescription>
         {children}
         <SheetClose asChild>
-          <Button variant="secondary" className="mt-2 h-12 w-full rounded-full text-[15px] font-bold">
-            Got it
+          <Button variant="secondary" className="mt-2 h-13 w-full rounded-full text-base font-bold">
+            Close
           </Button>
         </SheetClose>
       </SheetContent>

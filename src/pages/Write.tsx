@@ -1,12 +1,14 @@
+import { PenLine } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
 import { Card } from '@/components/ui/card'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import { getStrokes, STROKE_VIEWBOX } from '@/content/strokes'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** Time from one stroke to the next: slower for a few strokes, quicker for many, so no character takes over about 4.5 seconds. */
 const strokeStep = (n: number) => Math.min(540, 4500 / n)
 
@@ -115,7 +117,8 @@ export default function Write() {
   const [loaded, setLoaded] = useState<{ char: string; strokes: string[] | null } | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const char = chars[index]
-  const strokes = loaded?.char === char ? loaded.strokes : undefined
+  // With no character asked for, nothing has loaded either: no strokes (this used to crash the page).
+  const strokes = loaded && loaded.char === char ? loaded.strokes : undefined
 
   useEffect(() => {
     if (!char) return
@@ -137,18 +140,17 @@ export default function Write() {
   }, [index])
 
   if (!char)
+    // Nothing to write yet: one way forward, and the way back (design system, empty state).
     return (
-      <main className={column}>
-        <Card className="gap-3 rounded-3xl px-5 py-5">
-          <h1 className="text-[22px] font-extrabold">Writing practice</h1>
-          <p className="text-[15px]">There's nothing to write here yet. Finish a lesson, then choose Practise writing.</p>
-        </Card>
-        <div className="mt-auto pt-2">
-          <Button asChild className={bigButton}>
-            <Link to="/">Home</Link>
-          </Button>
-        </div>
-      </main>
+      <EmptyState
+        icon={PenLine}
+        title="Writing practice"
+        note="Finish a lesson, then choose Practice writing them."
+        actions={[
+          { to: '/learn', label: 'Start lesson', primary: true },
+          { to: '/', label: 'Back to home' },
+        ]}
+      />
     )
 
   const last = index === chars.length - 1
@@ -177,26 +179,26 @@ export default function Write() {
           {strokes && <StrokeOrder key={`strokes-${char}-${play}`} char={char} strokes={strokes} />}
           {strokes && <TracePad key={`trace-${char}-${clear}`} />}
           {strokes === null && (
-            <p className="absolute inset-0 grid place-items-center px-6 text-center text-[15px] text-muted-foreground">
+            <p className="absolute inset-0 grid place-items-center px-6 text-center text-base text-muted-foreground">
               The stroke order for this character isn't here yet.
             </p>
           )}
         </div>
         <div className="flex items-center justify-between gap-2 px-2">
-          <p className="text-sm whitespace-nowrap text-muted-foreground">
+          <p className="text-base whitespace-nowrap text-muted-foreground">
             {strokes ? `${strokes.length} ${strokes.length === 1 ? 'stroke' : 'strokes'}` : ' '}
           </p>
           <div className="flex gap-1">
-            <Button type="button" variant="ghost" size="sm" disabled={!strokes} onClick={() => setPlay((p) => p + 1)}>
+            <Button type="button" variant="ghost" className="h-11 rounded-full text-base" disabled={!strokes} onClick={() => setPlay((p) => p + 1)}>
               Watch again
             </Button>
-            <Button type="button" variant="ghost" size="sm" disabled={!strokes} onClick={() => setClear((c) => c + 1)}>
+            <Button type="button" variant="ghost" className="h-11 rounded-full text-base" disabled={!strokes} onClick={() => setClear((c) => c + 1)}>
               Clear
             </Button>
           </div>
         </div>
       </Card>
-      <p className="px-2 text-sm text-muted-foreground">Watch the order, then trace it with your finger or mouse.</p>
+      <p className="px-2 text-base text-muted-foreground">Watch the order, then trace it with your finger or mouse.</p>
       <div className="mt-auto grid gap-2 pt-2">
         {last ? (
           <Button asChild className={bigButton}>

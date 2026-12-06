@@ -50,7 +50,7 @@ export function SessionHeader({
   const Title = heading ? 'h1' : 'span'
   return (
     <div className="grid gap-2">
-      <div className="flex items-center gap-1 text-[15px] font-extrabold">
+      <div className="flex items-center gap-1 text-base font-bold">
         {routed && <Leave confirm={confirm} />}
         <Title
           ref={heading ? headingRef : undefined}
@@ -60,7 +60,7 @@ export function SessionHeader({
           {title}
         </Title>
         {shown && (
-          <span className="shrink-0 text-sm font-semibold text-muted-foreground tabular-nums">
+          <span className="shrink-0 text-base font-semibold text-muted-foreground tabular-nums">
             {pos + 1} of {total}
           </span>
         )}
@@ -94,7 +94,7 @@ function Leave({ confirm }: { confirm?: string }) {
             <AlertDialogDescription>{confirm}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel variant="default">Keep practising</AlertDialogCancel>
+            <AlertDialogCancel variant="default">Keep practicing</AlertDialogCancel>
             <AlertDialogAction variant="ghost" onClick={() => navigate('/')}>
               Leave practice
             </AlertDialogAction>

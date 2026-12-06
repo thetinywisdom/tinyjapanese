@@ -5,7 +5,7 @@ import type { Example, Kanji, Word } from './types'
  * Every distinct non-ASCII character in the Japanese text of the content,
  * sorted by code point. The Japanese font is trimmed to these (plus a fixed
  * set of kana and punctuation), so a page never needs a character the font
- * file lacks. English meanings are set in Nunito and are not included.
+ * file lacks. English meanings are set in Allo and are not included.
  */
 export function contentCharacters(kanji: Kanji[], words: Word[], examples: Record<string, Example[]>): string {
   const set = new Set<string>()

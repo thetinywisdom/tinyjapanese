@@ -38,7 +38,10 @@ test('a good backup asks before replacing progress', async () => {
   renderSettings()
   const backup = { app: 'tinyjapanese', version: 1, exportedAt: 1, progress: { ...emptyProgress(), updatedAt: 7 } }
   await userEvent.upload(screen.getByLabelText('Restore from a file'), new File([JSON.stringify(backup)], 'b.json'))
-  expect(await screen.findByRole('alertdialog', { name: 'Replace your current progress with this backup?' })).toBeInTheDocument()
+  const sheet = await screen.findByRole('alertdialog', { name: 'Replace your progress with this backup?' })
+  // Both sides, so you can tell which progress you keep.
+  expect(within(sheet).getByText('This device')).toBeInTheDocument()
+  expect(within(sheet).getByText(/^Backup, /)).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Replace progress' }))
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).updatedAt).toBeGreaterThanOrEqual(7)
   expect(await screen.findByText('Progress restored.')).toBeInTheDocument()
@@ -57,10 +60,30 @@ test('says when progress cannot be saved in this browser', () => {
   expect(screen.getByText("Progress can't be saved in this browser")).toBeInTheDocument()
 })
 
-test('changing the theme saves it', async () => {
+test('changing the appearance saves it', async () => {
   renderSettings()
-  await userEvent.click(screen.getByRole('radio', { name: 'Light' }))
+  const group = screen.getByRole('radiogroup', { name: 'Appearance' })
+  await userEvent.click(within(group).getByRole('radio', { name: 'Light' }))
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.theme).toBe('light')
+})
+
+test('the theme is a colour: Ai, Midori or Kin, Ai first', async () => {
+  renderSettings()
+  const group = screen.getByRole('radiogroup', { name: 'Theme' })
+  const radios = within(group).getAllByRole('radio')
+  expect(radios).toHaveLength(3)
+  expect(within(group).getByRole('radio', { name: /Ai/ })).toBeChecked()
+  await userEvent.click(within(group).getByRole('radio', { name: /Kin/ }))
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.color).toBe('kin')
+})
+
+test('each level test shows its result, or Not taken', () => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...emptyProgress(), settings: { ...emptyProgress().settings, placement: { kana: 'N5' } } }))
+  renderSettings()
+  const group = screen.getByRole('region', { name: 'Find your level' })
+  expect(within(group).getByRole('link', { name: /Kana and kanji\s*N5/ })).toHaveAttribute('href', '/placement')
+  expect(within(group).getByRole('link', { name: /Verb forms\s*Not taken/ })).toHaveAttribute('href', '/placement/verbs')
+  expect(within(group).getByRole('link', { name: /Grammar\s*Not taken/ })).toHaveAttribute('href', '/placement/grammar')
 })
 
 test('the practice history switch is not there outside the preview', () => {
@@ -81,13 +104,16 @@ test('in the preview, the switch fills in practice history so a review is ready'
   expect(screen.getByText('Practice history filled in. Open Review to see a kanji become mastered.')).toBeInTheDocument()
 })
 
-test('where lessons start can be changed, or found again with the test', async () => {
+test('where lessons start can be changed, and its ⓘ explains the choices', async () => {
   const user = userEvent.setup()
   renderSettings()
   const group = screen.getByRole('radiogroup', { name: 'Where lessons start' })
-  await user.click(within(group).getByRole('radio', { name: /Kana/ }))
+  await user.click(within(group).getByRole('radio', { name: 'Kana' }))
   expect(JSON.parse(localStorage.getItem('tj.progress')!).settings.startLevel).toBe('kana')
-  await user.click(within(group).getByRole('radio', { name: /N5 kanji/ }))
+  await user.click(within(group).getByRole('radio', { name: 'N5' }))
   expect(JSON.parse(localStorage.getItem('tj.progress')!).settings.startLevel).toBe('N5')
-  expect(screen.getByRole('link', { name: 'Take the short test' })).toHaveAttribute('href', '/placement')
+  await user.click(screen.getByRole('button', { name: 'About where lessons start' }))
+  const sheet = screen.getByRole('dialog', { name: 'Where do lessons start?' })
+  await user.click(within(sheet).getByRole('button', { name: 'Close' }))
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })

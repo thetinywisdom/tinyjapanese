@@ -1,5 +1,5 @@
 import { toHiragana } from '@/content/kana'
-import type { CourseKanji } from '@/content/types'
+import type { CourseKanji, Furigana } from '@/content/types'
 import type { LessonItem } from './lesson'
 
 /** "5 kanji", "3 kanji and 2 words", "1 word", "5 hiragana". A lesson is all kana or none. */
@@ -17,6 +17,9 @@ export function describeItems(items: LessonItem[]): string {
   if (!k) return words
   return `${k} kanji and ${words}`
 }
+
+/** A word's reading over each of its kanji, for its tile (design system: furigana on every kanji). Single kanji have none. */
+export const itemFurigana = (i: LessonItem): Furigana | undefined => (i.kind === 'word' ? i.word.furigana : undefined)
 
 export const itemText = (i: LessonItem) =>
   i.kind === 'kanji'

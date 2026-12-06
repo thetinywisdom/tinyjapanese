@@ -107,14 +107,14 @@ function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[];
 function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOpen: (t: Tile) => void }) {
   const c = tally(section.tiles)
   return (
-    <li className="flex flex-col gap-1 border-b border-border pb-3.5">
+    <li className="flex flex-col gap-1 border-b border-border pb-4">
       <Link
         to={`/progress/${section.id}`}
         aria-label={`${section.title}, ${c.learned} of ${c.total} learned`}
-        className="flex items-center justify-between py-2.5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="flex items-center justify-between py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
         <span className="text-base font-bold">{section.title}</span>
-        <span className="flex items-center gap-1 text-[13px] text-muted-foreground tabular-nums">
+        <span className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
           {c.learned} / {c.total}
           <ChevronRight className="size-4" strokeWidth={2.5} aria-hidden="true" />
         </span>
@@ -163,7 +163,7 @@ function Chips<T extends string>({
 
 function Chip({ label, n, on, tick, disabled, onPress }: { label: string; n: number; on: boolean; tick?: boolean; disabled?: boolean; onPress: () => void }) {
   return (
-    <Toggle variant="outline" size="lg" pressed={on} disabled={disabled} onPressedChange={onPress} className="gap-1 px-[15px] font-bold">
+    <Toggle variant="outline" size="lg" pressed={on} disabled={disabled} onPressedChange={onPress} className="gap-1 px-4 font-bold">
       {tick && <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />}
       {label}
       <span className="font-semibold tabular-nums opacity-70">{n.toLocaleString()}</span>
@@ -198,13 +198,13 @@ function FilterSheet({
         <span aria-hidden="true" className="mx-auto mb-2 h-1 w-9 shrink-0 rounded-full bg-border" />
         <div className="flex min-h-0 flex-col overflow-y-auto">
           <div className="flex items-center justify-between">
-            <SheetTitle className="text-[19px]">What to show</SheetTitle>
+            <SheetTitle className="text-2xl">What to show</SheetTitle>
             <Button variant="ghost" size="sm" disabled={!isFiltered(draft)} onClick={() => setDraft(NO_FILTER)} className="text-muted-foreground">
               Reset
             </Button>
           </div>
           <SheetDescription className="sr-only">Pick areas and progress, then show the tiles.</SheetDescription>
-          <h3 className="mt-3.5 mb-2 text-[13px] font-bold text-muted-foreground">Area</h3>
+          <h3 className="mt-3.5 mb-2 text-xs font-bold text-muted-foreground">Area</h3>
           <Chips<Area>
             name="Area"
             options={AREAS}
@@ -212,7 +212,7 @@ function FilterSheet({
             count={(a) => countTiles(all, { ...draft, areas: a ? [a] : [] })}
             onChange={(areas) => setDraft({ ...draft, areas })}
           />
-          <h3 className="mt-4 mb-2 text-[13px] font-bold text-muted-foreground">Progress</h3>
+          <h3 className="mt-4 mb-2 text-xs font-bold text-muted-foreground">Progress</h3>
           <Chips<State>
             name="Progress"
             options={STATES}
@@ -224,7 +224,7 @@ function FilterSheet({
         <Button
           disabled={n === 0}
           onClick={() => onShow(draft)}
-          className="mt-5 h-[52px] w-full shrink-0 rounded-full bg-foreground text-base font-extrabold text-background hover:bg-foreground/90"
+          className="mt-5 h-[52px] w-full shrink-0 rounded-full bg-foreground text-base font-bold text-background hover:bg-foreground/90"
         >
           Show {n.toLocaleString()} {n === 1 ? 'tile' : 'tiles'}
         </Button>
@@ -244,7 +244,7 @@ function Dock({ filter, onOpen, onClear }: { filter: Filter; onOpen: () => void;
           aria-haspopup="dialog"
           onClick={onOpen}
           className={cn(
-            'flex h-12 items-center gap-2 rounded-full text-[15px] font-bold outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
+            'flex h-12 items-center gap-2 rounded-full text-base font-bold outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
             on ? 'pr-1.5 pl-5' : 'px-5',
           )}
         >
@@ -302,7 +302,7 @@ export default function Progress() {
 
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col px-4 pb-28 sm:px-6">
-      <h1 className="text-[32px] leading-tight font-extrabold tracking-[-0.02em]">Progress</h1>
+      <h1 className="text-3xl leading-tight font-bold tracking-[-0.02em]">Progress</h1>
       {/* Once the big number scrolls away, a slim bar keeps it in view. */}
       <div
         aria-hidden={!folded}
@@ -311,8 +311,8 @@ export default function Progress() {
           folded ? 'opacity-100' : 'pointer-events-none -mb-12 opacity-0',
         )}
       >
-        <span className="truncate text-[15px] font-bold">{describe(filter)}</span>
-        <span className="ml-auto shrink-0 text-[13px] text-muted-foreground tabular-nums">
+        <span className="truncate text-base font-bold">{describe(filter)}</span>
+        <span className="ml-auto shrink-0 text-xs text-muted-foreground tabular-nums">
           {c.learned.toLocaleString()} of {c.total.toLocaleString()} learned
         </span>
       </div>

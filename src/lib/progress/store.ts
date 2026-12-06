@@ -1,3 +1,4 @@
+import { COLOR_THEMES } from '@/lib/theme'
 import type { ItemProgress, LoadStatus, Progress, Settings } from './types'
 
 export const STORAGE_KEY = 'tj.progress'
@@ -6,7 +7,7 @@ const THEMES = ['dark', 'light', 'system']
 const START_LEVELS = ['kana', 'N5', 'N4', 'N3', 'N2', 'N1']
 
 export function emptyProgress(): Progress {
-  return { version: 1, items: {}, settings: { theme: 'dark', startLevel: null }, updatedAt: 0 }
+  return { version: 1, items: {}, settings: { theme: 'dark', color: 'ai', startLevel: null, placement: {} }, updatedAt: 0 }
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -22,11 +23,25 @@ function parseItem(id: string, raw: unknown): ItemProgress | null {
   return item
 }
 
+const PLACEMENT_AREAS = ['kana', 'verbs', 'grammar'] as const
+
+function parsePlacement(raw: unknown): Settings['placement'] {
+  if (!isRecord(raw)) return {}
+  const out: Settings['placement'] = {}
+  for (const area of PLACEMENT_AREAS) {
+    const v = raw[area]
+    if (typeof v === 'string' && v.length > 0 && v.length <= 24) out[area] = v
+  }
+  return out
+}
+
 function parseSettings(raw: unknown): Settings {
   const s = isRecord(raw) ? raw : {}
   return {
     theme: THEMES.includes(s.theme as string) ? (s.theme as Settings['theme']) : 'dark',
+    color: COLOR_THEMES.includes(s.color as Settings['color']) ? (s.color as Settings['color']) : 'ai',
     startLevel: START_LEVELS.includes(s.startLevel as string) ? (s.startLevel as Settings['startLevel']) : null,
+    placement: parsePlacement(s.placement),
   }
 }
 

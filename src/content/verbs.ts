@@ -25,7 +25,7 @@ export function verbFurigana(word: string, reading: string): Furigana {
   return [[chars.slice(0, i).join(''), reading.slice(0, reading.length - tail.length)], [tail]]
 }
 
-/** Common N5 verbs to practise verb forms on (built by scripts/build-verbs.ts). */
+/** Common N5 verbs to practice verb forms on (built by scripts/build-verbs.ts). */
 export const VERBS: Verb[] = verbs.map((v) => ({
   ...v,
   group: v.group as VerbGroup,

@@ -8,7 +8,7 @@ beforeEach(() => localStorage.clear())
 
 test('renders the home page', () => {
   renderWithProgress(<AppRoutes />)
-  expect(screen.getByRole('heading', { level: 1, name: /tiny japanese/i })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Where would you like to start?' })).toBeInTheDocument()
 })
 
 test('/learn starts a lesson', async () => {

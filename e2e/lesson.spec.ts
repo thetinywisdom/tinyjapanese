@@ -45,7 +45,7 @@ test('a whole lesson is kept, after a reload and offline', async ({ page, contex
   await page.getByRole('button', { name: /I can read kana/ }).click()
   await page.getByRole('link', { name: 'Start lesson' }).click()
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click()
-  await page.getByRole('button', { name: 'Practise these 5' }).click()
+  await page.getByRole('button', { name: 'Practice these 5' }).click()
   await page.getByRole('button', { name: 'Start practice' }).click()
   const done = page.getByRole('heading', { name: 'You learned 5 kanji' })
   for (let n = 0; n < 30 && !(await done.isVisible()); n++) {
@@ -54,10 +54,10 @@ test('a whole lesson is kept, after a reload and offline', async ({ page, contex
     await answerRight(page)
   }
   await expect(done).toBeVisible()
-  await page.getByRole('link', { name: 'Done for today' }).click()
+  await page.getByRole('link', { name: 'Done', exact: true }).click()
   await page.reload()
-  await expect(page.getByText('5 of 79 N5 kanji learned')).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: 'N5 kanji: 5 of 79' })).toBeVisible()
   await context.setOffline(true)
   await page.reload()
-  await expect(page.getByText('5 of 79 N5 kanji learned')).toBeVisible()
+  await expect(page.getByRole('progressbar', { name: 'N5 kanji: 5 of 79' })).toBeVisible()
 })
