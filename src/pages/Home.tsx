@@ -1,5 +1,5 @@
 import { Leaf } from 'lucide-react'
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Link } from 'react-router'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
@@ -19,6 +19,12 @@ import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+
+/**
+ * Home's cards come in one after another only the first time Home shows after the app opens.
+ * Home is seen many times a session; after that the page's own short fade is enough.
+ */
+let staggered = false
 
 /** A card on Home. `order` brings the cards in one after another, a few frames apart. */
 function HomeCard({ title, order, children }: { title: string; order?: number; children: React.ReactNode }) {
@@ -73,6 +79,11 @@ function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
 
 function HomePage() {
   const { progress, update } = useProgress()
+  const [stagger] = useState(() => !staggered)
+  useEffect(() => {
+    staggered = true
+  }, [])
+  const order = (n: number) => (stagger ? n : undefined)
   const setStart = (startLevel: StartLevel) => update((p) => ({ ...p, settings: { ...p.settings, startLevel } }))
   const start = progress.settings.startLevel
   const [now] = useState(() => Date.now())
@@ -115,7 +126,7 @@ function HomePage() {
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-4 px-4 pb-8 sm:px-6">
       <h1 className="sr-only">Tiny Japanese</h1>
       <div className="grid gap-4 sm:grid-cols-2">
-        <HomeCard title="Learn new" order={0}>
+        <HomeCard title="Learn new" order={order(0)}>
           {upcoming.length ? (
             <>
               <CardDescription className="-mt-2">Your next {describeItems(upcoming)}</CardDescription>
@@ -132,7 +143,7 @@ function HomePage() {
             </>
           )}
         </HomeCard>
-        <HomeCard title="Review" order={1}>
+        <HomeCard title="Review" order={order(1)}>
           {ready ? (
             <>
               <CardDescription className="-mt-2">Some {readyKinds.join(' and ')} are ready to review</CardDescription>
@@ -156,7 +167,7 @@ function HomePage() {
       {/* Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson. */}
       {!onKana && (
         <div className="grid gap-4 sm:grid-cols-2">
-          <HomeCard title="Verb forms" order={2}>
+          <HomeCard title="Verb forms" order={order(2)}>
             {form ? (
               <CardDescription className="-mt-2">
                 Next: the {form.name} (
@@ -175,7 +186,7 @@ function HomePage() {
               </Button>
             )}
           </HomeCard>
-          <HomeCard title="Grammar" order={3}>
+          <HomeCard title="Grammar" order={order(3)}>
             {grammarNext.length ? (
               <CardDescription className="-mt-2">
                 Next:{' '}

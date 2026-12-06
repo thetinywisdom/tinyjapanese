@@ -206,10 +206,10 @@ html.tj-theme-fade::view-transition-new(root) {
 @keyframes tj-bar {
     from { transform: var(--bar-from); }
 }
-/* A new page arriving: a short fade and a 6px rise, quick enough never to hold up a tap. */
+/* A new page arriving: a short fade and a 4px rise, quick enough never to hold up a tap. */
 @utility animate-page {
-    --rise: 6px;
-    animation: tj-rise 240ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    --rise: 4px;
+    animation: tj-rise 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 /* A panel or a line arriving: rises 8px. */
 @utility animate-rise {
