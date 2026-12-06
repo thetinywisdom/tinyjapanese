@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react'
-import { Celebration, CELEBRATIONS, celebrationFor, DEFAULT_CELEBRATION, GINKGO_STYLES, seasonOf } from './Celebration'
+import { Celebration, CELEBRATIONS, celebrationFor, DEFAULT_CELEBRATION, GINKGO_MIX, GINKGO_STYLES, seasonOf } from './Celebration'
 import { streakCheer } from './StreakBadge'
 
 const day = (month: number) => new Date(2026, month - 1, 15)
@@ -16,8 +16,9 @@ test('the seasons follow the months in Japan', () => {
   expect([1, 3, 6, 9, 12].map((m) => seasonOf(day(m)))).toEqual(['winter', 'spring', 'summer', 'autumn', 'winter'])
 })
 
-test('there are ten ginkgo drawings to choose from', () => {
+test('there are ten ginkgo drawings, and lessons mix five of them', () => {
   expect(new Set(GINKGO_STYLES.map((g) => g.name)).size).toBe(10)
+  expect(GINKGO_MIX.map((i) => GINKGO_STYLES[i].name)).toEqual(['Classic', 'Two lobes', 'Wide fan', 'Tall', 'Scalloped'])
 })
 
 test.each(CELEBRATIONS)('the %s celebration cheers in words and keeps its decoration from screen readers', (kind) => {

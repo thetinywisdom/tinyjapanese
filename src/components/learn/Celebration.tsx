@@ -231,8 +231,10 @@ export const GINKGO_STYLES: { name: string; node: ReactNode }[] = [
   { name: 'Tall', node: ginkgoLeaf({ span: 105, r: 12.5, notch: 2.5, notchWidth: 0.05, waves: 3, wave: 0.4, baseY: 16.5 }, { veins: 11 }) },
   { name: 'Scalloped', node: ginkgoLeaf({ span: 150, r: 10.8, notch: 4, notchWidth: 0.03, waves: 3, wave: 1.1 }, { veins: 14 }) },
 ]
-/** The ginkgo drawing that lessons use. */
-export const GINKGO_STYLE = 0
+/** The ginkgo drawings that lessons mix, so the falling leaves look naturally different. */
+export const GINKGO_MIX = [0, 1, 2, 8, 9]
+/** One ginkgo drawing by its index, or the lessons' mix. */
+export type GinkgoChoice = number | 'mix'
 
 /** A whole-screen layer for things that fall or fly across it. */
 function Screen({ children }: { children: ReactNode }) {
@@ -350,7 +352,7 @@ const leaves = (node: ReactNode, colors: readonly string[], extra?: Partial<Fall
   ...extra,
 })
 
-function particles(kind: CelebrationKind, seed: number, ginkgo: number): ReactNode {
+function particles(kind: CelebrationKind, seed: number, ginkgo: GinkgoChoice): ReactNode {
   const rng = seeded(seed)
   switch (kind) {
     case 'hop-flutter':
@@ -399,8 +401,18 @@ function particles(kind: CelebrationKind, seed: number, ginkgo: number): ReactNo
       return falling(leaves(leaf, ['#7dbb6a', '#5fa65a', '#9ccc6e', '#4f9a6b']), rng)
     case 'momiji':
       return falling(leaves(maple, ['#e2563c', '#d9412e', '#ef8a3c', '#c7362b', '#f0a23a']), rng)
-    case 'ginkgo':
-      return falling(leaves(GINKGO_STYLES[ginkgo].node, GOLD, { count: 22, size: [18, 26], turn: [1500, 2600] }), rng)
+    case 'ginkgo': {
+      const styles = ginkgo === 'mix' ? GINKGO_MIX : [ginkgo]
+      return falling(
+        leaves(null, GOLD, {
+          count: 22,
+          size: [18, 26],
+          turn: [1500, 2600],
+          shape: (r) => ({ node: <Svg>{GINKGO_STYLES[styles[Math.floor(r() * styles.length)]].node}</Svg>, color: oneOf(r, GOLD) }),
+        }),
+        rng,
+      )
+    }
     case 'dandelion':
       // Seeds lifting off and floating up and away on a light wind.
       return falling(
@@ -445,7 +457,7 @@ function particles(kind: CelebrationKind, seed: number, ginkgo: number): ReactNo
 }
 
 /** The celebration for a lesson: a cheer above the heading and one of the effects. */
-export function Celebration({ kind, seed = 1, ginkgo = GINKGO_STYLE }: { kind: CelebrationKind; seed?: number; ginkgo?: number }) {
+export function Celebration({ kind, seed = 1, ginkgo = 'mix' }: { kind: CelebrationKind; seed?: number; ginkgo?: GinkgoChoice }) {
   return (
     <>
       <p className="animate-streak text-sm font-extrabold text-primary">{CHEERS[Math.abs(Math.floor(seed)) % CHEERS.length]}</p>

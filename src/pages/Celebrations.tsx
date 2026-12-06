@@ -4,12 +4,13 @@ import { Link } from 'react-router'
 import {
   Celebration,
   DEFAULT_CELEBRATION,
-  GINKGO_STYLE,
+  GINKGO_MIX,
   GINKGO_STYLES,
   GinkgoDrawing,
   SEASONAL,
   seasonOf,
   type CelebrationKind,
+  type GinkgoChoice,
   type Season,
 } from '@/components/learn/Celebration'
 import { CheckBadge } from '@/components/learn/RightMark'
@@ -106,7 +107,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 /** A page to try the end-of-lesson celebrations and the ten "in a row" styles. */
 export default function Celebrations() {
   const [kind, setKind] = useState<CelebrationKind>(DEFAULT_CELEBRATION)
-  const [ginkgo, setGinkgo] = useState(GINKGO_STYLE)
+  const [ginkgo, setGinkgo] = useState<GinkgoChoice>('mix')
   const [play, setPlay] = useState(0)
   const show = (k: CelebrationKind, g = ginkgo) => {
     setKind(k)
@@ -139,7 +140,7 @@ export default function Celebrations() {
           </h3>
           <div className="flex flex-wrap gap-2">
             {SEASONAL[season].map((k) => (
-              <Chip key={k} on={k === kind && (k !== 'ginkgo' || ginkgo === GINKGO_STYLE)} onClick={() => show(k, GINKGO_STYLE)}>
+              <Chip key={k} on={k === kind && (k !== 'ginkgo' || ginkgo === 'mix')} onClick={() => show(k, 'mix')}>
                 {NAMES[k]}
               </Chip>
             ))}
@@ -178,7 +179,10 @@ export default function Celebrations() {
         <h2 id="ginkgo" className="text-lg font-extrabold">
           Ginkgo leaves
         </h2>
-        <p className="-mt-2 text-sm text-muted-foreground">Ten drawings to choose from. Tap one to watch it fall.</p>
+        <p className="-mt-2 text-sm text-muted-foreground">
+          Lessons mix {GINKGO_MIX.map((i) => i + 1).join(', ')}, so the leaves look naturally different. Tap one to watch it fall on its
+          own.
+        </p>
         <ul className="grid grid-cols-5 gap-2">
           {GINKGO_STYLES.map((g, i) => {
             const on = kind === 'ginkgo' && ginkgo === i
