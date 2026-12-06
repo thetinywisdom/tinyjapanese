@@ -127,7 +127,7 @@ function ReviewPage({ seed }: { seed?: number }) {
         {mastered.length > 0 && (
           // Arrives as the last mastered tile pops, 300ms into its run.
           <p className="animate-rise text-[15px] font-bold" style={{ animationDelay: `${masterDelay(mastered.length - 1) + 300}ms` }}>
-            Now well known:{' '}
+            Now mastered:{' '}
             <span lang="ja" className="font-jp">
               {mastered.map((m) => itemText(m.item)).join(' ')}
             </span>

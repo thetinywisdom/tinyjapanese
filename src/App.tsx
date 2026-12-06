@@ -16,6 +16,7 @@ const PwaUpdater = lazy(() => import('./components/PwaUpdater'))
 const Lesson = lazy(() => import('./pages/Lesson'))
 const Review = lazy(() => import('./pages/Review'))
 const ProgressPage = lazy(() => import('./pages/Progress'))
+const ProgressSection = lazy(() => import('./pages/ProgressSection'))
 const About = lazy(() => import('./pages/About'))
 const Placement = lazy(() => import('./pages/Placement'))
 const Write = lazy(() => import('./pages/Write'))
@@ -73,12 +74,15 @@ export function AppRoutes() {
             <Route path="/review" element={<Review />} />
             <Route path="/diary" element={<ComingSoon title="Diary" />} />
             <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/progress/:section" element={<ProgressSection />} />
             <Route path="/about" element={<About />} />
             <Route path="/placement" element={<Placement />} />
+            <Route path="/placement/verbs" element={<Placement area="verbs" />} />
+            <Route path="/placement/grammar" element={<Placement area="grammar" />} />
             <Route path="/write" element={<Write />} />
             <Route path="/verbs" element={<Verbs />} />
             <Route path="/grammar" element={<Grammar />} />
-          <Route path="/celebrations" element={<Celebrations />} />
+            <Route path="/celebrations" element={<Celebrations />} />
             <Route path="*" element={<ComingSoon title="Page not found" />} />
           </Routes>
         </Suspense>

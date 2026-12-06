@@ -287,7 +287,14 @@ function buildCourse(level: JlptLevel): Course {
     if (spanning.size) console.log(`furigana: check these: ${[...spanning].join(' ')}`)
   }
   console.log(`${level} course: ${courseKanji.length} kanji, ${taught.length} words taught, ${Object.keys(covered).length} covered, missing highlights ${courseKanji.flatMap((k) => k.highlights.filter((h) => !h)).length}`)
-  return { level, kanji: courseKanji, words: taughtWithFurigana, covered, examples: courseExamples }
+  // The covered words themselves, so Progress can show them; they are learned with their kanji.
+  const coveredWords = Object.fromEntries(
+    Object.keys(covered).map((id) => {
+      const w = words.find((x) => x.id === id)!
+      return [id, { word: w.word, reading: w.reading, meaning: w.meaning }]
+    }),
+  )
+  return { level, kanji: courseKanji, words: taughtWithFurigana, covered, coveredWords, examples: courseExamples }
 }
 
 writeLines('kanji.json', kanji)

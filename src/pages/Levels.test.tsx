@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen } from '@testing-library/react'
 import course from '@/content/course'
 import n4 from '@/content/data/course-n4.json'
 import { emptyProgress, STORAGE_KEY } from '@/lib/progress/store'
@@ -43,8 +43,8 @@ test('an N4 kanji that is due comes up in a review', async () => {
 test('Progress shows each level once they load', async () => {
   save('N5', [learnItem(`kanji:${course.kanji[0].char}`, Date.now())])
   renderWithProgress(<ProgressPage />, '/progress')
-  const n4grid = await screen.findByRole('list', { name: 'N4 kanji' })
-  expect(within(n4grid).getAllByRole('img')).toHaveLength(166)
-  expect(within(screen.getByRole('list', { name: 'N3 kanji' })).getAllByRole('img')).toHaveLength(367)
-  expect(screen.getByText('0 of 166 N4 kanji learned')).toBeInTheDocument()
+  // Each level gets its rows on the list once it loads.
+  expect(await screen.findByRole('link', { name: 'N4 kanji, 0 of 166 learned' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'N3 kanji, 0 of 367 learned' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: /^N4 words, 0 of \d+ learned$/ })).toBeInTheDocument()
 })

@@ -58,3 +58,26 @@ export const FILL_LEVELS = 5
 export function fillLevel(item: ItemProgress | undefined): number {
   return item ? Math.min(item.streak + 1, FILL_LEVELS) : 0
 }
+
+/** Where an item passed in a placement test starts on the ladder: well known, back about every 75 days. */
+export const PLACED_STREAK = 5
+/** Placed items are spread over this many days, so they come back a few at a time instead of all at once. */
+export const PLACED_SPREAD_DAYS = 60
+
+/**
+ * An item the learner showed they know in a placement test: counted as learned and mastered,
+ * so it comes back in Review now and then, but rarely. `spread` (0 to 1) moves its first return
+ * earlier, so a batch of placed items doesn't all come back on the same day.
+ */
+export function placeItem(id: string, now: number, spread = 0): ItemProgress {
+  const intervalDays = LADDER[PLACED_STREAK]
+  const seen = now - Math.round(spread * PLACED_SPREAD_DAYS) * DAY
+  return { id, learnedAt: now, dueAt: seen + intervalDays * DAY, intervalDays, streak: PLACED_STREAK, lapses: 0, lastReviewedAt: seen }
+}
+
+/** Places each of `ids`, the first ones coming back soonest. One already learned keeps its progress. */
+export function placeAll(items: Record<string, ItemProgress>, ids: string[], now: number): Record<string, ItemProgress> {
+  const fresh = ids.filter((id) => !(id in items))
+  const spread = (i: number) => (fresh.length > 1 ? 1 - i / (fresh.length - 1) : 0)
+  return { ...items, ...Object.fromEntries(fresh.map((id, i) => [id, placeItem(id, now, spread(i))])) }
+}

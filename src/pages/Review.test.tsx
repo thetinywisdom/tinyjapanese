@@ -59,11 +59,11 @@ test('an item that becomes well known turns solid with a flourish, and the round
   seedProgress([{ ...learnItem(kanjiId('一'), now - 100 * DAY), streak: 3, intervalDays: 16, lastReviewedAt: now - 40 * DAY }])
   renderWithProgress(<Review />, '/review')
   while (!roundOver()) await answer(user)
-  expect(screen.getByRole('img', { name: '一, well known' })).toHaveAttribute('data-effect', 'master')
-  expect(screen.getByText(/Now well known/)).toHaveTextContent('Now well known: 一')
+  expect(screen.getByRole('img', { name: '一, mastered' })).toHaveAttribute('data-effect', 'master')
+  expect(screen.getByText(/Now mastered/)).toHaveTextContent('Now mastered: 一')
   // The line arrives as the tile pops (300ms after its 300ms start), not before the tile has changed.
-  expect(screen.getByText(/Now well known/)).toHaveClass('animate-rise')
-  expect(screen.getByText(/Now well known/).getAttribute('style')).toContain('animation-delay: 600ms')
+  expect(screen.getByText(/Now mastered/)).toHaveClass('animate-rise')
+  expect(screen.getByText(/Now mastered/).getAttribute('style')).toContain('animation-delay: 600ms')
 })
 
 test('an item still learning shows its tile, filled a step more, with no flourish', async () => {
@@ -74,5 +74,5 @@ test('an item still learning shows its tile, filled a step more, with no flouris
   const tile = screen.getByRole('img', { name: '一, learning' })
   expect(tile).not.toHaveAttribute('data-effect')
   expect(tile.querySelector('[data-fill]')).toHaveStyle({ height: '40%' })
-  expect(screen.queryByText(/Now well known/)).not.toBeInTheDocument()
+  expect(screen.queryByText(/Now mastered/)).not.toBeInTheDocument()
 })

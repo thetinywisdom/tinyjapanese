@@ -78,7 +78,7 @@ test('in the preview, the switch fills in practice history so a review is ready'
   )
   await userEvent.click(screen.getByRole('button', { name: 'Fill in practice history' }))
   expect(Object.keys(JSON.parse(localStorage.getItem(STORAGE_KEY)!).items)).toHaveLength(10)
-  expect(screen.getByText('Practice history filled in. Open Review to see a kanji become well known.')).toBeInTheDocument()
+  expect(screen.getByText('Practice history filled in. Open Review to see a kanji become mastered.')).toBeInTheDocument()
 })
 
 test('where lessons start can be changed, or found again with the test', async () => {

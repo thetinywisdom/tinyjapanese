@@ -1,12 +1,14 @@
 import type { CSSProperties } from 'react'
+import type { Furigana } from '@/content/types'
 import { FILL_LEVELS } from '@/learn/schedule'
 import { cn } from '@/lib/utils'
+import { Pieces } from './Ruby'
 
 /** What each tile looks like, by how well the item is known. */
 export const TILE_STATES = {
   new: { label: 'not started', tile: 'border border-dashed border-muted-foreground text-muted-foreground' },
   learning: { label: 'learning', tile: 'bg-secondary' },
-  known: { label: 'well known', tile: 'bg-correct text-background' },
+  known: { label: 'mastered', tile: 'bg-correct text-background' },
 } as const
 
 const stateOf = (level: number) => (level === 0 ? 'new' : level >= FILL_LEVELS ? 'known' : 'learning')
@@ -33,15 +35,18 @@ type Effect =
 /**
  * One item as a tile, drawn the same everywhere: the Progress grid, the teach card, the end of a review.
  * `label` makes it an image with that name; without one the text inside is read as it is.
+ * `furigana` puts a reading over each kanji of a word; a single kanji's tile has none.
  */
 export function ItemTile({
   text,
   level,
   effect,
   label,
+  furigana,
   className,
 }: {
   text: string
+  furigana?: Furigana
   level: number
   effect?: Effect
   label?: string
@@ -89,7 +94,7 @@ export function ItemTile({
   return (
     <span lang="ja" className={cn(base, TILE_STATES[stateOf(level)].tile)} {...a11y}>
       <Fill level={level} />
-      <span className="relative">{text}</span>
+      <span className="relative">{furigana ? <Pieces text={furigana} /> : text}</span>
     </span>
   )
 }

@@ -77,6 +77,15 @@ function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
   )
 }
 
+/** For a learner who may know some already: a short test marks what they know as mastered. */
+function TestLink({ to }: { to: string }) {
+  return (
+    <Button asChild variant="ghost" className="h-10 rounded-full text-[13px] font-bold text-muted-foreground">
+      <Link to={to}>Know some already? Take a short test</Link>
+    </Button>
+  )
+}
+
 function HomePage() {
   const { progress, update } = useProgress()
   const [stagger] = useState(() => !staggered)
@@ -181,9 +190,12 @@ function HomePage() {
             )}
             <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="verb forms learned" />
             {form && (
-              <Button asChild variant="secondary" className={`${bigButton} mt-auto`}>
-                <Link to="/verbs">Learn this form</Link>
-              </Button>
+              <div className="mt-auto grid gap-1">
+                <Button asChild variant="secondary" className={bigButton}>
+                  <Link to="/verbs">Learn this form</Link>
+                </Button>
+                {formsLearned(progress) === 0 && <TestLink to="/placement/verbs" />}
+              </div>
             )}
           </HomeCard>
           <HomeCard title="Grammar" order={order(3)}>
@@ -199,11 +211,14 @@ function HomePage() {
             )}
             <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar patterns learned`} />
             {grammarNext.length > 0 && (
-              <Button asChild variant="secondary" className={`${bigButton} mt-auto`}>
-                <Link to="/grammar">
-                  Learn {grammarNext.length} {grammarNext.length === 1 ? 'pattern' : 'patterns'}
-                </Link>
-              </Button>
+              <div className="mt-auto grid gap-1">
+                <Button asChild variant="secondary" className={bigButton}>
+                  <Link to="/grammar">
+                    Learn {grammarNext.length} {grammarNext.length === 1 ? 'pattern' : 'patterns'}
+                  </Link>
+                </Button>
+                {grammarCount.learned === 0 && grammarLevel === 'N5' && <TestLink to="/placement/grammar" />}
+              </div>
             )}
           </HomeCard>
         </div>

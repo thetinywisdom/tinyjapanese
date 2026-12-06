@@ -29708,6 +29708,1473 @@
   "2147990": "背",
   "override-noboru": "登"
  },
+ "coveredWords": {
+  "1002400": {
+   "word": "お宅",
+   "reading": "おたく",
+   "meaning": "your house; your home"
+  },
+  "1154330": {
+   "word": "暗い",
+   "reading": "くらい",
+   "meaning": "dark; gloomy"
+  },
+  "1155180": {
+   "word": "以内",
+   "reading": "いない",
+   "meaning": "within; inside of"
+  },
+  "1157000": {
+   "word": "易しい",
+   "reading": "やさしい",
+   "meaning": "easy; plain"
+  },
+  "1158880": {
+   "word": "違う",
+   "reading": "ちがう",
+   "meaning": "to differ (from); to be different"
+  },
+  "1160570": {
+   "word": "育てる",
+   "reading": "そだてる",
+   "meaning": "to raise; to rear"
+  },
+  "1163400": {
+   "word": "一緒",
+   "reading": "いっしょ",
+   "meaning": "together; same"
+  },
+  "1169250": {
+   "word": "引く",
+   "reading": "ひく",
+   "meaning": "to pull; to tug"
+  },
+  "1174340": {
+   "word": "泳ぐ",
+   "reading": "およぐ",
+   "meaning": "to swim; to struggle through (a crowd)"
+  },
+  "1175300": {
+   "word": "越す",
+   "reading": "こす",
+   "meaning": "to cross over (e.g. mountain); to go across"
+  },
+  "1177800": {
+   "word": "遠い",
+   "reading": "とおい",
+   "meaning": "far; distant"
+  },
+  "1180470": {
+   "word": "押す",
+   "reading": "おす",
+   "meaning": "to push; to thrust"
+  },
+  "1180570": {
+   "word": "横",
+   "reading": "よこ",
+   "meaning": "side; beside; horizontal"
+  },
+  "1192280": {
+   "word": "家庭",
+   "reading": "かてい",
+   "meaning": "home; household"
+  },
+  "1195970": {
+   "word": "過ぎる",
+   "reading": "すぎる",
+   "meaning": "to pass through; to pass by"
+  },
+  "1196030": {
+   "word": "過去",
+   "reading": "かこ",
+   "meaning": "the past; bygone days"
+  },
+  "1198380": {
+   "word": "会議室",
+   "reading": "かいぎしつ",
+   "meaning": "conference room; council room"
+  },
+  "1198890": {
+   "word": "解く",
+   "reading": "とく",
+   "meaning": "to untie; to unfasten"
+  },
+  "1198910": {
+   "word": "解ける",
+   "reading": "とける",
+   "meaning": "to be solved; to be worked out"
+  },
+  "1202170": {
+   "word": "皆さん",
+   "reading": "みなさん",
+   "meaning": "all; everyone"
+  },
+  "1202270": {
+   "word": "絵",
+   "reading": "え",
+   "meaning": "picture; drawing"
+  },
+  "1206050": {
+   "word": "覚える",
+   "reading": "おぼえる",
+   "meaning": "to memorize; to memorise"
+  },
+  "1206070": {
+   "word": "覚める",
+   "reading": "さめる",
+   "meaning": "to wake; to wake up"
+  },
+  "1208000": {
+   "word": "割る",
+   "reading": "わる",
+   "meaning": "to divide; to cut"
+  },
+  "1208020": {
+   "word": "割れる",
+   "reading": "われる",
+   "meaning": "to break; to be smashed"
+  },
+  "1210360": {
+   "word": "寒い",
+   "reading": "さむい",
+   "meaning": "cold (e.g. weather); uninteresting (esp. joke)"
+  },
+  "1212670": {
+   "word": "慣れる",
+   "reading": "なれる",
+   "meaning": "to get used to; to grow accustomed to"
+  },
+  "1215330": {
+   "word": "間違える",
+   "reading": "まちがえる",
+   "meaning": "to make a mistake (in); to commit an error"
+  },
+  "1215810": {
+   "word": "関係",
+   "reading": "かんけい",
+   "meaning": "relationship; to be related; to concern"
+  },
+  "1217950": {
+   "word": "願う",
+   "reading": "ねがう",
+   "meaning": "to desire; to wish"
+  },
+  "1218380": {
+   "word": "危ない",
+   "reading": "あぶない",
+   "meaning": "dangerous; risky"
+  },
+  "1218560": {
+   "word": "危険",
+   "reading": "きけん",
+   "meaning": "dangerous"
+  },
+  "1218760": {
+   "word": "喜ぶ",
+   "reading": "よろこぶ",
+   "meaning": "to be delighted; to be glad"
+  },
+  "1219680": {
+   "word": "寄る",
+   "reading": "よる",
+   "meaning": "to approach; to draw near"
+  },
+  "1226630": {
+   "word": "客",
+   "reading": "きゃく",
+   "meaning": "guest; visitor"
+  },
+  "1228260": {
+   "word": "吸う",
+   "reading": "すう",
+   "meaning": "to breathe in; to inhale"
+  },
+  "1230360": {
+   "word": "給料",
+   "reading": "きゅうりょう",
+   "meaning": "salary; wages"
+  },
+  "1232870": {
+   "word": "許す",
+   "reading": "ゆるす",
+   "meaning": "to permit; to allow"
+  },
+  "1236950": {
+   "word": "教育",
+   "reading": "きょういく",
+   "meaning": "education; to educate"
+  },
+  "1239730": {
+   "word": "曲がる",
+   "reading": "まがる",
+   "meaning": "to bend; to curve"
+  },
+  "1240825": {
+   "word": "勤める",
+   "reading": "つとめる",
+   "meaning": "to work (for); to be employed (at)"
+  },
+  "1244310": {
+   "word": "苦い",
+   "reading": "にがい",
+   "meaning": "bitter"
+  },
+  "1245570": {
+   "word": "空港",
+   "reading": "くうこう",
+   "meaning": "airport"
+  },
+  "1246700": {
+   "word": "靴",
+   "reading": "くつ",
+   "meaning": "shoe; shoes"
+  },
+  "1247250": {
+   "word": "君",
+   "reading": "きみ",
+   "meaning": "you; buddy"
+  },
+  "1250220": {
+   "word": "形",
+   "reading": "かたち",
+   "meaning": "(physical) form; shape"
+  },
+  "1251100": {
+   "word": "経つ",
+   "reading": "たつ",
+   "meaning": "to pass (of time); to elapse"
+  },
+  "1251320": {
+   "word": "経済",
+   "reading": "けいざい",
+   "meaning": "economy; economics"
+  },
+  "1252330": {
+   "word": "警官",
+   "reading": "けいかん",
+   "meaning": "police officer; policeman"
+  },
+  "1252390": {
+   "word": "警察",
+   "reading": "けいさつ",
+   "meaning": "police; police officer"
+  },
+  "1253190": {
+   "word": "迎える",
+   "reading": "むかえる",
+   "meaning": "to go out to meet; to receive"
+  },
+  "1253920": {
+   "word": "欠ける",
+   "reading": "かける",
+   "meaning": "to chip; to be chipped"
+  },
+  "1254180": {
+   "word": "決める",
+   "reading": "きめる",
+   "meaning": "to decide; to choose"
+  },
+  "1258200": {
+   "word": "権利",
+   "reading": "けんり",
+   "meaning": "right; privilege"
+  },
+  "1263510": {
+   "word": "現れる",
+   "reading": "あらわれる",
+   "meaning": "to appear; to come in sight"
+  },
+  "1264640": {
+   "word": "限る",
+   "reading": "かぎる",
+   "meaning": "to restrict; to limit"
+  },
+  "1266440": {
+   "word": "呼ぶ",
+   "reading": "よぶ",
+   "meaning": "to call out (to); to call"
+  },
+  "1270810": {
+   "word": "お礼",
+   "reading": "おれい",
+   "meaning": "thanks; gratitude"
+  },
+  "1272500": {
+   "word": "交番",
+   "reading": "こうばん",
+   "meaning": "police box; koban"
+  },
+  "1272780": {
+   "word": "光",
+   "reading": "ひかり",
+   "meaning": "light; illumination"
+  },
+  "1272820": {
+   "word": "光る",
+   "reading": "ひかる",
+   "meaning": "to shine; to glitter"
+  },
+  "1273270": {
+   "word": "公園",
+   "reading": "こうえん",
+   "meaning": "(public) park"
+  },
+  "1274820": {
+   "word": "公務員",
+   "reading": "こうむいん",
+   "meaning": "public employee; government employee"
+  },
+  "1277140": {
+   "word": "向こう",
+   "reading": "むこう",
+   "meaning": "opposite side; other side"
+  },
+  "1277450": {
+   "word": "好き",
+   "reading": "すき",
+   "meaning": "liking; being fond of"
+  },
+  "1277520": {
+   "word": "好む",
+   "reading": "このむ",
+   "meaning": "to like; to prefer"
+  },
+  "1279680": {
+   "word": "構う",
+   "reading": "かまう",
+   "meaning": "to mind; to care about"
+  },
+  "1279990": {
+   "word": "港",
+   "reading": "みなと",
+   "meaning": "harbour; harbor"
+  },
+  "1282790": {
+   "word": "降る",
+   "reading": "ふる",
+   "meaning": "to fall (of rain, snow, ash, etc.); to come down"
+  },
+  "1283860": {
+   "word": "高等学校",
+   "reading": "こうとうがっこう",
+   "meaning": "senior high school; high school"
+  },
+  "1284430": {
+   "word": "合う",
+   "reading": "あう",
+   "meaning": "to fit; to match; to suit"
+  },
+  "1286400": {
+   "word": "国際",
+   "reading": "こくさい",
+   "meaning": "international"
+  },
+  "1289590": {
+   "word": "困る",
+   "reading": "こまる",
+   "meaning": "to be troubled; to have difficulty"
+  },
+  "1291800": {
+   "word": "座る",
+   "reading": "すわる",
+   "meaning": "to sit (down); to have a seat"
+  },
+  "1293780": {
+   "word": "最近",
+   "reading": "さいきん",
+   "meaning": "recently; lately"
+  },
+  "1293990": {
+   "word": "最初",
+   "reading": "さいしょ",
+   "meaning": "beginning; outset"
+  },
+  "1294330": {
+   "word": "妻",
+   "reading": "つま",
+   "meaning": "wife"
+  },
+  "1295070": {
+   "word": "済む",
+   "reading": "すむ",
+   "meaning": "to finish; to end"
+  },
+  "1299030": {
+   "word": "殺す",
+   "reading": "ころす",
+   "meaning": "to kill; to slay"
+  },
+  "1302070": {
+   "word": "参る",
+   "reading": "まいる",
+   "meaning": "to go; to come (humble)"
+  },
+  "1303620": {
+   "word": "散歩",
+   "reading": "さんぽ",
+   "meaning": "a walk; to take a walk"
+  },
+  "1303770": {
+   "word": "産業",
+   "reading": "さんぎょう",
+   "meaning": "industry; livelihood"
+  },
+  "1304510": {
+   "word": "残る",
+   "reading": "のこる",
+   "meaning": "to remain; to be left"
+  },
+  "1304680": {
+   "word": "残念",
+   "reading": "ざんねん",
+   "meaning": "regrettable; unfortunate"
+  },
+  "1308090": {
+   "word": "市",
+   "reading": "し",
+   "meaning": "city"
+  },
+  "1308690": {
+   "word": "市民",
+   "reading": "しみん",
+   "meaning": "citizen (of a country); citizenry"
+  },
+  "1309650": {
+   "word": "指",
+   "reading": "ゆび",
+   "meaning": "finger; toe"
+  },
+  "1309670": {
+   "word": "指す",
+   "reading": "さす",
+   "meaning": "to point; to nominate"
+  },
+  "1310260": {
+   "word": "支度",
+   "reading": "したく",
+   "meaning": "preparations; to get ready; to prepare"
+  },
+  "1312420": {
+   "word": "試合",
+   "reading": "しあい",
+   "meaning": "match; game"
+  },
+  "1313000": {
+   "word": "歯",
+   "reading": "は",
+   "meaning": "tooth; teeth"
+  },
+  "1314600": {
+   "word": "似る",
+   "reading": "にる",
+   "meaning": "to resemble; to look like"
+  },
+  "1316380": {
+   "word": "次",
+   "reading": "つぎ",
+   "meaning": "next; following"
+  },
+  "1317110": {
+   "word": "示す",
+   "reading": "しめす",
+   "meaning": "to (take out and) show; to demonstrate"
+  },
+  "1317170": {
+   "word": "耳",
+   "reading": "みみ",
+   "meaning": "ear; hearing"
+  },
+  "1318720": {
+   "word": "自由",
+   "reading": "じゆう",
+   "meaning": "free"
+  },
+  "1318950": {
+   "word": "辞める",
+   "reading": "やめる",
+   "meaning": "to resign; to retire"
+  },
+  "1318970": {
+   "word": "辞書",
+   "reading": "じしょ",
+   "meaning": "dictionary; lexicon"
+  },
+  "1320140": {
+   "word": "失敗",
+   "reading": "しっぱい",
+   "meaning": "failure; to fail"
+  },
+  "1324300": {
+   "word": "若い",
+   "reading": "わかい",
+   "meaning": "young; youthful"
+  },
+  "1326980": {
+   "word": "取る",
+   "reading": "とる",
+   "meaning": "to take; to pick up"
+  },
+  "1327120": {
+   "word": "守る",
+   "reading": "まもる",
+   "meaning": "to protect; to guard"
+  },
+  "1329015": {
+   "word": "お酒",
+   "reading": "おさけ",
+   "meaning": "alcohol; sake"
+  },
+  "1329590": {
+   "word": "受ける",
+   "reading": "うける",
+   "meaning": "to receive; to get"
+  },
+  "1333090": {
+   "word": "習慣",
+   "reading": "しゅうかん",
+   "meaning": "habit; (social) custom"
+  },
+  "1334080": {
+   "word": "住所",
+   "reading": "じゅうしょ",
+   "meaning": "address (of a home, business, etc.); residence"
+  },
+  "1337270": {
+   "word": "宿題",
+   "reading": "しゅくだい",
+   "meaning": "homework; assignment"
+  },
+  "1342550": {
+   "word": "初めて",
+   "reading": "はじめて",
+   "meaning": "for the first time"
+  },
+  "1343100": {
+   "word": "所",
+   "reading": "ところ",
+   "meaning": "place; spot"
+  },
+  "1344410": {
+   "word": "助ける",
+   "reading": "たすける",
+   "meaning": "to save; to rescue"
+  },
+  "1345250": {
+   "word": "女性",
+   "reading": "じょせい",
+   "meaning": "woman; female"
+  },
+  "1345640": {
+   "word": "除く",
+   "reading": "のぞく",
+   "meaning": "to remove; to get rid of"
+  },
+  "1346150": {
+   "word": "勝つ",
+   "reading": "かつ",
+   "meaning": "to win; to gain victory"
+  },
+  "1348430": {
+   "word": "小説",
+   "reading": "しょうせつ",
+   "meaning": "novel; story"
+  },
+  "1349610": {
+   "word": "招待",
+   "reading": "しょうたい",
+   "meaning": "invitation; to invite"
+  },
+  "1350040": {
+   "word": "消える",
+   "reading": "きえる",
+   "meaning": "to disappear; to vanish"
+  },
+  "1350110": {
+   "word": "消す",
+   "reading": "けす",
+   "meaning": "to erase; to rub out"
+  },
+  "1351360": {
+   "word": "笑う",
+   "reading": "わらう",
+   "meaning": "to laugh; to smile"
+  },
+  "1355120": {
+   "word": "乗る",
+   "reading": "のる",
+   "meaning": "to get on (train, plane, bus, ship, etc.); to get in"
+  },
+  "1356370": {
+   "word": "情報",
+   "reading": "じょうほう",
+   "meaning": "information; news"
+  },
+  "1359040": {
+   "word": "信じる",
+   "reading": "しんじる",
+   "meaning": "to believe; to believe in"
+  },
+  "1360010": {
+   "word": "寝る",
+   "reading": "ねる",
+   "meaning": "to sleep (lying down); to go to bed"
+  },
+  "1360930": {
+   "word": "心配",
+   "reading": "しんぱい",
+   "meaning": "worry; to feel worried"
+  },
+  "1362640": {
+   "word": "深い",
+   "reading": "ふかい",
+   "meaning": "deep; profound"
+  },
+  "1363090": {
+   "word": "申す",
+   "reading": "もうす",
+   "meaning": "to say; to be called"
+  },
+  "1365980": {
+   "word": "進む",
+   "reading": "すすむ",
+   "meaning": "to advance; to go forward"
+  },
+  "1365990": {
+   "word": "進める",
+   "reading": "すすめる",
+   "meaning": "to advance; to move forward"
+  },
+  "1367120": {
+   "word": "人形",
+   "reading": "にんぎょう",
+   "meaning": "doll; puppet"
+  },
+  "1370760": {
+   "word": "吹く",
+   "reading": "ふく",
+   "meaning": "to blow (of the wind); to blow (one's breath)"
+  },
+  "1371320": {
+   "word": "水泳",
+   "reading": "すいえい",
+   "meaning": "swimming"
+  },
+  "1372980": {
+   "word": "数学",
+   "reading": "すうがく",
+   "meaning": "mathematics"
+  },
+  "1375970": {
+   "word": "政治",
+   "reading": "せいじ",
+   "meaning": "politics; government"
+  },
+  "1376460": {
+   "word": "晴れ",
+   "reading": "はれ",
+   "meaning": "clear weather; fine weather"
+  },
+  "1376470": {
+   "word": "晴れる",
+   "reading": "はれる",
+   "meaning": "to clear up; to clear away"
+  },
+  "1378860": {
+   "word": "生活",
+   "reading": "せいかつ",
+   "meaning": "life; to live; to make a living"
+  },
+  "1379380": {
+   "word": "生徒",
+   "reading": "せいと",
+   "meaning": "pupil; student"
+  },
+  "1379950": {
+   "word": "精神",
+   "reading": "せいしん",
+   "meaning": "mind; spirit"
+  },
+  "1380440": {
+   "word": "声",
+   "reading": "こえ",
+   "meaning": "voice; singing (of a bird)"
+  },
+  "1381820": {
+   "word": "静か",
+   "reading": "しずか",
+   "meaning": "quiet; silent"
+  },
+  "1382250": {
+   "word": "席",
+   "reading": "せき",
+   "meaning": "seat; location (of a gathering, etc.)"
+  },
+  "1382370": {
+   "word": "昔",
+   "reading": "むかし",
+   "meaning": "the old days; the past"
+  },
+  "1382440": {
+   "word": "石",
+   "reading": "いし",
+   "meaning": "stone; rock"
+  },
+  "1383160": {
+   "word": "責める",
+   "reading": "せめる",
+   "meaning": "to condemn; to blame"
+  },
+  "1383180": {
+   "word": "責任",
+   "reading": "せきにん",
+   "meaning": "duty; responsibility (incl. supervision of staff)"
+  },
+  "1385910": {
+   "word": "折る",
+   "reading": "おる",
+   "meaning": "to fold; to break"
+  },
+  "1385920": {
+   "word": "折れる",
+   "reading": "おれる",
+   "meaning": "to break; to be broken"
+  },
+  "1386500": {
+   "word": "雪",
+   "reading": "ゆき",
+   "meaning": "snow; snowfall"
+  },
+  "1390360": {
+   "word": "戦争",
+   "reading": "せんそう",
+   "meaning": "war"
+  },
+  "1390930": {
+   "word": "洗う",
+   "reading": "あらう",
+   "meaning": "to wash; to cleanse"
+  },
+  "1396130": {
+   "word": "全部",
+   "reading": "ぜんぶ",
+   "meaning": "all; entire"
+  },
+  "1396840": {
+   "word": "祖父",
+   "reading": "そふ",
+   "meaning": "grandfather"
+  },
+  "1397590": {
+   "word": "組む",
+   "reading": "くむ",
+   "meaning": "to cross (legs or arms); to link (arms)"
+  },
+  "1401000": {
+   "word": "相手",
+   "reading": "あいて",
+   "meaning": "companion; partner"
+  },
+  "1401210": {
+   "word": "相談",
+   "reading": "そうだん",
+   "meaning": "consultation; to consult; to discuss"
+  },
+  "1401400": {
+   "word": "窓",
+   "reading": "まど",
+   "meaning": "window"
+  },
+  "1401910": {
+   "word": "草",
+   "reading": "くさ",
+   "meaning": "grass; weed"
+  },
+  "1405790": {
+   "word": "続く",
+   "reading": "つづく",
+   "meaning": "to continue; to last"
+  },
+  "1405800": {
+   "word": "続ける",
+   "reading": "つづける",
+   "meaning": "to continue; to keep up"
+  },
+  "1408180": {
+   "word": "太い",
+   "reading": "ふとい",
+   "meaning": "fat; thick"
+  },
+  "1408220": {
+   "word": "太る",
+   "reading": "ふとる",
+   "meaning": "to put on weight; to gain weight"
+  },
+  "1408810": {
+   "word": "打つ",
+   "reading": "うつ",
+   "meaning": "to hit; to strike"
+  },
+  "1411300": {
+   "word": "退院",
+   "reading": "たいいん",
+   "meaning": "leaving the hospital; to leave the hospital"
+  },
+  "1415000": {
+   "word": "大変",
+   "reading": "たいへん",
+   "meaning": "serious; tough; difficult"
+  },
+  "1419570": {
+   "word": "断る",
+   "reading": "ことわる",
+   "meaning": "to refuse; to reject"
+  },
+  "1421630": {
+   "word": "恥ずかしい",
+   "reading": "はずかしい",
+   "meaning": "embarrassing; embarrassed"
+  },
+  "1421850": {
+   "word": "置く",
+   "reading": "おく",
+   "meaning": "to put; to place"
+  },
+  "1421970": {
+   "word": "遅い",
+   "reading": "おそい",
+   "meaning": "slow; late"
+  },
+  "1429060": {
+   "word": "調べる",
+   "reading": "しらべる",
+   "meaning": "to examine; to look up"
+  },
+  "1429700": {
+   "word": "飛ぶ",
+   "reading": "とぶ",
+   "meaning": "to fly; to soar"
+  },
+  "1432410": {
+   "word": "追う",
+   "reading": "おう",
+   "meaning": "to chase; to run after"
+  },
+  "1432680": {
+   "word": "痛い",
+   "reading": "いたい",
+   "meaning": "painful; sore"
+  },
+  "1432710": {
+   "word": "痛む",
+   "reading": "いたむ",
+   "meaning": "to hurt; to ache"
+  },
+  "1436130": {
+   "word": "庭",
+   "reading": "にわ",
+   "meaning": "garden; yard"
+  },
+  "1436560": {
+   "word": "閉まる",
+   "reading": "しまる",
+   "meaning": "to be shut; to close"
+  },
+  "1437450": {
+   "word": "適当",
+   "reading": "てきとう",
+   "meaning": "suitable; proper"
+  },
+  "1438770": {
+   "word": "天気予報",
+   "reading": "てんきよほう",
+   "meaning": "weather forecast; weather report"
+  },
+  "1441870": {
+   "word": "伝える",
+   "reading": "つたえる",
+   "meaning": "to convey; to report"
+  },
+  "1444610": {
+   "word": "渡す",
+   "reading": "わたす",
+   "meaning": "to hand over; to give"
+  },
+  "1444680": {
+   "word": "渡る",
+   "reading": "わたる",
+   "meaning": "to cross over; to go across"
+  },
+  "1444980": {
+   "word": "都合",
+   "reading": "つごう",
+   "meaning": "convenience; circumstances"
+  },
+  "1445690": {
+   "word": "怒る",
+   "reading": "おこる",
+   "meaning": "to get angry; to get mad"
+  },
+  "1445770": {
+   "word": "倒す",
+   "reading": "たおす",
+   "meaning": "to throw down; to bring down"
+  },
+  "1445790": {
+   "word": "倒れる",
+   "reading": "たおれる",
+   "meaning": "to fall (over, down); to collapse"
+  },
+  "1447000": {
+   "word": "投げる",
+   "reading": "なげる",
+   "meaning": "to throw; to hurl"
+  },
+  "1448440": {
+   "word": "盗む",
+   "reading": "ぬすむ",
+   "meaning": "to steal; to plagiarize"
+  },
+  "1448810": {
+   "word": "当たる",
+   "reading": "あたる",
+   "meaning": "to be hit; to strike"
+  },
+  "1450330": {
+   "word": "逃げる",
+   "reading": "にげる",
+   "meaning": "to run away; to flee"
+  },
+  "1451150": {
+   "word": "働く",
+   "reading": "はたらく",
+   "meaning": "to work; to labor"
+  },
+  "1460850": {
+   "word": "難しい",
+   "reading": "むずかしい",
+   "meaning": "difficult; hard"
+  },
+  "1463930": {
+   "word": "日記",
+   "reading": "にっき",
+   "meaning": "diary; journal"
+  },
+  "1467640": {
+   "word": "猫",
+   "reading": "ねこ",
+   "meaning": "cat (esp. the domestic cat, Felis catus); feline"
+  },
+  "1467710": {
+   "word": "熱",
+   "reading": "ねつ",
+   "meaning": "heat; fever"
+  },
+  "1467720": {
+   "word": "熱い",
+   "reading": "あつい",
+   "meaning": "hot (to the touch); passionate (feelings, etc.)"
+  },
+  "1477950": {
+   "word": "髪",
+   "reading": "かみ",
+   "meaning": "hair (on the head)"
+  },
+  "1478190": {
+   "word": "抜く",
+   "reading": "ぬく",
+   "meaning": "to pull out; to draw out"
+  },
+  "1478200": {
+   "word": "抜ける",
+   "reading": "ぬける",
+   "meaning": "to come out; to fall out"
+  },
+  "1480670": {
+   "word": "反対",
+   "reading": "はんたい",
+   "meaning": "opposition; to oppose"
+  },
+  "1482110": {
+   "word": "晩",
+   "reading": "ばん",
+   "meaning": "evening; night"
+  },
+  "1482290": {
+   "word": "番号",
+   "reading": "ばんごう",
+   "meaning": "number; series of digits"
+  },
+  "1483070": {
+   "word": "彼",
+   "reading": "かれ",
+   "meaning": "he; him"
+  },
+  "1483150": {
+   "word": "彼女",
+   "reading": "かのじょ",
+   "meaning": "she; her"
+  },
+  "1483190": {
+   "word": "悲しい",
+   "reading": "かなしい",
+   "meaning": "sad; miserable"
+  },
+  "1483200": {
+   "word": "悲しむ",
+   "reading": "かなしむ",
+   "meaning": "to be sad; to mourn for"
+  },
+  "1483740": {
+   "word": "疲れる",
+   "reading": "つかれる",
+   "meaning": "to get tired; to tire"
+  },
+  "1485470": {
+   "word": "飛行機",
+   "reading": "ひこうき",
+   "meaning": "airplane; aeroplane"
+  },
+  "1486360": {
+   "word": "美しい",
+   "reading": "うつくしい",
+   "meaning": "beautiful; pretty"
+  },
+  "1486460": {
+   "word": "美術館",
+   "reading": "びじゅつかん",
+   "meaning": "art museum; art gallery"
+  },
+  "1487660": {
+   "word": "必要",
+   "reading": "ひつよう",
+   "meaning": "necessary; needed"
+  },
+  "1489340": {
+   "word": "表",
+   "reading": "おもて",
+   "meaning": "surface; face (i.e. the visible side of an object)"
+  },
+  "1495740": {
+   "word": "付く",
+   "reading": "つく",
+   "meaning": "to be attached; to be connected with"
+  },
+  "1496480": {
+   "word": "夫",
+   "reading": "おっと",
+   "meaning": "husband"
+  },
+  "1497980": {
+   "word": "負ける",
+   "reading": "まける",
+   "meaning": "to lose; to be defeated"
+  },
+  "1501620": {
+   "word": "払う",
+   "reading": "はらう",
+   "meaning": "to pay (e.g. money, bill); to brush off"
+  },
+  "1505120": {
+   "word": "文化",
+   "reading": "ぶんか",
+   "meaning": "culture; civilization"
+  },
+  "1508070": {
+   "word": "平和",
+   "reading": "へいわ",
+   "meaning": "peaceful; peace"
+  },
+  "1508590": {
+   "word": "閉める",
+   "reading": "しめる",
+   "meaning": "to close; to shut"
+  },
+  "1508750": {
+   "word": "米",
+   "reading": "こめ",
+   "meaning": "(husked grains of) rice; staple (product, etc.)"
+  },
+  "1510650": {
+   "word": "変える",
+   "reading": "かえる",
+   "meaning": "to change; to alter"
+  },
+  "1510790": {
+   "word": "変わる",
+   "reading": "かわる",
+   "meaning": "to change; to be transformed"
+  },
+  "1512130": {
+   "word": "返す",
+   "reading": "かえす",
+   "meaning": "to return (something); to restore"
+  },
+  "1512220": {
+   "word": "返事",
+   "reading": "へんじ",
+   "meaning": "a reply; to reply"
+  },
+  "1512610": {
+   "word": "便利",
+   "reading": "べんり",
+   "meaning": "convenient; handy"
+  },
+  "1514940": {
+   "word": "暮らす",
+   "reading": "くらす",
+   "meaning": "to live (on, by, etc.); to lead a life"
+  },
+  "1514960": {
+   "word": "暮れる",
+   "reading": "くれる",
+   "meaning": "to get dark; to grow dark"
+  },
+  "1516460": {
+   "word": "放す",
+   "reading": "はなす",
+   "meaning": "to release; to let go"
+  },
+  "1516750": {
+   "word": "放送",
+   "reading": "ほうそう",
+   "meaning": "broadcast; to air a program"
+  },
+  "1518070": {
+   "word": "訪ねる",
+   "reading": "たずねる",
+   "meaning": "to visit; to call on"
+  },
+  "1518540": {
+   "word": "亡くなる",
+   "reading": "なくなる",
+   "meaning": "to die; to pass away"
+  },
+  "1519210": {
+   "word": "忘れる",
+   "reading": "わすれる",
+   "meaning": "to forget; to leave carelessly"
+  },
+  "1519290": {
+   "word": "忙しい",
+   "reading": "いそがしい",
+   "meaning": "busy; occupied"
+  },
+  "1528060": {
+   "word": "未来",
+   "reading": "みらい",
+   "meaning": "(distant) future; future existence"
+  },
+  "1529330": {
+   "word": "眠い",
+   "reading": "ねむい",
+   "meaning": "sleepy; drowsy"
+  },
+  "1529390": {
+   "word": "眠る",
+   "reading": "ねむる",
+   "meaning": "to sleep"
+  },
+  "1529410": {
+   "word": "夢",
+   "reading": "ゆめ",
+   "meaning": "dream"
+  },
+  "1531190": {
+   "word": "娘",
+   "reading": "むすめ",
+   "meaning": "daughter; girl (i.e. a young, unmarried woman)"
+  },
+  "1532870": {
+   "word": "鳴く",
+   "reading": "なく",
+   "meaning": "to make sound (of an animal); to call"
+  },
+  "1532910": {
+   "word": "鳴る",
+   "reading": "なる",
+   "meaning": "to sound; to ring"
+  },
+  "1533580": {
+   "word": "面白い",
+   "reading": "おもしろい",
+   "meaning": "interesting; fascinating"
+  },
+  "1535850": {
+   "word": "戻す",
+   "reading": "もどす",
+   "meaning": "to put back; to return"
+  },
+  "1535880": {
+   "word": "戻る",
+   "reading": "もどる",
+   "meaning": "to turn back (e.g. half-way); to return"
+  },
+  "1537980": {
+   "word": "役に立つ",
+   "reading": "やくにたつ",
+   "meaning": "to be helpful; to be useful"
+  },
+  "1538130": {
+   "word": "約束",
+   "reading": "やくそく",
+   "meaning": "a promise; to promise"
+  },
+  "1538160": {
+   "word": "薬",
+   "reading": "くすり",
+   "meaning": "medicine; pharmaceuticals"
+  },
+  "1539040": {
+   "word": "優しい",
+   "reading": "やさしい",
+   "meaning": "tender; kind"
+  },
+  "1539080": {
+   "word": "優れる",
+   "reading": "すぐれる",
+   "meaning": "to be better (than); to be superior"
+  },
+  "1539280": {
+   "word": "優勝",
+   "reading": "ゆうしょう",
+   "meaning": "championship; to win the championship"
+  },
+  "1542160": {
+   "word": "遊ぶ",
+   "reading": "あそぶ",
+   "meaning": "to play (games, sports); to enjoy oneself"
+  },
+  "1543240": {
+   "word": "予定",
+   "reading": "よてい",
+   "meaning": "schedule; to plan"
+  },
+  "1546550": {
+   "word": "葉",
+   "reading": "は",
+   "meaning": "leaf; blade (of grass)"
+  },
+  "1546640": {
+   "word": "要る",
+   "reading": "いる",
+   "meaning": "to be needed; to be necessary"
+  },
+  "1547330": {
+   "word": "欲しい",
+   "reading": "ほしい",
+   "meaning": "wanting (to have); desiring"
+  },
+  "1548370": {
+   "word": "頼む",
+   "reading": "たのむ",
+   "meaning": "to request; to beg"
+  },
+  "1548550": {
+   "word": "落ちる",
+   "reading": "おちる",
+   "meaning": "to fall; to drop"
+  },
+  "1552120": {
+   "word": "流す",
+   "reading": "ながす",
+   "meaning": "to drain; to pour"
+  },
+  "1552750": {
+   "word": "留学生",
+   "reading": "りゅうがくせい",
+   "meaning": "overseas student; exchange student"
+  },
+  "1552760": {
+   "word": "留守",
+   "reading": "るす",
+   "meaning": "absence; to be away from home"
+  },
+  "1556630": {
+   "word": "冷える",
+   "reading": "ひえる",
+   "meaning": "to grow cold; to get chilly"
+  },
+  "1556730": {
+   "word": "冷たい",
+   "reading": "つめたい",
+   "meaning": "cold (to the touch); chilly"
+  },
+  "1559290": {
+   "word": "連れる",
+   "reading": "つれる",
+   "meaning": "to take (someone) with one; to bring along"
+  },
+  "1582200": {
+   "word": "途中",
+   "reading": "とちゅう",
+   "meaning": "on the way; en route"
+  },
+  "1582310": {
+   "word": "頭",
+   "reading": "あたま",
+   "meaning": "head; hair (on one's head)"
+  },
+  "1584090": {
+   "word": "抱く",
+   "reading": "だく",
+   "meaning": "to hold; to hug"
+  },
+  "1585650": {
+   "word": "箱",
+   "reading": "はこ",
+   "meaning": "box; case"
+  },
+  "1587290": {
+   "word": "頂く",
+   "reading": "いただく",
+   "meaning": "to receive; to get"
+  },
+  "1588730": {
+   "word": "選ぶ",
+   "reading": "えらぶ",
+   "meaning": "to choose; to select"
+  },
+  "1588760": {
+   "word": "得る",
+   "reading": "える",
+   "meaning": "to get; to earn"
+  },
+  "1589040": {
+   "word": "遅れる",
+   "reading": "おくれる",
+   "meaning": "to be late; to be delayed"
+  },
+  "1589500": {
+   "word": "降りる",
+   "reading": "おりる",
+   "meaning": "to descend (e.g. a mountain); to go down"
+  },
+  "1591420": {
+   "word": "決まる",
+   "reading": "きまる",
+   "meaning": "to be decided; to be settled"
+  },
+  "1592270": {
+   "word": "首",
+   "reading": "くび",
+   "meaning": "neck; head"
+  },
+  "1592500": {
+   "word": "具合",
+   "reading": "ぐあい",
+   "meaning": "condition; state"
+  },
+  "1592970": {
+   "word": "交差点",
+   "reading": "こうさてん",
+   "meaning": "crossing; intersection"
+  },
+  "1593070": {
+   "word": "越える",
+   "reading": "こえる",
+   "meaning": "to cross over; to cross"
+  },
+  "1593410": {
+   "word": "込む",
+   "reading": "こむ",
+   "meaning": "to be crowded; to be packed"
+  },
+  "1593480": {
+   "word": "怖い",
+   "reading": "こわい",
+   "meaning": "scary; frightening"
+  },
+  "1593670": {
+   "word": "探す",
+   "reading": "さがす",
+   "meaning": "to search for; to look for"
+  },
+  "1595730": {
+   "word": "全て",
+   "reading": "すべて",
+   "meaning": "everything; all"
+  },
+  "1596930": {
+   "word": "確か",
+   "reading": "たしか",
+   "meaning": "sure; certain"
+  },
+  "1597780": {
+   "word": "捕まえる",
+   "reading": "つかまえる",
+   "meaning": "to catch; to capture"
+  },
+  "1599390": {
+   "word": "直す",
+   "reading": "なおす",
+   "meaning": "to repair; to mend"
+  },
+  "1599400": {
+   "word": "治る",
+   "reading": "なおる",
+   "meaning": "to get better; to get well"
+  },
+  "1600260": {
+   "word": "残す",
+   "reading": "のこす",
+   "meaning": "to leave (behind); to leave (undone)"
+  },
+  "1600270": {
+   "word": "乗せる",
+   "reading": "のせる",
+   "meaning": "to place on (something); to give (someone) a ride"
+  },
+  "1601340": {
+   "word": "晩御飯",
+   "reading": "ばんごはん",
+   "meaning": "dinner; evening meal"
+  },
+  "1602440": {
+   "word": "増える",
+   "reading": "ふえる",
+   "meaning": "to increase; to multiply"
+  },
+  "1602710": {
+   "word": "両親",
+   "reading": "りょうしん",
+   "meaning": "parents; both parents"
+  },
+  "1604300": {
+   "word": "回る",
+   "reading": "まわる",
+   "meaning": "to turn; to rotate"
+  },
+  "1604540": {
+   "word": "満ちる",
+   "reading": "みちる",
+   "meaning": "to fill; to become full (of)"
+  },
+  "1604800": {
+   "word": "向かう",
+   "reading": "むかう",
+   "meaning": "to face; to go towards"
+  },
+  "1606810": {
+   "word": "割合",
+   "reading": "わりあい",
+   "meaning": "rate; ratio"
+  },
+  "1621470": {
+   "word": "都",
+   "reading": "と",
+   "meaning": "Metropolis (of Tokyo); (Tokyo) Metropolitan District"
+  },
+  "2147990": {
+   "word": "背",
+   "reading": "せ",
+   "meaning": "height; back"
+  },
+  "override-noboru": {
+   "word": "登る",
+   "reading": "のぼる",
+   "meaning": "to climb; to go up (a mountain, stairs)"
+  }
+ },
  "examples": {
   "引": [
    {

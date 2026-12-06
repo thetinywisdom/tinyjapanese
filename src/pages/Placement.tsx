@@ -1,77 +1,295 @@
-import { useEffect, useRef, useState } from 'react'
+import { Check, ChevronLeft } from 'lucide-react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { toast } from 'sonner'
+import { entranceDelay } from '@/components/learn/ItemRow'
+import { ItemTile } from '@/components/learn/ItemTile'
+import { Pieces, Ruby } from '@/components/learn/Ruby'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import course from '@/content/course'
-import { PASS_MARK, placementStage, STAGE_SIZE, suggestStart, type Stage } from '@/learn/placement'
+import { GRAMMAR_INDEX, useGrammar, type GrammarPattern } from '@/content/grammar'
+import { grammarId } from '@/learn/grammar'
+import {
+  GRAMMAR_STAGES,
+  grammarStage,
+  PASS_MARK,
+  placedItems,
+  placementStage,
+  scoreStage,
+  STAGE_SIZE,
+  suggestStart,
+  VERB_STAGES,
+  verbStage,
+  type Area,
+  type PlacementQuestion,
+  type Stage,
+  type StageResult,
+} from '@/learn/placement'
 import { seeded } from '@/learn/random'
+import { placeAll } from '@/learn/schedule'
+import { FORMS, formId } from '@/learn/verbs'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
-/** Kana first, then each kanji level the app teaches, in order. */
-const stagesNow = (): Stage[] => ['kana', ...new Set(course.kanji.map((k) => k.level))]
-const stageName = (s: Stage) => (s === 'kana' ? 'Kana' : `${s} kanji`)
-const startName = (s: Stage) => (s === 'kana' ? 'kana' : `${s} kanji`)
+
+/** What each area's test says about itself, and how it names its stages. */
+const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) => string; known: (s: Stage) => string }> = {
+  kanji: {
+    title: 'A short test',
+    intro: 'A few kana, then a few kanji, to find a good place to start. It takes about two minutes.',
+    stageName: (s) => (s === 'kana' ? 'Kana' : `${s} kanji`),
+    known: (s) => (s === 'kana' ? 'kana' : `${s} kanji`),
+  },
+  verbs: {
+    title: 'Verb forms test',
+    intro:
+      'One verb at a time: pick the form asked for. The polite and plain forms first, then the rest. It takes about two minutes.',
+    stageName: (s) => `${s} verb forms`,
+    known: (s) => `${s} verb forms`,
+  },
+  grammar: {
+    title: 'Grammar test',
+    intro: 'A few sentences with a gap: pick what fills it. N5 patterns first, then N4. It takes about three minutes.',
+    stageName: (s) => `${s} grammar`,
+    known: (s) => `${s} patterns`,
+  },
+}
+
+type Built = { stage: Stage; questions: PlacementQuestion[] }[]
+
+function build(area: Area, seed: number, grammar: GrammarPattern[] | null): Built {
+  const rng = seeded(seed)
+  if (area === 'verbs') return VERB_STAGES.map((stage) => ({ stage, questions: verbStage(stage, rng) }))
+  if (area === 'grammar') return GRAMMAR_STAGES.map((stage) => ({ stage, questions: grammarStage(stage, grammar ?? [], rng) }))
+  // Kana first, then each kanji level the app teaches, in order.
+  const stages: Stage[] = ['kana', ...new Set(course.kanji.map((k) => k.level))]
+  return stages.map((stage) => ({ stage, questions: placementStage(stage, course, rng) }))
+}
 
 /** "You read 8 of 8 kana, and knew 2 of 8 N5 kanji." */
-function summary(results: { stage: Stage; right: number }[]) {
+function summary(area: Area, results: StageResult[]) {
   const parts = results.map((r) =>
-    r.stage === 'kana' ? `read ${r.right} of ${STAGE_SIZE} kana` : `knew ${r.right} of ${STAGE_SIZE} ${r.stage} kanji`,
+    r.stage === 'kana' ? `read ${r.right} of ${STAGE_SIZE} kana` : `knew ${r.right} of ${STAGE_SIZE} ${AREAS[area].known(r.stage)}`,
   )
   return `You ${parts.length > 1 ? `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}` : parts[0]}.`
 }
 
+/** How an item shows on its tile: 〜て for a form, the pattern for grammar. */
+function tileText(id: string): string {
+  const form = FORMS.find((f) => formId(f.key) === id)
+  if (form) return `〜${form.ending}`
+  return GRAMMAR_INDEX.find((p) => grammarId(p.id) === id)?.pattern ?? id
+}
+
+/** At most this many placed tiles on the result; the rest are counted. */
+const TILE_CAP = 24
+
+function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
+  if (q.kind === 'verb')
+    return (
+      <>
+        <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+          Which is its {q.formName}?
+        </p>
+        <Ruby text={q.verb.furigana} className="my-1 text-[48px] leading-[1.6]" />
+        <p className="text-sm text-muted-foreground">{q.verb.meaning}</p>
+      </>
+    )
+  if (q.kind === 'blank') {
+    const text = (f: typeof q.before) => f.map(([t]) => t).join('')
+    return (
+      <>
+        <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+          What fills the gap?
+        </p>
+        <p className="sr-only">
+          {text(q.before)}, gap, {text(q.after)}. {q.en}
+        </p>
+        <p aria-hidden="true" lang="ja" className="my-1 font-jp text-[24px] leading-[2]">
+          <Pieces text={q.before} />
+          <span className="mx-1 inline-block min-w-16 border-b-2 border-muted-foreground px-1 leading-[1.25]">{' '}</span>
+          <Pieces text={q.after} />
+        </p>
+        <p aria-hidden="true" className="text-[13px] text-muted-foreground">
+          {q.en}
+        </p>
+      </>
+    )
+  }
+  return (
+    <>
+      <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+        {stage === 'kana' ? 'What sound is this?' : 'What does it mean?'}
+      </p>
+      <p lang="ja" className="my-2 font-jp text-[80px] leading-none">
+        {q.prompt}
+      </p>
+    </>
+  )
+}
+
 /**
- * A short test that suggests where to start: a few kana, then a few kanji of each level,
- * stopping at the first stage the learner doesn't pass. No marks, no right or wrong shown.
+ * A short test that suggests where to start in one area, stopping at the first stage the learner
+ * doesn't pass. No marks, no right or wrong shown, and Back always goes to the last question,
+ * with the answer given still picked, so any answer can be changed.
  */
-function PlacementPage({ seed }: { seed?: number }) {
-  const { progress, update } = useProgress()
-  const navigate = useNavigate()
-  const [stages] = useState(() => {
-    const rng = seeded(seed ?? Date.now())
-    return stagesNow().map((stage) => ({ stage, questions: placementStage(stage, course, rng) }))
-  })
+function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; grammar: GrammarPattern[] | null }) {
+  const { progress } = useProgress()
+  const info = AREAS[area]
+  const [stages] = useState(() => build(area, seed ?? Date.now(), grammar))
   const [started, setStarted] = useState(false)
   const [at, setAt] = useState({ stage: 0, question: 0 })
-  const [results, setResults] = useState<{ stage: Stage; right: number }[]>([])
-  const [right, setRight] = useState(0)
+  /** The answer given to each question; null for Not sure, undefined for not reached yet. */
+  const [answers, setAnswers] = useState<(string | null | undefined)[][]>(() => stages.map(() => []))
+  const [done, setDone] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
-  const done = results.length > 0 && (results[results.length - 1].right < PASS_MARK || results.length === stages.length)
 
   useEffect(() => {
     if (done) heading.current?.focus()
   }, [done])
 
+  const results: StageResult[] = []
+  for (let i = 0; i <= Math.min(at.stage, stages.length - 1); i++) {
+    if (i === at.stage && !done) break
+    results.push(scoreStage(stages[i].stage, stages[i].questions, answers[i]))
+  }
+
   if (!started)
     return (
       <main className={column}>
-        <Card className="gap-3 rounded-3xl px-5 py-5">
-          <h1 className="text-[22px] font-extrabold">A short test</h1>
-          <p className="text-[15px]">A few kana, then a few kanji, to find a good place to start. It takes about two minutes.</p>
-          <p className="text-sm text-muted-foreground">Tap Not sure for anything you don't know. Nothing here counts against you.</p>
+        <Card className="animate-rise gap-3 rounded-3xl px-5 py-5">
+          <h1 className="text-[22px] font-extrabold">{info.title}</h1>
+          <p className="text-[15px]">{info.intro}</p>
+          <p className="text-sm text-muted-foreground">
+            Tap Not sure for anything you don't know, and Back to change an answer. Nothing here counts against you.
+          </p>
         </Card>
-        <div className="mt-auto pt-2">
+        <div className="mt-auto grid gap-2 pt-2">
           <Button className={bigButton} onClick={() => setStarted(true)}>
             Start the test
+          </Button>
+          <Button asChild variant="ghost" className={cn(bigButton, 'text-muted-foreground')}>
+            <Link to={area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'}>Not now</Link>
           </Button>
         </div>
       </main>
     )
 
-  if (done) {
-    const { start, passedAll } = suggestStart(results)
+  const back = () => {
+    if (done) return setDone(false)
+    if (at.question > 0) return setAt({ ...at, question: at.question - 1 })
+    if (at.stage > 0) return setAt({ stage: at.stage - 1, question: stages[at.stage - 1].questions.length - 1 })
+    setStarted(false)
+  }
+
+  if (done) return <Result area={area} results={results} heading={heading} onBack={back} />
+
+  const { stage, questions } = stages[at.stage]
+  const q = questions[at.question]
+  const given = answers[at.stage][at.question]
+  const answer = (choice: string | null) => {
+    const stageAnswers = [...answers[at.stage]]
+    stageAnswers[at.question] = choice
+    setAnswers(answers.map((a, i) => (i === at.stage ? stageAnswers : a)))
+    if (at.question + 1 < questions.length) return setAt({ ...at, question: at.question + 1 })
+    const { right } = scoreStage(stage, questions, stageAnswers)
+    if (right >= PASS_MARK && at.stage + 1 < stages.length) return setAt({ stage: at.stage + 1, question: 0 })
+    setDone(true)
+  }
+  const chosen = (c: string | null) => given !== undefined && given === c
+
+  return (
+    <main className={column}>
+      <h1 className="sr-only">{info.title}</h1>
+      <div className="flex items-center gap-2 text-[15px] font-extrabold">
+        <Button type="button" variant="ghost" size="sm" onClick={back} className="-ml-2 rounded-full font-bold">
+          <ChevronLeft className="size-4" strokeWidth={2.5} aria-hidden="true" />
+          Back
+        </Button>
+        <span className="ml-auto">
+          {info.stageName(stage)} · {at.question + 1} of {questions.length}
+        </span>
+      </div>
+      <Progress value={(at.question / questions.length) * 100} aria-label="Test progress" className="h-1" />
+      <Card key={`${at.stage}-${at.question}`} className="animate-rise items-center gap-2 rounded-3xl px-5 py-5 text-center">
+        <Question q={q} stage={stage} />
+      </Card>
+      <ul
+        key={`choices-${at.stage}-${at.question}`}
+        aria-labelledby="placement-prompt"
+        className={cn('grid gap-2', (stage === 'kana' || q.kind !== 'pick') && 'grid-cols-2')}
+      >
+        {q.choices.map((c, i) => (
+          <li key={c} className="animate-rise-sm" style={{ animationDelay: `${entranceDelay(i)}ms` }}>
+            <Button
+              type="button"
+              variant="outline"
+              aria-pressed={chosen(c)}
+              onClick={() => answer(c)}
+              className={cn(
+                'h-auto min-h-12 w-full rounded-2xl bg-card px-4 py-2 text-[15px] font-semibold whitespace-normal',
+                q.kind === 'pick' && stage !== 'kana' ? 'justify-start text-left' : 'justify-center',
+                q.kind !== 'pick' && 'font-jp text-lg',
+                chosen(c) && 'border-primary bg-primary/10 hover:bg-primary/15',
+              )}
+            >
+              {q.kind !== 'pick' ? <span lang="ja">{c}</span> : c}
+              {chosen(c) && <Check className="ml-auto size-4 shrink-0 animate-rise-sm text-primary" strokeWidth={3} aria-hidden="true" />}
+            </Button>
+          </li>
+        ))}
+      </ul>
+      <Button
+        type="button"
+        variant="ghost"
+        aria-pressed={chosen(null)}
+        onClick={() => answer(null)}
+        className={cn('h-12 rounded-full text-[15px] font-bold text-muted-foreground', chosen(null) && 'bg-muted text-foreground')}
+      >
+        Not sure
+      </Button>
+    </main>
+  )
+}
+
+/** The suggestion, with a way back to change answers. Forms and patterns passed are shown as they will look: mastered. */
+function Result({
+  area,
+  results,
+  heading,
+  onBack,
+}: {
+  area: Area
+  results: StageResult[]
+  heading: RefObject<HTMLHeadingElement | null>
+  onBack: () => void
+}) {
+  const { progress, update } = useProgress()
+  const navigate = useNavigate()
+  const { start, passedAll } = suggestStart(results)
+  const placed = placedItems(area, results)
+  const fresh = placed.filter((id) => !(id in progress.items))
+  const changeAnswers = (
+    <Button variant="ghost" className={cn(bigButton, 'text-muted-foreground')} onClick={onBack}>
+      <ChevronLeft className="size-4" strokeWidth={2.5} aria-hidden="true" />
+      Change my answers
+    </Button>
+  )
+
+  if (area === 'kanji') {
+    const name = start === 'kana' ? 'kana' : `${start} kanji`
     return (
       <main className={column}>
         <Card className="gap-3 rounded-3xl px-5 py-5 text-center">
           <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
-            Start with {startName(start as Stage)}
+            Start with {name}
           </h1>
-          <p className="animate-rise text-[15px] [animation-delay:60ms]">{summary(results)}</p>
+          <p className="animate-rise text-[15px] [animation-delay:60ms]">{summary(area, results)}</p>
           {passedAll && (
             <p className="text-sm text-muted-foreground">You know a lot already. Lessons skip anything you've learned as you go.</p>
           )}
@@ -80,8 +298,12 @@ function PlacementPage({ seed }: { seed?: number }) {
           <Button
             className={bigButton}
             onClick={() => {
+              const before = progress.settings.startLevel
               update((p) => ({ ...p, settings: { ...p.settings, startLevel: start } }))
               navigate('/')
+              toast(`Lessons start with ${name}`, {
+                action: { label: 'Undo', onClick: () => update((p) => ({ ...p, settings: { ...p.settings, startLevel: before } })) },
+              })
             }}
           >
             Start here
@@ -89,75 +311,95 @@ function PlacementPage({ seed }: { seed?: number }) {
           <Button asChild variant="secondary" className={bigButton}>
             <Link to={progress.settings.startLevel ? '/settings' : '/'}>Choose something else</Link>
           </Button>
+          {changeAnswers}
         </div>
       </main>
     )
   }
 
-  const { stage, questions } = stages[at.stage]
-  const q = questions[at.question]
-  const answer = (choice: string | null) => {
-    const total = right + (choice === q.answer ? 1 : 0)
-    if (at.question + 1 < questions.length) {
-      setRight(total)
-      setAt({ ...at, question: at.question + 1 })
-      return
-    }
-    setResults((r) => [...r, { stage, right: total }])
-    setRight(0)
-    if (total >= PASS_MARK && at.stage + 1 < stages.length) setAt({ stage: at.stage + 1, question: 0 })
-  }
-
+  const what = area === 'verbs' ? 'verb forms' : 'grammar patterns'
+  const one = area === 'verbs' ? 'form' : 'pattern'
+  const title = passedAll ? `You know the ${what} well` : `Start with ${start} ${area === 'verbs' ? 'verb forms' : 'grammar'}`
+  const shown = placed.slice(0, TILE_CAP)
   return (
     <main className={column}>
-      <h1 className="sr-only">A short test</h1>
-      <div className="flex items-center justify-between text-[15px] font-extrabold">
-        <span>
-          {stageName(stage)} · {at.question + 1} of {questions.length}
-        </span>
-      </div>
-      <Progress value={(at.question / questions.length) * 100} aria-label="Test progress" className="h-1" />
-      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
-        <p id="placement-prompt" className="text-[13px] text-muted-foreground">
-          {stage === 'kana' ? 'What sound is this?' : 'What does it mean?'}
-        </p>
-        <p lang="ja" className="my-2 font-jp text-[80px] leading-none">
-          {q.prompt}
-        </p>
-      </Card>
-      <ul aria-labelledby="placement-prompt" className={cn('grid gap-2', stage === 'kana' && 'grid-cols-2')}>
-        {q.choices.map((c) => (
-          <li key={c}>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => answer(c)}
-              className={cn(
-                'h-auto min-h-12 w-full rounded-2xl bg-card px-4 py-2 text-[15px] font-semibold whitespace-normal',
-                stage === 'kana' ? 'justify-center' : 'justify-start text-left',
+      <Card className="items-center gap-3 rounded-3xl px-5 py-5 text-center">
+        <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
+          {title}
+        </h1>
+        <p className="animate-rise text-[15px] [animation-delay:60ms]">{summary(area, results)}</p>
+        {placed.length > 0 ? (
+          <>
+            <ul aria-label="Counted as mastered" className="my-1 flex flex-wrap justify-center gap-1.5">
+              {shown.map((id, n) => (
+                <li key={id}>
+                  <ItemTile
+                    text={tileText(id)}
+                    level={5}
+                    label={`${tileText(id)}, mastered`}
+                    effect={{ kind: 'master', from: 0, delay: 250 + entranceDelay(n) * 2 }}
+                    className="h-11 px-3 text-lg"
+                  />
+                </li>
+              ))}
+              {placed.length > shown.length && (
+                <li className="flex h-11 items-center px-2 text-sm font-semibold text-muted-foreground">
+                  and {placed.length - shown.length} more
+                </li>
               )}
-            >
-              {c}
-            </Button>
-          </li>
-        ))}
-      </ul>
-      <Button
-        type="button"
-        variant="ghost"
-        onClick={() => answer(null)}
-        className="h-12 rounded-full text-[15px] font-bold text-muted-foreground"
-      >
-        Not sure
-      </Button>
+            </ul>
+            <p className="text-sm text-muted-foreground">
+              These {placed.length} {placed.length === 1 ? one : `${one}s`} count as mastered. They come back in Review now and
+              then, so you catch anything you only half know. Any you missed stay in your lessons.
+            </p>
+          </>
+        ) : (
+          <p className="text-sm text-muted-foreground">Lessons start from the first {one}, and nothing is marked.</p>
+        )}
+      </Card>
+      <div className="mt-auto grid gap-2 pt-2">
+        {placed.length > 0 ? (
+          <Button
+            className={bigButton}
+            onClick={() => {
+              update((p) => ({ ...p, items: placeAll(p.items, placed, Date.now()) }))
+              navigate('/')
+              if (!fresh.length) return
+              toast(`${fresh.length} ${fresh.length === 1 ? one : `${one}s`} marked as mastered`, {
+                action: {
+                  label: 'Undo',
+                  onClick: () => update((p) => ({ ...p, items: Object.fromEntries(Object.entries(p.items).filter(([id]) => !fresh.includes(id))) })),
+                },
+              })
+            }}
+          >
+            Mark as mastered
+          </Button>
+        ) : (
+          <Button asChild className={bigButton}>
+            <Link to={area === 'verbs' ? '/verbs' : '/grammar'}>Start the first lesson</Link>
+          </Button>
+        )}
+        <Button asChild variant="secondary" className={bigButton}>
+          <Link to="/">Not now</Link>
+        </Button>
+        {changeAnswers}
+      </div>
     </main>
   )
 }
 
-export default function Placement({ seed }: { seed?: number }) {
+/** Grammar loads on demand: its test waits for it, quietly. */
+function GrammarPlacement({ seed }: { seed?: number }) {
+  const grammar = useGrammar(true)
+  if (!grammar) return null
+  return <PlacementPage area="grammar" seed={seed} grammar={grammar} />
+}
+
+export default function Placement({ seed, area = 'kanji' }: { seed?: number; area?: Area }) {
   return (
-    <LevelGate always>
-      <PlacementPage seed={seed} />
+    <LevelGate always={area === 'kanji'}>
+      {area === 'grammar' ? <GrammarPlacement seed={seed} /> : <PlacementPage area={area} seed={seed} grammar={null} />}
     </LevelGate>
   )
 }

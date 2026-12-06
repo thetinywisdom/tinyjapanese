@@ -2,7 +2,8 @@
  * Writes the grammar course from scripts/grammar/grammar-n5n4.json:
  * - src/content/data/grammar.json: every pattern, with furigana over its example sentences
  *   and where the pattern sits in each (loaded only when grammar is used);
- * - src/content/data/grammar-index.json: id, level and pattern only, for Home and Progress.
+ * - src/content/data/grammar-index.json: id, level and pattern (with furigana over any kanji in it,
+ *   from scripts/grammar/pattern-furigana.json), for Home and Progress.
  * Checks the source as it goes and stops on anything wrong.
  * Run: npx tsx scripts/build-grammar.ts
  */
@@ -127,7 +128,15 @@ if (problems.length) {
   process.exit(1)
 }
 if (unread.size) console.log(`grammar furigana: kanji without a reading: ${[...unread].join(' ')}`)
+// Readings over the kanji in pattern names, written by hand: names such as 受身形 are too short for the analyser.
+const patternFurigana = new Map(Object.entries(read<Record<string, string>>('scripts/grammar/pattern-furigana.json')).map(([k, v]) => [k, parseFurigana(v)]))
+const indexOf = (p: { id: string; level: string; pattern: string }) => {
+  const f = patternFurigana.get(p.pattern)
+  if (f && f.map(([t]) => t).join('') !== p.pattern) throw new Error(`pattern furigana doesn't spell ${p.pattern}`)
+  if (!f && missingFurigana([[p.pattern]]).length) throw new Error(`pattern ${p.pattern} needs furigana in scripts/grammar/pattern-furigana.json`)
+  return f ? { id: p.id, level: p.level, pattern: p.pattern, furigana: f } : { id: p.id, level: p.level, pattern: p.pattern }
+}
 const lines = (xs: unknown[]) => `[\n${xs.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`
 writeFileSync(join(root, 'src/content/data/grammar.json'), lines(out))
-writeFileSync(join(root, 'src/content/data/grammar-index.json'), lines(out.map((p) => ({ id: p.id, level: p.level, pattern: p.pattern }))))
+writeFileSync(join(root, 'src/content/data/grammar-index.json'), lines(out.map(indexOf)))
 console.log(`grammar: ${out.length} patterns, ${out.length * 3} examples`)
