@@ -4,7 +4,7 @@ import { Toggle as TogglePrimitive } from "radix-ui"
 
 import { cn } from "@/lib/utils"
 
-// Tiny Japanese: pill shaped, with the same small press as the buttons. The
+// Komichi: pill shaped, with the same small press as the buttons. The
 // chosen one is neutral, never the primary teal, which means "mastered" on
 // the tiles beside it.
 const toggleVariants = cva(

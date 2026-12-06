@@ -4,6 +4,7 @@ import { Link, NavLink } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
+import { Logo } from './Logo'
 
 const NAV = [
   { to: '/learn', label: 'Learn' },
@@ -20,14 +21,9 @@ export function SiteHeader() {
       <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
         <Link
           to="/"
-          className="group/logo -ml-2 flex items-center gap-2 rounded-full px-2 py-1.5 font-bold tracking-[-0.2px] transition-[scale] duration-150 ease-out active:scale-[0.97]"
+          className="-ml-2 flex items-center rounded-xl px-2 py-1.5 transition-[scale] duration-150 ease-out active:scale-[0.97]"
         >
-          <span
-            aria-hidden="true"
-            data-hop=""
-            className="size-2.5 rounded-full bg-mastered transition-[scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/logo:scale-125"
-          />
-          Tiny Japanese
+          <Logo stone={18} />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-1">
           <ul className="hidden items-center gap-1 sm:flex">

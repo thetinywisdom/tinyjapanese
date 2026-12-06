@@ -145,7 +145,7 @@ function HomePage() {
   )
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 pt-6 pb-8 sm:px-6">
-      <h1 className="sr-only">Tiny Japanese</h1>
+      <h1 className="sr-only">Komichi</h1>
       <div className="grid gap-4 sm:grid-cols-2">
         <HomeGroup label="Learn new" order={order(0)}>
           {upcoming.length ? (

@@ -1,4 +1,6 @@
-# Tiny Japanese
+# Komichi
+
+The app was called Tiny Japanese; the repository and the address still use `tinyjapanese`.
 
 A free web app for learning Japanese from zero to N1. No account; progress stays
 on the device. Design: `docs/superpowers/specs/2026-12-05-tinyjapanese-design.md`.

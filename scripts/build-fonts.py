@@ -1,4 +1,4 @@
-"""Trim Zen Maru Gothic to the characters Tiny Japanese uses.
+"""Trim Zen Maru Gothic to the characters Komichi uses.
 
     python3 scripts/build-fonts.py
 

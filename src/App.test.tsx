@@ -27,7 +27,7 @@ test('going to another page moves focus to its heading and names the tab after i
   await user.click(screen.getByRole('link', { name: 'Settings' }))
   const h1 = await screen.findByRole('heading', { level: 1, name: 'Settings' })
   await waitFor(() => expect(h1).toHaveFocus())
-  expect(document.title).toBe('Settings · Tiny Japanese')
+  expect(document.title).toBe('Settings · Komichi')
 })
 
 test('a page that loads late still gets the focus', async () => {
