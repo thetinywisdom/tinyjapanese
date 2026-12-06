@@ -28,7 +28,7 @@ type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'prac
 
 // On phones the action sits at the bottom of the screen; on wider screens it follows the card.
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-base font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** A card as a screen reader hears it: the kanji or word, then its meaning. */
 const cardName = (it: LessonItem) =>
   it.kind === 'kanji'
@@ -54,7 +54,7 @@ function LessonPage({ seed }: { seed?: number }) {
   const [round, setRound] = useState(0)
   const heading = useRef<HTMLHeadingElement>(null)
 
-  // The break between learning and practising, and the lesson's end, each start with their heading.
+  // The break between learning and practicing, and the lesson's end, each start with their heading.
   useEffect(() => {
     if (step.kind === 'done' || step.kind === 'ready') heading.current?.focus()
   }, [step.kind])
@@ -111,7 +111,7 @@ function LessonPage({ seed }: { seed?: number }) {
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
           >
-            {last ? `Practise these ${items.length}` : 'Next'}
+            {last ? `Practice these ${items.length}` : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
         </div>
@@ -125,7 +125,7 @@ function LessonPage({ seed }: { seed?: number }) {
         <SessionHeader title="Learn" value={100} label="Lesson progress" />
         <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
           <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
-            Time to practise
+            Time to practice
           </h1>
           <ItemRow
             items={items}
@@ -139,7 +139,7 @@ function LessonPage({ seed }: { seed?: number }) {
             it comes back later in this practice.
           </p>
         </Card>
-        {/* Back goes to the last card, for one more look before practising. */}
+        {/* Back goes to the last card, for one more look before practicing. */}
         <div className="mt-auto flex gap-3 pt-2">
           <Button
             variant="secondary"
@@ -188,7 +188,7 @@ function LessonPage({ seed }: { seed?: number }) {
   const level = lastKanji?.kind === 'kanji' ? lastKanji.kanji.level : currentLevel(course, progress)
   const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress, level)
   const kana = items[0].kind === 'kana'
-  // Kanji and kana have strokes to practise; words are made of them.
+  // Kanji and kana have strokes to practice; words are made of them.
   const written = items.flatMap((i) => (i.kind === 'kanji' ? [i.kanji.char] : i.kind === 'kana' ? [i.kana.char] : []))
   return (
     <main className={`${wide} justify-center`}>
@@ -204,7 +204,7 @@ function LessonPage({ seed }: { seed?: number }) {
           <Button asChild variant="outline" size="sm" className="mt-2 rounded-full">
             <Link to={`/write?c=${encodeURIComponent(written.join(''))}`}>
               <PencilLine aria-hidden="true" />
-              Practise writing them
+              Practice writing them
             </Link>
           </Button>
         )}

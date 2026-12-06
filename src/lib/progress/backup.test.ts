@@ -11,7 +11,7 @@ const progress: Progress = {
 test('a backup restores the same progress', () => {
   const text = exportBackup(progress, 10)
   expect(JSON.parse(text)).toMatchObject({ app: 'tinyjapanese', version: 1, exportedAt: 10 })
-  expect(importBackup(text)).toEqual({ ok: true, progress })
+  expect(importBackup(text)).toEqual({ ok: true, progress, exportedAt: 10 })
 })
 
 test('refuses a file that is not JSON', () => {

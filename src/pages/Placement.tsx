@@ -32,10 +32,11 @@ import { seeded } from '@/learn/random'
 import { placeAll } from '@/learn/schedule'
 import { FORMS, formId } from '@/learn/verbs'
 import { useProgress } from '@/lib/progress/useProgress'
+import type { Settings } from '@/lib/progress/types'
 import { cn } from '@/lib/utils'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-base font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 /** What each area's test says about itself, and how it names its stages. */
 const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) => string; known: (s: Stage) => string }> = {
@@ -298,11 +299,18 @@ function Result({
           <Button
             className={bigButton}
             onClick={() => {
-              const before = progress.settings.startLevel
-              update((p) => ({ ...p, settings: { ...p.settings, startLevel: start } }))
+              const before = progress.settings
+              update((p) => ({
+                ...p,
+                settings: { ...p.settings, startLevel: start, placement: { ...p.settings.placement, kana: start === 'kana' ? 'Kana' : start } },
+              }))
               navigate('/')
               toast(`Lessons start with ${name}`, {
-                action: { label: 'Undo', onClick: () => update((p) => ({ ...p, settings: { ...p.settings, startLevel: before } })) },
+                action: {
+                  label: 'Undo',
+                  onClick: () =>
+                    update((p) => ({ ...p, settings: { ...p.settings, startLevel: before.startLevel, placement: before.placement } })),
+                },
               })
             }}
           >
@@ -321,6 +329,11 @@ function Result({
   const one = area === 'verbs' ? 'form' : 'pattern'
   const title = passedAll ? `You know the ${what} well` : `Start with ${start} ${area === 'verbs' ? 'verb forms' : 'grammar'}`
   const shown = placed.slice(0, TILE_CAP)
+  // The result as Settings shows it under Find your level.
+  const recordResult = (settings: Settings): Settings => ({
+    ...settings,
+    placement: { ...settings.placement, [area]: passedAll ? 'All' : start },
+  })
   return (
     <main className={column}>
       <Card className="items-center gap-3 rounded-3xl px-5 py-5 text-center">
@@ -362,13 +375,19 @@ function Result({
           <Button
             className={bigButton}
             onClick={() => {
-              update((p) => ({ ...p, items: placeAll(p.items, placed, Date.now()) }))
+              const before = progress.settings.placement
+              update((p) => ({ ...p, items: placeAll(p.items, placed, Date.now()), settings: recordResult(p.settings) }))
               navigate('/')
               if (!fresh.length) return
               toast(`${fresh.length} ${fresh.length === 1 ? one : `${one}s`} marked as mastered`, {
                 action: {
                   label: 'Undo',
-                  onClick: () => update((p) => ({ ...p, items: Object.fromEntries(Object.entries(p.items).filter(([id]) => !fresh.includes(id))) })),
+                  onClick: () =>
+                    update((p) => ({
+                      ...p,
+                      items: Object.fromEntries(Object.entries(p.items).filter(([id]) => !fresh.includes(id))),
+                      settings: { ...p.settings, placement: before },
+                    })),
                 },
               })
             }}
@@ -377,7 +396,9 @@ function Result({
           </Button>
         ) : (
           <Button asChild className={bigButton}>
-            <Link to={area === 'verbs' ? '/verbs' : '/grammar'}>Start the first lesson</Link>
+            <Link to={area === 'verbs' ? '/verbs' : '/grammar'} onClick={() => update((p) => ({ ...p, settings: recordResult(p.settings) }))}>
+              Start the first lesson
+            </Link>
           </Button>
         )}
         <Button asChild variant="secondary" className={bigButton}>

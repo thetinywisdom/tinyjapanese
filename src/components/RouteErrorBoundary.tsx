@@ -21,7 +21,7 @@ export class RouteErrorBoundary extends Component<{ children: ReactNode }, { fai
           <h1 className="text-xl font-bold">This page didn't load</h1>
           <p className="text-base text-muted-foreground">A newer version of Tiny Japanese is probably ready.</p>
         </Card>
-        <Button className="h-12 w-full rounded-full text-base font-bold" onClick={() => window.location.reload()}>
+        <Button className="h-13 w-full rounded-full text-base font-bold" onClick={() => window.location.reload()}>
           Reload
         </Button>
       </main>

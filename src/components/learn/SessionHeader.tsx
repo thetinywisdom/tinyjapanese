@@ -94,7 +94,7 @@ function Leave({ confirm }: { confirm?: string }) {
             <AlertDialogDescription>{confirm}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel variant="default">Keep practising</AlertDialogCancel>
+            <AlertDialogCancel variant="default">Keep practicing</AlertDialogCancel>
             <AlertDialogAction variant="ghost" onClick={() => navigate('/')}>
               Leave practice
             </AlertDialogAction>

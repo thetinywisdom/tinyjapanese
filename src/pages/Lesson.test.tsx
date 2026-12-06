@@ -12,12 +12,12 @@ beforeEach(() => localStorage.clear())
 
 async function throughCards(user: ReturnType<typeof userEvent.setup>) {
   for (let i = 0; i < 4; i++) await user.click(screen.getByRole('button', { name: 'Next' }))
-  await user.click(screen.getByRole('button', { name: 'Practise these 5' }))
-  expect(screen.getByRole('heading', { level: 1, name: 'Time to practise' })).toHaveFocus()
+  await user.click(screen.getByRole('button', { name: 'Practice these 5' }))
+  expect(screen.getByRole('heading', { level: 1, name: 'Time to practice' })).toHaveFocus()
   await user.click(screen.getByRole('button', { name: 'Start practice' }))
 }
 
-test('a whole lesson: teach, practise, then the learner chooses', async () => {
+test('a whole lesson: teach, practice, then the learner chooses', async () => {
   const user = userEvent.setup()
   renderWithProgress(<Lesson seed={1} />, '/learn')
   expect(screen.getByText('Card 1 of 5: 一, one')).toBeInTheDocument()
@@ -35,8 +35,8 @@ test('a whole lesson: teach, practise, then the learner chooses', async () => {
   expect(fill.style.getPropertyValue('--bar-from')).toBe('translateX(-100%)')
   expect(screen.getByRole('button', { name: 'Learn 5 more' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Done for today' })).toHaveAttribute('href', '/')
-  // The kanji just learned can be practised by hand.
-  expect(screen.getByRole('link', { name: 'Practise writing them' })).toHaveAttribute(
+  // The kanji just learned can be practiced by hand.
+  expect(screen.getByRole('link', { name: 'Practice writing them' })).toHaveAttribute(
     'href',
     `/write?c=${encodeURIComponent('一二三四五')}`,
   )
@@ -140,7 +140,7 @@ test('a kanji card explains what kun and on mean, in a sheet opened from the inf
   const sheet = screen.getByRole('dialog', { name: 'Two kinds of reading' })
   expect(within(sheet).getByText(/the native Japanese reading/)).toBeVisible()
   expect(within(sheet).getByText(/came from Chinese/)).toBeVisible()
-  await user.click(within(sheet).getByRole('button', { name: 'Got it' }))
+  await user.click(within(sheet).getByRole('button', { name: 'Close' }))
   await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
   expect(info).toHaveFocus()
 })

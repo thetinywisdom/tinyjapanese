@@ -1,49 +1,48 @@
-import { useId, useRef, useState, type ChangeEvent } from 'react'
-import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react'
-import { Link } from 'react-router'
+import { useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
+import { Check, Download, Info, Monitor, Moon, Sun, Upload, type LucideIcon } from 'lucide-react'
 import { ProgressNotice } from '@/components/ProgressNotice'
+import { ActionRow, Group, LabelRow, LinkRow, RowCard } from '@/components/GroupedList'
+import { Ruby } from '@/components/learn/Ruby'
 import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog'
-import { Button, buttonVariants } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Label } from '@/components/ui/label'
+import { Button } from '@/components/ui/button'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
+import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import course from '@/content/course'
+import type { Furigana } from '@/content/types'
 import { previewHistory } from '@/learn/preview'
 import { exportBackup, importBackup, type ImportResult } from '@/lib/progress/backup'
-import type { Progress, StartLevel } from '@/lib/progress/types'
+import type { Progress, Settings as SettingsData, StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
-import type { ThemeChoice } from '@/lib/theme'
+import { prefersDark, resolveTheme, type ColorTheme, type ThemeChoice } from '@/lib/theme'
+import { SWATCHES, type Swatch } from '@/lib/theme-swatches'
 import { cn } from '@/lib/utils'
 
-/** Where Learn new starts. Later levels join as their lessons arrive. */
-const STARTS: { value: StartLevel; label: string; hint: string }[] = [
-  { value: 'kana', label: 'Kana', hint: 'Hiragana and katakana, then the first kanji' },
-  { value: 'N5', label: 'N5 kanji', hint: 'For learners who can read kana' },
-  { value: 'N4', label: 'N4 kanji', hint: 'Skips N5: its kanji count as known' },
-  { value: 'N3', label: 'N3 kanji', hint: 'Skips N5 and N4' },
+const COLORS: { value: ColorTheme; label: string; kanji: Furigana }[] = [
+  { value: 'ai', label: 'Ai', kanji: [['藍', 'あい']] },
+  { value: 'midori', label: 'Midori', kanji: [['緑', 'みどり']] },
+  { value: 'kin', label: 'Kin', kanji: [['金', 'きん']] },
 ]
 
-const THEMES: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
-  { value: 'dark', label: 'Dark', icon: Moon },
+const APPEARANCES: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
   { value: 'light', label: 'Light', icon: Sun },
+  { value: 'dark', label: 'Dark', icon: Moon },
   { value: 'system', label: 'Match device', icon: Monitor },
 ]
 
-/** A choice as a whole tile to tap; the picked one takes a teal edge and a faint teal wash. */
-const option = cn(
-  'group/option flex cursor-pointer rounded-2xl border border-border bg-card px-4 py-3 leading-snug',
-  'transition-[border-color,background-color,scale] duration-150 ease-out hover:bg-secondary/50 active:scale-[0.98]',
-  'has-data-checked:border-primary has-data-checked:bg-primary/[0.06] has-focus-visible:ring-[3px] has-focus-visible:ring-ring',
-)
+/** Where Learn new starts, each shown by a character from it. Later levels join as their lessons arrive. */
+const STARTS: { value: StartLevel; label: string; sample: string; hint: string }[] = [
+  { value: 'kana', label: 'Kana', sample: 'あ', hint: 'Hiragana and katakana, then the first kanji.' },
+  { value: 'N5', label: 'N5', sample: '日', hint: 'For learners who can read kana.' },
+  { value: 'N4', label: 'N4', sample: '習', hint: 'Skips N5: its kanji count as known.' },
+  { value: 'N3', label: 'N3', sample: '政', hint: 'Skips N5 and N4.' },
+]
 
 const REASONS: Record<Extract<ImportResult, { ok: false }>['reason'], string> = {
   'not-json': "This file isn't a Tiny Japanese backup.",
@@ -57,14 +56,102 @@ function localDate(d = new Date()): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
 
+const learnedCount = (p: Progress) => new Intl.NumberFormat().format(Object.keys(p.items).length)
+
+/**
+ * A choice as a card to tap, shown inline: two to four side by side. The picked one gets an ink outline and a
+ * check, never the theme colour. `children` shows what the choice does (sample tiles, an icon, a character).
+ */
+function ChoiceCard({ id, value, label, children }: { id: string; value: string; label: ReactNode; children: ReactNode }) {
+  return (
+    <label
+      htmlFor={id}
+      className={cn(
+        'group/choice relative flex min-w-0 cursor-pointer flex-col items-center gap-2 rounded-2xl bg-card px-1 pt-4 pb-3 text-center',
+        'shadow-[inset_0_0_0_1px_var(--border)] transition-[box-shadow,scale] duration-150 ease-out active:scale-[0.96]',
+        'has-data-checked:shadow-[inset_0_0_0_2px_var(--foreground)]',
+        'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring',
+      )}
+    >
+      <RadioGroupItem id={id} value={value} className="sr-only" />
+      <span
+        aria-hidden="true"
+        className="absolute top-2 right-2 grid size-5 scale-50 place-items-center rounded-full bg-foreground text-background opacity-0 transition-[opacity,scale] duration-200 ease-out group-has-data-checked/choice:scale-100 group-has-data-checked/choice:opacity-100"
+      >
+        <Check className="size-3" strokeWidth={3} />
+      </span>
+      {children}
+      <span className="text-base font-semibold">{label}</span>
+    </label>
+  )
+}
+
+/** Three sample tiles in a theme's own colours: mastered, learning, not started. */
+function ThemeSample({ swatch }: { swatch: Swatch }) {
+  const tile = 'grid size-5 place-items-center rounded-[6px] text-xs leading-none'
+  return (
+    <span aria-hidden="true" lang="ja" className="flex gap-1 rounded-lg p-1 font-jp" style={{ background: swatch.page }}>
+      <span className={tile} style={{ background: swatch.mastered, color: swatch.onMastered, boxShadow: `inset 0 0 0 1px ${swatch.edge}` }}>
+        あ
+      </span>
+      <span
+        className={tile}
+        style={{ background: `linear-gradient(to top, ${swatch.fill} 60%, ${swatch.soft} 60%)`, color: swatch.ink }}
+      >
+        い
+      </span>
+      <span className={cn(tile, 'border border-dashed')} style={{ borderColor: swatch.muted, color: swatch.muted }}>
+        う
+      </span>
+    </span>
+  )
+}
+
+/** The ⓘ beside a group label: a bottom sheet that answers one question, then Close. */
+function InfoSheet({ label, title, children }: { label: string; title: string; children: ReactNode }) {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <button
+          type="button"
+          aria-label={label}
+          className="relative -my-3 grid size-6 place-items-center rounded-full text-muted-foreground after:absolute after:-inset-2.5 hover:text-foreground"
+        >
+          <Info className="size-4" strokeWidth={2} aria-hidden="true" />
+        </button>
+      </SheetTrigger>
+      <SheetContent side="bottom" showCloseButton={false} className="gap-3 px-6 pt-6 pb-8">
+        <SheetTitle>{title}</SheetTitle>
+        <SheetDescription asChild>
+          <div className="flex flex-col gap-2 text-base text-foreground">{children}</div>
+        </SheetDescription>
+        <SheetClose asChild>
+          <Button variant="secondary" className="mt-3 h-13 w-full rounded-full text-base font-bold">
+            Close
+          </Button>
+        </SheetClose>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+/** A placement result as it reads on its row. */
+function placementValue(settings: SettingsData, area: keyof SettingsData['placement']): string {
+  return settings.placement[area] ?? 'Not taken'
+}
+
 /** `preview`: the preview build, which can fill in made-up practice history to show what a review looks like. */
 export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1' }: { preview?: boolean }) {
   const { progress, update } = useProgress()
-  const [pending, setPending] = useState<Progress | null>(null)
+  const [pending, setPending] = useState<{ progress: Progress; exportedAt: number | null } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState('')
   const fileRef = useRef<HTMLInputElement>(null)
   const fileId = useId()
+  const ids = useId()
+  const { settings } = progress
+  const mode = resolveTheme(settings.theme, prefersDark())
+  const set = (patch: Partial<SettingsData>) => update((p) => ({ ...p, settings: { ...p.settings, ...patch } }))
 
   function backUp() {
     const blob = new Blob([exportBackup(progress)], { type: 'application/json' })
@@ -84,7 +171,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
     setDone('')
     if (result.ok) {
       setError(null)
-      setPending(result.progress)
+      setPending({ progress: result.progress, exportedAt: result.exportedAt })
     } else {
       setError(REASONS[result.reason])
     }
@@ -97,134 +184,145 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
 
   function replace() {
     if (!pending) return
-    const restored = pending
+    const restored = pending.progress
     update(() => restored)
     setPending(null)
     setDone('Progress restored.')
   }
 
+  const backupDate =
+    pending?.exportedAt != null ? new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short' }).format(pending.exportedAt) : null
+
   return (
-    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 py-10 sm:px-6">
-      <h1 className="text-4xl leading-[1.05] font-bold tracking-[-0.02em]">Settings</h1>
+    <main className="mx-auto flex w-full max-w-[480px] flex-col gap-8 px-4 pt-8 pb-12">
+      <h1 className="-mb-2 text-3xl font-bold tracking-[-0.01em]">Settings</h1>
       <ProgressNotice />
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Theme</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <RadioGroup
-            aria-label="Theme"
-            value={progress.settings.theme}
-            onValueChange={(v) => update((p) => ({ ...p, settings: { ...p.settings, theme: v as ThemeChoice } }))}
-            className="grid grid-cols-3 gap-2"
-          >
-            {THEMES.map((t) => (
-              <Label key={t.value} htmlFor={`theme-${t.value}`} className={cn(option, 'flex-col items-center gap-2 py-4 text-center')}>
-                <t.icon
-                  className="size-5 text-muted-foreground transition-colors group-has-data-checked/option:text-primary"
-                  aria-hidden="true"
-                />
-                {t.label}
-                <RadioGroupItem id={`theme-${t.value}`} value={t.value} className="sr-only" />
-              </Label>
-            ))}
-          </RadioGroup>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Where lessons start</CardTitle>
-          <CardDescription>Learn new teaches from here. Anything you've already learned stays learned.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          <RadioGroup
-            aria-label="Where lessons start"
-            value={progress.settings.startLevel ?? (Object.keys(progress.items).length ? 'N5' : '')}
-            onValueChange={(v) => update((p) => ({ ...p, settings: { ...p.settings, startLevel: v as StartLevel } }))}
-            className="grid gap-2"
-          >
-            {STARTS.map((s) => (
-              <Label key={s.value} htmlFor={`start-${s.value}`} className={cn(option, 'items-start gap-3')}>
-                <RadioGroupItem id={`start-${s.value}`} value={s.value} className="mt-0.5" />
-                <span className="flex flex-col items-start gap-0.5">
-                  {s.label}
-                  <span className="text-base font-normal text-muted-foreground">{s.hint}</span>
+      <Group label="Theme" labelId={`${ids}-theme`}>
+        <RadioGroup
+          aria-labelledby={`${ids}-theme`}
+          value={settings.color}
+          onValueChange={(v) => set({ color: v as ColorTheme })}
+          className="grid grid-cols-3 gap-2"
+        >
+          {COLORS.map((c) => (
+            <ChoiceCard
+              key={c.value}
+              id={`${ids}-color-${c.value}`}
+              value={c.value}
+              label={
+                <span className="flex flex-col items-center">
+                  <Ruby text={c.kanji} className="text-xl font-medium" />
+                  {c.label}
                 </span>
-              </Label>
-            ))}
-          </RadioGroup>
-          <p className="text-base text-muted-foreground">
-            Not sure?{' '}
-            <Link to="/placement" className="font-bold text-foreground underline underline-offset-4">
-              Take the short test
-            </Link>
-          </p>
-          <div className="grid gap-1 border-t pt-4">
-            <p className="text-base font-bold">Verb forms and grammar have their own level</p>
-            <p className="text-base text-muted-foreground">
-              A short test for each marks what you already know as mastered. It comes back in Review now and then.
-            </p>
-            <div className="mt-1 flex flex-wrap gap-2">
-              <Button asChild variant="secondary" size="sm" className="rounded-full font-bold">
-                <Link to="/placement/verbs">Verb forms test</Link>
-              </Button>
-              <Button asChild variant="secondary" size="sm" className="rounded-full font-bold">
-                <Link to="/placement/grammar">Grammar test</Link>
-              </Button>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Your progress</CardTitle>
-          <CardDescription>Progress stays on this device. Back it up to keep a copy, or to move it to another browser.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          <div className="flex flex-wrap gap-3">
-            <Button onClick={backUp}>Back up progress</Button>
-            <input ref={fileRef} id={fileId} type="file" accept="application/json,.json" className="peer sr-only" onChange={chooseFile} />
-            <label
-              htmlFor={fileId}
-              className={cn(
-                buttonVariants({ variant: 'secondary' }),
-                'peer-focus-visible:border-ring peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring',
-              )}
+              }
             >
-              Restore from a file
-            </label>
-            {preview && (
-              <Button variant="outline" onClick={fillHistory}>
-                Fill in practice history
-              </Button>
-            )}
-          </div>
-          <p role="status" className="text-base font-semibold text-foreground">
-            {done}
+              <ThemeSample swatch={SWATCHES[c.value][mode]} />
+            </ChoiceCard>
+          ))}
+        </RadioGroup>
+      </Group>
+
+      <Group label="Appearance" labelId={`${ids}-appearance`}>
+        <RadioGroup
+          aria-labelledby={`${ids}-appearance`}
+          value={settings.theme}
+          onValueChange={(v) => set({ theme: v as ThemeChoice })}
+          className="grid grid-cols-3 gap-2"
+        >
+          {APPEARANCES.map((a) => (
+            <ChoiceCard key={a.value} id={`${ids}-appearance-${a.value}`} value={a.value} label={a.label}>
+              <a.icon className="size-6 text-muted-foreground" strokeWidth={2} aria-hidden="true" />
+            </ChoiceCard>
+          ))}
+        </RadioGroup>
+      </Group>
+
+      <Group
+        label="Where lessons start"
+        labelId={`${ids}-start`}
+        info={
+          <InfoSheet label="About where lessons start" title="Where do lessons start?">
+            {STARTS.map((s) => (
+              <p key={s.value}>
+                <span className="font-semibold">{s.value === 'kana' ? 'Kana' : `${s.label} kanji`}</span>: {s.hint}
+              </p>
+            ))}
+            <p className="text-muted-foreground">Anything you've already learned stays learned.</p>
+          </InfoSheet>
+        }
+      >
+        <RadioGroup
+          aria-labelledby={`${ids}-start`}
+          value={settings.startLevel ?? (Object.keys(progress.items).length ? 'N5' : '')}
+          onValueChange={(v) => set({ startLevel: v as StartLevel })}
+          className="grid grid-cols-4 gap-2"
+        >
+          {STARTS.map((s) => (
+            <ChoiceCard key={s.value} id={`${ids}-start-${s.value}`} value={s.value} label={s.label}>
+              <span aria-hidden="true" lang="ja" className="font-jp text-2xl font-medium">
+                {s.sample}
+              </span>
+            </ChoiceCard>
+          ))}
+        </RadioGroup>
+      </Group>
+
+      <Group label="Find your level" labelId={`${ids}-level`}>
+        <RowCard>
+          <LinkRow to="/placement" label="Kana and kanji" value={placementValue(settings, 'kana')} />
+          <LinkRow to="/placement/verbs" label="Verb forms" value={placementValue(settings, 'verbs')} />
+          <LinkRow to="/placement/grammar" label="Grammar" value={placementValue(settings, 'grammar')} />
+        </RowCard>
+      </Group>
+
+      <Group label="Your progress" labelId={`${ids}-progress`} extra="On this device only">
+        <RowCard>
+          <ActionRow label="Back up progress" icon={<Download className="size-4" aria-hidden="true" />} onClick={backUp} />
+          <LabelRow
+            label="Restore from a file"
+            htmlFor={fileId}
+            icon={<Upload className="size-4" aria-hidden="true" />}
+            input={
+              <input ref={fileRef} id={fileId} type="file" accept="application/json,.json" className="peer sr-only" onChange={chooseFile} />
+            }
+          />
+          {preview && <ActionRow label="Fill in practice history" icon={<span />} onClick={fillHistory} />}
+        </RowCard>
+        <p role="status" className="px-1 text-base empty:hidden">
+          {done}
+        </p>
+        {error && (
+          <p role="alert" className="px-1 text-base font-semibold text-incorrect">
+            {error}
           </p>
-          {error && (
-            <p role="alert" className="text-base font-semibold text-incorrect">
-              {error}
-            </p>
-          )}
-        </CardContent>
-      </Card>
+        )}
+      </Group>
 
       <AlertDialog open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Replace your current progress with this backup?</AlertDialogTitle>
-            <AlertDialogDescription>
-              The progress saved on this device will be replaced by the backup. This can't be undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={replace}>Replace progress</AlertDialogAction>
-          </AlertDialogFooter>
+        <AlertDialogContent side="bottom" className="gap-4">
+          <AlertDialogTitle className="text-2xl font-bold">Replace your progress with this backup?</AlertDialogTitle>
+          <dl className="grid grid-cols-2 gap-4 text-base">
+            <div>
+              <dt className="text-muted-foreground">This device</dt>
+              <dd className="font-semibold tabular-nums">{learnedCount(progress)} learned</dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">{backupDate ? `Backup, ${backupDate}` : 'Backup'}</dt>
+              <dd className="font-semibold tabular-nums">{pending ? learnedCount(pending.progress) : 0} learned</dd>
+            </div>
+          </dl>
+          <AlertDialogDescription className="text-base text-foreground">
+            The progress on this device is replaced. This can't be undone.
+          </AlertDialogDescription>
+          <div className="mt-2 grid gap-2">
+            <AlertDialogAction className="h-13 w-full rounded-full text-base font-bold" onClick={replace}>
+              Replace progress
+            </AlertDialogAction>
+            <AlertDialogCancel variant="secondary" className="h-13 w-full rounded-full text-base font-bold">
+              Cancel
+            </AlertDialogCancel>
+          </div>
         </AlertDialogContent>
       </AlertDialog>
     </main>

@@ -17,7 +17,7 @@ import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-base font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'practice' } | { kind: 'done' }
 
@@ -78,7 +78,7 @@ export default function Verbs({ seed }: { seed?: number }) {
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'practice' } : { kind: 'teach', index: step.index + 1 })}
           >
-            {last ? 'Practise it' : 'Next'}
+            {last ? 'Practice it' : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
         </div>

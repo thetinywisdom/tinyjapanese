@@ -45,7 +45,7 @@ test('a whole lesson is kept, after a reload and offline', async ({ page, contex
   await page.getByRole('button', { name: /I can read kana/ }).click()
   await page.getByRole('link', { name: 'Start lesson' }).click()
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click()
-  await page.getByRole('button', { name: 'Practise these 5' }).click()
+  await page.getByRole('button', { name: 'Practice these 5' }).click()
   await page.getByRole('button', { name: 'Start practice' }).click()
   const done = page.getByRole('heading', { name: 'You learned 5 kanji' })
   for (let n = 0; n < 30 && !(await done.isVisible()); n++) {

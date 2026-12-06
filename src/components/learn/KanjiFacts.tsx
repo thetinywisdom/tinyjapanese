@@ -64,7 +64,7 @@ function KunOn() {
           <b>on</b> is the reading that came from Chinese. It is mostly used in words made of two or more kanji.
         </p>
         <SheetClose asChild>
-          <Button className="mt-2 h-12 w-full rounded-full text-base font-bold">Got it</Button>
+          <Button variant="secondary" className="mt-2 h-13 w-full rounded-full text-base font-bold">Close</Button>
         </SheetClose>
       </SheetContent>
     </Sheet>

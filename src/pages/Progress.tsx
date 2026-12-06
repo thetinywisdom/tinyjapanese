@@ -133,8 +133,8 @@ function Explain({
         </SheetDescription>
         {children}
         <SheetClose asChild>
-          <Button className="mt-2 h-12 w-full rounded-full text-base font-bold">
-            Got it
+          <Button variant="secondary" className="mt-2 h-13 w-full rounded-full text-base font-bold">
+            Close
           </Button>
         </SheetClose>
       </SheetContent>
@@ -338,8 +338,8 @@ export default function Progress() {
             ))}
           </ul>
           <Explain
-            label="What do the colours mean?"
-            title="What the colours mean"
+            label="What do the colors mean?"
+            title="What the colors mean"
             description="Each tile shows how well you know a kana, kanji, word, form or pattern."
           >
             <ul className="grid gap-3">

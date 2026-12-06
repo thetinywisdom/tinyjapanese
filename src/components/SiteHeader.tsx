@@ -4,7 +4,6 @@ import { Link, NavLink } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
-import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
   { to: '/learn', label: 'Learn' },
@@ -18,7 +17,7 @@ export function SiteHeader() {
   return (
     // Stays in reach on long pages, over a soft veil of the page colour, so home is always one tap away.
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/70">
-      <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-14 w-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
         <Link
           to="/"
           className="group/logo -ml-2 flex items-center gap-2 rounded-full px-2 py-1.5 font-bold tracking-[-0.2px] transition-[scale] duration-150 ease-out active:scale-[0.97]"
@@ -49,7 +48,7 @@ export function SiteHeader() {
           </ul>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full sm:hidden" aria-label="Menu">
+              <Button variant="ghost" size="icon-lg" className="relative rounded-full after:absolute after:-inset-0.5 sm:hidden" aria-label="Menu">
                 <Menu aria-hidden="true" />
               </Button>
             </DropdownMenuTrigger>
@@ -63,19 +62,18 @@ export function SiteHeader() {
             >
               {NAV.map((item) => (
                 <DropdownMenuItem key={item.to} asChild onSelect={() => (picked.current = true)}>
-                  <NavLink to={item.to} className="aria-[current=page]:font-bold aria-[current=page]:text-primary">
+                  <NavLink to={item.to} className="aria-[current=page]:font-bold">
                     {item.label}
                   </NavLink>
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button asChild variant="ghost" size="icon" className="ml-1 rounded-full sm:ml-2">
+          <Button asChild variant="ghost" size="icon-lg" className="relative ml-1 rounded-full after:absolute after:-inset-0.5 sm:ml-2">
             <Link to="/settings" aria-label="Settings">
               <Settings aria-hidden="true" />
             </Link>
           </Button>
-          <ThemeToggle />
         </nav>
       </div>
     </header>

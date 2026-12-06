@@ -128,7 +128,7 @@ export function MeaningQuestionView({
       {right && (
         // Next arrives with the check, so the way on is tied to the right answer.
         <div className="mt-auto animate-rise-sm pt-2">
-          <Button ref={next} type="button" onClick={onNext} className="h-12 w-full rounded-full text-base font-bold">
+          <Button ref={next} type="button" onClick={onNext} className="h-13 w-full rounded-full text-base font-bold">
             Next
           </Button>
         </div>

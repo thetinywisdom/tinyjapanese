@@ -18,7 +18,7 @@ import type { StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
-const bigButton = 'h-12 w-full rounded-full text-base font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 /**
  * Home's cards come in one after another only the first time Home shows after the app opens.

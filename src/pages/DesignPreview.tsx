@@ -41,7 +41,7 @@ export default function DesignPreview() {
     <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-12 px-4 py-10 sm:px-6">
       <h1 className="text-4xl leading-[1.05] font-bold tracking-[-0.02em]">Design</h1>
 
-      <Section title="Colours">
+      <Section title="Colors">
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {COLOURS.map((c) => (
             <li key={c} className="flex flex-col gap-2 text-base">
@@ -100,7 +100,7 @@ export default function DesignPreview() {
           <Card>
             <CardHeader>
               <CardTitle>Answers</CardTitle>
-              <CardDescription>Right and wrong are shown with an icon and words, not colour alone.</CardDescription>
+              <CardDescription>Right and wrong are shown with an icon and words, not color alone.</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-2 text-base font-semibold">
               <p className="text-foreground">✓ Correct: かう</p>

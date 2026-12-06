@@ -27,7 +27,7 @@ test('the next lesson is the next three patterns not learned yet', () => {
   expect(nextGrammar(p).map((x) => x.id)).toEqual(['n5-dewa-arimasen', 'n5-deshita', 'n5-da'])
 })
 
-test('a pattern is practised with its blank sentence and its meaning', async () => {
+test('a pattern is practiced with its blank sentence and its meaning', async () => {
   const all = await loadGrammar()
   const [blank, meaning] = grammarQuestions(all[0], all, seeded(1))
   expect(blank).toMatchObject({ type: 'grammar-blank', itemId: 'grammar:n5-desu', answer: 'です', en: 'I am a student.' })

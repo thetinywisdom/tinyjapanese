@@ -35,6 +35,8 @@ test('knowing the kana but not the kanji suggests starting with N5 kanji', async
   expect(screen.getByText('You read 8 of 8 kana, and knew 0 of 8 N5 kanji.')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Start here' }))
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.startLevel).toBe('N5')
+  // Settings shows the result under Find your level.
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ kana: 'N5' })
 })
 
 test('not knowing the kana ends the test there and suggests kana', async () => {
@@ -89,4 +91,5 @@ test('verb forms passed count as mastered, the missed ones stay to learn, and it
   expect(Object.keys(items)).toHaveLength(7)
   expect(items[n5[7].itemId]).toBeUndefined()
   for (const item of Object.values(items)) expect(itemState(item)).toBe('known')
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ verbs: 'N4' })
 })

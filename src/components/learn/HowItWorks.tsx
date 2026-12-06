@@ -210,7 +210,7 @@ export function HowItWorks({
             type="button"
             aria-describedby={id}
             onClick={onContinue}
-            className="h-12 w-full rounded-full text-base font-bold"
+            className="h-13 w-full rounded-full text-base font-bold"
           >
             Continue
           </Button>
@@ -289,7 +289,7 @@ export function HowItWorks({
           type="button"
           aria-describedby={id}
           onClick={onContinue}
-          className="h-12 w-full rounded-full text-base font-bold"
+          className="h-13 w-full rounded-full text-base font-bold"
         >
           Continue
         </Button>

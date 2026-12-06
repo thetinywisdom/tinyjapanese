@@ -22,7 +22,7 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
   expect(screen.getByRole('heading', { level: 2, name: 'u-verbs' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Next' }))
   expect(screen.getByRole('heading', { level: 2, name: 'する and 来る' })).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Practise it' }))
+  await user.click(screen.getByRole('button', { name: 'Practice it' }))
   for (const q of FORMS[0].practice(seeded(3))) {
     expect(screen.getByText(`Type its ${q.formName}`)).toBeInTheDocument()
     await user.type(screen.getByRole('textbox'), toRomaji(q.answer.kana) + '{Enter}')

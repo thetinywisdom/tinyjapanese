@@ -93,7 +93,7 @@ test('starting at N5, or not yet chosen, lessons are kanji', () => {
   expect(text(starting(null))).toEqual([...'一二三四五'])
 })
 
-test('a kana lesson practises every kana; a review asks its sound', () => {
+test('a kana lesson practices every kana; a review asks its sound', () => {
   const items = nextLesson(course, starting('kana'))
   const qs = lessonQuestions(items, course, seeded(1))
   expect(qs.filter((q) => q.type === 'kana-sound')).toHaveLength(5)

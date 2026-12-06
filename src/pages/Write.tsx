@@ -6,7 +6,7 @@ import { SessionHeader } from '@/components/learn/SessionHeader'
 import { getStrokes, STROKE_VIEWBOX } from '@/content/strokes'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-base font-bold'
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** Time from one stroke to the next: slower for a few strokes, quicker for many, so no character takes over about 4.5 seconds. */
 const strokeStep = (n: number) => Math.min(540, 4500 / n)
 
@@ -141,7 +141,7 @@ export default function Write() {
       <main className={column}>
         <Card className="gap-3 rounded-3xl px-5 py-5">
           <h1 className="text-2xl font-bold">Writing practice</h1>
-          <p className="text-base">There's nothing to write here yet. Finish a lesson, then choose Practise writing.</p>
+          <p className="text-base">There's nothing to write here yet. Finish a lesson, then choose Practice writing.</p>
         </Card>
         <div className="mt-auto pt-2">
           <Button asChild className={bigButton}>

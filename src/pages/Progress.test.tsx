@@ -158,7 +158,7 @@ test("each level shows its kanji and its words apart, with an explainer for each
   // The explainer opens in a sheet, as the info buttons on the learn cards do.
   const sheet = await screen.findByRole("dialog", { name: "Words" });
   expect(within(sheet).getByText(/What kanji build/)).toBeInTheDocument();
-  await user.click(within(sheet).getByRole("button", { name: "Got it" }));
+  await user.click(within(sheet).getByRole("button", { name: "Close" }));
   await user.click(within(level).getByRole("radio", { name: "Kanji" }));
   await user.click(
     screen.getAllByRole("button", { name: "What are kanji?" })[0],

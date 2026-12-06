@@ -141,7 +141,7 @@ export function ReadingQuestionView({
         )}
       </p>
       <div className="mt-auto pt-2">
-        <Button ref={next} type="submit" className="h-12 w-full rounded-full text-base font-bold">
+        <Button ref={next} type="submit" className="h-13 w-full rounded-full text-base font-bold">
           {right ? 'Next' : 'Check'}
         </Button>
       </div>
