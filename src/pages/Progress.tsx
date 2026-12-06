@@ -84,8 +84,8 @@ function Tiles({
               label={[t.text, t.about, state].filter(Boolean).join(", ")}
               className={
                 square
-                  ? `aspect-square ${[...t.text].length > 1 ? "text-lg" : "text-2xl"}`
-                  : "h-11 min-w-11 px-3 text-lg whitespace-nowrap"
+                  ? `aspect-square ${[...t.text].length > 1 ? "text-xl" : "text-2xl"}`
+                  : "h-11 min-w-11 px-3 text-xl whitespace-nowrap"
               }
             />
           </li>
@@ -125,15 +125,15 @@ function Explain({
       <SheetContent
         side="bottom"
         showCloseButton={false}
-        className="gap-3 px-6 pt-6 pb-7 text-[15px] leading-relaxed"
+        className="gap-3 px-6 pt-6 pb-7 text-base leading-relaxed"
       >
-        <SheetTitle className="text-[19px]">{title}</SheetTitle>
-        <SheetDescription className="text-[15px] text-foreground">
+        <SheetTitle className="text-2xl">{title}</SheetTitle>
+        <SheetDescription className="text-base text-foreground">
           {description}
         </SheetDescription>
         {children}
         <SheetClose asChild>
-          <Button className="mt-2 h-12 w-full rounded-full text-[15px] font-bold">
+          <Button className="mt-2 h-12 w-full rounded-full text-base font-bold">
             Got it
           </Button>
         </SheetClose>
@@ -211,8 +211,8 @@ function wordTiles(level: JlptLevel, progress: ProgressDoc): Tile[] {
   return [...own, ...onCards];
 }
 
-const sectionHeading = "text-2xl font-extrabold tracking-[-0.01em]";
-const subHeading = "flex items-center gap-1 text-base font-extrabold";
+const sectionHeading = "text-2xl font-bold tracking-[-0.01em]";
+const subHeading = "flex items-center gap-1 text-base font-bold";
 
 /** Each level shows its kanji or its words. */
 type Part = "kanji" | "words";
@@ -293,7 +293,7 @@ export default function Progress() {
 
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 pb-8 sm:px-6">
-      <h1 className="text-[32px] leading-tight font-extrabold tracking-[-0.02em]">
+      <h1 className="text-3xl leading-tight font-bold tracking-[-0.02em]">
         Progress
       </h1>
       {/* Stays in view while scrolling, so another area is always one tap away. */}
@@ -310,7 +310,7 @@ export default function Progress() {
           className="w-full flex-wrap sm:w-auto"
         >
           {menu.map((m) => (
-            <ToggleGroupItem key={m.value} value={m.value} className="px-2.5">
+            <ToggleGroupItem key={m.value} value={m.value} className="px-3">
               {m.label}
             </ToggleGroupItem>
           ))}
@@ -349,7 +349,7 @@ export default function Progress() {
                     <ItemTile
                       text="字"
                       level={s.sample}
-                      className="size-10 text-lg"
+                      className="size-10 text-xl"
                     />
                   </span>
                   <span>
@@ -428,7 +428,7 @@ export default function Progress() {
                 </div>
               </div>
               {skipped && part === "kanji" && (
-                <p className="-mt-2 text-sm text-muted-foreground">
+                <p className="-mt-2 text-base text-muted-foreground">
                   You started at {start}, so lessons treat these kanji as known.
                 </p>
               )}

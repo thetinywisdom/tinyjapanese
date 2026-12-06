@@ -56,7 +56,7 @@ function StreakStyles() {
   }
   return (
     <section aria-labelledby="streaks" className="flex flex-col gap-4">
-      <h2 id="streaks" className="text-lg font-extrabold">
+      <h2 id="streaks" className="text-xl font-bold">
         In a row
       </h2>
       <div className="flex flex-wrap gap-2">
@@ -75,7 +75,7 @@ function StreakStyles() {
       </div>
       <div className="flex flex-col items-center gap-3">
         <div className="relative w-full">
-          <div className="flex h-13 w-full items-center rounded-2xl border-2 border-correct bg-card px-4 font-jp text-[22px]">ひとつ</div>
+          <div className="flex h-13 w-full items-center rounded-2xl border-2 border-mastered-edge bg-card px-4 font-jp text-2xl">ひとつ</div>
           <CheckBadge key={play} className="absolute end-4 top-1/2 size-6 -translate-y-1/2" />
         </div>
         <div data-streak-stage className="flex min-h-14 w-full items-center justify-center py-4">
@@ -117,15 +117,15 @@ export default function Celebrations() {
   const now = seasonOf(new Date())
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-col gap-4 px-4 pb-8">
-      <h1 className="text-[22px] font-extrabold">Celebrations</h1>
+      <h1 className="text-2xl font-bold">Celebrations</h1>
       <StreakStyles />
-      <h2 className="mt-6 text-lg font-extrabold">End of a lesson</h2>
-      <p className="-mt-2 text-sm text-muted-foreground">
+      <h2 className="mt-6 text-xl font-bold">End of a lesson</h2>
+      <p className="-mt-2 text-base text-muted-foreground">
         Lessons take turns between the default and what falls this season. It's {SEASON_NAMES[now].toLowerCase()} now, so that's{' '}
         {SEASONAL[now].map((k) => NAMES[k].toLowerCase()).join(' and ')}.
       </p>
       <div className="flex flex-col gap-2">
-        <h3 className="text-[13px] font-bold text-muted-foreground">Default</h3>
+        <h3 className="text-xs font-bold text-muted-foreground">Default</h3>
         <div className="flex flex-wrap gap-2">
           <Chip on={kind === DEFAULT_CELEBRATION} onClick={() => show(DEFAULT_CELEBRATION)}>
             {NAMES[DEFAULT_CELEBRATION]}
@@ -134,7 +134,7 @@ export default function Celebrations() {
       </div>
       {(Object.keys(SEASONAL) as Season[]).map((season) => (
         <div key={season} className="flex flex-col gap-2">
-          <h3 className="text-[13px] font-bold text-muted-foreground">
+          <h3 className="text-xs font-bold text-muted-foreground">
             {SEASON_NAMES[season]}
             {season === now && ' (now)'}
           </h3>
@@ -149,13 +149,13 @@ export default function Celebrations() {
       ))}
       <Card key={`${kind}-${play}`} className="relative mt-4 items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
         {play > 0 && <Celebration kind={kind} seed={play} ginkgo={ginkgo} />}
-        <h2 className="text-[22px] font-extrabold text-balance">You learned 3 kanji and 2 words</h2>
+        <h2 className="text-2xl font-bold text-balance">You learned 3 kanji and 2 words</h2>
         <ul lang="ja" className="my-1 flex flex-wrap justify-center gap-1.5 font-jp">
           {['不安', '思い出', '王', '耳', '石'].map((t, i) => (
             <li
               key={t}
               className={cn(
-                'flex min-w-11 animate-pop items-center justify-center rounded-xl bg-secondary py-1.5 text-[30px] leading-tight whitespace-nowrap',
+                'flex min-w-11 animate-pop items-center justify-center rounded-xl bg-secondary py-1.5 text-3xl leading-tight whitespace-nowrap',
                 t.length > 1 ? 'flex-[1_0_auto] px-3' : 'max-w-20 flex-1 px-2',
               )}
               style={{ animationDelay: `${i * 50}ms` }}
@@ -164,7 +164,7 @@ export default function Celebrations() {
             </li>
           ))}
         </ul>
-        <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
+        <p className="text-xs text-muted-foreground">They'll come back for review when they're due.</p>
       </Card>
       <div className="flex gap-2">
         <Button variant="secondary" className="h-11 flex-1 rounded-full font-bold" onClick={() => show(kind)}>
@@ -176,10 +176,10 @@ export default function Celebrations() {
         </Button>
       </div>
       <section aria-labelledby="ginkgo" className="mt-6 flex flex-col gap-3">
-        <h2 id="ginkgo" className="text-lg font-extrabold">
+        <h2 id="ginkgo" className="text-xl font-bold">
           Ginkgo leaves
         </h2>
-        <p className="-mt-2 text-sm text-muted-foreground">
+        <p className="-mt-2 text-base text-muted-foreground">
           Lessons mix {GINKGO_MIX.map((i) => i + 1).join(', ')}, so the leaves look naturally different. Tap one to watch it fall on its
           own.
         </p>
@@ -198,7 +198,7 @@ export default function Celebrations() {
                   )}
                 >
                   <GinkgoDrawing index={i} className="size-12" />
-                  <span className="text-[11px] leading-tight font-bold">
+                  <span className="text-xs leading-tight font-bold">
                     {i + 1}. {g.name}
                   </span>
                 </button>

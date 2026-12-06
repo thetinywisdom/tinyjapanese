@@ -18,7 +18,7 @@ import type { StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-12 w-full rounded-full text-base font-bold'
 
 /**
  * Home's cards come in one after another only the first time Home shows after the app opens.
@@ -36,7 +36,7 @@ function HomeCard({ title, order, children }: { title: string; order?: number; c
       className={cn('gap-3 rounded-3xl px-5 py-5', order !== undefined && 'animate-rise')}
       style={order !== undefined ? { animationDelay: `${entranceDelay(order)}ms` } : undefined}
     >
-      <CardTitle id={id} role="heading" aria-level={2} className="text-lg font-extrabold">
+      <CardTitle id={id} role="heading" aria-level={2} className="text-xl font-bold">
         {title}
       </CardTitle>
       {children}
@@ -57,8 +57,8 @@ function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
           style={{ animationDelay: `${entranceDelay(1)}ms` }}
           onClick={() => onPick('kana')}
         >
-          <span className="text-[15px] font-bold">From the very beginning</span>
-          <span className="text-sm font-normal text-muted-foreground">Learn hiragana and katakana first</span>
+          <span className="text-base font-bold">From the very beginning</span>
+          <span className="text-base font-normal text-muted-foreground">Learn hiragana and katakana first</span>
         </Button>
         <Button
           variant="outline"
@@ -66,8 +66,8 @@ function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
           style={{ animationDelay: `${entranceDelay(2)}ms` }}
           onClick={() => onPick('N5')}
         >
-          <span className="text-[15px] font-bold">I can read kana</span>
-          <span className="text-sm font-normal text-muted-foreground">Start with the first kanji</span>
+          <span className="text-base font-bold">I can read kana</span>
+          <span className="text-base font-normal text-muted-foreground">Start with the first kanji</span>
         </Button>
       </div>
       <Button asChild variant="secondary" className={cn(bigButton, 'animate-rise')} style={{ animationDelay: `${entranceDelay(3)}ms` }}>
@@ -80,7 +80,7 @@ function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
 /** For a learner who may know some already: a short test marks what they know as mastered. */
 function TestLink({ to }: { to: string }) {
   return (
-    <Button asChild variant="ghost" className="h-10 rounded-full text-[13px] font-bold text-muted-foreground">
+    <Button asChild variant="ghost" className="h-10 rounded-full text-xs font-bold text-muted-foreground">
       <Link to={to}>Know some already? Take a short test</Link>
     </Button>
   )
@@ -224,9 +224,9 @@ function HomePage() {
         </div>
       )}
       {start !== 'kana' && kanaLearned < kanaTotal && (
-        <p className="mt-4 text-center text-[13px] text-muted-foreground">
+        <p className="mt-4 text-center text-xs text-muted-foreground">
           Can't read kana yet?{' '}
-          <Button variant="link" className="h-auto p-0 text-[13px] font-bold text-foreground underline" onClick={() => setStart('kana')}>
+          <Button variant="link" className="h-auto p-0 text-xs font-bold text-foreground underline" onClick={() => setStart('kana')}>
             Learn kana first
           </Button>
         </p>

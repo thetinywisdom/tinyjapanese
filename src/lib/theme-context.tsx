@@ -1,22 +1,28 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
-import { applyTheme, prefersDark, resolveTheme, type ThemeChoice } from './theme'
+import { applyTheme, prefersDark, resolveTheme, type ColorTheme, type ThemeChoice } from './theme'
 
 interface ThemeState {
   choice: ThemeChoice
   resolved: 'dark' | 'light'
   setChoice: (choice: ThemeChoice) => void
+  color: ColorTheme
+  setColor: (color: ColorTheme) => void
 }
 
 const ThemeContext = createContext<ThemeState | null>(null)
 
-/** Applies the chosen theme and follows the device when the choice is "system". */
+/** Applies the chosen appearance (following the device when it is "system") and colour theme. */
 export function ThemeProvider({
   choice,
   onChoiceChange,
+  color = 'ai',
+  onColorChange = () => {},
   children,
 }: {
   choice: ThemeChoice
   onChoiceChange: (choice: ThemeChoice) => void
+  color?: ColorTheme
+  onColorChange?: (color: ColorTheme) => void
   children: ReactNode
 }) {
   const [deviceDark, setDeviceDark] = useState(prefersDark)
@@ -29,10 +35,10 @@ export function ThemeProvider({
     return () => query.removeEventListener('change', onChange)
   }, [])
 
-  useEffect(() => applyTheme(choice), [choice, deviceDark])
+  useEffect(() => applyTheme(choice, color), [choice, color, deviceDark])
 
   return (
-    <ThemeContext.Provider value={{ choice, resolved: resolveTheme(choice, deviceDark), setChoice: onChoiceChange }}>
+    <ThemeContext.Provider value={{ choice, resolved: resolveTheme(choice, deviceDark), setChoice: onChoiceChange, color, setColor: onColorChange }}>
       {children}
     </ThemeContext.Provider>
   )

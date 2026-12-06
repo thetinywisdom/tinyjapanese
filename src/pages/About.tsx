@@ -37,9 +37,9 @@ const CREDITS = [
     licence: 'ofl',
   },
   {
-    name: 'Nunito',
-    href: 'https://fonts.google.com/specimen/Nunito',
-    by: 'Vernon Adams and others',
+    name: 'Allo',
+    href: 'https://allo.joshpuckett.me/',
+    by: 'Josh Puckett',
     use: 'Latin typeface',
     licence: 'ofl',
   },
@@ -57,23 +57,23 @@ const link = 'font-semibold underline underline-offset-4'
 export default function About() {
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 pb-8 sm:px-6">
-      <h1 className="text-[32px] leading-tight font-extrabold tracking-[-0.02em]">About</h1>
+      <h1 className="text-3xl leading-tight font-bold tracking-[-0.02em]">About</h1>
       <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
         Tiny Japanese is a free app for learning Japanese, from zero to N1, at your own pace. There is no account: your progress stays on
         this device.
       </p>
       <section aria-labelledby="credits" className="grid gap-3">
-        <h2 id="credits" className="text-xl font-extrabold">
+        <h2 id="credits" className="text-xl font-bold">
           Credits
         </h2>
-        <p className="max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
           Tiny Japanese is built on freely licensed Japanese language data. Thank you to everyone who made and maintains it.
         </p>
         <ul className="grid gap-3">
           {CREDITS.map((c) => {
             const l = LICENCES[c.licence]
             return (
-              <li key={c.name} className="rounded-2xl bg-card px-4 py-3 text-sm ring-1 ring-foreground/10">
+              <li key={c.name} className="rounded-2xl bg-card px-4 py-3 text-base ring-1 ring-foreground/10">
                 <a href={c.href} className={link}>
                   {c.name}
                 </a>{' '}
@@ -88,7 +88,7 @@ export default function About() {
             )
           })}
         </ul>
-        <p className="max-w-[60ch] text-sm leading-relaxed text-muted-foreground">
+        <p className="max-w-[60ch] text-base leading-relaxed text-muted-foreground">
           The lessons made from these sources are shared under the same licence, CC BY-SA 4.0.
         </p>
       </section>

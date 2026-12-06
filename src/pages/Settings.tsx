@@ -105,7 +105,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
 
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 py-10 sm:px-6">
-      <h1 className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.02em]">Settings</h1>
+      <h1 className="text-4xl leading-[1.05] font-bold tracking-[-0.02em]">Settings</h1>
       <ProgressNotice />
 
       <Card>
@@ -120,7 +120,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             className="grid grid-cols-3 gap-2"
           >
             {THEMES.map((t) => (
-              <Label key={t.value} htmlFor={`theme-${t.value}`} className={cn(option, 'flex-col items-center gap-2 py-3.5 text-center')}>
+              <Label key={t.value} htmlFor={`theme-${t.value}`} className={cn(option, 'flex-col items-center gap-2 py-4 text-center')}>
                 <t.icon
                   className="size-5 text-muted-foreground transition-colors group-has-data-checked/option:text-primary"
                   aria-hidden="true"
@@ -150,20 +150,20 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
                 <RadioGroupItem id={`start-${s.value}`} value={s.value} className="mt-0.5" />
                 <span className="flex flex-col items-start gap-0.5">
                   {s.label}
-                  <span className="text-sm font-normal text-muted-foreground">{s.hint}</span>
+                  <span className="text-base font-normal text-muted-foreground">{s.hint}</span>
                 </span>
               </Label>
             ))}
           </RadioGroup>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-base text-muted-foreground">
             Not sure?{' '}
             <Link to="/placement" className="font-bold text-foreground underline underline-offset-4">
               Take the short test
             </Link>
           </p>
           <div className="grid gap-1 border-t pt-4">
-            <p className="text-sm font-bold">Verb forms and grammar have their own level</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base font-bold">Verb forms and grammar have their own level</p>
+            <p className="text-base text-muted-foreground">
               A short test for each marks what you already know as mastered. It comes back in Review now and then.
             </p>
             <div className="mt-1 flex flex-wrap gap-2">
@@ -202,11 +202,11 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
               </Button>
             )}
           </div>
-          <p role="status" className="text-sm font-semibold text-correct">
+          <p role="status" className="text-base font-semibold text-foreground">
             {done}
           </p>
           {error && (
-            <p role="alert" className="text-sm font-semibold text-incorrect">
+            <p role="alert" className="text-base font-semibold text-incorrect">
               {error}
             </p>
           )}

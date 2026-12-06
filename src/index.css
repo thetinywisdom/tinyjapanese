@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-sans: 'Nunito Variable', 'Zen Maru Gothic', system-ui, sans-serif;
+    --font-sans: 'Allo', 'Zen Maru Gothic', system-ui, sans-serif;
     --font-heading: var(--font-sans);
     --font-jp: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
     --color-ring: var(--ring);
@@ -29,6 +29,20 @@
     --color-background: var(--background);
     --color-correct: var(--correct);
     --color-incorrect: var(--incorrect);
+    --color-mastered: var(--mastered);
+    --color-on-mastered: var(--on-mastered);
+    --color-mastered-edge: var(--mastered-edge);
+    --color-learning: var(--learning);
+    --color-learning-fill: var(--learning-fill);
+    --color-stack: var(--stack);
+    --color-glass: var(--glass);
+    --color-scrim: var(--scrim);
+    --shadow-float: var(--float-shadow);
+    /* Every size and line height is a multiple of 4 (design system): 12/16, 16/24, 20/28, 24/32, 32/40, 40/44. */
+    --text-3xl: 2rem;
+    --text-3xl--line-height: 2.5rem;
+    --text-4xl: 2.5rem;
+    --text-4xl--line-height: 2.75rem;
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -38,54 +52,208 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Teal, one colour: teal marks every action, and a well-known kanji is a full teal tile.
-   The neutrals lean slightly teal. shadcn's accent is the soft hover colour. */
+/* Colour comes from the theme the learner picks on Settings: Ai (indigo, the default), Midori (green) or Kin (gold),
+   each light and dark (the design system's tokens.json). The theme colour means progress and nothing else:
+   Mastered tiles, the right-answer check, progress bars, the brand dot. Actions, selections and focus are
+   neutral ink (--primary, --ring) in every theme. */
+
+/* Ai 藍, light (the default) */
 :root {
-    --background: #f4f7f6;
-    --foreground: #142220;
-    --card: #ffffff;
-    --card-foreground: #142220;
-    --popover: #ffffff;
-    --popover-foreground: #142220;
-    --primary: #11766b;
-    --primary-foreground: #ffffff;
-    --secondary: #e2eae8;
-    --secondary-foreground: #142220;
-    --muted: #e2eae8;
-    --muted-foreground: #56645f;
-    --accent: #e2eae8;
-    --accent-foreground: #142220;
+    --background: #f0f7ff;
+    --foreground: #131c32;
+    --card: #fcfeff;
+    --card-foreground: #131c32;
+    --popover: #fcfeff;
+    --popover-foreground: #131c32;
+    --primary: #131c32;
+    --primary-foreground: #f0f7ff;
+    --secondary: #dfe8fc;
+    --secondary-foreground: #131c32;
+    --muted: #dfe8fc;
+    --muted-foreground: #54607a;
+    --accent: #dfe8fc;
+    --accent-foreground: #131c32;
     --destructive: #b42318;
-    --border: #d3dedb;
-    /* Text-field edges: 3:1 on the page and on cards. */
-    --input: #7c8d88;
-    --ring: #11766b;
-    --correct: #0f6b61;
+    --border: #d0d9ed;
+    --input: #868e9d;
+    --ring: #131c32;
+    --correct: #415cb2;
     --incorrect: #b42318;
+    --mastered: #415cb2;
+    --on-mastered: #f0f7ff;
+    --mastered-edge: #415cb2;
+    --learning: #7084b9;
+    --learning-fill: #c6d4f6;
+    --stack: #d8e2f5;
+    --glass: rgba(252,254,255,0.88);
+    --scrim: rgba(19,28,50,0.32);
+    --float-shadow: 0 8px 24px rgba(19,28,50,0.14);
     --radius: 0.75rem;
 }
 
-.dark {
-    --background: #121816;
-    --foreground: #e6efec;
-    --card: #1a2220;
-    --card-foreground: #e6efec;
-    --popover: #1a2220;
-    --popover-foreground: #e6efec;
-    --primary: #4fc1ad;
-    --primary-foreground: #121816;
-    --secondary: #24302d;
-    --secondary-foreground: #e6efec;
-    --muted: #24302d;
-    --muted-foreground: #9fb0ab;
-    --accent: #24302d;
-    --accent-foreground: #e6efec;
+/* Midori 緑, light */
+:root[data-theme='midori'] {
+    --background: #f1f9f7;
+    --foreground: #151f1d;
+    --card: #fcfffe;
+    --card-foreground: #151f1d;
+    --popover: #fcfffe;
+    --popover-foreground: #151f1d;
+    --primary: #151f1d;
+    --primary-foreground: #f1f9f7;
+    --secondary: #e1eae8;
+    --secondary-foreground: #151f1d;
+    --muted: #e1eae8;
+    --muted-foreground: #576461;
+    --accent: #e1eae8;
+    --accent-foreground: #151f1d;
+    --destructive: #b42318;
+    --border: #d2dbd9;
+    --input: #87908e;
+    --ring: #151f1d;
+    --correct: #00786a;
+    --incorrect: #b42318;
+    --mastered: #00786a;
+    --on-mastered: #f1f9f7;
+    --mastered-edge: #00786a;
+    --learning: #5c9289;
+    --learning-fill: #bcdcd6;
+    --stack: #dae4e1;
+    --glass: rgba(252,255,254,0.88);
+    --scrim: rgba(21,31,29,0.32);
+    --float-shadow: 0 8px 24px rgba(21,31,29,0.14);
+}
+
+/* Kin 金, light */
+:root[data-theme='kin'] {
+    --background: #faf6ef;
+    --foreground: #221c12;
+    --card: #fffefc;
+    --card-foreground: #221c12;
+    --popover: #fffefc;
+    --popover-foreground: #221c12;
+    --primary: #221c12;
+    --primary-foreground: #faf6ef;
+    --secondary: #ece7de;
+    --secondary-foreground: #221c12;
+    --muted: #ece7de;
+    --muted-foreground: #665f54;
+    --accent: #ece7de;
+    --accent-foreground: #221c12;
+    --destructive: #b42318;
+    --border: #ded8d0;
+    --input: #928d85;
+    --ring: #221c12;
+    --correct: #edb333;
+    --incorrect: #b42318;
+    --mastered: #edb333;
+    --on-mastered: #221c12;
+    --mastered-edge: #ba8416;
+    --learning: #a67f32;
+    --learning-fill: #e6d2ae;
+    --stack: #e6e0d8;
+    --glass: rgba(255,254,252,0.88);
+    --scrim: rgba(34,28,18,0.32);
+    --float-shadow: 0 8px 24px rgba(34,28,18,0.14);
+}
+
+/* Ai, dark */
+:root.dark {
+    --background: #0a0f1b;
+    --foreground: #e4ebfb;
+    --card: #121825;
+    --card-foreground: #e4ebfb;
+    --popover: #121825;
+    --popover-foreground: #e4ebfb;
+    --primary: #e4ebfb;
+    --primary-foreground: #0a0f1b;
+    --secondary: #1d2433;
+    --secondary-foreground: #e4ebfb;
+    --muted: #1d2433;
+    --muted-foreground: #a0abc2;
+    --accent: #1d2433;
+    --accent-foreground: #e4ebfb;
     --destructive: #f59e98;
-    --border: #2f3d39;
-    --input: #63776f;
-    --ring: #4fc1ad;
-    --correct: #4fc1ad;
+    --border: #293040;
+    --input: #616775;
+    --ring: #e4ebfb;
+    --correct: #85a6ff;
     --incorrect: #f59e98;
+    --mastered: #85a6ff;
+    --on-mastered: #0a0f1b;
+    --mastered-edge: #85a6ff;
+    --learning: #6173a2;
+    --learning-fill: #313e61;
+    --stack: #212938;
+    --glass: rgba(18,24,37,0.86);
+    --scrim: rgba(0,0,0,0.55);
+    --float-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* Midori, dark */
+:root.dark[data-theme='midori'] {
+    --background: #0b1110;
+    --foreground: #e6edeb;
+    --card: #141a18;
+    --card-foreground: #e6edeb;
+    --popover: #141a18;
+    --popover-foreground: #e6edeb;
+    --primary: #e6edeb;
+    --primary-foreground: #0b1110;
+    --secondary: #1e2624;
+    --secondary-foreground: #e6edeb;
+    --muted: #1e2624;
+    --muted-foreground: #a3aeab;
+    --accent: #1e2624;
+    --accent-foreground: #e6edeb;
+    --destructive: #f59e98;
+    --border: #2a3230;
+    --input: #636968;
+    --ring: #e6edeb;
+    --correct: #57bfaf;
+    --incorrect: #f59e98;
+    --mastered: #57bfaf;
+    --on-mastered: #0b1110;
+    --mastered-edge: #57bfaf;
+    --learning: #4e7f77;
+    --learning-fill: #224841;
+    --stack: #232b29;
+    --glass: rgba(20,26,24,0.86);
+    --scrim: rgba(0,0,0,0.55);
+    --float-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* Kin, dark */
+:root.dark[data-theme='kin'] {
+    --background: #120f0a;
+    --foreground: #efebe4;
+    --card: #1b1812;
+    --card-foreground: #efebe4;
+    --popover: #1b1812;
+    --popover-foreground: #efebe4;
+    --primary: #efebe4;
+    --primary-foreground: #120f0a;
+    --secondary: #28231c;
+    --secondary-foreground: #efebe4;
+    --muted: #28231c;
+    --muted-foreground: #b0aaa0;
+    --accent: #28231c;
+    --accent-foreground: #efebe4;
+    --destructive: #f59e98;
+    --border: #343028;
+    --input: #6a6761;
+    --ring: #efebe4;
+    --correct: #d9a00f;
+    --incorrect: #f59e98;
+    --mastered: #d9a00f;
+    --on-mastered: #120f0a;
+    --mastered-edge: #d9a00f;
+    --learning: #8d7038;
+    --learning-fill: #513c0e;
+    --stack: #2d2821;
+    --glass: rgba(27,24,18,0.86);
+    --scrim: rgba(0,0,0,0.55);
+    --float-shadow: 0 8px 24px rgba(0,0,0,0.45);
 }
 
 @layer base {
@@ -107,11 +275,11 @@
     :lang(ja) {
         font-family: var(--font-jp);
     }
-    /* Furigana: half the size of its kanji, but never too small to read. */
+    /* Furigana: always 12px, so Japanese that carries it is set at 20px or more. */
     rt {
-        font-size: max(0.5em, 10px);
+        font-size: 0.75rem;
         font-weight: 500;
-        line-height: 1.1;
+        line-height: 1;
     }
     button:not(:disabled),
     [role="button"]:not(:disabled) {

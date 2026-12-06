@@ -21,11 +21,11 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-4 sm:px-6">
         <Link
           to="/"
-          className="group/logo -ml-2 flex items-center gap-2 rounded-full px-2 py-1.5 font-extrabold tracking-[-0.2px] transition-[scale] duration-150 ease-out active:scale-[0.97]"
+          className="group/logo -ml-2 flex items-center gap-2 rounded-full px-2 py-1.5 font-bold tracking-[-0.2px] transition-[scale] duration-150 ease-out active:scale-[0.97]"
         >
           <span
             aria-hidden="true"
-            className="size-2.5 rounded-full bg-primary transition-[scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/logo:scale-125"
+            className="size-2.5 rounded-full bg-mastered transition-[scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/logo:scale-125"
           />
           Tiny Japanese
         </Link>
@@ -37,7 +37,7 @@ export function SiteHeader() {
                   to={item.to}
                   className={({ isActive }) =>
                     cn(
-                      'block rounded-full px-3 py-2 text-sm font-semibold transition-[color,background-color,scale] duration-150 ease-out active:scale-[0.96]',
+                      'block rounded-full px-3 py-2 text-base font-semibold transition-[color,background-color,scale] duration-150 ease-out active:scale-[0.96]',
                       isActive ? 'bg-secondary text-foreground' : 'text-muted-foreground hover:bg-secondary/60 hover:text-foreground',
                     )
                   }

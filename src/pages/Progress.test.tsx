@@ -51,7 +51,7 @@ test("learned out of total, and every kanji with its state", () => {
   expect(fill("一, learning")).toHaveStyle({ height: "20%" });
   expect(fill("二, learning")).toHaveStyle({ height: "60%" });
   expect(within(grid).getByRole("img", { name: "日, mastered" })).toHaveClass(
-    "bg-correct",
+    "bg-mastered",
   );
   const legend = screen.getByRole("list", { name: "What the tiles mean" });
   for (const s of ["Not started", "Learning", "Mastered"])
@@ -191,7 +191,7 @@ test("patterns passed in a placement test show as mastered", async () => {
   const tile = within(n5)
     .getAllByRole("img")
     .find((t) => t.getAttribute("aria-label")?.endsWith("mastered"))!;
-  expect(tile).toHaveClass("bg-correct");
+  expect(tile).toHaveClass("bg-mastered");
   expect(
     screen.queryByRole("list", { name: "N5 kanji" }),
   ).not.toBeInTheDocument();

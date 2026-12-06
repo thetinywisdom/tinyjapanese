@@ -12,7 +12,7 @@ const t0 = Date.UTC(2026, 11, 5)
 const k = (c: string) => kana.find((x) => x.char === c)!
 const starting = (startLevel: StartLevel | null, learned: string[] = []): Progress => ({
   ...emptyProgress(),
-  settings: { theme: 'system', startLevel },
+  settings: { ...emptyProgress().settings, theme: 'system', startLevel },
   items: Object.fromEntries(learned.map((id) => [id, learnItem(id, t0)])),
 })
 const text = (p: Progress) =>

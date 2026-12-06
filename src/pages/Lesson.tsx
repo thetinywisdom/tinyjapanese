@@ -28,7 +28,7 @@ type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'prac
 
 // On phones the action sits at the bottom of the screen; on wider screens it follows the card.
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-12 w-full rounded-full text-base font-bold'
 /** A card as a screen reader hears it: the kanji or word, then its meaning. */
 const cardName = (it: LessonItem) =>
   it.kind === 'kanji'
@@ -97,7 +97,7 @@ function LessonPage({ seed }: { seed?: number }) {
             ) : null
           }}
         />
-        <div className="mt-auto flex gap-2.5 pt-2">
+        <div className="mt-auto flex gap-3 pt-2">
           <Button
             variant="secondary"
             aria-label="Previous card"
@@ -124,7 +124,7 @@ function LessonPage({ seed }: { seed?: number }) {
       <main className={wide}>
         <SessionHeader title="Learn" value={100} label="Lesson progress" />
         <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
-          <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
+          <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
             Time to practise
           </h1>
           <ItemRow
@@ -134,13 +134,13 @@ function LessonPage({ seed }: { seed?: number }) {
             className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent [&>li]:px-1"
           />
           {/* After the tiles, so the screen builds top to bottom. */}
-          <p className="max-w-[34ch] animate-rise text-sm text-muted-foreground [animation-delay:300ms]">
+          <p className="max-w-[34ch] animate-rise text-base text-muted-foreground [animation-delay:300ms]">
             {items[0].kind === 'kana' ? 'Type each sound and pick each kana.' : 'Type each reading and pick each meaning.'} If you miss one,
             it comes back later in this practice.
           </p>
         </Card>
         {/* Back goes to the last card, for one more look before practising. */}
-        <div className="mt-auto flex gap-2.5 pt-2">
+        <div className="mt-auto flex gap-3 pt-2">
           <Button
             variant="secondary"
             aria-label="Back to the cards"
@@ -195,11 +195,11 @@ function LessonPage({ seed }: { seed?: number }) {
       {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
       <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
         <Celebration kind={celebrationFor(base + round)} seed={base + round} />
-        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
+        <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold text-balance outline-none">
           You learned {describeItems(items)}
         </h1>
         <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent [&>li]:px-1" />
-        <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
+        <p className="text-xs text-muted-foreground">They'll come back for review when they're due.</p>
         {written.length > 0 && (
           <Button asChild variant="outline" size="sm" className="mt-2 rounded-full">
             <Link to={`/write?c=${encodeURIComponent(written.join(''))}`}>

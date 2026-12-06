@@ -18,8 +18,8 @@ const kanjiByChar = (c: string) => course.kanji.find((k) => k.char === c)
 
 function KanjiLine({ kanji }: { kanji: CourseKanji }) {
   return (
-    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-2 text-sm">
-      <span lang="ja" className="font-jp text-[22px]">
+    <div className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-x-2 text-base">
+      <span lang="ja" className="font-jp text-2xl">
         {kanji.char}
       </span>
       <span>
@@ -48,8 +48,8 @@ function VerbHow({ q, typed, close }: { q: VerbFormQuestion; typed?: string; clo
         .
       </p>
       <div className="text-center">
-        <Ruby text={q.answer.furigana} className="block text-[34px] leading-[1.9]" />
-        <p className="text-sm text-muted-foreground">
+        <Ruby text={q.answer.furigana} className="block text-3xl leading-[1.9]" />
+        <p className="text-base text-muted-foreground">
           The {q.formName} of{' '}
           <span lang="ja" className="font-jp text-foreground">
             {q.verb.word}
@@ -58,7 +58,7 @@ function VerbHow({ q, typed, close }: { q: VerbFormQuestion; typed?: string; clo
         </p>
       </div>
       <Separator />
-      <p className="text-[15px]">{explain(q.verb, q.form)}</p>
+      <p className="text-base">{explain(q.verb, q.form)}</p>
     </>
   )
 }
@@ -81,24 +81,24 @@ function GrammarHow({ pattern: p, picked, blank }: { pattern: GrammarPattern; pi
         .
       </p>
       <div className="text-center">
-        <p lang="ja" className="font-jp text-[22px] leading-[2]">
+        <p lang="ja" className="font-jp text-2xl leading-[2]">
           <Pieces text={before} />
           <span className="font-bold text-primary">
             <Pieces text={form} />
           </span>
           <Pieces text={after} />
         </p>
-        <p className="text-sm text-muted-foreground">{e.en}</p>
+        <p className="text-base text-muted-foreground">{e.en}</p>
       </div>
       <Separator />
-      <div className="grid gap-1 text-[15px]">
+      <div className="grid gap-1 text-base">
         <p>
           <span lang="ja" className="font-jp font-bold">
             {p.pattern}
           </span>{' '}
           · {p.meaning}
         </p>
-        <p lang="ja" className="font-jp text-sm text-muted-foreground">
+        <p lang="ja" className="font-jp text-base text-muted-foreground">
           {p.attach}
         </p>
       </div>
@@ -141,14 +141,14 @@ function KanaHow({
         <p lang="ja" className="font-jp text-[72px] leading-[1.4]">
           {right}
         </p>
-        <p className="text-sm">
+        <p className="text-base">
           <span lang="ja" className="font-jp">
             {right}
           </span>{' '}
           sounds like {q.romaji}
         </p>
         {k?.example && (
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-base text-muted-foreground">
             <span lang="ja" className="font-jp text-foreground">
               {k.example.kana}
             </span>{' '}
@@ -159,8 +159,8 @@ function KanaHow({
       {wrong && (
         <>
           <Separator />
-          <p className="text-sm">
-            <span lang="ja" className="font-jp text-[22px]">
+          <p className="text-base">
+            <span lang="ja" className="font-jp text-2xl">
               {wrong.char}
             </span>{' '}
             is {wrong.romaji}
@@ -194,7 +194,7 @@ export function HowItWorks({
     return (
       <div className="flex flex-1 animate-rise flex-col gap-3">
         <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-          <h2 className="text-base font-extrabold">Here's how it works</h2>
+          <h2 className="text-base font-bold">Here's how it works</h2>
           {grammar ? (
             <GrammarHow pattern={grammar} picked={picked} blank={q.type === 'grammar-blank'} />
           ) : q.type === 'verb-form' ? (
@@ -203,14 +203,14 @@ export function HowItWorks({
             <KanaHow q={q} typed={typed} picked={picked} close={close} />
           ) : null}
         </Card>
-        <p className="text-center text-[13px] text-muted-foreground">This one comes back later in this practice.</p>
+        <p className="text-center text-xs text-muted-foreground">This one comes back later in this practice.</p>
         <div className="mt-auto pt-2">
           <Button
             ref={button}
             type="button"
             aria-describedby={id}
             onClick={onContinue}
-            className="h-12 w-full rounded-full text-[15px] font-bold"
+            className="h-12 w-full rounded-full text-base font-bold"
           >
             Continue
           </Button>
@@ -227,7 +227,7 @@ export function HowItWorks({
   return (
     <div className="flex flex-1 animate-rise flex-col gap-3">
       <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-        <h2 className="text-base font-extrabold">Here's how it works</h2>
+        <h2 className="text-base font-bold">Here's how it works</h2>
         <p className="text-xl">
           {close && 'Close! '}
           {q.type === 'meaning' ? 'You picked ' : 'You typed '}
@@ -242,8 +242,8 @@ export function HowItWorks({
         </p>
         {q.type === 'reading' && (
           <div className="text-center">
-            <Highlighted word={q.word} highlight={q.highlight} furigana={q.furigana} revealed className="block text-[34px] leading-[1.9]" />
-            <p className="text-sm">
+            <Highlighted word={q.word} highlight={q.highlight} furigana={q.furigana} revealed className="block text-3xl leading-[1.9]" />
+            <p className="text-base">
               <span lang="ja" className="font-jp">
                 {q.wordReading}
               </span>
@@ -253,7 +253,7 @@ export function HowItWorks({
         )}
         {q.type !== 'reading' && (
           <div className="text-center">
-            <p lang="ja" className="font-jp text-[34px] leading-[1.9]">
+            <p lang="ja" className="font-jp text-3xl leading-[1.9]">
               {(word ?? meaningWord)?.furigana ? (
                 <Pieces text={(word ?? meaningWord)!.furigana!} />
               ) : q.type === 'meaning' ? (
@@ -262,7 +262,7 @@ export function HowItWorks({
                 q.word
               )}
             </p>
-            <p className="text-sm">
+            <p className="text-base">
               {(word ?? meaningWord) && (
                 <span lang="ja" className="font-jp">
                   {(word ?? meaningWord)!.reading}{' '}
@@ -282,14 +282,14 @@ export function HowItWorks({
           (word ?? meaningWord)?.kanji.map((c) => kanjiByChar(c)).map((k) => k && <KanjiLine key={k.char} kanji={k} />)
         )}
       </Card>
-      <p className="text-center text-[13px] text-muted-foreground">This one comes back later in this practice.</p>
+      <p className="text-center text-xs text-muted-foreground">This one comes back later in this practice.</p>
       <div className="mt-auto pt-2">
         <Button
           ref={button}
           type="button"
           aria-describedby={id}
           onClick={onContinue}
-          className="h-12 w-full rounded-full text-[15px] font-bold"
+          className="h-12 w-full rounded-full text-base font-bold"
         >
           Continue
         </Button>

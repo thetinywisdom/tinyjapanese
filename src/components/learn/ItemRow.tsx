@@ -28,7 +28,7 @@ export function ItemRow({
           className={cn(
             entrance === 'pop' && 'animate-pop',
             entrance === 'rise' && 'animate-rise',
-            'flex min-w-11 items-center justify-center rounded-xl bg-secondary py-1.5 text-[30px] leading-tight whitespace-nowrap',
+            'flex min-w-11 items-center justify-center rounded-xl bg-secondary py-1.5 text-3xl leading-tight whitespace-nowrap',
             i.kind === 'kanji' ? 'max-w-20 flex-1 px-2' : 'flex-[1_0_auto] px-3',
           )}
         >

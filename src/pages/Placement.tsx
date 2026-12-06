@@ -35,7 +35,7 @@ import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-12 w-full rounded-full text-base font-bold'
 
 /** What each area's test says about itself, and how it names its stages. */
 const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) => string; known: (s: Stage) => string }> = {
@@ -93,29 +93,29 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
   if (q.kind === 'verb')
     return (
       <>
-        <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+        <p id="placement-prompt" className="text-xs text-muted-foreground">
           Which is its {q.formName}?
         </p>
         <Ruby text={q.verb.furigana} className="my-1 text-[48px] leading-[1.6]" />
-        <p className="text-sm text-muted-foreground">{q.verb.meaning}</p>
+        <p className="text-base text-muted-foreground">{q.verb.meaning}</p>
       </>
     )
   if (q.kind === 'blank') {
     const text = (f: typeof q.before) => f.map(([t]) => t).join('')
     return (
       <>
-        <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+        <p id="placement-prompt" className="text-xs text-muted-foreground">
           What fills the gap?
         </p>
         <p className="sr-only">
           {text(q.before)}, gap, {text(q.after)}. {q.en}
         </p>
-        <p aria-hidden="true" lang="ja" className="my-1 font-jp text-[24px] leading-[2]">
+        <p aria-hidden="true" lang="ja" className="my-1 font-jp text-2xl leading-[2]">
           <Pieces text={q.before} />
           <span className="mx-1 inline-block min-w-16 border-b-2 border-muted-foreground px-1 leading-[1.25]">{' '}</span>
           <Pieces text={q.after} />
         </p>
-        <p aria-hidden="true" className="text-[13px] text-muted-foreground">
+        <p aria-hidden="true" className="text-xs text-muted-foreground">
           {q.en}
         </p>
       </>
@@ -123,7 +123,7 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
   }
   return (
     <>
-      <p id="placement-prompt" className="text-[13px] text-muted-foreground">
+      <p id="placement-prompt" className="text-xs text-muted-foreground">
         {stage === 'kana' ? 'What sound is this?' : 'What does it mean?'}
       </p>
       <p lang="ja" className="my-2 font-jp text-[80px] leading-none">
@@ -163,9 +163,9 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
     return (
       <main className={column}>
         <Card className="animate-rise gap-3 rounded-3xl px-5 py-5">
-          <h1 className="text-[22px] font-extrabold">{info.title}</h1>
-          <p className="text-[15px]">{info.intro}</p>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-2xl font-bold">{info.title}</h1>
+          <p className="text-base">{info.intro}</p>
+          <p className="text-base text-muted-foreground">
             Tap Not sure for anything you don't know, and Back to change an answer. Nothing here counts against you.
           </p>
         </Card>
@@ -206,7 +206,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
   return (
     <main className={column}>
       <h1 className="sr-only">{info.title}</h1>
-      <div className="flex items-center gap-2 text-[15px] font-extrabold">
+      <div className="flex items-center gap-2 text-base font-bold">
         <Button type="button" variant="ghost" size="sm" onClick={back} className="-ml-2 rounded-full font-bold">
           <ChevronLeft className="size-4" strokeWidth={2.5} aria-hidden="true" />
           Back
@@ -232,9 +232,9 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
               aria-pressed={chosen(c)}
               onClick={() => answer(c)}
               className={cn(
-                'h-auto min-h-12 w-full rounded-2xl bg-card px-4 py-2 text-[15px] font-semibold whitespace-normal',
+                'h-auto min-h-12 w-full rounded-2xl bg-card px-4 py-2 text-base font-semibold whitespace-normal',
                 q.kind === 'pick' && stage !== 'kana' ? 'justify-start text-left' : 'justify-center',
-                q.kind !== 'pick' && 'font-jp text-lg',
+                q.kind !== 'pick' && 'font-jp text-xl',
                 chosen(c) && 'border-primary bg-primary/10 hover:bg-primary/15',
               )}
             >
@@ -249,7 +249,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
         variant="ghost"
         aria-pressed={chosen(null)}
         onClick={() => answer(null)}
-        className={cn('h-12 rounded-full text-[15px] font-bold text-muted-foreground', chosen(null) && 'bg-muted text-foreground')}
+        className={cn('h-12 rounded-full text-base font-bold text-muted-foreground', chosen(null) && 'bg-muted text-foreground')}
       >
         Not sure
       </Button>
@@ -286,12 +286,12 @@ function Result({
     return (
       <main className={column}>
         <Card className="gap-3 rounded-3xl px-5 py-5 text-center">
-          <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
+          <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
             Start with {name}
           </h1>
-          <p className="animate-rise text-[15px] [animation-delay:60ms]">{summary(area, results)}</p>
+          <p className="animate-rise text-base [animation-delay:60ms]">{summary(area, results)}</p>
           {passedAll && (
-            <p className="text-sm text-muted-foreground">You know a lot already. Lessons skip anything you've learned as you go.</p>
+            <p className="text-base text-muted-foreground">You know a lot already. Lessons skip anything you've learned as you go.</p>
           )}
         </Card>
         <div className="mt-auto grid gap-2 pt-2">
@@ -324,10 +324,10 @@ function Result({
   return (
     <main className={column}>
       <Card className="items-center gap-3 rounded-3xl px-5 py-5 text-center">
-        <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
+        <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
           {title}
         </h1>
-        <p className="animate-rise text-[15px] [animation-delay:60ms]">{summary(area, results)}</p>
+        <p className="animate-rise text-base [animation-delay:60ms]">{summary(area, results)}</p>
         {placed.length > 0 ? (
           <>
             <ul aria-label="Counted as mastered" className="my-1 flex flex-wrap justify-center gap-1.5">
@@ -338,23 +338,23 @@ function Result({
                     level={5}
                     label={`${tileText(id)}, mastered`}
                     effect={{ kind: 'master', from: 0, delay: 250 + entranceDelay(n) * 2 }}
-                    className="h-11 px-3 text-lg"
+                    className="h-11 px-3 text-xl"
                   />
                 </li>
               ))}
               {placed.length > shown.length && (
-                <li className="flex h-11 items-center px-2 text-sm font-semibold text-muted-foreground">
+                <li className="flex h-11 items-center px-2 text-base font-semibold text-muted-foreground">
                   and {placed.length - shown.length} more
                 </li>
               )}
             </ul>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-base text-muted-foreground">
               These {placed.length} {placed.length === 1 ? one : `${one}s`} count as mastered. They come back in Review now and
               then, so you catch anything you only half know. Any you missed stay in your lessons.
             </p>
           </>
         ) : (
-          <p className="text-sm text-muted-foreground">Lessons start from the first {one}, and nothing is marked.</p>
+          <p className="text-base text-muted-foreground">Lessons start from the first {one}, and nothing is marked.</p>
         )}
       </Card>
       <div className="mt-auto grid gap-2 pt-2">

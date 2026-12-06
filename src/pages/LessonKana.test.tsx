@@ -8,7 +8,7 @@ import { seeded } from '@/learn/random'
 import { renderWithProgress, storedItems } from '@/test/progress'
 import Lesson from './Lesson'
 
-const fromKana = () => ({ ...emptyProgress(), settings: { theme: 'system' as const, startLevel: 'kana' as const } })
+const fromKana = () => ({ ...emptyProgress(), settings: { ...emptyProgress().settings, theme: 'system' as const, startLevel: 'kana' as const } })
 beforeEach(() => {
   localStorage.clear()
   localStorage.setItem(STORAGE_KEY, JSON.stringify(fromKana()))

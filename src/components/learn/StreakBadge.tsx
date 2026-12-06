@@ -21,7 +21,7 @@ export const STREAK_STYLE: StreakStyle = 'wave'
 const EASE = 'cubic-bezier(0.23, 1, 0.32, 1)'
 const SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)'
 const pill =
-  'relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-primary px-3.5 py-1.5 text-sm font-extrabold text-primary-foreground shadow-[0_6px_16px_-8px_var(--primary)]'
+  'relative inline-flex items-center gap-1.5 overflow-hidden rounded-full bg-mastered px-4 py-1.5 text-base font-bold text-on-mastered shadow-[0_6px_16px_-8px_var(--mastered)]'
 
 function Sparks({ count = 8, delay = 120 }: { count?: number; delay?: number }) {
   return Array.from({ length: count }, (_, i) => {
@@ -34,7 +34,7 @@ function Sparks({ count = 8, delay = 120 }: { count?: number; delay?: number }) 
         className="absolute top-1/2 left-1/2 -mt-1 -ml-1 size-2 rounded-full"
         style={
           {
-            background: i % 3 ? 'var(--primary)' : '#f2b84b',
+            background: i % 3 ? 'var(--mastered)' : '#f2b84b',
             '--sx': `${Math.cos(angle) * (far + 24)}px`,
             '--sy': `${Math.sin(angle) * far}px`,
             animation: `tj-spark 500ms ${EASE} ${delay + (i % 3) * 20}ms both`,
@@ -90,8 +90,8 @@ function body(kind: StreakStyle, streak: number): ReactNode {
     case 'flame':
       // A big flame lands first and settles; the words follow it.
       return (
-        <span className="inline-flex items-center gap-2 text-sm font-extrabold text-primary">
-          <span className="relative grid size-9 place-items-center rounded-full bg-primary/15">
+        <span className="inline-flex items-center gap-2 text-base font-bold text-primary">
+          <span className="relative grid size-9 place-items-center rounded-full bg-mastered/15">
             {flame({ animation: `tj-flame-grow 420ms ${SPRING} both` }, 'size-5')}
           </span>
           <span style={{ animation: `tj-slide-in 260ms ${EASE} 160ms both` }}>{words}</span>
@@ -143,12 +143,12 @@ function body(kind: StreakStyle, streak: number): ReactNode {
       const filled = ((streak - 1) % 5) + 1
       return (
         <span className="inline-flex flex-col items-center gap-1.5" style={springIn}>
-          <span className="text-sm font-extrabold text-primary">{words}</span>
+          <span className="text-base font-bold text-primary">{words}</span>
           <span className="flex gap-1.5">
             {Array.from({ length: 5 }, (_, i) => (
               <span
                 key={i}
-                className={cn('size-2.5 rounded-full', i < filled ? 'bg-primary' : 'bg-primary/20')}
+                className={cn('size-2.5 rounded-full', i < filled ? 'bg-mastered' : 'bg-mastered/20')}
                 style={i === filled - 1 ? { animation: `tj-check-pop 320ms ${SPRING} 140ms both` } : undefined}
               />
             ))}
@@ -164,7 +164,7 @@ function body(kind: StreakStyle, streak: number): ReactNode {
             <span
               key={n}
               data-fx
-              className="absolute inset-0 rounded-full border-2 border-primary"
+              className="absolute inset-0 rounded-full border-2 border-mastered-edge"
               style={{ animation: `tj-ring 600ms ${EASE} ${150 + n * 200}ms both` }}
             />
           ))}
@@ -178,7 +178,7 @@ function body(kind: StreakStyle, streak: number): ReactNode {
       // Slapped on like a sticker: a tilt and a squash, then it rests a little crooked.
       return (
         <span
-          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-primary bg-card px-3 py-1.5 text-sm font-extrabold text-primary shadow-[0_4px_0_0_var(--primary)]"
+          className="inline-flex items-center gap-1.5 rounded-xl border-2 border-mastered-edge bg-card px-3 py-1.5 text-base font-bold text-primary shadow-[0_4px_0_0_var(--mastered-edge)]"
           style={{ animation: `tj-sticker 380ms ${SPRING} both`, rotate: '-4deg' }}
         >
           {flame()}
@@ -189,14 +189,14 @@ function body(kind: StreakStyle, streak: number): ReactNode {
       // A game-style combo: the count lands big, with 連続 ("in a row") beside it.
       return (
         <span className="inline-flex items-baseline gap-2 text-primary">
-          <span className="text-[34px] leading-none font-black tabular-nums" style={{ animation: `tj-combo 380ms ${SPRING} both` }}>
+          <span className="text-3xl leading-none font-bold tabular-nums" style={{ animation: `tj-combo 380ms ${SPRING} both` }}>
             {streak}
           </span>
           <span className="flex flex-col items-start leading-tight" style={{ animation: `tj-slide-in 260ms ${EASE} 180ms both` }}>
-            <span lang="ja" className="font-jp text-sm font-bold">
+            <span lang="ja" className="font-jp text-base font-bold">
               連続！
             </span>
-            <span className="text-[13px] font-extrabold">{streakCheer(streak)}</span>
+            <span className="text-xs font-bold">{streakCheer(streak)}</span>
           </span>
         </span>
       )

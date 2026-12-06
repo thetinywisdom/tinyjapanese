@@ -18,7 +18,7 @@ function Change({ verb, form }: { verb: Verb; form: VerbForm }) {
   const keep = Math.max(0, rest.length - changed.length)
   return (
     <li className="flex items-baseline gap-3">
-      <span lang="ja" className="w-20 shrink-0 font-jp text-lg leading-[1.9]">
+      <span lang="ja" className="w-20 shrink-0 font-jp text-xl leading-[1.9]">
         <ruby>
           {verb.furigana[0][0]}
           <rt>{verb.furigana[0][1]}</rt>
@@ -55,9 +55,9 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
   if (kind === 'intro')
     return (
       <Card className="gap-3 rounded-3xl px-5 py-5">
-        <h2 className="text-xl font-extrabold">Three kinds of verbs</h2>
-        <p className="text-[15px]">A verb's dictionary form ends in an u sound. How it changes depends on its kind:</p>
-        <ul className="grid gap-2 text-[15px]">
+        <h2 className="text-xl font-bold">Three kinds of verbs</h2>
+        <p className="text-base">A verb's dictionary form ends in an u sound. How it changes depends on its kind:</p>
+        <ul className="grid gap-2 text-base">
           <li>
             <span className="font-bold">ru-verbs</span> end in いる or える:{' '}
             <span lang="ja" className="font-jp">
@@ -85,28 +85,28 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
             </span>
           </li>
         </ul>
-        <p className="text-sm text-muted-foreground">Practice always says which kind a verb is.</p>
+        <p className="text-base text-muted-foreground">Practice always says which kind a verb is.</p>
       </Card>
     )
 
   const sounds = kind === 'u' && (form.key === 'te' || form.key === 'ta' || form.key === 'tara') ? soundChanges(form.key) : null
   return (
     <Card className="gap-3 rounded-3xl px-5 py-5">
-      <p className="text-[13px] font-extrabold text-primary">
+      <p className="text-xs font-bold text-primary">
         The {form.name} ·{' '}
         <span lang="ja" className="font-jp">
           {form.ending}
         </span>
       </p>
-      <h2 className="-mt-2 text-xl font-extrabold">{TITLES[kind]}</h2>
-      <p className="text-[15px]">
+      <h2 className="-mt-2 text-xl font-bold">{TITLES[kind]}</h2>
+      <p className="text-base">
         {kind === 'irregular' ? 'These two change in their own way. Learn them as they are.' : formRule(form.key, kind)}
       </p>
       <Separator />
       {sounds ? (
         <>
-          <table aria-label="u-verb endings" className="w-full text-left text-[15px]">
-            <thead className="text-[13px] text-muted-foreground">
+          <table aria-label="u-verb endings" className="w-full text-left text-base">
+            <thead className="text-xs text-muted-foreground">
               <tr>
                 <th className="pe-3 pb-1 font-semibold">Ends in</th>
                 <th className="pe-3 pb-1 font-semibold">Becomes</th>
@@ -132,7 +132,7 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
               ))}
             </tbody>
           </table>
-          <p className="text-sm">{explain(v('行く'), form.key)}</p>
+          <p className="text-base">{explain(v('行く'), form.key)}</p>
         </>
       ) : (
         <ul className="grid gap-1">
@@ -142,7 +142,7 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
         </ul>
       )}
       {kind === 'ru' && (
-        <p className="text-sm text-muted-foreground">
+        <p className="text-base text-muted-foreground">
           <span lang="ja" className="font-jp text-foreground">
             {conjugate(v('食べる'), form.key).written}
           </span>{' '}

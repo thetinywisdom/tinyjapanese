@@ -15,7 +15,7 @@ beforeAll(async () => {
 const t0 = Date.UTC(2026, 11, 5)
 const at = (startLevel: StartLevel | null, learned: string[] = []): Progress => ({
   ...emptyProgress(),
-  settings: { theme: 'system', startLevel },
+  settings: { ...emptyProgress().settings, theme: 'system', startLevel },
   items: Object.fromEntries(learned.map((id) => [id, learnItem(id, t0)])),
 })
 const n5 = () => course.kanji.filter((k) => k.level === 'N5').map((k) => kanjiId(k.char))

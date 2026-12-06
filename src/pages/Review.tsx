@@ -18,7 +18,7 @@ import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
-const bigButton = 'h-12 w-full rounded-full text-[15px] font-bold'
+const bigButton = 'h-12 w-full rounded-full text-base font-bold'
 
 /** When the nth tile mastered this round starts: once the screen has settled, then one after another. */
 const masterDelay = (n: number) => 300 + entranceDelay(n) * 3
@@ -60,8 +60,8 @@ function ReviewPage({ seed }: { seed?: number }) {
           <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
             <Leaf className="size-7" strokeWidth={2} />
           </span>
-          <p className="text-lg font-extrabold">You're all caught up</p>
-          <p className="max-w-[32ch] text-[15px] text-muted-foreground">
+          <p className="text-xl font-bold">You're all caught up</p>
+          <p className="max-w-[32ch] text-base text-muted-foreground">
             Nothing to review right now. Come back later, or{' '}
             <Link to="/learn" className="font-bold text-foreground underline underline-offset-4">
               learn something new
@@ -105,7 +105,7 @@ function ReviewPage({ seed }: { seed?: number }) {
   return (
     <main className={`${column} justify-center`}>
       <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
-        <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold outline-none">
+        <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold outline-none">
           Round done
         </h1>
         <ul aria-label="This round" className="my-1 flex flex-wrap justify-center gap-1.5">
@@ -126,7 +126,7 @@ function ReviewPage({ seed }: { seed?: number }) {
         </ul>
         {mastered.length > 0 && (
           // Arrives as the last mastered tile pops, 300ms into its run.
-          <p className="animate-rise text-[15px] font-bold" style={{ animationDelay: `${masterDelay(mastered.length - 1) + 300}ms` }}>
+          <p className="animate-rise text-base font-bold" style={{ animationDelay: `${masterDelay(mastered.length - 1) + 300}ms` }}>
             Now mastered:{' '}
             <span lang="ja" className="font-jp">
               {mastered.map((m) => itemText(m.item)).join(' ')}

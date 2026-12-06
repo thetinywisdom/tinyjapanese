@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 export const TILE_STATES = {
   new: { label: 'not started', tile: 'border border-dashed border-muted-foreground text-muted-foreground' },
   learning: { label: 'learning', tile: 'bg-secondary' },
-  known: { label: 'mastered', tile: 'bg-correct text-background' },
+  known: { label: 'mastered', tile: 'bg-mastered text-on-mastered shadow-[inset_0_0_0_1px_var(--mastered-edge)]' },
 } as const
 
 const stateOf = (level: number) => (level === 0 ? 'new' : level >= FILL_LEVELS ? 'known' : 'learning')
@@ -18,7 +18,7 @@ function Fill({ level, className, style }: { level: number; className?: string; 
     <span
       aria-hidden="true"
       data-fill
-      className={cn('absolute inset-x-0 bottom-0 bg-primary/30', className)}
+      className={cn('absolute inset-x-0 bottom-0 bg-learning-fill', className)}
       style={{ height: `${(level / FILL_LEVELS) * 100}%`, ...style }}
     />
   )
@@ -73,7 +73,7 @@ export function ItemTile({
         {/* The learning tile it was, on top until the fill reaches the top. */}
         <span aria-hidden="true" className="absolute inset-0 animate-master-cover bg-secondary">
           <span
-            className="absolute inset-0 origin-bottom animate-master-fill bg-primary/30"
+            className="absolute inset-0 origin-bottom animate-master-fill bg-learning-fill"
             style={{ '--from': effect.from / FILL_LEVELS } as CSSProperties}
           />
         </span>

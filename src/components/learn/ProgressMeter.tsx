@@ -7,7 +7,7 @@ export function ProgressMeter({ done, from, total, text }: { done: number; from?
   const id = useId()
   return (
     <div className="grid gap-1.5">
-      <p id={id} className="text-sm font-bold">
+      <p id={id} className="text-base font-bold">
         {done} of {total} {text}
       </p>
       <Progress value={pct(done)} from={from === undefined ? undefined : pct(from)} aria-labelledby={id} className="h-2" />

@@ -66,7 +66,7 @@ export function ReadingQuestionView({
     >
       {/* The word's line is tall enough for furigana, so the card keeps one height with or without it. */}
       <Card className="items-center gap-0 rounded-3xl px-5 py-5 text-center">
-        <label htmlFor={id} className="text-[13px] text-muted-foreground">
+        <label htmlFor={id} className="text-xs text-muted-foreground">
           {kana
             ? 'Type its sound in romaji'
             : q.type === 'verb-form'
@@ -95,7 +95,7 @@ export function ReadingQuestionView({
               ? `The verb is ${verb.word}, read ${verb.reading}, ${groupName(verb.group)}.`
               : `In ${word}, the highlighted part is ${part}.`}
         </span>
-        {meaning && <p className="text-[13px] text-muted-foreground">{meaning}</p>}
+        {meaning && <p className="text-xs text-muted-foreground">{meaning}</p>}
       </Card>
       {/* A right answer is checked inside the field, the way a right choice is checked on the choice. */}
       <div className="relative">
@@ -119,14 +119,14 @@ export function ReadingQuestionView({
           onChange={(e) => setValue(composing.current ? e.target.value : convert(e.target.value))}
           className={cn(
             // Its 2px edge turning teal is the focus mark; a ring on top would make it 5px thick.
-            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 text-[22px] transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-0',
+            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 text-2xl transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-0',
             !kana && 'font-jp',
-            right && 'border-correct pe-14',
+            right && 'border-mastered-edge pe-14',
           )}
         />
         {right && <CheckBadge className="absolute end-4 top-1/2 size-6 -translate-y-1/2" />}
       </div>
-      <p role="status" className="flex min-h-5 flex-col items-center gap-1.5 text-center text-sm empty:min-h-0">
+      <p role="status" className="flex min-h-5 flex-col items-center gap-1.5 text-center text-base empty:min-h-0">
         {note && (
           <span key={String(note)} className="animate-rise-sm">
             {note}
@@ -141,7 +141,7 @@ export function ReadingQuestionView({
         )}
       </p>
       <div className="mt-auto pt-2">
-        <Button ref={next} type="submit" className="h-12 w-full rounded-full text-[15px] font-bold">
+        <Button ref={next} type="submit" className="h-12 w-full rounded-full text-base font-bold">
           {right ? 'Next' : 'Check'}
         </Button>
       </div>

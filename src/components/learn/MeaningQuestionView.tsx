@@ -39,26 +39,26 @@ export function MeaningQuestionView({
       <Card ref={card} tabIndex={-1} className="items-center gap-2 rounded-3xl px-5 py-5 text-center outline-none">
         {q.type === 'grammar-blank' ? (
           <>
-            <p id={`${q.itemId}-prompt`} className="text-[13px] text-muted-foreground">
+            <p id={`${q.itemId}-prompt`} className="text-xs text-muted-foreground">
               Fill the gap
             </p>
             <p id={`${q.itemId}-text`} className="sr-only">
               {text(q.before)}, gap, {text(q.after)}. {q.en}
             </p>
             {/* The gap sits in the sentence; a right answer fills it. */}
-            <p aria-hidden="true" lang="ja" className="my-1 font-jp text-[24px] leading-[2]">
+            <p aria-hidden="true" lang="ja" className="my-1 font-jp text-2xl leading-[2]">
               <Pieces text={q.before} />
               <span
                 className={cn(
                   'mx-1 inline-block min-w-16 border-b-2 px-1 text-center leading-[1.25]',
-                  right ? 'animate-rise-sm border-correct font-bold text-primary' : 'border-muted-foreground',
+                  right ? 'animate-rise-sm border-mastered-edge font-bold text-primary' : 'border-muted-foreground',
                 )}
               >
                 {right ? q.answer : '\u00a0'}
               </span>
               <Pieces text={q.after} />
             </p>
-            <p aria-hidden="true" className="text-[13px] text-muted-foreground">
+            <p aria-hidden="true" className="text-xs text-muted-foreground">
               {q.en}
             </p>
           </>
@@ -67,16 +67,16 @@ export function MeaningQuestionView({
             <p id={`${q.itemId}-prompt`} className="sr-only">
               Which one is {q.romaji}?
             </p>
-            <p aria-hidden="true" className="text-[13px] text-muted-foreground">
+            <p aria-hidden="true" className="text-xs text-muted-foreground">
               Which one is
             </p>
-            <p aria-hidden="true" className="my-2 text-[56px] leading-none font-extrabold">
+            <p aria-hidden="true" className="my-2 text-[56px] leading-none font-bold">
               {q.romaji}
             </p>
           </>
         ) : (
           <>
-            <p id={`${q.itemId}-prompt`} className="text-[13px] text-muted-foreground">
+            <p id={`${q.itemId}-prompt`} className="text-xs text-muted-foreground">
               What does it mean?
             </p>
             <p
@@ -107,10 +107,10 @@ export function MeaningQuestionView({
                 onClick={() => onPick(c)}
                 lang={kana || blank ? 'ja' : undefined}
                 className={cn(
-                  'h-auto min-h-12 w-full justify-start rounded-2xl bg-card px-4 py-2 text-left text-[15px] font-semibold whitespace-normal',
+                  'h-auto min-h-12 w-full justify-start rounded-2xl bg-card px-4 py-2 text-left text-base font-semibold whitespace-normal',
                   kana && 'relative h-20 justify-center font-jp text-[36px] font-normal',
-                  blank && 'relative min-h-14 justify-center text-center font-jp text-[18px] font-normal',
-                  chosen && 'border-2 border-correct disabled:opacity-100',
+                  blank && 'relative min-h-14 justify-center text-center font-jp text-xl font-normal',
+                  chosen && 'border-2 border-mastered-edge disabled:opacity-100',
                 )}
               >
                 {c}
@@ -128,7 +128,7 @@ export function MeaningQuestionView({
       {right && (
         // Next arrives with the check, so the way on is tied to the right answer.
         <div className="mt-auto animate-rise-sm pt-2">
-          <Button ref={next} type="button" onClick={onNext} className="h-12 w-full rounded-full text-[15px] font-bold">
+          <Button ref={next} type="button" onClick={onNext} className="h-12 w-full rounded-full text-base font-bold">
             Next
           </Button>
         </div>

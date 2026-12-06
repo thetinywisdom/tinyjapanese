@@ -7,8 +7,8 @@ export const STREAK_FROM = 3
 export function CheckBadge({ className }: { className?: string }) {
   return (
     <span aria-hidden="true" data-check className={cn('relative grid shrink-0 place-items-center', className)}>
-      <span className="absolute inset-0 animate-ring rounded-full bg-correct" />
-      <span className="relative grid size-full animate-check-pop place-items-center rounded-full bg-correct text-background">
+      <span className="absolute inset-0 animate-ring rounded-full bg-mastered" />
+      <span className="relative grid size-full animate-check-pop place-items-center rounded-full bg-mastered text-on-mastered">
         <svg
           viewBox="0 0 24 24"
           fill="none"

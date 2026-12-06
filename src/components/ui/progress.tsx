@@ -23,7 +23,7 @@ function Progress({
     >
       <ProgressPrimitive.Indicator
         data-slot="progress-indicator"
-        className={cn("size-full flex-1 bg-primary transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]", from !== undefined && "animate-bar")}
+        className={cn("size-full flex-1 bg-mastered transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]", from !== undefined && "animate-bar")}
         style={{
           transform: `translateX(-${100 - (value || 0)}%)`,
           ...(from !== undefined && { "--bar-from": `translateX(-${100 - from}%)` }),
