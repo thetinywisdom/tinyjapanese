@@ -18,7 +18,6 @@ import { FILL_LEVELS, fillLevel, itemState } from '@/learn/schedule'
 import { FORMS, formId, formsLearned } from '@/learn/verbs'
 import type { ItemProgress, Progress as ProgressDoc } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
-import { cn } from '@/lib/utils'
 
 const STATES = {
   new: { ...TILE_STATES.new, means: 'not learned yet', sample: 0 },
@@ -65,7 +64,7 @@ function Explain({ topic, children }: { topic: string; children: ReactNode }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon-sm" className="rounded-full text-muted-foreground" aria-label={`What are ${topic}?`}>
+        <Button variant="ghost" size="icon-sm" className="rounded-full text-muted-foreground" aria-label={topic === 'the colours' ? 'What do the colours mean?' : `What are ${topic}?`}>
           <Info className="size-[18px]" strokeWidth={2.25} aria-hidden="true" />
         </Button>
       </PopoverTrigger>
@@ -131,6 +130,9 @@ function wordTiles(level: JlptLevel, progress: ProgressDoc): Tile[] {
 const sectionHeading = 'text-2xl font-extrabold tracking-[-0.01em]'
 const subHeading = 'flex items-center gap-1 text-base font-extrabold'
 
+/** Each level shows its kanji or its words. */
+type Part = 'kanji' | 'words'
+
 type Show = 'all' | 'kana' | JlptLevel | 'verbs' | 'grammar'
 
 /**
@@ -161,6 +163,17 @@ export default function Progress() {
   const asked = params.get('show') as Show | null
   const show: Show = asked && menu.some((m) => m.value === asked) ? asked : 'all'
   const shows = (s: Show) => show === 'all' || show === s
+  const part: Part = params.get('part') === 'words' ? 'words' : 'kanji'
+  const pickPart = (v: Part) =>
+    setParams(
+      (p) => {
+        const next = new URLSearchParams(p)
+        if (v === 'words') next.set('part', 'words')
+        else next.delete('part')
+        return next
+      },
+      { replace: true },
+    )
   const pick = (v: string) => {
     // Back to the top of the page, so the chosen area starts in view.
     if (window.scrollY > 0) {
@@ -198,6 +211,36 @@ export default function Progress() {
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
+        {/* The key to the tiles, always in view beside them. */}
+        <div className="mt-2 flex items-center gap-x-4 gap-y-1 text-[13px]">
+          <ul aria-label="What the tiles mean" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            {Object.values(STATES).map((s) => (
+              <li key={s.label} className="flex items-center gap-1.5">
+                {/* A sample tile, drawn exactly like the ones below. */}
+                <span aria-hidden="true" className="shrink-0">
+                  <ItemTile text="" level={s.sample} className="size-4 rounded-[5px]" />
+                </span>
+                <span className="font-semibold">{s.label[0].toUpperCase() + s.label.slice(1)}</span>
+              </li>
+            ))}
+          </ul>
+          <Explain topic="the colours">
+            <p className="font-bold">What the colours mean</p>
+            <ul className="grid gap-2.5">
+              {Object.values(STATES).map((s) => (
+                <li key={s.label} className="flex items-center gap-3">
+                  <span aria-hidden="true" className="shrink-0">
+                    <ItemTile text="字" level={s.sample} className="size-9 text-base" />
+                  </span>
+                  <span>
+                    <span className="block font-semibold">{s.label[0].toUpperCase() + s.label.slice(1)}</span>
+                    <span className="block text-muted-foreground">{s.means}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Explain>
+        </div>
       </nav>
 
       {/* A new key per choice lets the area rise in gently. */}
@@ -223,28 +266,57 @@ export default function Progress() {
             .map((k) => ({ key: k.char, text: k.char, item: progress.items[kanjiId(k.char)] }))
           return (
             <section key={level} aria-labelledby={`progress-${level}`} className="flex flex-col gap-4">
-              <h2 id={`progress-${level}`} className={sectionHeading}>
-                {level}
-              </h2>
-              {skipped && (
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h2 id={`progress-${level}`} className={sectionHeading}>
+                  {level}
+                </h2>
+                {/* Kanji or words, one at a time, so neither is a long scroll past the other. */}
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  size="sm"
+                  spacing={1}
+                  value={part}
+                  onValueChange={(v) => v && pickPart(v as Part)}
+                  aria-label={`${level}: kanji or words`}
+                  className="rounded-full bg-muted p-1"
+                >
+                  <ToggleGroupItem value="kanji" className="border-transparent bg-transparent">
+                    Kanji{' '}
+                    <span className="text-xs font-bold opacity-75">
+                      {c.kanjiLearned}/{c.kanjiTotal}
+                    </span>
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="words" className="border-transparent bg-transparent">
+                    Words{' '}
+                    <span className="text-xs font-bold opacity-75">
+                      {c.wordsKnown}/{c.wordsTotal}
+                    </span>
+                  </ToggleGroupItem>
+                </ToggleGroup>
+              </div>
+              {skipped && part === 'kanji' && (
                 <p className="-mt-2 text-sm text-muted-foreground">You started at {start}, so lessons treat these kanji as known.</p>
               )}
-              <div className="flex flex-col gap-3">
-                <h3 className={subHeading}>
-                  Kanji
-                  <Explain topic="kanji">{KANJI_HELP}</Explain>
-                </h3>
-                <ProgressMeter done={c.kanjiLearned} total={c.kanjiTotal} text={`${level} kanji learned`} />
-                <Tiles name={`${level} kanji`} tiles={kanjiTiles} square />
-              </div>
-              <div className="flex flex-col gap-3">
-                <h3 className={subHeading}>
-                  Words
-                  <Explain topic="words">{WORDS_HELP}</Explain>
-                </h3>
-                <ProgressMeter done={c.wordsKnown} total={c.wordsTotal} text={`${level} words you can read`} />
-                <Tiles name={`${level} words`} tiles={wordTiles(level, progress)} />
-              </div>
+              {part === 'kanji' ? (
+                <div key="kanji" className="flex animate-rise flex-col gap-3">
+                  <h3 className={subHeading}>
+                    Kanji
+                    <Explain topic="kanji">{KANJI_HELP}</Explain>
+                  </h3>
+                  <ProgressMeter done={c.kanjiLearned} total={c.kanjiTotal} text={`${level} kanji learned`} />
+                  <Tiles name={`${level} kanji`} tiles={kanjiTiles} square />
+                </div>
+              ) : (
+                <div key="words" className="flex animate-rise flex-col gap-3">
+                  <h3 className={subHeading}>
+                    Words
+                    <Explain topic="words">{WORDS_HELP}</Explain>
+                  </h3>
+                  <ProgressMeter done={c.wordsKnown} total={c.wordsTotal} text={`${level} words you can read`} />
+                  <Tiles name={`${level} words`} tiles={wordTiles(level, progress)} />
+                </div>
+              )}
             </section>
           )
         })}
@@ -288,20 +360,6 @@ export default function Progress() {
         )}
       </div>
 
-      <ul aria-label="What the tiles mean" className={cn('grid gap-3 border-t pt-6 text-sm sm:grid-cols-3')}>
-        {Object.values(STATES).map((s) => (
-          <li key={s.label} className="flex items-center gap-3">
-            {/* A sample tile, drawn exactly like the ones above. */}
-            <span aria-hidden="true" className="shrink-0">
-              <ItemTile text="字" level={s.sample} className="size-10 text-lg" />
-            </span>
-            <span>
-              <span className="block font-semibold">{s.label[0].toUpperCase() + s.label.slice(1)}</span>
-              <span className="block text-muted-foreground">{s.means}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
     </main>
   )
 }

@@ -22,7 +22,8 @@ test('learned out of total, and every kanji with its state', () => {
   const c = counts(course, p)
   renderWithProgress(<ProgressPage />, '/progress')
   expect(screen.getByText('23 of 79 N5 kanji learned')).toBeInTheDocument()
-  expect(screen.getByText(`${c.wordsKnown} of 95 N5 words you can read`)).toBeInTheDocument()
+  // The switch shows how many words too, before they're opened.
+  expect(screen.getByRole('radio', { name: `Words ${c.wordsKnown}/95` })).toBeInTheDocument()
   const grid = screen.getByRole('list', { name: 'N5 kanji' })
   expect(within(grid).getAllByRole('img')).toHaveLength(79)
   expect(within(grid).getByRole('img', { name: '日, mastered' })).toBeInTheDocument()
@@ -35,6 +36,9 @@ test('learned out of total, and every kanji with its state', () => {
   expect(within(grid).getByRole('img', { name: '日, mastered' })).toHaveClass('bg-correct')
   const legend = screen.getByRole('list', { name: 'What the tiles mean' })
   for (const s of ['Not started', 'Learning', 'Mastered']) expect(within(legend).getByText(s)).toBeInTheDocument()
+  // The key sits at the top, with the menu, before any tiles.
+  const lists = screen.getAllByRole('list').map((l) => l.getAttribute('aria-label'))
+  expect(lists.indexOf('What the tiles mean')).toBeLessThan(lists.indexOf('N5 kanji'))
 })
 
 test('a kana learner sees hiragana and katakana before the kanji', () => {
@@ -87,12 +91,18 @@ test('each level shows its kanji and its words apart, with an explainer for each
   const now = Date.now()
   seedProgress([learnItem(kanjiId('一'), now)])
   renderWithProgress(<ProgressPage />, '/progress')
+  // Kanji first; Words is one tap away, and shows instead of the kanji.
+  expect(screen.queryByRole('list', { name: 'N5 words' })).not.toBeInTheDocument()
+  const level = screen.getByRole('radiogroup', { name: 'N5: kanji or words' })
+  await user.click(within(level).getByRole('radio', { name: /^Words/ }))
+  expect(screen.queryByRole('list', { name: 'N5 kanji' })).not.toBeInTheDocument()
   const words = screen.getByRole('list', { name: 'N5 words' })
   expect(within(words).getAllByRole('img')).toHaveLength(95)
   // 一つ is learned on 一's card, so it counts once 一 is learned.
   expect(within(words).getByRole('img', { name: /^一つ, ひとつ, .*learning$/ })).toBeInTheDocument()
   await user.click(screen.getAllByRole('button', { name: 'What are words?' })[0])
   expect(await screen.findByText(/What kanji build/)).toBeInTheDocument()
+  await user.click(within(level).getByRole('radio', { name: /^Kanji 1\/79/ }))
   await user.click(screen.getAllByRole('button', { name: 'What are kanji?' })[0])
   expect(await screen.findByText(/Single characters that carry a meaning/)).toBeInTheDocument()
 })
