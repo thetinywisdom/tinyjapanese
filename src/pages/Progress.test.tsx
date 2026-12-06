@@ -22,8 +22,8 @@ test('learned out of total, and every kanji with its state', () => {
   const c = counts(course, p)
   renderWithProgress(<ProgressPage />, '/progress')
   expect(screen.getByText('23 of 79 N5 kanji learned')).toBeInTheDocument()
-  // The switch shows how many words too, before they're opened.
-  expect(screen.getByRole('radio', { name: `Words ${c.wordsKnown}/95` })).toBeInTheDocument()
+  expect(screen.getByRole('radio', { name: 'Kanji' })).toBeChecked()
+  expect(c.wordsTotal).toBe(95)
   const grid = screen.getByRole('list', { name: 'N5 kanji' })
   expect(within(grid).getAllByRole('img')).toHaveLength(79)
   expect(within(grid).getByRole('img', { name: '日, mastered' })).toBeInTheDocument()
@@ -94,7 +94,7 @@ test('each level shows its kanji and its words apart, with an explainer for each
   // Kanji first; Words is one tap away, and shows instead of the kanji.
   expect(screen.queryByRole('list', { name: 'N5 words' })).not.toBeInTheDocument()
   const level = screen.getByRole('radiogroup', { name: 'N5: kanji or words' })
-  await user.click(within(level).getByRole('radio', { name: /^Words/ }))
+  await user.click(within(level).getByRole('radio', { name: 'Words' }))
   expect(screen.queryByRole('list', { name: 'N5 kanji' })).not.toBeInTheDocument()
   const words = screen.getByRole('list', { name: 'N5 words' })
   expect(within(words).getAllByRole('img')).toHaveLength(95)
@@ -102,7 +102,7 @@ test('each level shows its kanji and its words apart, with an explainer for each
   expect(within(words).getByRole('img', { name: /^一つ, ひとつ, .*learning$/ })).toBeInTheDocument()
   await user.click(screen.getAllByRole('button', { name: 'What are words?' })[0])
   expect(await screen.findByText(/What kanji build/)).toBeInTheDocument()
-  await user.click(within(level).getByRole('radio', { name: /^Kanji 1\/79/ }))
+  await user.click(within(level).getByRole('radio', { name: 'Kanji' }))
   await user.click(screen.getAllByRole('button', { name: 'What are kanji?' })[0])
   expect(await screen.findByText(/Single characters that carry a meaning/)).toBeInTheDocument()
 })

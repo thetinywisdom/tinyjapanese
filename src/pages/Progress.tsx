@@ -64,7 +64,7 @@ function Explain({ topic, children }: { topic: string; children: ReactNode }) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="ghost" size="icon-sm" className="rounded-full text-muted-foreground" aria-label={topic === 'the colours' ? 'What do the colours mean?' : `What are ${topic}?`}>
+        <Button variant="ghost" size="icon-sm" className="-my-1 rounded-full text-muted-foreground" aria-label={topic === 'the colours' ? 'What do the colours mean?' : `What are ${topic}?`}>
           <Info className="size-[18px]" strokeWidth={2.25} aria-hidden="true" />
         </Button>
       </PopoverTrigger>
@@ -195,30 +195,32 @@ export default function Progress() {
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 pb-8 sm:px-6">
       <h1 className="text-[32px] leading-tight font-extrabold tracking-[-0.02em]">Progress</h1>
       {/* Stays in view while scrolling, so another area is always one tap away. */}
-      <nav aria-label="Show" className="sticky top-0 z-10 -mx-4 -mt-3 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:px-6">
+      <nav
+        aria-label="Show"
+        className="sticky top-0 z-10 -mx-4 -mt-3 flex flex-col gap-1.5 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
+      >
         <ToggleGroup
           type="single"
-          variant="outline"
           size="sm"
-          spacing={2}
+          spacing={1}
           value={show}
           onValueChange={pick}
-          className="w-full flex-nowrap overflow-x-auto [scrollbar-width:none] sm:flex-wrap"
+          className="w-full flex-wrap sm:w-auto"
         >
           {menu.map((m) => (
-            <ToggleGroupItem key={m.value} value={m.value}>
+            <ToggleGroupItem key={m.value} value={m.value} className="px-2.5">
               {m.label}
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        {/* The key to the tiles, always in view beside them. */}
-        <div className="mt-2 flex items-center gap-x-4 gap-y-1 text-[13px]">
-          <ul aria-label="What the tiles mean" className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {/* The key to the tiles, always in view, quieter than the menu above it. */}
+        <div className="flex shrink-0 items-center gap-x-2 text-xs text-muted-foreground">
+          <ul aria-label="What the tiles mean" className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {Object.values(STATES).map((s) => (
               <li key={s.label} className="flex items-center gap-1.5">
                 {/* A sample tile, drawn exactly like the ones below. */}
                 <span aria-hidden="true" className="shrink-0">
-                  <ItemTile text="" level={s.sample} className="size-4 rounded-[5px]" />
+                  <ItemTile text="" level={s.sample} className="size-3 rounded-[4px]" />
                 </span>
                 <span className="font-semibold">{s.label[0].toUpperCase() + s.label.slice(1)}</span>
               </li>
@@ -271,48 +273,35 @@ export default function Progress() {
                   {level}
                 </h2>
                 {/* Kanji or words, one at a time, so neither is a long scroll past the other. */}
+                <div className="flex items-center gap-1">
+                {part === 'kanji' ? <Explain topic="kanji">{KANJI_HELP}</Explain> : <Explain topic="words">{WORDS_HELP}</Explain>}
                 <ToggleGroup
                   type="single"
-                  variant="outline"
+                  variant="segment"
                   size="sm"
-                  spacing={1}
+                  spacing={0.5}
                   value={part}
                   onValueChange={(v) => v && pickPart(v as Part)}
                   aria-label={`${level}: kanji or words`}
-                  className="rounded-full bg-muted p-1"
+                  className="rounded-full bg-muted p-0.5"
                 >
-                  <ToggleGroupItem value="kanji" className="border-transparent bg-transparent">
-                    Kanji{' '}
-                    <span className="text-xs font-bold opacity-75">
-                      {c.kanjiLearned}/{c.kanjiTotal}
-                    </span>
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="words" className="border-transparent bg-transparent">
-                    Words{' '}
-                    <span className="text-xs font-bold opacity-75">
-                      {c.wordsKnown}/{c.wordsTotal}
-                    </span>
-                  </ToggleGroupItem>
+                  <ToggleGroupItem value="kanji">Kanji</ToggleGroupItem>
+                  <ToggleGroupItem value="words">Words</ToggleGroupItem>
                 </ToggleGroup>
+                </div>
               </div>
               {skipped && part === 'kanji' && (
                 <p className="-mt-2 text-sm text-muted-foreground">You started at {start}, so lessons treat these kanji as known.</p>
               )}
               {part === 'kanji' ? (
                 <div key="kanji" className="flex animate-rise flex-col gap-3">
-                  <h3 className={subHeading}>
-                    Kanji
-                    <Explain topic="kanji">{KANJI_HELP}</Explain>
-                  </h3>
+                  <h3 className="sr-only">Kanji</h3>
                   <ProgressMeter done={c.kanjiLearned} total={c.kanjiTotal} text={`${level} kanji learned`} />
                   <Tiles name={`${level} kanji`} tiles={kanjiTiles} square />
                 </div>
               ) : (
                 <div key="words" className="flex animate-rise flex-col gap-3">
-                  <h3 className={subHeading}>
-                    Words
-                    <Explain topic="words">{WORDS_HELP}</Explain>
-                  </h3>
+                  <h3 className="sr-only">Words</h3>
                   <ProgressMeter done={c.wordsKnown} total={c.wordsTotal} text={`${level} words you can read`} />
                   <Tiles name={`${level} words`} tiles={wordTiles(level, progress)} />
                 </div>
