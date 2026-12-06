@@ -10,6 +10,7 @@ on the device. Design: `docs/superpowers/specs/2026-12-05-tinyjapanese-design.md
 - UI components come from shadcn/ui: `npx shadcn@latest add <name>`. Write a component by hand only when shadcn has nothing close. Edit the copied files in `src/components/ui/` to fit the look rather than wrapping them. After adding one, check its `cn` import points at `@/lib/utils`.
 - Credit every data source in `CREDITS.md` and in the app.
 - The earlier site (`thetinyjapanese` repo) is reference only; never modify it.
+- Motion: use the project's animation skills (in `.claude/skills/`) for their purposes: `find-animation-opportunities` to find where motion helps (and where it doesn't), `improve-animations` to audit existing motion, `animate` to build one animation, `choreograph` when several elements move together.
 - Browser tests: Playwright is preinstalled; never run `playwright install`. Pass `--trace off`.
 
 ## Commands

@@ -1,21 +1,26 @@
 import { useEffect, useReducer, useRef } from 'react'
-import { Progress } from '@/components/ui/progress'
 import type { Question } from '@/learn/questions'
 import { HowItWorks } from './HowItWorks'
 import { MeaningQuestionView } from './MeaningQuestionView'
 import { firstTry, practiceReducer, startPractice } from './practice-state'
 import { ReadingQuestionView } from './ReadingQuestionView'
+import { SessionHeader } from './SessionHeader'
+
+const LESSON_LEAVE = "Nothing in this lesson is saved until its practice ends. It'll be here to start again next time."
 
 /** Asks each question in turn. A missed question explains itself and comes back at the end. */
 export function Practice({
   questions,
   onFinish,
   onItemDone,
+  leaveNote = LESSON_LEAVE,
 }: {
   questions: Question[]
   onFinish: (firstTry: Record<string, boolean>) => void
   /** Called once per item, when its last question is answered right. */
   onItemDone?: (itemId: string, firstTry: boolean) => void
+  /** What leaving halfway means, asked before going home. */
+  leaveNote?: string
 }) {
   const [state, dispatch] = useReducer(practiceReducer, questions, startPractice)
   const { queue, pos, phase, done } = state
@@ -43,13 +48,14 @@ export function Practice({
 
   return (
     <div className="flex flex-1 flex-col gap-3">
-      <div className="flex items-center justify-between text-[15px] font-extrabold">
-        <span>Practice</span>
-        <span className="text-sm font-semibold text-muted-foreground">
-          {pos + 1} of {queue.length}
-        </span>
-      </div>
-      <Progress value={((pos + (phase.kind === 'right' ? 1 : 0)) / queue.length) * 100} aria-label="Practice progress" className="h-1" />
+      <SessionHeader
+        title="Practice"
+        pos={pos}
+        total={queue.length}
+        value={((pos + (phase.kind === 'right' ? 1 : 0)) / queue.length) * 100}
+        label="Practice progress"
+        confirm={leaveNote}
+      />
       {phase.kind === 'how' ? (
         <HowItWorks key={`how-${pos}`} question={q} typed={phase.typed} picked={phase.picked} close={phase.close} onContinue={next} />
       ) : q.type === 'meaning' || q.type === 'kana-pick' || q.type === 'grammar-blank' ? (

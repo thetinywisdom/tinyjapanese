@@ -9,6 +9,7 @@ import { groupName } from '@/learn/verbs'
 import { Highlighted } from './Highlighted'
 import { Ruby } from './Ruby'
 import { CheckBadge, STREAK_FROM } from './RightMark'
+import { StreakBadge } from './StreakBadge'
 import type { Phase } from './practice-state'
 
 /** Romaji becomes kana as it is typed; an unfinished syllable ("ch", a lone "n") waits. */
@@ -56,7 +57,8 @@ export function ReadingQuestionView({
 
   return (
     <form
-      className="flex flex-1 flex-col gap-3"
+      // Each new question arrives with the house's smallest entrance: seen many times a lesson, so 150ms and 4px.
+      className="flex flex-1 animate-rise-sm flex-col gap-3"
       onSubmit={(e) => {
         e.preventDefault()
         onSubmit(value)
@@ -116,7 +118,8 @@ export function ReadingQuestionView({
           }}
           onChange={(e) => setValue(composing.current ? e.target.value : convert(e.target.value))}
           className={cn(
-            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 text-[22px] transition-[border-color,box-shadow] duration-150',
+            // Its 2px edge turning teal is the focus mark; a ring on top would make it 5px thick.
+            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 text-[22px] transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-0',
             !kana && 'font-jp',
             right && 'border-correct pe-14',
           )}
@@ -124,27 +127,19 @@ export function ReadingQuestionView({
         {right && <CheckBadge className="absolute end-4 top-1/2 size-6 -translate-y-1/2" />}
       </div>
       <p role="status" className="flex min-h-5 flex-col items-center gap-1.5 text-center text-sm empty:min-h-0">
-        {note}
-        {right && <span className="sr-only">Right</span>}
-        {right && phase.streak >= STREAK_FROM && (
-          <span className="animate-rise-sm text-sm font-bold text-muted-foreground">{phase.streak} in a row</span>
+        {note && (
+          <span key={String(note)} className="animate-rise-sm">
+            {note}
+          </span>
         )}
+        {right && <span className="sr-only">{phase.streak >= STREAK_FROM ? `Right, ${phase.streak} in a row` : 'Right'}</span>}
+        {right && phase.streak >= STREAK_FROM && <StreakBadge streak={phase.streak} />}
         {saidDifferently && (
           <span lang="ja" className="animate-rise-sm font-jp text-muted-foreground [animation-delay:60ms]">
             In {q.word} it's said {q.highlight.sound}.
           </span>
         )}
       </p>
-      {!right && kana && <p className="text-center text-[13px] text-muted-foreground">Type it in Latin letters, the way it sounds.</p>}
-      {!right && !kana && (
-        <p className="text-center text-[13px] text-muted-foreground">
-          Type in romaji: {verb ? 'kaite' : 'ni'} becomes{' '}
-          <span lang="ja" className="font-jp">
-            {verb ? 'かいて' : 'に'}
-          </span>
-          . A Japanese keyboard works too.
-        </p>
-      )}
       <div className="mt-auto pt-2">
         <Button ref={next} type="submit" className="h-12 w-full rounded-full text-[15px] font-bold">
           {right ? 'Next' : 'Check'}

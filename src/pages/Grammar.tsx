@@ -2,13 +2,15 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Deck } from '@/components/learn/Deck'
+import { ReportMistake } from '@/components/learn/ReportMistake'
 import { GrammarCard } from '@/components/learn/GrammarCard'
 import { ItemRow } from '@/components/learn/ItemRow'
 import { Practice } from '@/components/learn/Practice'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
+import { Celebration, celebrationFor } from '@/components/learn/Celebration'
+import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
 import { GRAMMAR_INDEX, useGrammar } from '@/content/grammar'
 import { grammarCounts, grammarId, nextGrammar } from '@/learn/grammar'
@@ -16,7 +18,6 @@ import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
-import { reportUrl } from '@/lib/report'
 import { cn } from '@/lib/utils'
 
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
@@ -64,28 +65,16 @@ function GrammarPage({ seed }: { seed?: number }) {
     const current = items[step.index].pattern
     return (
       <main className={wide}>
-        <div className="flex items-center justify-between">
-          <h1 className="text-[15px] font-extrabold">Learn grammar</h1>
-          <span className="text-sm font-semibold text-muted-foreground">
-            {step.index + 1} of {items.length}
-          </span>
-        </div>
-        <Progress value={((step.index + 1) / items.length) * 100} aria-label="Lesson progress" className="h-1" />
+        <SessionHeader heading title="Learn grammar" pos={step.index} total={items.length} label="Lesson progress" />
         <p role="status" className="sr-only">
           Card {step.index + 1} of {items.length}: {current.pattern}, {current.meaning}
         </p>
-        <Deck index={step.index} total={items.length} render={(i) => <GrammarCard pattern={items[i].pattern} />} />
-        <p className="-mt-1 text-center">
-          <a
-            href={reportUrl(current.pattern, items[step.index].id)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center px-2 text-[13px] font-semibold text-muted-foreground underline-offset-4 hover:underline"
-          >
-            Report a mistake on this card
-            <span className="sr-only"> (opens GitHub in a new tab)</span>
-          </a>
-        </p>
+        <Deck
+          index={step.index}
+          total={items.length}
+          corner={<ReportMistake text={current.pattern} id={items[step.index].id} />}
+          render={(i) => <GrammarCard pattern={items[i].pattern} />}
+        />
         <div className="mt-auto flex gap-2.5 pt-2">
           <Button
             variant="secondary"
@@ -135,7 +124,9 @@ function GrammarPage({ seed }: { seed?: number }) {
   const upcoming = lessonItems(progress)
   return (
     <main className={`${wide} justify-center`}>
-      <Card className="items-center gap-2 rounded-3xl px-5 py-5 text-center">
+      {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
+      <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
+        <Celebration kind={celebrationFor(base + round)} seed={base + round} />
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned {items.length} grammar {items.length === 1 ? 'pattern' : 'patterns'}
         </h1>
