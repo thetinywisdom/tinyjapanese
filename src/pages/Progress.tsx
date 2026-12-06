@@ -29,7 +29,7 @@ import {
   type Tile,
 } from './progress/sections'
 
-/** Square rows show 6 tiles and a stack for the rest; 7 or fewer show them all. */
+/** Square rows fill one line and end in a stack for the rest; on a phone that is 6 tiles and the stack. */
 const SQUARES = 7
 const PILL_GAP = 8
 const STACK_ROOM = 44 + 6 + PILL_GAP
@@ -38,10 +38,12 @@ const pillWidth = (t: Tile) => [...t.text].length * 15 + 24 + PILL_GAP
 function RowTiles({ section, tiles }: { section: Section; tiles: Tile[] }) {
   const [ref, width] = useWidth<HTMLDivElement>()
   if (section.shape === 'square') {
-    const all = tiles.length <= SQUARES
-    const first = all ? tiles : tiles.slice(0, SQUARES - 1)
+    // As many tiles as fit at about 44px with even 8px gaps: 7 on a phone, more on a wider screen.
+    const fit = Math.max(SQUARES, Math.floor(((width || 340) + 8) / (44 + 8)))
+    const all = tiles.length <= fit
+    const first = all ? tiles : tiles.slice(0, fit - 1)
     return (
-      <div aria-hidden="true" className="grid grid-cols-[repeat(7,minmax(0,3.25rem))] justify-between gap-1.5">
+      <div ref={ref} aria-hidden="true" className="grid gap-2" style={{ gridTemplateColumns: `repeat(${fit}, minmax(0, 1fr))` }}>
         {first.map((t) => (
           <ProgressTile key={t.key} tile={t} shape="square" />
         ))}
