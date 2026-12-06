@@ -276,10 +276,17 @@
         font-family: var(--font-jp);
     }
     /* Furigana: always 12px, so Japanese that carries it is set at 20px or more. */
+    /* A run of kanji has its reading centered over it (Pieces joins 学[がく]生[せい] into 学生[がくせい]):
+       the reading stays one tight word rather than spreading its letters, and the kanji never move apart. */
+    ruby {
+        ruby-align: center;
+    }
     rt {
         font-size: 0.75rem;
         font-weight: 500;
         line-height: 1;
+        letter-spacing: 0;
+        ruby-align: center;
     }
     button:not(:disabled),
     [role="button"]:not(:disabled) {
@@ -373,6 +380,11 @@ html.tj-theme-fade::view-transition-new(root) {
     from { translate: -100% 0; }
     to { translate: 100% 0; }
 }
+/* The tile sheet stepping to the next or previous tile: the new one slides in a little from the side it
+   comes from (--step is +24px for next, -24px for previous). */
+@keyframes tj-step {
+    from { opacity: 0; translate: var(--step, 24px) 0; }
+}
 @keyframes tj-bar {
     from { transform: var(--bar-from); }
 }
@@ -460,6 +472,9 @@ html.tj-theme-fade::view-transition-new(root) {
 @utility animate-deck-out {
     animation: tj-deck-out 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
+@utility animate-step {
+    animation: tj-step 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
 @utility animate-deck-in {
     animation: tj-deck-in 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
 }
@@ -542,6 +557,7 @@ html.tj-theme-fade::view-transition-new(root) {
     }
     /* Asked for less motion: entrances become a short fade, with no movement. */
     .animate-page,
+    .animate-step,
     .animate-rise,
     .animate-rise-sm,
     .animate-pop,

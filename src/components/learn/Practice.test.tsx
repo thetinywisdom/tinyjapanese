@@ -160,7 +160,7 @@ test('a reading question has furigana over the rest of the word only', () => {
   setup()
   const mark = document.querySelector('form mark')!
   expect(mark.querySelector('rt')).toBeNull()
-  expect([...document.querySelectorAll('form rt')].map((r) => r.textContent)).toEqual(['よう', 'び'])
+  expect([...document.querySelectorAll('form rt')].map((r) => r.textContent)).toEqual(['ようび'])
 })
 
 test('a whole-word reading question has no furigana, which would give the answer away', () => {

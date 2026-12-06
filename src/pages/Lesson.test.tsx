@@ -1,3 +1,4 @@
+import { joinRuns } from '@/components/learn/Ruby'
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { toRomaji } from 'wanakana'
@@ -165,9 +166,9 @@ test('a teach card has furigana over its example sentence and example words', ()
   const first = nextLesson(course, emptyProgress())[0]
   if (first.kind !== 'kanji') throw new Error('the first lesson starts with a kanji')
   const sentence = course.examples[first.kanji.char][0]
-  const sentenceRt = sentence.furigana!.flatMap(([, r]) => (r ? [r] : []))
+  const sentenceRt = joinRuns(sentence.furigana!).flatMap(([, r]) => (r ? [r] : []))
   expect([...top.querySelectorAll('[data-sentence] rt')].map((r) => r.textContent)).toEqual(sentenceRt)
-  const exampleRt = first.kanji.readings.flatMap((r) => r.example?.furigana ?? []).flatMap(([, r]) => (r ? [r] : []))
+  const exampleRt = first.kanji.readings.flatMap((r) => joinRuns(r.example?.furigana ?? [])).flatMap(([, r]) => (r ? [r] : []))
   expect([...top.querySelectorAll('dl rt')].map((r) => r.textContent)).toEqual(exampleRt)
 })
 

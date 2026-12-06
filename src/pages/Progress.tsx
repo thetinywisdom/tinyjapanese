@@ -1,524 +1,347 @@
-import { Info } from "lucide-react";
-import type { ReactNode } from "react";
-import { useSearchParams } from "react-router";
-import { ItemTile, TILE_STATES } from "@/components/learn/ItemTile";
-import { ProgressMeter } from "@/components/learn/ProgressMeter";
-import { Button } from "@/components/ui/button";
+import { Check, ChevronDown, ChevronRight, ListFilter, X } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
+import { toast } from 'sonner'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
+import { Toggle } from '@/components/ui/toggle'
+import { useAllLevels } from '@/content/levels'
+import { useProgress } from '@/lib/progress/useProgress'
+import { cn } from '@/lib/utils'
+import { ProgressTile, StackTile, Summary, useScrolledPast, useWidth } from './progress/parts'
+import { TileSheet } from './progress/TileSheet'
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import course from "@/content/course";
-import { GRAMMAR_INDEX, GRAMMAR_LEVELS } from "@/content/grammar";
-import kana from "@/content/kana-course";
-import {
-  COURSE_LEVELS,
-  courseLevelOfWord,
-  useAllLevels,
-} from "@/content/levels";
-import { JLPT_LEVELS, type JlptLevel } from "@/content/types";
-import { counts } from "@/learn/counts";
-import { grammarCounts, grammarId } from "@/learn/grammar";
-import { kanaId, kanjiId, wordId } from "@/learn/questions";
-import { FILL_LEVELS, fillLevel, itemState } from "@/learn/schedule";
-import { FORMS, formId, formsLearned } from "@/learn/verbs";
-import type {
-  ItemProgress,
-  Progress as ProgressDoc,
-} from "@/lib/progress/types";
-import { useProgress } from "@/lib/progress/useProgress";
+  AREAS,
+  countTiles,
+  describe,
+  dockLabel,
+  hasFurigana,
+  isFiltered,
+  NO_FILTER,
+  pageOrder,
+  readFilter,
+  sections,
+  shown,
+  STATES,
+  tally,
+  writeFilter,
+  type Area,
+  type Filter,
+  type Section,
+  type State,
+  type Tile,
+} from './progress/sections'
 
-const STATES = {
-  new: { ...TILE_STATES.new, means: "not learned yet", sample: 0 },
-  learning: {
-    ...TILE_STATES.learning,
-    means: "fills up as you get it right in reviews",
-    sample: 2,
-  },
-  known: {
-    ...TILE_STATES.known,
-    means: "comes back now and then, every 3 weeks or more",
-    sample: FILL_LEVELS,
-  },
-} as const;
+/** Square rows fill one line and end in a stack for the rest; on a phone that is 6 tiles and the stack. */
+const SQUARES = 7
+const PILL_GAP = 8
+const STACK_ROOM = 44 + 6 + PILL_GAP
+// About 15px a character, or 10px a kana of the furigana over it when that is wider.
+const pillWidth = (t: Tile) =>
+  (t.furigana ?? [[t.text]]).reduce((n, [text, reading]) => n + Math.max([...text].length * 15, reading ? [...reading].length * 10 : 0), 0) + 24 + PILL_GAP
 
-interface Tile {
-  key: string;
-  text: string;
-  /** Read out with the text and its state: a word's reading and meaning, a form's name. */
-  about?: string;
-  item: ItemProgress | undefined;
-}
-
-/** Tiles in teaching order. Square for one character, a pill for anything longer. */
-function Tiles({
-  name,
-  tiles,
-  square = false,
-}: {
-  name: string;
-  tiles: Tile[];
-  square?: boolean;
-}) {
+/** The +N stack at the end of a row: it opens the section, like the row's title. */
+function StackLink({ section, more, className }: { section: Section; more: number; className?: string }) {
   return (
-    <ul
-      aria-label={name}
-      className={
-        square
-          ? "grid grid-cols-[repeat(auto-fill,minmax(3rem,1fr))] gap-2"
-          : "flex flex-wrap gap-2"
-      }
+    <Link
+      to={`/progress/${section.id}`}
+      aria-label={`${more} more in ${section.title}`}
+      className={cn('block rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring', className)}
     >
-      {tiles.map((t) => {
-        const state = STATES[itemState(t.item)].label;
-        return (
-          <li key={t.key}>
-            <ItemTile
-              text={t.text}
-              level={fillLevel(t.item)}
-              label={[t.text, t.about, state].filter(Boolean).join(", ")}
-              className={
-                square
-                  ? `aspect-square ${[...t.text].length > 1 ? "text-xl" : "text-2xl"}`
-                  : "h-11 min-w-11 px-3 text-xl whitespace-nowrap"
-              }
-            />
-          </li>
-        );
-      })}
-    </ul>
-  );
+      <StackTile more={more} />
+    </Link>
+  )
 }
 
-/**
- * A small ⓘ that opens a sheet explaining a term, the same way the info buttons on the
- * learn cards do: a beginner needs it once, everyone else never.
- */
-function Explain({
-  label,
-  title,
-  description,
-  children,
-}: {
-  label: string;
-  title: string;
-  description: ReactNode;
-  children?: ReactNode;
-}) {
+function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOpen: (t: Tile) => void }) {
+  const [ref, width] = useWidth<HTMLUListElement>()
+  if (section.shape === 'square') {
+    // As many tiles as fit at about 44px with even 8px gaps: 7 on a phone, more on a wider screen.
+    const fit = Math.max(SQUARES, Math.floor(((width || 340) + 8) / (44 + 8)))
+    const all = tiles.length <= fit
+    const first = all ? tiles : tiles.slice(0, fit - 1)
+    return (
+      <ul ref={ref} aria-label={section.title} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${fit}, minmax(0, 1fr))` }}>
+        {first.map((t) => (
+          <li key={t.key}>
+            <ProgressTile tile={t} shape="square" onOpen={onOpen} />
+          </li>
+        ))}
+        {!all && (
+          <li>
+            <StackLink section={section} more={tiles.length - first.length} />
+          </li>
+        )}
+      </ul>
+    )
+  }
+  // As many pills as fit on one line, then the stack; all of them when they fit without it.
+  const room = width || 340
+  const total = tiles.reduce((n, t) => n + pillWidth(t), 0)
+  let used = 0
+  let k = 0
+  if (total <= room + PILL_GAP) k = tiles.length
+  else
+    while (k < tiles.length && used + pillWidth(tiles[k]) <= room - STACK_ROOM) {
+      used += pillWidth(tiles[k])
+      k++
+    }
+  const first = tiles.slice(0, Math.max(k, 1))
   return (
-    <Sheet>
-      <SheetTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon-sm"
-          aria-label={label}
-          className="relative -my-1 rounded-full text-muted-foreground after:absolute after:-inset-1.5 hover:bg-transparent hover:text-foreground"
-        >
-          <Info className="size-[18px]" strokeWidth={2} aria-hidden="true" />
-        </Button>
-      </SheetTrigger>
-      <SheetContent
-        side="bottom"
-        showCloseButton={false}
-        className="gap-3 px-6 pt-6 pb-7 text-base leading-relaxed"
+    <ul ref={ref} aria-label={section.title} className="flex items-center gap-2">
+      {first.map((t) => (
+        <li key={t.key}>
+          <ProgressTile tile={t} shape="pill" tall={hasFurigana(section)} onOpen={onOpen} />
+        </li>
+      ))}
+      {first.length < tiles.length && (
+        <li className="ml-auto w-11 shrink-0">
+          <StackLink section={section} more={tiles.length - first.length} />
+        </li>
+      )}
+    </ul>
+  )
+}
+
+/** A section's row: its title and › open its page, each tile opens the tile's sheet. */
+function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOpen: (t: Tile) => void }) {
+  const c = tally(section.tiles)
+  return (
+    <li className="flex flex-col gap-1 border-b border-border pb-4">
+      <Link
+        to={`/progress/${section.id}`}
+        aria-label={`${section.title}, ${c.learned} of ${c.total} learned`}
+        className="flex items-center justify-between py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
-        <SheetTitle className="text-2xl">{title}</SheetTitle>
-        <SheetDescription className="text-base text-foreground">
-          {description}
-        </SheetDescription>
-        {children}
-        <SheetClose asChild>
-          <Button variant="secondary" className="mt-2 h-13 w-full rounded-full text-base font-bold">
-            Close
-          </Button>
-        </SheetClose>
+        <span className="text-base font-bold">{section.title}</span>
+        <span className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
+          {c.learned} / {c.total}
+          <ChevronRight className="size-4" strokeWidth={2.5} aria-hidden="true" />
+        </span>
+      </Link>
+      <RowTiles section={section} tiles={tiles} onOpen={onOpen} />
+    </li>
+  )
+}
+
+/** Chips for one group of the filter sheet. Nothing picked means All; All clears the rest. */
+function Chips<T extends string>({
+  name,
+  options,
+  picked,
+  count,
+  onChange,
+}: {
+  name: string
+  options: { value: T; label: string }[]
+  picked: T[]
+  count: (v: T | null) => number
+  onChange: (next: T[]) => void
+}) {
+  const several = picked.length > 1
+  return (
+    <div role="group" aria-label={name} className="flex flex-wrap gap-2">
+      <Chip label="All" n={count(null)} on={picked.length === 0} onPress={() => onChange([])} />
+      {options.map((o) => {
+        const on = picked.includes(o.value)
+        const n = count(o.value)
+        return (
+          <Chip
+            key={o.value}
+            label={o.label}
+            n={n}
+            on={on}
+            tick={on && several}
+            disabled={!on && n === 0}
+            onPress={() => onChange(on ? picked.filter((p) => p !== o.value) : [...picked, o.value])}
+          />
+        )
+      })}
+    </div>
+  )
+}
+
+function Chip({ label, n, on, tick, disabled, onPress }: { label: string; n: number; on: boolean; tick?: boolean; disabled?: boolean; onPress: () => void }) {
+  return (
+    <Toggle variant="outline" size="lg" pressed={on} disabled={disabled} onPressedChange={onPress} className="gap-1 px-4 font-bold">
+      {tick && <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />}
+      {label}
+      <span className="font-semibold tabular-nums opacity-70">{n.toLocaleString()}</span>
+    </Toggle>
+  )
+}
+
+/** What to show: areas and progress. Nothing changes until Show; closing it any other way keeps the filter as it was. */
+function FilterSheet({
+  open,
+  onOpenChange,
+  current,
+  all,
+  onShow,
+}: {
+  open: boolean
+  onOpenChange: (o: boolean) => void
+  current: Filter
+  all: Section[]
+  onShow: (f: Filter) => void
+}) {
+  const [draft, setDraft] = useState<Filter>(current)
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) setDraft(current)
+  }
+  const n = countTiles(all, draft)
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent side="bottom" showCloseButton={false} className="max-h-[90dvh] gap-0 px-5 pt-3 pb-6">
+        <span aria-hidden="true" className="mx-auto mb-2 h-1 w-9 shrink-0 rounded-full bg-border" />
+        <div className="flex min-h-0 flex-col overflow-y-auto">
+          <div className="flex items-center justify-between">
+            <SheetTitle className="text-2xl">What to show</SheetTitle>
+            <Button variant="ghost" size="sm" disabled={!isFiltered(draft)} onClick={() => setDraft(NO_FILTER)} className="text-muted-foreground">
+              Reset
+            </Button>
+          </div>
+          <SheetDescription className="sr-only">Pick areas and progress, then show the tiles.</SheetDescription>
+          <h3 className="mt-3.5 mb-2 text-xs font-bold text-muted-foreground">Area</h3>
+          <Chips<Area>
+            name="Area"
+            options={AREAS}
+            picked={draft.areas}
+            count={(a) => countTiles(all, { ...draft, areas: a ? [a] : [] })}
+            onChange={(areas) => setDraft({ ...draft, areas })}
+          />
+          <h3 className="mt-4 mb-2 text-xs font-bold text-muted-foreground">Progress</h3>
+          <Chips<State>
+            name="Progress"
+            options={STATES}
+            picked={draft.states}
+            count={(s) => countTiles(all, { ...draft, states: s ? [s] : [] })}
+            onChange={(states) => setDraft({ ...draft, states })}
+          />
+        </div>
+        <Button
+          disabled={n === 0}
+          onClick={() => onShow(draft)}
+          className="mt-5 h-[52px] w-full shrink-0 rounded-full bg-foreground text-base font-bold text-background hover:bg-foreground/90"
+        >
+          Show {n.toLocaleString()} {n === 1 ? 'tile' : 'tiles'}
+        </Button>
       </SheetContent>
     </Sheet>
-  );
+  )
 }
 
-const jp = (t: string) => (
-  <span lang="ja" className="font-jp">
-    {t}
-  </span>
-);
-
-const KanjiHelp = () => (
-  <Explain
-    label="What are kanji?"
-    title="Kanji"
-    description={
-      <>
-        Single characters that carry a meaning, like {jp("日")} (sun, day) or{" "}
-        {jp("本")} (book, origin).
-      </>
-    }
-  >
-    <p>
-      Each kanji has one or more readings, and kanji join together to make
-      words.
-    </p>
-  </Explain>
-);
-
-const WordsHelp = () => (
-  <Explain
-    label="What are words?"
-    title="Words"
-    description={
-      <>
-        What kanji build: one or more kanji, often with kana, like {jp("日本")}{" "}
-        (Japan) or {jp("食べる")} (to eat).
-      </>
-    }
-  >
-    <p>
-      Some you learn on a kanji's card, and they count once that kanji is
-      learned. The rest get lessons of their own.
-    </p>
-  </Explain>
-);
-
-/** Every word a level teaches: its own word lessons, then the words learned on its kanji's cards. */
-function wordTiles(level: JlptLevel, progress: ProgressDoc): Tile[] {
-  const own = course.words
-    .filter((w) => courseLevelOfWord(w) === level)
-    .map((w) => ({
-      key: w.id,
-      text: w.word,
-      about: `${w.reading}, ${w.meaning}`,
-      item: progress.items[wordId(w.id)],
-    }));
-  const levelKanji = new Set(
-    course.kanji.filter((k) => k.level === level).map((k) => k.char),
-  );
-  const onCards = Object.entries(course.covered)
-    .filter(([, char]) => levelKanji.has(char))
-    .map(([id, char]) => {
-      const w = course.coveredWords[id];
-      return {
-        key: id,
-        text: w?.word ?? char,
-        about: w && `${w.reading}, ${w.meaning}`,
-        item: progress.items[kanjiId(char)],
-      };
-    });
-  return [...own, ...onCards];
+/** The floating filter button. With a filter on it names it, with × beside it to go back to all tiles. */
+function Dock({ filter, onOpen, onClear }: { filter: Filter; onOpen: () => void; onClear: () => void }) {
+  const on = isFiltered(filter)
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-20 flex justify-center px-4">
+      <div className="pointer-events-auto flex items-center rounded-full border border-border bg-card/85 shadow-[0_8px_24px_rgb(0_0_0/0.18)] backdrop-blur-md">
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={onOpen}
+          className={cn(
+            'flex h-12 items-center gap-2 rounded-full text-base font-bold outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
+            on ? 'pr-1.5 pl-5' : 'px-5',
+          )}
+        >
+          <ListFilter className="size-[18px]" aria-hidden="true" />
+          <span>{dockLabel(filter)}</span>
+          {!on && <ChevronDown className="size-4 text-muted-foreground" strokeWidth={2.5} aria-hidden="true" />}
+        </button>
+        {on && (
+          <>
+            <span aria-hidden="true" className="mx-0.5 my-2.5 w-px self-stretch bg-border" />
+            <button
+              type="button"
+              aria-label="Clear filter, show all tiles"
+              onClick={onClear}
+              className="mr-0.5 flex size-11 items-center justify-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
+            >
+              <X className="size-4" strokeWidth={2.6} aria-hidden="true" />
+            </button>
+          </>
+        )}
+      </div>
+    </div>
+  )
 }
-
-const sectionHeading = "text-2xl font-bold tracking-[-0.01em]";
-const subHeading = "flex items-center gap-1 text-base font-bold";
-
-/** Each level shows its kanji or its words. */
-type Part = "kanji" | "words";
-
-type Show = "all" | "kana" | JlptLevel | "verbs" | "grammar";
 
 /**
  * How far through kana, each level's kanji and words, verb forms and grammar the learner is.
- * A menu at the top shows one area at a time. Shows what is learned, never what is owed.
+ * One row per section, the same in every view: a filter only changes which rows and tiles are in it.
+ * Shows what is learned, never what is owed.
  */
 export default function Progress() {
-  const { progress } = useProgress();
+  const { progress } = useProgress()
   // Every level is shown; N4 and N3 join once they load.
-  useAllLevels(true);
-  const [params, setParams] = useSearchParams();
-  const kanaCount = counts(course, progress);
-  const start = progress.settings.startLevel;
-  const showKana = start === "kana" || kanaCount.kanaLearned > 0;
-  const script = (s: string) =>
-    kana
-      .filter((k) => k.script === s)
-      .map((k) => ({
-        key: k.char,
-        text: k.char,
-        item: progress.items[kanaId(k.char)],
-      }));
-  const from = start && start !== "kana" ? JLPT_LEVELS.indexOf(start) : 0;
-  const levels = COURSE_LEVELS.filter((l) =>
-    course.kanji.some((k) => k.level === l),
-  );
-  const showVerbs =
-    start !== "kana" ||
-    Object.keys(progress.items).some((id) => id.startsWith("form:"));
-  const showGrammar =
-    start !== "kana" ||
-    Object.keys(progress.items).some((id) => id.startsWith("grammar:"));
+  useAllLevels(true)
+  const [params, setParams] = useSearchParams()
+  const filter = readFilter(params)
+  // Built afresh each render: the levels add to the course when they load.
+  const all = sections(progress)
+  const rows = shown(all, filter)
+  const tiles = rows.flatMap((r) => r.tiles)
+  const [sheet, setSheet] = useState(false)
+  // The open tile and the row it was opened from: the sheet steps through that row's tiles.
+  const [open, setOpen] = useState<{ tile: Tile; from: string } | null>(null)
+  const from = rows.find((r) => r.section.id === open?.from)
+  const hero = useRef<HTMLDivElement>(null)
+  const folded = useScrolledPast(hero)
+  const c = tally(tiles)
 
-  const menu: { value: Show; label: string }[] = [
-    { value: "all", label: "All" },
-    ...(showKana ? [{ value: "kana" as const, label: "Kana" }] : []),
-    ...levels.map((l) => ({ value: l, label: l })),
-    ...(showVerbs ? [{ value: "verbs" as const, label: "Verb forms" }] : []),
-    ...(showGrammar ? [{ value: "grammar" as const, label: "Grammar" }] : []),
-  ];
-  const asked = params.get("show") as Show | null;
-  const show: Show =
-    asked && menu.some((m) => m.value === asked) ? asked : "all";
-  const shows = (s: Show) => show === "all" || show === s;
-  const part: Part = params.get("part") === "words" ? "words" : "kanji";
-  const pickPart = (v: Part) =>
-    setParams(
-      (p) => {
-        const next = new URLSearchParams(p);
-        if (v === "words") next.set("part", "words");
-        else next.delete("part");
-        return next;
-      },
-      { replace: true },
-    );
-  const pick = (v: string) => {
-    // Back to the top of the page, so the chosen area starts in view.
-    if (window.scrollY > 0) {
-      const calm = window.matchMedia?.(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
-    }
-    setParams(
-      (p) => {
-        const next = new URLSearchParams(p);
-        if (!v || v === "all") next.delete("show");
-        else next.set("show", v);
-        return next;
-      },
-      { replace: true },
-    );
-  };
+  const apply = (f: Filter) => setParams((p) => writeFilter(p, f))
+  const clear = () => {
+    const before = filter
+    apply(NO_FILTER)
+    toast('Showing all tiles again', { duration: 5000, action: { label: 'Undo', onClick: () => apply(before) } })
+  }
 
   return (
-    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-6 px-4 pb-8 sm:px-6">
-      <h1 className="text-3xl leading-tight font-bold tracking-[-0.02em]">
-        Progress
-      </h1>
-      {/* Stays in view while scrolling, so another area is always one tap away. */}
-      <nav
-        aria-label="Show"
-        className="sticky top-0 z-10 -mx-4 -mt-3 flex flex-col gap-1.5 bg-background/90 px-4 py-2 backdrop-blur sm:-mx-6 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6"
+    <main className="mx-auto flex w-full max-w-[720px] flex-col px-4 pb-28 sm:px-6">
+      <h1 className="text-3xl leading-tight font-bold tracking-[-0.02em]">Progress</h1>
+      {/* Once the big number scrolls away, a slim bar keeps it in view. */}
+      <div
+        aria-hidden={!folded}
+        className={cn(
+          'sticky top-0 z-10 -mx-4 flex h-12 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur transition-opacity duration-150 sm:-mx-6 sm:px-6',
+          folded ? 'opacity-100' : 'pointer-events-none -mb-12 opacity-0',
+        )}
       >
-        <ToggleGroup
-          type="single"
-          size="sm"
-          spacing={1}
-          value={show}
-          onValueChange={pick}
-          className="w-full flex-wrap sm:w-auto"
-        >
-          {menu.map((m) => (
-            <ToggleGroupItem key={m.value} value={m.value} className="px-3">
-              {m.label}
-            </ToggleGroupItem>
-          ))}
-        </ToggleGroup>
-        {/* The key to the tiles, always in view, quieter than the menu above it. */}
-        <div className="flex shrink-0 items-center gap-x-2 text-xs text-muted-foreground">
-          <ul
-            aria-label="What the tiles mean"
-            className="flex flex-wrap items-center gap-x-3 gap-y-1"
-          >
-            {Object.values(STATES).map((s) => (
-              <li key={s.label} className="flex items-center gap-1.5">
-                {/* A sample tile, drawn exactly like the ones below. */}
-                <span aria-hidden="true" className="shrink-0">
-                  <ItemTile
-                    text=""
-                    level={s.sample}
-                    className="size-3 rounded-[4px]"
-                  />
-                </span>
-                <span className="font-semibold">
-                  {s.label[0].toUpperCase() + s.label.slice(1)}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <Explain
-            label="What do the colors mean?"
-            title="What the colors mean"
-            description="Each tile shows how well you know a kana, kanji, word, form or pattern."
-          >
-            <ul className="grid gap-3">
-              {Object.values(STATES).map((s) => (
-                <li key={s.label} className="flex items-center gap-3">
-                  <span aria-hidden="true" className="shrink-0">
-                    <ItemTile
-                      text="字"
-                      level={s.sample}
-                      className="size-10 text-xl"
-                    />
-                  </span>
-                  <span>
-                    <span className="block font-bold">
-                      {s.label[0].toUpperCase() + s.label.slice(1)}
-                    </span>
-                    <span className="block text-muted-foreground">
-                      {s.means}
-                    </span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Explain>
-        </div>
-      </nav>
-
-      {/* A new key per choice lets the area rise in gently. */}
-      <div key={show} className="flex animate-rise flex-col gap-10">
-        {showKana && shows("kana") && (
-          <section
-            aria-labelledby="progress-kana"
-            className="flex flex-col gap-4"
-          >
-            <h2 id="progress-kana" className={sectionHeading}>
-              Kana
-            </h2>
-            <ProgressMeter
-              done={kanaCount.kanaLearned}
-              total={kanaCount.kanaTotal}
-              text="kana learned"
-            />
-            <h3 className={subHeading}>Hiragana</h3>
-            <Tiles name="Hiragana" tiles={script("hiragana")} square />
-            <h3 className={subHeading}>Katakana</h3>
-            <Tiles name="Katakana" tiles={script("katakana")} square />
-          </section>
-        )}
-
-        {levels.filter(shows).map((level) => {
-          const c = counts(course, progress, level);
-          const skipped = JLPT_LEVELS.indexOf(level) < from;
-          const kanjiTiles = course.kanji
-            .filter((k) => k.level === level)
-            .map((k) => ({
-              key: k.char,
-              text: k.char,
-              item: progress.items[kanjiId(k.char)],
-            }));
-          return (
-            <section
-              key={level}
-              aria-labelledby={`progress-${level}`}
-              className="flex flex-col gap-4"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 id={`progress-${level}`} className={sectionHeading}>
-                  {level}
-                </h2>
-                {/* Kanji or words, one at a time, so neither is a long scroll past the other. */}
-                <div className="flex items-center gap-1">
-                  {part === "kanji" ? <KanjiHelp /> : <WordsHelp />}
-                  <ToggleGroup
-                    type="single"
-                    variant="segment"
-                    size="sm"
-                    spacing={0.5}
-                    value={part}
-                    onValueChange={(v) => v && pickPart(v as Part)}
-                    aria-label={`${level}: kanji or words`}
-                    className="rounded-full bg-muted p-0.5"
-                  >
-                    <ToggleGroupItem value="kanji">Kanji</ToggleGroupItem>
-                    <ToggleGroupItem value="words">Words</ToggleGroupItem>
-                  </ToggleGroup>
-                </div>
-              </div>
-              {skipped && part === "kanji" && (
-                <p className="-mt-2 text-base text-muted-foreground">
-                  You started at {start}, so lessons treat these kanji as known.
-                </p>
-              )}
-              {part === "kanji" ? (
-                <div key="kanji" className="flex animate-rise flex-col gap-3">
-                  <h3 className="sr-only">Kanji</h3>
-                  <ProgressMeter
-                    done={c.kanjiLearned}
-                    total={c.kanjiTotal}
-                    text={`${level} kanji learned`}
-                  />
-                  <Tiles name={`${level} kanji`} tiles={kanjiTiles} square />
-                </div>
-              ) : (
-                <div key="words" className="flex animate-rise flex-col gap-3">
-                  <h3 className="sr-only">Words</h3>
-                  <ProgressMeter
-                    done={c.wordsKnown}
-                    total={c.wordsTotal}
-                    text={`${level} words you can read`}
-                  />
-                  <Tiles
-                    name={`${level} words`}
-                    tiles={wordTiles(level, progress)}
-                  />
-                </div>
-              )}
-            </section>
-          );
-        })}
-
-        {showVerbs && shows("verbs") && (
-          <section
-            aria-labelledby="progress-verbs"
-            className="flex flex-col gap-4"
-          >
-            <h2 id="progress-verbs" className={sectionHeading}>
-              Verb forms
-            </h2>
-            <ProgressMeter
-              done={formsLearned(progress)}
-              total={FORMS.length}
-              text="verb forms learned"
-            />
-            <Tiles
-              name="Verb forms"
-              tiles={FORMS.map((f) => ({
-                key: f.key,
-                text: f.ending,
-                about: f.name,
-                item: progress.items[formId(f.key)],
-              }))}
-            />
-          </section>
-        )}
-
-        {showGrammar && shows("grammar") && (
-          <section
-            aria-labelledby="progress-grammar"
-            className="flex flex-col gap-4"
-          >
-            <h2 id="progress-grammar" className={sectionHeading}>
-              Grammar
-            </h2>
-            {GRAMMAR_LEVELS.map((l) => {
-              const g = grammarCounts(progress, l);
-              return (
-                <div key={l} className="flex flex-col gap-3">
-                  <h3 className={subHeading}>{l}</h3>
-                  <ProgressMeter
-                    done={g.learned}
-                    total={g.total}
-                    text={`${l} grammar patterns learned`}
-                  />
-                  <Tiles
-                    name={`${l} grammar`}
-                    tiles={GRAMMAR_INDEX.filter((p) => p.level === l).map(
-                      (p) => ({
-                        key: p.id,
-                        text: p.pattern,
-                        item: progress.items[grammarId(p.id)],
-                      }),
-                    )}
-                  />
-                </div>
-              );
-            })}
-          </section>
-        )}
+        <span className="truncate text-base font-bold">{describe(filter)}</span>
+        <span className="ml-auto shrink-0 text-xs text-muted-foreground tabular-nums">
+          {c.learned.toLocaleString()} of {c.total.toLocaleString()} learned
+        </span>
       </div>
+      <div ref={hero} className="mt-3">
+        <Summary tiles={tiles} scope={describe(filter)} />
+      </div>
+      <ul key={params.toString()} aria-label="Sections" className="mt-2.5 animate-rise">
+        {rows.map((r) => (
+          <Row key={r.section.id} section={r.section} tiles={r.tiles} onOpen={(tile) => setOpen({ tile, from: r.section.id })} />
+        ))}
+      </ul>
+      <TileSheet
+        tile={open?.tile ?? null}
+        tiles={from ? pageOrder(from.section, from.tiles) : []}
+        progress={progress}
+        onStep={(tile) => setOpen((o) => o && { ...o, tile })}
+        onClose={() => setOpen(null)}
+      />
+      <Dock filter={filter} onOpen={() => setSheet(true)} onClear={clear} />
+      <FilterSheet
+        open={sheet}
+        onOpenChange={setSheet}
+        current={filter}
+        all={all}
+        onShow={(f) => {
+          setSheet(false)
+          apply(f)
+        }}
+      />
     </main>
-  );
+  )
 }
