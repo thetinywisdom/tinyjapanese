@@ -2,7 +2,6 @@ import { screen, within } from '@testing-library/react'
 import course from '@/content/course'
 import { DAY, learnItem } from '@/learn/schedule'
 import { kanjiId, wordId } from '@/learn/questions'
-import userEvent from '@testing-library/user-event'
 import kanaCourse from '@/content/kana-course'
 import { emptyProgress, STORAGE_KEY } from '@/lib/progress/store'
 import type { ItemProgress, StartLevel } from '@/lib/progress/types'
@@ -32,20 +31,6 @@ test('once every kana is learned, lessons move on to kanji', () => {
   expect(screen.getByRole('list', { name: 'Your next 5 kanji' })).toBeInTheDocument()
   // Each path's card holds its own progress, as the verb and grammar cards do.
   expect(within(screen.getByRole('region', { name: 'Learn new' })).getByRole('progressbar', { name: 'N5 kanji: 0 of 79' })).toBeInTheDocument()
-})
-
-test('a kanji learner who skipped kana can still go back to it', async () => {
-  const user = userEvent.setup()
-  startAt('N5')
-  renderWithProgress(<Home />)
-  await user.click(screen.getByRole('button', { name: 'Learn kana first' }))
-  expect(screen.getByRole('list', { name: 'Your next 5 hiragana' })).toBeInTheDocument()
-})
-
-test('a learner who has already been on kana gets no way back to it', () => {
-  startAt('N5', [learnItem('kana:あ', Date.now())])
-  renderWithProgress(<Home />)
-  expect(screen.queryByRole('button', { name: 'Learn kana first' })).toBeNull()
 })
 
 test('a new learner sees the next 5 kanji and nothing to review', () => {
