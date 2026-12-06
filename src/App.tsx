@@ -25,6 +25,7 @@ const Write = lazy(() => import('./pages/Write'))
 const Verbs = lazy(() => import('./pages/Verbs'))
 const Grammar = lazy(() => import('./pages/Grammar'))
 const Celebrations = lazy(() => import('./pages/Celebrations'))
+const Welcome = lazy(() => import('./pages/Welcome'))
 
 /**
  * After going to another page, focus moves to its heading and the tab takes its name, as a
@@ -88,6 +89,7 @@ export function AppRoutes() {
             <Route path="/verbs" element={<Verbs />} />
             <Route path="/grammar" element={<Grammar />} />
             <Route path="/celebrations" element={<Celebrations />} />
+            <Route path="/welcome" element={<Welcome />} />
             <Route path="*" element={<ComingSoon title="Page not found" note={null} />} />
           </Routes>
         </Suspense>
@@ -95,6 +97,12 @@ export function AppRoutes() {
       {docked && <NavDock />}
     </RouteErrorBoundary>
   )
+}
+
+/** The top bar, on every page but the first visit's welcome, where the logo itself grows into the level check. */
+function Header() {
+  const { pathname } = useLocation()
+  return pathname === '/welcome' ? null : <SiteHeader />
 }
 
 /** The storage notice, shown on every page except Settings, which has its own. */
@@ -125,7 +133,7 @@ function Shell() {
       onColorChange={(color) => update((p) => ({ ...p, settings: { ...p.settings, color } }))}
     >
       <AppRouter>
-        <SiteHeader />
+        <Header />
         <GlobalNotice />
         <AppRoutes />
         <DockedToaster />

@@ -1,13 +1,12 @@
-import { ChevronRight, Leaf } from 'lucide-react'
+import { Leaf } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, Navigate } from 'react-router'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
 import { grammarCounts, nextGrammar } from '@/learn/grammar'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
-import { RowCard } from '@/components/GroupedList'
 import { Pieces } from '@/components/learn/Ruby'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
@@ -58,41 +57,6 @@ function TestLink({ to }: { to: string }) {
   )
 }
 
-/** The first visit: where to start. One tap each; the test is for anyone unsure. */
-function StartChoice({ onPick }: { onPick: (level: StartLevel) => void }) {
-  const row = cn(
-    'relative flex w-full items-center justify-between gap-3 px-4 py-3 text-start outline-none',
-    'transition-[background-color] duration-150 ease-out hover:bg-secondary/60 focus-visible:bg-secondary/60',
-    'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-    'after:absolute after:start-4 after:end-0 after:bottom-0 after:h-px after:bg-border in-[li:last-child]:after:hidden',
-  )
-  const choices: { level: StartLevel; label: string; detail: string }[] = [
-    { level: 'kana', label: 'From the very beginning', detail: 'Hiragana and katakana first' },
-    { level: 'N5', label: 'I can read kana', detail: 'Start with the first kanji' },
-  ]
-  return (
-    <>
-      <h1 className="animate-rise text-3xl font-bold tracking-[-0.01em] text-balance">Where would you like to start?</h1>
-      <RowCard className="animate-rise [animation-delay:60ms]">
-        {choices.map((c) => (
-          <li key={c.level}>
-            <button type="button" className={row} onClick={() => onPick(c.level)}>
-              <span className="grid gap-0.5">
-                <span className="text-base font-medium">{c.label}</span>
-                <span className="text-base text-muted-foreground">{c.detail}</span>
-              </span>
-              <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            </button>
-          </li>
-        ))}
-      </RowCard>
-      <Button asChild variant="secondary" className={cn(bigButton, 'animate-rise [animation-delay:110ms]')}>
-        <Link to="/placement">Not sure? Take a short test</Link>
-      </Button>
-    </>
-  )
-}
-
 /** Review's tiles: what is ready, as tiles at their own level, at most a row of them. */
 const REVIEW_TILES = 6
 
@@ -131,12 +95,8 @@ function HomePage() {
   const grammarLevel = grammarNext[0]?.level ?? 'N4'
   const grammarCount = grammarCounts(progress, grammarLevel)
 
-  if (choosing)
-    return (
-      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-6 px-4 pt-8 pb-8 sm:px-6">
-        <StartChoice onPick={setStart} />
-      </main>
-    )
+  // The first visit starts with the welcome and its level check.
+  if (choosing) return <Navigate to="/welcome" replace />
 
   const pathMeter = onKana ? (
     <ProgressMeter done={kanaLearned} total={kanaTotal} text="Kana" />

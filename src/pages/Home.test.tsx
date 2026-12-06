@@ -23,27 +23,6 @@ const startAt = (startLevel: StartLevel, items: ItemProgress[] = []) =>
     }),
   )
 
-test('a brand-new learner first chooses where to start', async () => {
-  const user = userEvent.setup()
-  renderWithProgress(<Home />)
-  expect(screen.getByRole('heading', { level: 1, name: 'Where would you like to start?' })).toBeInTheDocument()
-  expect(screen.queryByText('Learn new')).not.toBeInTheDocument()
-  expect(screen.getByRole('link', { name: /Not sure\? Take a short test/ })).toHaveAttribute('href', '/placement')
-  await user.click(screen.getByRole('button', { name: /From the very beginning/ }))
-  const next = screen.getByRole('list', { name: 'Your next 5 hiragana' })
-  for (const c of 'あいうえお') expect(within(next).getByText(c)).toBeInTheDocument()
-  expect(within(screen.getByRole('region', { name: 'Learn new' })).getByRole('progressbar', { name: 'Kana: 0 of 208' })).toBeInTheDocument()
-  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.startLevel).toBe('kana')
-})
-
-test('a learner who can read kana starts with kanji', async () => {
-  const user = userEvent.setup()
-  renderWithProgress(<Home />)
-  await user.click(screen.getByRole('button', { name: /I can read kana/ }))
-  expect(screen.getByRole('list', { name: 'Your next 5 kanji' })).toBeInTheDocument()
-  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.startLevel).toBe('N5')
-})
-
 test('once every kana is learned, lessons move on to kanji', () => {
   startAt(
     'kana',
