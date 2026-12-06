@@ -19,7 +19,7 @@ test('the way home is always there, and says how far along the session is', () =
   expect(screen.getByRole('heading', { level: 1, name: 'Learn' })).toBeInTheDocument()
   expect(screen.getByText('2 of 5')).toBeInTheDocument()
   expect(screen.getByRole('progressbar', { name: 'Lesson progress' })).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Leave' })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('link', { name: 'Leave and go home' })).toHaveAttribute('href', '/')
 })
 
 test('a single step shows no count and no bar', () => {
@@ -31,12 +31,12 @@ test('a single step shows no count and no bar', () => {
 test('leaving a practice asks first; Keep going stays, Leave goes home', async () => {
   const user = userEvent.setup()
   renderAt(<SessionHeader title="Practice" pos={0} total={3} confirm="Nothing is lost." />)
-  await user.click(screen.getByRole('button', { name: 'Leave' }))
-  expect(screen.getByRole('alertdialog', { name: 'Leave for now?' })).toHaveTextContent('Nothing is lost.')
-  await user.click(screen.getByRole('button', { name: 'Keep going' }))
+  await user.click(screen.getByRole('button', { name: 'Leave and go home' }))
+  expect(screen.getByRole('alertdialog', { name: 'Leave this practice?' })).toHaveTextContent('Nothing is lost.')
+  await user.click(screen.getByRole('button', { name: 'Keep practising' }))
   expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
   expect(screen.getByText('Practice')).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Leave' }))
-  await user.click(screen.getByRole('button', { name: 'Leave' }))
+  await user.click(screen.getByRole('button', { name: 'Leave and go home' }))
+  await user.click(screen.getByRole('button', { name: 'Leave practice' }))
   expect(await screen.findByText('Home page')).toBeInTheDocument()
 })

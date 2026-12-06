@@ -77,26 +77,26 @@ function Leave({ confirm }: { confirm?: string }) {
   if (!confirm)
     return (
       <Button asChild variant="ghost" size="icon" className={leaveButton}>
-        <Link to="/" aria-label="Leave">
+        <Link to="/" aria-label="Leave and go home">
           <X className="size-[18px]" strokeWidth={2.5} aria-hidden="true" />
         </Link>
       </Button>
     )
   return (
     <>
-      <Button variant="ghost" size="icon" className={leaveButton} aria-label="Leave" onClick={() => setAsking(true)}>
+      <Button variant="ghost" size="icon" className={leaveButton} aria-label="Leave and go home" onClick={() => setAsking(true)}>
         <X className="size-[18px]" strokeWidth={2.5} aria-hidden="true" />
       </Button>
       <AlertDialog open={asking} onOpenChange={setAsking}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Leave for now?</AlertDialogTitle>
+            <AlertDialogTitle>Leave this practice?</AlertDialogTitle>
             <AlertDialogDescription>{confirm}</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel variant="default">Keep going</AlertDialogCancel>
+            <AlertDialogCancel variant="default">Keep practising</AlertDialogCancel>
             <AlertDialogAction variant="ghost" onClick={() => navigate('/')}>
-              Leave
+              Leave practice
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

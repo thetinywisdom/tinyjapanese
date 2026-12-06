@@ -120,21 +120,36 @@ function LessonPage({ seed }: { seed?: number }) {
 
   if (step.kind === 'ready') {
     return (
-      <main className={`${wide} justify-center`}>
+      <main className={wide}>
+        <SessionHeader title="Learn" value={100} label="Lesson progress" />
         <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
           <h1 ref={heading} tabIndex={-1} className="animate-rise text-[22px] font-extrabold outline-none">
             Time to practise
           </h1>
-          <ItemRow items={items} entrance="rise" delay={60} className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+          <ItemRow
+            items={items}
+            entrance="rise"
+            delay={60}
+            className="w-full justify-center [&>li]:flex-none [&>li]:bg-transparent [&>li]:px-1"
+          />
           {/* After the tiles, so the screen builds top to bottom. */}
           <p className="max-w-[34ch] animate-rise text-sm text-muted-foreground [animation-delay:300ms]">
             {items[0].kind === 'kana' ? 'Type each sound and pick each kana.' : 'Type each reading and pick each meaning.'} If you miss one,
             it comes back later in this practice.
           </p>
         </Card>
-        <div className="mt-auto pt-2">
+        {/* Back goes to the last card, for one more look before practising. */}
+        <div className="mt-auto flex gap-2.5 pt-2">
           <Button
-            className={bigButton}
+            variant="secondary"
+            aria-label="Back to the cards"
+            className="size-12 shrink-0 rounded-full"
+            onClick={() => setStep({ kind: 'teach', index: items.length - 1 })}
+          >
+            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
+          </Button>
+          <Button
+            className={cn(bigButton, 'flex-1')}
             onClick={() => setStep({ kind: 'practice', questions: lessonQuestions(items, course, seeded(base + round)) })}
           >
             Start practice
@@ -180,7 +195,7 @@ function LessonPage({ seed }: { seed?: number }) {
         <h1 ref={heading} tabIndex={-1} className="text-[22px] font-extrabold text-balance outline-none">
           You learned {describeItems(items)}
         </h1>
-        <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent" />
+        <ItemRow items={items} entrance="pop" className="my-1 w-full justify-center [&>li]:flex-none [&>li]:bg-transparent [&>li]:px-1" />
         <p className="text-[13px] text-muted-foreground">They'll come back for review when they're due.</p>
         {written.length > 0 && (
           <Button asChild variant="outline" size="sm" className="mt-2 rounded-full">

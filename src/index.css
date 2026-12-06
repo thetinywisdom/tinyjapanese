@@ -94,6 +94,8 @@
     }
     html {
         @apply font-sans antialiased;
+        /* The header stays at the top, so a focused or linked-to element never lands under it. */
+        scroll-padding-top: 4.5rem;
         color-scheme: light;
     }
     html.dark {
