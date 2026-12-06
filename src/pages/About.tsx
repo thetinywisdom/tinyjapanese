@@ -1,3 +1,4 @@
+import { BackLink } from '@/components/BackLink'
 import { Group, RowCard } from '@/components/GroupedList'
 import { Ruby } from '@/components/learn/Ruby'
 import { cn } from '@/lib/utils'
@@ -60,8 +61,9 @@ const link = 'underline underline-offset-4'
 
 export default function About() {
   return (
-    <main className="mx-auto flex w-full max-w-[480px] flex-col gap-8 px-4 pt-8 pb-12 sm:px-6">
+    <main className="mx-auto flex w-full max-w-[480px] flex-col gap-8 px-4 pt-1 pb-12 sm:px-6">
       <div className="grid gap-2">
+        <BackLink to="/settings" label="Settings" />
         <h1 className="text-3xl font-bold tracking-[-0.01em]">About</h1>
         <p className="text-base text-muted-foreground">
           Komichi is a free app for learning Japanese, from zero to N1, at your own pace. There is no account: your progress stays on

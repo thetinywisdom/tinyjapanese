@@ -317,6 +317,13 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
         )}
       </Group>
 
+      {/* About leaves the top bar with the dock; it stays one tap from Settings, with the data credits. */}
+      <Group label="Komichi" labelId={`${ids}-about`}>
+        <RowCard>
+          <LinkRow to="/about" label="About and credits" />
+        </RowCard>
+      </Group>
+
       <AlertDialog open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>
         <AlertDialogContent side="bottom" className="gap-4">
           <AlertDialogTitle className="text-2xl font-bold">Replace your progress with this backup?</AlertDialogTitle>
