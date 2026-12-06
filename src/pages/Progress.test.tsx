@@ -29,6 +29,7 @@ const rows = () =>
   within(screen.getByRole('list', { name: 'Sections', hidden: true }))
     .getAllByRole('link', { hidden: true })
     .map((l) => l.getAttribute('aria-label'))
+    .filter((l) => l?.endsWith('learned'))
 
 test('one row per section, each with learned out of total', () => {
   seedProgress([...course.kanji.slice(0, 22).map((k) => learnItem(kanjiId(k.char), Date.now())), known(kanjiId('日'))])
@@ -40,6 +41,18 @@ test('one row per section, each with learned out of total', () => {
   expect(names).toContain('N5 grammar, 0 of 94 learned')
   const legend = screen.getByRole('list', { name: 'What the tiles mean' })
   for (const s of [/\d+ mastered/, /\d+ learning/, /[\d,]+ not started/]) expect(within(legend).getByText(s)).toBeInTheDocument()
+})
+
+test('a tile on the list opens its sheet; the row title and the stack open the section', async () => {
+  const user = userEvent.setup()
+  seedProgress([known(kanjiId('一'))])
+  renderAt('/progress')
+  const row = screen.getByRole('list', { name: 'N5 kanji' })
+  await user.click(within(row).getByRole('button', { name: /^一, .*, mastered$/ }))
+  expect(await screen.findByRole('dialog')).toHaveTextContent('Mastered')
+  await user.click(screen.getByRole('button', { name: 'Close' }))
+  expect(within(row).getByRole('link', { name: '73 more in N5 kanji' })).toHaveAttribute('href', '/progress/n5-kanji')
+  expect(screen.getByRole('link', { name: 'N5 kanji, 1 of 79 learned' })).toHaveAttribute('href', '/progress/n5-kanji')
 })
 
 test('a filter keeps the same rows, only the ones that match, until × brings all back', async () => {

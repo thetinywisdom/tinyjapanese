@@ -9,6 +9,7 @@ import { useAllLevels } from '@/content/levels'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 import { ProgressTile, StackTile, Summary, useScrolledPast, useWidth } from './progress/parts'
+import { TileSheet } from './progress/TileSheet'
 import {
   AREAS,
   countTiles,
@@ -35,20 +36,39 @@ const PILL_GAP = 8
 const STACK_ROOM = 44 + 6 + PILL_GAP
 const pillWidth = (t: Tile) => [...t.text].length * 15 + 24 + PILL_GAP
 
-function RowTiles({ section, tiles }: { section: Section; tiles: Tile[] }) {
-  const [ref, width] = useWidth<HTMLDivElement>()
+/** The +N stack at the end of a row: it opens the section, like the row's title. */
+function StackLink({ section, more, className }: { section: Section; more: number; className?: string }) {
+  return (
+    <Link
+      to={`/progress/${section.id}`}
+      aria-label={`${more} more in ${section.title}`}
+      className={cn('block rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring', className)}
+    >
+      <StackTile more={more} />
+    </Link>
+  )
+}
+
+function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOpen: (t: Tile) => void }) {
+  const [ref, width] = useWidth<HTMLUListElement>()
   if (section.shape === 'square') {
     // As many tiles as fit at about 44px with even 8px gaps: 7 on a phone, more on a wider screen.
     const fit = Math.max(SQUARES, Math.floor(((width || 340) + 8) / (44 + 8)))
     const all = tiles.length <= fit
     const first = all ? tiles : tiles.slice(0, fit - 1)
     return (
-      <div ref={ref} aria-hidden="true" className="grid gap-2" style={{ gridTemplateColumns: `repeat(${fit}, minmax(0, 1fr))` }}>
+      <ul ref={ref} aria-label={section.title} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${fit}, minmax(0, 1fr))` }}>
         {first.map((t) => (
-          <ProgressTile key={t.key} tile={t} shape="square" />
+          <li key={t.key}>
+            <ProgressTile tile={t} shape="square" onOpen={onOpen} />
+          </li>
         ))}
-        {!all && <StackTile more={tiles.length - first.length} />}
-      </div>
+        {!all && (
+          <li>
+            <StackLink section={section} more={tiles.length - first.length} />
+          </li>
+        )}
+      </ul>
     )
   }
   // As many pills as fit on one line, then the stack; all of them when they fit without it.
@@ -62,34 +82,40 @@ function RowTiles({ section, tiles }: { section: Section; tiles: Tile[] }) {
       used += pillWidth(tiles[k])
       k++
     }
+  const first = tiles.slice(0, Math.max(k, 1))
   return (
-    <div ref={ref} aria-hidden="true" className="flex items-center gap-2">
-      {tiles.slice(0, Math.max(k, 1)).map((t) => (
-        <ProgressTile key={t.key} tile={t} shape="pill" />
+    <ul ref={ref} aria-label={section.title} className="flex items-center gap-2">
+      {first.map((t) => (
+        <li key={t.key}>
+          <ProgressTile tile={t} shape="pill" onOpen={onOpen} />
+        </li>
       ))}
-      {k < tiles.length && <StackTile more={tiles.length - Math.max(k, 1)} className="ml-auto w-11 shrink-0" />}
-    </div>
+      {first.length < tiles.length && (
+        <li className="ml-auto w-11 shrink-0">
+          <StackLink section={section} more={tiles.length - first.length} />
+        </li>
+      )}
+    </ul>
   )
 }
 
-function Row({ section, tiles }: { section: Section; tiles: Tile[] }) {
+/** A section's row: its title and › open its page, each tile opens the tile's sheet. */
+function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOpen: (t: Tile) => void }) {
   const c = tally(section.tiles)
   return (
-    <li className="border-b border-border">
+    <li className="flex flex-col gap-1 border-b border-border pb-3.5">
       <Link
         to={`/progress/${section.id}`}
         aria-label={`${section.title}, ${c.learned} of ${c.total} learned`}
-        className="flex flex-col gap-2.5 py-3.5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="flex items-center justify-between py-2.5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
       >
-        <span className="flex items-center justify-between">
-          <span className="text-base font-bold">{section.title}</span>
-          <span className="flex items-center gap-1 text-[13px] text-muted-foreground tabular-nums">
-            {c.learned} / {c.total}
-            <ChevronRight className="size-4" strokeWidth={2.5} aria-hidden="true" />
-          </span>
+        <span className="text-base font-bold">{section.title}</span>
+        <span className="flex items-center gap-1 text-[13px] text-muted-foreground tabular-nums">
+          {c.learned} / {c.total}
+          <ChevronRight className="size-4" strokeWidth={2.5} aria-hidden="true" />
         </span>
-        <RowTiles section={section} tiles={tiles} />
       </Link>
+      <RowTiles section={section} tiles={tiles} onOpen={onOpen} />
     </li>
   )
 }
@@ -256,6 +282,7 @@ export default function Progress() {
   const rows = shown(all, filter)
   const tiles = rows.flatMap((r) => r.tiles)
   const [sheet, setSheet] = useState(false)
+  const [open, setOpen] = useState<Tile | null>(null)
   const hero = useRef<HTMLDivElement>(null)
   const folded = useScrolledPast(hero)
   const c = tally(tiles)
@@ -288,9 +315,10 @@ export default function Progress() {
       </div>
       <ul key={params.toString()} aria-label="Sections" className="mt-2.5 animate-rise">
         {rows.map((r) => (
-          <Row key={r.section.id} section={r.section} tiles={r.tiles} />
+          <Row key={r.section.id} section={r.section} tiles={r.tiles} onOpen={setOpen} />
         ))}
       </ul>
+      <TileSheet tile={open} progress={progress} onClose={() => setOpen(null)} />
       <Dock filter={filter} onOpen={() => setSheet(true)} onClear={clear} />
       <FilterSheet
         open={sheet}
