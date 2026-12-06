@@ -1,12 +1,24 @@
 import { screen, waitFor } from '@testing-library/react'
+import { emptyProgress, STORAGE_KEY } from '@/lib/progress/store'
 import { renderWithProgress } from '@/test/progress'
 import { AppRoutes } from './App'
 
 beforeEach(() => localStorage.clear())
 
-test('renders the home page', () => {
+/** A learner who has already chosen where to start, so Today shows instead of the welcome. */
+const started = () =>
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...emptyProgress(), settings: { ...emptyProgress().settings, startLevel: 'kana' } }))
+
+test('a first visit opens the welcome', async () => {
   renderWithProgress(<AppRoutes />)
-  expect(screen.getByRole('heading', { level: 1, name: 'Where would you like to start?' })).toBeInTheDocument()
+  expect(await screen.findByRole('button', { name: 'Get started' })).toBeInTheDocument()
+  expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
+})
+
+test('renders the home page once a start is chosen', () => {
+  started()
+  renderWithProgress(<AppRoutes />)
+  expect(screen.getByRole('link', { name: 'Today' })).toHaveAttribute('aria-current', 'page')
 })
 
 test('/learn starts a lesson', async () => {
@@ -16,6 +28,7 @@ test('/learn starts a lesson', async () => {
 
 test('going to another page moves focus to its heading and names the tab after it', async () => {
   const user = (await import('@testing-library/user-event')).default.setup()
+  started()
   renderWithProgress(<AppRoutes />)
   await user.click(screen.getByRole('link', { name: 'Settings' }))
   const h1 = await screen.findByRole('heading', { level: 1, name: 'Settings' })
@@ -33,6 +46,7 @@ test('a page that loads late still gets the focus', async () => {
 
 test('the dock shows on Today, Progress and Settings, and nowhere else', async () => {
   const user = (await import('@testing-library/user-event')).default.setup()
+  started()
   renderWithProgress(<AppRoutes />)
   const main = () => screen.queryByRole('navigation', { name: 'Main' })
   expect(main()).toBeInTheDocument()
@@ -50,8 +64,8 @@ test('the dock shows on Today, Progress and Settings, and nowhere else', async (
   expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument()
 })
 
-test('the dock stays on the screen, outside the page, so it never scrolls away with it', () => {
+test('the dock stays on the screen, outside the page, so it never scrolls away with it', async () => {
   renderWithProgress(<AppRoutes />, '/progress')
-  const dock = screen.getByRole('navigation', { name: 'Main' })
+  const dock = await screen.findByRole('navigation', { name: 'Main' })
   expect(dock.closest('main')).toBeNull()
 })
