@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { KANA, WORDMARK } from './logo-paths'
 
@@ -11,7 +11,7 @@ const STONES = [
 
 const PLAYED = 'komichi.logo-played'
 
-/** The logo writes こ み ち once per visit: the first time it appears in a tab. After that it is still. */
+/** The logo writes こ み ち by itself once per visit: the first time it appears in a tab. */
 function firstTimeThisVisit(): boolean {
   try {
     if (sessionStorage.getItem(PLAYED)) return false
@@ -33,15 +33,28 @@ type LogoProps = {
  * The name is read out once, as "Komichi"; the stones are decoration.
  */
 export function Logo({ stone = 18, className }: LogoProps) {
-  const [play] = useState(firstTimeThisVisit)
+  // Each run plays the flip once: the first time in a visit, then again whenever a mouse comes over the logo.
+  const [run, setRun] = useState(() => (firstTimeThisVisit() ? 1 : 0))
+  const started = useRef(-Infinity)
+  const replay = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return
+    const now = performance.now()
+    if (now - started.current < 1300) return // let a flip finish before the next one starts
+    started.current = now
+    setRun((r) => r + 1)
+  }
   const gap = Math.round(stone * 0.22)
   const rise = gap * 2
   const markWidth = stone * 3 + gap * 2
   const markHeight = stone + rise * 2
   const wordHeight = Math.round(stone * 1.1)
   return (
-    <span role="img" aria-label="Komichi" data-play={play ? '' : undefined} className={cn('tj-logo flex items-end', className)} style={{ gap: Math.round(stone * 0.5) }}>
-      <span aria-hidden="true" className="relative shrink-0" style={{ width: markWidth, height: markHeight }}>
+    <span
+      role="img"
+      aria-label="Komichi"
+      data-play={run > 0 ? '' : undefined}
+      onPointerEnter={replay} className={cn('tj-logo flex items-end', className)} style={{ gap: Math.round(stone * 0.5) }}>
+      <span key={run} aria-hidden="true" className="relative shrink-0" style={{ width: markWidth, height: markHeight }}>
         {STONES.map((s, i) => (
           <span
             key={KANA[i].kana}

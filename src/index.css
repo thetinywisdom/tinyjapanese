@@ -555,8 +555,8 @@ html.tj-theme-glide .tj-hop-pin * {
 }
 
 /* The Komichi logo (Logo.tsx). At rest the stones show こ み ち. The first time it appears in a visit, each stone
-   flips over from blank and its kana is written in, one stone after another: the launch moment, so it may take
-   longer than everyday motion. */
+   flips over from blank and its kana is written in, one stone after another; a mouse over the logo plays it again.
+   It is the brand moment, so it may take longer than everyday motion. */
 .tj-logo-stone {
     perspective: 240px;
 }
@@ -581,14 +581,6 @@ html.tj-theme-glide .tj-hop-pin * {
 }
 @keyframes tj-logo-write {
     from { clip-path: inset(0 100% 0 0); }
-}
-@media (hover: hover) and (pointer: fine) {
-    .tj-logo-stone {
-        transition: translate 200ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
-    a:hover .tj-logo-stone:last-child {
-        translate: 0 -2px;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
