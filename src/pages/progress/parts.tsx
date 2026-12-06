@@ -29,7 +29,8 @@ export function ProgressTile({
   const look = cn(
     shape === 'square'
       ? cn('aspect-square w-full', long ? 'text-xl' : 'text-2xl')
-      : cn('min-w-11 px-3 text-base whitespace-nowrap', tall ? 'h-[52px] leading-[2.5]' : 'h-11'),
+      : // Japanese that carries furigana is set at 20px or more (design system, Typography).
+        cn('min-w-11 px-3 whitespace-nowrap', tall ? 'h-14 text-xl leading-9' : 'h-11 text-base'),
     className,
   )
   if (!onOpen) return <ItemTile text={tile.text} furigana={tile.furigana} level={fillLevel(tile.item)} label={label} className={look} />
