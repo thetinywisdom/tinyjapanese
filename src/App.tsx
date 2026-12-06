@@ -46,7 +46,7 @@ function useFocusOnNavigate(pathname: string) {
         return
       }
       const name = h1.textContent?.trim()
-      document.title = name && name !== 'Tiny Japanese' ? `${name} · Tiny Japanese` : 'Tiny Japanese'
+      document.title = name && name !== 'Komichi' ? `${name} · Komichi` : 'Komichi'
       if (!h1.hasAttribute('tabindex')) h1.tabIndex = -1
       h1.classList.add('outline-none')
       h1.focus({ preventScroll: true })

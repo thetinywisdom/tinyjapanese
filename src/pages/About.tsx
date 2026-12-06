@@ -1,5 +1,6 @@
 import { BackLink } from '@/components/BackLink'
 import { Group, RowCard } from '@/components/GroupedList'
+import { Ruby } from '@/components/learn/Ruby'
 import { cn } from '@/lib/utils'
 
 const CREDITS = [
@@ -65,8 +66,11 @@ export default function About() {
         <BackLink to="/settings" label="Settings" />
         <h1 className="text-3xl font-bold tracking-[-0.01em]">About</h1>
         <p className="text-base text-muted-foreground">
-          Tiny Japanese is a free app for learning Japanese, from zero to N1, at your own pace. There is no account: your progress stays on
+          Komichi is a free app for learning Japanese, from zero to N1, at your own pace. There is no account: your progress stays on
           this device.
+        </p>
+        <p className="text-base text-muted-foreground">
+          Its name is <Ruby text={[['小', 'こ'], ['道', 'みち']]} className="text-xl text-foreground" />, a little path.
         </p>
       </div>
       <Group label="Credits" labelId="credits">

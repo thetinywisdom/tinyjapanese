@@ -17,9 +17,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/apple-touch-icon.png'],
       manifest: {
-        name: 'Tiny Japanese',
-        short_name: 'Tiny Japanese',
-        description: 'Learn Japanese from zero to N1, at your own pace.',
+        name: 'Komichi',
+        short_name: 'Komichi',
+        description: 'Japanese in tiny lessons, at your own pace.',
         start_url: '/tinyjapanese/',
         scope: '/tinyjapanese/',
         display: 'standalone',
