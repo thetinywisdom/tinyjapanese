@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Pieces } from '@/components/learn/Ruby'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
-import { allLearnedText, describeItems } from '@/learn/describe'
+import { allLearnedText, describeItems, listOf } from '@/learn/describe'
 import { courseItem, nextLesson, type LessonItem } from '@/learn/lesson'
 import { fillLevel, pickRound } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
@@ -52,7 +52,7 @@ function HomeGroup({ label, order, children }: { label: string; order?: number; 
 function TestLink({ to }: { to: string }) {
   return (
     <Button asChild variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground">
-      <Link to={to}>Take a short test</Link>
+      <Link to={to}>Find your level</Link>
     </Button>
   )
 }
@@ -81,7 +81,7 @@ function HomePage() {
     round.some((i) => i.id.startsWith('word:')) && 'words',
     round.some((i) => i.id.startsWith('form:') || i.id.startsWith('exception:')) && 'verb forms',
     round.some((i) => i.id.startsWith('grammar:')) && 'grammar patterns',
-  ].filter(Boolean)
+  ].filter((k): k is string => Boolean(k))
   const dueTiles = round
     .slice(0, REVIEW_TILES)
     .map((i) => courseItem(course, i.id))
@@ -128,7 +128,7 @@ function HomePage() {
             <>
               <ItemRow
                 items={dueTiles}
-                label={`Some ${readyKinds.join(' and ')} are ready to review`}
+                label={`${listOf(readyKinds)} to review`}
                 levelOf={(i) => fillLevel(progress.items[i.id])}
                 className="justify-start"
               />
@@ -187,7 +187,7 @@ function HomePage() {
                 ))}
               </p>
             ) : (
-              <p className="text-base">You've learned every N5 and N4 grammar pattern.</p>
+              <p className="text-base">You've learned every N5 and N4 grammar pattern. N3 is coming.</p>
             )}
             <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar`} />
             {grammarNext.length > 0 && (

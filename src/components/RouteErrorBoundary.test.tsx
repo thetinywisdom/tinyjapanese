@@ -17,7 +17,7 @@ test('a page that fails to load offers a reload', async () => {
     </RouteErrorBoundary>,
   )
   expect(screen.getByRole('heading', { name: "This page didn't load" })).toBeInTheDocument()
-  expect(screen.getByText('A newer version of Komichi is probably ready.')).toBeInTheDocument()
+  expect(screen.getByText('Reload to get the newest version of Komichi.')).toBeInTheDocument()
   await userEvent.setup().click(screen.getByRole('button', { name: 'Reload' }))
   expect(reload).toHaveBeenCalled()
   Object.defineProperty(window, 'location', { configurable: true, value: original })

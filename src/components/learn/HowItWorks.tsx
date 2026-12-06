@@ -37,7 +37,7 @@ function VerbHow({ q, typed, close }: { q: VerbFormQuestion; typed?: string; clo
   return (
     <>
       <p className="text-2xl">
-        {close && 'Close! '}You typed{' '}
+        {close && 'Close. '}You typed{' '}
         <s className="text-muted-foreground" lang="ja">
           {typed}
         </s>
@@ -126,7 +126,7 @@ function KanaHow({
   return (
     <>
       <p className="text-2xl">
-        {close && 'Close! '}
+        {close && 'Close. '}
         {q.type === 'kana-pick' ? 'You picked ' : 'You typed '}
         <s className="text-muted-foreground" lang={q.type === 'kana-pick' ? 'ja' : undefined}>
           {q.type === 'kana-pick' ? picked : typed}
@@ -217,7 +217,7 @@ export function HowItWorks({
             <KanaHow q={q} typed={typed} picked={picked} close={close} />
           ) : null}
         </Card>
-        <p className="text-center text-xs text-muted-foreground">This one comes back later in this practice.</p>
+        <p className="text-center text-xs text-muted-foreground">This one comes back later in this round.</p>
         <div className="mt-auto pt-2">
           <Button
             ref={button}
@@ -243,7 +243,7 @@ export function HowItWorks({
       <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
         <h2 className="text-xs font-semibold text-muted-foreground">Here's how it works</h2>
         <p className="text-2xl">
-          {close && 'Close! '}
+          {close && 'Close. '}
           {q.type === 'meaning' ? 'You picked ' : 'You typed '}
           <s className="text-muted-foreground" lang={q.type === 'meaning' ? undefined : 'ja'}>
             {q.type === 'meaning' ? picked : typed}
@@ -296,7 +296,7 @@ export function HowItWorks({
           (word ?? meaningWord)?.kanji.map((c) => kanjiByChar(c)).map((k) => k && <KanjiLine key={k.char} kanji={k} />)
         )}
       </Card>
-      <p className="text-center text-xs text-muted-foreground">This one comes back later in this practice.</p>
+      <p className="text-center text-xs text-muted-foreground">This one comes back later in this round.</p>
       <div className="mt-auto pt-2">
         <Button
           ref={button}

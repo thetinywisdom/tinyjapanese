@@ -148,7 +148,7 @@ export default function Write() {
         note="Finish a lesson, then choose Practice writing them."
         actions={[
           { to: '/learn', label: 'Start lesson', primary: true },
-          { to: '/', label: 'Back to home' },
+          { to: '/', label: 'Back to Today' },
         ]}
       />
     )

@@ -66,7 +66,7 @@ export default function About() {
         <BackLink to="/settings" label="Settings" />
         <h1 className="text-3xl font-bold tracking-[-0.01em]">About</h1>
         <p className="text-base text-muted-foreground">
-          Komichi is a free app for learning Japanese, from zero to N1, at your own pace. There is no account: your progress stays on
+          Komichi is an app for learning Japanese at your own pace, from your first kana to N3, with N2 and N1 coming. There's no account: your progress stays on
           this device.
         </p>
         <p className="text-base text-muted-foreground">
@@ -99,7 +99,7 @@ export default function About() {
           })}
         </RowCard>
         <p className="px-1 pt-1 text-xs text-muted-foreground">
-          Thank you to everyone who made and maintains these. The lessons made from them are shared under the same licence, CC BY-SA 4.0.
+          Thank you to everyone who made and maintains these. The lessons made from them are shared under the same license, CC BY-SA 4.0.
         </p>
       </Group>
     </main>

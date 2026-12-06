@@ -46,7 +46,7 @@ export default function Verbs({ seed }: { seed?: number }) {
       <main className={wide}>
         <h1 className="sr-only">Verb forms</h1>
         <Card className="rounded-3xl px-5 py-5 text-center">
-          <p className="text-base font-bold">You've learned all {FORMS.length} verb forms. They'll keep coming back in reviews.</p>
+          <p className="text-base font-bold">You've learned every verb form.</p>
         </Card>
         <Button asChild variant="secondary" className={bigButton}>
           <Link to="/">Done</Link>

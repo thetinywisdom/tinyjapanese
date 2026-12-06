@@ -41,17 +41,17 @@ const APPEARANCES: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
 
 /** Where Learn new starts, each shown by a character from it. Later levels join as their lessons arrive. */
 const STARTS: { value: StartLevel; label: string; sample: string; hint: string }[] = [
-  { value: 'kana', label: 'Kana', sample: 'あ', hint: 'Hiragana and katakana, then the first kanji.' },
-  { value: 'N5', label: 'N5', sample: '日', hint: 'For learners who can read kana.' },
-  { value: 'N4', label: 'N4', sample: '習', hint: 'Skips N5: its kanji count as known.' },
-  { value: 'N3', label: 'N3', sample: '政', hint: 'Skips N5 and N4.' },
+  { value: 'kana', label: 'Kana', sample: 'あ', hint: 'Hiragana and katakana, then N5 kanji.' },
+  { value: 'N5', label: 'N5', sample: '日', hint: 'Skips kana.' },
+  { value: 'N4', label: 'N4', sample: '習', hint: 'Skips kana and N5 kanji.' },
+  { value: 'N3', label: 'N3', sample: '政', hint: 'Skips kana, N5 and N4 kanji.' },
 ]
 
 const REASONS: Record<Extract<ImportResult, { ok: false }>['reason'], string> = {
   'not-json': "This file isn't a Komichi backup.",
   'wrong-app': "This file isn't a Komichi backup.",
-  'newer-version': 'This backup comes from a newer version. Reload the app and try again.',
-  invalid: "This backup is damaged and can't be restored.",
+  'newer-version': 'This backup is from a newer version of Komichi. Reload the page, then try again.',
+  invalid: "This backup is damaged, so it can't be restored. Try another backup file.",
 }
 
 function localDate(d = new Date()): string {
@@ -362,7 +362,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             </div>
           </dl>
           <AlertDialogDescription className="text-base text-foreground">
-            The progress on this device is replaced. This can't be undone.
+            Your progress on this device will be replaced. You can't undo this.
           </AlertDialogDescription>
           <div className="mt-2 grid gap-2">
             <AlertDialogAction className="h-13 w-full rounded-full text-base font-bold" onClick={replace}>

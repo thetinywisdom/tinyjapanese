@@ -57,8 +57,8 @@ function statusLine(t: Tile, now: number): string {
   }
   if (t.state === 'known')
     return placed(i)
-      ? 'You knew it in a placement test. It comes back now and then.'
-      : `Comes back now and then. Next ${when(i.dueAt, now)}.`
+      ? 'You knew it in a level test. It comes back now and then.'
+      : `Comes back now and then. Next review ${when(i.dueAt, now)}.`
   return `Next review ${when(i.dueAt, now)}. Each right answer fills it a bit more.`
 }
 

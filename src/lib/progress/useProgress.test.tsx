@@ -40,5 +40,5 @@ test('the notice says the damaged data was left alone, not that a copy was kept'
   )
   expect(screen.getByText(/couldn't be read/i)).toBeInTheDocument()
   expect(screen.queryByText(/copy of the old data was kept/i)).not.toBeInTheDocument()
-  expect(screen.getByText(/won't be remembered after you close this tab/i)).toBeInTheDocument()
+  expect(screen.getByText(/nothing new is saved after you close this tab/i)).toBeInTheDocument()
 })
