@@ -42,8 +42,14 @@ test('a whole lesson is kept, after a reload and offline', async ({ page, contex
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready
   })
-  await page.getByRole('button', { name: /I can read kana/ }).click()
-  await page.getByRole('link', { name: 'Start lesson' }).click()
+  // The welcome's level check: read both kana, then stop at the N5 word, so lessons start with N5.
+  await page.getByRole('button', { name: 'Get started' }).click()
+  await page.getByRole('button', { name: 'Start', exact: true }).click()
+  await page.getByRole('button', { name: 'a', exact: true }).click()
+  await page.getByRole('button', { name: 'ka', exact: true }).click()
+  await page.getByRole('button', { name: 'Not yet' }).click()
+  await page.getByRole('button', { name: 'Next' }).click()
+  await page.getByRole('button', { name: 'Start first lesson' }).click()
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click()
   await page.getByRole('button', { name: 'Practice these 5' }).click()
   await page.getByRole('button', { name: 'Start practice' }).click()

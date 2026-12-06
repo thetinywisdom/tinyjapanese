@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
+import { DOCK_PATHS, NavDock } from '@/components/NavDock'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
 import { SiteHeader } from '@/components/SiteHeader'
 import { Toaster } from '@/components/ui/sonner'
 import { ProgressProvider, useProgress } from '@/lib/progress/useProgress'
 import { ThemeProvider } from '@/lib/theme-context'
+import { cn } from '@/lib/utils'
 import ComingSoon from '@/pages/ComingSoon'
 import DesignPreview from '@/pages/DesignPreview'
 import Home from '@/pages/Home'
@@ -23,6 +25,7 @@ const Write = lazy(() => import('./pages/Write'))
 const Verbs = lazy(() => import('./pages/Verbs'))
 const Grammar = lazy(() => import('./pages/Grammar'))
 const Celebrations = lazy(() => import('./pages/Celebrations'))
+const Welcome = lazy(() => import('./pages/Welcome'))
 
 /**
  * After going to another page, focus moves to its heading and the tab takes its name, as a
@@ -44,7 +47,7 @@ function useFocusOnNavigate(pathname: string) {
         return
       }
       const name = h1.textContent?.trim()
-      document.title = name && name !== 'Tiny Japanese' ? `${name} · Tiny Japanese` : 'Tiny Japanese'
+      document.title = name && name !== 'Komichi' ? `${name} · Komichi` : 'Komichi'
       if (!h1.hasAttribute('tabindex')) h1.tabIndex = -1
       h1.classList.add('outline-none')
       h1.focus({ preventScroll: true })
@@ -62,9 +65,12 @@ export function AppRoutes() {
   const [arrived] = useState(pathname)
   const [moved, setMoved] = useState(false)
   if (!moved && pathname !== arrived) setMoved(true)
+  // Today and Settings get the dock here; Progress renders its own, holding its filter. Pages with a dock
+  // keep room at the bottom so the last row can scroll clear of it.
+  const docked = pathname === '/' || pathname === '/settings'
   return (
     <RouteErrorBoundary key={pathname}>
-      <div className={moved ? 'contents [&>main]:animate-page' : 'contents'}>
+      <div className={cn('contents', moved && '[&>main]:animate-page', docked && '[&>main]:pb-28!')}>
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
@@ -83,12 +89,20 @@ export function AppRoutes() {
             <Route path="/verbs" element={<Verbs />} />
             <Route path="/grammar" element={<Grammar />} />
             <Route path="/celebrations" element={<Celebrations />} />
+            <Route path="/welcome" element={<Welcome />} />
             <Route path="*" element={<ComingSoon title="Page not found" note={null} />} />
           </Routes>
         </Suspense>
       </div>
+      {docked && <NavDock />}
     </RouteErrorBoundary>
   )
+}
+
+/** The top bar, on every page but the first visit's welcome, where the logo itself grows into the level check. */
+function Header() {
+  const { pathname } = useLocation()
+  return pathname === '/welcome' ? null : <SiteHeader />
 }
 
 /** The storage notice, shown on every page except Settings, which has its own. */
@@ -102,6 +116,13 @@ function GlobalNotice() {
   )
 }
 
+/** On pages with a dock, toasts rise above it so Undo never covers the way around. */
+function DockedToaster() {
+  const { pathname } = useLocation()
+  const lift = DOCK_PATHS.includes(pathname) ? { bottom: 104 } : undefined
+  return <Toaster offset={lift} mobileOffset={lift} />
+}
+
 function Shell() {
   const { progress, update } = useProgress()
   return (
@@ -112,10 +133,10 @@ function Shell() {
       onColorChange={(color) => update((p) => ({ ...p, settings: { ...p.settings, color } }))}
     >
       <AppRouter>
-        <SiteHeader />
+        <Header />
         <GlobalNotice />
         <AppRoutes />
-        <Toaster />
+        <DockedToaster />
         {!isPreview && (
           <Suspense fallback={null}>
             <PwaUpdater />

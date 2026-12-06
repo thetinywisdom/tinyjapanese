@@ -1,6 +1,6 @@
 # Credits
 
-Tiny Japanese is built on freely licensed Japanese language data. Thank you to
+Komichi is built on freely licensed Japanese language data. Thank you to
 everyone who made and maintains it.
 
 | Source                                                                                                                                | Used for                                                                                  | Licence                                                         |
@@ -16,5 +16,5 @@ everyone who made and maintains it.
 
 The content derived from these sources (`src/content/data/`) is shared under
 CC BY-SA 4.0. The grammar explanations (meaning, how it attaches, notes) were
-written for Tiny Japanese; the example sentences in `src/content/data/grammar.json`
+written for Komichi; the example sentences in `src/content/data/grammar.json`
 keep their Tatoeba numbers (`sourceId`, and `enSourceId` for the translation).

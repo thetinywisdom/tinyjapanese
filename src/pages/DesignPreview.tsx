@@ -12,6 +12,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
+import { BackLink } from '@/components/BackLink'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -38,7 +39,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function DesignPreview() {
   const [level, setLevel] = useState('N5')
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-12 px-4 py-10 sm:px-6">
+    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-12 px-4 pt-1 pb-10 sm:px-6">
+      <BackLink to="/" label="Back" className="-mb-10" />
       <h1 className="text-4xl leading-[1.05] font-bold tracking-[-0.02em]">Design</h1>
 
       <Section title="Colors">

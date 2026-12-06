@@ -47,8 +47,8 @@ const STARTS: { value: StartLevel; label: string; sample: string; hint: string }
 ]
 
 const REASONS: Record<Extract<ImportResult, { ok: false }>['reason'], string> = {
-  'not-json': "This file isn't a Tiny Japanese backup.",
-  'wrong-app': "This file isn't a Tiny Japanese backup.",
+  'not-json': "This file isn't a Komichi backup.",
+  'wrong-app': "This file isn't a Komichi backup.",
   'newer-version': 'This backup comes from a newer version. Reload the app and try again.',
   invalid: "This backup is damaged and can't be restored.",
 }
@@ -175,7 +175,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `tinyjapanese-backup-${localDate()}.json`
+    a.download = `komichi-backup-${localDate()}.json`
     a.click()
     URL.revokeObjectURL(url)
   }
@@ -315,6 +315,13 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             {error}
           </p>
         )}
+      </Group>
+
+      {/* About leaves the top bar with the dock; it stays one tap from Settings, with the data credits. */}
+      <Group label="Komichi" labelId={`${ids}-about`}>
+        <RowCard>
+          <LinkRow to="/about" label="About and credits" />
+        </RowCard>
       </Group>
 
       <AlertDialog open={pending !== null} onOpenChange={(open) => !open && setPending(null)}>

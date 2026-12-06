@@ -29,7 +29,7 @@ test('a bad backup file shows the reason and leaves progress unchanged', async (
   renderSettings()
   const file = new File(['not a backup'], 'backup.json', { type: 'application/json' })
   await userEvent.upload(screen.getByLabelText('Restore from a file'), file)
-  expect(await screen.findByText("This file isn't a Tiny Japanese backup.")).toBeInTheDocument()
+  expect(await screen.findByText("This file isn't a Komichi backup.")).toBeInTheDocument()
   expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!)).toEqual(saved)
 })
