@@ -131,7 +131,7 @@ function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOp
 }
 
 /** Chips for one group of the filter sheet. Nothing picked means All; All clears the rest. */
-function Chips<T extends string>({
+export function Chips<T extends string>({
   name,
   options,
   picked,

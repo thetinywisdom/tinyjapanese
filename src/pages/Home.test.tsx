@@ -120,3 +120,16 @@ test('a learner who reads kana also has grammar: the next three patterns, and ho
   expect(within(card).getByRole('progressbar', { name: 'N5 grammar: 1 of 94' })).toBeInTheDocument()
   expect(within(card).getByRole('link', { name: 'Learn 3 patterns' })).toHaveAttribute('href', '/grammar')
 })
+
+test('the review card offers free practice, and Practice anyway once caught up', async () => {
+  const user = userEvent.setup()
+  seedProgress([learnItem(kanjiId('一'), Date.now() - 2 * DAY)])
+  const { unmount } = renderWithProgress(<Home />)
+  await user.click(within(screen.getByRole('region', { name: 'Review' })).getByRole('button', { name: 'Practice freely' }))
+  expect(await screen.findByRole('heading', { name: 'What to practice' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Practice 1 tile' })).toBeEnabled() // 一 and the words taught on its card are one item
+  unmount()
+  seedProgress([learnItem(kanjiId('一'), Date.now())])
+  renderWithProgress(<Home />)
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByRole('button', { name: 'Practice anyway' })).toBeInTheDocument()
+})

@@ -42,6 +42,7 @@ function parseSettings(raw: unknown): Settings {
     color: COLOR_THEMES.includes(s.color as Settings['color']) ? (s.color as Settings['color']) : 'ai',
     startLevel: START_LEVELS.includes(s.startLevel as string) ? (s.startLevel as Settings['startLevel']) : null,
     placement: parsePlacement(s.placement),
+    ...(s.sound === false ? { sound: false } : {}),
   }
 }
 

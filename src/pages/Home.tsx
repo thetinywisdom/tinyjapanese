@@ -1,6 +1,7 @@
 import { Leaf } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { Link, Navigate } from 'react-router'
+import { PracticeSheet } from './practice/PracticeSheet'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
@@ -70,6 +71,7 @@ function HomePage() {
   const setStart = (startLevel: StartLevel) => update((p) => ({ ...p, settings: { ...p.settings, startLevel } }))
   const start = progress.settings.startLevel
   const [now] = useState(() => Date.now())
+  const [practice, setPractice] = useState(false)
   const upcoming = nextLesson(course, progress)
   const round = pickRound(
     Object.values(progress.items).filter((i) => courseItem(course, i.id)),
@@ -132,17 +134,25 @@ function HomePage() {
                 levelOf={(i) => fillLevel(progress.items[i.id])}
                 className="justify-start"
               />
-              <Button asChild variant="secondary" className={`${bigButton} mt-auto`}>
-                <Link to="/review">Start review</Link>
-              </Button>
+              <div className="mt-auto grid gap-1">
+                <Button asChild variant="secondary" className={bigButton}>
+                  <Link to="/review">Start review</Link>
+                </Button>
+                <Button variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setPractice(true)}>
+                  Practice freely
+                </Button>
+              </div>
             </>
           ) : (
-            // All caught up: a quiet mark, and nothing to do.
+            // All caught up: a quiet mark, and practice as the one way forward.
             <div className="my-auto flex flex-col items-center gap-3 py-2 text-center">
               <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary/70">
                 <Leaf className="size-6" strokeWidth={2} />
               </span>
               <p className="text-base font-medium">You're all caught up</p>
+              <Button variant="secondary" className={`${bigButton} mt-1`} onClick={() => setPractice(true)}>
+                Practice anyway
+              </Button>
             </div>
           )}
         </HomeGroup>
@@ -195,6 +205,7 @@ function HomePage() {
           </HomeGroup>
         )}
       </div>
+      <PracticeSheet open={practice} onOpenChange={setPractice} />
       {start !== 'kana' && kanaLearned < kanaTotal && (
         <Button variant="ghost" className="mx-auto h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setStart('kana')}>
           Learn kana first

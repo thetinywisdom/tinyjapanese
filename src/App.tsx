@@ -17,6 +17,7 @@ import { AppRouter, isPreview } from './router'
 const PwaUpdater = lazy(() => import('./components/PwaUpdater'))
 const Lesson = lazy(() => import('./pages/Lesson'))
 const Review = lazy(() => import('./pages/Review'))
+const PracticePage = lazy(() => import('./pages/practice/PracticePage'))
 const ProgressPage = lazy(() => import('./pages/Progress'))
 const ProgressSection = lazy(() => import('./pages/ProgressSection'))
 const About = lazy(() => import('./pages/About'))
@@ -79,6 +80,7 @@ export function AppRoutes() {
             <Route path="/settings" element={<Settings />} />
             <Route path="/learn" element={<Lesson />} />
             <Route path="/review" element={<Review />} />
+            <Route path="/practice" element={<PracticePage />} />
             <Route path="/diary" element={<ComingSoon title="Diary" />} />
             <Route path="/progress" element={<ProgressPage />} />
             <Route path="/progress/:section" element={<ProgressSection />} />

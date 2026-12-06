@@ -333,7 +333,7 @@ const backOf = (s: State): State | null => {
 }
 
 export default function Welcome() {
-  const { update } = useProgress()
+  const { progress, update } = useProgress()
   const navigate = useNavigate()
   const [state, setState] = useState<State>({ k: 'w' })
   const [burst, setBurst] = useState<{ k: number; id: number } | null>(null)
@@ -358,7 +358,7 @@ export default function Welcome() {
   }
   const answer = (i: number, option: string) => {
     if (option !== STAIR[i].answer) return go({ k: 't', i }) // a wrong pick is a "Not yet": it's taught, the climb stops
-    playWin(i)
+    if (progress.settings.sound !== false) playWin(i)
     setBurst({ k: i + 1, id: Date.now() })
     go(i + 1 < N ? { k: 's', i: i + 1 } : { k: 'done' })
   }
