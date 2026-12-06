@@ -117,7 +117,8 @@ export function ReadingQuestionView({
           }}
           onChange={(e) => setValue(composing.current ? e.target.value : convert(e.target.value))}
           className={cn(
-            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 text-[22px] transition-[border-color,box-shadow] duration-150',
+            // Its 2px edge turning teal is the focus mark; a ring on top would make it 5px thick.
+            'h-13 rounded-2xl border-2 border-muted-foreground bg-card px-4 text-[22px] transition-[border-color,box-shadow] duration-150 focus-visible:border-primary focus-visible:ring-0',
             !kana && 'font-jp',
             right && 'border-correct pe-14',
           )}
