@@ -1,6 +1,8 @@
+import { PenLine } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
 import { Card } from '@/components/ui/card'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import { getStrokes, STROKE_VIEWBOX } from '@/content/strokes'
@@ -138,22 +140,17 @@ export default function Write() {
   }, [index])
 
   if (!char)
+    // Nothing to write yet: one way forward, and the way back (design system, empty state).
     return (
-      <main className={column}>
-        <div className="grid gap-2 pt-4">
-          <h1 className="text-3xl font-bold tracking-[-0.01em]">Writing practice</h1>
-          <p className="text-base text-muted-foreground">Finish a lesson, then choose Practice writing them.</p>
-        </div>
-        {/* Nothing to write yet: one way forward, and the way back (design system: no dead end). */}
-        <div className="mt-auto grid gap-2 pt-2">
-          <Button asChild className={bigButton}>
-            <Link to="/learn">Start lesson</Link>
-          </Button>
-          <Button asChild variant="secondary" className={bigButton}>
-            <Link to="/">Back to home</Link>
-          </Button>
-        </div>
-      </main>
+      <EmptyState
+        icon={PenLine}
+        title="Writing practice"
+        note="Finish a lesson, then choose Practice writing them."
+        actions={[
+          { to: '/learn', label: 'Start lesson', primary: true },
+          { to: '/', label: 'Back to home' },
+        ]}
+      />
     )
 
   const last = index === chars.length - 1

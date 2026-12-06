@@ -7,7 +7,7 @@ import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
 import { grammarCounts, nextGrammar } from '@/learn/grammar'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
-import { Group, RowCard } from '@/components/GroupedList'
+import { RowCard } from '@/components/GroupedList'
 import { Pieces } from '@/components/learn/Ruby'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
@@ -28,18 +28,24 @@ const groupCard = 'flex flex-col gap-4 rounded-2xl bg-card p-4 shadow-[inset_0_0
  */
 let staggered = false
 
-/** A group on Home: a small grey label, then its card. `order` brings the groups in one after another. */
-function HomeGroup({ label, extra, order, children }: { label: string; extra?: string; order?: number; children: React.ReactNode }) {
+/**
+ * A section on Home: one card with its title inside, big and bold (Brian's review: a small grey label above the card
+ * was too easy to miss here). Home's cards are destinations, not a settings list, so they lead with a title.
+ * `order` brings the cards in one after another.
+ */
+function HomeGroup({ label, order, children }: { label: string; order?: number; children: React.ReactNode }) {
   const id = useId()
   return (
-    <div
-      className={cn(order !== undefined && 'animate-rise', '[&>section]:h-full')}
+    <section
+      aria-labelledby={id}
+      className={cn(groupCard, order !== undefined && 'animate-rise')}
       style={order !== undefined ? { animationDelay: `${entranceDelay(order)}ms` } : undefined}
     >
-      <Group label={label} labelId={id} extra={extra}>
-        <div className={cn(groupCard, 'flex-1')}>{children}</div>
-      </Group>
-    </div>
+      <h2 id={id} className="text-xl font-bold">
+        {label}
+      </h2>
+      {children}
+    </section>
   )
 }
 
@@ -140,7 +146,7 @@ function HomePage() {
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 pt-6 pb-8 sm:px-6">
       <h1 className="sr-only">Tiny Japanese</h1>
-      <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-4">
+      <div className="grid gap-4 sm:grid-cols-2">
         <HomeGroup label="Learn new" order={order(0)}>
           {upcoming.length ? (
             <>

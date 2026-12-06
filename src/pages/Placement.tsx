@@ -165,7 +165,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
         {/* A page, not a card: the title says where you are, one line says what it is (design system, Hierarchy). */}
         <div className="grid animate-rise gap-2 pt-4">
           <h1 className="text-3xl font-bold tracking-[-0.01em]">{info.title}</h1>
-          <p className="text-base text-muted-foreground">{info.intro} Nothing here counts against you.</p>
+          <p className="text-base text-muted-foreground">{info.intro}</p>
         </div>
         <div className="mt-auto grid gap-2 pt-2">
           <Button className={bigButton} onClick={() => setStarted(true)}>

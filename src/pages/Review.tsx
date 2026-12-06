@@ -7,6 +7,7 @@ import { Practice } from '@/components/learn/Practice'
 import { Pieces } from '@/components/learn/Ruby'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
+import { EmptyState } from '@/components/EmptyState'
 import { Card } from '@/components/ui/card'
 import course from '@/content/course'
 import { itemFurigana, itemText } from '@/learn/describe'
@@ -54,25 +55,19 @@ function ReviewPage({ seed }: { seed?: number }) {
   }, [finished])
 
   if (!round) {
+    // Nothing left to do: settled, plus one way forward and the way back (design system, empty state).
     return (
-      <main className={column}>
+      <EmptyState
+        icon={Leaf}
+        title="You're all caught up"
+        titleAs="p"
+        actions={[
+          { to: '/learn', label: 'Start lesson', primary: true },
+          { to: '/', label: 'Back to home' },
+        ]}
+      >
         <h1 className="sr-only">Review</h1>
-        <Card className="animate-rise items-center gap-3 rounded-3xl px-5 py-7 text-center">
-          <span aria-hidden="true" className="grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
-            <Leaf className="size-7" strokeWidth={2} />
-          </span>
-          <p className="text-2xl font-bold">You're all caught up</p>
-        </Card>
-        {/* Nothing left to do: settled, plus one way forward (design system, tone by moment). */}
-        <div className="mt-auto grid gap-2 pt-2 sm:mt-0">
-          <Button asChild className={bigButton}>
-            <Link to="/learn">Start lesson</Link>
-          </Button>
-          <Button asChild variant="secondary" className={bigButton}>
-            <Link to="/">Back to home</Link>
-          </Button>
-        </div>
-      </main>
+      </EmptyState>
     )
   }
 
