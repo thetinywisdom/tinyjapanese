@@ -2,6 +2,7 @@ import { useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react
 import { Check, Download, Info, Monitor, Moon, Sun, Upload, type LucideIcon } from 'lucide-react'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { ActionRow, Group, LabelRow, LinkRow, RowCard } from '@/components/GroupedList'
+import { ItemTile } from '@/components/learn/ItemTile'
 import { Ruby } from '@/components/learn/Ruby'
 import {
   AlertDialog,
@@ -17,6 +18,7 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTri
 import course from '@/content/course'
 import type { Furigana } from '@/content/types'
 import { previewHistory } from '@/learn/preview'
+import { FILL_LEVELS as M } from '@/learn/schedule'
 import { exportBackup, importBackup, type ImportResult } from '@/lib/progress/backup'
 import type { Progress, Settings as SettingsData, StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
@@ -76,7 +78,7 @@ function ChoiceCard({ id, value, label, children }: { id: string; value: string;
       <RadioGroupItem id={id} value={value} className="sr-only" />
       <span
         aria-hidden="true"
-        className="absolute top-2 right-2 grid size-5 scale-50 place-items-center rounded-full bg-foreground text-background opacity-0 transition-[opacity,scale] duration-200 ease-out group-has-data-checked/choice:scale-100 group-has-data-checked/choice:opacity-100"
+        className="absolute -top-1.5 -right-1.5 grid size-5 scale-50 place-items-center rounded-full bg-foreground text-background opacity-0 shadow-[0_0_0_2px_var(--background)] transition-[opacity,scale] duration-200 ease-out group-has-data-checked/choice:scale-100 group-has-data-checked/choice:opacity-100"
       >
         <Check className="size-3" strokeWidth={3} />
       </span>
@@ -104,6 +106,21 @@ function ThemeSample({ swatch }: { swatch: Swatch }) {
         う
       </span>
     </span>
+  )
+}
+
+/** A row of sample tiles in the current theme, under the theme cards: picking a theme shows on tiles at once. */
+const PREVIEW: [string, number][] = [
+  ['あ', M], ['い', M], ['う', M], ['え', M], ['お', 3], ['か', M],
+  ['き', M], ['く', 2], ['け', M], ['こ', 1], ['さ', 0], ['し', 0],
+]
+function ThemePreview() {
+  return (
+    <div aria-hidden="true" className="mt-1 grid grid-cols-6 justify-items-center gap-y-2 rounded-2xl bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]">
+      {PREVIEW.map(([text, level]) => (
+        <ItemTile key={text} text={text} level={level} className="size-11 text-xl" />
+      ))}
+    </div>
   )
 }
 
@@ -221,6 +238,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             </ChoiceCard>
           ))}
         </RadioGroup>
+        <ThemePreview />
       </Group>
 
       <Group label="Appearance" labelId={`${ids}-appearance`}>

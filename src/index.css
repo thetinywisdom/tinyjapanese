@@ -298,11 +298,19 @@
     font-family: var(--font-jp);
 }
 
-/* A change of theme: the old page fades into the new one. */
-html.tj-theme-fade::view-transition-old(root),
-html.tj-theme-fade::view-transition-new(root) {
-    animation-duration: 320ms;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+/* A change of theme (theme.ts): every colour on the page glides to the new theme together, while each tile on screen
+   (data-hop) keeps its old colours, hops, and lands in the new ones. One duration for everything, so nothing lags. */
+html.tj-theme-glide,
+html.tj-theme-glide *,
+html.tj-theme-glide *::before,
+html.tj-theme-glide *::after {
+    transition-property: color, background-color, border-color, outline-color, fill, stroke, box-shadow, text-decoration-color, opacity, scale !important;
+    transition-duration: 420ms !important;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+html.tj-theme-glide .tj-hop-pin,
+html.tj-theme-glide .tj-hop-pin * {
+    transition: none !important;
 }
 
 /* Entrances. Movement only for people who haven't asked for less motion; for them a plain fade (below). */

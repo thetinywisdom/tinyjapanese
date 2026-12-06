@@ -92,7 +92,8 @@ export function ItemTile({
   }
 
   return (
-    <span lang="ja" className={cn(base, TILE_STATES[stateOf(level)].tile)} {...a11y}>
+    // data-hop: it hops into the new colours when the theme changes (theme.ts).
+    <span lang="ja" data-hop="" className={cn(base, TILE_STATES[stateOf(level)].tile)} {...a11y}>
       <Fill level={level} />
       <span className="relative">{furigana ? <Pieces text={furigana} /> : text}</span>
     </span>

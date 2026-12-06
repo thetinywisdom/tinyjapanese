@@ -24,6 +24,7 @@ export function SiteHeader() {
         >
           <span
             aria-hidden="true"
+            data-hop=""
             className="size-2.5 rounded-full bg-mastered transition-[scale] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/logo:scale-125"
           />
           Tiny Japanese
