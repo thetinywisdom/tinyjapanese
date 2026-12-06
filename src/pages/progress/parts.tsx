@@ -10,14 +10,29 @@ import { tally, type State, type Tile } from './sections'
 export const STATE_NAME: Record<State, string> = { new: 'Not started', learning: 'Learning', known: 'Mastered' }
 
 /** One item as a tile, sized for its shape. Given `onOpen` it is a button that opens the tile's sheet. */
-export function ProgressTile({ tile, shape, onOpen, className }: { tile: Tile; shape: 'square' | 'pill'; onOpen?: (t: Tile) => void; className?: string }) {
+export function ProgressTile({
+  tile,
+  shape,
+  tall,
+  onOpen,
+  className,
+}: {
+  tile: Tile
+  shape: 'square' | 'pill'
+  /** Room over the text for furigana: every pill of a section that has any is this tall, so they line up. */
+  tall?: boolean
+  onOpen?: (t: Tile) => void
+  className?: string
+}) {
   const label = [tile.text, tile.label, STATE_NAME[tile.state].toLowerCase()].filter(Boolean).join(', ')
   const long = [...tile.text].length > 1
   const look = cn(
-    shape === 'square' ? cn('aspect-square w-full', long ? 'text-lg' : 'text-[22px]') : 'h-11 min-w-11 px-3 text-[15px] whitespace-nowrap',
+    shape === 'square'
+      ? cn('aspect-square w-full', long ? 'text-lg' : 'text-[22px]')
+      : cn('min-w-11 px-3 text-[15px] whitespace-nowrap', tall ? 'h-[52px] leading-[2.5]' : 'h-11'),
     className,
   )
-  if (!onOpen) return <ItemTile text={tile.text} level={fillLevel(tile.item)} label={label} className={look} />
+  if (!onOpen) return <ItemTile text={tile.text} furigana={tile.furigana} level={fillLevel(tile.item)} label={label} className={look} />
   return (
     <button
       type="button"
@@ -28,7 +43,7 @@ export function ProgressTile({ tile, shape, onOpen, className }: { tile: Tile; s
         shape === 'square' && 'w-full',
       )}
     >
-      <ItemTile text={tile.text} level={fillLevel(tile.item)} className={look} />
+      <ItemTile text={tile.text} furigana={tile.furigana} level={fillLevel(tile.item)} className={look} />
     </button>
   )
 }

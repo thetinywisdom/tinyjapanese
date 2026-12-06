@@ -6,7 +6,7 @@ import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 import ComingSoon from './ComingSoon'
 import { KanjiHelp, ProgressTile, Summary, useScrolledPast, WordsHelp } from './progress/parts'
-import { kanaGroups, sections, tally, type Section, type Tile } from './progress/sections'
+import { hasFurigana, kanaGroups, pageOrder, sections, tally, type Section, type Tile } from './progress/sections'
 import { TileSheet } from './progress/TileSheet'
 
 function Grid({ section, onOpen }: { section: Section; onOpen: (t: Tile) => void }) {
@@ -55,7 +55,7 @@ function Grid({ section, onOpen }: { section: Section; onOpen: (t: Tile) => void
     >
       {section.tiles.map((t) => (
         <li key={t.key}>
-          <ProgressTile tile={t} shape={section.shape} onOpen={onOpen} />
+          <ProgressTile tile={t} shape={section.shape} tall={hasFurigana(section)} onOpen={onOpen} />
         </li>
       ))}
     </ul>
@@ -119,7 +119,7 @@ export default function ProgressSection() {
       <div className="mt-4">
         <Grid section={section} onOpen={setOpen} />
       </div>
-      <TileSheet tile={open} progress={progress} onClose={() => setOpen(null)} />
+      <TileSheet tile={open} tiles={pageOrder(section)} progress={progress} onStep={setOpen} onClose={() => setOpen(null)} />
     </main>
   )
 }

@@ -1,8 +1,10 @@
+import { candidateReadings } from '@/content/align'
 import course from '@/content/course'
+import { wordFurigana } from '@/content/furigana'
 import { GRAMMAR_INDEX, GRAMMAR_LEVELS } from '@/content/grammar'
 import kana from '@/content/kana-course'
 import { COURSE_LEVELS, courseLevelOfWord } from '@/content/levels'
-import type { CourseKanji, JlptLevel, Kana } from '@/content/types'
+import type { CourseKanji, Furigana, JlptLevel, Kana } from '@/content/types'
 import { grammarId } from '@/learn/grammar'
 import { kanaId, kanjiId, wordId } from '@/learn/questions'
 import { itemState } from '@/learn/schedule'
@@ -28,6 +30,8 @@ export interface Tile {
   item: ItemProgress | undefined
   state: State
   about: About
+  /** Readings over the kanji in a word or pattern. Single kanji tiles have none: their sheet lists the readings. */
+  furigana?: Furigana
 }
 
 export interface Section {
@@ -55,14 +59,30 @@ export const STATES: { value: State; label: string }[] = [
   { value: 'new', label: 'Not started' },
 ]
 
-const tile = (key: string, text: string, item: ItemProgress | undefined, about: About, label?: string): Tile => ({
+const tile = (key: string, text: string, item: ItemProgress | undefined, about: About, label?: string, furigana?: Furigana): Tile => ({
   key,
   text,
   label,
   item,
   state: itemState(item),
   about,
+  ...(furigana && furigana.some(([, r]) => r) ? { furigana } : {}),
 })
+
+const readings = new Map<string, string[]>()
+/** The readings a course kanji can take in a word, for splitting a word's reading over its kanji. */
+function readingsOf(char: string): string[] {
+  let r = readings.get(char)
+  if (!r) {
+    const k = course.kanji.find((x) => x.char === char)
+    r = k ? candidateReadings(k) : []
+    if (k) readings.set(char, r)
+  }
+  return r
+}
+
+/** A word with its reading over each kanji (今日 shares one reading). */
+export const furiganaOf = (word: string, reading: string): Furigana => (reading ? wordFurigana(word, reading, readingsOf) : [[word]])
 
 function kanaSection(script: 'hiragana' | 'katakana', p: Progress): Section {
   const own = kana.filter((k) => k.script === script)
@@ -86,7 +106,14 @@ function wordTiles(level: JlptLevel, p: Progress): Tile[] {
   const own = course.words
     .filter((w) => courseLevelOfWord(w) === level)
     .map((w) =>
-      tile(w.id, w.word, p.items[wordId(w.id)], { kind: 'word', reading: w.reading, meaning: w.meaning, level, chars: w.kanji }, `${w.reading}, ${w.meaning}`),
+      tile(
+        w.id,
+        w.word,
+        p.items[wordId(w.id)],
+        { kind: 'word', reading: w.reading, meaning: w.meaning, level, chars: w.kanji },
+        `${w.reading}, ${w.meaning}`,
+        w.furigana ?? furiganaOf(w.word, w.reading),
+      ),
     )
   const levelKanji = new Set(course.kanji.filter((k) => k.level === level).map((k) => k.char))
   const onCards = Object.entries(course.covered)
@@ -100,6 +127,7 @@ function wordTiles(level: JlptLevel, p: Progress): Tile[] {
         p.items[kanjiId(char)],
         { kind: 'word', reading: w?.reading ?? '', meaning: w?.meaning ?? '', level, chars: [...text].filter(isKanji) },
         w && `${w.reading}, ${w.meaning}`,
+        w && furiganaOf(w.word, w.reading),
       )
     })
   return [...own, ...onCards]
@@ -138,12 +166,15 @@ export function sections(p: Progress): Section[] {
         area: 'grammar',
         shape: 'pill',
         tiles: GRAMMAR_INDEX.filter((g) => g.level === level).map((g) =>
-          tile(g.id, g.pattern, p.items[grammarId(g.id)], { kind: 'grammar', id: g.id, level, pattern: g.pattern }),
+          tile(g.id, g.pattern, p.items[grammarId(g.id)], { kind: 'grammar', id: g.id, level, pattern: g.pattern }, undefined, g.furigana),
         ),
       }),
     ),
   ]
 }
+
+/** Whether any tile of a section has furigana, so its pills need room over the text. */
+export const hasFurigana = (s: Section) => s.tiles.some((t) => t.furigana)
 
 /** What to show: no areas or no states means all of them. */
 export interface Filter {
@@ -268,3 +299,7 @@ export function kanaGroups(tiles: Tile[]): KanaGroup[] {
   }
   return [basic, voiced, combined].filter((g) => g.rows.length)
 }
+
+/** Tiles in the order a section's page shows them, for stepping through them in the tile sheet. */
+export const pageOrder = (s: Section, tiles: Tile[] = s.tiles): Tile[] =>
+  s.area === 'kana' ? kanaGroups(tiles).flatMap((g) => g.rows.flatMap((r) => r.cells.filter((c): c is Tile => c !== null))) : tiles

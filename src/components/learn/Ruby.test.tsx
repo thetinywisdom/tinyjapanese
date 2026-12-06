@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react'
 import { Highlighted } from './Highlighted'
-import { Ruby } from './Ruby'
+import { joinRuns, Ruby } from './Ruby'
 
 const rts = (el: Element) => [...el.querySelectorAll('rt')].map((r) => r.textContent)
 const base = (el: Element) => {
@@ -9,9 +9,9 @@ const base = (el: Element) => {
   return copy.textContent
 }
 
-test('furigana sits over each kanji, and the text reads as written', () => {
+test('furigana sits over each run of kanji, and the text reads as written', () => {
   const { container } = render(<Ruby text={[['六', 'ろく'], ['時', 'じ'], ['に'], ['起', 'お'], ['きます']]} />)
-  expect(rts(container)).toEqual(['ろく', 'じ', 'お'])
+  expect(rts(container)).toEqual(['ろくじ', 'お'])
   expect(base(container)).toBe('六時に起きます')
 })
 
@@ -29,7 +29,7 @@ test('a reading question shows furigana over the rest of the word, never over th
   )
   expect(rts(container.querySelector('mark')!)).toEqual([])
   expect(base(container.querySelector('mark')!)).toBe('日')
-  expect(rts(container)).toEqual(['よう', 'び'])
+  expect(rts(container)).toEqual(['ようび'])
   expect(base(container)).toBe('日曜日')
 })
 
@@ -64,4 +64,10 @@ test('a word card has furigana over its word', async () => {
   const white = course.words.find((w) => w.word === '白い')!
   const { container } = render(<WordCard word={white} />)
   expect(rts(container)).toContain('しろ')
+})
+
+test('neighbouring kanji share one run of reading; kana between them keep runs apart', () => {
+  expect(joinRuns([['学', 'がく'], ['生', 'せい'], ['です']])).toEqual([['学生', 'がくせい'], ['です']])
+  expect(joinRuns([['お'], ['母', 'かあ'], ['さん']])).toEqual([['お'], ['母', 'かあ'], ['さん']])
+  expect(joinRuns([['見', 'み'], ['る'], ['人', 'ひと']])).toEqual([['見', 'み'], ['る'], ['人', 'ひと']])
 })

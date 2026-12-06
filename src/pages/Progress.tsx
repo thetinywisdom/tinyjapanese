@@ -15,8 +15,10 @@ import {
   countTiles,
   describe,
   dockLabel,
+  hasFurigana,
   isFiltered,
   NO_FILTER,
+  pageOrder,
   readFilter,
   sections,
   shown,
@@ -34,7 +36,9 @@ import {
 const SQUARES = 7
 const PILL_GAP = 8
 const STACK_ROOM = 44 + 6 + PILL_GAP
-const pillWidth = (t: Tile) => [...t.text].length * 15 + 24 + PILL_GAP
+// About 15px a character, or 10px a kana of the furigana over it when that is wider.
+const pillWidth = (t: Tile) =>
+  (t.furigana ?? [[t.text]]).reduce((n, [text, reading]) => n + Math.max([...text].length * 15, reading ? [...reading].length * 10 : 0), 0) + 24 + PILL_GAP
 
 /** The +N stack at the end of a row: it opens the section, like the row's title. */
 function StackLink({ section, more, className }: { section: Section; more: number; className?: string }) {
@@ -87,7 +91,7 @@ function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[];
     <ul ref={ref} aria-label={section.title} className="flex items-center gap-2">
       {first.map((t) => (
         <li key={t.key}>
-          <ProgressTile tile={t} shape="pill" onOpen={onOpen} />
+          <ProgressTile tile={t} shape="pill" tall={hasFurigana(section)} onOpen={onOpen} />
         </li>
       ))}
       {first.length < tiles.length && (
@@ -282,7 +286,9 @@ export default function Progress() {
   const rows = shown(all, filter)
   const tiles = rows.flatMap((r) => r.tiles)
   const [sheet, setSheet] = useState(false)
-  const [open, setOpen] = useState<Tile | null>(null)
+  // The open tile and the row it was opened from: the sheet steps through that row's tiles.
+  const [open, setOpen] = useState<{ tile: Tile; from: string } | null>(null)
+  const from = rows.find((r) => r.section.id === open?.from)
   const hero = useRef<HTMLDivElement>(null)
   const folded = useScrolledPast(hero)
   const c = tally(tiles)
@@ -315,10 +321,16 @@ export default function Progress() {
       </div>
       <ul key={params.toString()} aria-label="Sections" className="mt-2.5 animate-rise">
         {rows.map((r) => (
-          <Row key={r.section.id} section={r.section} tiles={r.tiles} onOpen={setOpen} />
+          <Row key={r.section.id} section={r.section} tiles={r.tiles} onOpen={(tile) => setOpen({ tile, from: r.section.id })} />
         ))}
       </ul>
-      <TileSheet tile={open} progress={progress} onClose={() => setOpen(null)} />
+      <TileSheet
+        tile={open?.tile ?? null}
+        tiles={from ? pageOrder(from.section, from.tiles) : []}
+        progress={progress}
+        onStep={(tile) => setOpen((o) => o && { ...o, tile })}
+        onClose={() => setOpen(null)}
+      />
       <Dock filter={filter} onOpen={() => setSheet(true)} onClear={clear} />
       <FilterSheet
         open={sheet}

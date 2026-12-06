@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import course from '@/content/course'
@@ -126,4 +126,55 @@ test('patterns passed in a placement test show as mastered, and the sheet says s
   expect(tile.querySelector('.bg-correct')).not.toBeNull()
   await user.click(tile)
   expect(await screen.findByText('You knew it in a placement test. It comes back now and then.')).toBeInTheDocument()
+})
+
+test('the sheet steps through the section: ‹ and ›, the arrow keys and a swipe', async () => {
+  const user = userEvent.setup()
+  renderAt('/progress/n5-kanji')
+  const grid = screen.getByRole('list', { name: 'N5 kanji' })
+  const first = course.kanji.find((k) => k.level === 'N5')!
+  await user.click(within(grid).getAllByRole('button')[0])
+  let sheet = await screen.findByRole('dialog')
+  expect(within(sheet).getByText('1 / 79')).toBeInTheDocument()
+  expect(within(sheet).getByRole('button', { name: 'Previous' })).toBeDisabled()
+  await user.click(within(sheet).getByRole('button', { name: 'Next' }))
+  expect(within(sheet).getByText('2 / 79')).toBeInTheDocument()
+  expect(within(sheet).queryByRole('heading', { name: new RegExp(first.meaning.slice(0, 4), 'i') })).toBeNull()
+  await user.keyboard('{ArrowLeft}')
+  expect(within(sheet).getByText('1 / 79')).toBeInTheDocument()
+  await user.keyboard('{ArrowRight}{ArrowRight}')
+  expect(within(sheet).getByText('3 / 79')).toBeInTheDocument()
+  // A swipe to the left steps on; a short one doesn't.
+  const body = within(sheet).getByText('3 / 79').closest('.touch-pan-y')!
+  fireEvent.pointerDown(body, { clientX: 300, clientY: 100, pointerType: 'touch' })
+  fireEvent.pointerMove(body, { clientX: 200, clientY: 104, pointerType: 'touch' })
+  fireEvent.pointerUp(body, { clientX: 180, clientY: 104, pointerType: 'touch' })
+  sheet = screen.getByRole('dialog')
+  expect(within(sheet).getByText('4 / 79')).toBeInTheDocument()
+})
+
+test('the sheet steps to the end of a row and no further', async () => {
+  const user = userEvent.setup()
+  renderAt('/progress/hiragana')
+  const combined = screen.getByRole('list', { name: 'Hiragana combined' })
+  const last = within(combined).getAllByRole('button').at(-1)!
+  await user.click(last)
+  const sheet = await screen.findByRole('dialog')
+  expect(within(sheet).getByText('104 / 104')).toBeInTheDocument()
+  expect(within(sheet).getByRole('button', { name: 'Next' })).toBeDisabled()
+})
+
+test('words carry a reading over each kanji; single kanji tiles carry none', async () => {
+  const user = userEvent.setup()
+  renderAt('/progress/n5-words')
+  const grid = screen.getByRole('list', { name: 'N5 words' })
+  const student = within(grid).getByRole('button', { name: /^学生, / })
+  expect([...student.querySelectorAll('rt')].map((r) => r.textContent)).toEqual(['がくせい'])
+  await user.click(student)
+  const sheet = await screen.findByRole('dialog')
+  expect([...within(sheet).getByText('Made from').parentElement!.querySelectorAll('rt')]).toHaveLength(0)
+  expect(sheet.querySelectorAll('rt').length).toBeGreaterThan(0)
+  renderAt('/progress/n5-kanji')
+  const kanji = screen.getAllByRole('list', { name: 'N5 kanji', hidden: true })[0]
+  expect(kanji.querySelectorAll('rt')).toHaveLength(0)
 })
