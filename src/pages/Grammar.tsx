@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Deck } from '@/components/learn/Deck'
+import { ReportMistake } from '@/components/learn/ReportMistake'
 import { GrammarCard } from '@/components/learn/GrammarCard'
 import { ItemRow } from '@/components/learn/ItemRow'
 import { Practice } from '@/components/learn/Practice'
@@ -16,7 +17,6 @@ import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
-import { reportUrl } from '@/lib/report'
 import { cn } from '@/lib/utils'
 
 const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
@@ -68,18 +68,12 @@ function GrammarPage({ seed }: { seed?: number }) {
         <p role="status" className="sr-only">
           Card {step.index + 1} of {items.length}: {current.pattern}, {current.meaning}
         </p>
-        <Deck index={step.index} total={items.length} render={(i) => <GrammarCard pattern={items[i].pattern} />} />
-        <p className="-mt-1 text-center">
-          <a
-            href={reportUrl(current.pattern, items[step.index].id)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center px-2 text-[13px] font-semibold text-muted-foreground underline-offset-4 hover:underline"
-          >
-            Report a mistake on this card
-            <span className="sr-only"> (opens GitHub in a new tab)</span>
-          </a>
-        </p>
+        <Deck
+          index={step.index}
+          total={items.length}
+          corner={<ReportMistake text={current.pattern} id={items[step.index].id} />}
+          render={(i) => <GrammarCard pattern={items[i].pattern} />}
+        />
         <div className="mt-auto flex gap-2.5 pt-2">
           <Button
             variant="secondary"

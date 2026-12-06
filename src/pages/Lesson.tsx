@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
 import { Deck } from '@/components/learn/Deck'
+import { ReportMistake } from '@/components/learn/ReportMistake'
 import { ItemRow } from '@/components/learn/ItemRow'
 import { KanaCard } from '@/components/learn/KanaCard'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
@@ -20,7 +21,6 @@ import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
-import { reportUrl } from '@/lib/report'
 import { cn } from '@/lib/utils'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice'; questions: Question[] } | { kind: 'done' }
@@ -84,6 +84,7 @@ function LessonPage({ seed }: { seed?: number }) {
         <Deck
           index={step.index}
           total={items.length}
+          corner={<ReportMistake text={itemText(items[step.index])} id={items[step.index].id} />}
           render={(i, fresh) => {
             const it = items[i]
             return it.kind === 'kanji' ? (
@@ -95,17 +96,6 @@ function LessonPage({ seed }: { seed?: number }) {
             ) : null
           }}
         />
-        <p className="-mt-1 text-center">
-          <a
-            href={reportUrl(itemText(items[step.index]), items[step.index].id)}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center px-2 text-[13px] font-semibold text-muted-foreground underline-offset-4 hover:underline"
-          >
-            Report a mistake on this card
-            <span className="sr-only"> (opens GitHub in a new tab)</span>
-          </a>
-        </p>
         <div className="mt-auto flex gap-2.5 pt-2">
           <Button
             variant="secondary"
