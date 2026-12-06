@@ -55,13 +55,13 @@ function KunOn() {
         </Button>
       </SheetTrigger>
       <SheetContent side="bottom" showCloseButton={false} className="gap-3 px-6 pt-6 pb-7 text-base leading-relaxed">
-        <SheetTitle className="text-2xl">Two kinds of reading</SheetTitle>
+        <SheetTitle className="text-2xl">What are kun and on?</SheetTitle>
         <SheetDescription className="text-base text-foreground">Most kanji can be read in more than one way.</SheetDescription>
         <p>
-          <b>kun</b> is the native Japanese reading. It is often used when the kanji stands on its own or is followed by kana.
+          <b>kun</b> is the native Japanese reading. It's often used when the kanji stands on its own or is followed by kana.
         </p>
         <p>
-          <b>on</b> is the reading that came from Chinese. It is mostly used in words made of two or more kanji.
+          <b>on</b> is the reading that came from Chinese. It's mostly used in words made of two or more kanji.
         </p>
         <SheetClose asChild>
           <Button variant="secondary" className="mt-2 h-13 w-full rounded-full text-base font-bold">Close</Button>

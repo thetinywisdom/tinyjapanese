@@ -2,6 +2,7 @@ import { Leaf } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
+import { ROUND_LEAVE, ROUND_WHAT } from '@/components/learn/practice-state'
 import { RoundDone } from '@/components/learn/RoundDone'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
@@ -50,7 +51,7 @@ function ReviewPage({ seed }: { seed?: number }) {
         titleAs="p"
         actions={[
           { to: '/learn', label: 'Start lesson', primary: true },
-          { to: '/', label: 'Back to home' },
+          { to: '/', label: 'Back to Today' },
         ]}
       >
         <h1 className="sr-only">Review</h1>
@@ -65,7 +66,9 @@ function ReviewPage({ seed }: { seed?: number }) {
         <Practice
           key={count}
           questions={round.questions}
-          leaveNote="Everything you've answered so far is already saved."
+          title="Review"
+          leaveNote={ROUND_LEAVE}
+          leaveWhat={ROUND_WHAT}
           onItemDone={(id, firstTry) =>
             update((p) => (p.items[id] ? { ...p, items: { ...p.items, [id]: reviewItem(p.items[id], firstTry, Date.now()) } } : p))
           }

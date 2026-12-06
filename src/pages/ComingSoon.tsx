@@ -6,5 +6,5 @@ import { EmptyState } from '@/components/EmptyState'
  * happened and offers one way forward (design system: no dead end).
  */
 export default function ComingSoon({ title, note = 'Coming soon' }: { title: string; note?: string | null }) {
-  return <EmptyState icon={Sprout} title={title} note={note} actions={[{ to: '/', label: 'Back to home' }]} />
+  return <EmptyState icon={Sprout} title={title} note={note} actions={[{ to: '/', label: 'Back to Today' }]} />
 }

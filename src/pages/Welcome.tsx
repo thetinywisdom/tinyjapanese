@@ -458,7 +458,7 @@ export default function Welcome() {
               </div>
             </section>
             <p className="text-center text-balance text-muted-foreground">
-              {result.capped ? 'N3 is the highest start for now. N2 and N1 are on the way.' : 'Change it anytime in Settings.'}
+              {result.capped ? 'N3 is the highest start for now. N2 and N1 are coming.' : 'Change it anytime in Settings.'}
             </p>
           </div>
         )}

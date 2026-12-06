@@ -51,7 +51,7 @@ test('not knowing the kana ends the test there and suggests kana', async () => {
   for (let i = 0; i < 8; i++) await user.click(screen.getByRole('button', { name: 'Not sure' }))
   expect(screen.getByRole('heading', { level: 1, name: 'Start with kana' })).toBeInTheDocument()
   expect(screen.getByText('You read 0 of 8 kana.')).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Choose something else' })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('link', { name: 'Choose where to start' })).toHaveAttribute('href', '/')
 })
 
 test('Back returns to the last question with its answer still picked, and the answer can be changed', async () => {
@@ -105,7 +105,7 @@ test('the test can be left at any question, after asking', async () => {
   const user = userEvent.setup()
   await begin(user)
   await user.click(screen.getByRole('button', { name: 'Not sure' }))
-  await user.click(screen.getByRole('button', { name: 'Leave and go home' })) // a first visit: Not now and leaving go home
+  await user.click(screen.getByRole('button', { name: 'Leave and go to Today' })) // a first visit: Not now and leaving go home
   expect(screen.getByRole('alertdialog', { name: 'Leave this test?' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Keep going' }))
   expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()

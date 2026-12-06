@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router'
 import { EmptyState } from '@/components/EmptyState'
 import { LevelGate } from '@/components/LevelGate'
 import { Practice } from '@/components/learn/Practice'
+import { ROUND_LEAVE, ROUND_WHAT } from '@/components/learn/practice-state'
 import { RoundDone } from '@/components/learn/RoundDone'
 import { Button } from '@/components/ui/button'
 import course from '@/content/course'
@@ -101,7 +102,8 @@ function PracticeRound() {
         <Practice
           key={count}
           questions={round.questions}
-          leaveNote="Everything you've answered so far is already saved."
+          leaveNote={ROUND_LEAVE}
+          leaveWhat={ROUND_WHAT}
           onItemDone={(id, firstTry) =>
             update((p) => (p.items[id] ? { ...p, items: { ...p.items, [id]: reviewItem(p.items[id], firstTry, Date.now()) } } : p))
           }
