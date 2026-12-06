@@ -63,6 +63,12 @@ test('a kanji learner who skipped kana can still go back to it', async () => {
   expect(screen.getByRole('list', { name: 'Your next 5 hiragana' })).toBeInTheDocument()
 })
 
+test('a learner who has already been on kana gets no way back to it', () => {
+  startAt('N5', [learnItem('kana:あ', Date.now())])
+  renderWithProgress(<Home />)
+  expect(screen.queryByRole('button', { name: 'Learn kana first' })).toBeNull()
+})
+
 test('a new learner sees the next 5 kanji and nothing to review', () => {
   startAt('N5')
   renderWithProgress(<Home />)

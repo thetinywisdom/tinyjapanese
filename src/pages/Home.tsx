@@ -235,7 +235,8 @@ function HomePage() {
           </HomeGroup>
         )}
       </div>
-      {start !== 'kana' && kanaLearned < kanaTotal && (
+      {/* A way back to kana for someone who skipped it; gone once they have been there. */}
+      {start !== 'kana' && !Object.keys(progress.items).some((id) => id.startsWith('kana:')) && (
         <Button variant="ghost" className="mx-auto h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setStart('kana')}>
           Learn kana first
         </Button>
