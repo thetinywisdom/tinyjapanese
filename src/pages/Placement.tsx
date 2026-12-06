@@ -7,6 +7,7 @@ import { ItemTile } from '@/components/learn/ItemTile'
 import { Pieces, Ruby } from '@/components/learn/Ruby'
 import { LevelGate } from '@/components/LevelGate'
 import { BackLink } from '@/components/BackLink'
+import { Leave } from '@/components/learn/SessionHeader'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
@@ -149,6 +150,8 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
   const [answers, setAnswers] = useState<(string | null | undefined)[][]>(() => stages.map(() => []))
   const [done, setDone] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
+  // Where Not now and leaving go: home on a first visit, else Settings, where the tests live.
+  const exitTo = area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'
 
   useEffect(() => {
     if (done) heading.current?.focus()
@@ -165,7 +168,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
       <main className={column}>
         {/* A page, not a card: the title says where you are, one line says what it is (design system, Hierarchy). */}
         <div className="grid animate-rise gap-2 pt-1">
-          <BackLink to={area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'} label="Back" />
+          <BackLink to={exitTo} label="Back" />
           <h1 className="text-3xl font-bold tracking-[-0.01em]">{info.title}</h1>
           <p className="text-base text-muted-foreground">{info.intro}</p>
         </div>
@@ -174,7 +177,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
             Start the test
           </Button>
           <Button asChild variant="ghost" className={cn(bigButton, 'text-muted-foreground')}>
-            <Link to={area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'}>Not now</Link>
+            <Link to={exitTo}>Not now</Link>
           </Button>
         </div>
       </main>
@@ -207,13 +210,22 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
     <main className={column}>
       <h1 className="sr-only">{info.title}</h1>
       <div className="flex items-center gap-2 text-base font-bold">
-        <Button type="button" variant="ghost" onClick={back} className="-ml-3 h-11 rounded-full px-3 text-base font-bold">
+        {/* Its own key: React would otherwise reuse the intro's dark Start button here, and the
+            colour transition showed Back dark for a moment, as if pressed. */}
+        <Button key="test-back" type="button" variant="ghost" onClick={back} className="-ml-3 h-11 rounded-full px-3 text-base font-bold">
           <ChevronLeft className="size-4" strokeWidth={2.5} aria-hidden="true" />
           Back
         </Button>
         <span className="ml-auto">
           {info.stageName(stage)} · {at.question + 1} of {questions.length}
         </span>
+        {/* Back steps to the last question; this leaves the test, as the session ✕ does elsewhere. */}
+        <Leave
+          to={exitTo}
+          confirm="Your answers so far won't be saved."
+          what={{ title: 'Leave this test?', stay: 'Keep going', leave: 'Leave test' }}
+          className="-mr-1.5 size-11 shrink-0 rounded-full text-muted-foreground"
+        />
       </div>
       <Progress value={(at.question / questions.length) * 100} aria-label="Test progress" className="h-1" />
       <Card key={`${at.stage}-${at.question}`} className="animate-rise items-center gap-2 rounded-3xl px-5 py-5 text-center">

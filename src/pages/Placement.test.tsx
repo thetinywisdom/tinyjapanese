@@ -94,3 +94,13 @@ test('verb forms passed count as mastered, the missed ones stay to learn, and it
   for (const item of Object.values(items)) expect(itemState(item)).toBe('known')
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ verbs: 'N4' })
 })
+
+test('the test can be left at any question, after asking', async () => {
+  const user = userEvent.setup()
+  await begin(user)
+  await user.click(screen.getByRole('button', { name: 'Not sure' }))
+  await user.click(screen.getByRole('button', { name: 'Leave and go home' })) // a first visit: Not now and leaving go home
+  expect(screen.getByRole('alertdialog', { name: 'Leave this test?' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Keep going' }))
+  expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
+})
