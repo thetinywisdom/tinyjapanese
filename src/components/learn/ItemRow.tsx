@@ -5,12 +5,13 @@ import { cn } from '@/lib/utils'
 import { ItemTile } from './ItemTile'
 import { StackTile } from '@/pages/progress/parts'
 
-/** About how wide an item’s tile is, in px, for fitting a row: square for one character, else a pill. */
-export function tileWidth(item: LessonItem): number {
-  const text = itemText(item)
-  const n = [...text].length
-  if (n === 1) return itemFurigana(item) ? 56 : 44
-  return 24 + 20 * n
+/** About how wide an item's tile is, in px, for fitting a row: square for one character, else a pill. Rows with
+ * furigana anywhere are taller, and their squares wider to match. */
+export function tileWidth(item: LessonItem, tall: boolean): number {
+  const n = [...itemText(item)].length
+  if (n === 1) return tall ? 56 : 44
+  // 20px a character, 24px of padding and 2px of border.
+  return 26 + 20 * n
 }
 
 /**
@@ -19,11 +20,14 @@ export function tileWidth(item: LessonItem): number {
  */
 export function fitRow(items: LessonItem[], width: number, gap = 8): number {
   if (!width) return Math.min(items.length, 6)
+  // A few px to spare, so rounding in the real tiles never pushes the stack onto a second line.
+  width -= 4
+  const tall = items.some((i) => itemFurigana(i))
+  const stack = (tall ? 56 : 44) + gap
   let used = 0
   for (let n = 0; n < items.length; n++) {
-    const w = tileWidth(items[n]) + (n ? gap : 0)
-    const left = items.length - n - 1
-    const room = left > 0 ? 44 + gap : 0
+    const w = tileWidth(items[n], tall) + (n ? gap : 0)
+    const room = n < items.length - 1 ? stack : 0
     if (used + w + room > width) return Math.max(1, n)
     used += w
   }

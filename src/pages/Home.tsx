@@ -21,7 +21,10 @@ import { Logo } from '@/components/Logo'
 
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** A group’s one card (design system, Layout): the content of each Home group sits in it. */
-const groupCard = 'flex flex-col gap-4 rounded-2xl bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]'
+// Side by side (tablet and up) each card takes four rows of the page's grid: title, tiles, line, buttons. Cards in a
+// row share those rows, so their main buttons line up even when one card has no line.
+const groupCard =
+  'flex flex-col gap-4 rounded-2xl bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)] sm:row-span-4 sm:grid sm:grid-rows-subgrid sm:content-start'
 
 /**
  * Home’s groups come in one after another only the first time Home shows after the app opens.
@@ -84,6 +87,7 @@ function HomePage() {
     round.some((i) => i.id.startsWith('grammar:')) && 'grammar patterns',
   ].filter((k): k is string => Boolean(k))
   const [reviewRow, reviewWidth] = useWidth<HTMLUListElement>()
+  const [learnRow, learnWidth] = useWidth<HTMLUListElement>()
   const dueAll = round.map((i) => courseItem(course, i.id)).filter((i): i is LessonItem => i !== null)
   const dueTiles = dueAll.slice(0, fitRow(dueAll, reviewWidth))
   const level = currentLevel(course, progress)
@@ -114,10 +118,17 @@ function HomePage() {
         <HomeGroup label="Learn new" order={order(0)}>
           {upcoming.length ? (
             <>
-              <ItemRow items={upcoming} label={`Your next ${describeItems(upcoming)}`} className="justify-start" />
+              {/* One row, like Review's: when the lesson's tiles don't all fit, the last few become a +N stack. */}
+              <ItemRow
+                items={upcoming.slice(0, fitRow(upcoming, learnWidth))}
+                more={upcoming.length - fitRow(upcoming, learnWidth)}
+                rowRef={learnRow}
+                label={`Your next ${describeItems(upcoming)}`}
+                className="justify-start"
+              />
               {pathMeter}
               {/* With reviews due, Start review gets the filled button: reviews keep what you’ve learned. */}
-              <Button asChild variant={round.length ? 'secondary' : 'default'} className={`${bigButton} mt-auto`}>
+              <Button asChild variant={round.length ? 'secondary' : 'default'} className={bigButton}>
                 <Link to="/learn">Start lesson</Link>
               </Button>
             </>
@@ -139,7 +150,9 @@ function HomePage() {
                 levelOf={(i) => fillLevel(progress.items[i.id])}
                 className="justify-start"
               />
-              <div className="mt-auto grid gap-1">
+              {/* No line here: an empty row keeps Start review level with Start lesson beside it. */}
+              <div aria-hidden="true" className="hidden sm:block" />
+              <div className="grid content-start gap-1">
                 <Button asChild className={bigButton}>
                   <Link to="/review">Start review</Link>
                 </Button>
@@ -150,7 +163,7 @@ function HomePage() {
             </>
           ) : (
             // All caught up: a quiet mark, and practice as the one way forward.
-            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center">
+            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center sm:row-span-3">
               <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary/70">
                 <Leaf className="size-6" strokeWidth={2} />
               </span>
@@ -176,7 +189,7 @@ function HomePage() {
             )}
             <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="Verb forms" />
             {form && (
-              <div className="mt-auto grid gap-1">
+              <div className="grid content-start gap-1">
                 <Button asChild variant="secondary" className={bigButton}>
                   <Link to="/verbs">Learn this form</Link>
                 </Button>
@@ -198,7 +211,7 @@ function HomePage() {
             )}
             <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar`} />
             {grammarNext.length > 0 && (
-              <div className="mt-auto grid gap-1">
+              <div className="grid content-start gap-1">
                 <Button asChild variant="secondary" className={bigButton}>
                   <Link to="/grammar">
                     Learn {grammarNext.length} {grammarNext.length === 1 ? 'pattern' : 'patterns'}
