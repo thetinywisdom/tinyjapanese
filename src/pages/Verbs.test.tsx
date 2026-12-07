@@ -23,6 +23,12 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
   await user.click(screen.getByRole('button', { name: 'Next' }))
   expect(screen.getByRole('heading', { level: 2, name: /^する and 来/ })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Practice it' }))
+  // A pause before practice, with the way back to the lesson.
+  expect(screen.getByRole('heading', { level: 1, name: 'Time to practice' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Back' }))
+  expect(screen.getByRole('heading', { level: 2, name: /^する and 来/ })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Practice it' }))
+  await user.click(screen.getByRole('button', { name: 'Start practice' }))
   for (const q of lessonPractice(FORMS[0], seeded(3))) {
     expect(screen.getByText(`Type its ${q.formName}`)).toBeInTheDocument()
     await user.type(screen.getByRole('textbox'), toRomaji(q.answer.kana) + '{Enter}')
@@ -55,5 +61,6 @@ test('the te-form card for u-verbs shows each ending by last sound, and 行く',
 test('with every form learned, it says so', () => {
   seedProgress(FORMS.map((f) => learnItem(`form:${f.key}`, 1)))
   renderWithProgress(<Verbs />, '/verbs')
-  expect(screen.getByText("You've learned every verb form.")).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: "You've learned every verb form" })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Back to Today' })).toHaveAttribute('href', '/')
 })

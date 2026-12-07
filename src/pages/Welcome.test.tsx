@@ -47,6 +47,18 @@ test('the climb stops at the first miss, teaches it, and lessons start at its le
   expect(startLevel()).toBe('N4')
 })
 
+test('after a miss, Back shows the pick again, so it can be changed', async () => {
+  const user = userEvent.setup()
+  await climb(user)
+  await user.click(screen.getByRole('button', { name: 'o' }))
+  expect(screen.getByRole('heading', { level: 1, name: 'Let’s learn this one' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Back' }))
+  expect(screen.getByRole('button', { name: 'o' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByRole('button', { name: 'a' })).toHaveAttribute('aria-pressed', 'false')
+  await user.click(screen.getByRole('button', { name: 'a' }))
+  expect(screen.getByRole('heading', { level: 1, name: /And this one\?/ })).toBeInTheDocument()
+})
+
 test('Not yet on the first kana starts with kana, and Back undoes each step', async () => {
   const user = userEvent.setup()
   await climb(user)

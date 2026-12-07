@@ -32,6 +32,7 @@ export function SessionHeader({
   headingRef,
   leaveTo,
   leaveWhat,
+  leaveBack,
 }: {
   title: ReactNode
   /** The title is the page's h1. */
@@ -47,6 +48,8 @@ export function SessionHeader({
   /** Where ✕ goes (home unless given), and how its question is worded. */
   leaveTo?: string
   leaveWhat?: { title: string; stay: string; leave: string }
+  /** A step back instead of out: shown in the leave question. */
+  leaveBack?: { label: string; onClick: () => void }
 }) {
   // Outside the app's router (a component test), there is nowhere to go back to.
   const routed = useInRouterContext()
@@ -56,7 +59,7 @@ export function SessionHeader({
   return (
     <div className="grid gap-2">
       <div className="flex items-center gap-1 text-base font-bold">
-        {routed && <Leave confirm={confirm} to={leaveTo} what={leaveWhat} />}
+        {routed && <Leave confirm={confirm} to={leaveTo} what={leaveWhat} back={leaveBack} />}
         <Title
           ref={heading ? headingRef : undefined}
           tabIndex={heading && headingRef ? -1 : undefined}
@@ -81,7 +84,9 @@ export function Leave({
   to = '/',
   what = { title: 'Leave this round?', stay: 'Keep going', leave: 'Leave round' },
   className,
+  back,
 }: {
+  back?: { label: string; onClick: () => void }
   confirm?: string
   to?: string
   what?: { title: string; stay: string; leave: string }
@@ -110,6 +115,11 @@ export function Leave({
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel variant="default">{what.stay}</AlertDialogCancel>
+            {back && (
+              <AlertDialogAction variant="secondary" onClick={back.onClick}>
+                {back.label}
+              </AlertDialogAction>
+            )}
             <AlertDialogAction variant="ghost" onClick={() => navigate(to)}>
               {what.leave}
             </AlertDialogAction>

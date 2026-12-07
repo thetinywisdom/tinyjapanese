@@ -506,7 +506,7 @@ function Result({
           </Button>
         )}
         <Button asChild variant="secondary" className={bigButton}>
-          <Link to="/">Not now</Link>
+          <Link to={flow ? '/' : '/settings'}>Not now</Link>
         </Button>
         {changeAnswers}
       </FixedActions>

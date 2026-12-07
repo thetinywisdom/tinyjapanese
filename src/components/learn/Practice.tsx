@@ -2,7 +2,7 @@ import { useEffect, useReducer, useRef } from 'react'
 import type { Question } from '@/learn/questions'
 import { HowItWorks } from './HowItWorks'
 import { MeaningQuestionView } from './MeaningQuestionView'
-import { firstTry, practiceReducer, startPractice } from './practice-state'
+import { firstTry, practiceReducer, startPractice, type PracticeState } from './practice-state'
 import { ReadingQuestionView } from './ReadingQuestionView'
 import { SessionHeader } from './SessionHeader'
 
@@ -18,6 +18,8 @@ export function Practice({
   leaveNote = LESSON_LEAVE,
   leaveWhat = LESSON_WHAT,
   title = 'Practice',
+  onLookAgain,
+  resume,
 }: {
   questions: Question[]
   onFinish: (firstTry: Record<string, boolean>) => void
@@ -29,8 +31,12 @@ export function Practice({
   leaveWhat?: { title: string; stay: string; leave: string }
   /** The header's title: what kind of round this is. */
   title?: string
+  /** Back to what was taught, from the leave question, with the practice so far to pick up again. */
+  onLookAgain?: (sofar: PracticeState) => void
+  /** A practice paused by onLookAgain, to carry on where it was. */
+  resume?: PracticeState
 }) {
-  const [state, dispatch] = useReducer(practiceReducer, questions, startPractice)
+  const [state, dispatch] = useReducer(practiceReducer, questions, (q) => resume ?? startPractice(q))
   const { queue, pos, phase, done } = state
   const reported = useRef(new Set<string>())
 
@@ -63,6 +69,7 @@ export function Practice({
         value={((pos + (phase.kind === 'right' ? 1 : 0)) / queue.length) * 100}
         label="Practice progress"
         confirm={leaveNote}
+        leaveBack={onLookAgain ? { label: 'Look at them again', onClick: () => onLookAgain(state) } : undefined}
         leaveWhat={leaveWhat}
       />
       {phase.kind === 'how' ? (

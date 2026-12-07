@@ -1,4 +1,4 @@
-import { ChevronLeft } from 'lucide-react'
+import { Check, ChevronLeft } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router'
@@ -345,6 +345,8 @@ export default function Welcome() {
     return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? { k: 'f' } : { k: 'w' }
   })
   const [burst, setBurst] = useState<{ k: number; id: number } | null>(null)
+  /** What was picked on each step, so Back shows it again and it can be changed. */
+  const [picks, setPicks] = useState<Record<number, string>>({})
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
 
@@ -372,6 +374,7 @@ export default function Welcome() {
     go(prev)
   }
   const answer = (i: number, option: string) => {
+    setPicks((p) => ({ ...p, [i]: option }))
     if (option !== STAIR[i].answer) return go({ k: 't', i }) // a wrong pick is a "Not yet": it's taught, the climb stops
     if (progress.settings.sound !== false) playWin(i)
     setBurst({ k: i + 1, id: Date.now() })
@@ -451,15 +454,18 @@ export default function Welcome() {
             {STAIR[state.i].options.map((o) => (
               <button
                 key={o}
+                aria-pressed={picks[state.i] === o}
                 type="button"
                 lang={STAIR[state.i].romaji ? undefined : 'ja'}
                 onClick={() => answer(state.i, o)}
                 className={cn(
                   'tj-stair-option flex h-13 items-center justify-center rounded-2xl bg-card text-xl text-foreground shadow-[inset_0_0_0_1px_var(--border)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
                   STAIR[state.i].romaji ? 'font-bold' : 'font-jp font-medium',
+                  picks[state.i] === o && 'relative bg-primary/10 shadow-[inset_0_0_0_2px_var(--primary)]',
                 )}
               >
                 {o}
+                {picks[state.i] === o && <Check className="absolute right-4 size-4 animate-rise-sm text-primary" strokeWidth={3} aria-hidden="true" />}
               </button>
             ))}
           </div>

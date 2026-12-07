@@ -1,7 +1,8 @@
-import { PenLine } from 'lucide-react'
+import { ChevronLeft, PenLine } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { EmptyState } from '@/components/EmptyState'
 import { Card } from '@/components/ui/card'
 import { SessionHeader } from '@/components/learn/SessionHeader'
@@ -199,15 +200,25 @@ export default function Write() {
         </div>
       </Card>
       <p className="px-2 text-base text-muted-foreground">Watch the order, then trace it with your finger or mouse.</p>
-      <div className="mt-auto grid gap-2 pt-2">
+      <div className="mt-auto flex gap-3 pt-2">
+        <Button
+          type="button"
+          variant="secondary"
+          aria-label="Previous"
+          disabled={index === 0}
+          className="size-12 shrink-0 rounded-full"
+          onClick={() => setIndex(index - 1)}
+        >
+          <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
+        </Button>
         {last ? (
-          <Button asChild className={bigButton}>
+          <Button asChild className={cn(bigButton, 'flex-1')}>
             <Link to="/">Done</Link>
           </Button>
         ) : (
           <Button
             type="button"
-            className={bigButton}
+            className={cn(bigButton, 'flex-1')}
             onClick={() => {
               setIndex(index + 1)
             }}
