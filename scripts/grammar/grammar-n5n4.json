@@ -241,11 +241,11 @@
         "form": "が"
       },
       {
-        "ja": "何が飲みたい？",
-        "en": "What do you want to drink?",
-        "source": "tatoeba",
-        "sourceId": "672326",
-        "enSourceId": "400184",
+        "ja": "誰が来ましたか？",
+        "en": "Who came?",
+        "source": "komichi",
+        "sourceId": "",
+        "enSourceId": "",
         "form": "が"
       },
       {
@@ -459,10 +459,10 @@
     "examples": [
       {
         "ja": "家に帰るよ。",
-        "en": "I leave to go home.",
+        "en": "I'm going home.",
         "source": "tatoeba",
         "sourceId": "187096",
-        "enSourceId": "24233",
+        "enSourceId": "",
         "form": "に"
       },
       {
@@ -999,10 +999,10 @@
     "examples": [
       {
         "ja": "秋ですね。",
-        "en": "Autumn is here.",
+        "en": "It's autumn, isn't it?",
         "source": "tatoeba",
         "sourceId": "10724051",
-        "enSourceId": "266339",
+        "enSourceId": "",
         "form": "ね"
       },
       {
@@ -1015,10 +1015,10 @@
       },
       {
         "ja": "早かったね。",
-        "en": "You are early.",
+        "en": "That was quick, wasn't it?",
         "source": "tatoeba",
         "sourceId": "140581",
-        "enSourceId": "273992",
+        "enSourceId": "",
         "form": "ね"
       }
     ],
@@ -1264,7 +1264,7 @@
     "level": "N5",
     "pattern": "何も・誰も 〜ない",
     "meaning": "nothing / nobody",
-    "attach": "question word + も + negative verb",
+    "attach": "question word (+ particle) + も + negative: 何も, 誰も, どこにも",
     "note": "The verb must be negative: 何も食べなかった = I ate nothing.",
     "examples": [
       {
@@ -1621,7 +1621,7 @@
     "pattern": "〜ない",
     "meaning": "don't (plain negative)",
     "attach": "verb ない form",
-    "note": "Group 1 verbs move to the a-sound: 書く → 書かない. ある becomes just ない.",
+    "note": "Group 1 verbs move to the a-sound: 書く → 書かない. Verbs ending in う take わ: 買う → 買わない. ある becomes just ない.",
     "examples": [
       {
         "ja": "新聞読まないの？",
@@ -2291,7 +2291,7 @@
     "level": "N5",
     "pattern": "〜から (reason)",
     "meaning": "because, so",
-    "attach": "plain or polite form + から",
+    "attach": "plain or polite form + から (noun / な-adjective + だから)",
     "note": "The reason comes first: 雨だから行かない = it is raining, so I will not go.",
     "examples": [
       {
@@ -2740,7 +2740,7 @@
     "level": "N5",
     "pattern": "まだ",
     "meaning": "still; not yet",
-    "attach": "まだ + verb て form + いない",
+    "attach": "まだ + verb て form + いる (still) / まだ + verb て form + いない (not yet)",
     "note": "For \"not yet\" use まだ〜ていない, not the past negative.",
     "examples": [
       {
@@ -2785,15 +2785,15 @@
     "level": "N5",
     "pattern": "〜に行く (purpose)",
     "meaning": "go (somewhere) to do",
-    "attach": "verb stem / noun + に行く (来る / 帰る)",
+    "attach": "verb stem / action noun (買い物, 散歩) + に行く (来る / 帰る)",
     "note": "The verb before に is the stem: 買いに行く, not 買うに行く.",
     "examples": [
       {
         "ja": "海を見に行こう。",
-        "en": "Let's go to the beach.",
+        "en": "Let's go see the sea.",
         "source": "tatoeba",
         "sourceId": "1624708",
-        "enSourceId": "34867",
+        "enSourceId": "",
         "form": "に"
       },
       {
@@ -2830,31 +2830,31 @@
     "level": "N5",
     "pattern": "〜でしょう",
     "meaning": "probably; ..., right?",
-    "attach": "plain form / noun + でしょう",
+    "attach": "verb / い-adjective plain form + でしょう; noun / な-adjective (no だ) + でしょう",
     "note": "With rising tone it checks that the listener agrees.",
     "examples": [
       {
         "ja": "明日は雨でしょう。",
-        "en": "It will rain tomorrow.",
+        "en": "It will probably rain tomorrow.",
         "source": "tatoeba",
         "sourceId": "10899451",
-        "enSourceId": "1345228",
+        "enSourceId": "",
         "form": "でしょう"
       },
       {
         "ja": "来年は会えるでしょう。",
-        "en": "I'll be able to see you next year.",
+        "en": "We'll probably be able to meet next year.",
         "source": "tatoeba",
         "sourceId": "78581",
-        "enSourceId": "325127",
+        "enSourceId": "",
         "form": "でしょう"
       },
       {
         "ja": "手紙は明日着くでしょう。",
-        "en": "The letter will arrive tomorrow.",
+        "en": "The letter will probably arrive tomorrow.",
         "source": "tatoeba",
         "sourceId": "148572",
-        "enSourceId": "265987",
+        "enSourceId": "",
         "form": "でしょう"
       }
     ],
@@ -2966,7 +2966,7 @@
     "pattern": "〜な + noun",
     "meaning": "な-adjective before a noun",
     "attach": "な-adjective + な + noun",
-    "note": "な appears only before a noun; at the end of a sentence use だ or です.",
+    "note": "Before a noun, a な-adjective takes な; at the end of a sentence use だ or です instead.",
     "examples": [
       {
         "ja": "きれいな花ですね！",
@@ -3009,7 +3009,7 @@
     "id": "n5-kute",
     "level": "N5",
     "pattern": "〜くて",
-    "meaning": "and (joining い-adjectives)",
+    "meaning": "and; (and) so (joining い-adjectives)",
     "attach": "い-adjective, drop い + くて",
     "note": "For な-adjectives and nouns use で: 静かで, 学生で.",
     "examples": [
@@ -3055,7 +3055,7 @@
     "level": "N5",
     "pattern": "〜なる",
     "meaning": "become",
-    "attach": "い-adjective, drop い + くなる; noun / な-adjective + になる",
+    "attach": "い-adjective, drop い + くなる (いい → よくなる); noun / な-adjective + になる",
     "examples": [
       {
         "ja": "風が強くなった。",
@@ -3239,10 +3239,10 @@
     "examples": [
       {
         "ja": "紙がほしい。",
-        "en": "I need some paper.",
+        "en": "I want some paper.",
         "source": "tatoeba",
         "sourceId": "151216",
-        "enSourceId": "263339",
+        "enSourceId": "",
         "form": "ほしい"
       },
       {
@@ -3353,7 +3353,7 @@
       }
     ],
     "blank": {
-      "example": 0,
+      "example": 1,
       "answer": "あります",
       "choices": [
         "あります",
@@ -3522,10 +3522,10 @@
       },
       {
         "ja": "じゃ、少しだけ。",
-        "en": "Maybe just a short one.",
+        "en": "Well then, just a little.",
         "source": "tatoeba",
         "sourceId": "215731",
-        "enSourceId": "53032",
+        "enSourceId": "",
         "form": "だけ"
       }
     ],
@@ -3546,8 +3546,8 @@
     "level": "N5",
     "pattern": "〜ぐらい",
     "meaning": "about (an amount)",
-    "attach": "number + ぐらい (くらい)",
-    "note": "For a point in time, use ごろ instead.",
+    "attach": "number / quantity word (どれ, これ) + ぐらい (くらい)",
+    "note": "For a point in time, ごろ is the usual word: 三時ごろ.",
     "examples": [
       {
         "ja": "何日ぐらい行くの？",
@@ -3603,10 +3603,10 @@
       },
       {
         "ja": "何時ごろ帰るの？",
-        "en": "When are you going home?",
+        "en": "About what time are you going home?",
         "source": "tatoeba",
         "sourceId": "1751953",
-        "enSourceId": "398929",
+        "enSourceId": "",
         "form": "ごろ"
       },
       {
@@ -3681,7 +3681,7 @@
     "pattern": "どうして",
     "meaning": "why",
     "attach": "question word",
-    "note": "なぜ means the same and is a bit more formal.",
+    "note": "なぜ means the same and is a bit more formal: なぜ聞くの？",
     "examples": [
       {
         "ja": "どうして私なの？",
@@ -3692,20 +3692,20 @@
         "form": "どうして"
       },
       {
-        "ja": "なぜ聞くの？",
+        "ja": "どうして聞くの？",
         "en": "Why do you ask?",
-        "source": "tatoeba",
-        "sourceId": "1596597",
-        "enSourceId": "1368",
-        "form": "なぜ"
+        "source": "komichi",
+        "sourceId": "",
+        "enSourceId": "",
+        "form": "どうして"
       },
       {
-        "ja": "なぜ早く来たの。",
+        "ja": "どうして早く来たの？",
         "en": "Why did you come early?",
-        "source": "tatoeba",
-        "sourceId": "199167",
-        "enSourceId": "36366",
-        "form": "なぜ"
+        "source": "komichi",
+        "sourceId": "",
+        "enSourceId": "",
+        "form": "どうして"
       }
     ],
     "blank": {
@@ -3967,10 +3967,10 @@
       },
       {
         "ja": "誰に送るの？",
-        "en": "Who are they for?",
+        "en": "Who are you sending it to?",
         "source": "tatoeba",
         "sourceId": "136739",
-        "enSourceId": "276497",
+        "enSourceId": "",
         "form": "誰"
       }
     ],
@@ -4036,7 +4036,7 @@
     "pattern": "何",
     "meaning": "what",
     "attach": "question word",
-    "note": "Read なん before で, の, ですか and counters, otherwise なに.",
+    "note": "Read なん before t, d and n sounds (何と, 何だ, 何の, 何ですか) and before counters (何時, 何人); otherwise なに (何を, 何が). 何で is なんで for \"why\" but なにで for \"by what means\".",
     "examples": [
       {
         "ja": "何を食べた？",
@@ -4169,7 +4169,7 @@
     "level": "N5",
     "pattern": "〜の (one)",
     "meaning": "one (in place of a noun)",
-    "attach": "adjective + の",
+    "attach": "verb plain form / い-adjective + の; な-adjective + な + の",
     "note": "Saves repeating a noun: 赤いの = the red one.",
     "examples": [
       {
@@ -4267,7 +4267,7 @@
         "source": "tatoeba",
         "sourceId": "184819",
         "enSourceId": "21949",
-        "form": "うと思っている"
+        "form": "行こうと思っている"
       },
       {
         "ja": "もっと運動しようと思います。",
@@ -4275,7 +4275,7 @@
         "source": "tatoeba",
         "sourceId": "193297",
         "enSourceId": "30462",
-        "form": "うと思います"
+        "form": "しようと思います"
       },
       {
         "ja": "手紙を書こうと思ってるんだ。",
@@ -4283,17 +4283,17 @@
         "source": "tatoeba",
         "sourceId": "10868206",
         "enSourceId": "6873119",
-        "form": "うと思ってる"
+        "form": "書こうと思ってる"
       }
     ],
     "blank": {
       "example": 0,
-      "answer": "うと思っている",
+      "answer": "行こうと思っている",
       "choices": [
-        "うと思っている",
-        "ても",
-        "たら",
-        "ながら"
+        "行こうと思っている",
+        "行っても",
+        "行ったら",
+        "行きながら"
       ]
     },
     "order": 2
@@ -4392,7 +4392,7 @@
     "level": "N4",
     "pattern": "可能形",
     "meaning": "can (do)",
-    "attach": "group 1: u-sound to e + る; group 2: drop る + られる; する → できる",
+    "attach": "group 1: u-sound to e + る; group 2: drop る + られる; する → できる; 来る → 来られる (こられる)",
     "note": "The object often switches from を to が: 日本語が話せる.",
     "examples": [
       {
@@ -4482,7 +4482,7 @@
     "level": "N4",
     "pattern": "受身形",
     "meaning": "be (done) (passive)",
-    "attach": "group 1: u-sound to a + れる; group 2: drop る + られる; する → される",
+    "attach": "group 1: u-sound to a + れる (う → わ: 買われる); group 2: drop る + られる; する → される; 来る → 来られる (こられる)",
     "note": "The person who does the action is marked with に.",
     "examples": [
       {
@@ -4527,7 +4527,7 @@
     "level": "N4",
     "pattern": "使役形",
     "meaning": "make / let (someone) do",
-    "attach": "group 1: u-sound to a + せる; group 2: drop る + させる; する → させる",
+    "attach": "group 1: u-sound to a + せる (う → わ: 買わせる); group 2: drop る + させる; する → させる; 来る → 来させる (こさせる)",
     "note": "Whether it means \"make\" or \"let\" depends on context.",
     "examples": [
       {
@@ -4572,7 +4572,7 @@
     "level": "N4",
     "pattern": "使役受身",
     "meaning": "be made to (do)",
-    "attach": "causative + passive: 食べさせられる; group 1 often 〜される: 待たされる",
+    "attach": "causative + passive: 食べさせられる; group 1 often shortens to 〜される (待たされる), but not verbs ending in す (話させられる)",
     "note": "Shows the speaker had to do it against their wishes.",
     "examples": [
       {
@@ -4621,10 +4621,10 @@
     "examples": [
       {
         "ja": "私に行かせてください。",
-        "en": "Let me go!",
+        "en": "Please let me go.",
         "source": "tatoeba",
         "sourceId": "164396",
-        "enSourceId": "250112",
+        "enSourceId": "",
         "form": "行かせてください"
       },
       {
@@ -4809,10 +4809,10 @@
       },
       {
         "ja": "開けてみよう。",
-        "en": "Let's open it.",
+        "en": "Let's try opening it.",
         "source": "tatoeba",
         "sourceId": "3496835",
-        "enSourceId": "2249536",
+        "enSourceId": "",
         "form": "てみよう"
       },
       {
@@ -5383,10 +5383,10 @@
     "examples": [
       {
         "ja": "来週は本を読んだりテレビを見たりします。",
-        "en": "Next week, I will probably read a book and watch TV.",
+        "en": "Next week, I'll do things like read books and watch TV.",
         "source": "tatoeba",
         "sourceId": "1588525",
-        "enSourceId": "1588528",
+        "enSourceId": "",
         "form": "たりします"
       },
       {
@@ -5558,7 +5558,7 @@
     "level": "N4",
     "pattern": "〜たら",
     "meaning": "if; when (once)",
-    "attach": "verb た form + ら; い-adjective かったら; noun + だったら",
+    "attach": "verb た form + ら (行ったら, 行かなかったら); い-adjective, drop い + かったら; noun / な-adjective + だったら",
     "note": "The most flexible conditional; works for one-time events and for \"once X happens\".",
     "examples": [
       {
@@ -5603,7 +5603,7 @@
     "level": "N4",
     "pattern": "〜ば",
     "meaning": "if",
-    "attach": "group 1: u-sound to e + ば; group 2: drop る + れば; い-adjective: ければ",
+    "attach": "group 1: u-sound to e + ば; group 2: drop る + れば; する → すれば; 来る → 来れば (くれば); い-adjective: ければ; noun / な-adjective + なら",
     "note": "Focuses on the condition needed for the result.",
     "examples": [
       {
@@ -5648,7 +5648,7 @@
     "level": "N4",
     "pattern": "〜と (conditional)",
     "meaning": "when(ever), if (always results)",
-    "attach": "verb dictionary form / ない form + と",
+    "attach": "verb dictionary form / ない form + と; い-adjective + と; noun / な-adjective + だと",
     "note": "The result is automatic, so it cannot be a request, wish or plan.",
     "examples": [
       {
@@ -5698,10 +5698,10 @@
     "examples": [
       {
         "ja": "お金ならあるよ。",
-        "en": "We have money.",
+        "en": "If it's money you need, I have some.",
         "source": "tatoeba",
         "sourceId": "9943121",
-        "enSourceId": "9943118",
+        "enSourceId": "",
         "form": "なら"
       },
       {
@@ -5738,7 +5738,7 @@
     "level": "N4",
     "pattern": "〜ても",
     "meaning": "even if, even though",
-    "attach": "verb て form + も; い-adjective くても; noun + でも",
+    "attach": "verb て form + も; い-adjective, drop い + くても (いい → よくても); noun / な-adjective + でも",
     "examples": [
       {
         "ja": "雨が降っても、自転車で行きます。",
@@ -5827,7 +5827,7 @@
     "pattern": "〜ばよかった",
     "meaning": "I should have (done)",
     "attach": "verb ば form + よかった",
-    "note": "Expresses regret about something you did not do.",
+    "note": "Regret about something that was not done; with のに it often blames someone else: 電話すればよかったのに.",
     "examples": [
       {
         "ja": "電話すればよかったのに。",
@@ -5888,7 +5888,7 @@
         "source": "tatoeba",
         "sourceId": "9888790",
         "enSourceId": "24687",
-        "form": "らいい"
+        "form": "たらいい"
       },
       {
         "ja": "いつ電話すればいい？",
@@ -5960,7 +5960,7 @@
     "level": "N4",
     "pattern": "〜ようになる",
     "meaning": "come to (do), become able to",
-    "attach": "verb dictionary form / potential form + ようになる",
+    "attach": "verb dictionary form / potential form / ない form + ようになる",
     "note": "Describes a gradual change in ability or habit.",
     "examples": [
       {
@@ -5973,10 +5973,10 @@
       },
       {
         "ja": "英語を話せるようになるだろう。",
-        "en": "You will be able to speak English.",
+        "en": "You'll probably be able to speak English.",
         "source": "tatoeba",
         "sourceId": "189022",
-        "enSourceId": "26169",
+        "enSourceId": "",
         "form": "ようになる"
       },
       {
@@ -6107,10 +6107,10 @@
       },
       {
         "ja": "このドレスは高そうだ。",
-        "en": "That dress seems to be very expensive.",
+        "en": "This dress looks expensive.",
         "source": "tatoeba",
         "sourceId": "223442",
-        "enSourceId": "60777",
+        "enSourceId": "",
         "form": "そう"
       },
       {
@@ -6229,7 +6229,7 @@
     "level": "N4",
     "pattern": "〜みたい",
     "meaning": "seems like; like",
-    "attach": "plain form / noun + みたい",
+    "attach": "verb / い-adjective plain form + みたい; noun / な-adjective (no だ) + みたい",
     "note": "Casual counterpart of ようだ.",
     "examples": [
       {
@@ -6279,10 +6279,10 @@
     "examples": [
       {
         "ja": "今夜は雨のようだ。",
-        "en": "I'm afraid it'll rain tonight.",
+        "en": "It looks like it will rain tonight.",
         "source": "tatoeba",
         "sourceId": "171129",
-        "enSourceId": "243350",
+        "enSourceId": "",
         "form": "ようだ"
       },
       {
@@ -6363,7 +6363,7 @@
     "level": "N4",
     "pattern": "〜はずだ",
     "meaning": "should (be), is expected to",
-    "attach": "plain form / noun + の + はずだ",
+    "attach": "plain form / な-adjective + な / noun + の + はずだ",
     "note": "A conclusion from facts or reasoning, not advice.",
     "examples": [
       {
@@ -6408,7 +6408,7 @@
     "level": "N4",
     "pattern": "〜はずがない",
     "meaning": "can't possibly",
-    "attach": "plain form + はずがない",
+    "attach": "plain form / な-adjective + な / noun + の + はずがない",
     "examples": [
       {
         "ja": "正しいはずがないよ。",
@@ -6452,7 +6452,7 @@
     "level": "N4",
     "pattern": "〜かもしれない",
     "meaning": "might, maybe",
-    "attach": "plain form / noun + かもしれない",
+    "attach": "verb / い-adjective plain form + かもしれない; noun / な-adjective (no だ) + かもしれない",
     "examples": [
       {
         "ja": "明日は雨かもしれない。",
@@ -6496,7 +6496,7 @@
     "level": "N4",
     "pattern": "〜だろう",
     "meaning": "probably (plain)",
-    "attach": "plain form / noun + だろう",
+    "attach": "verb / い-adjective plain form + だろう; noun / な-adjective (no だ) + だろう",
     "note": "Plain version of でしょう; common in thoughts and writing.",
     "examples": [
       {
@@ -6517,10 +6517,10 @@
       },
       {
         "ja": "何が起こるだろう。",
-        "en": "What would happen?",
+        "en": "I wonder what will happen.",
         "source": "tatoeba",
         "sourceId": "188001",
-        "enSourceId": "25140",
+        "enSourceId": "",
         "form": "だろう"
       }
     ],
@@ -6561,10 +6561,10 @@
       },
       {
         "ja": "家にいると思う。",
-        "en": "I think I'll stay at home.",
+        "en": "I think he's at home.",
         "source": "tatoeba",
         "sourceId": "11609983",
-        "enSourceId": "5296319",
+        "enSourceId": "",
         "form": "と思う"
       }
     ],
@@ -6672,7 +6672,7 @@
     "id": "n4-tte",
     "level": "N4",
     "pattern": "〜って",
-    "meaning": "(casual quote) says, called",
+    "meaning": "(casual) says, called; also marks the topic, like は",
     "attach": "quote / noun + って",
     "note": "Spoken shortcut for と or という.",
     "examples": [
@@ -6685,11 +6685,11 @@
         "form": "って"
       },
       {
-        "ja": "弟の名前って何？",
+        "ja": "弟さんの名前って何？",
         "en": "What's your younger brother's name?",
-        "source": "tatoeba",
-        "sourceId": "9486036",
-        "enSourceId": "9484569",
+        "source": "komichi",
+        "sourceId": "",
+        "enSourceId": "",
         "form": "って"
       },
       {
@@ -6718,7 +6718,7 @@
     "level": "N4",
     "pattern": "〜かどうか",
     "meaning": "whether or not",
-    "attach": "plain form + かどうか",
+    "attach": "plain form + かどうか (nouns and な-adjectives drop だ: 学生かどうか)",
     "examples": [
       {
         "ja": "ジョージが来るかどうか知りません。",
@@ -6762,7 +6762,7 @@
     "level": "N4",
     "pattern": "疑問詞 + 〜か",
     "meaning": "embedded question (what / where ...)",
-    "attach": "question word ... plain form + か",
+    "attach": "question word ... plain form + か (nouns and な-adjectives drop だ)",
     "note": "Turns a question into part of a longer sentence: 何時か分からない.",
     "examples": [
       {
@@ -6899,10 +6899,10 @@
     "examples": [
       {
         "ja": "この字は読みにくいな。",
-        "en": "This handwriting is illegible.",
+        "en": "This handwriting is hard to read.",
         "source": "tatoeba",
         "sourceId": "12047477",
-        "enSourceId": "5930292",
+        "enSourceId": "",
         "form": "にくい"
       },
       {
@@ -7295,7 +7295,7 @@
     "id": "n4-koto-ni-naru",
     "level": "N4",
     "pattern": "〜ことになる",
-    "meaning": "it has been decided that",
+    "meaning": "it has been decided that; it turns out that",
     "attach": "verb dictionary form / ない form + ことになる",
     "note": "The decision is made by others or by circumstances.",
     "examples": [
@@ -7430,7 +7430,7 @@
     "level": "N4",
     "pattern": "〜し",
     "meaning": "and what is more (listing reasons)",
-    "attach": "plain form + し",
+    "attach": "plain form + し (noun / な-adjective + だし)",
     "examples": [
       {
         "ja": "風は強いし、雨も降ってる。",
@@ -7620,10 +7620,10 @@
       },
       {
         "ja": "私は店へ行くところです。",
-        "en": "I am going to the store now.",
+        "en": "I'm just about to go to the store.",
         "source": "tatoeba",
         "sourceId": "154935",
-        "enSourceId": "259604",
+        "enSourceId": "",
         "form": "ところ"
       },
       {
@@ -8329,7 +8329,7 @@
         "source": "tatoeba",
         "sourceId": "214958",
         "enSourceId": "631738",
-        "form": "します"
+        "form": "お持ちします"
       },
       {
         "ja": "明日、お答えします。",
@@ -8337,7 +8337,7 @@
         "source": "tatoeba",
         "sourceId": "11157341",
         "enSourceId": "7947308",
-        "form": "します"
+        "form": "お答えします"
       },
       {
         "ja": "お待たせしました。",
@@ -8345,17 +8345,17 @@
         "source": "tatoeba",
         "sourceId": "226907",
         "enSourceId": "64256",
-        "form": "しました"
+        "form": "お待たせしました"
       }
     ],
     "blank": {
       "example": 0,
-      "answer": "します",
+      "answer": "お持ちします",
       "choices": [
-        "します",
-        "たい",
-        "ない",
-        "ましょう"
+        "お持ちします",
+        "お持ちたい",
+        "お持ちない",
+        "お持ちましょう"
       ]
     },
     "order": 93
@@ -8455,7 +8455,7 @@
     "level": "N4",
     "pattern": "〜間 (に)",
     "meaning": "while; during",
-    "attach": "verb ている form / noun + の + 間 (に)",
+    "attach": "verb dictionary form (state verbs like いる) or ている form / noun + の + 間 (に)",
     "note": "間 means \"the whole time\"; 間に means \"at some point during\".",
     "examples": [
       {
@@ -8501,7 +8501,7 @@
     "pattern": "〜ために",
     "meaning": "in order to; for (the sake of)",
     "attach": "verb dictionary form / noun + の + ために",
-    "note": "Used for goals you can control yourself.",
+    "note": "For \"in order to\", the goal must be something you can control (otherwise use ように). Noun + の + ために can also mean \"for the sake of\".",
     "examples": [
       {
         "ja": "勉強するために来てます。",
@@ -8602,18 +8602,18 @@
       },
       {
         "ja": "二日も待ったんですよ。",
-        "en": "I waited for two days.",
+        "en": "I waited for two whole days!",
         "source": "tatoeba",
         "sourceId": "12296733",
-        "enSourceId": "12200320",
+        "enSourceId": "",
         "form": "も"
       },
       {
         "ja": "私には姉が三人もいるのよ。",
-        "en": "I have three older sisters.",
+        "en": "I have as many as three older sisters.",
         "source": "tatoeba",
         "sourceId": "10658921",
-        "enSourceId": "6531513",
+        "enSourceId": "",
         "form": "も"
       }
     ],
@@ -8723,23 +8723,23 @@
     "level": "N4",
     "pattern": "〜かな",
     "meaning": "I wonder",
-    "attach": "plain form + かな",
+    "attach": "plain form + かな (nouns and な-adjectives drop だ)",
     "note": "Mostly casual speech or talking to yourself.",
     "examples": [
       {
         "ja": "あの人元気かな？",
-        "en": "Is that person OK?",
+        "en": "I wonder if he is well.",
         "source": "tatoeba",
         "sourceId": "9854115",
-        "enSourceId": "9855386",
+        "enSourceId": "",
         "form": "かな"
       },
       {
         "ja": "行けるかな？",
-        "en": "Can I go?",
+        "en": "I wonder if I can go.",
         "source": "tatoeba",
         "sourceId": "11724537",
-        "enSourceId": "5825527",
+        "enSourceId": "",
         "form": "かな"
       },
       {
@@ -8857,7 +8857,7 @@
     "level": "N4",
     "pattern": "〜さ",
     "meaning": "-ness (adjective to noun)",
-    "attach": "adjective (drop い) + さ",
+    "attach": "い-adjective, drop い + さ (いい → よさ); な-adjective + さ",
     "examples": [
       {
         "ja": "高さはどれくらい？",
@@ -8901,7 +8901,7 @@
     "level": "N4",
     "pattern": "〜がる",
     "meaning": "(someone else) shows a feeling",
-    "attach": "adjective, drop い + がる",
+    "attach": "い-adjective, drop い + がる; な-adjective + がる (嫌がる); verb stem + たがる",
     "note": "Used for other people, since you cannot see inside their heads.",
     "examples": [
       {
@@ -9079,7 +9079,7 @@
     "level": "N4",
     "pattern": "〜ほど〜ない",
     "meaning": "not as ... as",
-    "attach": "noun + ほど + negative",
+    "attach": "noun / verb plain form + ほど + negative",
     "examples": [
       {
         "ja": "私は母ほど早く起きません。",
@@ -9187,11 +9187,11 @@
         "form": "によれば"
       },
       {
-        "ja": "新聞によると台風がやってくる。",
-        "en": "The paper says that a typhoon is on its way.",
-        "source": "tatoeba",
-        "sourceId": "145171",
-        "enSourceId": "505933",
+        "ja": "新聞によると台風が来るそうだ。",
+        "en": "According to the paper, a typhoon is coming.",
+        "source": "komichi",
+        "sourceId": "",
+        "enSourceId": "",
         "form": "によると"
       }
     ],
@@ -9268,10 +9268,10 @@
       },
       {
         "ja": "ビルはトイレで歌を歌うことがある。",
-        "en": "Bill will often sing in the toilet.",
+        "en": "Bill sometimes sings in the toilet.",
         "source": "tatoeba",
         "sourceId": "197355",
-        "enSourceId": "34540",
+        "enSourceId": "",
         "form": "ことがある"
       },
       {
@@ -9580,10 +9580,10 @@
       },
       {
         "ja": "彼の家を見つけるのに時間がかかった。",
-        "en": "We had some difficulty finding his house.",
+        "en": "It took us a while to find his house.",
         "source": "tatoeba",
         "sourceId": "117952",
-        "enSourceId": "285712",
+        "enSourceId": "",
         "form": "のに"
       },
       {
