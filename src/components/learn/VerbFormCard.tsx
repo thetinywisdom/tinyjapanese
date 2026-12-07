@@ -137,7 +137,7 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
       <p className="text-xs font-bold text-primary">
         The {form.name} ·{' '}
         <span lang="ja" className="font-jp">
-          {form.ending}
+          〜{form.ending}
         </span>
       </p>
       <h2 className="-mt-2 text-2xl font-bold">{TITLES[kind]}</h2>

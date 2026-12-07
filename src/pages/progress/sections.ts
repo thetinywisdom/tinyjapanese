@@ -158,7 +158,7 @@ export function sections(p: Progress): Section[] {
       title: 'Verb forms',
       area: 'verbs',
       shape: 'pill',
-      tiles: FORMS.map((f) => tile(f.key, f.ending, p.items[formId(f.key)], { kind: 'form', form: f }, f.name)),
+      tiles: FORMS.map((f) => tile(f.key, `〜${f.ending}`, p.items[formId(f.key)], { kind: 'form', form: f }, f.name)),
     },
     {
       id: 'verb-exceptions',

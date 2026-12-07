@@ -77,7 +77,7 @@ function Meter({ tile }: { tile: Tile }) {
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-1">
-      <h3 className="mt-4 mb-1 text-xs font-bold text-muted-foreground">{title}</h3>
+      <h3 className="mt-5 mb-1 text-base font-bold">{title}</h3>
       {children}
     </section>
   )
@@ -108,7 +108,7 @@ function MiniRow({ text, item, about }: { text: string; item: ItemProgress | und
     <p className="flex items-center gap-3 py-1">
       <ItemTile text={text} level={fillLevel(item)} className="size-9 text-xl" />
       <span className="text-base">{about}</span>
-      <span className="ml-auto text-xs text-muted-foreground">{STATE_NAME[itemState(item)]}</span>
+      <span className="ml-auto text-base text-muted-foreground">{STATE_NAME[itemState(item)]}</span>
     </p>
   )
 }
@@ -176,7 +176,7 @@ function Body({ tile, progress }: { tile: Tile; progress: Progress }) {
     const eat = verbByWord('食べる')
     return (
       <Part title="With 食べる">
-        <Line ja={eat ? <Ja text={conjugate(eat, a.form.key).furigana} /> : a.form.ending} about={cap(a.form.use)} />
+        <Line ja={eat ? <Ja text={conjugate(eat, a.form.key).furigana} /> : `〜${a.form.ending}`} about={cap(a.form.use)} />
       </Part>
     )
   }
@@ -381,14 +381,14 @@ function Content({ tile, position, progress, grammarMeaning }: { tile: Tile; pos
           <SheetTitle className="text-2xl leading-tight">{title}</SheetTitle>
           <SheetDescription className="text-base">{sub}</SheetDescription>
         </div>
-        {position && <span className="ml-auto self-start pt-1 text-xs whitespace-nowrap text-muted-foreground tabular-nums">{position}</span>}
+        {position && <span className="ml-auto self-start pt-1 text-base whitespace-nowrap text-muted-foreground tabular-nums">{position}</span>}
       </div>
       <div className="mt-4 flex flex-col gap-1.5 rounded-2xl bg-background px-4 py-3">
         <p className="flex items-center justify-between">
           <span className="text-base font-bold">{STATE_NAME[tile.state]}</span>
           {tile.state !== 'new' && <Meter tile={tile} />}
         </p>
-        <p className="text-xs text-muted-foreground">{statusLine(tile, now)}</p>
+        <p className="text-base text-muted-foreground">{statusLine(tile, now)}</p>
       </div>
       <Body tile={tile} progress={progress} />
     </>

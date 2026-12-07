@@ -16,7 +16,7 @@ test('a grammar lesson teaches three patterns, each with examples, then practice
   const user = userEvent.setup()
   await loadGrammar()
   renderWithProgress(<Grammar seed={2} />, '/grammar')
-  expect(await screen.findByRole('heading', { level: 1, name: 'Learn grammar' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { level: 1, name: 'Learn N5 grammar' })).toBeInTheDocument()
   const card = screen.getByRole('article', { name: '〜です' })
   expect(within(card).getByText('is, am, are (polite)')).toBeInTheDocument()
   expect(within(card).getByText('noun / adjective + です')).toBeInTheDocument()

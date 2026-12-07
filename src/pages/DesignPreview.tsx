@@ -40,7 +40,7 @@ export default function DesignPreview() {
   const [level, setLevel] = useState('N5')
   return (
     <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-12 px-4 pt-1 pb-10 sm:px-6">
-      <BackLink to="/" label="Back" className="-mb-10" />
+      <BackLink to="/" label="Today" className="-mb-10" />
       <h1 className="text-4xl leading-[1.05] font-bold tracking-[-0.02em]">Design</h1>
 
       <Section title="Colors">

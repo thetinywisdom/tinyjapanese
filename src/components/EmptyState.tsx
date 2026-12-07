@@ -1,6 +1,7 @@
 import type { LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
+import { BottomBar } from '@/components/BottomBar'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
@@ -9,7 +10,7 @@ export type EmptyAction = { label: string; primary?: boolean } & ({ to: string; 
 
 /**
  * A page with nothing in it yet (design system: no dead end). Its mark, title, a line at most, and the ways forward,
- * all centred on the screen, so every empty page looks the same.
+ * centred on the screen, with the ways forward in the bottom bar, so every empty page looks the same.
  */
 export function EmptyState({
   icon: Icon,
@@ -29,14 +30,15 @@ export function EmptyState({
 }) {
   const Title = titleAs
   return (
-    <main className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-[480px] flex-col items-center justify-center gap-2 px-4 pb-16 text-center sm:px-6">
+    <main className="mx-auto flex min-h-[calc(100dvh-1rem)] w-full max-w-[480px] flex-col items-center justify-center gap-2 px-4 pb-6 text-center sm:px-6">
       {children}
       <span aria-hidden="true" className="animate-rise mb-4 grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
         <Icon className="size-7" strokeWidth={2} />
       </span>
       <Title className="animate-rise text-3xl font-bold tracking-[-0.01em] text-balance">{title}</Title>
       {note && <p className="animate-rise text-base text-pretty text-muted-foreground">{note}</p>}
-      <div className="animate-rise mt-6 grid w-full max-w-80 gap-2 [animation-delay:60ms]">
+      {/* The ways forward sit in the bottom bar, as on every other screen; the mark and title stay centred above. */}
+      <BottomBar className="animate-rise [animation-delay:60ms]">
         {actions.map((a) =>
           a.to !== undefined ? (
             <Button key={a.label} asChild variant={a.primary ? 'default' : 'secondary'} className={cn('h-13 w-full rounded-full text-base font-bold')}>
@@ -48,7 +50,7 @@ export function EmptyState({
             </Button>
           ),
         )}
-      </div>
+      </BottomBar>
     </main>
   )
 }

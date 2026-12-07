@@ -13,6 +13,7 @@ import { Highlighted } from './Highlighted'
 import { readingSummary } from '@/learn/describe'
 import { Parts } from './KanjiFacts'
 import { Pieces, Ruby } from './Ruby'
+import { BottomBar } from '@/components/BottomBar'
 
 const kanjiByChar = (c: string) => course.kanji.find((k) => k.char === c)
 
@@ -217,8 +218,8 @@ export function HowItWorks({
             <KanaHow q={q} typed={typed} picked={picked} close={close} />
           ) : null}
         </Card>
-        <p className="text-center text-xs text-muted-foreground">This one comes back later in this round.</p>
-        <div className="mt-auto pt-2">
+        <p className="text-center text-base text-muted-foreground">This one comes back later in this round.</p>
+        <BottomBar>
           <Button
             ref={button}
             type="button"
@@ -228,7 +229,7 @@ export function HowItWorks({
           >
             Continue
           </Button>
-        </div>
+        </BottomBar>
       </div>
     )
 
@@ -296,8 +297,8 @@ export function HowItWorks({
           (word ?? meaningWord)?.kanji.map((c) => kanjiByChar(c)).map((k) => k && <KanjiLine key={k.char} kanji={k} />)
         )}
       </Card>
-      <p className="text-center text-xs text-muted-foreground">This one comes back later in this round.</p>
-      <div className="mt-auto pt-2">
+      <p className="text-center text-base text-muted-foreground">This one comes back later in this round.</p>
+      <BottomBar>
         <Button
           ref={button}
           type="button"
@@ -307,7 +308,7 @@ export function HowItWorks({
         >
           Continue
         </Button>
-      </div>
+      </BottomBar>
     </div>
   )
 }

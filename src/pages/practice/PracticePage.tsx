@@ -16,8 +16,9 @@ import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
 import { sections } from '../progress/sections'
 import { ASKED, type Ask } from './PracticeSheet'
+import { BottomBar } from '@/components/BottomBar'
 
-const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const column = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 export const PRACTICE_ROUND = 10
 
@@ -89,7 +90,7 @@ function PracticeRound() {
 
   if (!round) {
     return (
-      <EmptyState icon={Leaf} title="Nothing to practice yet" titleAs="p" actions={[{ to: '/learn', label: 'Start lesson', primary: true }, { to: back, label: 'Go back' }]}>
+      <EmptyState icon={Leaf} title="Nothing to practice yet" titleAs="p" actions={[{ to: '/learn', label: 'Start lesson', primary: true }, { to: back, label: back === '/' ? 'Back to Today' : 'Back to Progress' }]}>
         <h1 className="sr-only">Practice</h1>
       </EmptyState>
     )
@@ -116,7 +117,7 @@ function PracticeRound() {
   return (
     <main className={`${column} justify-center`}>
       <RoundDone items={round.items} before={round.before} progress={progress} />
-      <div className="mt-auto grid gap-2 pt-2">
+      <BottomBar>
         <Button
           className={bigButton}
           onClick={() => {
@@ -130,7 +131,7 @@ function PracticeRound() {
         <Button asChild variant="secondary" className={bigButton}>
           <Link to={back}>Done</Link>
         </Button>
-      </div>
+      </BottomBar>
     </main>
   )
 }

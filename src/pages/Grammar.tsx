@@ -1,5 +1,7 @@
-import { ChevronLeft, ChevronRight, CloudOff, Leaf } from 'lucide-react'
+import { ChevronRight, CloudOff, Leaf } from 'lucide-react'
+import { BottomBar } from '@/components/BottomBar'
 import { EmptyState } from '@/components/EmptyState'
+import { StepBack } from '@/components/StepBack'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Deck } from '@/components/learn/Deck'
@@ -22,7 +24,7 @@ import { fillLevel, learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
-const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const wide = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice' } | { kind: 'done' }
@@ -59,12 +61,15 @@ function GrammarPage({ seed }: { seed?: number }) {
         ]} />
     )
 
+  // The session says what it teaches: "Learn N5 grammar".
+  const title = `Learn ${items[0].pattern.level} grammar`
+
   if (step.kind === 'teach') {
     const last = step.index === items.length - 1
     const current = items[step.index].pattern
     return (
       <main className={wide}>
-        <SessionHeader heading title="Learn grammar" pos={step.index} total={items.length} label="Lesson progress" />
+        <SessionHeader heading title={title} pos={step.index} total={items.length} label="Lesson progress" />
         <p role="status" className="sr-only">
           Card {step.index + 1} of {items.length}: {current.pattern}, {current.meaning}
         </p>
@@ -74,16 +79,8 @@ function GrammarPage({ seed }: { seed?: number }) {
           corner={<ReportMistake text={current.pattern} id={items[step.index].id} />}
           render={(i) => <GrammarCard pattern={items[i].pattern} />}
         />
-        <div className="mt-auto flex gap-3 pt-2">
-          <Button
-            variant="secondary"
-            aria-label="Previous card"
-            disabled={step.index === 0}
-            className="size-12 shrink-0 rounded-full"
-            onClick={() => setStep({ kind: 'teach', index: step.index - 1 })}
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+        <BottomBar row>
+          <StepBack label="Previous card" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
@@ -91,7 +88,7 @@ function GrammarPage({ seed }: { seed?: number }) {
             {last ? `Practice these ${items.length}` : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
-        </div>
+        </BottomBar>
       </main>
     )
   }
@@ -99,7 +96,7 @@ function GrammarPage({ seed }: { seed?: number }) {
   if (step.kind === 'ready')
     return (
       <main className={wide}>
-        <SessionHeader title="Learn grammar" value={100} label="Lesson progress" />
+        <SessionHeader title={title} value={100} label="Lesson progress" />
         <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
           <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
             Time to practice
@@ -107,19 +104,12 @@ function GrammarPage({ seed }: { seed?: number }) {
           <ItemRow items={items} entrance="rise" delay={60} className="w-full" />
           <p className="max-w-[34ch] animate-rise text-base text-muted-foreground [animation-delay:300ms]">Fill each gap and pick each meaning.</p>
         </Card>
-        <div className="mt-auto flex gap-3 pt-2">
-          <Button
-            variant="secondary"
-            aria-label="Back"
-            className="size-12 shrink-0 rounded-full"
-            onClick={() => setStep({ kind: 'teach', index: items.length - 1 })}
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+        <BottomBar row>
+          <StepBack label="Back to the cards" onClick={() => setStep({ kind: 'teach', index: items.length - 1 })} />
           <Button className={cn(bigButton, 'flex-1')} onClick={() => setStep({ kind: 'practice' })}>
             {paused ? 'Back to practice' : 'Start practice'}
           </Button>
-        </div>
+        </BottomBar>
       </main>
     )
 
@@ -167,7 +157,7 @@ function GrammarPage({ seed }: { seed?: number }) {
       <Card className="rounded-3xl px-5 py-5">
         <ProgressMeter done={learned} from={learned - items.length} total={total} text={`${level} grammar`} />
       </Card>
-      <div className="mt-auto grid gap-2 pt-2">
+      <BottomBar>
         {upcoming.length > 0 && (
           <Button
             className={bigButton}
@@ -183,7 +173,7 @@ function GrammarPage({ seed }: { seed?: number }) {
         <Button asChild variant="secondary" className={bigButton}>
           <Link to="/">Done</Link>
         </Button>
-      </div>
+      </BottomBar>
     </main>
   )
 }

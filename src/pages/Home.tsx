@@ -16,6 +16,7 @@ import { courseItem, nextLesson, type LessonItem } from '@/learn/lesson'
 import { fillLevel, pickRound } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
+import { Logo } from '@/components/Logo'
 
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** A group's one card (design system, Layout): the content of each Home group sits in it. */
@@ -104,15 +105,20 @@ function HomePage() {
     <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji`} />
   )
   return (
-    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 pt-6 pb-8 sm:px-6">
+    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 pt-[env(safe-area-inset-top)] pb-8 sm:px-6">
       <h1 className="sr-only">Komichi</h1>
+      {/* The app's name, once, where you land each day. It scrolls away with the page. */}
+      <div className="-mb-2 flex h-14 items-center justify-center">
+        <Logo stone={18} />
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <HomeGroup label="Learn new" order={order(0)}>
           {upcoming.length ? (
             <>
               <ItemRow items={upcoming} label={`Your next ${describeItems(upcoming)}`} className="justify-start" />
               {pathMeter}
-              <Button asChild className={`${bigButton} mt-auto`}>
+              {/* With reviews due, Start review gets the filled button: reviews keep what you've learned. */}
+              <Button asChild variant={round.length ? 'secondary' : 'default'} className={`${bigButton} mt-auto`}>
                 <Link to="/learn">Start lesson</Link>
               </Button>
             </>
@@ -133,7 +139,7 @@ function HomePage() {
                 className="justify-start"
               />
               <div className="mt-auto grid gap-1">
-                <Button asChild variant="secondary" className={bigButton}>
+                <Button asChild className={bigButton}>
                   <Link to="/review">Start review</Link>
                 </Button>
                 <Button variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setPractice(true)}>

@@ -3,7 +3,6 @@ import { Route, Routes, useLocation, useNavigationType } from 'react-router'
 import { DOCK_PATHS, NavDock } from '@/components/NavDock'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { RouteErrorBoundary } from '@/components/RouteErrorBoundary'
-import { SiteHeader } from '@/components/SiteHeader'
 import { Toaster } from '@/components/ui/sonner'
 import { ProgressProvider, useProgress } from '@/lib/progress/useProgress'
 import { loadGrammar } from '@/content/grammar'
@@ -173,9 +172,14 @@ export function AppRoutes() {
 }
 
 /** The top bar, on every page but the first visit's welcome, where the logo itself grows into the level check. */
+/**
+ * No logo bar: the name shows on onboarding and at the top of Today, and the dock and each page's way back do the
+ * getting around. Other pages keep a little room at the top (more under a phone's status bar).
+ */
 function Header() {
   const { pathname } = useLocation()
-  return pathname === '/welcome' ? null : <SiteHeader />
+  if (pathname === '/welcome' || pathname === '/') return null
+  return <div aria-hidden="true" className="h-[max(16px,env(safe-area-inset-top))] shrink-0" />
 }
 
 /** The storage notice, shown on every page except Settings, which has its own. */
