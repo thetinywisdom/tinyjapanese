@@ -949,7 +949,7 @@
   "level": "N2",
   "pattern": "〜てたまらない",
   "meaning": "unbearably, dying to",
-  "attach": "い-adjective くて / な-adjective + で / verb たい → たくて + たまらない",
+  "attach": "verb て form / い-adjective くて / な-adjective + で / verb たい → たくて + たまらない",
   "note": "Usually describes your own feelings or body sensations.",
   "examples": [
    {
@@ -2119,7 +2119,7 @@
   "level": "N2",
   "pattern": "〜ふうに",
   "meaning": "in this way, like",
-  "attach": "こんな・そんな・あんな・どんな / こういう・そういう・ああいう / verb plain form / noun + の + ふうに",
+  "attach": "こんな・そんな・あんな・どんな / こういう・そういう・ああいう / verb plain form + ふうに",
   "note": "Also written 風に. こんなふうに is the everyday way to say このように.",
   "examples": [
    {
@@ -2267,10 +2267,10 @@
    },
    {
     "ja": "その事件を警察に任せる。",
-    "en": "Put the case in the hands of the police.",
+    "en": "We'll leave the case to the police.",
     "source": "tatoeba",
     "sourceId": "209948",
-    "enSourceId": "47211",
+    "enSourceId": "",
     "form": "任せる"
    },
    {
@@ -2435,7 +2435,7 @@
   "pattern": "いったん〜ば・〜たら・〜と",
   "meaning": "once (something happens), then",
   "attach": "いったん + verb conditional (〜ば / 〜たら / 〜と)",
-  "note": "Stresses that once the first step happens, what follows can't easily be stopped or undone.",
+  "note": "Once the first step happens, the rest follows; often what follows can't easily be stopped or undone.",
   "examples": [
    {
     "ja": "いったん知り合えば、とても親切な人です。",
@@ -4099,7 +4099,7 @@
   "level": "N2",
   "pattern": "〜ては",
   "meaning": "if (with an unwelcome result)",
-  "attach": "verb て form + は (で → では)",
+  "attach": "verb て form + は (で → では); い-adjective くては; noun / な-adjective + では",
   "note": "The second half is something bad or unwanted; 〜ては困る means \"it would be a problem if\".",
   "examples": [
    {
@@ -5359,7 +5359,7 @@
   "level": "N2",
   "pattern": "〜のみ",
   "meaning": "only, alone (formal)",
-  "attach": "noun (+ particle) + のみ",
+  "attach": "noun (+ particle) + のみ; verb dictionary form + のみ (待つのみだ)",
   "note": "A written, formal だけ. Common on labels and rules: 外用のみ, \"for external use only.\"",
   "examples": [
    {
@@ -5764,7 +5764,7 @@
   "level": "N2",
   "pattern": "〜のももっともだ",
   "meaning": "it's natural that, no wonder",
-  "attach": "plain form + のももっともだ",
+  "attach": "verb / い-adjective plain form; noun / な-adjective + な + のももっともだ",
   "note": "Agrees that someone's feeling or action is reasonable; similar to のも無理はない.",
   "examples": [
    {
@@ -6979,7 +6979,7 @@
   "level": "N2",
   "pattern": "〜ものがある",
   "meaning": "there is something (about it)",
-  "attach": "verb plain form / い-adjective / な-adjective + な / noun + のような + ものがある",
+  "attach": "verb plain form / い-adjective / な-adjective + な + ものがある",
   "note": "Expresses the speaker's impression that something has a certain quality: 感動させるものがある.",
   "examples": [
    {
@@ -6991,11 +6991,11 @@
     "form": "ものがある"
    },
    {
-    "ja": "彼女には何か磁力のようなものがある。",
-    "en": "She has something of a magnetic force.",
+    "ja": "この絵には人の心を動かすものがある。",
+    "en": "There is something about this painting that moves people.",
     "source": "tatoeba",
-    "sourceId": "94976",
-    "enSourceId": "308731",
+    "sourceId": "",
+    "enSourceId": "",
     "form": "ものがある"
    },
    {
