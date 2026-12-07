@@ -208,7 +208,7 @@ export function HowItWorks({
     return (
       <div className="flex flex-1 animate-rise flex-col gap-3">
         <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-          <h2 className="text-xs font-semibold text-muted-foreground">Here's how it works</h2>
+          <h2 className="sr-only">Here's how it works</h2>
           {grammar ? (
             <GrammarHow pattern={grammar} picked={picked} blank={q.type === 'grammar-blank'} />
           ) : q.type === 'verb-form' ? (
@@ -241,7 +241,7 @@ export function HowItWorks({
   return (
     <div className="flex flex-1 animate-rise flex-col gap-3">
       <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-        <h2 className="text-xs font-semibold text-muted-foreground">Here's how it works</h2>
+        <h2 className="sr-only">Here's how it works</h2>
         <p className="text-2xl">
           {close && 'Close. '}
           {q.type === 'meaning' ? 'You picked ' : 'You typed '}

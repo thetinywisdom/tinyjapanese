@@ -7,6 +7,7 @@ import { RoundDone } from '@/components/learn/RoundDone'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/EmptyState'
+import { PracticeSheet } from './practice/PracticeSheet'
 import course from '@/content/course'
 import { courseItem, reviewQuestions, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
@@ -41,6 +42,7 @@ function ReviewPage({ seed }: { seed?: number }) {
   const [count, setCount] = useState(0)
   const [round, setRound] = useState(() => makeRound(progress, base))
   const [finished, setFinished] = useState(false)
+  const [practicing, setPracticing] = useState(false)
 
   if (!round) {
     // Nothing left to do: settled, plus one way forward and the way back (design system, empty state).
@@ -49,12 +51,15 @@ function ReviewPage({ seed }: { seed?: number }) {
         icon={Leaf}
         title="You're all caught up"
         titleAs="p"
+        // The same way forward as the Today card when nothing is ready: practice anyway.
         actions={[
-          { to: '/learn', label: 'Start lesson', primary: true },
+          { onClick: () => setPracticing(true), label: 'Practice anyway', primary: true },
+          { to: '/learn', label: 'Start lesson' },
           { to: '/', label: 'Back to Today' },
         ]}
       >
         <h1 className="sr-only">Review</h1>
+        <PracticeSheet open={practicing} onOpenChange={setPracticing} />
       </EmptyState>
     )
   }

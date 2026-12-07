@@ -2,13 +2,8 @@ import { Flame } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-/** What a run of right answers earns: the words grow with the run. */
-export function streakCheer(streak: number): string {
-  if (streak >= 10) return 'Unstoppable!'
-  if (streak >= 7) return 'Great run!'
-  if (streak >= 5) return 'On a roll!'
-  return 'Nice!'
-}
+/** A run of right answers is named by its count alone: the motion does the cheering (komichi-voice: a right answer is quiet). */
+const IN_A_ROW = 'in a row'
 
 /** Every fifth answer in a row is a milestone, and gets a little more. */
 const isMilestone = (streak: number) => streak % 5 === 0
@@ -56,7 +51,7 @@ const flame = (style?: CSSProperties, className?: string) => (
 function body(kind: StreakStyle, streak: number): ReactNode {
   const words = (
     <span>
-      {streakCheer(streak)} <span className="tabular-nums">{streak}</span> in a row
+      <span className="tabular-nums">{streak}</span> in a row
     </span>
   )
   const springIn = { animation: `tj-streak 300ms ${SPRING} both` }
@@ -78,7 +73,6 @@ function body(kind: StreakStyle, streak: number): ReactNode {
         <span className={pill} style={springIn}>
           {flame()}
           <span>
-            {streakCheer(streak)}{' '}
             <span className="relative inline-grid overflow-hidden align-bottom tabular-nums *:[grid-area:1/1]">
               <span style={{ animation: `tj-roll-out 320ms ${EASE} 150ms both` }}>{streak - 1}</span>
               <span style={{ animation: `tj-roll-in 320ms ${EASE} 150ms both` }}>{streak}</span>
@@ -109,18 +103,17 @@ function body(kind: StreakStyle, streak: number): ReactNode {
         </>
       )
     case 'wave': {
-      // The cheer arrives letter by letter in a little wave.
-      const cheer = streakCheer(streak)
+      // The words arrive letter by letter in a little wave, after the count.
       return (
         <span className={pill} style={springIn}>
           {flame()}
           <span>
-            {[...cheer].map((ch, i) => (
+            <span className="tabular-nums">{streak}</span>{' '}
+            {[...IN_A_ROW].map((ch, i) => (
               <span key={i} className="inline-block whitespace-pre" style={{ animation: `tj-wave 380ms ${EASE} ${80 + i * 35}ms both` }}>
                 {ch}
               </span>
-            ))}{' '}
-            <span className="tabular-nums">{streak}</span> in a row
+            ))}
           </span>
         </span>
       )
@@ -196,7 +189,7 @@ function body(kind: StreakStyle, streak: number): ReactNode {
             <span lang="ja" className="font-jp text-base font-bold">
               連続！
             </span>
-            <span className="text-xs font-bold">{streakCheer(streak)}</span>
+            <span className="text-xs font-bold">{IN_A_ROW}</span>
           </span>
         </span>
       )
