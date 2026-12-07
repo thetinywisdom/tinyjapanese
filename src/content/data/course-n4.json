@@ -10237,7 +10237,7 @@
      "example": {
       "word": "開く",
       "reading": "ひらく",
-      "meaning": "to open; to undo",
+      "meaning": "to open (a book, eyes, an umbrella); to hold (a meeting)",
       "furigana": [
        [
         "開",
@@ -13455,7 +13455,7 @@
    "id": "1454750",
    "word": "特急",
    "reading": "とっきゅう",
-   "meaning": "limited express (train for which a limited-express ticket is required); limited express (train making a limited no. of stops)",
+   "meaning": "limited express (train)",
    "level": "N4",
    "kanji": [
     "特",
@@ -14237,7 +14237,7 @@
   "1202440": {
    "word": "開く",
    "reading": "ひらく",
-   "meaning": "to open; to undo"
+   "meaning": "to open (a book, eyes, an umbrella); to hold (a meeting)"
   },
   "1202450": {
    "word": "開ける",

@@ -3546,7 +3546,7 @@
     "level": "N5",
     "pattern": "〜ぐらい",
     "meaning": "about (an amount)",
-    "attach": "number + ぐらい (くらい)",
+    "attach": "number / quantity word (どれ, これ) + ぐらい (くらい)",
     "note": "For a point in time, ごろ is the usual word: 三時ごろ.",
     "examples": [
       {
@@ -3603,10 +3603,10 @@
       },
       {
         "ja": "何時ごろ帰るの？",
-        "en": "When are you going home?",
+        "en": "About what time are you going home?",
         "source": "tatoeba",
         "sourceId": "1751953",
-        "enSourceId": "398929",
+        "enSourceId": "",
         "form": "ごろ"
       },
       {
@@ -4169,7 +4169,7 @@
     "level": "N5",
     "pattern": "〜の (one)",
     "meaning": "one (in place of a noun)",
-    "attach": "い-adjective + の; な-adjective + な + の",
+    "attach": "verb plain form / い-adjective + の; な-adjective + な + の",
     "note": "Saves repeating a noun: 赤いの = the red one.",
     "examples": [
       {
@@ -5960,7 +5960,7 @@
     "level": "N4",
     "pattern": "〜ようになる",
     "meaning": "come to (do), become able to",
-    "attach": "verb dictionary form / potential form + ようになる",
+    "attach": "verb dictionary form / potential form / ない form + ようになる",
     "note": "Describes a gradual change in ability or habit.",
     "examples": [
       {
@@ -9079,7 +9079,7 @@
     "level": "N4",
     "pattern": "〜ほど〜ない",
     "meaning": "not as ... as",
-    "attach": "noun + ほど + negative",
+    "attach": "noun / verb plain form + ほど + negative",
     "examples": [
       {
         "ja": "私は母ほど早く起きません。",
