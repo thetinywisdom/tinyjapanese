@@ -155,6 +155,7 @@ export function AppRoutes() {
             <Route path="/progress/:section" element={<ProgressSection />} />
             <Route path="/about" element={<About />} />
             <Route path="/placement" element={<Placement />} />
+            <Route path="/placement/first" element={<Placement first />} />
             <Route path="/placement/verbs" element={<Placement area="verbs" />} />
             <Route path="/placement/grammar" element={<Placement area="grammar" />} />
             <Route path="/write" element={<Write />} />
