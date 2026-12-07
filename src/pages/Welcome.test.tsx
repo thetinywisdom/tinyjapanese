@@ -13,16 +13,16 @@ const startLevel = () => JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings
 
 async function climb(user: ReturnType<typeof userEvent.setup>) {
   renderWithProgress(<AppRoutes />)
-  await user.click(await screen.findByRole('button', { name: 'Get started' }))
-  expect(screen.getByRole('heading', { level: 1, name: 'First, let’s find your level' })).toBeInTheDocument()
+  // The wordmark plays, then its stones flip into the stair: no splash screen to tap through.
+  expect(await screen.findByRole('heading', { level: 1, name: 'First, let’s find your level' }, { timeout: 3000 })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Start' }))
 }
 
 test('a brand-new learner is welcomed and can start from zero', async () => {
   const user = userEvent.setup()
   renderWithProgress(<AppRoutes />)
-  expect(await screen.findByText('Japanese in tiny lessons, at your own pace')).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Get started' }))
+  await screen.findByRole('heading', { level: 1, name: 'First, let’s find your level' }, { timeout: 3000 })
   await user.click(screen.getByRole('button', { name: 'I’m new to Japanese' }))
   expect(startLevel()).toBe('kana')
 })
@@ -60,7 +60,7 @@ test('Not yet on the first kana starts with kana, and Back undoes each step', as
   // Starting with kana, the verb and grammar tests wait for later.
   expect(screen.queryByRole('button', { name: 'Continue to verb test' })).not.toBeInTheDocument()
   expect(screen.getByRole('heading', { level: 2, name: 'Your lessons start with kana' })).toBeInTheDocument()
-  expect(screen.getByText('Change it anytime in Settings.')).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Choose where to start' })).toBeInTheDocument()
 })
 
 test('reading every stone starts with N3, the highest start for now', async () => {

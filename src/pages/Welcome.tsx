@@ -322,7 +322,7 @@ const backOf = (s: State): State | null => {
     case 'w':
       return null
     case 'f':
-      return { k: 'w' }
+      return null
     case 's':
       return s.i === 0 ? { k: 'f' } : { k: 's', i: s.i - 1 }
     case 't':
@@ -341,11 +341,19 @@ export default function Welcome() {
   // Back from the verb forms test returns to the stair's result.
   const [state, setState] = useState<State>(() => {
     const miss = (location.state as { miss?: number } | null)?.miss
-    return miss === undefined ? { k: 'w' } : miss >= N ? { k: 'done' } : { k: 'r', i: miss }
+    if (miss !== undefined) return miss >= N ? { k: 'done' } : { k: 'r', i: miss }
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? { k: 'f' } : { k: 'w' }
   })
   const [burst, setBurst] = useState<{ k: number; id: number } | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
+
+  // Onboarding opens on the wordmark in the middle; after a beat its stones flip into the empty stair.
+  useEffect(() => {
+    if (state.k !== 'w') return
+    const t = setTimeout(() => setState({ k: 'f' }), 900)
+    return () => clearTimeout(t)
+  }, [state.k])
 
   // Each step's heading takes focus, as a new page's would, so keyboard and screen reader users follow along.
   useEffect(() => {
@@ -410,12 +418,17 @@ export default function Welcome() {
       <div className="flex-1" />
       <div className="flex h-20 shrink-0 items-center justify-center [@media(max-height:720px)]:h-16">
         {title && (
-          <h1 key={title} ref={heading} tabIndex={-1} className={cn(titleClass, 'tj-onb-in outline-none')}>
+          <h1 key={title} ref={heading} tabIndex={-1} className={cn(titleClass, 'tj-onb-in outline-none [@media(max-height:720px)]:text-2xl [@media(max-height:720px)]:leading-8')}>
             {title}
             {state.k === 's' && <span className="sr-only"> {STAIR[state.i].text}</span>}
           </h1>
         )}
       </div>
+      {/* At first the wordmark sits in the middle of the screen; it glides up as its stones grow into the stair. */}
+      <div
+        className="flex shrink-0 flex-col"
+        style={{ transform: state.k === 'w' ? 'translateY(108px)' : 'none', transition: `transform 520ms ${EASE} 260ms` }}
+      >
       {/* On a short screen the stair shrinks, so the question and the fixed buttons below both stay in view. */}
       <div className="relative h-[256px] shrink-0 [@media(max-height:720px)]:h-[180px]">
         <div className="absolute inset-0 origin-top [@media(max-height:720px)]:scale-70">
@@ -424,14 +437,6 @@ export default function Welcome() {
         {burst && <Burst key={burst.id} k={burst.k} />}
       </div>
       <div className="relative min-h-[196px] shrink-0">
-        {/* The welcome's line stays in place and fades as the stones grow into the stair. */}
-        <p
-          className="absolute inset-x-0 top-0 text-center text-xl text-balance text-muted-foreground"
-          aria-hidden={state.k !== 'w'}
-          style={{ opacity: state.k === 'w' ? 1 : 0, transition: state.k === 'w' ? 'opacity 220ms ease-out 500ms' : 'opacity 120ms ease-out' }}
-        >
-          Japanese in tiny lessons, at your own pace
-        </p>
         {state.k === 'w' && <h1 className="sr-only">Komichi</h1>}
         {state.k === 'f' && (
           <div className="tj-onb-in flex flex-col gap-2 text-center" style={{ ['--in' as string]: '640ms' }}>
@@ -472,21 +477,18 @@ export default function Welcome() {
                   <StackTile more={START_TOTALS[result.start] - result.sample.length} />
                 </div>
               </div>
-            </section>
-            {result.start === 'kana' && <p className="text-center text-balance text-muted-foreground">Change it anytime in Settings.</p>}
-            {/* With Continue among the buttons, Choose where to start moves up here, in place of "Change it anytime in
-                Settings", so the screen keeps its height. */}
-            {result.start !== 'kana' && (
+              {/* Where to start is part of the result, so changing it sits inside the card. */}
               <button
                 type="button"
                 onClick={() => begin(result.start, '/settings#start')}
-                className="mx-auto h-11 rounded-full px-3 font-bold text-muted-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                className="-mb-2 h-11 rounded-full px-3 font-bold text-muted-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
               >
                 Choose where to start
               </button>
-            )}
+            </section>
           </div>
         )}
+      </div>
       </div>
       <div className="flex-1" />
       {/* The buttons stay fixed at the bottom of the screen, so they're always in view however short the window is.
@@ -494,11 +496,6 @@ export default function Welcome() {
       {createPortal(
         <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background from-80% to-transparent pt-6">
           <div className="mx-auto flex min-h-[112px] w-full max-w-[430px] flex-col justify-end gap-2 px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
-        {state.k === 'w' && (
-          <Button className={bigButton} onClick={() => go({ k: 'f' })}>
-            Get started
-          </Button>
-        )}
         {state.k === 'f' && (
           <>
             <Button className={cn(bigButton, 'tj-onb-in')} style={{ ['--in' as string]: '720ms' }} onClick={() => go({ k: 's', i: 0 })}>
@@ -535,11 +532,6 @@ export default function Welcome() {
             >
               Start first lesson
             </Button>
-            {result.start === 'kana' && (
-              <Button key="choose" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => begin(result.start, '/settings#start')}>
-                Choose where to start
-              </Button>
-            )}
           </>
         )}
                 </div>

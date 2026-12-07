@@ -43,7 +43,6 @@ test('a whole lesson is kept, after a reload and offline', async ({ page, contex
     await navigator.serviceWorker.ready
   })
   // The welcome's level check: read both kana, then stop at the N5 word, so lessons start with N5.
-  await page.getByRole('button', { name: 'Get started' }).click()
   await page.getByRole('button', { name: 'Start', exact: true }).click()
   await page.getByRole('button', { name: 'a', exact: true }).click()
   await page.getByRole('button', { name: 'ka', exact: true }).click()

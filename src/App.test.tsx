@@ -11,7 +11,7 @@ const started = () =>
 
 test('a first visit opens the welcome', async () => {
   renderWithProgress(<AppRoutes />)
-  expect(await screen.findByRole('button', { name: 'Get started' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { level: 1, name: 'First, let’s find your level' }, { timeout: 3000 })).toBeInTheDocument()
   expect(screen.queryByRole('navigation', { name: 'Main' })).not.toBeInTheDocument()
 })
 
