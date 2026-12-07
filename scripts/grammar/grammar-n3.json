@@ -49,7 +49,7 @@
   "level": "N3",
   "pattern": "〜代わりに",
   "meaning": "instead of, in place of, in exchange for",
-  "attach": "noun + の / verb plain form + 代わりに",
+  "attach": "noun + の / verb or い-adjective plain form / な-adjective + な + 代わりに",
   "note": "At the start of a sentence, その代わりに means \"instead\" or \"in return\".",
   "examples": [
    {
@@ -94,7 +94,7 @@
   "level": "N3",
   "pattern": "〜うちに",
   "meaning": "while (still), before (something changes)",
-  "attach": "verb ている / ない form, い-adjective, な-adjective + な, noun + の + うちに",
+  "attach": "verb dictionary / ている / ない form, い-adjective, な-adjective + な, noun + の + うちに",
   "note": "With ないうちに it means \"before\": 暗くならないうちに (before it gets dark).",
   "examples": [
    {
@@ -139,7 +139,7 @@
   "level": "N3",
   "pattern": "〜くらい・〜ぐらい",
   "meaning": "to the extent that, enough to, so ... that",
-  "attach": "verb plain form / い-adjective / noun + くらい・ぐらい",
+  "attach": "verb plain form / い-adjective / な-adjective + な / noun + くらい・ぐらい",
   "note": "Not the ぐらい of amounts (\"about\"): here it shows how far something goes.",
   "examples": [
    {
@@ -364,8 +364,8 @@
   "level": "N3",
   "pattern": "あまりに(も)",
   "meaning": "too, excessively",
-  "attach": "あまりに(も) + adjective / verb (positive form)",
-  "note": "Unlike あまり〜ない, it goes with positive forms; often paired with 〜すぎる.",
+  "attach": "あまりに(も) + adjective / verb",
+  "note": "Unlike あまり〜ない (not very), it means \"too much\"; often paired with 〜すぎる.",
   "examples": [
    {
     "ja": "あまりに早く着いた。",
@@ -634,7 +634,7 @@
   "level": "N3",
   "pattern": "〜せいで・〜せいだ",
   "meaning": "because of, due to (a bad result)",
-  "attach": "noun + の / plain form + せいで・せいだ",
+  "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + せいで・せいだ",
   "note": "Used to blame something for a bad result; for a good one, use おかげで.",
   "examples": [
    {
@@ -814,8 +814,8 @@
   "level": "N3",
   "pattern": "〜中・〜中",
   "meaning": "during, in the middle of; throughout, all over",
-  "attach": "noun + 中 (going on now) / noun + 中 (all through)",
-  "note": "Read ちゅう for something going on now (会議中) and じゅう for a whole time or place (一日中, 世界中).",
+  "attach": "noun + 中 (during) / noun + 中 (all through)",
+  "note": "Read ちゅう for \"during, in the middle of\" (会議中, 午前中) and じゅう for \"all through\" a whole time or place (一日中, 世界中).",
   "examples": [
    {
     "ja": "彼は今会議中です。",
@@ -1264,7 +1264,7 @@
   "level": "N3",
   "pattern": "なかなか",
   "meaning": "quite, rather, pretty",
-  "attach": "なかなか + adjective; なかなかの + noun",
+  "attach": "なかなか + adjective; なかなかの + noun; なかなか + negative verb (not easily)",
   "note": "With a positive it praises (better than expected); with a negative it means \"not easily.\"",
   "examples": [
    {
@@ -1940,7 +1940,7 @@
   "pattern": "〜ようとする",
   "meaning": "try to, be about to",
   "attach": "verb volitional form + とする",
-  "note": "An effort that may not succeed, unlike てみる (try and see); with ている it can mean \"about to\".",
+  "note": "An effort that may not succeed, unlike てみる (try and see). With things nobody does on purpose, or in 〜ようとしたとき, it means \"about to\".",
   "examples": [
    {
     "ja": "彼は窓を開けようとした。",
@@ -2185,10 +2185,10 @@
    },
    {
     "ja": "本日の株価は下がり気味です。",
-    "en": "The stock prices are on the low side today.",
+    "en": "Stock prices are edging down today.",
     "source": "tatoeba",
     "sourceId": "81467",
-    "enSourceId": "322248",
+    "enSourceId": "",
     "form": "気味"
    }
   ],
@@ -2434,7 +2434,7 @@
   "level": "N3",
   "pattern": "〜あまり(に)",
   "meaning": "so much that, out of too much",
-  "attach": "noun + の / verb plain form + あまり(に)",
+  "attach": "noun + の / な-adjective + な / verb plain form + あまり(に)",
   "note": "Mostly with feelings (喜び, 心配); the result is something extreme.",
   "examples": [
    {
@@ -2479,7 +2479,7 @@
   "level": "N3",
   "pattern": "〜さえ",
   "meaning": "even",
-  "attach": "noun + (で) + さえ",
+  "attach": "noun (+ particle: で, に, と) + さえ; verb ます stem + さえする",
   "note": "Gives an extreme example: if even this is true, the rest goes without saying. Often 〜さえも.",
   "examples": [
    {
@@ -2524,7 +2524,7 @@
   "level": "N3",
   "pattern": "〜さえ〜ば",
   "meaning": "if only, as long as",
-  "attach": "noun + さえ + ば form; verb ます stem + さえすれば",
+  "attach": "noun + さえ + verb / adjective ば form; verb ます stem + さえすれば; verb て form + さえいれば; い-adjective く + さえあれば; noun / な-adjective + でさえあれば",
   "note": "Says that one condition is all it takes: 来さえすればいい, \"you only have to come\".",
   "examples": [
    {
@@ -2844,10 +2844,10 @@
   "examples": [
    {
     "ja": "驚いたことに、彼は歌が上手かった。",
-    "en": "To my surprise, he had a beautiful voice.",
+    "en": "To my surprise, he was a good singer.",
     "source": "tatoeba",
     "sourceId": "180055",
-    "enSourceId": "18915",
+    "enSourceId": "",
     "form": "ことに"
    },
    {
@@ -2883,9 +2883,9 @@
   "id": "n3-ja-nai-ka",
   "level": "N3",
   "pattern": "〜じゃない(か)",
-  "meaning": "isn't it?, you know (pressing for agreement)",
+  "meaning": "isn't it?, you know (pressing for agreement, or blaming)",
   "attach": "plain form / noun / な-adjective + じゃないか",
-  "note": "Not a real negative: the speaker is sure and wants the listener to agree. Casual; じゃん is even more so.",
+  "note": "Not a real negative: the speaker is sure. It asks the listener to agree, or reminds or blames them. Casual; じゃん is even more so.",
   "examples": [
    {
     "ja": "いつも言ってるじゃないか。",
@@ -3019,22 +3019,22 @@
   "level": "N3",
   "pattern": "その結果",
   "meaning": "as a result",
-  "attach": "sentence。/、その結果、sentence",
+  "attach": "sentence。その結果、sentence (or verb ます stem / て form、その結果、)",
   "note": "Links a cause to its outcome; a little formal, common in reports and the news.",
   "examples": [
    {
-    "ja": "彼は遅く起きた、その結果、バスに乗り損なった。",
+    "ja": "彼は遅く起きた。その結果、バスに乗り損なった。",
     "en": "He got up late, so he missed the bus.",
     "source": "tatoeba",
-    "sourceId": "102195",
+    "sourceId": "",
     "enSourceId": "301499",
     "form": "その結果"
    },
    {
-    "ja": "雨が激しく降った、その結果、野球の試合は中止になった。",
+    "ja": "雨が激しく降った。その結果、野球の試合は中止になった。",
     "en": "It rained heavily, and consequently the baseball game was called off.",
     "source": "tatoeba",
-    "sourceId": "189807",
+    "sourceId": "",
     "enSourceId": "26962",
     "form": "その結果"
    },
@@ -3143,7 +3143,7 @@
    "choices": [
     "たとえ",
     "まるで",
-    "ぜひ",
+    "どうぞ",
     "なぜ"
    ]
   },
@@ -3154,7 +3154,7 @@
   "level": "N3",
   "pattern": "〜的",
   "meaning": "-ic, -al (makes a な-adjective)",
-  "attach": "noun + 的 → 的な + noun, 的に + verb, 的だ",
+  "attach": "noun + 的 → 的な + noun, 的に + verb / adjective, 的だ",
   "note": "Turns a noun into a な-adjective, much like English -ic or -al: 科学 (science) → 科学的 (scientific).",
   "examples": [
    {
@@ -3379,7 +3379,7 @@
   "level": "N3",
   "pattern": "〜っけ",
   "meaning": "(trying to recall) was it?",
-  "attach": "plain form (often past) + っけ; noun / な-adjective + だっけ (polite: でしたっけ)",
+  "attach": "verb or い-adjective た form + っけ; dictionary form + んだっけ; noun / な-adjective + だっけ (polite: でしたっけ)",
   "note": "Conversational; you ask yourself or someone else to remind you of something you once knew.",
   "examples": [
    {
@@ -3514,7 +3514,7 @@
   "level": "N3",
   "pattern": "〜ついでに",
   "meaning": "while (doing), on the way, while you're at it",
-  "attach": "verb plain form / noun (+ の) + ついでに; also alone: ついでに",
+  "attach": "verb dictionary / た form + ついでに; noun + の + ついでに; also alone: ついでに",
   "note": "The ついでに action is an extra, done along with the main one at little extra effort.",
   "examples": [
    {
@@ -4010,7 +4010,7 @@
   "pattern": "〜といっても",
   "meaning": "although, even if one says",
   "attach": "noun / plain form + といっても",
-  "note": "Says something is less than its name suggests: \"I say X, but really only a little.\"",
+  "note": "Says the word does not tell the whole story: it is less than you might think, or covers many kinds.",
   "examples": [
    {
     "ja": "彼の作品を知っているといってもほんの少しです。",
@@ -4099,7 +4099,7 @@
   "level": "N3",
   "pattern": "〜なんか・〜なんて",
   "meaning": "things like, such a thing as",
-  "attach": "noun + なんか / なんて",
+  "attach": "noun + なんか / なんて; plain form + なんて",
   "note": "Casual; makes the thing sound unimportant or unwanted, and often comes before a negative.",
   "examples": [
    {
@@ -4414,7 +4414,7 @@
   "level": "N3",
   "pattern": "〜ば〜ほど",
   "meaning": "the more ..., the more ...",
-  "attach": "ば form + the same word in plain form + ほど (い-adjective: 〜ければ〜いほど)",
+  "attach": "ば form + the same word in plain form + ほど (い-adjective: 〜ければ〜いほど; な-adjective: 〜なら〜なほど)",
   "note": null,
   "examples": [
    {
@@ -4594,7 +4594,7 @@
   "level": "N3",
   "pattern": "〜べきだ",
   "meaning": "should, ought to",
-  "attach": "verb dictionary form + べきだ (する → すべき or するべき)",
+  "attach": "verb dictionary form + べきだ (する → すべき or するべき); noun / な-adjective + であるべきだ",
   "note": "States what is right or proper; stronger than ほうがいい.",
   "examples": [
    {
@@ -4639,7 +4639,7 @@
   "level": "N3",
   "pattern": "〜べきではない",
   "meaning": "should not",
-  "attach": "verb dictionary form + べきではない (する → すべき or するべき)",
+  "attach": "verb dictionary form + べきではない (する → すべき or するべき); noun / な-adjective + であるべきではない",
   "note": "Advice about what is not proper; softer than てはいけない.",
   "examples": [
    {
@@ -5004,10 +5004,10 @@
   "examples": [
    {
     "ja": "外に出ようとしない。",
-    "en": "He would not go out.",
+    "en": "He won't go out.",
     "source": "tatoeba",
     "sourceId": "184891",
-    "enSourceId": "22022",
+    "enSourceId": "",
     "form": "ようとしない"
    },
    {
@@ -5044,7 +5044,7 @@
   "level": "N3",
   "pattern": "〜わけがない",
   "meaning": "there's no way that, cannot be",
-  "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + の",
+  "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + の / な / である",
   "note": "In speech が is often dropped: 分かるわけない.",
   "examples": [
    {
@@ -5178,9 +5178,9 @@
   "id": "n3-mo-ba-mo",
   "level": "N3",
   "pattern": "〜も〜ば〜も",
-  "meaning": "both … and, some … and others",
+  "meaning": "both … and; neither … nor; some … and others",
   "attach": "noun + も + ば form (あれば / いれば / verb ば), noun + も + verb",
-  "note": "〜もあれば〜もある and 〜もいれば〜もいる mean \"some … and some …\".",
+  "note": "〜もあれば〜もある and 〜もいれば〜もいる mean \"some … and some …\"; with negatives, 〜も〜なければ〜も〜ない means \"neither … nor\".",
   "examples": [
    {
     "ja": "猫が好きな人もいれば、犬が好きな人もいる。",
@@ -5224,7 +5224,7 @@
   "level": "N3",
   "pattern": "〜み",
   "meaning": "-ness (a felt quality)",
-  "attach": "い-adjective stem (drop い) + み",
+  "attach": "い-adjective stem (drop い) or a few な-adjective stems + み",
   "note": "Unlike さ, which measures a quality, み names a felt sense of it and only works with some adjectives: 重み, 強み, 赤み.",
   "examples": [
    {
@@ -5799,7 +5799,7 @@
     "に反して",
     "について",
     "にとって",
-    "どおりに"
+    "として"
    ]
   },
   "order": 129
@@ -5854,7 +5854,7 @@
   "level": "N3",
   "pattern": "〜わけにはいかない",
   "meaning": "can't (because of duty or circumstances)",
-  "attach": "verb dictionary form + わけにはいかない",
+  "attach": "verb dictionary form / ない form + わけにはいかない",
   "note": "With a negative verb it flips: 〜ないわけにはいかない means \"have no choice but to\".",
   "examples": [
    {
