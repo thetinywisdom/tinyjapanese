@@ -3353,7 +3353,7 @@
       }
     ],
     "blank": {
-      "example": 0,
+      "example": 1,
       "answer": "あります",
       "choices": [
         "あります",

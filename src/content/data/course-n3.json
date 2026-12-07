@@ -7166,7 +7166,7 @@
      "example": {
       "word": "相手",
       "reading": "あいて",
-      "meaning": "companion; partner",
+      "meaning": "partner; the other party; opponent",
       "furigana": [
        [
         "相",
@@ -18261,7 +18261,7 @@
   {
    "char": "構",
    "level": "N3",
-   "meaning": "posture",
+   "meaning": "construct; posture",
    "readings": [
     {
      "kind": "on",
@@ -30536,7 +30536,7 @@
   "1401000": {
    "word": "相手",
    "reading": "あいて",
-   "meaning": "companion; partner"
+   "meaning": "partner; the other party; opponent"
   },
   "1401210": {
    "word": "相談",
