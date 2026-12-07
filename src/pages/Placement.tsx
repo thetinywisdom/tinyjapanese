@@ -1,6 +1,6 @@
 import { Check, ChevronLeft } from 'lucide-react'
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { entranceDelay } from '@/components/learn/ItemRow'
 import { ItemTile } from '@/components/learn/ItemTile'
@@ -153,8 +153,7 @@ function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: numbe
   const { progress } = useProgress()
   const info = AREAS[area]
   const [stages] = useState(() => build(area, seed ?? Date.now(), grammar))
-  // On the first visit the welcome has already said what's coming, so the first test opens on its first question.
-  const [started, setStarted] = useState(!!flow && area === 'kanji')
+  const [started, setStarted] = useState(false)
   const [at, setAt] = useState({ stage: 0, question: 0 })
   /** The answer given to each question; null for Not sure, undefined for not reached yet. */
   const [answers, setAnswers] = useState<(string | null | undefined)[][]>(() => stages.map(() => []))
@@ -207,7 +206,6 @@ function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: numbe
     if (done) return setDone(false)
     if (at.question > 0) return setAt({ ...at, question: at.question - 1 })
     if (at.stage > 0) return setAt({ stage: at.stage - 1, question: stages[at.stage - 1].questions.length - 1 })
-    if (flow && area === 'kanji') return flow.back()
     setStarted(false)
   }
 
@@ -313,8 +311,7 @@ function Result({
     </Button>
   )
   // On the first visit nothing is saved yet: Continue goes on to the next test, and the first lesson saves all three.
-  // A learner starting with kana goes straight to lessons: verbs and grammar come later.
-  const last = area === 'grammar' || (area === 'kanji' && start === 'kana')
+  const last = area === 'grammar'
   const flowButtons = flow && (
     <div className="mt-auto grid gap-2 pt-2">
       {last ? (
@@ -477,15 +474,17 @@ function GrammarPlacement({ seed, flow }: { seed?: number; flow?: Flow }) {
   return <PlacementPage area="grammar" seed={seed} grammar={grammar} flow={flow} />
 }
 
-const FIRST: Area[] = ['kanji', 'verbs', 'grammar']
+const FIRST: Area[] = ['verbs', 'grammar']
 
 /**
- * The first visit's Find your level: the kana and kanji test, then verb forms, then grammar, one after another.
- * Every test stays mounted, so Back to an earlier one finds it as it was. Nothing is saved until the first lesson.
+ * The first visit, after the welcome's stair has placed kana and kanji: the verb forms test, then grammar.
+ * Both stay mounted, so Back to the first finds it as it was. Nothing is saved until the first lesson.
  */
 function FirstPlacement({ seed }: { seed?: number }) {
   const { update } = useProgress()
   const navigate = useNavigate()
+  // Where the stair stopped, so Back can show its result again.
+  const miss = (useLocation().state as { miss?: number } | null)?.miss
   const [at, setAt] = useState(0)
   const [found, setFound] = useState<Partial<Record<Area, StageResult[] | null>>>({})
   useEffect(() => {
@@ -496,24 +495,20 @@ function FirstPlacement({ seed }: { seed?: number }) {
     const placed = (['verbs', 'grammar'] as const).flatMap((a) => (all[a] ? placedItems(a, all[a]) : []))
     update((p) => {
       const placement = { ...p.settings.placement }
-      let startLevel = p.settings.startLevel
-      if (all.kanji) {
-        startLevel = suggestStart(all.kanji).start
-        placement.kana = startLevel === 'kana' ? 'Kana' : startLevel
-      }
       for (const a of ['verbs', 'grammar'] as const) {
         const r = all[a]
         if (!r) continue
         const { start, passedAll } = suggestStart(r)
         placement[a] = passedAll ? 'All' : start
       }
-      return { ...p, items: placeAll(p.items, placed, Date.now()), settings: { ...p.settings, startLevel, placement } }
+      return { ...p, items: placeAll(p.items, placed, Date.now()), settings: { ...p.settings, placement } }
     })
     navigate('/learn', { replace: true })
   }
 
   const flowFor = (i: number): Flow => ({
-    back: () => (i === 0 ? navigate('/welcome', { replace: true, state: { step: 'f' } }) : setAt(i - 1)),
+    // Back from the first test returns to the stair's result.
+    back: () => (i === 0 ? navigate('/welcome', { replace: true, state: { miss } }) : setAt(i - 1)),
     next: (results) => {
       setFound((f) => ({ ...f, [FIRST[i]]: results }))
       setAt(i + 1)

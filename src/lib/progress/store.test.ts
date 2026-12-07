@@ -125,3 +125,7 @@ test('the colour theme and placement results are kept, and unknown values fall b
   expect(parseProgress({ version: 1, items: {}, settings: { color: 'teal' } })?.settings.color).toBe('ai')
 })
 
+test('sound stays on unless it was turned off', () => {
+  expect(parseProgress({ version: 1, items: {}, settings: { sound: false } })?.settings.sound).toBe(false)
+  expect(parseProgress({ version: 1, items: {}, settings: { sound: 'loud' } })?.settings.sound).toBeUndefined()
+})

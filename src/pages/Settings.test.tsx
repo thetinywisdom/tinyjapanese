@@ -117,3 +117,11 @@ test('where lessons start can be changed, and its ⓘ explains the choices', asy
   await user.click(within(sheet).getByRole('button', { name: 'Close' }))
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })
+
+test('sound is On by default, and Off is saved', async () => {
+  renderSettings()
+  const group = screen.getByRole('radiogroup', { name: 'Sound' })
+  expect(within(group).getByRole('radio', { name: 'On' })).toBeChecked()
+  await userEvent.click(within(group).getByRole('radio', { name: 'Off' }))
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.sound).toBe(false)
+})
