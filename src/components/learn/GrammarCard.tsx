@@ -25,10 +25,10 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
       </div>
       <Separator />
       <ul className="grid gap-3">
-        {p.examples.map((e) => {
+        {p.examples.map((e, i) => {
           const [before, form, after] = splitFurigana(e.furigana, e.at, e.at + e.form.length)
           return (
-            <li key={e.sourceId}>
+            <li key={i}>
               <p lang="ja" className="font-jp text-xl leading-loose">
                 <Pieces text={before} />
                 <span className="font-bold text-primary">
@@ -41,22 +41,27 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
           )
         })}
       </ul>
-      {/* The sentences are Tatoeba's (CC BY 2.0 FR); each number opens its page there. */}
-      <p className="text-xs text-muted-foreground">
-        Examples from Tatoeba:{' '}
-        {p.examples.map((e, i) => (
-          <a
-            key={e.sourceId}
-            href={`https://tatoeba.org/en/sentences/show/${e.sourceId}`}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={`Example ${i + 1} on Tatoeba`}
-            className="inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2"
-          >
-            {i + 1}
-          </a>
-        ))}
-      </p>
+      {/* Most sentences are Tatoeba's (CC BY 2.0 FR); each number opens its page there. Sentences written for Komichi have no source id. */}
+      {p.examples.some((e) => e.sourceId) && (
+        <p className="text-xs text-muted-foreground">
+          Examples from Tatoeba:{' '}
+          {p.examples.map(
+            (e, i) =>
+              e.sourceId && (
+                <a
+                  key={e.sourceId}
+                  href={`https://tatoeba.org/en/sentences/show/${e.sourceId}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Example ${i + 1} on Tatoeba`}
+                  className="inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2"
+                >
+                  {i + 1}
+                </a>
+              ),
+          )}
+        </p>
+      )}
     </Card>
   )
 }
