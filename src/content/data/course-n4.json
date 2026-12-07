@@ -1743,7 +1743,7 @@
      "example": {
       "word": "方",
       "reading": "かた",
-      "meaning": "direction; way",
+      "meaning": "person (polite); way of doing (〜方)",
       "furigana": [
        [
         "方",
@@ -2645,8 +2645,12 @@
       "meaning": "important; significant",
       "furigana": [
        [
-        "大切",
-        "たいせつ"
+        "大",
+        "たい"
+       ],
+       [
+        "切",
+        "せつ"
        ]
       ]
      }
@@ -3872,7 +3876,7 @@
   {
    "char": "通",
    "level": "N4",
-   "meaning": "traffic",
+   "meaning": "pass through; traffic",
    "readings": [
     {
      "kind": "kun",
@@ -4415,8 +4419,12 @@
       "meaning": "identical; same; one and the same",
       "furigana": [
        [
-        "同一",
-        "どういつ"
+        "同",
+        "どう"
+       ],
+       [
+        "一",
+        "いつ"
        ]
       ]
      }
@@ -6668,7 +6676,7 @@
      "example": {
       "word": "主人",
       "reading": "しゅじん",
-      "meaning": "head (of a household); proprietor (of a store); proprietress",
+      "meaning": "head (of a household); master; one's husband; owner",
       "furigana": [
        [
         "主",
@@ -8144,8 +8152,16 @@
       "meaning": "embassy",
       "furigana": [
        [
-        "大使館",
-        "たいしかん"
+        "大",
+        "たい"
+       ],
+       [
+        "使",
+        "し"
+       ],
+       [
+        "館",
+        "かん"
        ]
       ]
      }
@@ -8578,7 +8594,7 @@
      "example": {
       "word": "維持",
       "reading": "いじ",
-      "meaning": "maintenance; preservation; improvement",
+      "meaning": "maintenance; preservation; upkeep",
       "furigana": [
        [
         "維",
@@ -10217,7 +10233,7 @@
      "example": {
       "word": "開く",
       "reading": "ひらく",
-      "meaning": "to open; to undo",
+      "meaning": "to open (a book, eyes, an umbrella); to hold (a meeting)",
       "furigana": [
        [
         "開",
@@ -11673,7 +11689,7 @@
      "example": {
       "word": "映る",
       "reading": "うつる",
-      "meaning": "to be reflected; to harmonize with (harmonise)",
+      "meaning": "to be reflected; to appear (on a screen)",
       "furigana": [
        [
         "映",
@@ -11866,8 +11882,12 @@
    ],
    "furigana": [
     [
-     "上着",
-     "うわぎ"
+     "上",
+     "うわ"
+    ],
+    [
+     "着",
+     "ぎ"
     ]
    ]
   },
@@ -11875,7 +11895,7 @@
    "id": "1001830",
    "word": "お兄さん",
    "reading": "おにいさん",
-   "meaning": "older brother; elder brother",
+   "meaning": "older brother (polite)",
    "level": "N5",
    "kanji": [
     "兄"
@@ -11897,7 +11917,7 @@
    "id": "1001990",
    "word": "お姉さん",
    "reading": "おねえさん",
-   "meaning": "older sister; elder sister",
+   "meaning": "older sister (polite)",
    "level": "N5",
    "kanji": [
     "姉"
@@ -11951,8 +11971,12 @@
    ],
    "furigana": [
     [
-     "切手",
-     "きって"
+     "切",
+     "きっ"
+    ],
+    [
+     "手",
+     "て"
     ]
    ]
   },
@@ -12237,12 +12261,8 @@
    ],
    "furigana": [
     [
-     "時",
-     "と"
-    ],
-    [
-     "計",
-     "けい"
+     "時計",
+     "とけい"
     ]
    ]
   },
@@ -13064,8 +13084,12 @@
    ],
    "furigana": [
     [
-     "小鳥",
-     "ことり"
+     "小",
+     "こ"
+    ],
+    [
+     "鳥",
+     "とり"
     ]
    ]
   },
@@ -13073,7 +13097,7 @@
    "id": "1289370",
    "word": "今度",
    "reading": "こんど",
-   "meaning": "this time; now",
+   "meaning": "this time; next time",
    "level": "N4",
    "kanji": [
     "今",
@@ -13427,7 +13451,7 @@
    "id": "1454750",
    "word": "特急",
    "reading": "とっきゅう",
-   "meaning": "limited express (train for which a limited-express ticket is required); limited express (train making a limited no. of stops)",
+   "meaning": "limited express (train)",
    "level": "N4",
    "kanji": [
     "特",
@@ -13530,8 +13554,12 @@
    ],
    "furigana": [
     [
-     "昼間",
-     "ひるま"
+     "昼",
+     "ひる"
+    ],
+    [
+     "間",
+     "ま"
     ]
    ]
   },
@@ -14205,7 +14233,7 @@
   "1202440": {
    "word": "開く",
    "reading": "ひらく",
-   "meaning": "to open; to undo"
+   "meaning": "to open (a book, eyes, an umbrella); to hold (a meeting)"
   },
   "1202450": {
    "word": "開ける",
@@ -14295,7 +14323,7 @@
   "1249900": {
    "word": "兄",
    "reading": "あに",
-   "meaning": "older brother; elder brother"
+   "meaning": "(my) older brother"
   },
   "1249960": {
    "word": "兄弟",
@@ -14390,7 +14418,7 @@
   "1307630": {
    "word": "姉",
    "reading": "あね",
-   "meaning": "older sister; elder sister"
+   "meaning": "(my) older sister"
   },
   "1310620": {
    "word": "止まる",
@@ -14575,7 +14603,7 @@
   "1404630": {
    "word": "足",
    "reading": "あし",
-   "meaning": "foot; paw"
+   "meaning": "foot; leg"
   },
   "1404700": {
    "word": "足す",
@@ -14785,7 +14813,7 @@
   "1516925": {
    "word": "方",
    "reading": "かた",
-   "meaning": "direction; way"
+   "meaning": "person (polite); way of doing"
   },
   "1524590": {
    "word": "妹",
@@ -14835,7 +14863,7 @@
   "1551530": {
    "word": "立てる",
    "reading": "たてる",
-   "meaning": "to stand up; to put up"
+   "meaning": "to stand (something) up; to put up"
   },
   "1553170": {
    "word": "旅行",
@@ -14880,7 +14908,7 @@
   "1586270": {
    "word": "開く",
    "reading": "あく",
-   "meaning": "to open (e.g. doors); to open (e.g. business, etc.)"
+   "meaning": "to open (intransitive); to be open (of a shop, etc.)"
   },
   "1587040": {
    "word": "言う",
@@ -15017,7 +15045,7 @@
      ],
      [
       "四",
-      "よん"
+      "よ"
      ],
      [
       "人",
@@ -15063,7 +15091,7 @@
      ],
      [
       "色",
-      "しょく"
+      "いろ"
      ],
      [
       "がいいですか。"

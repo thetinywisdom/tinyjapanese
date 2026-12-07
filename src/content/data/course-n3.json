@@ -1316,7 +1316,7 @@
   {
    "char": "光",
    "level": "N3",
-   "meaning": "ray",
+   "meaning": "light; ray",
    "readings": [
     {
      "kind": "kun",
@@ -1438,8 +1438,12 @@
       "meaning": "field; plain; prairie",
       "furigana": [
        [
-        "野原",
-        "のはら"
+        "野",
+        "の"
+       ],
+       [
+        "原",
+        "はら"
        ]
       ]
      }
@@ -2743,7 +2747,7 @@
      "example": {
       "word": "他",
       "reading": "ほか",
-      "meaning": "another place; some other place; somewhere else",
+      "meaning": "other (place, thing, person); the rest",
       "furigana": [
        [
         "他",
@@ -2799,7 +2803,7 @@
   {
    "char": "列",
    "level": "N3",
-   "meaning": "file",
+   "meaning": "row; line",
    "readings": [
     {
      "kind": "on",
@@ -4460,7 +4464,7 @@
      "example": {
       "word": "式",
       "reading": "しき",
-      "meaning": "way; style; fashion",
+      "meaning": "ceremony; rite; style; formula",
       "furigana": [
        [
         "式",
@@ -6062,7 +6066,7 @@
   {
    "char": "君",
    "level": "N3",
-   "meaning": "mister",
+   "meaning": "you; -kun (for boys or juniors)",
    "readings": [
     {
      "kind": "kun",
@@ -7162,7 +7166,7 @@
      "example": {
       "word": "相手",
       "reading": "あいて",
-      "meaning": "companion; partner",
+      "meaning": "partner; the other party; opponent",
       "furigana": [
        [
         "相",
@@ -7845,7 +7849,7 @@
   {
    "char": "命",
    "level": "N3",
-   "meaning": "fate",
+   "meaning": "life; fate",
    "readings": [
     {
      "kind": "on",
@@ -7856,8 +7860,20 @@
       "meaning": "very hard; with utmost effort",
       "furigana": [
        [
-        "一生懸命",
-        "いっしょうけんめい"
+        "一",
+        "いっ"
+       ],
+       [
+        "生",
+        "しょう"
+       ],
+       [
+        "懸",
+        "けん"
+       ],
+       [
+        "命",
+        "めい"
        ]
       ]
      }
@@ -7918,7 +7934,11 @@
    "grade": 3,
    "teachable": true,
    "highlights": [
-    null,
+    {
+     "start": 3,
+     "end": 4,
+     "sound": "めい"
+    },
     {
      "start": 0,
      "end": 1,
@@ -8881,8 +8901,12 @@
       "meaning": "state (of affairs); situation; circumstances",
       "furigana": [
        [
-        "様子",
-        "ようす"
+        "様",
+        "よう"
+       ],
+       [
+        "子",
+        "す"
        ]
       ]
      }
@@ -9340,8 +9364,12 @@
       "meaning": "serious; tough; difficult",
       "furigana": [
        [
-        "大変",
-        "たいへん"
+        "大",
+        "たい"
+       ],
+       [
+        "変",
+        "へん"
        ]
       ]
      }
@@ -10022,7 +10050,7 @@
      "example": {
       "word": "位",
       "reading": "くらい",
-      "meaning": "approximately; about; around",
+      "meaning": "rank; grade; position",
       "furigana": [
        [
         "位",
@@ -10616,7 +10644,7 @@
      "example": {
       "word": "欠く",
       "reading": "かく",
-      "meaning": "to chip; to nick",
+      "meaning": "to lack; to chip",
       "furigana": [
        [
         "欠",
@@ -10634,7 +10662,7 @@
      "example": {
       "word": "欠ける",
       "reading": "かける",
-      "meaning": "to chip; to be chipped",
+      "meaning": "to be chipped; to be lacking; to be missing",
       "furigana": [
        [
         "欠",
@@ -17357,8 +17385,12 @@
       "meaning": "grandfather",
       "furigana": [
        [
-        "祖父",
-        "そふ"
+        "祖",
+        "そ"
+       ],
+       [
+        "父",
+        "ふ"
        ]
       ]
      }
@@ -17882,7 +17914,7 @@
      "example": {
       "word": "寄せる",
       "reading": "よせる",
-      "meaning": "to come near; to let someone approach",
+      "meaning": "to bring near; to draw closer",
       "furigana": [
        [
         "寄",
@@ -18054,7 +18086,7 @@
      "example": {
       "word": "得意",
       "reading": "とくい",
-      "meaning": "satisfaction; pride; triumph",
+      "meaning": "one's strong point; being good at; pride",
       "furigana": [
        [
         "得",
@@ -18229,7 +18261,7 @@
   {
    "char": "構",
    "level": "N3",
-   "meaning": "posture",
+   "meaning": "construct; posture",
    "readings": [
     {
      "kind": "on",
@@ -20031,7 +20063,7 @@
      "example": {
       "word": "危険",
       "reading": "きけん",
-      "meaning": "dangerous",
+      "meaning": "danger; dangerous",
       "furigana": [
        [
         "危",
@@ -21035,7 +21067,7 @@
      "example": {
       "word": "降りる",
       "reading": "おりる",
-      "meaning": "to descend (e.g. a mountain); to go down",
+      "meaning": "to get off (a vehicle); to alight; to descend",
       "furigana": [
        [
         "降",
@@ -21085,7 +21117,7 @@
   {
    "char": "供",
    "level": "N3",
-   "meaning": "submit",
+   "meaning": "offer; accompany",
    "readings": [
     {
      "kind": "on",
@@ -22311,7 +22343,7 @@
      "example": {
       "word": "値",
       "reading": "あたい",
-      "meaning": "price; cost",
+      "meaning": "value; worth",
       "furigana": [
        [
         "値",
@@ -24662,8 +24694,12 @@
       "meaning": "to make a mistake (in); to commit an error",
       "furigana": [
        [
-        "間違",
-        "まちが"
+        "間",
+        "ま"
+       ],
+       [
+        "違",
+        "ちが"
        ],
        [
         "える"
@@ -26109,7 +26145,7 @@
   {
    "char": "戻",
    "level": "N3",
-   "meaning": "re-",
+   "meaning": "return; go back",
    "readings": [
     {
      "kind": "kun",
@@ -27044,8 +27080,12 @@
    ],
    "furigana": [
     [
-     "葉書",
-     "はがき"
+     "葉",
+     "は"
+    ],
+    [
+     "書",
+     "がき"
     ]
    ]
   },
@@ -27424,8 +27464,12 @@
    ],
    "furigana": [
     [
-     "下宿",
-     "げしゅく"
+     "下",
+     "げ"
+    ],
+    [
+     "宿",
+     "しゅく"
     ]
    ]
   },
@@ -27593,8 +27637,12 @@
    ],
    "furigana": [
     [
-     "祖母",
-     "そぼ"
+     "祖",
+     "そ"
+    ],
+    [
+     "母",
+     "ぼ"
     ]
    ]
   },
@@ -28251,8 +28299,12 @@
    ],
    "furigana": [
     [
-     "間違",
-     "まちが"
+     "間",
+     "ま"
+    ],
+    [
+     "違",
+     "ちが"
     ],
     [
      "う"
@@ -28271,8 +28323,15 @@
    ],
    "furigana": [
     [
-     "間に合",
-     "まにあ"
+     "間",
+     "ま"
+    ],
+    [
+     "に"
+    ],
+    [
+     "合",
+     "あ"
     ],
     [
      "う"
@@ -28283,7 +28342,7 @@
    "id": "1362950",
    "word": "申し上げる",
    "reading": "もうしあげる",
-   "meaning": "to say; to tell",
+   "meaning": "to say; to tell (humble)",
    "level": "N4",
    "kanji": [
     "申",
@@ -28339,8 +28398,12 @@
    ],
    "furigana": [
     [
-     "平等",
-     "びょうどう"
+     "平",
+     "びょう"
+    ],
+    [
+     "等",
+     "どう"
     ]
    ]
   },
@@ -28377,8 +28440,12 @@
    ],
    "furigana": [
     [
-     "笑顔",
-     "えがお"
+     "笑",
+     "え"
+    ],
+    [
+     "顔",
+     "がお"
     ]
    ]
   },
@@ -28613,7 +28680,7 @@
    "id": "2083100",
    "word": "日",
    "reading": "にち",
-   "meaning": "day (counter), e.g. 三日間",
+   "meaning": "day (counter), e.g. 一日中",
    "level": "N3",
    "kanji": [
     "日"
@@ -29867,7 +29934,7 @@
   "1218560": {
    "word": "危険",
    "reading": "きけん",
-   "meaning": "dangerous"
+   "meaning": "danger; dangerous"
   },
   "1218760": {
    "word": "喜ぶ",
@@ -29877,7 +29944,7 @@
   "1219680": {
    "word": "寄る",
    "reading": "よる",
-   "meaning": "to approach; to draw near"
+   "meaning": "to drop by; to approach"
   },
   "1226630": {
    "word": "客",
@@ -29967,7 +30034,7 @@
   "1253920": {
    "word": "欠ける",
    "reading": "かける",
-   "meaning": "to chip; to be chipped"
+   "meaning": "to be chipped; to be lacking; to be missing"
   },
   "1254180": {
    "word": "決める",
@@ -30187,7 +30254,7 @@
   "1318720": {
    "word": "自由",
    "reading": "じゆう",
-   "meaning": "free"
+   "meaning": "freedom; free"
   },
   "1318950": {
    "word": "辞める",
@@ -30332,7 +30399,7 @@
   "1363090": {
    "word": "申す",
    "reading": "もうす",
-   "meaning": "to say; to be called"
+   "meaning": "to say; to be called (humble)"
   },
   "1365980": {
    "word": "進む",
@@ -30472,7 +30539,7 @@
   "1401000": {
    "word": "相手",
    "reading": "あいて",
-   "meaning": "companion; partner"
+   "meaning": "partner; the other party; opponent"
   },
   "1401210": {
    "word": "相談",
@@ -31047,7 +31114,7 @@
   "1589500": {
    "word": "降りる",
    "reading": "おりる",
-   "meaning": "to descend (e.g. a mountain); to go down"
+   "meaning": "to get off (a vehicle); to alight; to descend"
   },
   "1591420": {
    "word": "決まる",
@@ -31161,8 +31228,8 @@
   },
   "1621470": {
    "word": "都",
-   "reading": "と",
-   "meaning": "Metropolis (of Tokyo); (Tokyo) Metropolitan District"
+   "reading": "みやこ",
+   "meaning": "capital; metropolis"
   },
   "2147990": {
    "word": "背",
@@ -31220,8 +31287,12 @@
     "en": "That's a lovely smile.",
     "furigana": [
      [
-      "笑顔",
-      "えがお"
+      "笑",
+      "え"
+     ],
+     [
+      "顔",
+      "がお"
      ],
      [
       "がすてきです。"
@@ -31348,12 +31419,8 @@
       "、"
      ],
      [
-      "日",
-      "にっ"
-     ],
-     [
-      "本",
-      "ぽん"
+      "日本",
+      "にほん"
      ],
      [
       "へ"
