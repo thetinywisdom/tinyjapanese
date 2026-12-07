@@ -79,7 +79,7 @@ export function ReadingQuestionView({
     >
       {/* The word's line is tall enough for furigana, so the card keeps one height with or without it. */}
       <Card className="items-center gap-0 rounded-3xl px-5 py-5 text-center">
-        <label htmlFor={id} className="text-xs text-muted-foreground">
+        <label htmlFor={id} className="text-xl font-bold text-foreground text-balance">
           {kana
             ? 'Type its sound in romaji'
             : q.type === 'verb-form'
@@ -108,7 +108,7 @@ export function ReadingQuestionView({
               ? `The verb is ${verb.word}, read ${verb.reading}, ${groupName(verb.group)}.`
               : `In ${word}, the highlighted part is ${part}.`}
         </span>
-        {meaning && <p className="text-xs text-muted-foreground">{meaning}</p>}
+        {meaning && <p className="text-base text-muted-foreground">{meaning}</p>}
       </Card>
       {/* A right answer is checked inside the field, the way a right choice is checked on the choice. */}
       <div className="relative">
