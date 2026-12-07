@@ -79,7 +79,7 @@ export function SessionHeader({
 export function Leave({
   confirm,
   to = '/',
-  what = { title: 'Leave this practice?', stay: 'Keep practicing', leave: 'Leave practice' },
+  what = { title: 'Leave this round?', stay: 'Keep going', leave: 'Leave round' },
   className,
 }: {
   confirm?: string
@@ -92,14 +92,14 @@ export function Leave({
   if (!confirm)
     return (
       <Button asChild variant="ghost" size="icon" className={className ?? leaveButton}>
-        <Link to={to} aria-label="Leave and go home">
+        <Link to={to} aria-label="Leave and go to Today">
           <X className="size-[18px]" strokeWidth={2.5} aria-hidden="true" />
         </Link>
       </Button>
     )
   return (
     <>
-      <Button variant="ghost" size="icon" className={className ?? leaveButton} aria-label={to === '/' ? 'Leave and go home' : what.leave} onClick={() => setAsking(true)}>
+      <Button variant="ghost" size="icon" className={className ?? leaveButton} aria-label={to === '/' ? 'Leave and go to Today' : what.leave} onClick={() => setAsking(true)}>
         <X className="size-[18px]" strokeWidth={2.5} aria-hidden="true" />
       </Button>
       <AlertDialog open={asking} onOpenChange={setAsking}>

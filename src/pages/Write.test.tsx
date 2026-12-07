@@ -24,5 +24,5 @@ test('with nothing to write, the page offers a lesson and the way home instead o
   renderWithProgress(<Write />, '/write')
   expect(screen.getByRole('heading', { level: 1, name: 'Writing practice' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('href', '/learn')
-  expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('link', { name: 'Back to Today' })).toHaveAttribute('href', '/')
 })

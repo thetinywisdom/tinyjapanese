@@ -342,7 +342,7 @@ function Result({
           </h1>
           <p className="animate-rise text-base [animation-delay:60ms]">{summary(area, results)}</p>
           {passedAll && (
-            <p className="text-base text-muted-foreground">You know a lot already. Lessons skip anything you've learned as you go.</p>
+            <p className="text-base text-muted-foreground">That's every level in the test. Lessons skip anything you already know.</p>
           )}
         </Card>
         {flowButtons || (
@@ -368,7 +368,7 @@ function Result({
             Start here
           </Button>
           <Button asChild variant="secondary" className={bigButton}>
-            <Link to={progress.settings.startLevel ? '/settings' : '/'}>Choose something else</Link>
+            <Link to={progress.settings.startLevel ? '/settings#start' : '/'}>Choose where to start</Link>
           </Button>
           {changeAnswers}
         </div>
@@ -417,12 +417,12 @@ function Result({
             </ul>
             <p className="text-base text-muted-foreground">
               {counted.length === 1
-                ? `This ${one} counts as mastered and comes back in Review now and then.`
-                : `These ${counted.length} ${one}s count as mastered and come back in Review now and then.`}
+                ? `Mark it as mastered and it comes back in Review now and then.`
+                : `Mark these ${counted.length} ${one}s as mastered and they come back in Review now and then.`}
             </p>
           </>
         ) : (
-          <p className="text-base text-muted-foreground">Lessons start from the first {one}, and nothing is marked.</p>
+          <p className="text-base text-muted-foreground">Lessons start with the first {one}.</p>
         )}
       </Card>
       {flowButtons || (
@@ -453,7 +453,7 @@ function Result({
         ) : (
           <Button asChild className={bigButton}>
             <Link to={area === 'verbs' ? '/verbs' : '/grammar'} onClick={() => update((p) => ({ ...p, settings: recordResult(p.settings) }))}>
-              Start the first lesson
+              Start first lesson
             </Link>
           </Button>
         )}

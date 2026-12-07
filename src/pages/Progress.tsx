@@ -219,7 +219,7 @@ export default function Progress() {
   const clear = () => {
     const before = filter
     apply(NO_FILTER)
-    toast('Showing all tiles again', { duration: 5000, action: { label: 'Undo', onClick: () => apply(before) } })
+    toast('Filters cleared', { duration: 5000, action: { label: 'Undo', onClick: () => apply(before) } })
   }
 
   return (

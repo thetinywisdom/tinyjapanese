@@ -57,7 +57,7 @@ test('ready reviews are offered without a number', () => {
   renderWithProgress(<Home />)
   const card = screen.getByRole('region', { name: 'Review' })
   // The ready items show as tiles at their own level; no count.
-  expect(within(within(card).getByRole('list', { name: 'Some kanji are ready to review' })).getByText('一')).toBeInTheDocument()
+  expect(within(within(card).getByRole('list', { name: 'Kanji to review' })).getByText('一')).toBeInTheDocument()
   expect(within(card).getByRole('link', { name: 'Start review' })).toHaveAttribute('href', '/review')
   expect(card.textContent).not.toMatch(/\d/)
   expect(screen.getByRole('progressbar', { name: 'N5 kanji: 1 of 79' })).toBeInTheDocument()
@@ -76,17 +76,17 @@ test('the review card says what is ready: kanji, words, or both', () => {
   const word = course.words[0]
   seedProgress([learnItem(wordId(word.id), Date.now() - 2 * DAY)])
   const first = renderWithProgress(<Home />)
-  expect(within(screen.getByRole('region', { name: 'Review' })).getByRole('list', { name: 'Some words are ready to review' })).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByRole('list', { name: 'Words to review' })).toBeInTheDocument()
   first.unmount()
   seedProgress([learnItem(wordId(word.id), Date.now() - 2 * DAY), learnItem(kanjiId('一'), Date.now() - 2 * DAY)])
   renderWithProgress(<Home />)
-  expect(within(screen.getByRole('region', { name: 'Review' })).getByRole('list', { name: 'Some kanji and words are ready to review' })).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByRole('list', { name: 'Kanji and words to review' })).toBeInTheDocument()
 })
 
 test('ready kana are named on the review card', () => {
   startAt('kana', [learnItem('kana:あ', Date.now() - 2 * DAY)])
   renderWithProgress(<Home />)
-  expect(within(screen.getByRole('region', { name: 'Review' })).getByRole('list', { name: 'Some kana are ready to review' })).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByRole('list', { name: 'Kana to review' })).toBeInTheDocument()
 })
 
 test('a learner who reads kana has a second path: verb forms, one form a lesson', async () => {
@@ -107,7 +107,7 @@ test('verb forms wait until kana can be read', () => {
 test('ready verb forms are named on the review card', async () => {
   startAt('N5', [{ ...learnItem('form:masu', Date.now() - 40 * DAY), dueAt: 0 }])
   renderWithProgress(<Home />)
-  expect(await screen.findByRole('list', { name: 'Some verb forms are ready to review' })).toBeInTheDocument()
+  expect(await screen.findByRole('list', { name: 'Verb forms to review' })).toBeInTheDocument()
 })
 
 test('a learner who reads kana also has grammar: the next three patterns, and how far through N5', async () => {

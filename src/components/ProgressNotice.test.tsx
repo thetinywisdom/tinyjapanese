@@ -13,6 +13,6 @@ test('progress saved by a newer version asks for a reload, not "can\'t be saved"
     </ProgressProvider>,
   )
   expect(screen.getByText('Your progress is from a newer version')).toBeInTheDocument()
-  expect(screen.getByText(/Reload this page/)).toBeInTheDocument()
+  expect(screen.getByText(/Reload the page/)).toBeInTheDocument()
   expect(screen.queryByText("Progress can't be saved in this browser")).not.toBeInTheDocument()
 })

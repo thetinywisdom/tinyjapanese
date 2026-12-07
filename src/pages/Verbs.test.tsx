@@ -55,5 +55,5 @@ test('the te-form card for u-verbs shows each ending by last sound, and 行く',
 test('with every form learned, it says so', () => {
   seedProgress(FORMS.map((f) => learnItem(`form:${f.key}`, 1)))
   renderWithProgress(<Verbs />, '/verbs')
-  expect(screen.getByText("You've learned all 16 verb forms. They'll keep coming back in reviews.")).toBeInTheDocument()
+  expect(screen.getByText("You've learned every verb form.")).toBeInTheDocument()
 })

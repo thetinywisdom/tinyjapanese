@@ -4,7 +4,8 @@ import { Link } from 'react-router'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 
-export type EmptyAction = { to: string; label: string; primary?: boolean }
+/** A way forward: a link, or a button that opens something on this page (a sheet). */
+export type EmptyAction = { label: string; primary?: boolean } & ({ to: string; onClick?: never } | { onClick: () => void; to?: never })
 
 /**
  * A page with nothing in it yet (design system: no dead end). Its mark, title, a line at most, and the ways forward,
@@ -36,11 +37,17 @@ export function EmptyState({
       <Title className="animate-rise text-3xl font-bold tracking-[-0.01em] text-balance">{title}</Title>
       {note && <p className="animate-rise text-base text-pretty text-muted-foreground">{note}</p>}
       <div className="animate-rise mt-6 grid w-full max-w-80 gap-2 [animation-delay:60ms]">
-        {actions.map((a) => (
-          <Button key={a.to} asChild variant={a.primary ? 'default' : 'secondary'} className={cn('h-13 w-full rounded-full text-base font-bold')}>
-            <Link to={a.to}>{a.label}</Link>
-          </Button>
-        ))}
+        {actions.map((a) =>
+          a.to !== undefined ? (
+            <Button key={a.label} asChild variant={a.primary ? 'default' : 'secondary'} className={cn('h-13 w-full rounded-full text-base font-bold')}>
+              <Link to={a.to}>{a.label}</Link>
+            </Button>
+          ) : (
+            <Button key={a.label} variant={a.primary ? 'default' : 'secondary'} className={cn('h-13 w-full rounded-full text-base font-bold')} onClick={a.onClick}>
+              {a.label}
+            </Button>
+          ),
+        )}
       </div>
     </main>
   )

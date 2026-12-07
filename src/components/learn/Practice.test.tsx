@@ -38,7 +38,7 @@ test('a wrong answer explains, then the question comes back last', async () => {
   await user.type(input(), 'mizu{Enter}')
   expect(screen.getByText("Here's how it works")).toBeInTheDocument()
   expect(screen.getByText(/You typed/)).toHaveTextContent("You typed みず. It's にち.")
-  expect(screen.getByText('This one comes back later in this practice.')).toBeInTheDocument()
+  expect(screen.getByText('This one comes back later in this round.')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Continue' }))
   expect(position()).toBe('2 of 4')
 })

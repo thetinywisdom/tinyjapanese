@@ -106,7 +106,7 @@ test('a new kanji unlocks on its card the first time only; Previous goes back wi
   const top = () => container.querySelector('[data-top]') as HTMLElement
   expect(prev()).toBeDisabled()
   expect(top().querySelector('[data-effect="unlock"]')).not.toBeNull()
-  expect(within(top()).getByText('Unlocked · level 1 of 5')).toBeInTheDocument()
+  expect(within(top()).getByText('Learning · 1 of 5')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Next' }))
   // The tossed copy of the card doesn't unlock all over again.
   expect(container.querySelector('[data-leaving] [data-effect]')).toBeNull()
@@ -138,7 +138,7 @@ test('a kanji card explains what kun and on mean, in a sheet opened from the inf
   const info = within(top).getByRole('button', { name: 'What are kun and on?' })
   expect(screen.queryByText(/the native Japanese reading/)).toBeNull()
   await user.click(info)
-  const sheet = screen.getByRole('dialog', { name: 'Two kinds of reading' })
+  const sheet = screen.getByRole('dialog', { name: 'What are kun and on?' })
   expect(within(sheet).getByText(/the native Japanese reading/)).toBeVisible()
   expect(within(sheet).getByText(/came from Chinese/)).toBeVisible()
   await user.click(within(sheet).getByRole('button', { name: 'Close' }))

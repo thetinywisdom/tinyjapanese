@@ -12,7 +12,7 @@ import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
-import { GRAMMAR_INDEX, useGrammar } from '@/content/grammar'
+import { useGrammar } from '@/content/grammar'
 import { grammarCounts, grammarId, nextGrammar } from '@/learn/grammar'
 import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
@@ -52,7 +52,7 @@ function GrammarPage({ seed }: { seed?: number }) {
       <main className={wide}>
         <h1 className="sr-only">Grammar</h1>
         <Card className="rounded-3xl px-5 py-5 text-center">
-          <p className="text-base font-bold">You've learned all {GRAMMAR_INDEX.length} N5 and N4 grammar patterns. N3 is coming.</p>
+          <p className="text-base font-bold">You've learned every N5 and N4 grammar pattern. N3 is coming.</p>
         </Card>
         <Button asChild variant="secondary" className={bigButton}>
           <Link to="/">Done</Link>

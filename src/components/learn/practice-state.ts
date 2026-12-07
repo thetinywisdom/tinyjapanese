@@ -71,3 +71,7 @@ export function practiceReducer(s: PracticeState, a: PracticeAction): PracticeSt
 export function firstTry(s: PracticeState): Record<string, boolean> {
   return Object.fromEntries(s.queue.map((q) => [q.itemId, !s.missed.includes(q.itemId)]))
 }
+
+/** Review and practice rounds save as they go: leaving loses nothing. */
+export const ROUND_LEAVE = "Everything you've answered so far is saved."
+export const ROUND_WHAT = { title: 'Leave this round?', stay: 'Keep going', leave: 'Leave round' }
