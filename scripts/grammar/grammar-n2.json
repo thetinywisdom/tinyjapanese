@@ -152,10 +152,10 @@
    },
    {
     "ja": "挨拶抜きでいきなり用件を切り出す。",
-    "en": "Skip the pleasantries and get down to business.",
+    "en": "Skip the greetings and get straight down to business.",
     "source": "tatoeba",
     "sourceId": "191515",
-    "enSourceId": "28678",
+    "enSourceId": "",
     "form": "いきなり"
    },
    {
@@ -949,7 +949,7 @@
   "level": "N2",
   "pattern": "〜てたまらない",
   "meaning": "unbearably, dying to",
-  "attach": "い-adjective くて / な-adjective + で / verb たい → たくて + たまらない",
+  "attach": "verb て form / い-adjective くて / な-adjective + で / verb たい → たくて + たまらない",
   "note": "Usually describes your own feelings or body sensations.",
   "examples": [
    {
@@ -994,7 +994,7 @@
   "level": "N2",
   "pattern": "〜てしかたがない・〜てしょうがない",
   "meaning": "extremely, can't help (feeling)",
-  "attach": "い-adjective くて / な-adjective + で / verb たい → たくて + しかたがない (しょうがない)",
+  "attach": "verb て form / い-adjective くて / な-adjective + で / verb たい → たくて + しかたがない (しょうがない)",
   "note": "しょうがない is the more casual, spoken form.",
   "examples": [
    {
@@ -1579,7 +1579,7 @@
   "level": "N2",
   "pattern": "〜に決まっている",
   "meaning": "bound to, surely, must be",
-  "attach": "verb plain form / い-adjective / noun + に決まっている",
+  "attach": "verb plain form / い-adjective / な-adjective / noun + に決まっている",
   "note": "A strong, confident guess; in speech it is often に決まってる.",
   "examples": [
    {
@@ -2119,7 +2119,7 @@
   "level": "N2",
   "pattern": "〜ふうに",
   "meaning": "in this way, like",
-  "attach": "こんな・そんな・あんな・どんな / こういう・そういう・ああいう / verb plain form / noun + の + ふうに",
+  "attach": "こんな・そんな・あんな・どんな / こういう・そういう・ああいう / verb plain form + ふうに",
   "note": "Also written 風に. こんなふうに is the everyday way to say このように.",
   "examples": [
    {
@@ -2267,10 +2267,10 @@
    },
    {
     "ja": "その事件を警察に任せる。",
-    "en": "Put the case in the hands of the police.",
+    "en": "We'll leave the case to the police.",
     "source": "tatoeba",
     "sourceId": "209948",
-    "enSourceId": "47211",
+    "enSourceId": "",
     "form": "任せる"
    },
    {
@@ -2614,7 +2614,7 @@
   "level": "N2",
   "pattern": "〜上に",
   "meaning": "besides, on top of",
-  "attach": "verb plain form / い-adjective / な-adjective + な / noun + である + 上に",
+  "attach": "verb plain form / い-adjective / な-adjective + な / noun + の・である + 上に",
   "note": "Adds a second point in the same direction, good or bad.",
   "examples": [
    {
@@ -2659,7 +2659,7 @@
   "level": "N2",
   "pattern": "〜上で",
   "meaning": "after (doing), in (doing)",
-  "attach": "verb た form + 上で (after); verb dictionary form + 上で (in doing)",
+  "attach": "verb た form / noun + の + 上で (after); verb dictionary form + 上で (in doing)",
   "note": "After a た form it means after doing something first, often carefully.",
   "examples": [
    {
@@ -2929,7 +2929,7 @@
   "level": "N2",
   "pattern": "〜からには",
   "meaning": "now that, since (so of course)",
-  "attach": "verb plain form + からには",
+  "attach": "verb plain form / noun・な-adjective + である + からには",
   "note": "The second half states a duty, a resolve or advice.",
   "examples": [
    {
@@ -3334,7 +3334,7 @@
   "level": "N2",
   "pattern": "〜げ",
   "meaning": "looking, seeming",
-  "attach": "い-adjective stem / な-adjective stem + げ (げな + noun, げに + verb)",
+  "attach": "い-adjective stem (いい → よさげ) / な-adjective stem / verb ます or たい stem (言いたげ, ありげ) + げ (げな + noun, げに + verb)",
   "note": "A little literary; 楽しげ is close to 楽しそう.",
   "examples": [
    {
@@ -3379,7 +3379,7 @@
   "level": "N2",
   "pattern": "さすが(に)",
   "meaning": "as expected (of), just like (someone)",
-  "attach": "adverb: さすが(に) + sentence, or さすがだ on its own",
+  "attach": "adverb: さすが(に) + sentence; さすがの + noun (+ も); or さすがだ on its own",
   "note": "Praise for living up to what you'd expect; さすがに can also mean 'understandably, even so': さすがに疲れた.",
   "examples": [
    {
@@ -3694,7 +3694,7 @@
   "level": "N2",
   "pattern": "せっかく",
   "meaning": "with much effort, specially, precious (chance)",
-  "attach": "せっかく + verb … のに (effort wasted) / せっかくの + noun",
+  "attach": "せっかく + verb … のに (effort wasted) / せっかく … のだから (since you took the trouble) / せっかくの + noun",
   "note": "Often with のに when the effort comes to nothing.",
   "examples": [
    {
@@ -3887,10 +3887,10 @@
    },
    {
     "ja": "彼女が何を言ったって構わない。",
-    "en": "It makes no difference what she said.",
+    "en": "It makes no difference what she says.",
     "source": "tatoeba",
     "sourceId": "95504",
-    "enSourceId": "308201",
+    "enSourceId": "",
     "form": "たって"
    },
    {
@@ -4009,7 +4009,7 @@
   "level": "N2",
   "pattern": "〜て当然だ",
   "meaning": "it's only natural that, deserve to",
-  "attach": "verb て form / い-adjective くて + 当然だ",
+  "attach": "verb て form / い-adjective くて / な-adjective・noun + で + 当然だ",
   "note": "Says a result is fair or to be expected; 当たり前だ is a more casual near-synonym.",
   "examples": [
    {
@@ -4099,7 +4099,7 @@
   "level": "N2",
   "pattern": "〜ては",
   "meaning": "if (with an unwelcome result)",
-  "attach": "verb て form + は (で → では)",
+  "attach": "verb て form + は (で → では); い-adjective くては; noun / な-adjective + では",
   "note": "The second half is something bad or unwanted; 〜ては困る means \"it would be a problem if\".",
   "examples": [
    {
@@ -4279,7 +4279,7 @@
   "level": "N2",
   "pattern": "〜ところに・〜ところへ",
   "meaning": "just when, just as",
-  "attach": "verb た form / ている form, or volitional + としている・とした, + ところに / ところへ",
+  "attach": "verb dictionary / た / ている form, or volitional + としている・とした, + ところに / ところへ",
   "note": "Something, often unwelcome, happens just at that moment; ところに and ところへ mean the same.",
   "examples": [
    {
@@ -4418,12 +4418,12 @@
   "note": "Lists a few examples before a general noun: AやBといったN.",
   "examples": [
    {
-    "ja": "私はサッカーやラグビーと言ったスポーツが好きだ。",
+    "ja": "私はサッカーやラグビーといったスポーツが好きだ。",
     "en": "I like such sports as soccer and rugby.",
     "source": "tatoeba",
-    "sourceId": "160662",
+    "sourceId": "",
     "enSourceId": "253858",
-    "form": "と言った"
+    "form": "といった"
    },
    {
     "ja": "「美しい」とか「醜い」といった言葉は相対的な用語である。",
@@ -4775,7 +4775,7 @@
   "pattern": "〜ないわけにはいかない",
   "meaning": "have no choice but to, must",
   "attach": "verb ない form + わけにはいかない (は is sometimes dropped)",
-  "note": "Duty or circumstances leave no choice; compare わけにはいかない, which means \"can't\".",
+  "note": "Duty or circumstances leave no choice. With the dictionary form, 〜るわけにはいかない means the opposite: \"can't\".",
   "examples": [
    {
     "ja": "私たちは彼を勇敢な男だと認めないわけにはいかない。",
@@ -5089,7 +5089,7 @@
   "level": "N2",
   "pattern": "〜にせよ・〜にしろ",
   "meaning": "even if, whether, whatever",
-  "attach": "noun / verb plain form / い-adjective + にせよ (にしろ); after a question word: 何をやるにせよ",
+  "attach": "noun / verb plain form / い-adjective / な-adjective (+ である) + にせよ (にしろ); after a question word: 何をやるにせよ",
   "note": "A more formal にしても. にしろ is a little more spoken than にせよ.",
   "examples": [
    {
@@ -5359,7 +5359,7 @@
   "level": "N2",
   "pattern": "〜のみ",
   "meaning": "only, alone (formal)",
-  "attach": "noun (+ particle) + のみ",
+  "attach": "noun (+ particle) + のみ; verb dictionary form + のみ (待つのみだ)",
   "note": "A written, formal だけ. Common on labels and rules: 外用のみ, \"for external use only.\"",
   "examples": [
    {
@@ -5404,7 +5404,7 @@
   "level": "N2",
   "pattern": "〜のみならず",
   "meaning": "not only ... but also",
-  "attach": "noun / plain form + のみならず (... も)",
+  "attach": "verb / い-adjective plain form + のみならず; noun / な-adjective (+ である) + のみならず (... も)",
   "note": "A formal ばかりでなく or だけでなく. The second part usually has も.",
   "examples": [
    {
@@ -5764,7 +5764,7 @@
   "level": "N2",
   "pattern": "〜のももっともだ",
   "meaning": "it's natural that, no wonder",
-  "attach": "plain form + のももっともだ",
+  "attach": "verb / い-adjective plain form; noun / な-adjective + な + のももっともだ",
   "note": "Agrees that someone's feeling or action is reasonable; similar to のも無理はない.",
   "examples": [
    {
@@ -6304,7 +6304,7 @@
   "level": "N2",
   "pattern": "一〜として〜ない",
   "meaning": "not even one",
-  "attach": "一 + counter (一つ, 一人) / 誰一人 + として + negative",
+  "attach": "一つ, 一人, 一度 (one + counter) / 誰一人 + として + negative",
   "note": "Formal and emphatic: not a single one.",
   "examples": [
    {
@@ -6439,7 +6439,7 @@
   "level": "N2",
   "pattern": "〜か〜ないかのうちに",
   "meaning": "no sooner than, as soon as",
-  "attach": "verb dictionary form + か + same verb ない form + かのうちに",
+  "attach": "verb dictionary or た form + か + same verb ない form + かのうちに",
   "note": "The verb is repeated, and the second event happens almost at once.",
   "examples": [
    {
@@ -6529,7 +6529,7 @@
   "level": "N2",
   "pattern": "〜てならない",
   "meaning": "can't help (feeling), terribly",
-  "attach": "verb て form (思える, 気になる…) / い-adjective くて + ならない",
+  "attach": "verb て form (思える, 気になる…) / い-adjective くて / な-adjective で + ならない",
   "note": "Mostly with feelings that well up on their own, as in 思えてならない; more formal than 〜てたまらない.",
   "examples": [
    {
@@ -6574,7 +6574,7 @@
   "level": "N2",
   "pattern": "〜だけあって・〜だけのことはある",
   "meaning": "as expected of, living up to",
-  "attach": "noun / verb plain form / な-adjective + な + だけあって (だけのことはある)",
+  "attach": "noun / verb・い-adjective plain form / な-adjective + な + だけあって (だけのことはある)",
   "note": "Praises a result that fits what someone is or has done, often with さすが.",
   "examples": [
    {
@@ -6664,7 +6664,7 @@
   "level": "N2",
   "pattern": "〜というものだ",
   "meaning": "that's what … is, that's (just) …",
-  "attach": "noun / な-adjective + というものだ (often というものだろう・でしょう)",
+  "attach": "noun / な-adjective / verb plain form + というものだ (often というものだろう・でしょう)",
   "note": "A frank judgment of what something really amounts to: 無駄というものだ.",
   "examples": [
    {
@@ -6767,10 +6767,10 @@
    },
    {
     "ja": "彼は背が高いが、兄はなお高い。",
-    "en": "He is tall, but his brother is much taller.",
+    "en": "He is tall, but my older brother is even taller.",
     "source": "tatoeba",
     "sourceId": "101293",
-    "enSourceId": "302403",
+    "enSourceId": "",
     "form": "なお"
    },
    {
@@ -6844,7 +6844,7 @@
   "level": "N2",
   "pattern": "〜にほかならない",
   "meaning": "nothing other than, none other than",
-  "attach": "noun + にほかならない",
+  "attach": "noun + にほかならない; 〜のは … からにほかならない (the reason is none other than)",
   "note": "Also written に他ならない. A firm, formal way to say \"this is exactly X.\"",
   "examples": [
    {
@@ -6979,7 +6979,7 @@
   "level": "N2",
   "pattern": "〜ものがある",
   "meaning": "there is something (about it)",
-  "attach": "verb plain form / い-adjective / な-adjective + な / noun + のような + ものがある",
+  "attach": "verb plain form / い-adjective / な-adjective + な + ものがある",
   "note": "Expresses the speaker's impression that something has a certain quality: 感動させるものがある.",
   "examples": [
    {
@@ -6991,11 +6991,11 @@
     "form": "ものがある"
    },
    {
-    "ja": "彼女には何か磁力のようなものがある。",
-    "en": "She has something of a magnetic force.",
+    "ja": "この絵には人の心を動かすものがある。",
+    "en": "There is something about this painting that moves people.",
     "source": "tatoeba",
-    "sourceId": "94976",
-    "enSourceId": "308731",
+    "sourceId": "",
+    "enSourceId": "",
     "form": "ものがある"
    },
    {
