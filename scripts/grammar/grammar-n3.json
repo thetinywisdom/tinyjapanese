@@ -94,7 +94,7 @@
   "level": "N3",
   "pattern": "〜うちに",
   "meaning": "while (still), before (something changes)",
-  "attach": "verb ている / ない form, い-adjective, な-adjective + な, noun + の + うちに",
+  "attach": "verb dictionary / ている / ない form, い-adjective, な-adjective + な, noun + の + うちに",
   "note": "With ないうちに it means \"before\": 暗くならないうちに (before it gets dark).",
   "examples": [
    {
@@ -139,7 +139,7 @@
   "level": "N3",
   "pattern": "〜くらい・〜ぐらい",
   "meaning": "to the extent that, enough to, so ... that",
-  "attach": "verb plain form / い-adjective / noun + くらい・ぐらい",
+  "attach": "verb plain form / い-adjective / な-adjective + な / noun + くらい・ぐらい",
   "note": "Not the ぐらい of amounts (\"about\"): here it shows how far something goes.",
   "examples": [
    {
@@ -634,7 +634,7 @@
   "level": "N3",
   "pattern": "〜せいで・〜せいだ",
   "meaning": "because of, due to (a bad result)",
-  "attach": "noun + の / plain form + せいで・せいだ",
+  "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + せいで・せいだ",
   "note": "Used to blame something for a bad result; for a good one, use おかげで.",
   "examples": [
    {
@@ -1940,7 +1940,7 @@
   "pattern": "〜ようとする",
   "meaning": "try to, be about to",
   "attach": "verb volitional form + とする",
-  "note": "An effort that may not succeed, unlike てみる (try and see); with ている it can mean \"about to\".",
+  "note": "An effort that may not succeed, unlike てみる (try and see). With things nobody does on purpose, or in 〜ようとしたとき, it means \"about to\".",
   "examples": [
    {
     "ja": "彼は窓を開けようとした。",
@@ -2185,10 +2185,10 @@
    },
    {
     "ja": "本日の株価は下がり気味です。",
-    "en": "The stock prices are on the low side today.",
+    "en": "Stock prices are edging down today.",
     "source": "tatoeba",
     "sourceId": "81467",
-    "enSourceId": "322248",
+    "enSourceId": "",
     "form": "気味"
    }
   ],
@@ -2524,7 +2524,7 @@
   "level": "N3",
   "pattern": "〜さえ〜ば",
   "meaning": "if only, as long as",
-  "attach": "noun + さえ + ば form; verb ます stem + さえすれば",
+  "attach": "noun + さえ + verb / adjective ば form; verb ます stem + さえすれば; verb て form + さえいれば; い-adjective く + さえあれば",
   "note": "Says that one condition is all it takes: 来さえすればいい, \"you only have to come\".",
   "examples": [
    {
@@ -3514,7 +3514,7 @@
   "level": "N3",
   "pattern": "〜ついでに",
   "meaning": "while (doing), on the way, while you're at it",
-  "attach": "verb plain form / noun (+ の) + ついでに; also alone: ついでに",
+  "attach": "verb dictionary / た form + ついでに; noun + の + ついでに; also alone: ついでに",
   "note": "The ついでに action is an extra, done along with the main one at little extra effort.",
   "examples": [
    {
@@ -5004,10 +5004,10 @@
   "examples": [
    {
     "ja": "外に出ようとしない。",
-    "en": "He would not go out.",
+    "en": "He won't go out.",
     "source": "tatoeba",
     "sourceId": "184891",
-    "enSourceId": "22022",
+    "enSourceId": "",
     "form": "ようとしない"
    },
    {
@@ -5044,7 +5044,7 @@
   "level": "N3",
   "pattern": "〜わけがない",
   "meaning": "there's no way that, cannot be",
-  "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + の",
+  "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + である (in speech, noun + の)",
   "note": "In speech が is often dropped: 分かるわけない.",
   "examples": [
    {
