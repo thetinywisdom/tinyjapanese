@@ -462,18 +462,14 @@ export default function Welcome() {
                 </div>
               </div>
             </section>
-            {(result.capped || result.start === 'kana') && (
-              <p className="text-center text-balance text-muted-foreground">
-                {result.capped ? 'N3 is the highest start for now. N2 and N1 are coming.' : 'Change it anytime in Settings.'}
-              </p>
-            )}
+            {result.start === 'kana' && <p className="text-center text-balance text-muted-foreground">Change it anytime in Settings.</p>}
             {/* With Continue among the buttons, Choose where to start moves up here, in place of "Change it anytime in
                 Settings", so the screen keeps its height. */}
             {result.start !== 'kana' && (
               <button
                 type="button"
                 onClick={() => begin(result.start, '/settings#start')}
-                className="mx-auto -my-2.5 h-11 rounded-full px-3 font-bold text-muted-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+                className="mx-auto h-11 rounded-full px-3 font-bold text-muted-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
               >
                 Choose where to start
               </button>

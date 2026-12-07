@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
-import { useLocation } from 'react-router'
+import { useLocation, useNavigate } from 'react-router'
 import { Check, Download, Info, Monitor, Moon, Sun, Upload, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { ActionRow, Group, LabelRow, LinkRow, RowCard } from '@/components/GroupedList'
@@ -160,6 +160,7 @@ function placementValue(settings: SettingsData, area: keyof SettingsData['placem
 
 /** `preview`: the preview build, which can fill in made-up practice history to show what a review looks like. */
 export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1' }: { preview?: boolean }) {
+  const navigate = useNavigate()
   const { progress, update } = useProgress()
   const { hash } = useLocation()
   const sound = progress.settings.sound !== false
@@ -330,6 +331,8 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             }
           />
           {preview && <ActionRow label="Fill in practice history" icon={<span />} onClick={fillHistory} />}
+          {/* Preview only: the first visit's welcome again, to try onboarding without clearing progress. */}
+          {preview && <ActionRow label="Show the welcome again" icon={<span />} onClick={() => navigate('/welcome')} />}
         </RowCard>
         <p role="status" className="px-1 text-base empty:hidden">
           {done}
