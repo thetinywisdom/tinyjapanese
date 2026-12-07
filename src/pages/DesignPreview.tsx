@@ -12,6 +12,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog'
+import { BackLink } from '@/components/BackLink'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -28,7 +29,7 @@ const COLOURS = [
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-4">
-      <h2 className="text-2xl font-extrabold tracking-[-0.01em]">{title}</h2>
+      <h2 className="text-2xl font-bold tracking-[-0.01em]">{title}</h2>
       {children}
     </section>
   )
@@ -38,13 +39,14 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function DesignPreview() {
   const [level, setLevel] = useState('N5')
   return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-12 px-4 py-10 sm:px-6">
-      <h1 className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.02em]">Design</h1>
+    <main className="mx-auto flex w-full max-w-[1200px] flex-col gap-12 px-4 pt-1 pb-10 sm:px-6">
+      <BackLink to="/" label="Today" className="-mb-10" />
+      <h1 className="text-4xl leading-[1.05] font-bold tracking-[-0.02em]">Design</h1>
 
-      <Section title="Colours">
+      <Section title="Colors">
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
           {COLOURS.map((c) => (
-            <li key={c} className="flex flex-col gap-2 text-sm">
+            <li key={c} className="flex flex-col gap-2 text-base">
               <span className="h-16 rounded-xl border" style={{ background: `var(--${c})` }} />
               <code>{c}</code>
             </li>
@@ -54,12 +56,12 @@ export default function DesignPreview() {
 
       <Section title="Type">
         <div className="flex flex-col gap-3">
-          <p className="text-[56px] leading-[1.05] font-extrabold tracking-[-0.02em]">Display 56</p>
-          <p className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.02em]">Title 40</p>
-          <p className="text-2xl font-extrabold tracking-[-0.01em]">Heading 24</p>
-          <p className="text-lg leading-[1.6] font-medium">Lead 18: learn first, then try.</p>
+          <p className="text-[56px] leading-[1.05] font-bold tracking-[-0.02em]">Display 56</p>
+          <p className="text-4xl leading-[1.05] font-bold tracking-[-0.02em]">Title 40</p>
+          <p className="text-2xl font-bold tracking-[-0.01em]">Heading 24</p>
+          <p className="text-xl leading-[1.6] font-medium">Lead 18: learn first, then try.</p>
           <p>Body 16: a reading appears in its example word.</p>
-          <p className="text-sm text-muted-foreground">Small 14: 1 of 5 · N5</p>
+          <p className="text-base text-muted-foreground">Small 14: 1 of 5 · N5</p>
           <p lang="ja" className="font-jp text-[80px] leading-none font-bold">
             買う
           </p>
@@ -100,10 +102,10 @@ export default function DesignPreview() {
           <Card>
             <CardHeader>
               <CardTitle>Answers</CardTitle>
-              <CardDescription>Right and wrong are shown with an icon and words, not colour alone.</CardDescription>
+              <CardDescription>Right and wrong are shown with an icon and words, not color alone.</CardDescription>
             </CardHeader>
-            <CardContent className="flex flex-col gap-2 text-sm font-semibold">
-              <p className="text-correct">✓ Correct: かう</p>
+            <CardContent className="flex flex-col gap-2 text-base font-semibold">
+              <p className="text-foreground">✓ Correct: かう</p>
               <p className="text-incorrect">✗ Not quite: it's かう</p>
             </CardContent>
           </Card>

@@ -1,0 +1,62 @@
+import { useId } from 'react'
+import { Card } from '@/components/ui/card'
+import { Separator } from '@/components/ui/separator'
+import type { GrammarPattern } from '@/content/grammar'
+import { splitFurigana } from '@/learn/grammar'
+import { Pieces } from './Ruby'
+
+/** A grammar pattern: what it means, how it attaches, and three example sentences with the pattern marked. */
+export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
+  const id = useId()
+  return (
+    <Card role="article" aria-labelledby={id} className="gap-3 rounded-3xl px-5 py-5">
+      <div className="grid gap-1">
+        <p className="text-xs font-bold text-primary">{p.level} grammar</p>
+        <h2 id={id} lang="ja" className="font-jp text-3xl">
+          {p.pattern}
+        </h2>
+        <p className="text-2xl font-bold">{p.meaning}</p>
+      </div>
+      <div className="grid gap-1 text-base">
+        <p lang="ja" className="font-jp">
+          {p.attach}
+        </p>
+        <p className="text-base text-muted-foreground">{p.note}</p>
+      </div>
+      <Separator />
+      <ul className="grid gap-3">
+        {p.examples.map((e) => {
+          const [before, form, after] = splitFurigana(e.furigana, e.at, e.at + e.form.length)
+          return (
+            <li key={e.sourceId}>
+              <p lang="ja" className="font-jp text-xl leading-loose">
+                <Pieces text={before} />
+                <span className="font-bold text-primary">
+                  <Pieces text={form} />
+                </span>
+                <Pieces text={after} />
+              </p>
+              <p className="text-xs text-muted-foreground">{e.en}</p>
+            </li>
+          )
+        })}
+      </ul>
+      {/* The sentences are Tatoeba's (CC BY 2.0 FR); each number opens its page there. */}
+      <p className="text-xs text-muted-foreground">
+        Examples from Tatoeba:{' '}
+        {p.examples.map((e, i) => (
+          <a
+            key={e.sourceId}
+            href={`https://tatoeba.org/en/sentences/show/${e.sourceId}`}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Example ${i + 1} on Tatoeba`}
+            className="inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2"
+          >
+            {i + 1}
+          </a>
+        ))}
+      </p>
+    </Card>
+  )
+}

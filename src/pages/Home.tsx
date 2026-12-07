@@ -1,64 +1,223 @@
-import { Link } from 'react-router'
-import { Badge } from '@/components/ui/badge'
+import { Leaf } from 'lucide-react'
+import { useEffect, useId, useState } from 'react'
+import { Link, Navigate } from 'react-router'
+import { PracticeSheet } from './practice/PracticeSheet'
+import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
+import { ProgressMeter } from '@/components/learn/ProgressMeter'
+import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
+import { grammarCounts, nextGrammar } from '@/learn/grammar'
+import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { Separator } from '@/components/ui/separator'
+import { Pieces } from '@/components/learn/Ruby'
+import course from '@/content/course'
+import { counts, currentLevel } from '@/learn/counts'
+import { allLearnedText, describeItems, listOf } from '@/learn/describe'
+import { courseItem, nextLesson, type LessonItem } from '@/learn/lesson'
+import { fillLevel, pickRound } from '@/learn/schedule'
+import { useProgress } from '@/lib/progress/useProgress'
+import { cn } from '@/lib/utils'
+import { Logo } from '@/components/Logo'
 
-/** A sample teach card: what a learner sees before any question. */
-function SampleTeachCard() {
+const bigButton = 'h-13 w-full rounded-full text-base font-bold'
+/** A group's one card (design system, Layout): the content of each Home group sits in it. */
+const groupCard = 'flex flex-col gap-4 rounded-2xl bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]'
+
+/**
+ * Home's groups come in one after another only the first time Home shows after the app opens.
+ * Home is seen many times a session; after that the page's own short fade is enough.
+ */
+let staggered = false
+
+/**
+ * A section on Home: one card with its title inside, big and bold (Brian's review: a small grey label above the card
+ * was too easy to miss here). Home's cards are destinations, not a settings list, so they lead with a title.
+ * `order` brings the cards in one after another.
+ */
+function HomeGroup({ label, order, children }: { label: string; order?: number; children: React.ReactNode }) {
+  const id = useId()
   return (
-    <Card className="gap-5 rounded-3xl bg-background p-6 sm:p-8">
-      <div className="flex items-center justify-between">
-        <Badge variant="secondary">New kanji · N5</Badge>
-        <span className="text-xs font-semibold text-muted-foreground">Learn first, then try</span>
+    <section
+      aria-labelledby={id}
+      className={cn(groupCard, order !== undefined && 'animate-rise')}
+      style={order !== undefined ? { animationDelay: `${entranceDelay(order)}ms` } : undefined}
+    >
+      <h2 id={id} className="text-xl font-bold">
+        {label}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+/** For a learner who may know some already: a short test marks what they know as mastered. */
+function TestLink({ to }: { to: string }) {
+  return (
+    <Button asChild variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground">
+      <Link to={to}>Find your level</Link>
+    </Button>
+  )
+}
+
+/** Review's tiles: what is ready, as tiles at their own level, at most a row of them. */
+const REVIEW_TILES = 6
+
+function HomePage() {
+  const { progress } = useProgress()
+  const [stagger] = useState(() => !staggered)
+  useEffect(() => {
+    staggered = true
+  }, [])
+  const order = (n: number) => (stagger ? n : undefined)
+  const start = progress.settings.startLevel
+  const [now] = useState(() => Date.now())
+  const [practice, setPractice] = useState(false)
+  const upcoming = nextLesson(course, progress)
+  const round = pickRound(
+    Object.values(progress.items).filter((i) => courseItem(course, i.id)),
+    now,
+  )
+  const readyKinds = [
+    round.some((i) => i.id.startsWith('kana:')) && 'kana',
+    round.some((i) => i.id.startsWith('kanji:')) && 'kanji',
+    round.some((i) => i.id.startsWith('word:')) && 'words',
+    round.some((i) => i.id.startsWith('form:') || i.id.startsWith('exception:')) && 'verb forms',
+    round.some((i) => i.id.startsWith('grammar:')) && 'grammar patterns',
+  ].filter((k): k is string => Boolean(k))
+  const dueTiles = round
+    .slice(0, REVIEW_TILES)
+    .map((i) => courseItem(course, i.id))
+    .filter((i): i is LessonItem => i !== null)
+  const level = currentLevel(course, progress)
+  const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress, level)
+  const choosing = start === null && Object.keys(progress.items).length === 0
+  const onKana = start === 'kana' && kanaLearned < kanaTotal
+  const form = nextForm(progress)
+  const grammarNext = nextGrammar(progress)
+  const grammarLevel = grammarNext[0]?.level ?? 'N4'
+  const grammarCount = grammarCounts(progress, grammarLevel)
+
+  // The first visit starts with the welcome and its level check.
+  if (choosing) return <Navigate to="/welcome" replace />
+
+  const pathMeter = onKana ? (
+    <ProgressMeter done={kanaLearned} total={kanaTotal} text="Kana" />
+  ) : (
+    <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji`} />
+  )
+  return (
+    <main className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 pt-[env(safe-area-inset-top)] pb-8 sm:px-6">
+      <h1 className="sr-only">Komichi</h1>
+      {/* The app's name, once, where you land each day. It scrolls away with the page. */}
+      <div className="-mb-2 flex h-14 items-center justify-center">
+        <Logo stone={18} />
       </div>
-      <CardContent className="flex flex-col items-center gap-5 p-0">
-        <span lang="ja" className="font-jp text-[80px] leading-none font-bold">
-          買
-        </span>
-        <span className="text-lg font-bold">buy</span>
-        <Separator />
-        <dl className="grid w-full grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-sm">
-          <dt className="font-semibold text-muted-foreground">kun</dt>
-          <dd lang="ja" className="font-jp">
-            か(う) · 買う <span className="text-muted-foreground">かう, to buy</span>
-          </dd>
-          <dt className="font-semibold text-muted-foreground">on</dt>
-          <dd lang="ja" className="font-jp">
-            ばい · 売買 <span className="text-muted-foreground">ばいばい, trade</span>
-          </dd>
-        </dl>
-      </CardContent>
-    </Card>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <HomeGroup label="Learn new" order={order(0)}>
+          {upcoming.length ? (
+            <>
+              <ItemRow items={upcoming} label={`Your next ${describeItems(upcoming)}`} className="justify-start" />
+              {pathMeter}
+              {/* With reviews due, Start review gets the filled button: reviews keep what you've learned. */}
+              <Button asChild variant={round.length ? 'secondary' : 'default'} className={`${bigButton} mt-auto`}>
+                <Link to="/learn">Start lesson</Link>
+              </Button>
+            </>
+          ) : (
+            <>
+              <p className="text-base">{allLearnedText}</p>
+              {pathMeter}
+            </>
+          )}
+        </HomeGroup>
+        <HomeGroup label="Review" order={order(1)}>
+          {round.length ? (
+            <>
+              <ItemRow
+                items={dueTiles}
+                label={`${listOf(readyKinds)} to review`}
+                levelOf={(i) => fillLevel(progress.items[i.id])}
+                className="justify-start"
+              />
+              <div className="mt-auto grid gap-1">
+                <Button asChild className={bigButton}>
+                  <Link to="/review">Start review</Link>
+                </Button>
+                <Button variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setPractice(true)}>
+                  Practice freely
+                </Button>
+              </div>
+            </>
+          ) : (
+            // All caught up: a quiet mark, and practice as the one way forward.
+            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center">
+              <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary/70">
+                <Leaf className="size-6" strokeWidth={2} />
+              </span>
+              <p className="text-base font-medium">You're all caught up</p>
+              <Button variant="secondary" className={`${bigButton} mt-1`} onClick={() => setPractice(true)}>
+                Practice anyway
+              </Button>
+            </div>
+          )}
+        </HomeGroup>
+        {/* Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson. */}
+        {!onKana && (
+          <HomeGroup label="Verb forms" order={order(2)}>
+            {form ? (
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span lang="ja" className="font-jp text-xl">
+                  〜{form.ending}
+                </span>
+                <span className="text-base text-muted-foreground">{form.name}</span>
+              </p>
+            ) : (
+              <p className="text-base">You've learned every verb form.</p>
+            )}
+            <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="Verb forms" />
+            {form && (
+              <div className="mt-auto grid gap-1">
+                <Button asChild variant="secondary" className={bigButton}>
+                  <Link to="/verbs">Learn this form</Link>
+                </Button>
+                {formsLearned(progress) === 0 && <TestLink to="/placement/verbs" />}
+              </div>
+            )}
+          </HomeGroup>
+        )}
+        {!onKana && (
+          <HomeGroup label="Grammar" order={order(3)}>
+            {grammarNext.length ? (
+              <p lang="ja" className="flex flex-wrap gap-x-3 font-jp text-xl">
+                {grammarNext.map((p) => (
+                  <span key={p.id}>{p.furigana ? <Pieces text={p.furigana} /> : p.pattern}</span>
+                ))}
+              </p>
+            ) : (
+              <p className="text-base">You've learned every N5 and N4 grammar pattern. N3 is coming.</p>
+            )}
+            <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar`} />
+            {grammarNext.length > 0 && (
+              <div className="mt-auto grid gap-1">
+                <Button asChild variant="secondary" className={bigButton}>
+                  <Link to="/grammar">
+                    Learn {grammarNext.length} {grammarNext.length === 1 ? 'pattern' : 'patterns'}
+                  </Link>
+                </Button>
+                {grammarCount.learned === 0 && grammarLevel === 'N5' && <TestLink to="/placement/grammar" />}
+              </div>
+            )}
+          </HomeGroup>
+        )}
+      </div>
+      <PracticeSheet open={practice} onOpenChange={setPractice} />
+    </main>
   )
 }
 
 export default function Home() {
   return (
-    <main className="px-2 pb-8 sm:px-4">
-      <section className="mx-auto w-full max-w-[1376px] rounded-[32px] border bg-card px-4 py-10 sm:px-6 sm:py-16">
-        <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-16">
-          <div className="flex flex-col items-start gap-6">
-            <p className="text-sm font-semibold text-muted-foreground">
-              <span lang="ja" className="font-jp font-medium text-foreground dark:text-primary">
-                こつこつ
-              </span>{' '}
-              · little by little
-            </p>
-            <h1 className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.02em] text-balance sm:text-[56px]">
-              Tiny Japanese
-              <span className="block text-muted-foreground">Learn one kanji. Then decide if you want five more.</span>
-            </h1>
-            <p className="max-w-[460px] text-lg leading-[1.6] font-medium text-muted-foreground">
-              Learn Japanese from zero to N1, at your own pace. Free, no signup, and it works offline.
-            </p>
-            <Button asChild size="lg" className="rounded-full px-6">
-              <Link to="/learn">Start</Link>
-            </Button>
-          </div>
-          <SampleTeachCard />
-        </div>
-      </section>
-    </main>
+    <LevelGate>
+      <HomePage />
+    </LevelGate>
   )
 }

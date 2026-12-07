@@ -1,4 +1,4 @@
-# Tiny Japanese
+# Komichi
 
 A free way to learn Japanese from zero to N1, at your own pace.
 

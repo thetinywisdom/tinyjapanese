@@ -1,4 +1,4 @@
-import { emptyProgress, loadProgress, saveProgress, STORAGE_KEY } from './store'
+import { emptyProgress, loadProgress, parseProgress, saveProgress, STORAGE_KEY } from './store'
 import type { ItemProgress, Progress } from './types'
 
 class MemoryStorage implements Storage {
@@ -31,7 +31,7 @@ test('an empty browser starts with empty progress', () => {
   const { progress, status } = loadProgress(new MemoryStorage())
   expect(status).toBe('empty')
   expect(progress).toEqual(emptyProgress())
-  expect(progress.settings).toEqual({ theme: 'dark', startLevel: null })
+  expect(progress.settings).toEqual({ theme: 'dark', color: 'ai', startLevel: null, placement: {} })
 })
 
 test('saved progress loads back the same', () => {
@@ -52,12 +52,12 @@ test('damaged progress is kept aside and the app starts fresh', () => {
   expect(storage.getItem(backups[0])).toBe('not json at all')
 })
 
-test('progress from a future version is kept aside, not wiped', () => {
+test('progress from a newer version is left as it is and reported as newer', () => {
   const storage = new MemoryStorage()
   const raw = JSON.stringify({ version: 2, items: {}, settings: {}, updatedAt: 1 })
   storage.setItem(STORAGE_KEY, raw)
-  expect(loadProgress(storage).status).toBe('corrupt')
-  expect([...storage.data.values()]).toContain(raw)
+  expect(loadProgress(storage).status).toBe('newer')
+  expect([...storage.data.entries()]).toEqual([[STORAGE_KEY, raw]])
 })
 
 test('one broken item is dropped and the rest are kept', () => {
@@ -108,4 +108,24 @@ test('with no room for a copy, damaged data stays in place and is reported as no
   expect(status).toBe('corrupt-unkept')
   expect(progress).toEqual(emptyProgress())
   expect(storage.getItem(STORAGE_KEY)).toBe('not json at all')
+})
+
+test('never saves over progress from a newer version', () => {
+  const storage = new MemoryStorage()
+  const newer = JSON.stringify({ version: 2, items: { 'kanji:日': {} }, settings: {}, updatedAt: 9 })
+  storage.setItem(STORAGE_KEY, newer)
+  expect(saveProgress(emptyProgress(), storage)).toBe(false)
+  expect(storage.getItem(STORAGE_KEY)).toBe(newer)
+})
+
+test('the colour theme and placement results are kept, and unknown values fall back', () => {
+  const p = parseProgress({ version: 1, items: {}, settings: { theme: 'light', color: 'kin', placement: { kana: 'N5', verbs: 7, nope: 'x' } } })
+  expect(p?.settings.color).toBe('kin')
+  expect(p?.settings.placement).toEqual({ kana: 'N5' })
+  expect(parseProgress({ version: 1, items: {}, settings: { color: 'teal' } })?.settings.color).toBe('ai')
+})
+
+test('sound stays on unless it was turned off', () => {
+  expect(parseProgress({ version: 1, items: {}, settings: { sound: false } })?.settings.sound).toBe(false)
+  expect(parseProgress({ version: 1, items: {}, settings: { sound: 'loud' } })?.settings.sound).toBeUndefined()
 })

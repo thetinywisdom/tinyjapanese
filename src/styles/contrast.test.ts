@@ -30,9 +30,9 @@ const PAIRS: [string, string][] = [
   ['muted-foreground', 'background'],
   ['muted-foreground', 'card'],
   ['primary-foreground', 'primary'],
-  ['correct', 'background'],
+  // A character on a Mastered (solid) tile, and the check on a right answer.
+  ['on-mastered', 'mastered'],
   ['incorrect', 'background'],
-  ['correct', 'card'],
   ['incorrect', 'card'],
 ]
 
@@ -41,11 +41,22 @@ const NON_TEXT: [string, string][] = [
   ['ring', 'background'],
   ['ring', 'card'],
   ['muted-foreground', 'card'],
+  // The edge of a Mastered tile (Kin's gold fill is light, so it carries a deeper edge).
+  ['mastered-edge', 'background'],
+  ['mastered-edge', 'card'],
+  // The edge of a text field.
+  ['input', 'card'],
+  ['input', 'background'],
 ]
 
+// The colour themes a learner can pick, each light and dark.
 describe.each([
-  ['light', ':root'],
-  ['dark', '.dark'],
+  ['Ai light', ':root'],
+  ['Midori light', ":root[data-theme='midori']"],
+  ['Kin light', ":root[data-theme='kin']"],
+  ['Ai dark', ':root.dark'],
+  ['Midori dark', ":root.dark[data-theme='midori']"],
+  ['Kin dark', ":root.dark[data-theme='kin']"],
 ])('%s theme', (_name, selector) => {
   const vars = block(selector)
   test.each(PAIRS)('%s on %s reaches 4.5:1', (fg, bg) => {
@@ -70,4 +81,24 @@ test('an unchecked radio button has a border strong enough to see', () => {
   const radio = readFileSync(join(src, 'components/ui/radio-group.tsx'), 'utf8')
   expect(radio).toMatch(/\bborder-muted-foreground\b/)
   expect(radio).not.toMatch(/(^|[\s"])border-input\b/)
+})
+
+test('colour blends mix in oklab: an oklch blend of near-greys loses its hue and shows pink', () => {
+  const oklch = sources.filter((f) => /color-mix\(in[_ ]oklch/.test(readFileSync(join(src, f), 'utf8')))
+  expect(oklch).toEqual([])
+})
+
+test('with reduced motion, the end-of-lesson bar shows its new value at once instead of waiting and jumping', () => {
+  const reduce = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
+  expect(reduce).toMatch(/\.animate-bar\s*\{\s*animation:\s*none\s*!important/)
+})
+
+test('with reduced motion, a mastered tile fades its text with its background, so light text never sits on a light tile', () => {
+  const reduce = css.slice(css.indexOf('@media (prefers-reduced-motion: reduce)'))
+  expect(reduce).toMatch(/\.animate-master-ink\s*\{\s*animation-name:\s*tj-master-ink-fade\s*!important;\s*animation-duration:\s*200ms\s*!important/)
+  expect(reduce).toMatch(/\.animate-master-cover\s*\{\s*animation-name:\s*tj-fade-out\s*!important;\s*animation-duration:\s*200ms\s*!important/)
+})
+
+test('an unlocking tile grows from 90%, not further: it is a big tile', () => {
+  expect(css).toMatch(/@keyframes tj-unlock-bg\s*\{\s*from\s*\{\s*opacity:\s*0;\s*scale:\s*0\.9;/)
 })

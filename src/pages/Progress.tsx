@@ -1,0 +1,276 @@
+import { ChevronRight } from 'lucide-react'
+import { useRef, useState } from 'react'
+import { Link, useSearchParams } from 'react-router'
+import { toast } from 'sonner'
+import { NavDock } from '@/components/NavDock'
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
+import { useAllLevels } from '@/content/levels'
+import { useProgress } from '@/lib/progress/useProgress'
+import { cn } from '@/lib/utils'
+import { ProgressTile, StackTile, Summary, useScrolledPast, useWidth } from './progress/parts'
+import { Chips } from './progress/Chips'
+import { TileSheet } from './progress/TileSheet'
+import {
+  AREAS,
+  countTiles,
+  describe,
+  dockLabel,
+  hasFurigana,
+  isFiltered,
+  NO_FILTER,
+  pageOrder,
+  readFilter,
+  sections,
+  shown,
+  STATES,
+  tally,
+  writeFilter,
+  type Area,
+  type Filter,
+  type Section,
+  type State,
+  type Tile,
+} from './progress/sections'
+
+/** Square rows fill one line and end in a stack for the rest; on a phone that is 6 tiles and the stack. */
+const SQUARES = 7
+const PILL_GAP = 8
+const STACK_ROOM = 44 + 6 + PILL_GAP
+// A character is as wide as the type: 20px in a tall pill (it carries furigana), 16px otherwise; or 10px a kana
+// of the furigana over it when that is wider. Then 26px of padding and border; never narrower than 44px.
+const pillWidth = (t: Tile, tall: boolean) =>
+  Math.max(
+    44,
+    (t.furigana ?? [[t.text]]).reduce((n, [text, reading]) => n + Math.max([...text].length * (tall ? 20 : 16), reading ? [...reading].length * 10 : 0), 0) + 26,
+  ) + PILL_GAP
+
+/** The +N stack at the end of a row: it opens the section, like the row's title. */
+function StackLink({ section, more, className }: { section: Section; more: number; className?: string }) {
+  return (
+    <Link
+      to={`/progress/${section.id}`}
+      aria-label={`${more} more in ${section.title}`}
+      className={cn('block rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring', className)}
+    >
+      <StackTile more={more} />
+    </Link>
+  )
+}
+
+function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOpen: (t: Tile) => void }) {
+  const [ref, width] = useWidth<HTMLUListElement>()
+  if (section.shape === 'square') {
+    // As many tiles as fit at about 44px with even 8px gaps: 7 on a phone, more on a wider screen.
+    const fit = Math.max(SQUARES, Math.floor(((width || 340) + 8) / (44 + 8)))
+    const all = tiles.length <= fit
+    const first = all ? tiles : tiles.slice(0, fit - 1)
+    return (
+      <ul ref={ref} aria-label={section.title} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${fit}, minmax(0, 1fr))` }}>
+        {first.map((t) => (
+          <li key={t.key}>
+            <ProgressTile tile={t} shape="square" onOpen={onOpen} />
+          </li>
+        ))}
+        {!all && (
+          <li>
+            <StackLink section={section} more={tiles.length - first.length} />
+          </li>
+        )}
+      </ul>
+    )
+  }
+  // As many pills as fit on one line, then the stack; all of them when they fit without it.
+  const room = width || 340
+  const tall = hasFurigana(section)
+  const total = tiles.reduce((n, t) => n + pillWidth(t, tall), 0)
+  let used = 0
+  let k = 0
+  if (total <= room + PILL_GAP) k = tiles.length
+  else
+    while (k < tiles.length && used + pillWidth(tiles[k], tall) <= room - STACK_ROOM) {
+      used += pillWidth(tiles[k], tall)
+      k++
+    }
+  const first = tiles.slice(0, Math.max(k, 1))
+  return (
+    <ul ref={ref} aria-label={section.title} className="flex items-center gap-2">
+      {first.map((t) => (
+        <li key={t.key}>
+          <ProgressTile tile={t} shape="pill" tall={tall} onOpen={onOpen} />
+        </li>
+      ))}
+      {first.length < tiles.length && (
+        <li className="ml-auto w-11 shrink-0">
+          <StackLink section={section} more={tiles.length - first.length} />
+        </li>
+      )}
+    </ul>
+  )
+}
+
+/** A section's row: its title and › open its page, each tile opens the tile's sheet. */
+function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOpen: (t: Tile) => void }) {
+  const c = tally(section.tiles)
+  return (
+    <li className="flex flex-col gap-1 border-b border-border pb-4">
+      <Link
+        to={`/progress/${section.id}`}
+        aria-label={`${section.title}, ${c.learned} of ${c.total} learned`}
+        className="flex items-center justify-between py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+      >
+        <span className="text-base font-bold">{section.title}</span>
+        <span className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
+          {c.learned} / {c.total}
+          <ChevronRight className="size-4" strokeWidth={2.5} aria-hidden="true" />
+        </span>
+      </Link>
+      <RowTiles section={section} tiles={tiles} onOpen={onOpen} />
+    </li>
+  )
+}
+
+/** What to show: areas and progress. Nothing changes until Show; closing it any other way keeps the filter as it was. */
+function FilterSheet({
+  open,
+  onOpenChange,
+  current,
+  all,
+  onShow,
+}: {
+  open: boolean
+  onOpenChange: (o: boolean) => void
+  current: Filter
+  all: Section[]
+  onShow: (f: Filter) => void
+}) {
+  const [draft, setDraft] = useState<Filter>(current)
+  const [wasOpen, setWasOpen] = useState(open)
+  if (open !== wasOpen) {
+    setWasOpen(open)
+    if (open) setDraft(current)
+  }
+  const n = countTiles(all, draft)
+  return (
+    <Sheet open={open} onOpenChange={onOpenChange}>
+      <SheetContent side="bottom" showCloseButton={false} className="max-h-[90dvh] gap-0 px-5 pt-3 pb-6">
+        <span aria-hidden="true" className="mx-auto mb-2 h-1 w-9 shrink-0 rounded-full bg-border" />
+        <div className="flex min-h-0 flex-col overflow-y-auto">
+          <div className="flex items-center justify-between">
+            <SheetTitle className="text-2xl">What to show</SheetTitle>
+            <Button variant="ghost" size="sm" disabled={!isFiltered(draft)} onClick={() => setDraft(NO_FILTER)} className="text-muted-foreground">
+              Reset
+            </Button>
+          </div>
+          <SheetDescription className="sr-only">Pick areas and progress, then show the tiles.</SheetDescription>
+          <h3 className="mt-4 mb-2 text-base font-bold">Area</h3>
+          <Chips<Area>
+            name="Area"
+            options={AREAS}
+            picked={draft.areas}
+            count={(a) => countTiles(all, { ...draft, areas: a ? [a] : [] })}
+            onChange={(areas) => setDraft({ ...draft, areas })}
+          />
+          <h3 className="mt-5 mb-2 text-base font-bold">Progress</h3>
+          <Chips<State>
+            name="Progress"
+            options={STATES}
+            picked={draft.states}
+            count={(s) => countTiles(all, { ...draft, states: s ? [s] : [] })}
+            onChange={(states) => setDraft({ ...draft, states })}
+          />
+        </div>
+        <Button
+          disabled={n === 0}
+          onClick={() => onShow(draft)}
+          className="mt-5 h-[52px] w-full shrink-0 rounded-full bg-foreground text-base font-bold text-background hover:bg-foreground/90"
+        >
+          Show {n.toLocaleString()} {n === 1 ? 'tile' : 'tiles'}
+        </Button>
+      </SheetContent>
+    </Sheet>
+  )
+}
+
+/**
+ * How far through kana, each level's kanji and words, verb forms and grammar the learner is.
+ * One row per section, the same in every view: a filter only changes which rows and tiles are in it.
+ * Shows what is learned, never what is owed.
+ */
+export default function Progress() {
+  const { progress } = useProgress()
+  // Every level is shown; N4 and N3 join once they load.
+  useAllLevels(true)
+  const [params, setParams] = useSearchParams()
+  const filter = readFilter(params)
+  // Built afresh each render: the levels add to the course when they load.
+  const all = sections(progress)
+  const rows = shown(all, filter)
+  const tiles = rows.flatMap((r) => r.tiles)
+  const [sheet, setSheet] = useState(false)
+  // The open tile and the row it was opened from: the sheet steps through that row's tiles.
+  const [open, setOpen] = useState<{ tile: Tile; from: string } | null>(null)
+  const from = rows.find((r) => r.section.id === open?.from)
+  const hero = useRef<HTMLDivElement>(null)
+  const folded = useScrolledPast(hero)
+  const c = tally(tiles)
+
+  const apply = (f: Filter) => setParams((p) => writeFilter(p, f))
+  const clear = () => {
+    const before = filter
+    apply(NO_FILTER)
+    toast('Filters cleared', { duration: 5000, action: { label: 'Undo', onClick: () => apply(before) } })
+  }
+
+  return (
+    <main className="mx-auto flex w-full max-w-[720px] flex-col px-4 pb-28 sm:px-6">
+      <h1 className="text-3xl leading-tight font-bold tracking-[-0.02em]">Progress</h1>
+      {/* Once the big number scrolls away, a slim bar keeps it in view. */}
+      <div
+        aria-hidden={!folded}
+        className={cn(
+          'sticky top-0 z-10 -mx-4 flex h-12 items-center gap-2 border-b border-border bg-background/90 px-4 backdrop-blur transition-opacity duration-150 sm:-mx-6 sm:px-6',
+          folded ? 'opacity-100' : 'pointer-events-none -mb-12 opacity-0',
+        )}
+      >
+        <span className="truncate text-base font-bold">{describe(filter)}</span>
+        <span className="ml-auto shrink-0 text-xs text-muted-foreground tabular-nums">
+          {c.learned.toLocaleString()} of {c.total.toLocaleString()} learned
+        </span>
+      </div>
+      <div ref={hero} className="mt-3">
+        <Summary tiles={tiles} scope={describe(filter)} />
+      </div>
+      <ul key={params.toString()} aria-label="Sections" className="mt-2.5 animate-rise">
+        {rows.map((r) => (
+          <Row key={r.section.id} section={r.section} tiles={r.tiles} onOpen={(tile) => setOpen({ tile, from: r.section.id })} />
+        ))}
+      </ul>
+      <TileSheet
+        tile={open?.tile ?? null}
+        tiles={from ? pageOrder(from.section, from.tiles) : []}
+        progress={progress}
+        onStep={(tile) => setOpen((o) => o && { ...o, tile })}
+        onClose={() => setOpen(null)}
+      />
+      <NavDock
+        filter={{
+          label: isFiltered(filter) ? dockLabel(filter) : null,
+          description: describe(filter),
+          onOpen: () => setSheet(true),
+          onClear: clear,
+        }}
+      />
+      <FilterSheet
+        open={sheet}
+        onOpenChange={setSheet}
+        current={filter}
+        all={all}
+        onShow={(f) => {
+          setSheet(false)
+          apply(f)
+        }}
+      />
+    </main>
+  )
+}

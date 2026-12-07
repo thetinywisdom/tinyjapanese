@@ -1,3 +1,4 @@
+import { COLOR_THEMES } from '@/lib/theme'
 import type { ItemProgress, LoadStatus, Progress, Settings } from './types'
 
 export const STORAGE_KEY = 'tj.progress'
@@ -6,7 +7,7 @@ const THEMES = ['dark', 'light', 'system']
 const START_LEVELS = ['kana', 'N5', 'N4', 'N3', 'N2', 'N1']
 
 export function emptyProgress(): Progress {
-  return { version: 1, items: {}, settings: { theme: 'dark', startLevel: null }, updatedAt: 0 }
+  return { version: 1, items: {}, settings: { theme: 'dark', color: 'ai', startLevel: null, placement: {} }, updatedAt: 0 }
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -17,14 +18,31 @@ function parseItem(id: string, raw: unknown): ItemProgress | null {
   const { learnedAt, dueAt, intervalDays, streak, lapses, lastReviewedAt } = raw
   if (![learnedAt, dueAt, intervalDays, streak, lapses].every(isNumber)) return null
   if (lastReviewedAt !== null && !isNumber(lastReviewedAt)) return null
-  return { id, learnedAt, dueAt, intervalDays, streak, lapses, lastReviewedAt } as ItemProgress
+  const item = { id, learnedAt, dueAt, intervalDays, streak, lapses, lastReviewedAt } as ItemProgress
+  if (isNumber(raw.reviews)) item.reviews = raw.reviews
+  return item
+}
+
+const PLACEMENT_AREAS = ['kana', 'verbs', 'grammar'] as const
+
+function parsePlacement(raw: unknown): Settings['placement'] {
+  if (!isRecord(raw)) return {}
+  const out: Settings['placement'] = {}
+  for (const area of PLACEMENT_AREAS) {
+    const v = raw[area]
+    if (typeof v === 'string' && v.length > 0 && v.length <= 24) out[area] = v
+  }
+  return out
 }
 
 function parseSettings(raw: unknown): Settings {
   const s = isRecord(raw) ? raw : {}
   return {
     theme: THEMES.includes(s.theme as string) ? (s.theme as Settings['theme']) : 'dark',
+    color: COLOR_THEMES.includes(s.color as Settings['color']) ? (s.color as Settings['color']) : 'ai',
     startLevel: START_LEVELS.includes(s.startLevel as string) ? (s.startLevel as Settings['startLevel']) : null,
+    placement: parsePlacement(s.placement),
+    ...(s.sound === false ? { sound: false } : {}),
   }
 }
 
@@ -60,6 +78,9 @@ export function loadProgress(storage: Storage | undefined = defaultStorage()): {
   }
   if (text === null) return { progress: emptyProgress(), status: 'empty' }
 
+  // A newer version's data is fine, just not ours to read: leave it exactly as it is.
+  if (storedVersion(text) > 1) return { progress: emptyProgress(), status: 'newer' }
+
   let parsed: Progress | null = null
   try {
     parsed = parseProgress(JSON.parse(text))
@@ -88,9 +109,22 @@ function keepCopy(storage: Storage, text: string): boolean {
   }
 }
 
+/** The version of the stored document, or 0 when there is none or it can't be read. */
+function storedVersion(text: string | null): number {
+  if (text === null) return 0
+  try {
+    const v = (JSON.parse(text) as { version?: unknown } | null)?.version
+    return typeof v === 'number' ? v : 0
+  } catch {
+    return 0
+  }
+}
+
+/** Saves progress; refuses (false) to overwrite data written by a newer version of the app. */
 export function saveProgress(progress: Progress, storage: Storage | undefined = defaultStorage()): boolean {
   try {
     if (!storage) return false
+    if (storedVersion(storage.getItem(STORAGE_KEY)) > progress.version) return false
     storage.setItem(STORAGE_KEY, JSON.stringify(progress))
     return true
   } catch {

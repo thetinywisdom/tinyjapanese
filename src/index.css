@@ -6,7 +6,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-sans: 'Nunito Variable', 'Zen Maru Gothic', system-ui, sans-serif;
+    --font-sans: 'Allo', 'Zen Maru Gothic', system-ui, sans-serif;
     --font-heading: var(--font-sans);
     --font-jp: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
     --color-ring: var(--ring);
@@ -29,6 +29,20 @@
     --color-background: var(--background);
     --color-correct: var(--correct);
     --color-incorrect: var(--incorrect);
+    --color-mastered: var(--mastered);
+    --color-on-mastered: var(--on-mastered);
+    --color-mastered-edge: var(--mastered-edge);
+    --color-learning: var(--learning);
+    --color-learning-fill: var(--learning-fill);
+    --color-stack: var(--stack);
+    --color-glass: var(--glass);
+    --color-scrim: var(--scrim);
+    --shadow-float: var(--float-shadow);
+    /* Every size and line height is a multiple of 4 (design system): 12/16, 16/24, 20/28, 24/32, 32/40, 40/44. */
+    --text-3xl: 2rem;
+    --text-3xl--line-height: 2.5rem;
+    --text-4xl: 2.5rem;
+    --text-4xl--line-height: 2.75rem;
     --radius-sm: calc(var(--radius) * 0.6);
     --radius-md: calc(var(--radius) * 0.8);
     --radius-lg: var(--radius);
@@ -38,54 +52,208 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Colours from the Wonder design. Wonder's orange is shadcn's primary;
-   shadcn's accent is the soft hover colour (Wonder's secondary). */
+/* Colour comes from the theme the learner picks on Settings: Ai (indigo, the default), Midori (green) or Kin (gold),
+   each light and dark (the design system's tokens.json). The theme colour means progress and nothing else:
+   Mastered tiles, the right-answer check, progress bars, the brand dot. Actions, selections and focus are
+   neutral ink (--primary, --ring) in every theme. */
+
+/* Ai 藍, light (the default) */
 :root {
-    --background: #efeeeb;
-    --foreground: #1a1a1a;
-    --card: #f6f6f3;
-    --card-foreground: #1a1a1a;
-    --popover: #f6f6f3;
-    --popover-foreground: #1a1a1a;
-    --primary: #eb692d;
-    --primary-foreground: #1a1a1a;
-    --secondary: #e3e2dd;
-    --secondary-foreground: #1a1a1a;
-    --muted: #deddd8;
-    --muted-foreground: #6b6b6b;
-    --accent: #e3e2dd;
-    --accent-foreground: #1a1a1a;
-    --destructive: #a13f12;
-    --border: #d9d8d3;
-    --input: #d9d8d3;
-    /* Darker than --primary so focus rings reach 3:1 on the light background. */
-    --ring: #c2501a;
-    --correct: #1d7247;
-    --incorrect: #a13f12;
+    --background: #f0f7ff;
+    --foreground: #131c32;
+    --card: #fcfeff;
+    --card-foreground: #131c32;
+    --popover: #fcfeff;
+    --popover-foreground: #131c32;
+    --primary: #131c32;
+    --primary-foreground: #f0f7ff;
+    --secondary: #dfe8fc;
+    --secondary-foreground: #131c32;
+    --muted: #dfe8fc;
+    --muted-foreground: #54607a;
+    --accent: #dfe8fc;
+    --accent-foreground: #131c32;
+    --destructive: #b42318;
+    --border: #d0d9ed;
+    --input: #868e9d;
+    --ring: #131c32;
+    --correct: #415cb2;
+    --incorrect: #b42318;
+    --mastered: #415cb2;
+    --on-mastered: #f0f7ff;
+    --mastered-edge: #415cb2;
+    --learning: #7084b9;
+    --learning-fill: #c6d4f6;
+    --stack: #d8e2f5;
+    --glass: rgba(252,254,255,0.88);
+    --scrim: rgba(19,28,50,0.32);
+    --float-shadow: 0 8px 24px rgba(19,28,50,0.14);
     --radius: 0.75rem;
 }
 
-.dark {
-    --background: #181716;
-    --foreground: #edece8;
-    --card: #201f1d;
-    --card-foreground: #edece8;
-    --popover: #201f1d;
-    --popover-foreground: #edece8;
-    --primary: #ed733b;
-    --primary-foreground: #181716;
-    --secondary: #2b2927;
-    --secondary-foreground: #edece8;
-    --muted: #2b2927;
-    --muted-foreground: #aba8a0;
-    --accent: #2b2927;
-    --accent-foreground: #edece8;
-    --destructive: #f08a5d;
-    --border: #363330;
-    --input: #363330;
-    --ring: #ed733b;
-    --correct: #4fb37f;
-    --incorrect: #f08a5d;
+/* Midori 緑, light */
+:root[data-theme='midori'] {
+    --background: #f1f9f7;
+    --foreground: #151f1d;
+    --card: #fcfffe;
+    --card-foreground: #151f1d;
+    --popover: #fcfffe;
+    --popover-foreground: #151f1d;
+    --primary: #151f1d;
+    --primary-foreground: #f1f9f7;
+    --secondary: #e1eae8;
+    --secondary-foreground: #151f1d;
+    --muted: #e1eae8;
+    --muted-foreground: #576461;
+    --accent: #e1eae8;
+    --accent-foreground: #151f1d;
+    --destructive: #b42318;
+    --border: #d2dbd9;
+    --input: #87908e;
+    --ring: #151f1d;
+    --correct: #00786a;
+    --incorrect: #b42318;
+    --mastered: #00786a;
+    --on-mastered: #f1f9f7;
+    --mastered-edge: #00786a;
+    --learning: #5c9289;
+    --learning-fill: #bcdcd6;
+    --stack: #dae4e1;
+    --glass: rgba(252,255,254,0.88);
+    --scrim: rgba(21,31,29,0.32);
+    --float-shadow: 0 8px 24px rgba(21,31,29,0.14);
+}
+
+/* Kin 金, light */
+:root[data-theme='kin'] {
+    --background: #faf6ef;
+    --foreground: #221c12;
+    --card: #fffefc;
+    --card-foreground: #221c12;
+    --popover: #fffefc;
+    --popover-foreground: #221c12;
+    --primary: #221c12;
+    --primary-foreground: #faf6ef;
+    --secondary: #ece7de;
+    --secondary-foreground: #221c12;
+    --muted: #ece7de;
+    --muted-foreground: #665f54;
+    --accent: #ece7de;
+    --accent-foreground: #221c12;
+    --destructive: #b42318;
+    --border: #ded8d0;
+    --input: #928d85;
+    --ring: #221c12;
+    --correct: #edb333;
+    --incorrect: #b42318;
+    --mastered: #edb333;
+    --on-mastered: #221c12;
+    --mastered-edge: #ba8416;
+    --learning: #a67f32;
+    --learning-fill: #e6d2ae;
+    --stack: #e6e0d8;
+    --glass: rgba(255,254,252,0.88);
+    --scrim: rgba(34,28,18,0.32);
+    --float-shadow: 0 8px 24px rgba(34,28,18,0.14);
+}
+
+/* Ai, dark */
+:root.dark {
+    --background: #0a0f1b;
+    --foreground: #e4ebfb;
+    --card: #121825;
+    --card-foreground: #e4ebfb;
+    --popover: #121825;
+    --popover-foreground: #e4ebfb;
+    --primary: #e4ebfb;
+    --primary-foreground: #0a0f1b;
+    --secondary: #1d2433;
+    --secondary-foreground: #e4ebfb;
+    --muted: #1d2433;
+    --muted-foreground: #a0abc2;
+    --accent: #1d2433;
+    --accent-foreground: #e4ebfb;
+    --destructive: #f59e98;
+    --border: #293040;
+    --input: #616775;
+    --ring: #e4ebfb;
+    --correct: #85a6ff;
+    --incorrect: #f59e98;
+    --mastered: #85a6ff;
+    --on-mastered: #0a0f1b;
+    --mastered-edge: #85a6ff;
+    --learning: #6173a2;
+    --learning-fill: #313e61;
+    --stack: #212938;
+    --glass: rgba(18,24,37,0.86);
+    --scrim: rgba(0,0,0,0.55);
+    --float-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* Midori, dark */
+:root.dark[data-theme='midori'] {
+    --background: #0b1110;
+    --foreground: #e6edeb;
+    --card: #141a18;
+    --card-foreground: #e6edeb;
+    --popover: #141a18;
+    --popover-foreground: #e6edeb;
+    --primary: #e6edeb;
+    --primary-foreground: #0b1110;
+    --secondary: #1e2624;
+    --secondary-foreground: #e6edeb;
+    --muted: #1e2624;
+    --muted-foreground: #a3aeab;
+    --accent: #1e2624;
+    --accent-foreground: #e6edeb;
+    --destructive: #f59e98;
+    --border: #2a3230;
+    --input: #636968;
+    --ring: #e6edeb;
+    --correct: #57bfaf;
+    --incorrect: #f59e98;
+    --mastered: #57bfaf;
+    --on-mastered: #0b1110;
+    --mastered-edge: #57bfaf;
+    --learning: #4e7f77;
+    --learning-fill: #224841;
+    --stack: #232b29;
+    --glass: rgba(20,26,24,0.86);
+    --scrim: rgba(0,0,0,0.55);
+    --float-shadow: 0 8px 24px rgba(0,0,0,0.45);
+}
+
+/* Kin, dark */
+:root.dark[data-theme='kin'] {
+    --background: #120f0a;
+    --foreground: #efebe4;
+    --card: #1b1812;
+    --card-foreground: #efebe4;
+    --popover: #1b1812;
+    --popover-foreground: #efebe4;
+    --primary: #efebe4;
+    --primary-foreground: #120f0a;
+    --secondary: #28231c;
+    --secondary-foreground: #efebe4;
+    --muted: #28231c;
+    --muted-foreground: #b0aaa0;
+    --accent: #28231c;
+    --accent-foreground: #efebe4;
+    --destructive: #f59e98;
+    --border: #343028;
+    --input: #6a6761;
+    --ring: #efebe4;
+    --correct: #ecbd45;
+    --incorrect: #f59e98;
+    --mastered: #ecbd45;
+    --on-mastered: #120f0a;
+    --mastered-edge: #ecbd45;
+    --learning: #b39a58;
+    --learning-fill: #7d6826;
+    --stack: #2d2821;
+    --glass: rgba(27,24,18,0.86);
+    --scrim: rgba(0,0,0,0.55);
+    --float-shadow: 0 8px 24px rgba(0,0,0,0.45);
 }
 
 @layer base {
@@ -94,6 +262,8 @@
     }
     html {
         @apply font-sans antialiased;
+        /* The header stays at the top, so a focused or linked-to element never lands under it. */
+        scroll-padding-top: 4.5rem;
         color-scheme: light;
     }
     html.dark {
@@ -105,6 +275,19 @@
     :lang(ja) {
         font-family: var(--font-jp);
     }
+    /* Furigana: always 12px, so Japanese that carries it is set at 20px or more. */
+    /* Each kanji has its reading centered over it. Where a reading is wider than its kanji, Pieces lets it share
+       its neighbours' room as one centered reading (学生[がくせい]), so the kanji never move apart. */
+    ruby {
+        ruby-align: center;
+    }
+    rt {
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1;
+        letter-spacing: 0;
+        ruby-align: center;
+    }
     button:not(:disabled),
     [role="button"]:not(:disabled) {
         cursor: pointer;
@@ -113,6 +296,291 @@
 
 @utility font-jp {
     font-family: var(--font-jp);
+}
+
+/* A change of theme (theme.ts): every colour on the page glides to the new theme together, while each tile on screen
+   (data-hop) keeps its old colours, hops, and lands in the new ones. One duration for everything, so nothing lags. */
+html.tj-theme-glide,
+html.tj-theme-glide *,
+html.tj-theme-glide *::before,
+html.tj-theme-glide *::after {
+    transition-property: color, background-color, border-color, outline-color, fill, stroke, box-shadow, text-decoration-color, opacity, scale !important;
+    transition-duration: 420ms !important;
+    transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+html.tj-theme-glide .tj-hop-pin,
+html.tj-theme-glide .tj-hop-pin * {
+    transition: none !important;
+}
+
+/* Entrances. Movement only for people who haven't asked for less motion; for them a plain fade (below). */
+@keyframes tj-rise {
+    from { opacity: 0; translate: 0 var(--rise, 8px); }
+}
+@keyframes tj-pop {
+    from { opacity: 0; scale: 0.9; }
+}
+@keyframes tj-check-pop {
+    from { opacity: 0; scale: 0.5; }
+}
+@keyframes tj-check-draw {
+    from { stroke-dashoffset: 1; }
+}
+/* A stroke drawing itself, start to end (paths use pathLength=1). */
+@keyframes tj-stroke {
+    from { stroke-dashoffset: 1; }
+}
+@keyframes tj-ring {
+    from { opacity: 0.35; scale: 1; }
+    to { opacity: 0; scale: 2.2; }
+}
+@keyframes tj-fade {
+    from { opacity: 0; }
+}
+@keyframes tj-fade-out {
+    to { opacity: 0; }
+}
+/* Teach cards: the top card is tossed off to the left with a tilt; the next rises from where it peeked out,
+   a little quicker, since it is a small move mostly hidden under the toss. */
+@keyframes tj-deck-out {
+    to { opacity: 0; translate: -70% 3%; rotate: -8deg; }
+}
+@keyframes tj-deck-in {
+    from { translate: 0 8px; scale: 0.95 1; }
+}
+/* Going back: the card comes back the way it was tossed, and the one on top sinks to where it peeked out. */
+@keyframes tj-deck-return {
+    from { opacity: 0; translate: -70% 3%; rotate: -8deg; }
+}
+@keyframes tj-deck-sink {
+    to { opacity: 0; translate: 0 8px; scale: 0.95 1; }
+}
+/* A new kanji's tile unlocks: the dashes fade as the filled tile pops in, then its first fifth fills. */
+@keyframes tj-unlock-bg {
+    from { opacity: 0; scale: 0.9; }
+}
+@keyframes tj-unlock-fill {
+    from { scale: 1 0; }
+}
+@keyframes tj-unlock-ink {
+    from { color: var(--color-muted-foreground); }
+}
+/* A tile becomes well known: the fill rises to the top, the learning tile gives way to the solid one
+   with a pop, then a shine sweeps across it. */
+@keyframes tj-master-fill {
+    from { scale: 1 var(--from, 0.8); }
+}
+@keyframes tj-master-cover {
+    0%, 70% { opacity: 1; }
+    to { opacity: 0; }
+}
+@keyframes tj-master-ink {
+    0%, 70% { color: var(--color-foreground); }
+}
+/* With reduced motion, the text fades over the same 200ms as the tile behind it. */
+@keyframes tj-master-ink-fade {
+    from { color: var(--color-foreground); }
+}
+@keyframes tj-master-pop {
+    40% { scale: 1.14; }
+}
+@keyframes tj-master-shine {
+    from { translate: -100% 0; }
+    to { translate: 100% 0; }
+}
+/* The tile sheet stepping to the next or previous tile: the new one slides in a little from the side it
+   comes from (--step is +24px for next, -24px for previous). */
+@keyframes tj-step {
+    from { opacity: 0; translate: var(--step, 24px) 0; }
+}
+@keyframes tj-bar {
+    from { transform: var(--bar-from); }
+}
+/* A new page arriving: a short fade and a 4px rise, quick enough never to hold up a tap. */
+@utility animate-page {
+    --rise: 4px;
+    animation: tj-rise 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* A run of right answers: the pill springs in, its flame wiggles once, sparks fly on every fifth. */
+@keyframes tj-streak {
+    from { opacity: 0; scale: 0.8; translate: 0 4px; }
+}
+@keyframes tj-flame {
+    30% { rotate: -14deg; scale: 1.15; }
+    60% { rotate: 10deg; }
+    to { rotate: 0deg; scale: 1; }
+}
+@keyframes tj-spark {
+    0% { opacity: 1; translate: 0 0; scale: 1; }
+    to { opacity: 0; translate: var(--sx) var(--sy); scale: 0.4; }
+}
+@keyframes tj-roll-in {
+    from { translate: 0 100%; opacity: 0; }
+}
+@keyframes tj-roll-out {
+    to { translate: 0 -100%; opacity: 0; }
+}
+@keyframes tj-flame-grow {
+    0% { scale: 2; opacity: 0; }
+    50% { scale: 0.9; opacity: 1; }
+    to { scale: 1; }
+}
+@keyframes tj-wave {
+    0% { opacity: 0; translate: 0 8px; }
+    55% { opacity: 1; translate: 0 -4px; }
+    to { translate: 0 0; }
+}
+@keyframes tj-slide-in {
+    from { opacity: 0; translate: -18px 0; }
+}
+@keyframes tj-sticker {
+    0% { opacity: 0; scale: 1.4; rotate: -16deg; }
+    60% { opacity: 1; scale: 0.94; rotate: -2deg; }
+    to { scale: 1; rotate: -4deg; }
+}
+@keyframes tj-combo {
+    0% { opacity: 0; scale: 1.7; }
+    55% { opacity: 1; scale: 0.92; }
+    to { scale: 1; }
+}
+/* The end of a lesson (Celebration.tsx). Falling things are three layers: an even fall (with any wind), a pendulum sway, and a turn. */
+@keyframes tj-fx-drop {
+    0% { opacity: 0; translate: 0 0; }
+    5% { opacity: 1; }
+    80% { opacity: 1; }
+    to { opacity: 0; translate: var(--wind, 0px) var(--fall); }
+}
+@keyframes tj-fx-sway {
+    from { translate: calc(var(--sway) * -1) 0; rotate: calc(var(--tilt) * -1); }
+    to { translate: var(--sway) 0; rotate: var(--tilt); }
+}
+@keyframes tj-fx-tumble {
+    from { rotate: var(--axis) 0deg; }
+    to { rotate: var(--axis) 360deg; }
+}
+@keyframes tj-fx-hop {
+    0%, 35% { translate: 0 0; }
+    52% { translate: 0 -14px; }
+    68% { translate: 0 0; }
+    78% { translate: 0 -4px; }
+    to { translate: 0 0; }
+}
+@utility animate-streak {
+    animation: tj-streak 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+/* A panel or a line arriving: rises 8px. */
+@utility animate-rise {
+    animation: tj-rise 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* "Right": quick and small, since it shows many times a lesson. */
+@utility animate-rise-sm {
+    --rise: 4px;
+    animation: tj-rise 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@utility animate-deck-out {
+    animation: tj-deck-out 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@utility animate-step {
+    animation: tj-step 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@utility animate-deck-in {
+    animation: tj-deck-in 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@utility animate-deck-return {
+    animation: tj-deck-return 280ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@utility animate-deck-sink {
+    animation: tj-deck-sink 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+/* Unlocking starts once the card has settled, about a quarter second in. */
+@utility animate-unlock-dash {
+    animation: tj-fade-out 200ms cubic-bezier(0.23, 1, 0.32, 1) 250ms both;
+}
+@utility animate-unlock-bg {
+    animation: tj-unlock-bg 300ms cubic-bezier(0.34, 1.56, 0.64, 1) 250ms both;
+}
+@utility animate-unlock-fill {
+    animation: tj-unlock-fill 300ms cubic-bezier(0.23, 1, 0.32, 1) 450ms both;
+}
+@utility animate-unlock-ink {
+    animation: tj-unlock-ink 200ms ease-out 250ms both;
+}
+/* Mastering runs from --d, the tile's own start, so several mastered at once can follow one another. */
+@utility animate-master-fill {
+    animation: tj-master-fill 300ms cubic-bezier(0.23, 1, 0.32, 1) var(--d, 0ms) both;
+}
+@utility animate-master-cover {
+    animation: tj-master-cover 430ms linear var(--d, 0ms) both;
+}
+@utility animate-master-ink {
+    animation: tj-master-ink 430ms linear var(--d, 0ms) both;
+}
+@utility animate-master-pop {
+    animation: tj-master-pop 360ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--d, 0ms) + 300ms) both;
+}
+@utility animate-master-shine {
+    animation: tj-master-shine 550ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--d, 0ms) + 450ms) both;
+}
+/* A right answer. The check lands with a bounce (small things need more to read as alive),
+   its tick draws as the pop peaks, and the ring bursts off it once on impact. */
+@utility animate-check-pop {
+    animation: tj-check-pop 300ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@utility animate-check-draw {
+    stroke-dasharray: 1;
+    animation: tj-check-draw 200ms cubic-bezier(0.23, 1, 0.32, 1) 100ms both;
+}
+@utility animate-stroke {
+    stroke-dasharray: 1;
+    animation: tj-stroke 420ms cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+@utility animate-ring {
+    animation: tj-ring 400ms cubic-bezier(0.23, 1, 0.32, 1) 80ms both;
+}
+/* A learned kanji at the end of a lesson: a small, happy pop. */
+@utility animate-pop {
+    animation: tj-pop 300ms cubic-bezier(0.34, 1.36, 0.64, 1) both;
+}
+/* The N5 bar at the end of a lesson, starting as the last kanji lands. */
+@utility animate-bar {
+    animation: tj-bar 400ms cubic-bezier(0.23, 1, 0.32, 1) 420ms both;
+}
+
+/* The tile hop: the learned tiles pop in as usual, then jump once in a wave. */
+[data-slot='card']:has([data-celebrate='hop']) .animate-pop {
+    animation-name: tj-pop, tj-fx-hop;
+    animation-duration: 300ms, 1100ms;
+    animation-timing-function: cubic-bezier(0.34, 1.36, 0.64, 1), cubic-bezier(0.23, 1, 0.32, 1);
+    animation-fill-mode: both;
+}
+
+/* The Komichi logo (Logo.tsx). At rest the stones show こ み ち. The first time it appears in a visit, each stone
+   flips over from blank and its kana is written in, one stone after another; a mouse over the logo plays it again.
+   It is the brand moment, so it may take longer than everyday motion. */
+.tj-logo-stone {
+    perspective: 240px;
+}
+.tj-logo-flip {
+    transform: rotateY(180deg);
+    transform-style: preserve-3d;
+}
+.tj-logo-face {
+    backface-visibility: hidden;
+}
+.tj-logo-back {
+    transform: rotateY(180deg);
+}
+.tj-logo[data-play] .tj-logo-flip {
+    animation: tj-logo-flip 640ms cubic-bezier(0.77, 0, 0.175, 1) var(--d) both;
+}
+.tj-logo[data-play] .tj-logo-kana {
+    animation: tj-logo-write 420ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--d) + 420ms) both;
+}
+@keyframes tj-logo-flip {
+    from { transform: rotateY(0deg); }
+}
+@keyframes tj-logo-write {
+    from { clip-path: inset(0 100% 0 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -124,4 +592,112 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
     }
+    /* Asked for less motion: entrances become a short fade, with no movement. */
+    .animate-page,
+    .animate-step,
+    .animate-rise,
+    .animate-rise-sm,
+    .animate-pop,
+    .animate-check-pop {
+        animation-name: tj-fade !important;
+        animation-duration: 200ms !important;
+    }
+    /* The old teach card fades away where it is; the next one doesn't move. */
+    .animate-deck-out {
+        animation-name: tj-fade-out !important;
+        animation-duration: 150ms !important;
+    }
+    .animate-deck-in {
+        animation: none !important;
+    }
+    /* Going back: the card fades back in and the old top fades out, neither moving. */
+    .animate-deck-return {
+        animation-name: tj-fade !important;
+        animation-duration: 150ms !important;
+    }
+    .animate-deck-sink {
+        animation-name: tj-fade-out !important;
+        animation-duration: 150ms !important;
+    }
+    /* A tile unlocking or becoming well known cross-fades to its new look; nothing grows or sweeps. */
+    .animate-unlock-dash,
+    .animate-master-cover {
+        animation-name: tj-fade-out !important;
+        animation-duration: 200ms !important;
+    }
+    .animate-master-ink {
+        animation-name: tj-master-ink-fade !important;
+        animation-duration: 200ms !important;
+    }
+    .animate-unlock-bg {
+        animation-name: tj-fade !important;
+        animation-duration: 200ms !important;
+    }
+    .animate-unlock-fill,
+    .animate-master-fill,
+    .animate-master-pop {
+        animation: none !important;
+    }
+    .animate-master-shine {
+        animation: none !important;
+        opacity: 0;
+    }
+    /* The tick is simply there, and the ring doesn't burst. */
+    .animate-check-draw {
+        animation: none !important;
+    }
+    .animate-ring {
+        animation: none !important;
+        opacity: 0;
+    }
+    /* The streak pill and the lesson cheer fade in; sparks and rings are [data-fx], below. */
+    .animate-streak {
+        animation-name: tj-fade !important;
+        animation-duration: 200ms !important;
+    }
+    /* Celebrations keep only the cheer; falling and flying pieces don't show. */
+    [data-fx] {
+        display: none;
+    }
+    /* The bar just shows its new value. */
+    .animate-bar {
+        animation: none !important;
+    }
+}
+
+/* The first visit's stone stair (Welcome.tsx). The state's text rises in once the stair has moved. */
+@keyframes tj-onb-in {
+    from { opacity: 0; transform: translateY(6px); }
+}
+.tj-onb-in {
+    animation: tj-onb-in 220ms ease-out var(--in, 300ms) both;
+}
+/* Each right answer's burst, growing with every win: a ring, sparks, confetti, a glow, then confetti over the screen. */
+.tj-stair-fx .p { position: absolute; opacity: 0; }
+.tj-stair-fx .spark { transform-origin: 50% 6px; }
+@keyframes tj-stair-ring { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
+@keyframes tj-stair-spark {
+    0% { opacity: 0; transform: rotate(var(--a)) translateY(-58px) scaleY(0.3); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(var(--a)) translateY(-84px) scaleY(1); }
+}
+@keyframes tj-stair-pop {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+    45% { opacity: 1; transform: translate(calc(var(--dx) * 0.7), var(--up)) rotate(calc(var(--r) * 0.5)); }
+    100% { opacity: 0; transform: translate(var(--dx), calc(var(--up) + var(--fall))) rotate(var(--r)); }
+}
+@keyframes tj-stair-glow { 0% { opacity: 0; transform: scale(0.6); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2); } }
+@keyframes tj-stair-rain {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+    100% { opacity: 1; transform: translate(var(--sway), calc(100dvh + 48px)) rotate(var(--r)); }
+}
+@keyframes tj-stair-hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -14px; } 65% { translate: 0 0; } 82% { translate: 0 -4px; } }
+@keyframes tj-stair-hop-b { 0%, 100% { translate: 0 0; } 40% { translate: 0 -14px; } 65% { translate: 0 0; } 82% { translate: 0 -4px; } }
+.tj-stair-option { transition: scale 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.tj-stair-option:active { scale: 0.97; }
+@media (prefers-reduced-motion: reduce) {
+    .tj-stair-fx { display: none; }
+    .tj-stair *, .tj-stair *::before { transition-delay: 0ms !important; animation-delay: 0ms !important; }
+    .tj-stair .tj-stair-hopper { animation: none !important; }
+    .tj-onb-in { animation-name: tj-fade !important; animation-duration: 200ms !important; }
 }

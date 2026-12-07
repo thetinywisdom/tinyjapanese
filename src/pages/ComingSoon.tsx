@@ -1,14 +1,10 @@
-import { Link } from 'react-router'
-import { Button } from '@/components/ui/button'
+import { Sprout } from 'lucide-react'
+import { EmptyState } from '@/components/EmptyState'
 
-export default function ComingSoon({ title }: { title: string }) {
-  return (
-    <main className="mx-auto flex w-full max-w-[1200px] flex-col items-start gap-4 px-4 py-16 sm:px-6">
-      <h1 className="text-[40px] leading-[1.05] font-extrabold tracking-[-0.02em]">{title}</h1>
-      <p className="text-lg text-muted-foreground">This part of Tiny Japanese is still being built.</p>
-      <Button asChild variant="secondary" className="rounded-full">
-        <Link to="/">Back to home</Link>
-      </Button>
-    </main>
-  )
+/**
+ * A page that isn't here: one that is still being built, or an address that doesn't exist. It names what
+ * happened and offers one way forward (design system: no dead end).
+ */
+export default function ComingSoon({ title, note = 'Coming soon' }: { title: string; note?: string | null }) {
+  return <EmptyState icon={Sprout} title={title} note={note} actions={[{ to: '/', label: 'Back to Today' }]} />
 }

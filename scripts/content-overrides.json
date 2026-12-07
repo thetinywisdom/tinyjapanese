@@ -1,1 +1,4 @@
-{}
+{
+"九": {"readings": [{"kind":"on","kana":"きゅう","example":{"word":"九十","reading":"きゅうじゅう","meaning":null}},{"kind":"on","kana":"く","example":{"word":"九時","reading":"くじ","meaning":null}},{"kind":"kun","kana":"ここのつ","example":{"word":"九つ","reading":"ここのつ","meaning":null}}]},
+"君": {"readings": [{"kind":"kun","kana":"きみ","example":{"word":"君","reading":"きみ","meaning":null}},{"kind":"on","kana":"くん","example":{"word":"田中君","reading":"たなかくん","meaning":"Tanaka (said to a boy or a junior)"}}]}
+}

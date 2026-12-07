@@ -10,5 +10,5 @@ export function AppRouter({ children }: { children: ReactNode }) {
     const start = location.hash.length > 1 ? `/${location.hash.slice(1)}` : '/'
     return <MemoryRouter initialEntries={[start]}>{children}</MemoryRouter>
   }
-  return <BrowserRouter basename="/tinyjapanese">{children}</BrowserRouter>
+  return <BrowserRouter basename="/tinyjapanese/">{children}</BrowserRouter>
 }
