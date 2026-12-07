@@ -124,6 +124,14 @@ test('a right choice is marked once, on the choice itself', async () => {
   expect(document.querySelectorAll('[data-check]')).toHaveLength(1)
 })
 
+test('a missed kanji meaning shows the meaning alone, with no dot hanging in front of it', async () => {
+  const q = meaningQuestion('kanji:日', '日', 'day, sun', ['day, sun', 'water', 'fire', 'tree'], () => 0.5)
+  render(<Practice questions={[q, ...questions]} onFinish={() => {}} />)
+  await userEvent.setup().click(screen.getByRole('button', { name: 'water' }))
+  const line = screen.getAllByText('day, sun').find((e) => e.tagName === 'SPAN')!
+  expect(line.textContent).toBe('day, sun')
+})
+
 /** Lets the explanation settle, as a reader would. */
 const later = async () => {
   const now = performance.now()

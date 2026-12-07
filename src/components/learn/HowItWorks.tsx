@@ -278,12 +278,17 @@ export function HowItWorks({
               )}
             </p>
             <p className="text-base">
+              {/* A word shows its reading, then the meaning after a dot; a single kanji (its readings are in the
+                  line below) shows the meaning alone, with no dot hanging in front of it. */}
               {(word ?? meaningWord) && (
                 <span lang="ja" className="font-jp">
                   {(word ?? meaningWord)!.reading}{' '}
                 </span>
               )}
-              <span className="text-muted-foreground">· {q.type === 'meaning' ? q.answer : q.meaning}</span>
+              <span className="text-muted-foreground">
+                {(word ?? meaningWord) ? '· ' : ''}
+                {q.type === 'meaning' ? q.answer : q.meaning}
+              </span>
             </p>
           </div>
         )}
