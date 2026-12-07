@@ -236,7 +236,7 @@
   "Describes something that happened, not a request: たちまち売り切れた.": "Describes something that happened, not a request: たちまち売[う]り切[き]れた.",
   "verb た-form + って (読んだって) / い-adjective, drop い + くたって / noun・な-adjective + だって": "verb た-form + って (読[よ]んだって) / い-adjective, drop い + くたって / noun・な-adjective + だって",
   "Formal; describes a change that is under way, often with verbs like 増える or 近づく.": "Formal; describes a change that is under way, often with verbs like 増[ふ]える or 近[ちか]づく.",
-  "verb て form / い-adjective くて + 当然だ": "verb て form / い-adjective くて + 当[とう]然[ぜん]だ",
+  "verb て form / い-adjective くて / な-adjective・noun + で + 当然だ": "verb て form / い-adjective くて / な-adjective・noun + で + 当[とう]然[ぜん]だ",
   "Says a result is fair or to be expected; 当たり前だ is a more casual near-synonym.": "Says a result is fair or to be expected; 当[あ]たり前[まえ]だ is a more casual near-synonym.",
   "The second half is something bad or unwanted; 〜ては困る means \"it would be a problem if\".": "The second half is something bad or unwanted; 〜ては困[こま]る means \"it would be a problem if\".",
   "Often with たとえ or もし for a supposed situation: たとえ雨だとしても.": "Often with たとえ or もし for a supposed situation: たとえ雨[あめ]だとしても.",
@@ -291,5 +291,6 @@
   "verb dictionary form + 途中で・途中に; noun + の + 途中で・途中に": "verb dictionary form + 途[と]中[ちゅう]で・途[と]中[ちゅう]に; noun + の + 途[と]中[ちゅう]で・途[と]中[ちゅう]に",
   "verb / い-adjective plain form; な-adjective / noun + な + のも当然だ": "verb / い-adjective plain form; な-adjective / noun + な + のも当[とう]然[ぜん]だ",
   "verb dictionary / ている / ない form + 限り; noun + である + 限り": "verb dictionary / ている / ない form + 限[かぎ]り; noun + である + 限[かぎ]り",
-  "noun (+ particle) + のみ; verb dictionary form + のみ (待つのみだ)": "noun (+ particle) + のみ; verb dictionary form + のみ (待[ま]つのみだ)"
+  "noun (+ particle) + のみ; verb dictionary form + のみ (待つのみだ)": "noun (+ particle) + のみ; verb dictionary form + のみ (待[ま]つのみだ)",
+  "い-adjective stem (いい → よさげ) / な-adjective stem / verb ます or たい stem (言いたげ, ありげ) + げ (げな + noun, げに + verb)": "い-adjective stem (いい → よさげ) / な-adjective stem / verb ます or たい stem (言[い]いたげ, ありげ) + げ (げな + noun, げに + verb)"
 }

@@ -3334,7 +3334,7 @@
   "level": "N2",
   "pattern": "〜げ",
   "meaning": "looking, seeming",
-  "attach": "い-adjective stem / な-adjective stem + げ (げな + noun, げに + verb)",
+  "attach": "い-adjective stem (いい → よさげ) / な-adjective stem / verb ます or たい stem (言いたげ, ありげ) + げ (げな + noun, げに + verb)",
   "note": "A little literary; 楽しげ is close to 楽しそう.",
   "examples": [
    {
@@ -4009,7 +4009,7 @@
   "level": "N2",
   "pattern": "〜て当然だ",
   "meaning": "it's only natural that, deserve to",
-  "attach": "verb て form / い-adjective くて + 当然だ",
+  "attach": "verb て form / い-adjective くて / な-adjective・noun + で + 当然だ",
   "note": "Says a result is fair or to be expected; 当たり前だ is a more casual near-synonym.",
   "examples": [
    {
