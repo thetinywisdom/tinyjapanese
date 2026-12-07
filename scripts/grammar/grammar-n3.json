@@ -49,7 +49,7 @@
   "level": "N3",
   "pattern": "〜代わりに",
   "meaning": "instead of, in place of, in exchange for",
-  "attach": "noun + の / verb plain form + 代わりに",
+  "attach": "noun + の / verb or い-adjective plain form / な-adjective + な + 代わりに",
   "note": "At the start of a sentence, その代わりに means \"instead\" or \"in return\".",
   "examples": [
    {
@@ -364,8 +364,8 @@
   "level": "N3",
   "pattern": "あまりに(も)",
   "meaning": "too, excessively",
-  "attach": "あまりに(も) + adjective / verb (positive form)",
-  "note": "Unlike あまり〜ない, it goes with positive forms; often paired with 〜すぎる.",
+  "attach": "あまりに(も) + adjective / verb",
+  "note": "Unlike あまり〜ない (not very), it means \"too much\"; often paired with 〜すぎる.",
   "examples": [
    {
     "ja": "あまりに早く着いた。",
@@ -815,7 +815,7 @@
   "pattern": "〜中・〜中",
   "meaning": "during, in the middle of; throughout, all over",
   "attach": "noun + 中 (going on now) / noun + 中 (all through)",
-  "note": "Read ちゅう for something going on now (会議中) and じゅう for a whole time or place (一日中, 世界中).",
+  "note": "Read ちゅう for \"during, in the middle of\" (会議中, 午前中) and じゅう for \"all through\" a whole time or place (一日中, 世界中).",
   "examples": [
    {
     "ja": "彼は今会議中です。",
@@ -2434,7 +2434,7 @@
   "level": "N3",
   "pattern": "〜あまり(に)",
   "meaning": "so much that, out of too much",
-  "attach": "noun + の / verb plain form + あまり(に)",
+  "attach": "noun + の / な-adjective + な / verb plain form + あまり(に)",
   "note": "Mostly with feelings (喜び, 心配); the result is something extreme.",
   "examples": [
    {
@@ -3019,22 +3019,22 @@
   "level": "N3",
   "pattern": "その結果",
   "meaning": "as a result",
-  "attach": "sentence。/、その結果、sentence",
+  "attach": "sentence。その結果、sentence (or verb ます stem / て form、その結果、)",
   "note": "Links a cause to its outcome; a little formal, common in reports and the news.",
   "examples": [
    {
-    "ja": "彼は遅く起きた、その結果、バスに乗り損なった。",
+    "ja": "彼は遅く起きた。その結果、バスに乗り損なった。",
     "en": "He got up late, so he missed the bus.",
     "source": "tatoeba",
-    "sourceId": "102195",
+    "sourceId": "",
     "enSourceId": "301499",
     "form": "その結果"
    },
    {
-    "ja": "雨が激しく降った、その結果、野球の試合は中止になった。",
+    "ja": "雨が激しく降った。その結果、野球の試合は中止になった。",
     "en": "It rained heavily, and consequently the baseball game was called off.",
     "source": "tatoeba",
-    "sourceId": "189807",
+    "sourceId": "",
     "enSourceId": "26962",
     "form": "その結果"
    },
@@ -3154,7 +3154,7 @@
   "level": "N3",
   "pattern": "〜的",
   "meaning": "-ic, -al (makes a な-adjective)",
-  "attach": "noun + 的 → 的な + noun, 的に + verb, 的だ",
+  "attach": "noun + 的 → 的な + noun, 的に + verb / adjective, 的だ",
   "note": "Turns a noun into a な-adjective, much like English -ic or -al: 科学 (science) → 科学的 (scientific).",
   "examples": [
    {
@@ -3379,7 +3379,7 @@
   "level": "N3",
   "pattern": "〜っけ",
   "meaning": "(trying to recall) was it?",
-  "attach": "plain form (often past) + っけ; noun / な-adjective + だっけ (polite: でしたっけ)",
+  "attach": "verb or い-adjective た form + っけ; dictionary form + んだっけ; noun / な-adjective + だっけ (polite: でしたっけ)",
   "note": "Conversational; you ask yourself or someone else to remind you of something you once knew.",
   "examples": [
    {
@@ -4414,7 +4414,7 @@
   "level": "N3",
   "pattern": "〜ば〜ほど",
   "meaning": "the more ..., the more ...",
-  "attach": "ば form + the same word in plain form + ほど (い-adjective: 〜ければ〜いほど)",
+  "attach": "ば form + the same word in plain form + ほど (い-adjective: 〜ければ〜いほど; な-adjective: 〜なら〜なほど)",
   "note": null,
   "examples": [
    {
@@ -5044,7 +5044,7 @@
   "level": "N3",
   "pattern": "〜わけがない",
   "meaning": "there's no way that, cannot be",
-  "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + である (in speech, noun + の)",
+  "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + の / な / である",
   "note": "In speech が is often dropped: 分かるわけない.",
   "examples": [
    {
@@ -5178,9 +5178,9 @@
   "id": "n3-mo-ba-mo",
   "level": "N3",
   "pattern": "〜も〜ば〜も",
-  "meaning": "both … and, some … and others",
+  "meaning": "both … and; neither … nor; some … and others",
   "attach": "noun + も + ば form (あれば / いれば / verb ば), noun + も + verb",
-  "note": "〜もあれば〜もある and 〜もいれば〜もいる mean \"some … and some …\".",
+  "note": "〜もあれば〜もある and 〜もいれば〜もいる mean \"some … and some …\"; with negatives, 〜も〜なければ〜も〜ない means \"neither … nor\".",
   "examples": [
    {
     "ja": "猫が好きな人もいれば、犬が好きな人もいる。",
@@ -5224,7 +5224,7 @@
   "level": "N3",
   "pattern": "〜み",
   "meaning": "-ness (a felt quality)",
-  "attach": "い-adjective stem (drop い) + み",
+  "attach": "い-adjective stem (drop い) or a few な-adjective stems + み",
   "note": "Unlike さ, which measures a quality, み names a felt sense of it and only works with some adjectives: 重み, 強み, 赤み.",
   "examples": [
    {
@@ -5799,7 +5799,7 @@
     "に反して",
     "について",
     "にとって",
-    "どおりに"
+    "として"
    ]
   },
   "order": 129
