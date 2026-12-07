@@ -430,7 +430,8 @@ export default function Welcome() {
         </div>
         {burst && <Burst key={burst.id} k={burst.k} />}
       </div>
-      <div className="relative min-h-[196px] shrink-0">
+      {/* Room under the stair, so the level names under its lower stones never crowd what follows. */}
+      <div className="relative mt-6 min-h-[196px] shrink-0 [@media(max-height:720px)]:mt-4">
         {state.k === 'w' && <h1 className="sr-only">Komichi</h1>}
         {state.k === 'f' && (
           <div className="tj-onb-in flex flex-col gap-2 text-center" style={{ ['--in' as string]: '640ms' }}>

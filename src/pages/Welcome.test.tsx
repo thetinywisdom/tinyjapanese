@@ -104,8 +104,10 @@ test('past kana, Continue goes on to the verb forms and grammar tests, and Back 
   expect(await screen.findByRole('heading', { level: 2, name: 'Your lessons start with N4' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Continue to verb test' }))
   await user.click(await screen.findByRole('button', { name: 'Skip this test' }))
-  expect(await screen.findByRole('heading', { level: 1, name: 'Grammar test' })).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Skip this test' }))
+  // Grammar loads on demand: its bar shows first, then the intro, so wait for the intro's button.
+  const skip = await screen.findByRole('button', { name: 'Skip this test' }, { timeout: 5000 })
+  expect(screen.getByRole('heading', { level: 1, name: 'Grammar test' })).toBeInTheDocument()
+  await user.click(skip)
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ kana: 'N4' })
 })
 
