@@ -1,7 +1,9 @@
-import { ChevronLeft, ChevronRight, PencilLine } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Leaf, PencilLine } from 'lucide-react'
+import { EmptyState } from '@/components/EmptyState'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Practice } from '@/components/learn/Practice'
+import type { PracticeState } from '@/components/learn/practice-state'
 import { Deck } from '@/components/learn/Deck'
 import { ReportMistake } from '@/components/learn/ReportMistake'
 import { ItemRow } from '@/components/learn/ItemRow'
@@ -16,7 +18,7 @@ import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
-import { allLearnedText, describeItems, itemText } from '@/learn/describe'
+import { describeItems, itemText } from '@/learn/describe'
 import { lessonQuestions, nextLesson, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
@@ -54,6 +56,8 @@ function LessonPage({ seed }: { seed?: number }) {
   const [step, setStep] = useState<Step>({ kind: 'teach', index: 0 })
   const [base] = useState(() => seed ?? Date.now())
   const [round, setRound] = useState(0)
+  /** A practice paused to look at the lesson again, picked up where it was. */
+  const [paused, setPaused] = useState<{ questions: Question[]; sofar: PracticeState } | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
   // The break between learning and practicing, and the lesson's end, each start with their heading.
@@ -63,15 +67,10 @@ function LessonPage({ seed }: { seed?: number }) {
 
   if (!items.length) {
     return (
-      <main className={wide}>
-        <h1 className="sr-only">Lesson</h1>
-        <Card className="rounded-3xl px-5 py-5 text-center">
-          <p className="text-base font-bold">{allLearnedText}</p>
-        </Card>
-        <Button asChild variant="secondary" className={bigButton}>
-          <Link to="/">Done</Link>
-        </Button>
-      </main>
+      <EmptyState icon={Leaf} title="You've learned everything up to N3" note="N2 is coming." actions={[
+          { to: '/review', label: 'Review', primary: true },
+          { to: '/', label: 'Back to Today' },
+        ]} />
     )
   }
 
@@ -147,9 +146,9 @@ function LessonPage({ seed }: { seed?: number }) {
           </Button>
           <Button
             className={cn(bigButton, 'flex-1')}
-            onClick={() => setStep({ kind: 'practice', questions: lessonQuestions(items, course, seeded(base + round)) })}
+            onClick={() => setStep({ kind: 'practice', questions: paused?.questions ?? lessonQuestions(items, course, seeded(base + round)) })}
           >
-            Start practice
+            {paused ? 'Back to practice' : 'Start practice'}
           </Button>
         </div>
       </main>
@@ -162,6 +161,11 @@ function LessonPage({ seed }: { seed?: number }) {
         <h1 className="sr-only">Practice</h1>
         <Practice
           questions={step.questions}
+          resume={paused?.sofar}
+          onLookAgain={(sofar) => {
+            setPaused({ questions: step.questions, sofar })
+            setStep({ kind: 'teach', index: items.length - 1 })
+          }}
           onFinish={() => {
             const now = Date.now()
             update((p) => ({
@@ -172,6 +176,7 @@ function LessonPage({ seed }: { seed?: number }) {
                 now,
               ),
             }))
+            setPaused(null)
             setStep({ kind: 'done' })
           }}
         />

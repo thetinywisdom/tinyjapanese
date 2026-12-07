@@ -46,6 +46,23 @@ test('a whole lesson: teach, practice, then the learner chooses', async () => {
   expect(items.every((i) => i.intervalDays === 1)).toBe(true)
 })
 
+test('practice can step back to look at the lesson again, then carry on where it was', async () => {
+  const user = userEvent.setup()
+  renderWithProgress(<Lesson seed={1} />, '/learn')
+  await throughCards(user)
+  const [q] = lessonQuestions(nextLesson(course, emptyProgress()), course, seeded(1))
+  if (q.type === 'meaning') await user.click(screen.getByRole('button', { name: q.answer }))
+  else if (q.type !== 'kana-pick' && q.type !== 'grammar-blank') await user.type(screen.getByRole('textbox'), toRomaji(q.accepted[0]) + '{Enter}')
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  expect(screen.getByText(/^2 of \d+$/)).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Leave and go to Today' }))
+  await user.click(await screen.findByRole('button', { name: 'Look at them again' }))
+  expect(screen.getByText('Card 5 of 5: 五, five')).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Practice these 5' }))
+  await user.click(screen.getByRole('button', { name: 'Back to practice' }))
+  expect(screen.getByText(/^2 of \d+$/)).toBeInTheDocument()
+})
+
 test('leaving halfway keeps nothing, and the same lesson is offered again', async () => {
   const user = userEvent.setup()
   const first = renderWithProgress(<Lesson seed={1} />, '/learn')

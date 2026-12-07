@@ -30,6 +30,7 @@ test('a grammar lesson teaches three patterns, each with examples, then practice
   await user.click(screen.getByRole('button', { name: 'Next' }))
   await user.click(screen.getByRole('button', { name: 'Next' }))
   await user.click(screen.getByRole('button', { name: 'Practice these 3' }))
+  await user.click(screen.getByRole('button', { name: 'Start practice' }))
   const items = ['n5-desu', 'n5-dewa-arimasen', 'n5-deshita'].map((id) => courseItem(course, grammarId(id))!)
   for (const q of lessonQuestions(items, course, seeded(2))) {
     await user.click(screen.getByRole('button', { name: q.type === 'grammar-blank' || q.type === 'meaning' ? q.answer : '' }))

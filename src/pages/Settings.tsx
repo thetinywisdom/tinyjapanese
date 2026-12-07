@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 import { Check, Download, Info, Monitor, Moon, Sun, Upload, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
+import { toast } from 'sonner'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { ActionRow, Group, LabelRow, LinkRow, RowCard } from '@/components/GroupedList'
 import { ItemTile } from '@/components/learn/ItemTile'
@@ -215,9 +216,11 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
   function replace() {
     if (!pending) return
     const restored = pending.progress
+    const before = progress
     update(() => restored)
     setPending(null)
-    setDone('Progress restored.')
+    // Restoring is undoable: the progress it replaced stays in reach for a few seconds.
+    toast('Progress restored', { duration: 8000, action: { label: 'Undo', onClick: () => update(() => before) } })
   }
 
   const backupDate =
@@ -365,7 +368,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             </div>
           </dl>
           <AlertDialogDescription className="text-base text-foreground">
-            Your progress on this device will be replaced. You can't undo this.
+            Your progress on this device will be replaced.
           </AlertDialogDescription>
           <div className="mt-2 grid gap-2">
             <AlertDialogAction className="h-13 w-full rounded-full text-base font-bold" onClick={replace}>

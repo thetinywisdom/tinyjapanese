@@ -107,6 +107,14 @@ test('verb forms passed count as mastered, the missed ones stay to learn, and it
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ verbs: 'N4' })
 })
 
+test('Not now on a verb forms result goes back to Settings, where the test started', async () => {
+  const user = userEvent.setup()
+  renderWithProgress(<Placement area="verbs" seed={7} />, '/placement/verbs')
+  await user.click(await screen.findByRole('button', { name: 'Start the test' }))
+  for (let i = 0; i < 8; i++) await user.click(screen.getByRole('button', { name: 'Not sure' }))
+  expect(screen.getByRole('link', { name: 'Not now' })).toHaveAttribute('href', '/settings')
+})
+
 test('the test can be left at any question, after asking', async () => {
   const user = userEvent.setup()
   await begin(user)
