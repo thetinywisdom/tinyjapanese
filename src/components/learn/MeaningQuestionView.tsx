@@ -39,7 +39,7 @@ export function MeaningQuestionView({
       <Card ref={card} tabIndex={-1} className="items-center gap-2 rounded-3xl px-5 py-5 text-center outline-none">
         {q.type === 'grammar-blank' ? (
           <>
-            <p id={`${q.itemId}-prompt`} className="text-xs text-muted-foreground">
+            <p id={`${q.itemId}-prompt`} className="text-xl font-bold text-foreground">
               Fill the gap
             </p>
             <p id={`${q.itemId}-text`} className="sr-only">
@@ -58,7 +58,7 @@ export function MeaningQuestionView({
               </span>
               <Pieces text={q.after} />
             </p>
-            <p aria-hidden="true" className="text-xs text-muted-foreground">
+            <p aria-hidden="true" className="text-base text-muted-foreground">
               {q.en}
             </p>
           </>
@@ -67,7 +67,7 @@ export function MeaningQuestionView({
             <p id={`${q.itemId}-prompt`} className="sr-only">
               Which one is {q.romaji}?
             </p>
-            <p aria-hidden="true" className="text-xs text-muted-foreground">
+            <p aria-hidden="true" className="text-xl font-bold text-foreground">
               Which one is
             </p>
             <p aria-hidden="true" className="my-2 text-[56px] leading-none font-bold">
@@ -76,7 +76,7 @@ export function MeaningQuestionView({
           </>
         ) : (
           <>
-            <p id={`${q.itemId}-prompt`} className="text-xs text-muted-foreground">
+            <p id={`${q.itemId}-prompt`} className="text-xl font-bold text-foreground">
               What does it mean?
             </p>
             <p

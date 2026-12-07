@@ -104,7 +104,7 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
   if (q.kind === 'verb')
     return (
       <>
-        <p id="placement-prompt" className="text-xs text-muted-foreground">
+        <p id="placement-prompt" className="text-xl font-bold text-foreground">
           Which is its {q.formName}?
         </p>
         <Ruby text={q.verb.furigana} className="my-1 text-[48px] leading-[1.6]" />
@@ -115,7 +115,7 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
     const text = (f: typeof q.before) => f.map(([t]) => t).join('')
     return (
       <>
-        <p id="placement-prompt" className="text-xs text-muted-foreground">
+        <p id="placement-prompt" className="text-xl font-bold text-foreground">
           What fills the gap?
         </p>
         <p className="sr-only">
@@ -126,7 +126,7 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
           <span className="mx-1 inline-block min-w-16 border-b-2 border-muted-foreground px-1 leading-[1.25]">{' '}</span>
           <Pieces text={q.after} />
         </p>
-        <p aria-hidden="true" className="text-xs text-muted-foreground">
+        <p aria-hidden="true" className="text-base text-muted-foreground">
           {q.en}
         </p>
       </>
@@ -134,7 +134,7 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
   }
   return (
     <>
-      <p id="placement-prompt" className="text-xs text-muted-foreground">
+      <p id="placement-prompt" className="text-xl font-bold text-foreground">
         {stage === 'kana' ? 'What sound is this?' : 'What does it mean?'}
       </p>
       <p lang="ja" className="my-2 font-jp text-[80px] leading-none">
