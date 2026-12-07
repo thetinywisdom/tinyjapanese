@@ -1,5 +1,6 @@
 import { Check, ChevronLeft } from 'lucide-react'
-import { useEffect, useRef, useState, type RefObject } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router'
 import { toast } from 'sonner'
 import { entranceDelay } from '@/components/learn/ItemRow'
@@ -21,6 +22,7 @@ import {
   placementStage,
   scoreStage,
   STAGE_SIZE,
+  stageItems,
   suggestStart,
   VERB_STAGES,
   verbStage,
@@ -33,11 +35,42 @@ import { seeded } from '@/learn/random'
 import { placeAll } from '@/learn/schedule'
 import { FORMS, formId } from '@/learn/verbs'
 import { useProgress } from '@/lib/progress/useProgress'
+import { StackTile } from '@/pages/progress/parts'
 import type { Settings } from '@/lib/progress/types'
 import { cn } from '@/lib/utils'
 
 const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
+
+/** A result's buttons, fixed at the bottom of the screen so they're always in view, with room kept for them below the page.
+    Through a portal: <main> keeps its arrival transform, which would make fixed scroll with the page. */
+/** False for a test kept mounted but hidden (the first visit's earlier test): its fixed buttons stay away. */
+const Shown = createContext(true)
+
+function FixedActions({ children }: { children: ReactNode }) {
+  const shown = useContext(Shown)
+  const box = useRef<HTMLDivElement>(null)
+  const [height, setHeight] = useState(0)
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => setHeight(el.offsetHeight))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [shown])
+  return (
+    <>
+      <div aria-hidden="true" className="shrink-0" style={{ height }} />
+      {shown &&
+        createPortal(
+        <div ref={box} className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background from-80% to-transparent pt-6">
+          <div className="mx-auto grid w-full max-w-[480px] gap-2 px-4 pb-[max(16px,env(safe-area-inset-bottom))]">{children}</div>
+        </div>,
+        document.body,
+      )}
+    </>
+  )
+}
 
 /** What each area's test says about itself, and how it names its stages. */
 const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) => string; known: (s: Stage) => string }> = {
@@ -96,9 +129,6 @@ function tileText(id: string): string {
   if (form) return `〜${form.ending}`
   return GRAMMAR_INDEX.find((p) => grammarId(p.id) === id)?.pattern ?? id
 }
-
-/** At most this many placed tiles on the result; the rest are counted. */
-const TILE_CAP = 24
 
 function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
   if (q.kind === 'verb')
@@ -313,7 +343,7 @@ function Result({
   // On the first visit nothing is saved yet: Continue goes on to the grammar test, and the first lesson saves both.
   const last = area === 'grammar'
   const flowButtons = flow && (
-    <div className="mt-auto grid gap-2 pt-2">
+    <FixedActions>
       {last ? (
         <Button className={bigButton} onClick={() => flow.finish(results)}>
           Start first lesson
@@ -329,7 +359,7 @@ function Result({
         </>
       )}
       {changeAnswers}
-    </div>
+    </FixedActions>
   )
 
   if (area === 'kanji') {
@@ -346,7 +376,7 @@ function Result({
           )}
         </Card>
         {flowButtons || (
-        <div className="mt-auto grid gap-2 pt-2">
+        <FixedActions>
           <Button
             className={bigButton}
             onClick={() => {
@@ -371,7 +401,7 @@ function Result({
             <Link to={progress.settings.startLevel ? '/settings#start' : '/'}>Choose where to start</Link>
           </Button>
           {changeAnswers}
-        </div>
+        </FixedActions>
         )}
       </main>
     )
@@ -382,7 +412,6 @@ function Result({
   const title = passedAll ? `You know the ${what} well` : `Start with ${start} ${area === 'verbs' ? 'verb forms' : 'grammar'}`
   // A form's exceptions are saved with it but not shown: the result counts forms.
   const counted = placed.filter((id) => !id.startsWith('exception:'))
-  const shown = counted.slice(0, TILE_CAP)
   // The result as Settings shows it under Find your level.
   const recordResult = (settings: Settings): Settings => ({
     ...settings,
@@ -394,39 +423,58 @@ function Result({
         <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
           {title}
         </h1>
-        <p className="animate-rise text-base [animation-delay:60ms]">{summary(area, results)}</p>
-        {counted.length > 0 ? (
-          <>
-            <ul aria-label="Counted as mastered" className="my-1 flex flex-wrap justify-center gap-1.5">
-              {shown.map((id, n) => (
-                <li key={id}>
-                  <ItemTile
-                    text={tileText(id)}
-                    level={5}
-                    label={`${tileText(id)}, mastered`}
-                    effect={{ kind: 'master', from: 0, delay: 250 + entranceDelay(n) * 2 }}
-                    className="h-11 px-3 text-xl"
-                  />
-                </li>
-              ))}
-              {counted.length > shown.length && (
-                <li className="flex h-11 items-center px-2 text-base font-semibold text-muted-foreground">
-                  and {counted.length - shown.length} more
-                </li>
-              )}
-            </ul>
-            <p className="text-base text-muted-foreground">
-              {counted.length === 1
-                ? `Mark it as mastered and it comes back in Review now and then.`
-                : `Mark these ${counted.length} ${one}s as mastered and they come back in Review now and then.`}
-            </p>
-          </>
-        ) : (
-          <p className="text-base text-muted-foreground">Lessons start with the first {one}.</p>
-        )}
+        {/* One block per level, so it's clear which forms are which level and which count as mastered. */}
+        <div className="flex w-full flex-col gap-6 py-2">
+          {results.map((r, j) => {
+            const items = stageItems(area, r.stage).filter((id) => !id.startsWith('exception:'))
+            const isStart = !passedAll && r.stage === start
+            const known = new Set(placed)
+            // Verb levels show all 8 forms; a grammar level has ~100 patterns, so a few and a stack with the real count.
+            const cap = area === 'verbs' ? items.length : 3
+            const ordered = [...items.filter((id) => known.has(id)), ...items.filter((id) => !known.has(id))]
+            const sample = ordered.slice(0, cap)
+            return (
+              <section key={r.stage} aria-label={AREAS[area].stageName(r.stage)} className="flex flex-col items-center gap-2">
+                <div className="flex flex-col items-center">
+                  <h2 className="text-base font-bold">{AREAS[area].stageName(r.stage)}</h2>
+                  <p className="text-base text-muted-foreground">
+                    You knew {r.right} of {STAGE_SIZE}
+                    {isStart ? ' · Lessons start here' : ''}
+                  </p>
+                </div>
+                <ul className="flex flex-wrap items-center justify-center gap-1.5">
+                  {sample.map((id, n) => {
+                    const mastered = known.has(id)
+                    return (
+                      <li key={id}>
+                        <ItemTile
+                          text={tileText(id)}
+                          level={mastered ? 5 : 0}
+                          label={`${tileText(id)}, ${mastered ? 'counted as mastered' : 'to learn'}`}
+                          effect={mastered ? { kind: 'master', from: 0, delay: 250 + entranceDelay(j * 8 + n) * 2 } : undefined}
+                          className="h-11 px-3 text-xl"
+                        />
+                      </li>
+                    )
+                  })}
+                  {items.length > sample.length && (
+                    <li className="size-11 shrink-0" aria-label={`and ${items.length - sample.length} more`}>
+                      <StackTile more={items.length - sample.length} />
+                    </li>
+                  )}
+                </ul>
+              </section>
+            )
+          })}
+        </div>
+        <p className="text-base text-muted-foreground">
+          {counted.length > 0
+            ? `The filled ${one}s count as mastered. They come back in Review now and then.`
+            : `Lessons start with the first ${one}.`}
+        </p>
       </Card>
       {flowButtons || (
-      <div className="mt-auto grid gap-2 pt-2">
+      <FixedActions>
         {counted.length > 0 ? (
           <Button
             className={bigButton}
@@ -461,7 +509,7 @@ function Result({
           <Link to="/">Not now</Link>
         </Button>
         {changeAnswers}
-      </div>
+      </FixedActions>
       )}
     </main>
   )
@@ -521,12 +569,14 @@ function FirstPlacement({ seed }: { seed?: number }) {
     <LevelGate always>
       {FIRST.map((area, i) => (
         <div key={area} hidden={i !== at}>
-          {i <= at &&
-            (area === 'grammar' ? (
-              <GrammarPlacement seed={seed} flow={flowFor(i)} />
-            ) : (
-              <PlacementPage area={area} seed={seed} grammar={null} flow={flowFor(i)} />
-            ))}
+          <Shown.Provider value={i === at}>
+            {i <= at &&
+              (area === 'grammar' ? (
+                <GrammarPlacement seed={seed} flow={flowFor(i)} />
+              ) : (
+                <PlacementPage area={area} seed={seed} grammar={null} flow={flowFor(i)} />
+              ))}
+          </Shown.Provider>
         </div>
       ))}
     </LevelGate>

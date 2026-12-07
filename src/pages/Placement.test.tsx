@@ -90,8 +90,14 @@ test('verb forms passed count as mastered, the missed ones stay to learn, and it
   }
   for (let i = 0; i < 8; i++) await user.click(screen.getByRole('button', { name: 'Not sure' }))
   expect(screen.getByRole('heading', { level: 1, name: 'Start with N4 verb forms' })).toBeInTheDocument()
-  expect(screen.getByText('You knew 7 of 8 N5 verb forms, and knew 0 of 8 N4 verb forms.')).toBeInTheDocument()
-  expect(within(screen.getByRole('list', { name: 'Counted as mastered' })).getAllByRole('img')).toHaveLength(7)
+  // Each level shows its own forms: the ones known count as mastered, the rest stay to learn.
+  const n5Block = screen.getByRole('region', { name: 'N5 verb forms' })
+  expect(within(n5Block).getByText('You knew 7 of 8')).toBeInTheDocument()
+  expect(within(n5Block).getAllByRole('img', { name: /counted as mastered/ })).toHaveLength(7)
+  expect(within(n5Block).getAllByRole('img', { name: /to learn/ })).toHaveLength(1)
+  const n4Block = screen.getByRole('region', { name: 'N4 verb forms' })
+  expect(within(n4Block).getByText('You knew 0 of 8 · Lessons start here')).toBeInTheDocument()
+  expect(within(n4Block).queryAllByRole('img', { name: /counted as mastered/ })).toHaveLength(0)
   await user.click(screen.getByRole('button', { name: 'Mark as mastered' }))
   const items = storedItems()
   // The forms and the exceptions they teach (する, 来る and ある come with N5's polite forms and plain negative).
