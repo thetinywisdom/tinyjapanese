@@ -428,9 +428,9 @@ export default function Welcome() {
         <div className="absolute inset-0 origin-top [@media(max-height:720px)]:scale-70">
           <Stones state={state} burst={burst} />
         </div>
-        {/* Stones beyond the column fade into the page instead of stopping at a hard edge (tablet and desktop). */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-4 w-16 bg-gradient-to-r from-background to-transparent" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 -right-4 w-16 bg-gradient-to-l from-background to-transparent" />
+        {/* Stones beyond the column, and the level names under them, fade into the page instead of stopping at a hard edge. Tablet and desktop only: on a phone the screen edge is the edge, and a fade there would wash out the stone just answered. */}
+        <div aria-hidden="true" className="pointer-events-none absolute top-0 -bottom-6 -left-4 hidden w-12 sm:block [@media(max-height:720px)]:-bottom-4 bg-gradient-to-r from-background from-40% to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-0 -bottom-6 -right-4 hidden w-12 sm:block [@media(max-height:720px)]:-bottom-4 bg-gradient-to-l from-background from-40% to-transparent" />
         {burst && <Burst key={burst.id} k={burst.k} />}
       </div>
       {/* Room under the stair, so the level names under its lower stones never crowd what follows. */}
