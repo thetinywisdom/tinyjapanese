@@ -18,7 +18,7 @@ function spanOf(word: string, char: string) {
   return null
 }
 
-/** A new kana: its tile, its sound, and a word that uses it. Laid out like a kanji's teach card. */
+/** A new kana: its tile, its sound, and a word that uses it. Laid out like a kanji’s teach card. */
 export function KanaCard({ kana, fresh = false }: { kana: Kana; fresh?: boolean }) {
   const sound = useId()
   return (

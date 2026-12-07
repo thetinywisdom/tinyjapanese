@@ -68,7 +68,7 @@ function wordId(word: string): string {
 }
 
 test('a lone kanji word counts as learned with its kanji only when the card teaches that reading', () => {
-  // 話 alone is はなし, which the 話 card doesn't teach (it teaches はなす and わ), so it is a word of its own.
+  // 話 alone is はなし, which the 話 card doesn’t teach (it teaches はなす and わ), so it is a word of its own.
   expect(course.words.some((w) => w.word === '話' && w.reading === 'はなし')).toBe(true)
   for (const [id, char] of Object.entries(course.covered)) {
     const w = (wordsData as { id: string; word: string; reading: string }[]).find((x) => `word:${x.id}` === id || x.id === id)

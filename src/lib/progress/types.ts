@@ -17,7 +17,7 @@ export interface ItemProgress {
 
 export type StartLevel = 'kana' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 
-/** A placement test's result: the level it placed you at, or 'none' when it placed you at the start. */
+/** A placement test’s result: the level it placed you at, or 'none' when it placed you at the start. */
 export type PlacementArea = 'kana' | 'verbs' | 'grammar'
 
 export interface Settings {

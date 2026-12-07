@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { Link, Route, Routes } from 'react-router'
 import { AppRouter } from './router'
 
-// The service worker's scope is /tinyjapanese/; a home link without the slash leaves it, so an offline reload fails.
+// The service worker’s scope is /tinyjapanese/; a home link without the slash leaves it, so an offline reload fails.
 test('links home keep the trailing slash, and pages still match', () => {
   window.history.pushState({}, '', '/tinyjapanese/learn')
   render(

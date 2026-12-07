@@ -18,7 +18,7 @@ export function describeItems(items: LessonItem[]): string {
   return `${k} kanji and ${words}`
 }
 
-/** A word's reading over each of its kanji, for its tile (design system: furigana on every kanji). Single kanji have none. */
+/** A word’s reading over each of its kanji, for its tile (design system: furigana on every kanji). Single kanji have none. */
 export const itemFurigana = (i: LessonItem): Furigana | undefined => (i.kind === 'word' ? i.word.furigana : undefined)
 
 export const itemText = (i: LessonItem) =>
@@ -34,13 +34,13 @@ export const itemText = (i: LessonItem) =>
           ? i.pattern.pattern
           : i.word.word
 
-/** A one-line summary of a kanji's readings: "kun やすむ · on きゅう". */
+/** A one-line summary of a kanji’s readings: "kun やすむ · on きゅう". */
 export function readingSummary(kanji: CourseKanji): string {
   return kanji.readings.map((r) => `${r.kind} ${toHiragana(r.kana)}`).join(' · ')
 }
 
 /** Shown once every lesson is learned. */
-export const allLearnedText = "You've learned every kanji and word up to N3. N2 is coming."
+export const allLearnedText = "You’ve learned every kanji and word up to N3. N2 is coming."
 
 /** "Kana", "Kana and kanji", "Kana, kanji and words": a list read aloud, first word capitalized. */
 export function listOf(words: string[]): string {

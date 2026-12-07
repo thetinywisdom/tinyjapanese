@@ -14,10 +14,11 @@ import {
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 
-const leaveButton = 'size-8 shrink-0 rounded-full text-muted-foreground -ml-1.5'
+// 32px to see, 44px to tap (the ring around it reaches out 6px each side).
+const leaveButton = 'relative size-8 shrink-0 rounded-full text-muted-foreground -ml-1.5 after:absolute after:-inset-1.5'
 
 /**
- * The line above a lesson, a practice or a writing session: a way home, the session's name,
+ * The line above a lesson, a practice or a writing session: a way home, the session’s name,
  * how far along it is, and a thin bar. The way home is always there. When leaving would lose
  * answers (a practice), `confirm` asks once, calmly, with Keep going as the easy choice.
  */
@@ -35,11 +36,11 @@ export function SessionHeader({
   leaveBack,
 }: {
   title: ReactNode
-  /** The title is the page's h1. */
+  /** The title is the page’s h1. */
   heading?: boolean
   pos?: number
   total?: number
-  /** The bar's value, 0–100. Left out, the bar follows pos of total. */
+  /** The bar’s value, 0–100. Left out, the bar follows pos of total. */
   value?: number
   label?: string
   /** What leaving loses, to ask before going. Left out, the button simply goes home. */
@@ -51,7 +52,7 @@ export function SessionHeader({
   /** A step back instead of out: shown in the leave question. */
   leaveBack?: { label: string; onClick: () => void }
 }) {
-  // Outside the app's router (a component test), there is nowhere to go back to.
+  // Outside the app’s router (a component test), there is nowhere to go back to.
   const routed = useInRouterContext()
   const shown = total && total > 1 && pos !== undefined
   const bar = value ?? (shown ? ((pos + 1) / total) * 100 : undefined)

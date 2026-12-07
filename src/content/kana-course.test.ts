@@ -18,7 +18,7 @@ test('the course has the 104 kana of each script, hiragana first', () => {
   ).toBe('あいうえお')
 })
 
-test("each kana's romaji types back as that kana", () => {
+test("each kana’s romaji types back as that kana", () => {
   const typesAs: Record<string, string> = { ぢ: 'じ', づ: 'ず', を: 'お' }
   for (const k of kana) {
     const h = toHiragana(k.char)

@@ -78,7 +78,7 @@ export function loadProgress(storage: Storage | undefined = defaultStorage()): {
   }
   if (text === null) return { progress: emptyProgress(), status: 'empty' }
 
-  // A newer version's data is fine, just not ours to read: leave it exactly as it is.
+  // A newer version’s data is fine, just not ours to read: leave it exactly as it is.
   if (storedVersion(text) > 1) return { progress: emptyProgress(), status: 'newer' }
 
   let parsed: Progress | null = null
@@ -89,7 +89,7 @@ export function loadProgress(storage: Storage | undefined = defaultStorage()): {
   }
   if (parsed) return { progress: parsed, status: 'ok' }
 
-  // Never wipe what we can't read: keep the raw text under a backup key.
+  // Never wipe what we can’t read: keep the raw text under a backup key.
   return { progress: emptyProgress(), status: keepCopy(storage, text) ? 'corrupt' : 'corrupt-unkept' }
 }
 
@@ -109,7 +109,7 @@ function keepCopy(storage: Storage, text: string): boolean {
   }
 }
 
-/** The version of the stored document, or 0 when there is none or it can't be read. */
+/** The version of the stored document, or 0 when there is none or it can’t be read. */
 function storedVersion(text: string | null): number {
   if (text === null) return 0
   try {

@@ -4,7 +4,7 @@ import type { KanjiPart } from './types'
  * KRADFILE lists some parts by a stand-in character, because the real part
  * has no code point of its own or looks different in position. Each maps to
  * the part a learner sees; null means the stand-in is dropped.
- * Copied from the earlier site's src/data/kanji-radicals.ts.
+ * Copied from the earlier site’s src/data/kanji-radicals.ts.
  */
 export const STAND_INS: Record<string, KanjiPart | null> = {
   化: { char: '亻', name: 'person' },

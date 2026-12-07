@@ -78,7 +78,7 @@ test('each reading sits over its own kanji where it fits, and shares only where 
   expect(groupRun([['鼻', 'び'], ['科', 'か']], 40, 12)).toEqual([['鼻', 'び'], ['科', 'か']])
   // 20px kanji: がく (24px) is wider than 学, so the run shares one reading.
   expect(groupRun([['学', 'がく'], ['生', 'せい']], 20, 12)).toEqual([['学生', 'がくせい']])
-  // Only the reading that doesn't fit borrows from its neighbour.
+  // Only the reading that doesn’t fit borrows from its neighbour.
   expect(groupRun([['耳', 'み'], ['鼻', 'び'], ['科', 'か']], 20, 12)).toEqual([['耳', 'み'], ['鼻', 'び'], ['科', 'か']])
   expect(groupRun([['東', 'とう'], ['京', 'きょう'], ['都', 'と']], 32, 12)).toEqual([['東', 'とう'], ['京都', 'きょうと']])
   expect(groupRun([['日', 'ひ'], ['曜', 'よう']], 20, 12)).toEqual([['日曜', 'ひよう']])

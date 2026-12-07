@@ -41,7 +41,7 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
           )
         })}
       </ul>
-      {/* Most sentences are Tatoeba's (CC BY 2.0 FR); each number opens its page there. Sentences written for Komichi have no source id. */}
+      {/* Most sentences are Tatoeba’s (CC BY 2.0 FR); each number opens its page there. Sentences written for Komichi have no source id. */}
       {p.examples.some((e) => e.sourceId) && (
         <p className="text-xs text-muted-foreground">
           Examples from Tatoeba:{' '}
@@ -54,7 +54,7 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`Example ${i + 1} on Tatoeba`}
-                  className="inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2"
+                  className="relative mx-0.5 inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2 after:absolute after:-inset-x-1 after:-inset-y-2.5"
                 >
                   {i + 1}
                 </a>

@@ -28,16 +28,16 @@ test('romaji turns into kana as you type', async () => {
 test('another reading of the kanji is a note, not a miss', async () => {
   const { user } = setup()
   await user.type(input(), 'hi{Enter}')
-  expect(screen.getByText("That's a reading of 日 too. In this word it's にち.")).toBeInTheDocument()
-  expect(screen.queryByText("Here's how it works")).not.toBeInTheDocument()
+  expect(screen.getByText("That’s a reading of 日 too. In this word it’s にち.")).toBeInTheDocument()
+  expect(screen.queryByText("Here’s how it works")).not.toBeInTheDocument()
   expect(position()).toBe('1 of 3')
 })
 
 test('a wrong answer explains, then the question comes back last', async () => {
   const { user } = setup()
   await user.type(input(), 'mizu{Enter}')
-  expect(screen.getByText("Here's how it works")).toBeInTheDocument()
-  expect(screen.getByText(/You typed/)).toHaveTextContent("You typed みず. It's にち.")
+  expect(screen.getByText("Here’s how it works")).toBeInTheDocument()
+  expect(screen.getByText(/You typed/)).toHaveTextContent("You typed みず. It’s にち.")
   expect(screen.getByText('This one comes back later in this round.')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Continue' }))
   expect(position()).toBe('2 of 4')
@@ -86,7 +86,7 @@ test('the whole word typed is right, with a note on how the part is said', async
   render(<Practice questions={[q]} onFinish={() => {}} />)
   await userEvent.setup().type(input(), 'goji{Enter}')
   expect(screen.getByText('Right')).toBeInTheDocument()
-  expect(screen.getByText("In 五時 it's said ご.")).toBeInTheDocument()
+  expect(screen.getByText("In 五時 it’s said ご.")).toBeInTheDocument()
 })
 
 test('a right answer fills the progress bar straight away, before Next', async () => {
@@ -124,6 +124,14 @@ test('a right choice is marked once, on the choice itself', async () => {
   expect(document.querySelectorAll('[data-check]')).toHaveLength(1)
 })
 
+test('a missed kanji meaning shows the meaning alone, with no dot hanging in front of it', async () => {
+  const q = meaningQuestion('kanji:日', '日', 'day, sun', ['day, sun', 'water', 'fire', 'tree'], () => 0.5)
+  render(<Practice questions={[q, ...questions]} onFinish={() => {}} />)
+  await userEvent.setup().click(screen.getByRole('button', { name: 'water' }))
+  const line = screen.getAllByText('day, sun').find((e) => e.tagName === 'SPAN')!
+  expect(line.textContent).toBe('day, sun')
+})
+
 /** Lets the explanation settle, as a reader would. */
 const later = async () => {
   const now = performance.now()
@@ -134,11 +142,11 @@ afterEach(() => vi.restoreAllMocks())
 test('a double Enter on a missed answer keeps the explanation on screen; a tap still continues', async () => {
   const { user } = setup()
   await user.type(input(), 'mizu{Enter}{Enter}')
-  expect(screen.getByText("Here's how it works")).toBeInTheDocument()
+  expect(screen.getByText("Here’s how it works")).toBeInTheDocument()
   await user.keyboard('{Enter>3/}')
-  expect(screen.getByText("Here's how it works")).toBeInTheDocument()
+  expect(screen.getByText("Here’s how it works")).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Continue' }))
-  expect(screen.queryByText("Here's how it works")).not.toBeInTheDocument()
+  expect(screen.queryByText("Here’s how it works")).not.toBeInTheDocument()
 })
 
 test('extra Enters after Continue never pick a choice on a meaning question that comes next', async () => {
@@ -147,7 +155,7 @@ test('extra Enters after Continue never pick a choice on a meaning question that
   await user.type(input(), 'mizu{Enter}')
   await later()
   await user.keyboard('{Enter}{Enter}')
-  expect(screen.queryByText("Here's how it works")).not.toBeInTheDocument()
+  expect(screen.queryByText("Here’s how it works")).not.toBeInTheDocument()
   expect(position()).toBe('2 of 3')
   for (const b of screen.getAllByRole('button', { name: /water|fire|tree|gold/ })) expect(b).toBeEnabled()
 })
@@ -159,7 +167,7 @@ test('a held-down Enter on Next never picks a choice on the meaning question aft
   const user = userEvent.setup()
   await user.click(screen.getByRole('button', { name: 'water' }))
   await user.keyboard('{Enter>3/}')
-  expect(screen.queryByText("Here's how it works")).not.toBeInTheDocument()
+  expect(screen.queryByText("Here’s how it works")).not.toBeInTheDocument()
   expect(position()).toBe('2 of 2')
   expect(screen.getByRole('button', { name: 'fire' })).toBeEnabled()
 })

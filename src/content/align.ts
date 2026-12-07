@@ -2,7 +2,7 @@ import { soundVariants } from './check'
 import { KANJI_RE, toHiragana } from './kana'
 import type { Kanji } from './types'
 
-/** Every way a kanji can be read on its own, with each kun reading's stems so okurigana can follow it. */
+/** Every way a kanji can be read on its own, with each kun reading’s stems so okurigana can follow it. */
 export function candidateReadings(k: Kanji): string[] {
   const out = new Set<string>()
   for (const r of k.readings) {
@@ -14,7 +14,7 @@ export function candidateReadings(k: Kanji): string[] {
 }
 
 /**
- * Splits a word's reading into one segment per character of the word, or null
+ * Splits a word’s reading into one segment per character of the word, or null
  * when no split fits. Kana must match themselves; a kanji takes one of its
  * readings (or a sound-changed form of one), longest first; an unknown kanji
  * takes 1–4 kana, and so may any kanji for which `loose` is true, after its

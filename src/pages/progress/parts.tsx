@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { ItemTile } from '@/components/learn/ItemTile'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -9,7 +9,7 @@ import { tally, type State, type Tile } from './sections'
 
 export const STATE_NAME: Record<State, string> = { new: 'Not started', learning: 'Learning', known: 'Mastered' }
 
-/** One item as a tile, sized for its shape. Given `onOpen` it is a button that opens the tile's sheet. */
+/** One item as a tile, sized for its shape. Given `onOpen` it is a button that opens the tile’s sheet. */
 export function ProgressTile({
   tile,
   shape,
@@ -173,7 +173,7 @@ export const WordsHelp = () => (
       </>
     }
   >
-    <p>Some you learn on a kanji's card, and they count once that kanji is learned. The rest get lessons of their own.</p>
+    <p>Some you learn on a kanji’s card, and they count once that kanji is learned. The rest get lessons of their own.</p>
   </Explain>
 )
 
@@ -194,7 +194,8 @@ export function useScrolledPast(ref: RefObject<HTMLElement | null>): boolean {
 export function useWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
   const ref = useRef<T>(null)
   const [w, setW] = useState(0)
-  useEffect(() => {
+  // Measured before the first paint, so a row sized from it never shows at the wrong length first.
+  useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
     setW(el.clientWidth)

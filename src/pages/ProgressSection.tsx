@@ -91,7 +91,7 @@ export default function ProgressSection() {
           folded ? 'opacity-100' : 'pointer-events-none -mb-[52px] opacity-0',
         )}
       >
-        <button type="button" tabIndex={folded ? 0 : -1} aria-label="Back to Progress" onClick={back} className="flex size-9 items-center justify-center rounded-full">
+        <button type="button" tabIndex={folded ? 0 : -1} aria-label="Back to Progress" onClick={back} className="relative flex size-9 items-center justify-center rounded-full after:absolute after:-inset-1">
           <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
         </button>
         <span className="text-base font-bold">{section.title}</span>
@@ -121,7 +121,7 @@ export default function ProgressSection() {
         <Grid section={section} onOpen={setOpen} />
       </div>
       <TileSheet tile={open} tiles={pageOrder(section)} progress={progress} onStep={setOpen} onClose={() => setOpen(null)} />
-      {/* Practice what you've learned here: straight in, no sheet. */}
+      {/* Practice what you’ve learned here: straight in, no sheet. */}
       {c.learned > 0 &&
         createPortal(
           <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-30">

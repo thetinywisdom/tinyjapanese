@@ -1,7 +1,7 @@
 import type { StartLevel } from '@/lib/progress/types'
 
 /**
- * The first visit's level check: seven stones, one a level harder each, from the first kana up to N1.
+ * The first visit’s level check: seven stones, one a level harder each, from the first kana up to N1.
  * The climb stops at the first miss (or "Not yet"), teaches that one, and lessons start at its level.
  */
 export type StairStep = {
@@ -11,12 +11,12 @@ export type StairStep = {
   level: 'Hiragana' | 'Katakana' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
   options: string[]
   answer: string
-  /** The romaji sound of a kana, or the meaning of a word: the teach card's second line. */
+  /** The romaji sound of a kana, or the meaning of a word: the teach card’s second line. */
   romaji?: string
   meaning?: string
 }
 
-// Each word is of its level in the app's own data (src/content/data/words.json), and so are its kanji (a test checks):
+// Each word is of its level in the app’s own data (src/content/data/words.json), and so are its kanji (a test checks):
 // a learner who misses the N4 word starts with N4.
 
 export const STAIR: StairStep[] = [

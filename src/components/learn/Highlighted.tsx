@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 import { Pieces } from './Ruby'
 
 /**
- * Splits furigana at the highlight's edges. The part asked about loses its reading
+ * Splits furigana at the highlight’s edges. The part asked about loses its reading
  * until `revealed`, and so does a reading shared with a neighbouring kanji (今日).
  */
 function split(furigana: Furigana, { start, end }: Highlight, revealed: boolean): [Furigana, Furigana, Furigana] {
