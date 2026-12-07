@@ -5,9 +5,11 @@ import { grammarId, grammarQuestions, nextGrammar, splitFurigana } from './gramm
 import { seeded } from './random'
 
 test('the index lists every pattern in teaching order, N5 first', () => {
-  expect(GRAMMAR_INDEX).toHaveLength(215)
+  expect(GRAMMAR_INDEX).toHaveLength(346)
   expect(GRAMMAR_INDEX[0]).toEqual({ id: 'n5-desu', level: 'N5', pattern: '〜です' })
   expect(GRAMMAR_INDEX.findIndex((p) => p.level === 'N4')).toBe(94)
+  expect(GRAMMAR_INDEX.findIndex((p) => p.level === 'N3')).toBe(215)
+  expect(GRAMMAR_INDEX.filter((p) => p.level === 'N3')).toHaveLength(131)
 })
 
 test('the full patterns load on demand', async () => {
@@ -46,4 +48,15 @@ test('a learned pattern comes back in review: the gap one time, the meaning the 
   const second = reviewQuestions(item!, { ...learnItem('grammar:n5-desu', 1), reviews: 1 }, course, seeded(1))
   expect(first.map((q) => q.type)).toEqual(['grammar-blank'])
   expect(second.map((q) => q.type)).toEqual(['meaning'])
+})
+
+test('every kanji in a pattern, its attach line and its note has a reading', async () => {
+  const all = await loadGrammar()
+  const kanji = /[\u3400-\u9fff]/
+  for (const p of GRAMMAR_INDEX) if (kanji.test(p.pattern)) expect(p.furigana, p.pattern).toBeDefined()
+  for (const p of all) {
+    if (kanji.test(p.attach)) expect(p.attachFurigana, p.attach).toBeDefined()
+    if (p.note && kanji.test(p.note)) expect(p.noteFurigana, p.note).toBeDefined()
+    for (const f of [p.attachFurigana, p.noteFurigana]) for (const [t, r] of f ?? []) if (kanji.test(t)) expect(r, t).toBeTruthy()
+  }
 })

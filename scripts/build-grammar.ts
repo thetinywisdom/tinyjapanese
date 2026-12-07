@@ -1,5 +1,5 @@
 /**
- * Writes the grammar course from scripts/grammar/grammar-n5n4.json:
+ * Writes the grammar course from scripts/grammar/grammar-n5n4.json and grammar-n3.json (one file per level group, in level order):
  * - src/content/data/grammar.json: every pattern, with furigana over its example sentences
  *   and where the pattern sits in each (loaded only when grammar is used);
  * - src/content/data/grammar-index.json: id, level and pattern (with furigana over any kanji in it,
@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path'
 import kuromoji from 'kuromoji'
 import { candidateReadings } from '../src/content/align'
 import { applyFixes, missingFurigana, parseFurigana, sentenceFurigana } from '../src/content/furigana'
-import { toHiragana } from '../src/content/kana'
+import { KANJI_RE, toHiragana } from '../src/content/kana'
 import type { Furigana, Kanji, Word } from '../src/content/types'
 
 interface SourceExample {
@@ -25,7 +25,7 @@ interface SourceExample {
 }
 interface SourcePattern {
   id: string
-  level: 'N5' | 'N4'
+  level: 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
   pattern: string
   meaning: string
   attach: string
@@ -36,25 +36,36 @@ interface SourcePattern {
 }
 
 const root = resolve(import.meta.dirname, '..')
+const hasKanji = (s: string) => [...s].some((c) => KANJI_RE.test(c))
 const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8'))
-const source = read<SourcePattern[]>('scripts/grammar/grammar-n5n4.json')
+const SOURCES = ['grammar-n5n4.json', 'grammar-n3.json']
+const source = SOURCES.flatMap((f) => read<SourcePattern[]>(`scripts/grammar/${f}`))
 const kanji = read<Kanji[]>('src/content/data/kanji.json')
 const words = read<Word[]>('src/content/data/words.json')
 
 const byChar = new Map(kanji.map((k) => [k.char, k]))
 const readingsOf = (c: string) => (byChar.has(c) ? candidateReadings(byChar.get(c)!) : [])
-// Words a learner up to N4 knows decide how the analyser splits and reads them.
-const lexicon = new Map<string, string>()
-for (const w of words) if ((w.level === 'N5' || w.level === 'N4') && !lexicon.has(w.word)) lexicon.set(w.word, toHiragana(w.reading))
+// Words a learner knows by the pattern's level decide how the analyser splits and reads them.
+const LEVELS = ['N5', 'N4', 'N3', 'N2', 'N1']
+const lexicons = new Map(
+  LEVELS.map((level) => {
+    const known = LEVELS.slice(0, LEVELS.indexOf(level) + 1)
+    // N5 and N4 patterns share one lexicon, as they always have.
+    if (level === 'N5') known.push('N4')
+    const lexicon = new Map<string, string>()
+    for (const w of words) if (known.includes(w.level) && !lexicon.has(w.word)) lexicon.set(w.word, toHiragana(w.reading))
+    return [level, lexicon]
+  }),
+)
 const fixes = new Map(Object.entries(read<Record<string, string>>('scripts/furigana-fixes.json')).map(([k, v]) => [k, parseFurigana(v)]))
 const tokenizer = await new Promise<kuromoji.Tokenizer<kuromoji.IpadicFeatures>>((done, fail) =>
   kuromoji.builder({ dicPath: join(root, 'node_modules', 'kuromoji', 'dict') }).build((err, t) => (err ? fail(err) : done(t))),
 )
-const furiganaOf = (ja: string): Furigana =>
+const furiganaOf = (ja: string, level: string): Furigana =>
   applyFixes(
     sentenceFurigana(
       tokenizer.tokenize(ja).map((t) => ({ surface: t.surface_form, reading: t.reading && t.reading !== '*' ? t.reading : '' })),
-      lexicon,
+      lexicons.get(level)!,
       readingsOf,
     ),
     fixes,
@@ -92,6 +103,23 @@ function override(ja: string, f: Furigana, problems: string[]): Furigana {
   return out
 }
 
+// Readings over the kanji in the attach lines and notes, written and checked by hand: { "<text>": "<text with 漢[かん]字[じ] readings>" }.
+const textFurigana = read<Record<string, string>>('scripts/grammar/text-furigana.json')
+const usedTextFurigana = new Set<string>()
+function textReadings(text: string | null, problems: string[], where: string): Furigana | undefined {
+  if (!text || !hasKanji(text)) return undefined
+  const written = textFurigana[text]
+  if (!written) {
+    problems.push(`${where}: add readings for "${text}" to scripts/grammar/text-furigana.json`)
+    return undefined
+  }
+  usedTextFurigana.add(text)
+  const f = parseFurigana(written)
+  if (f.map(([t]) => t).join('') !== text) problems.push(`${where}: readings don't spell "${text}"`)
+  missingFurigana(f).forEach((k) => problems.push(`${where}: no reading for ${k}`))
+  return f
+}
+
 const problems: string[] = []
 const unread = new Set<string>()
 const ids = new Set<string>()
@@ -105,7 +133,7 @@ const out = source.map((p) => {
   const examples = p.examples.map((e, i) => {
     const at = e.ja.indexOf(e.form)
     if (at < 0 || e.ja.indexOf(e.form, at + 1) >= 0) problems.push(`${p.id} example ${i + 1}: form must occur once`)
-    const furigana = override(e.ja, furiganaOf(e.ja), problems)
+    const furigana = override(e.ja, furiganaOf(e.ja, p.level), problems)
     if (furigana.map(([t]) => t).join('') !== e.ja) problems.push(`${p.id} example ${i + 1}: furigana text differs`)
     // The form must start and end on a piece boundary or inside plain kana, so it can be marked or blanked.
     let pos = 0
@@ -118,9 +146,23 @@ const out = source.map((p) => {
     missingFurigana(furigana).forEach((k) => unread.add(k))
     return { ja: e.ja, en: e.en, furigana, at, form: e.form, sourceId: e.sourceId, enSourceId: e.enSourceId }
   })
-  return { id: p.id, level: p.level, pattern: p.pattern, meaning: p.meaning, attach: p.attach, note: p.note, examples, blank }
+  const attachFurigana = textReadings(p.attach, problems, `${p.id} attach`)
+  const noteFurigana = textReadings(p.note, problems, `${p.id} note`)
+  return {
+    id: p.id,
+    level: p.level,
+    pattern: p.pattern,
+    meaning: p.meaning,
+    attach: p.attach,
+    note: p.note,
+    ...(attachFurigana && { attachFurigana }),
+    ...(noteFurigana && { noteFurigana }),
+    examples,
+    blank,
+  }
 })
 
+for (const t of Object.keys(textFurigana)) if (!usedTextFurigana.has(t)) problems.push(`readings for a text not in the course: ${t}`)
 for (const ja of Object.keys(overrides))
   if (ja !== '*' && !usedOverrides.has(ja)) problems.push(`furigana fix for a sentence not in the course: ${ja}`)
 if (problems.length) {

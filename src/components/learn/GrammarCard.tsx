@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import type { GrammarPattern } from '@/content/grammar'
+import { patternFurigana, type GrammarPattern } from '@/content/grammar'
 import { splitFurigana } from '@/learn/grammar'
 import { Pieces } from './Ruby'
 
@@ -12,16 +12,16 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
     <Card role="article" aria-labelledby={id} className="gap-3 rounded-3xl px-5 py-5">
       <div className="grid gap-1">
         <p className="text-xs font-bold text-primary">{p.level} grammar</p>
-        <h2 id={id} lang="ja" className="font-jp text-3xl">
-          {p.pattern}
+        <h2 id={id} lang="ja" className="font-jp text-3xl leading-normal">
+          <Pieces text={patternFurigana(p.id, p.pattern)} />
         </h2>
         <p className="text-2xl font-bold">{p.meaning}</p>
       </div>
       <div className="grid gap-1 text-base">
         <p lang="ja" className="font-jp">
-          {p.attach}
+          {p.attachFurigana ? <Pieces text={p.attachFurigana} /> : p.attach}
         </p>
-        <p className="text-base text-muted-foreground">{p.note}</p>
+        <p className="text-base text-muted-foreground">{p.noteFurigana ? <Pieces text={p.noteFurigana} /> : p.note}</p>
       </div>
       <Separator />
       <ul className="grid gap-3">

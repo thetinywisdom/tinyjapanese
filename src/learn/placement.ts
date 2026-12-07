@@ -1,4 +1,4 @@
-import { GRAMMAR_INDEX, type GrammarPattern } from '@/content/grammar'
+import { GRAMMAR_INDEX, GRAMMAR_LEVELS, type GrammarPattern } from '@/content/grammar'
 import kana from '@/content/kana-course'
 import type { Course, Furigana, JlptLevel } from '@/content/types'
 import { VERBS, type Verb } from '@/content/verbs'
@@ -82,7 +82,7 @@ export function verbStage(level: 'N5' | 'N4', rng: Rng): PlacementQuestion[] {
   )
 }
 
-export const GRAMMAR_STAGES = ['N5', 'N4'] as const
+export const GRAMMAR_STAGES = GRAMMAR_LEVELS
 
 /** Eight patterns of the level, each a sentence with its form left out. */
 export function grammarStage(level: JlptLevel, all: GrammarPattern[], rng: Rng): PlacementQuestion[] {

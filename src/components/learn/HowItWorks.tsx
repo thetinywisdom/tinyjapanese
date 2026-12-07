@@ -7,7 +7,7 @@ import kanaCourse from '@/content/kana-course'
 import type { CourseKanji } from '@/content/types'
 import { wordId, type KanaPickQuestion, type KanaSoundQuestion, type Question } from '@/learn/questions'
 import { explain, type VerbFormQuestion } from '@/learn/verbs'
-import { grammarNow, type GrammarPattern } from '@/content/grammar'
+import { grammarNow, patternFurigana, type GrammarPattern } from '@/content/grammar'
 import { grammarId, splitFurigana } from '@/learn/grammar'
 import { Highlighted } from './Highlighted'
 import { readingSummary } from '@/learn/describe'
@@ -95,12 +95,12 @@ function GrammarHow({ pattern: p, picked, blank }: { pattern: GrammarPattern; pi
       <div className="grid gap-1 text-base">
         <p>
           <span lang="ja" className="font-jp font-bold">
-            {p.pattern}
+            <Pieces text={patternFurigana(p.id, p.pattern)} />
           </span>{' '}
           · {p.meaning}
         </p>
         <p lang="ja" className="font-jp text-base text-muted-foreground">
-          {p.attach}
+          {p.attachFurigana ? <Pieces text={p.attachFurigana} /> : p.attach}
         </p>
       </div>
     </>

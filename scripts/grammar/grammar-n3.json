@@ -1,0 +1,5897 @@
+[
+ {
+  "id": "n3-okage-de",
+  "level": "N3",
+  "pattern": "〜おかげで",
+  "meaning": "thanks to, because of (good result)",
+  "attach": "noun + の / plain form (な-adjective + な) + おかげで",
+  "note": "For a bad result use 〜せいで; おかげで with a bad result sounds sarcastic.",
+  "examples": [
+   {
+    "ja": "あなたのおかげでうまく行きました。",
+    "en": "I owe my success to you.",
+    "source": "tatoeba",
+    "sourceId": "233628",
+    "enSourceId": "70999",
+    "form": "おかげで"
+   },
+   {
+    "ja": "このお金のおかげで車が買えます。",
+    "en": "This money will allow me to buy a car.",
+    "source": "tatoeba",
+    "sourceId": "223952",
+    "enSourceId": "61287",
+    "form": "おかげで"
+   },
+   {
+    "ja": "医者のおかげで彼女は病気が治った。",
+    "en": "With the help of doctors, she got over her illness.",
+    "source": "tatoeba",
+    "sourceId": "190875",
+    "enSourceId": "28037",
+    "form": "おかげで"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "おかげで",
+   "choices": [
+    "おかげで",
+    "せいで",
+    "くせに",
+    "たびに"
+   ]
+  },
+  "order": 1
+ },
+ {
+  "id": "n3-kawari-ni",
+  "level": "N3",
+  "pattern": "〜代わりに",
+  "meaning": "instead of, in place of, in exchange for",
+  "attach": "noun + の / verb plain form + 代わりに",
+  "note": "At the start of a sentence, その代わりに means \"instead\" or \"in return\".",
+  "examples": [
+   {
+    "ja": "私の代わりに彼が出席します。",
+    "en": "He will go to the meeting instead of me.",
+    "source": "tatoeba",
+    "sourceId": "163104",
+    "enSourceId": "251408",
+    "form": "代わりに"
+   },
+   {
+    "ja": "私は勉強するかわりにテレビを見た。",
+    "en": "I watched television instead of studying.",
+    "source": "tatoeba",
+    "sourceId": "152898",
+    "enSourceId": "261648",
+    "form": "かわりに"
+   },
+   {
+    "ja": "今朝はコーヒーの代わりに紅茶を飲んだ。",
+    "en": "I had tea instead of coffee this morning.",
+    "source": "tatoeba",
+    "sourceId": "172295",
+    "enSourceId": "242181",
+    "form": "代わりに"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "代わりに",
+   "choices": [
+    "代わりに",
+    "ために",
+    "おかげで",
+    "たびに"
+   ]
+  },
+  "order": 2
+ },
+ {
+  "id": "n3-uchi-ni",
+  "level": "N3",
+  "pattern": "〜うちに",
+  "meaning": "while (still), before (something changes)",
+  "attach": "verb ている / ない form, い-adjective, な-adjective + な, noun + の + うちに",
+  "note": "With ないうちに it means \"before\": 暗くならないうちに (before it gets dark).",
+  "examples": [
+   {
+    "ja": "彼は明るいうちに帰宅した。",
+    "en": "He went home while it was still light.",
+    "source": "tatoeba",
+    "sourceId": "99628",
+    "enSourceId": "304069",
+    "form": "うちに"
+   },
+   {
+    "ja": "若いうちにたくさんの本を読むべきだ。",
+    "en": "While you're young, you should read a lot.",
+    "source": "tatoeba",
+    "sourceId": "148870",
+    "enSourceId": "265688",
+    "form": "うちに"
+   },
+   {
+    "ja": "私は本を読んでいるうちに眠ってしまった。",
+    "en": "While I was reading, I fell asleep.",
+    "source": "tatoeba",
+    "sourceId": "152796",
+    "enSourceId": "261752",
+    "form": "うちに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "うちに",
+   "choices": [
+    "うちに",
+    "ながら",
+    "までに",
+    "ばかり"
+   ]
+  },
+  "order": 3
+ },
+ {
+  "id": "n3-kurai",
+  "level": "N3",
+  "pattern": "〜くらい・〜ぐらい",
+  "meaning": "to the extent that, enough to, so ... that",
+  "attach": "verb plain form / い-adjective / noun + くらい・ぐらい",
+  "note": "Not the ぐらい of amounts (\"about\"): here it shows how far something goes.",
+  "examples": [
+   {
+    "ja": "この川は泳げるくらい深い。",
+    "en": "This river is deep enough to swim in.",
+    "source": "tatoeba",
+    "sourceId": "220806",
+    "enSourceId": "58128",
+    "form": "くらい"
+   },
+   {
+    "ja": "彼は外車を買えるぐらい金持ちだ。",
+    "en": "He is rich enough to buy a foreign-made car.",
+    "source": "tatoeba",
+    "sourceId": "108941",
+    "enSourceId": "294750",
+    "form": "ぐらい"
+   },
+   {
+    "ja": "せめて日常会話ができるくらいになりたい。",
+    "en": "At the very least, I'd like to be able to have everyday conversations.",
+    "source": "tatoeba",
+    "sourceId": "213995",
+    "enSourceId": "51283",
+    "form": "くらい"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "くらい",
+   "choices": [
+    "くらい",
+    "ために",
+    "ながら",
+    "うちに"
+   ]
+  },
+  "order": 4
+ },
+ {
+  "id": "n3-au",
+  "level": "N3",
+  "pattern": "〜合う",
+  "meaning": "(do) to each other, (do) together",
+  "attach": "verb ます stem + 合う",
+  "note": "Often with お互いに; 話し合う means \"talk it over\".",
+  "examples": [
+   {
+    "ja": "彼らは愛し合っている。",
+    "en": "They love each other.",
+    "source": "tatoeba",
+    "sourceId": "95984",
+    "enSourceId": "307721",
+    "form": "合っている"
+   },
+   {
+    "ja": "私たちは互いに助け合った。",
+    "en": "We helped one another.",
+    "source": "tatoeba",
+    "sourceId": "165844",
+    "enSourceId": "248661",
+    "form": "合った"
+   },
+   {
+    "ja": "何したらいいか話し合った。",
+    "en": "We discussed what to do.",
+    "source": "tatoeba",
+    "sourceId": "187865",
+    "enSourceId": "25004",
+    "form": "合った"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "合った",
+   "choices": [
+    "合った",
+    "ながら",
+    "やすい",
+    "たがる"
+   ]
+  },
+  "order": 5
+ },
+ {
+  "id": "n3-gachi",
+  "level": "N3",
+  "pattern": "〜がち",
+  "meaning": "tend to, be prone to",
+  "attach": "verb ます stem / noun + がち",
+  "note": "Mostly for unwelcome habits; with nouns too: 病気がち (often sick).",
+  "examples": [
+   {
+    "ja": "彼は遅刻しがちだ。",
+    "en": "He is apt to be late.",
+    "source": "tatoeba",
+    "sourceId": "102184",
+    "enSourceId": "301509",
+    "form": "がち"
+   },
+   {
+    "ja": "うちの息子は病気がちだ。",
+    "en": "My son is subject to ill health.",
+    "source": "tatoeba",
+    "sourceId": "163123",
+    "enSourceId": "251389",
+    "form": "がち"
+   },
+   {
+    "ja": "私達はこのことを忘れがちである。",
+    "en": "We are apt to forget this fact.",
+    "source": "tatoeba",
+    "sourceId": "151828",
+    "enSourceId": "262727",
+    "form": "がち"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "がち",
+   "choices": [
+    "がち",
+    "ながら",
+    "たい",
+    "ます"
+   ]
+  },
+  "order": 6
+ },
+ {
+  "id": "n3-ittai",
+  "level": "N3",
+  "pattern": "一体",
+  "meaning": "what on earth, ... in the world",
+  "attach": "一体 + question (何, どこ, どうして ...)",
+  "note": "Adds surprise or frustration to a question.",
+  "examples": [
+   {
+    "ja": "一体どうしたんだ。",
+    "en": "What on earth is the matter?",
+    "source": "tatoeba",
+    "sourceId": "190365",
+    "enSourceId": "27508",
+    "form": "一体"
+   },
+   {
+    "ja": "一体どこで彼に会ったんだ。",
+    "en": "Where on earth did you meet him?",
+    "source": "tatoeba",
+    "sourceId": "190362",
+    "enSourceId": "27520",
+    "form": "一体"
+   },
+   {
+    "ja": "一体どうしてその事を知っていたの？",
+    "en": "How on earth did you know that?",
+    "source": "tatoeba",
+    "sourceId": "190364",
+    "enSourceId": "27522",
+    "form": "一体"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "一体",
+   "choices": [
+    "一体",
+    "ぜひ",
+    "決して",
+    "少しも"
+   ]
+  },
+  "order": 7
+ },
+ {
+  "id": "n3-ikura-temo",
+  "level": "N3",
+  "pattern": "いくら〜ても",
+  "meaning": "no matter how (much)",
+  "attach": "いくら + verb て form + も; い-adjective + くても; noun / な-adjective + でも",
+  "note": "Same meaning as どんなに〜ても; いくら on its own asks \"how much\".",
+  "examples": [
+   {
+    "ja": "いくら呼んでも返事がない。",
+    "en": "I've called and called, but there's no answer.",
+    "source": "tatoeba",
+    "sourceId": "229161",
+    "enSourceId": "66519",
+    "form": "でも"
+   },
+   {
+    "ja": "いくら電話をかけても通じません。",
+    "en": "However often I phone I can't get through.",
+    "source": "tatoeba",
+    "sourceId": "75563",
+    "enSourceId": "328155",
+    "form": "ても"
+   },
+   {
+    "ja": "私がいくら言っても、聞こうとしないのよ。",
+    "en": "You never listen, no matter how many times I tell you.",
+    "source": "tatoeba",
+    "sourceId": "168061",
+    "enSourceId": "246434",
+    "form": "ても"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "ても",
+   "choices": [
+    "ても",
+    "ながら",
+    "たり",
+    "ます"
+   ]
+  },
+  "order": 8
+ },
+ {
+  "id": "n3-amari-ni-mo",
+  "level": "N3",
+  "pattern": "あまりに(も)",
+  "meaning": "too, excessively",
+  "attach": "あまりに(も) + adjective / verb (positive form)",
+  "note": "Unlike あまり〜ない, it goes with positive forms; often paired with 〜すぎる.",
+  "examples": [
+   {
+    "ja": "あまりに早く着いた。",
+    "en": "I arrived there too early.",
+    "source": "tatoeba",
+    "sourceId": "230351",
+    "enSourceId": "50946",
+    "form": "あまりに"
+   },
+   {
+    "ja": "あまりに寒くてまだ海には行けない。",
+    "en": "It's too cold to go to the sea yet.",
+    "source": "tatoeba",
+    "sourceId": "230355",
+    "enSourceId": "67721",
+    "form": "あまりに"
+   },
+   {
+    "ja": "私はあまりにも眠いので宿題ができない。",
+    "en": "I'm too sleepy to do my homework.",
+    "source": "tatoeba",
+    "sourceId": "161536",
+    "enSourceId": "252980",
+    "form": "あまりにも"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "あまりに",
+   "choices": [
+    "あまりに",
+    "ちっとも",
+    "少しも",
+    "ぜひ"
+   ]
+  },
+  "order": 9
+ },
+ {
+  "id": "n3-kesshite-nai",
+  "level": "N3",
+  "pattern": "決して〜ない",
+  "meaning": "never, by no means",
+  "attach": "決して + negative verb or adjective",
+  "note": "Strong and a little formal; it always goes with a negative (or a 〜な command).",
+  "examples": [
+   {
+    "ja": "私は決して肉を食べません。",
+    "en": "I never eat meat.",
+    "source": "tatoeba",
+    "sourceId": "157342",
+    "enSourceId": "257191",
+    "form": "決して"
+   },
+   {
+    "ja": "決してあなたを忘れません。",
+    "en": "I'll never forget you.",
+    "source": "tatoeba",
+    "sourceId": "175944",
+    "enSourceId": "70926",
+    "form": "決して"
+   },
+   {
+    "ja": "彼は決して親切ではない。",
+    "en": "He is by no means kind.",
+    "source": "tatoeba",
+    "sourceId": "107857",
+    "enSourceId": "295828",
+    "form": "決して"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "決して",
+   "choices": [
+    "決して",
+    "たぶん",
+    "ぜひ",
+    "もっと"
+   ]
+  },
+  "order": 10
+ },
+ {
+  "id": "n3-koto-wa-nai",
+  "level": "N3",
+  "pattern": "〜ことはない",
+  "meaning": "there is no need to",
+  "attach": "verb dictionary form + ことはない",
+  "note": "Often used to reassure someone. Do not mix it up with 〜たことはない, \"have never done\".",
+  "examples": [
+   {
+    "ja": "失敗を怖がることはありません。",
+    "en": "Don't be scared of making mistakes.",
+    "source": "tatoeba",
+    "sourceId": "149588",
+    "enSourceId": "264972",
+    "form": "ことはありません"
+   },
+   {
+    "ja": "何も心配することはない。",
+    "en": "There is nothing to worry about.",
+    "source": "tatoeba",
+    "sourceId": "187667",
+    "enSourceId": "24807",
+    "form": "ことはない"
+   },
+   {
+    "ja": "他人の前で内気になることはない。",
+    "en": "Don't be shy in the company of others.",
+    "source": "tatoeba",
+    "sourceId": "138495",
+    "enSourceId": "274740",
+    "form": "ことはない"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ことはありません",
+   "choices": [
+    "ことはありません",
+    "ことにします",
+    "ことができます",
+    "ところです"
+   ]
+  },
+  "order": 11
+ },
+ {
+  "id": "n3-sate",
+  "level": "N3",
+  "pattern": "さて",
+  "meaning": "well, now then",
+  "attach": "さて + sentence (at the start)",
+  "note": "Moves the talk on to the next thing or a new topic.",
+  "examples": [
+   {
+    "ja": "さて、お昼にしましょう。",
+    "en": "Well, let's have lunch.",
+    "source": "tatoeba",
+    "sourceId": "216769",
+    "enSourceId": "54075",
+    "form": "さて"
+   },
+   {
+    "ja": "さて本題に入ろうか。",
+    "en": "Well, let's get down to business.",
+    "source": "tatoeba",
+    "sourceId": "216756",
+    "enSourceId": "54061",
+    "form": "さて"
+   },
+   {
+    "ja": "さて、あなたの意見はどうですか。",
+    "en": "Now, what is your opinion?",
+    "source": "tatoeba",
+    "sourceId": "216780",
+    "enSourceId": "54086",
+    "form": "さて"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "さて",
+   "choices": [
+    "さて",
+    "なぜなら",
+    "けれども",
+    "たとえば"
+   ]
+  },
+  "order": 12
+ },
+ {
+  "id": "n3-shika-nai",
+  "level": "N3",
+  "pattern": "〜しかない",
+  "meaning": "have no choice but to",
+  "attach": "verb dictionary form + しかない",
+  "note": "After a verb it means this is the only option left; noun + しか〜ない just means \"only\".",
+  "examples": [
+   {
+    "ja": "待つしかない。",
+    "en": "I can only wait.",
+    "source": "tatoeba",
+    "sourceId": "4849",
+    "enSourceId": "1432",
+    "form": "しかない"
+   },
+   {
+    "ja": "その件は成り行きに任せるしかないな。",
+    "en": "You can only let the matter take its own course.",
+    "source": "tatoeba",
+    "sourceId": "211061",
+    "enSourceId": "48335",
+    "form": "しかない"
+   },
+   {
+    "ja": "どちらか一方が出て行くしかないな。",
+    "en": "One of us will have to go.",
+    "source": "tatoeba",
+    "sourceId": "200801",
+    "enSourceId": "38003",
+    "form": "しかない"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "しかない",
+   "choices": [
+    "しかない",
+    "はずがない",
+    "ことはない",
+    "つもりだ"
+   ]
+  },
+  "order": 13
+ },
+ {
+  "id": "n3-sude-ni",
+  "level": "N3",
+  "pattern": "すでに",
+  "meaning": "already",
+  "attach": "すでに + verb (usually past or ている)",
+  "note": "A more formal もう, common in writing and the news.",
+  "examples": [
+   {
+    "ja": "電車はすでに出発した。",
+    "en": "The train has already left.",
+    "source": "tatoeba",
+    "sourceId": "124788",
+    "enSourceId": "43442",
+    "form": "すでに"
+   },
+   {
+    "ja": "すでにお話ししました。",
+    "en": "I already told you.",
+    "source": "tatoeba",
+    "sourceId": "214606",
+    "enSourceId": "51899",
+    "form": "すでに"
+   },
+   {
+    "ja": "サムはすでに宿題を済ませている。",
+    "en": "Sam has already done his homework.",
+    "source": "tatoeba",
+    "sourceId": "216725",
+    "enSourceId": "54031",
+    "form": "すでに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "すでに",
+   "choices": [
+    "すでに",
+    "まだ",
+    "決して",
+    "これから"
+   ]
+  },
+  "order": 14
+ },
+ {
+  "id": "n3-sei-de",
+  "level": "N3",
+  "pattern": "〜せいで・〜せいだ",
+  "meaning": "because of, due to (a bad result)",
+  "attach": "noun + の / plain form + せいで・せいだ",
+  "note": "Used to blame something for a bad result; for a good one, use おかげで.",
+  "examples": [
+   {
+    "ja": "彼は雪のせいで遅刻した。",
+    "en": "He was late because of the snow.",
+    "source": "tatoeba",
+    "sourceId": "2287344",
+    "enSourceId": "300606",
+    "form": "せいで"
+   },
+   {
+    "ja": "雑音のせいで仕事に集中できません。",
+    "en": "I can't concentrate on my work because of the noise.",
+    "source": "tatoeba",
+    "sourceId": "169539",
+    "enSourceId": "244948",
+    "form": "せいで"
+   },
+   {
+    "ja": "ごめんなさい。私のせいです。",
+    "en": "Sorry. It's all my fault.",
+    "source": "tatoeba",
+    "sourceId": "219058",
+    "enSourceId": "56374",
+    "form": "せいです"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "せいで",
+   "choices": [
+    "せいで",
+    "ように",
+    "かわりに",
+    "とおりに"
+   ]
+  },
+  "order": 15
+ },
+ {
+  "id": "n3-tatoeba",
+  "level": "N3",
+  "pattern": "例えば",
+  "meaning": "for example, for instance, say",
+  "attach": "at the start of a sentence, or just before the example",
+  "note": "Written in kana (たとえば) just as often.",
+  "examples": [
+   {
+    "ja": "例えば、猫や犬のような動物が好きです。",
+    "en": "I like animals, for example, cats and dogs.",
+    "source": "tatoeba",
+    "sourceId": "162131",
+    "enSourceId": "252384",
+    "form": "例えば"
+   },
+   {
+    "ja": "私は例えばイタリアやスペインなど外国へ行きたい。",
+    "en": "I want to go abroad, for instance, to Italy and Spain.",
+    "source": "tatoeba",
+    "sourceId": "152301",
+    "enSourceId": "262249",
+    "form": "例えば"
+   },
+   {
+    "ja": "例えば君が１万ドル持っていればどうするだろうか。",
+    "en": "What would you do if you had, say, ten thousand dollars?",
+    "source": "tatoeba",
+    "sourceId": "77697",
+    "enSourceId": "71527",
+    "form": "例えば"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "例えば",
+   "choices": [
+    "例えば",
+    "それとも",
+    "ところが",
+    "決して"
+   ]
+  },
+  "order": 16
+ },
+ {
+  "id": "n3-tabi-ni",
+  "level": "N3",
+  "pattern": "〜たびに",
+  "meaning": "every time, whenever",
+  "attach": "verb dictionary form / noun + の + たびに",
+  "note": "Stresses that it happens without fail each time, often a memory or a habit.",
+  "examples": [
+   {
+    "ja": "この写真を見るたびに、父を思い出す。",
+    "en": "Every time I see this photo, I think of my father.",
+    "source": "tatoeba",
+    "sourceId": "221453",
+    "enSourceId": "58777",
+    "form": "たびに"
+   },
+   {
+    "ja": "彼女は来るたびにお土産を持って来てくれる。",
+    "en": "Whenever she comes, she brings us presents.",
+    "source": "tatoeba",
+    "sourceId": "86354",
+    "enSourceId": "317357",
+    "form": "たびに"
+   },
+   {
+    "ja": "僕たちは週末のたびにデートをします。",
+    "en": "We go out together every weekend.",
+    "source": "tatoeba",
+    "sourceId": "82332",
+    "enSourceId": "321383",
+    "form": "たびに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "たびに",
+   "choices": [
+    "たびに",
+    "ために",
+    "ばかり",
+    "ように"
+   ]
+  },
+  "order": 17
+ },
+ {
+  "id": "n3-dake-de-naku",
+  "level": "N3",
+  "pattern": "〜だけでなく",
+  "meaning": "not only ... but also",
+  "attach": "noun / plain form (な-adjective + な) + だけでなく ... も",
+  "note": "In casual speech だけじゃなくて is common.",
+  "examples": [
+   {
+    "ja": "魚だけでなく、肉も食べなさい。",
+    "en": "Eat not only fish, but also meat.",
+    "source": "tatoeba",
+    "sourceId": "182118",
+    "enSourceId": "19364",
+    "form": "だけでなく"
+   },
+   {
+    "ja": "彼女は美しいだけでなく頭もよい。",
+    "en": "She is not only beautiful but also intelligent.",
+    "source": "tatoeba",
+    "sourceId": "87099",
+    "enSourceId": "310738",
+    "form": "だけでなく"
+   },
+   {
+    "ja": "彼は学校で教えるだけでなく小説も書いた。",
+    "en": "Not only did he teach school, but he wrote novels.",
+    "source": "tatoeba",
+    "sourceId": "108891",
+    "enSourceId": "294799",
+    "form": "だけでなく"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "だけでなく",
+   "choices": [
+    "だけでなく",
+    "しか",
+    "ずつ",
+    "ばかり"
+   ]
+  },
+  "order": 18
+ },
+ {
+  "id": "n3-chuu-juu",
+  "level": "N3",
+  "pattern": "〜中・〜中",
+  "meaning": "during, in the middle of; throughout, all over",
+  "attach": "noun + 中 (going on now) / noun + 中 (all through)",
+  "note": "Read ちゅう for something going on now (会議中) and じゅう for a whole time or place (一日中, 世界中).",
+  "examples": [
+   {
+    "ja": "彼は今会議中です。",
+    "en": "He is in conference now.",
+    "source": "tatoeba",
+    "sourceId": "107151",
+    "enSourceId": "296535",
+    "form": "中"
+   },
+   {
+    "ja": "私は一日中忙しかった。",
+    "en": "I was busy all day.",
+    "source": "tatoeba",
+    "sourceId": "158430",
+    "enSourceId": "256100",
+    "form": "中"
+   },
+   {
+    "ja": "彼女は世界中を旅行した。",
+    "en": "She traveled all over the world.",
+    "source": "tatoeba",
+    "sourceId": "88410",
+    "enSourceId": "315297",
+    "form": "中"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "中",
+   "choices": [
+    "中",
+    "ずつ",
+    "たち",
+    "さ"
+   ]
+  },
+  "order": 19
+ },
+ {
+  "id": "n3-tsui-ni",
+  "level": "N3",
+  "pattern": "ついに",
+  "meaning": "finally, at last",
+  "attach": "ついに + verb (usually past)",
+  "note": "Unlike やっと, it can also mark a final result nobody wanted.",
+  "examples": [
+   {
+    "ja": "ついに夏がやってきた。",
+    "en": "Summer has arrived at last.",
+    "source": "tatoeba",
+    "sourceId": "202665",
+    "enSourceId": "39899",
+    "form": "ついに"
+   },
+   {
+    "ja": "私たちの夢がついに実現した。",
+    "en": "Our dream has come true, at last!",
+    "source": "tatoeba",
+    "sourceId": "166819",
+    "enSourceId": "247683",
+    "form": "ついに"
+   },
+   {
+    "ja": "彼らはついに山頂に着いた。",
+    "en": "They finally reached the top of the mountain.",
+    "source": "tatoeba",
+    "sourceId": "97795",
+    "enSourceId": "305909",
+    "form": "ついに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ついに",
+   "choices": [
+    "ついに",
+    "まだ",
+    "ぜひ",
+    "決して"
+   ]
+  },
+  "order": 20
+ },
+ {
+  "id": "n3-tsumari",
+  "level": "N3",
+  "pattern": "つまり",
+  "meaning": "in other words, that is, in short",
+  "attach": "between two phrases or at the start of a sentence",
+  "note": null,
+  "examples": [
+   {
+    "ja": "父は天文学、つまり星に関する学問を研究している。",
+    "en": "My father studies astronomy, or the science of stars.",
+    "source": "tatoeba",
+    "sourceId": "84411",
+    "enSourceId": "319304",
+    "form": "つまり"
+   },
+   {
+    "ja": "つまり彼は大変な才能の持ち主なのだ。",
+    "en": "In short, he is a man of great ability.",
+    "source": "tatoeba",
+    "sourceId": "202529",
+    "enSourceId": "39763",
+    "form": "つまり"
+   },
+   {
+    "ja": "違いはこうだ。つまり、彼のほうが君よりよく働くのだ。",
+    "en": "The difference is this: he works harder than you.",
+    "source": "tatoeba",
+    "sourceId": "190973",
+    "enSourceId": "28133",
+    "form": "つまり"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "つまり",
+   "choices": [
+    "つまり",
+    "それとも",
+    "なぜなら",
+    "たとえば"
+   ]
+  },
+  "order": 21
+ },
+ {
+  "id": "n3-tokorode",
+  "level": "N3",
+  "pattern": "ところで",
+  "meaning": "by the way",
+  "attach": "at the start of a sentence, to change the subject",
+  "note": null,
+  "examples": [
+   {
+    "ja": "ところで、何歳ですか。",
+    "en": "By the way, how old are you?",
+    "source": "tatoeba",
+    "sourceId": "200860",
+    "enSourceId": "38064",
+    "form": "ところで"
+   },
+   {
+    "ja": "ところで、最近彼に会いましたか。",
+    "en": "By the way, have you seen him lately?",
+    "source": "tatoeba",
+    "sourceId": "200851",
+    "enSourceId": "38054",
+    "form": "ところで"
+   },
+   {
+    "ja": "ところで、あなたは宿題をしましたか。",
+    "en": "By the way, have you done your homework?",
+    "source": "tatoeba",
+    "sourceId": "200868",
+    "enSourceId": "38072",
+    "form": "ところで"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "ところで",
+   "choices": [
+    "ところで",
+    "ところが",
+    "なぜなら",
+    "というのは"
+   ]
+  },
+  "order": 22
+ },
+ {
+  "id": "n3-toori-ni",
+  "level": "N3",
+  "pattern": "〜とおりに・〜どおりに",
+  "meaning": "just as, in the way that",
+  "attach": "verb plain form / noun + の + とおりに; noun + どおりに",
+  "note": "After a noun without の it becomes どおり: 時間どおりに, 計画どおりに.",
+  "examples": [
+   {
+    "ja": "彼の言うとおりにしなさい。",
+    "en": "Do as he tells you.",
+    "source": "tatoeba",
+    "sourceId": "117602",
+    "enSourceId": "286061",
+    "form": "とおりに"
+   },
+   {
+    "ja": "ご要望の通りにいたします。",
+    "en": "We shall be pleased to comply with your request.",
+    "source": "tatoeba",
+    "sourceId": "216988",
+    "enSourceId": "54295",
+    "form": "通りに"
+   },
+   {
+    "ja": "電車は時間どおりに着いた。",
+    "en": "The train arrived on time.",
+    "source": "tatoeba",
+    "sourceId": "124782",
+    "enSourceId": "43422",
+    "form": "どおりに"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "どおりに",
+   "choices": [
+    "どおりに",
+    "について",
+    "として",
+    "ばかり"
+   ]
+  },
+  "order": 23
+ },
+ {
+  "id": "n3-to-shite",
+  "level": "N3",
+  "pattern": "〜として",
+  "meaning": "as, in the role of",
+  "attach": "noun + として",
+  "note": "Before a noun it becomes としての: 医師としての資格.",
+  "examples": [
+   {
+    "ja": "彼は医者として有名だ。",
+    "en": "He is famous as a doctor.",
+    "source": "tatoeba",
+    "sourceId": "110065",
+    "enSourceId": "293623",
+    "form": "として"
+   },
+   {
+    "ja": "彼は教師として生計を立てた。",
+    "en": "He earned his living as a teacher.",
+    "source": "tatoeba",
+    "sourceId": "108331",
+    "enSourceId": "295355",
+    "form": "として"
+   },
+   {
+    "ja": "彼は職業として画家を選んだ。",
+    "en": "He chose painting as a career.",
+    "source": "tatoeba",
+    "sourceId": "103942",
+    "enSourceId": "299751",
+    "form": "として"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "として",
+   "choices": [
+    "として",
+    "について",
+    "までに",
+    "ずつ"
+   ]
+  },
+  "order": 24
+ },
+ {
+  "id": "n3-doushitemo",
+  "level": "N3",
+  "pattern": "どうしても",
+  "meaning": "no matter what, at all costs, just (can't)",
+  "attach": "どうしても + verb たい form / negative",
+  "note": "With たい it means you really want it; with a negative, that it just won't happen however hard you try.",
+  "examples": [
+   {
+    "ja": "どうしてもイタリアへ行きたい。",
+    "en": "I do want to go to Italy.",
+    "source": "tatoeba",
+    "sourceId": "201518",
+    "enSourceId": "38728",
+    "form": "どうしても"
+   },
+   {
+    "ja": "私はどうしても歌手になりたいの。",
+    "en": "I wish to be a singer come what may.",
+    "source": "tatoeba",
+    "sourceId": "159363",
+    "enSourceId": "255160",
+    "form": "どうしても"
+   },
+   {
+    "ja": "どうしても彼女の名前が思い出せない。",
+    "en": "I can't recall her name.",
+    "source": "tatoeba",
+    "sourceId": "201495",
+    "enSourceId": "38705",
+    "form": "どうしても"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "どうしても",
+   "choices": [
+    "どうしても",
+    "ぜひ",
+    "どうぞ",
+    "もうすぐ"
+   ]
+  },
+  "order": 25
+ },
+ {
+  "id": "n3-donna-ni-temo",
+  "level": "N3",
+  "pattern": "どんなに〜ても",
+  "meaning": "no matter how",
+  "attach": "どんなに + verb て form / い-adjective くて + も; noun / な-adjective + でも",
+  "note": null,
+  "examples": [
+   {
+    "ja": "どんなに高くても、あの古い時計を買います。",
+    "en": "I'll buy that old clock, however expensive it is.",
+    "source": "tatoeba",
+    "sourceId": "199530",
+    "enSourceId": "36732",
+    "form": "どんなに"
+   },
+   {
+    "ja": "どんなにたくさん食べても、私は決して太らない。",
+    "en": "No matter how much I eat, I never get fat.",
+    "source": "tatoeba",
+    "sourceId": "199562",
+    "enSourceId": "36764",
+    "form": "どんなに"
+   },
+   {
+    "ja": "どんなに金持ちでも愛を金で買うことはできない。",
+    "en": "No matter how rich a man is, he cannot buy love.",
+    "source": "tatoeba",
+    "sourceId": "199534",
+    "enSourceId": "36736",
+    "form": "どんなに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "どんなに",
+   "choices": [
+    "どんなに",
+    "どうして",
+    "ぜひ",
+    "ちょうど"
+   ]
+  },
+  "order": 26
+ },
+ {
+  "id": "n3-nai-uchi-ni",
+  "level": "N3",
+  "pattern": "〜ないうちに",
+  "meaning": "before (something happens)",
+  "attach": "verb ない form + うちに",
+  "note": "Do it now, while the change hasn't happened yet.",
+  "examples": [
+   {
+    "ja": "暗くならないうちに家に帰りなさい。",
+    "en": "Come home before dark.",
+    "source": "tatoeba",
+    "sourceId": "191281",
+    "enSourceId": "28441",
+    "form": "ないうちに"
+   },
+   {
+    "ja": "忘れないうちにすぐにそれをしなさい。",
+    "en": "Do it right now, before you forget.",
+    "source": "tatoeba",
+    "sourceId": "82557",
+    "enSourceId": "321159",
+    "form": "ないうちに"
+   },
+   {
+    "ja": "雨が降り出さないうちに帰りましょう。",
+    "en": "Let's go back before it begins to rain.",
+    "source": "tatoeba",
+    "sourceId": "189742",
+    "enSourceId": "26897",
+    "form": "ないうちに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ないうちに",
+   "choices": [
+    "ないうちに",
+    "ないように",
+    "ないのに",
+    "なくても"
+   ]
+  },
+  "order": 27
+ },
+ {
+  "id": "n3-to-ieba",
+  "level": "N3",
+  "pattern": "〜といえば・〜というと",
+  "meaning": "speaking of, when it comes to",
+  "attach": "noun + といえば / というと",
+  "note": "Picks up a topic just mentioned, or says what a word brings to mind.",
+  "examples": [
+   {
+    "ja": "夏といえば何を連想しますか。",
+    "en": "What do you associate with summer?",
+    "source": "tatoeba",
+    "sourceId": "187255",
+    "enSourceId": "24392",
+    "form": "といえば"
+   },
+   {
+    "ja": "テレビといえば、君が今一番好きな番組は何ですか。",
+    "en": "Speaking of television, what is your favorite show nowadays?",
+    "source": "tatoeba",
+    "sourceId": "202029",
+    "enSourceId": "39241",
+    "form": "といえば"
+   },
+   {
+    "ja": "私達はアメリカ人というと自由を連想することが多い。",
+    "en": "We usually connect Americans with freedom.",
+    "source": "tatoeba",
+    "sourceId": "151852",
+    "enSourceId": "262702",
+    "form": "というと"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "といえば",
+   "choices": [
+    "といえば",
+    "ながら",
+    "までに",
+    "ほど"
+   ]
+  },
+  "order": 28
+ },
+ {
+  "id": "n3-nakanaka",
+  "level": "N3",
+  "pattern": "なかなか",
+  "meaning": "quite, rather, pretty",
+  "attach": "なかなか + adjective; なかなかの + noun",
+  "note": "With a positive it praises (better than expected); with a negative it means \"not easily.\"",
+  "examples": [
+   {
+    "ja": "このテレビ番組はなかなか面白い。",
+    "en": "This TV program is really quite interesting.",
+    "source": "tatoeba",
+    "sourceId": "223490",
+    "enSourceId": "60825",
+    "form": "なかなか"
+   },
+   {
+    "ja": "これはなかなかおいしい紅茶だ。",
+    "en": "This is a very good tea.",
+    "source": "tatoeba",
+    "sourceId": "218548",
+    "enSourceId": "55862",
+    "form": "なかなか"
+   },
+   {
+    "ja": "クララはなかなかの仕事をしている。",
+    "en": "Clara is doing quite a job.",
+    "source": "tatoeba",
+    "sourceId": "225538",
+    "enSourceId": "62874",
+    "form": "なかなか"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "なかなか",
+   "choices": [
+    "なかなか",
+    "あまり",
+    "ちっとも",
+    "決して"
+   ]
+  },
+  "order": 29
+ },
+ {
+  "id": "n3-ni-nareru",
+  "level": "N3",
+  "pattern": "〜に慣れる",
+  "meaning": "get used to",
+  "attach": "noun + に慣れる; verb dictionary form + のに慣れる",
+  "note": "慣れている means you are already used to it.",
+  "examples": [
+   {
+    "ja": "彼はこの仕事に慣れた。",
+    "en": "He got used to the work.",
+    "source": "tatoeba",
+    "sourceId": "113775",
+    "enSourceId": "289898",
+    "form": "に慣れた"
+   },
+   {
+    "ja": "すぐに気候の変化に慣れます。",
+    "en": "You will soon get used to the change of climate.",
+    "source": "tatoeba",
+    "sourceId": "214904",
+    "enSourceId": "52199",
+    "form": "に慣れます"
+   },
+   {
+    "ja": "彼は人前で話すのに慣れている。",
+    "en": "He is accustomed to speaking in public.",
+    "source": "tatoeba",
+    "sourceId": "103526",
+    "enSourceId": "300167",
+    "form": "に慣れている"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "に慣れた",
+   "choices": [
+    "に慣れた",
+    "を慣れた",
+    "になった",
+    "に似た"
+   ]
+  },
+  "order": 30
+ },
+ {
+  "id": "n3-ni-chigainai",
+  "level": "N3",
+  "pattern": "〜に違いない",
+  "meaning": "must be, no doubt",
+  "attach": "verb / い-adjective plain form, noun / な-adjective + に違いない",
+  "note": "A confident guess from what the speaker sees or feels; stronger than だろう.",
+  "examples": [
+   {
+    "ja": "母は怒っているに違いない。",
+    "en": "My mother must be angry.",
+    "source": "tatoeba",
+    "sourceId": "82884",
+    "enSourceId": "320832",
+    "form": "に違いない"
+   },
+   {
+    "ja": "彼はそれを見たに違いない。",
+    "en": "He must have seen it.",
+    "source": "tatoeba",
+    "sourceId": "112187",
+    "enSourceId": "291492",
+    "form": "に違いない"
+   },
+   {
+    "ja": "彼女はお金持ちに違いない。",
+    "en": "She must be well off.",
+    "source": "tatoeba",
+    "sourceId": "93091",
+    "enSourceId": "310618",
+    "form": "に違いない"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "に違いない",
+   "choices": [
+    "に違いない",
+    "はずがない",
+    "しかない",
+    "ほうがいい"
+   ]
+  },
+  "order": 31
+ },
+ {
+  "id": "n3-ni-totte",
+  "level": "N3",
+  "pattern": "〜にとって",
+  "meaning": "for, to (someone)",
+  "attach": "noun + にとって",
+  "note": "Says how something is from a person's point of view (important, hard, fun); not for actions done to someone.",
+  "examples": [
+   {
+    "ja": "水は人間にとって大切だ。",
+    "en": "Water is important for humans.",
+    "source": "tatoeba",
+    "sourceId": "143754",
+    "enSourceId": "270812",
+    "form": "にとって"
+   },
+   {
+    "ja": "泳ぐことは私にとって楽しい。",
+    "en": "I find swimming fun.",
+    "source": "tatoeba",
+    "sourceId": "189256",
+    "enSourceId": "26403",
+    "form": "にとって"
+   },
+   {
+    "ja": "彼は私たちにとって大事な人だ。",
+    "en": "He is precious to us.",
+    "source": "tatoeba",
+    "sourceId": "106339",
+    "enSourceId": "297347",
+    "form": "にとって"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "にとって",
+   "choices": [
+    "にとって",
+    "に対して",
+    "について",
+    "に比べて"
+   ]
+  },
+  "order": 32
+ },
+ {
+  "id": "n3-ni-kurabete",
+  "level": "N3",
+  "pattern": "〜に比べて",
+  "meaning": "compared with",
+  "attach": "noun + に比べて",
+  "note": "に比べると means the same and is just as common.",
+  "examples": [
+   {
+    "ja": "地球は太陽に比べて小さい。",
+    "en": "The earth is small in comparison with the sun.",
+    "source": "tatoeba",
+    "sourceId": "126955",
+    "enSourceId": "277135",
+    "form": "に比べて"
+   },
+   {
+    "ja": "古い機種に比べてこちらの方がずっと使いやすい。",
+    "en": "As compared with the old model, this is far easier to handle.",
+    "source": "tatoeba",
+    "sourceId": "174624",
+    "enSourceId": "239845",
+    "form": "に比べて"
+   },
+   {
+    "ja": "昨年に比べて今年は春の訪れが遅かった。",
+    "en": "Spring has come later this year compared with last year.",
+    "source": "tatoeba",
+    "sourceId": "169800",
+    "enSourceId": "244686",
+    "form": "に比べて"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "に比べて",
+   "choices": [
+    "に比べて",
+    "について",
+    "によって",
+    "にしても"
+   ]
+  },
+  "order": 33
+ },
+ {
+  "id": "n3-de-yuumei",
+  "level": "N3",
+  "pattern": "〜は〜で有名",
+  "meaning": "famous for",
+  "attach": "noun + で有名; plain form + こと / の + で有名",
+  "note": null,
+  "examples": [
+   {
+    "ja": "この公園はバラで有名です。",
+    "en": "This park is famous for its roses.",
+    "source": "tatoeba",
+    "sourceId": "222001",
+    "enSourceId": "59325",
+    "form": "で有名"
+   },
+   {
+    "ja": "そこは風景が美しいことで有名だ。",
+    "en": "This place is famous for its scenic beauty.",
+    "source": "tatoeba",
+    "sourceId": "213607",
+    "enSourceId": "50894",
+    "form": "で有名"
+   },
+   {
+    "ja": "このレストランは料理がおいしいので有名だ。",
+    "en": "This restaurant is famous for its excellent cuisine.",
+    "source": "tatoeba",
+    "sourceId": "223002",
+    "enSourceId": "60333",
+    "form": "で有名"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "で有名",
+   "choices": [
+    "で有名",
+    "を有名",
+    "に有名",
+    "より有名"
+   ]
+  },
+  "order": 34
+ },
+ {
+  "id": "n3-wa-mochiron",
+  "level": "N3",
+  "pattern": "〜はもちろん",
+  "meaning": "not to mention, of course",
+  "attach": "noun + はもちろん, (another noun) + も",
+  "note": "Names the obvious case first, then adds a further one with も.",
+  "examples": [
+   {
+    "ja": "学生はもちろん先生も来た。",
+    "en": "The teacher as well as his students has come.",
+    "source": "tatoeba",
+    "sourceId": "184254",
+    "enSourceId": "21382",
+    "form": "はもちろん"
+   },
+   {
+    "ja": "彼女は英語はもちろん、フランス語も話せる。",
+    "en": "She can speak French, to say nothing of English.",
+    "source": "tatoeba",
+    "sourceId": "91036",
+    "enSourceId": "312678",
+    "form": "はもちろん"
+   },
+   {
+    "ja": "彼は私たちに着物はもちろんお金もくれた。",
+    "en": "He gave us not only clothes but some money.",
+    "source": "tatoeba",
+    "sourceId": "106319",
+    "enSourceId": "297367",
+    "form": "はもちろん"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "はもちろん",
+   "choices": [
+    "はもちろん",
+    "にとって",
+    "によって",
+    "に対して"
+   ]
+  },
+  "order": 35
+ },
+ {
+  "id": "n3-furi-wo-suru",
+  "level": "N3",
+  "pattern": "〜ふりをする",
+  "meaning": "pretend to",
+  "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + ふりをする",
+  "note": null,
+  "examples": [
+   {
+    "ja": "彼は知らないふりをした。",
+    "en": "He pretended to be ignorant.",
+    "source": "tatoeba",
+    "sourceId": "102250",
+    "enSourceId": "301444",
+    "form": "ふりをした"
+   },
+   {
+    "ja": "彼女は学生のふりをした。",
+    "en": "She pretended to be a student.",
+    "source": "tatoeba",
+    "sourceId": "90691",
+    "enSourceId": "313021",
+    "form": "ふりをした"
+   },
+   {
+    "ja": "彼は眠っているふりをした。",
+    "en": "He pretended to be sleeping.",
+    "source": "tatoeba",
+    "sourceId": "99737",
+    "enSourceId": "303961",
+    "form": "ふりをした"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "ふりをした",
+   "choices": [
+    "ふりをした",
+    "ことがある",
+    "はずだ",
+    "かもしれない"
+   ]
+  },
+  "order": 36
+ },
+ {
+  "id": "n3-metta-ni-nai",
+  "level": "N3",
+  "pattern": "めったに〜ない",
+  "meaning": "hardly ever, rarely",
+  "attach": "めったに + verb ない form; also めったにない (rarely happens)",
+  "note": "めったに always goes with a negative: めったに〜ない.",
+  "examples": [
+   {
+    "ja": "そこはめったに雨が降らない。",
+    "en": "It hardly ever rains there.",
+    "source": "tatoeba",
+    "sourceId": "213621",
+    "enSourceId": "50909",
+    "form": "めったに"
+   },
+   {
+    "ja": "彼女はめったに外出しない。",
+    "en": "She seldom goes out.",
+    "source": "tatoeba",
+    "sourceId": "91408",
+    "enSourceId": "312305",
+    "form": "めったに"
+   },
+   {
+    "ja": "私には読書の時間がめったにない。",
+    "en": "I can seldom find time for reading.",
+    "source": "tatoeba",
+    "sourceId": "164547",
+    "enSourceId": "249960",
+    "form": "めったに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "めったに",
+   "choices": [
+    "めったに",
+    "ぜひ",
+    "どうぞ",
+    "もうすぐ"
+   ]
+  },
+  "order": 37
+ },
+ {
+  "id": "n3-moshika-shitara",
+  "level": "N3",
+  "pattern": "もしかしたら",
+  "meaning": "perhaps, maybe",
+  "attach": "もしかしたら + sentence, usually ending in かもしれない",
+  "note": "Less sure than たぶん; it usually pairs with かもしれない.",
+  "examples": [
+   {
+    "ja": "もしかしたら彼は気が変わるかもしれない。",
+    "en": "He might change his mind.",
+    "source": "tatoeba",
+    "sourceId": "193883",
+    "enSourceId": "31051",
+    "form": "もしかしたら"
+   },
+   {
+    "ja": "もしかしたら夕方にならないうちに雨かもしれないよ。",
+    "en": "It might rain before evening.",
+    "source": "tatoeba",
+    "sourceId": "193882",
+    "enSourceId": "31050",
+    "form": "もしかしたら"
+   },
+   {
+    "ja": "もしかしたら君を誤解していたのかもしれないとふと思う。",
+    "en": "It occurs to me that I may have misunderstood you.",
+    "source": "tatoeba",
+    "sourceId": "193884",
+    "enSourceId": "31052",
+    "form": "もしかしたら"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "もしかしたら",
+   "choices": [
+    "もしかしたら",
+    "ぜひ",
+    "めったに",
+    "まるで"
+   ]
+  },
+  "order": 38
+ },
+ {
+  "id": "n3-moshimo-tara",
+  "level": "N3",
+  "pattern": "もしも〜たら",
+  "meaning": "if by any chance",
+  "attach": "もしも + verb たら form; noun / な-adjective + だったら (polite: でしたら)",
+  "note": "A stronger もし that stresses the situation is unlikely.",
+  "examples": [
+   {
+    "ja": "もしもその機械が壊れたら、君が悪いんだよ。",
+    "en": "If the machine is damaged, you are responsible.",
+    "source": "tatoeba",
+    "sourceId": "193797",
+    "enSourceId": "30966",
+    "form": "もしも"
+   },
+   {
+    "ja": "もしもわからないことがおこったら、私のところに来なさい。",
+    "en": "If anything comes up that you don't understand, come to me.",
+    "source": "tatoeba",
+    "sourceId": "193792",
+    "enSourceId": "30960",
+    "form": "もしも"
+   },
+   {
+    "ja": "もしも別の部屋の予約をご希望でしたら、大至急ご連絡下さい。",
+    "en": "If you wish us to reserve an alternative room, please let us know immediately.",
+    "source": "tatoeba",
+    "sourceId": "193777",
+    "enSourceId": "30945",
+    "form": "もしも"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "もしも",
+   "choices": [
+    "もしも",
+    "ぜひ",
+    "めったに",
+    "まるで"
+   ]
+  },
+  "order": 39
+ },
+ {
+  "id": "n3-you-na-ki-ga-suru",
+  "level": "N3",
+  "pattern": "〜ような気がする",
+  "meaning": "have a feeling that, feel like",
+  "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + ような気がする",
+  "note": "A soft, personal impression; softer than と思う.",
+  "examples": [
+   {
+    "ja": "雨が降るような気がする。",
+    "en": "I have a hunch that it will rain.",
+    "source": "tatoeba",
+    "sourceId": "189702",
+    "enSourceId": "26856",
+    "form": "ような気がする"
+   },
+   {
+    "ja": "彼は医者のような気がする。",
+    "en": "I fancy he is a doctor.",
+    "source": "tatoeba",
+    "sourceId": "110051",
+    "enSourceId": "293637",
+    "form": "ような気がする"
+   },
+   {
+    "ja": "以前、彼女に会ったような気がする。",
+    "en": "It feels like I've seen her before.",
+    "source": "tatoeba",
+    "sourceId": "191213",
+    "enSourceId": "28374",
+    "form": "ような気がする"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ような気がする",
+   "choices": [
+    "ような気がする",
+    "ように気がする",
+    "ようにする",
+    "ことにする"
+   ]
+  },
+  "order": 40
+ },
+ {
+  "id": "n3-wazawaza",
+  "level": "N3",
+  "pattern": "わざわざ",
+  "meaning": "go to the trouble of, all the way",
+  "attach": "わざわざ + verb",
+  "note": "Often with thanks (わざわざ〜てくれてありがとう) or to say there's no need (わざわざ〜なくてもいい).",
+  "examples": [
+   {
+    "ja": "わざわざ会いに来てくれてありがとう。",
+    "en": "Thank you for coming all the way to see me.",
+    "source": "tatoeba",
+    "sourceId": "191989",
+    "enSourceId": "29151",
+    "form": "わざわざ"
+   },
+   {
+    "ja": "彼はわざわざ私を手伝ってくれた。",
+    "en": "He went out of his way to assist me.",
+    "source": "tatoeba",
+    "sourceId": "110262",
+    "enSourceId": "293426",
+    "form": "わざわざ"
+   },
+   {
+    "ja": "わざわざ家に来なくてもいいですよ。",
+    "en": "Do not bother to come to my home.",
+    "source": "tatoeba",
+    "sourceId": "191991",
+    "enSourceId": "29153",
+    "form": "わざわざ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "わざわざ",
+   "choices": [
+    "わざわざ",
+    "ちっとも",
+    "めったに",
+    "まるで"
+   ]
+  },
+  "order": 41
+ },
+ {
+  "id": "n3-n-datte",
+  "level": "N3",
+  "pattern": "〜んだって",
+  "meaning": "I heard that, apparently",
+  "attach": "plain form + んだって; な-adjective / noun + な + んだって",
+  "note": "Casual hearsay, like そうだ; with a rising tone it checks something you heard.",
+  "examples": [
+   {
+    "ja": "キャンセル料３割もとられるんだって。",
+    "en": "Apparently there's a cancellation charge of 30 percent.",
+    "source": "tatoeba",
+    "sourceId": "225812",
+    "enSourceId": "63150",
+    "form": "んだって"
+   },
+   {
+    "ja": "スティーブ、あなたは末っ子なんだってね。",
+    "en": "Steve, I heard you were the baby of the family.",
+    "source": "tatoeba",
+    "sourceId": "214642",
+    "enSourceId": "51935",
+    "form": "んだって"
+   },
+   {
+    "ja": "明君って毎週金曜日に弓道をするんだって。",
+    "en": "I hear Akira practices archery every Friday.",
+    "source": "tatoeba",
+    "sourceId": "9681804",
+    "enSourceId": "9795265",
+    "form": "んだって"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "んだって",
+   "choices": [
+    "んだって",
+    "ながら",
+    "たい",
+    "ずつ"
+   ]
+  },
+  "order": 42
+ },
+ {
+  "id": "n3-muke",
+  "level": "N3",
+  "pattern": "〜向け",
+  "meaning": "aimed at, made for",
+  "attach": "noun + 向け (だ / の + noun / に + verb)",
+  "note": "Names the intended audience: 子供向けの本 is a book written for children.",
+  "examples": [
+   {
+    "ja": "この本は子ども向けです。",
+    "en": "This book is meant for children.",
+    "source": "tatoeba",
+    "sourceId": "219629",
+    "enSourceId": "56950",
+    "form": "向け"
+   },
+   {
+    "ja": "これは高校生向けのよい辞書だ。",
+    "en": "This is a good dictionary for high school students.",
+    "source": "tatoeba",
+    "sourceId": "218414",
+    "enSourceId": "55725",
+    "form": "向け"
+   },
+   {
+    "ja": "彼はその物語を子供向けに書き直した。",
+    "en": "He adapted the story for children.",
+    "source": "tatoeba",
+    "sourceId": "112415",
+    "enSourceId": "291262",
+    "form": "向け"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "向け",
+   "choices": [
+    "向け",
+    "ながら",
+    "ずつ",
+    "ごろ"
+   ]
+  },
+  "order": 43
+ },
+ {
+  "id": "n3-you-to-suru",
+  "level": "N3",
+  "pattern": "〜ようとする",
+  "meaning": "try to, be about to",
+  "attach": "verb volitional form + とする",
+  "note": "An effort that may not succeed, unlike てみる (try and see); with ている it can mean \"about to\".",
+  "examples": [
+   {
+    "ja": "彼は窓を開けようとした。",
+    "en": "He tried to open the window.",
+    "source": "tatoeba",
+    "sourceId": "102816",
+    "enSourceId": "300878",
+    "form": "ようとした"
+   },
+   {
+    "ja": "思い出そうとしているんだよ。",
+    "en": "I'm trying to remember.",
+    "source": "tatoeba",
+    "sourceId": "168279",
+    "enSourceId": "491511",
+    "form": "そうとしている"
+   },
+   {
+    "ja": "列車は出発しようとしていた。",
+    "en": "The train was about to leave.",
+    "source": "tatoeba",
+    "sourceId": "77486",
+    "enSourceId": "326233",
+    "form": "ようとしていた"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ようとした",
+   "choices": [
+    "ようとした",
+    "ようにした",
+    "させた",
+    "ようとしない"
+   ]
+  },
+  "order": 44
+ },
+ {
+  "id": "n3-kuse-ni",
+  "level": "N3",
+  "pattern": "〜くせに",
+  "meaning": "even though (with blame)",
+  "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + くせに",
+  "note": "Like のに but with blame or scorn; used about others, not yourself.",
+  "examples": [
+   {
+    "ja": "警官のくせに泥棒を怖がるなんて。",
+    "en": "Even though he's a policeman, he's afraid of thieves.",
+    "source": "tatoeba",
+    "sourceId": "176375",
+    "enSourceId": "238088",
+    "form": "くせに"
+   },
+   {
+    "ja": "嬉しいくせに。素直に喜びなよ。",
+    "en": "I know you're happy about it. Why don't you just show it?",
+    "source": "tatoeba",
+    "sourceId": "183495",
+    "enSourceId": "20618",
+    "form": "くせに"
+   },
+   {
+    "ja": "ずっとその話を避けてきたくせに。",
+    "en": "You never wanted to talk about it.",
+    "source": "tatoeba",
+    "sourceId": "214665",
+    "enSourceId": "51958",
+    "form": "くせに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "くせに",
+   "choices": [
+    "くせに",
+    "おかげで",
+    "たびに",
+    "あまり"
+   ]
+  },
+  "order": 45
+ },
+ {
+  "id": "n3-kiru",
+  "level": "N3",
+  "pattern": "〜切る",
+  "meaning": "do completely, finish (doing)",
+  "attach": "verb ます stem + 切る (often in kana: きる)",
+  "note": "With states it means \"utterly\": 疲れきる (be worn out).",
+  "examples": [
+   {
+    "ja": "クリームを使い切ってしまった。",
+    "en": "We have run out of cream.",
+    "source": "tatoeba",
+    "sourceId": "225524",
+    "enSourceId": "62860",
+    "form": "切って"
+   },
+   {
+    "ja": "ハリーはなんとかその川を泳ぎきった。",
+    "en": "Harry managed to swim across the river.",
+    "source": "tatoeba",
+    "sourceId": "197870",
+    "enSourceId": "35057",
+    "form": "きった"
+   },
+   {
+    "ja": "長い時間歩いたので疲れきった。",
+    "en": "We were tired out after our long walk.",
+    "source": "tatoeba",
+    "sourceId": "125943",
+    "enSourceId": "278031",
+    "form": "きった"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "きった",
+   "choices": [
+    "きった",
+    "ながら",
+    "やすい",
+    "たがる"
+   ]
+  },
+  "order": 46
+ },
+ {
+  "id": "n3-kirenai",
+  "level": "N3",
+  "pattern": "〜切れない",
+  "meaning": "cannot (do) completely, too many to",
+  "attach": "verb ます stem + 切れない (often in kana: きれない)",
+  "note": "Common in 〜きれないほど (more than one can ...) and 待ちきれない (can't wait).",
+  "examples": [
+   {
+    "ja": "パーティーでは食べきれないほど食べ物が出た。",
+    "en": "At the party there was food in abundance.",
+    "source": "tatoeba",
+    "sourceId": "198516",
+    "enSourceId": "35709",
+    "form": "きれない"
+   },
+   {
+    "ja": "試合が始まるのが待ちきれなかった。",
+    "en": "I was impatient for the game to start.",
+    "source": "tatoeba",
+    "sourceId": "151050",
+    "enSourceId": "263506",
+    "form": "きれなかった"
+   },
+   {
+    "ja": "その荷物全部は持ちきれない。",
+    "en": "I can't carry all that baggage.",
+    "source": "tatoeba",
+    "sourceId": "222702",
+    "enSourceId": "60032",
+    "form": "きれない"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "きれない",
+   "choices": [
+    "きれない",
+    "ながら",
+    "やすい",
+    "たがる"
+   ]
+  },
+  "order": 47
+ },
+ {
+  "id": "n3-kakeru",
+  "level": "N3",
+  "pattern": "〜かける・〜かけ",
+  "meaning": "half-done, about to, start to",
+  "attach": "verb ます stem + かける; ます stem + かけ + の + noun",
+  "note": "Something has started but is not finished; 読みかけの本 is a half-read book.",
+  "examples": [
+   {
+    "ja": "外は暗くなりかけている。",
+    "en": "It is getting dark outdoors.",
+    "source": "tatoeba",
+    "sourceId": "184870",
+    "enSourceId": "22001",
+    "form": "かけている"
+   },
+   {
+    "ja": "演奏は終わりかけていた。",
+    "en": "The performance was almost over.",
+    "source": "tatoeba",
+    "sourceId": "188770",
+    "enSourceId": "25916",
+    "form": "かけていた"
+   },
+   {
+    "ja": "彼が眠りかけたとき名前が呼ばれるのを耳にした。",
+    "en": "He was about to fall asleep, when he heard his name called.",
+    "source": "tatoeba",
+    "sourceId": "119467",
+    "enSourceId": "284196",
+    "form": "かけた"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "かけている",
+   "choices": [
+    "かけている",
+    "ながら",
+    "たがる",
+    "そうに"
+   ]
+  },
+  "order": 48
+ },
+ {
+  "id": "n3-gimi",
+  "level": "N3",
+  "pattern": "〜気味",
+  "meaning": "a touch of, slightly, a bit",
+  "attach": "noun / verb ます stem + 気味",
+  "note": "Usually for something unwelcome, like 風邪気味 (a slight cold).",
+  "examples": [
+   {
+    "ja": "私は風邪気味です。",
+    "en": "I have a slight cold.",
+    "source": "tatoeba",
+    "sourceId": "152952",
+    "enSourceId": "261594",
+    "form": "気味"
+   },
+   {
+    "ja": "彼は人の名前を忘れ気味である。",
+    "en": "He is apt to forget people's names.",
+    "source": "tatoeba",
+    "sourceId": "103576",
+    "enSourceId": "300117",
+    "form": "気味"
+   },
+   {
+    "ja": "本日の株価は下がり気味です。",
+    "en": "The stock prices are on the low side today.",
+    "source": "tatoeba",
+    "sourceId": "81467",
+    "enSourceId": "322248",
+    "form": "気味"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "気味",
+   "choices": [
+    "気味",
+    "すぎ",
+    "やすい",
+    "ながら"
+   ]
+  },
+  "order": 49
+ },
+ {
+  "id": "n3-kaette",
+  "level": "N3",
+  "pattern": "かえって",
+  "meaning": "on the contrary, rather, all the more",
+  "attach": "かえって + the unexpected result",
+  "note": "The result is the opposite of what you would expect.",
+  "examples": [
+   {
+    "ja": "彼はいないのでかえって目立った。",
+    "en": "He was conspicuous by his absence.",
+    "source": "tatoeba",
+    "sourceId": "114420",
+    "enSourceId": "289251",
+    "form": "かえって"
+   },
+   {
+    "ja": "欠点があるからかえって彼女が好きだ。",
+    "en": "I like her all the better for her faults.",
+    "source": "tatoeba",
+    "sourceId": "175956",
+    "enSourceId": "238509",
+    "form": "かえって"
+   },
+   {
+    "ja": "彼のまじめさがかえってマイナスになった。",
+    "en": "His diligence turned out a disadvantage after all.",
+    "source": "tatoeba",
+    "sourceId": "118234",
+    "enSourceId": "285430",
+    "form": "かえって"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "かえって",
+   "choices": [
+    "かえって",
+    "ちっとも",
+    "決して",
+    "ぜひ"
+   ]
+  },
+  "order": 50
+ },
+ {
+  "id": "n3-ageru-agaru",
+  "level": "N3",
+  "pattern": "〜上げる・〜上がる",
+  "meaning": "finish (doing), be done",
+  "attach": "verb ます stem + 上げる (do to the end); ます stem + 上がる (be finished)",
+  "note": "上げる takes an object (書き上げる), 上がる does not (出来上がる).",
+  "examples": [
+   {
+    "ja": "その報告書を一気に書き上げた。",
+    "en": "I dashed off the report.",
+    "source": "tatoeba",
+    "sourceId": "206784",
+    "enSourceId": "44032",
+    "form": "上げた"
+   },
+   {
+    "ja": "計画が出来上がった。",
+    "en": "The plans have been drawn up.",
+    "source": "tatoeba",
+    "sourceId": "176445",
+    "enSourceId": "238019",
+    "form": "上がった"
+   },
+   {
+    "ja": "彼は医者になるように育て上げられた。",
+    "en": "He was brought up to be a doctor.",
+    "source": "tatoeba",
+    "sourceId": "110059",
+    "enSourceId": "293629",
+    "form": "上げられた"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "上げた",
+   "choices": [
+    "上げた",
+    "合った",
+    "たかった",
+    "ながら"
+   ]
+  },
+  "order": 51
+ },
+ {
+  "id": "n3-kiri",
+  "level": "N3",
+  "pattern": "〜きり",
+  "meaning": "only, since (and nothing after)",
+  "attach": "verb た form / noun (一人, 二人, これ, それ) + きり",
+  "note": "After a past verb (出たきり) nothing has happened since; after 一人 or 二人 it means \"only\".",
+  "examples": [
+   {
+    "ja": "彼女はそこに一人きりだった。",
+    "en": "She was alone there.",
+    "source": "tatoeba",
+    "sourceId": "92641",
+    "enSourceId": "311068",
+    "form": "きり"
+   },
+   {
+    "ja": "彼は３年前に家を出たきり全然消息がない。",
+    "en": "He went away from home three years ago, and has never been heard of since.",
+    "source": "tatoeba",
+    "sourceId": "115118",
+    "enSourceId": "288553",
+    "form": "きり"
+   },
+   {
+    "ja": "彼はそこに行ったきり２度と帰ってこなかった。",
+    "en": "He went there, never to return.",
+    "source": "tatoeba",
+    "sourceId": "113238",
+    "enSourceId": "290436",
+    "form": "きり"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "きり",
+   "choices": [
+    "きり",
+    "ながら",
+    "うちに",
+    "たびに"
+   ]
+  },
+  "order": 52
+ },
+ {
+  "id": "n3-kara-ni-kakete",
+  "level": "N3",
+  "pattern": "〜から〜にかけて",
+  "meaning": "from ... through ..., over",
+  "attach": "noun (time or place) + から + noun + にかけて",
+  "note": "Vaguer than から〜まで; にかけて alone means \"into, through\": 週末にかけて (into the weekend).",
+  "examples": [
+   {
+    "ja": "彼は腰からひざにかけてびしょ濡れになった。",
+    "en": "He got wet from the waist to the knees.",
+    "source": "tatoeba",
+    "sourceId": "107236",
+    "enSourceId": "296450",
+    "form": "にかけて"
+   },
+   {
+    "ja": "このため、今夜から明日にかけて全般に曇りや雨の天気でしょう。",
+    "en": "Because of this it will probably be generally cloudy and rainy weather over tonight and tomorrow.",
+    "source": "tatoeba",
+    "sourceId": "393788",
+    "enSourceId": "393789",
+    "form": "にかけて"
+   },
+   {
+    "ja": "私は週末にかけて伊豆へ行くつもりだ。",
+    "en": "I'm going to Izu over the weekend.",
+    "source": "tatoeba",
+    "sourceId": "156027",
+    "enSourceId": "258509",
+    "form": "にかけて"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "にかけて",
+   "choices": [
+    "にかけて",
+    "について",
+    "によって",
+    "として"
+   ]
+  },
+  "order": 53
+ },
+ {
+  "id": "n3-ippou-de",
+  "level": "N3",
+  "pattern": "〜一方(で)",
+  "meaning": "while, on the other hand",
+  "attach": "verb / い-adjective plain form, な-adjective + な, noun + である + 一方(で); as a linker: その一方で, 一方、",
+  "note": "Sets two contrasting facts side by side.",
+  "examples": [
+   {
+    "ja": "その仕事はあまり面白くなかったが、その一方で給与はよかった。",
+    "en": "That job was not very interesting, but on the other hand it was well paid.",
+    "source": "tatoeba",
+    "sourceId": "210391",
+    "enSourceId": "47659",
+    "form": "一方で"
+   },
+   {
+    "ja": "一部の住民が様子見の態度を取る一方で他の者は大洪水に備えた。",
+    "en": "Some residents took a wait-and-see attitude while others prepared for heavy flooding.",
+    "source": "tatoeba",
+    "sourceId": "76346",
+    "enSourceId": "327374",
+    "form": "一方で"
+   },
+   {
+    "ja": "床は緑色に塗られていたが、一方壁は黄色だった。",
+    "en": "The floor was painted green, while the walls were yellow.",
+    "source": "tatoeba",
+    "sourceId": "146465",
+    "enSourceId": "268097",
+    "form": "一方"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "一方で",
+   "choices": [
+    "一方で",
+    "ながら",
+    "そうに",
+    "たがる"
+   ]
+  },
+  "order": 54
+ },
+ {
+  "id": "n3-amari",
+  "level": "N3",
+  "pattern": "〜あまり(に)",
+  "meaning": "so much that, out of too much",
+  "attach": "noun + の / verb plain form + あまり(に)",
+  "note": "Mostly with feelings (喜び, 心配); the result is something extreme.",
+  "examples": [
+   {
+    "ja": "私は空腹のあまり口もきけなかった。",
+    "en": "I was too hungry to speak.",
+    "source": "tatoeba",
+    "sourceId": "157525",
+    "enSourceId": "257006",
+    "form": "あまり"
+   },
+   {
+    "ja": "少女はうれしさのあまり小躍りした。",
+    "en": "The girl danced for joy.",
+    "source": "tatoeba",
+    "sourceId": "146723",
+    "enSourceId": "267838",
+    "form": "あまり"
+   },
+   {
+    "ja": "彼は心配のあまりほとんど眠れなかった。",
+    "en": "His anxiety was such that he could hardly sleep.",
+    "source": "tatoeba",
+    "sourceId": "103844",
+    "enSourceId": "299848",
+    "form": "あまり"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "あまり",
+   "choices": [
+    "あまり",
+    "ほど",
+    "ばかり",
+    "たびに"
+   ]
+  },
+  "order": 55
+ },
+ {
+  "id": "n3-sae",
+  "level": "N3",
+  "pattern": "〜さえ",
+  "meaning": "even",
+  "attach": "noun + (で) + さえ",
+  "note": "Gives an extreme example: if even this is true, the rest goes without saying. Often 〜さえも.",
+  "examples": [
+   {
+    "ja": "読書をする時間さえもない。",
+    "en": "I don't even have time to read.",
+    "source": "tatoeba",
+    "sourceId": "123363",
+    "enSourceId": "504400",
+    "form": "さえ"
+   },
+   {
+    "ja": "先生でさえその問題は解けなかった。",
+    "en": "Even the teacher could not solve the problem.",
+    "source": "tatoeba",
+    "sourceId": "141762",
+    "enSourceId": "272807",
+    "form": "さえ"
+   },
+   {
+    "ja": "子供でさえその質問に答えられる。",
+    "en": "Even a child can answer the question.",
+    "source": "tatoeba",
+    "sourceId": "168692",
+    "enSourceId": "245799",
+    "form": "さえ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "さえ",
+   "choices": [
+    "さえ",
+    "しか",
+    "だけ",
+    "ばかり"
+   ]
+  },
+  "order": 56
+ },
+ {
+  "id": "n3-sae-ba",
+  "level": "N3",
+  "pattern": "〜さえ〜ば",
+  "meaning": "if only, as long as",
+  "attach": "noun + さえ + ば form; verb ます stem + さえすれば",
+  "note": "Says that one condition is all it takes: 来さえすればいい, \"you only have to come\".",
+  "examples": [
+   {
+    "ja": "天気さえ良ければ行きます。",
+    "en": "I will go, provided the weather is clear.",
+    "source": "tatoeba",
+    "sourceId": "125134",
+    "enSourceId": "278819",
+    "form": "さえ"
+   },
+   {
+    "ja": "ここに来さえすればいい。",
+    "en": "You have only to come here.",
+    "source": "tatoeba",
+    "sourceId": "177855",
+    "enSourceId": "16707",
+    "form": "さえ"
+   },
+   {
+    "ja": "地図さえあれば、君に道を教えてあげられるのに。",
+    "en": "If only I had a map, I could show you the way.",
+    "source": "tatoeba",
+    "sourceId": "126866",
+    "enSourceId": "277224",
+    "form": "さえ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "さえ",
+   "choices": [
+    "さえ",
+    "しか",
+    "ほど",
+    "ながら"
+   ]
+  },
+  "order": 57
+ },
+ {
+  "id": "n3-koso",
+  "level": "N3",
+  "pattern": "〜こそ",
+  "meaning": "precisely, the very (one)",
+  "attach": "noun + こそ",
+  "note": "Puts strong stress on the word before it: this one and no other. 今度こそ means \"this time for sure\".",
+  "examples": [
+   {
+    "ja": "今こそ行動する時だ。",
+    "en": "Now is the time for action.",
+    "source": "tatoeba",
+    "sourceId": "172857",
+    "enSourceId": "241607",
+    "form": "こそ"
+   },
+   {
+    "ja": "これこそ私の欲しいものです。",
+    "en": "This is what I want.",
+    "source": "tatoeba",
+    "sourceId": "218805",
+    "enSourceId": "56120",
+    "form": "こそ"
+   },
+   {
+    "ja": "あなたこそ私が探していた人だ。",
+    "en": "You are the very person I have been looking for.",
+    "source": "tatoeba",
+    "sourceId": "233899",
+    "enSourceId": "71272",
+    "form": "こそ"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "こそ",
+   "choices": [
+    "こそ",
+    "しか",
+    "まで",
+    "ほど"
+   ]
+  },
+  "order": 58
+ },
+ {
+  "id": "n3-koto-ni-natte-iru",
+  "level": "N3",
+  "pattern": "〜ことになっている",
+  "meaning": "be supposed to, it is arranged that",
+  "attach": "verb dictionary form / ない form + ことになっている",
+  "note": "Describes a plan or rule already set, often by someone else; ことになる is the decision itself.",
+  "examples": [
+   {
+    "ja": "君は７時に来ることになっている。",
+    "en": "You are supposed to come at 7 o'clock.",
+    "source": "tatoeba",
+    "sourceId": "177965",
+    "enSourceId": "16817",
+    "form": "ことになっている"
+   },
+   {
+    "ja": "来週東京に行くことになっています。",
+    "en": "I am supposed to go to Tokyo next week.",
+    "source": "tatoeba",
+    "sourceId": "78617",
+    "enSourceId": "325098",
+    "form": "ことになっています"
+   },
+   {
+    "ja": "今晩はお客さんが来ることになっています。",
+    "en": "We are expecting company this evening.",
+    "source": "tatoeba",
+    "sourceId": "171250",
+    "enSourceId": "243227",
+    "form": "ことになっています"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ことになっている",
+   "choices": [
+    "ことになっている",
+    "ことができる",
+    "ことがある",
+    "ところだった"
+   ]
+  },
+  "order": 59
+ },
+ {
+  "id": "n3-koto-rule",
+  "level": "N3",
+  "pattern": "〜こと (rule)",
+  "meaning": "must, be sure to (written rules)",
+  "attach": "verb dictionary form / ない form + こと",
+  "note": "Used to end written instructions and rules, like on notices or school handouts.",
+  "examples": [
+   {
+    "ja": "行と行の間をあけること。",
+    "en": "Leave a space between the lines.",
+    "source": "tatoeba",
+    "sourceId": "173353",
+    "enSourceId": "241117",
+    "form": "こと"
+   },
+   {
+    "ja": "チップにけちけちしないこと。",
+    "en": "Don't be mean with the tip.",
+    "source": "tatoeba",
+    "sourceId": "202983",
+    "enSourceId": "40217",
+    "form": "こと"
+   },
+   {
+    "ja": "きちんと授業に出席すること。",
+    "en": "Students should attend classes regularly.",
+    "source": "tatoeba",
+    "sourceId": "226046",
+    "enSourceId": "63386",
+    "form": "こと"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "こと",
+   "choices": [
+    "こと",
+    "ながら",
+    "ため",
+    "そう"
+   ]
+  },
+  "order": 60
+ },
+ {
+  "id": "n3-komu",
+  "level": "N3",
+  "pattern": "〜込む",
+  "meaning": "(go) into, (do) thoroughly",
+  "attach": "verb ます stem + 込む",
+  "note": "Mostly found in set verbs like 飛び込む, 乗り込む and 申し込む; learn them as words.",
+  "examples": [
+   {
+    "ja": "彼女はプールに飛び込んだ。",
+    "en": "She dived into the swimming pool.",
+    "source": "tatoeba",
+    "sourceId": "91624",
+    "enSourceId": "312089",
+    "form": "込んだ"
+   },
+   {
+    "ja": "私たちは車に乗り込んだ。",
+    "en": "We got into a car.",
+    "source": "tatoeba",
+    "sourceId": "165668",
+    "enSourceId": "248837",
+    "form": "込んだ"
+   },
+   {
+    "ja": "この書類に書き込んで下さい。",
+    "en": "Please fill out this form.",
+    "source": "tatoeba",
+    "sourceId": "221208",
+    "enSourceId": "56538",
+    "form": "込んで"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "込んだ",
+   "choices": [
+    "込んだ",
+    "合った",
+    "始めた",
+    "終わった"
+   ]
+  },
+  "order": 61
+ },
+ {
+  "id": "n3-saichuu-ni",
+  "level": "N3",
+  "pattern": "〜最中に",
+  "meaning": "in the middle of, right while",
+  "attach": "noun + の / verb ている form + 最中に",
+  "note": "Usually something happens to interrupt the ongoing action.",
+  "examples": [
+   {
+    "ja": "お話の最中にすみません。",
+    "en": "May I interrupt?",
+    "source": "tatoeba",
+    "sourceId": "226507",
+    "enSourceId": "63853",
+    "form": "最中に"
+   },
+   {
+    "ja": "彼はスピーチの最中に気を失った。",
+    "en": "He fainted in the midst of his speech.",
+    "source": "tatoeba",
+    "sourceId": "113354",
+    "enSourceId": "290319",
+    "form": "最中に"
+   },
+   {
+    "ja": "彼らは話をしている最中に電話を切られた。",
+    "en": "They were cut off in the middle of their telephone conversation.",
+    "source": "tatoeba",
+    "sourceId": "96009",
+    "enSourceId": "307696",
+    "form": "最中に"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "最中に",
+   "choices": [
+    "最中に",
+    "ように",
+    "くせに",
+    "とおりに"
+   ]
+  },
+  "order": 62
+ },
+ {
+  "id": "n3-sarani",
+  "level": "N3",
+  "pattern": "さらに",
+  "meaning": "furthermore, in addition, even more",
+  "attach": "さらに + verb / adjective, or between two items",
+  "note": "Before an adjective it means \"even more\": さらに悪い, \"even worse\".",
+  "examples": [
+   {
+    "ja": "彼は英語と、さらにフランス語も話す。",
+    "en": "He speaks English, and French as well.",
+    "source": "tatoeba",
+    "sourceId": "109721",
+    "enSourceId": "293969",
+    "form": "さらに"
+   },
+   {
+    "ja": "さらに質問はありますか。",
+    "en": "Do you have any further questions?",
+    "source": "tatoeba",
+    "sourceId": "216669",
+    "enSourceId": "53974",
+    "form": "さらに"
+   },
+   {
+    "ja": "景気は悪く来年の見通しはさらに悪い。",
+    "en": "Business is bad, and the outlook for next year is even worse.",
+    "source": "tatoeba",
+    "sourceId": "176515",
+    "enSourceId": "237949",
+    "form": "さらに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "さらに",
+   "choices": [
+    "さらに",
+    "なぜなら",
+    "しかし",
+    "だから"
+   ]
+  },
+  "order": 63
+ },
+ {
+  "id": "n3-koto-ni",
+  "level": "N3",
+  "pattern": "〜ことに",
+  "meaning": "to my (surprise, joy, etc.)",
+  "attach": "verb た form / い-adjective / な-adjective + な + ことに",
+  "note": "Starts a sentence with the speaker's feeling about what follows: 驚いたことに, 残念なことに.",
+  "examples": [
+   {
+    "ja": "驚いたことに、彼は歌が上手かった。",
+    "en": "To my surprise, he had a beautiful voice.",
+    "source": "tatoeba",
+    "sourceId": "180055",
+    "enSourceId": "18915",
+    "form": "ことに"
+   },
+   {
+    "ja": "嬉しいことに娘が試験に合格した。",
+    "en": "To my joy, my daughter passed the examination.",
+    "source": "tatoeba",
+    "sourceId": "183493",
+    "enSourceId": "20616",
+    "form": "ことに"
+   },
+   {
+    "ja": "不思議なことに、ドアはひとりでに開いた。",
+    "en": "Strange to say, the door opened of itself.",
+    "source": "tatoeba",
+    "sourceId": "85090",
+    "enSourceId": "20637",
+    "form": "ことに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ことに",
+   "choices": [
+    "ことに",
+    "ことが",
+    "ことを",
+    "ばかり"
+   ]
+  },
+  "order": 64
+ },
+ {
+  "id": "n3-ja-nai-ka",
+  "level": "N3",
+  "pattern": "〜じゃない(か)",
+  "meaning": "isn't it?, you know (pressing for agreement)",
+  "attach": "plain form / noun / な-adjective + じゃないか",
+  "note": "Not a real negative: the speaker is sure and wants the listener to agree. Casual; じゃん is even more so.",
+  "examples": [
+   {
+    "ja": "いつも言ってるじゃないか。",
+    "en": "I say it all the time.",
+    "source": "tatoeba",
+    "sourceId": "228724",
+    "enSourceId": "66081",
+    "form": "じゃないか"
+   },
+   {
+    "ja": "間違えたのは君じゃないか！",
+    "en": "It was you that made the mistake!",
+    "source": "tatoeba",
+    "sourceId": "183731",
+    "enSourceId": "20853",
+    "form": "じゃないか"
+   },
+   {
+    "ja": "なかなか話が合うじゃないか。",
+    "en": "We speak the same language, don't we?",
+    "source": "tatoeba",
+    "sourceId": "199312",
+    "enSourceId": "36514",
+    "form": "じゃないか"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "じゃないか",
+   "choices": [
+    "じゃないか",
+    "ものの",
+    "ばかりか",
+    "ためか"
+   ]
+  },
+  "order": 65
+ },
+ {
+  "id": "n3-seizei",
+  "level": "N3",
+  "pattern": "せいぜい",
+  "meaning": "at most, at best",
+  "attach": "せいぜい + amount / noun",
+  "note": "Gives a top limit, often with a sense that it is not much.",
+  "examples": [
+   {
+    "ja": "彼女はせいぜい18歳だ。",
+    "en": "She is eighteen at most.",
+    "source": "tatoeba",
+    "sourceId": "2520536",
+    "enSourceId": "311046",
+    "form": "せいぜい"
+   },
+   {
+    "ja": "私はせいぜい１００ドルしか払えません。",
+    "en": "I can only pay 100 dollars at most.",
+    "source": "tatoeba",
+    "sourceId": "160468",
+    "enSourceId": "254053",
+    "form": "せいぜい"
+   },
+   {
+    "ja": "それはせいぜい二流のホテルだ。",
+    "en": "It is at best a second-rate hotel.",
+    "source": "tatoeba",
+    "sourceId": "205487",
+    "enSourceId": "42732",
+    "form": "せいぜい"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "せいぜい",
+   "choices": [
+    "せいぜい",
+    "ぜひ",
+    "決して",
+    "どうか"
+   ]
+  },
+  "order": 66
+ },
+ {
+  "id": "n3-sou-mo-nai",
+  "level": "N3",
+  "pattern": "〜そうもない・〜そうにない",
+  "meaning": "unlikely to, doesn't look like",
+  "attach": "verb ます stem + そうもない・そうにない",
+  "note": "The negative of 〜そう (looks like it will); mostly with verbs.",
+  "examples": [
+   {
+    "ja": "今日は晴れそうもないよ。",
+    "en": "The weather doesn't look like clearing up today.",
+    "source": "tatoeba",
+    "sourceId": "171568",
+    "enSourceId": "242908",
+    "form": "そうもない"
+   },
+   {
+    "ja": "彼女は来そうにない。",
+    "en": "It isn't likely that she will come.",
+    "source": "tatoeba",
+    "sourceId": "86361",
+    "enSourceId": "317350",
+    "form": "そうにない"
+   },
+   {
+    "ja": "時間内に終わりそうもないと思う。",
+    "en": "I'm afraid I can't finish them in time.",
+    "source": "tatoeba",
+    "sourceId": "150525",
+    "enSourceId": "264032",
+    "form": "そうもない"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "そうもない",
+   "choices": [
+    "そうもない",
+    "たくない",
+    "ながら",
+    "させない"
+   ]
+  },
+  "order": 67
+ },
+ {
+  "id": "n3-sono-kekka",
+  "level": "N3",
+  "pattern": "その結果",
+  "meaning": "as a result",
+  "attach": "sentence。/、その結果、sentence",
+  "note": "Links a cause to its outcome; a little formal, common in reports and the news.",
+  "examples": [
+   {
+    "ja": "彼は遅く起きた、その結果、バスに乗り損なった。",
+    "en": "He got up late, so he missed the bus.",
+    "source": "tatoeba",
+    "sourceId": "102195",
+    "enSourceId": "301499",
+    "form": "その結果"
+   },
+   {
+    "ja": "雨が激しく降った、その結果、野球の試合は中止になった。",
+    "en": "It rained heavily, and consequently the baseball game was called off.",
+    "source": "tatoeba",
+    "sourceId": "189807",
+    "enSourceId": "26962",
+    "form": "その結果"
+   },
+   {
+    "ja": "多くの道路が冠水し、その結果大幅な遅れが出ている。",
+    "en": "Many roads are flooded. As a result there are long delays.",
+    "source": "tatoeba",
+    "sourceId": "138309",
+    "enSourceId": "274926",
+    "form": "その結果"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "その結果",
+   "choices": [
+    "その結果",
+    "なぜなら",
+    "それとも",
+    "ところが"
+   ]
+  },
+  "order": 68
+ },
+ {
+  "id": "n3-sono-tame-ni",
+  "level": "N3",
+  "pattern": "そのため(に)",
+  "meaning": "for that reason, because of that, so",
+  "attach": "at the start of a sentence or clause: [cause]、そのため(に) [result]",
+  "note": "Sounds formal and written; in conversation だから is more common.",
+  "examples": [
+   {
+    "ja": "昨夜はよく眠れなかった、そのため気分がよくない。",
+    "en": "I couldn't sleep well last night, so I don't feel well.",
+    "source": "tatoeba",
+    "sourceId": "169656",
+    "enSourceId": "244830",
+    "form": "そのため"
+   },
+   {
+    "ja": "ボブは定期券を持ってくるのを忘れて、そのために学校に遅れた。",
+    "en": "Bob forgot to bring the pass, which made him late for school.",
+    "source": "tatoeba",
+    "sourceId": "195992",
+    "enSourceId": "33167",
+    "form": "そのために"
+   },
+   {
+    "ja": "彼はそのために仕事を失った。",
+    "en": "That cost him his job.",
+    "source": "tatoeba",
+    "sourceId": "113170",
+    "enSourceId": "290504",
+    "form": "そのために"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "そのため",
+   "choices": [
+    "そのため",
+    "それでも",
+    "ところが",
+    "なぜなら"
+   ]
+  },
+  "order": 69
+ },
+ {
+  "id": "n3-tatoe-temo",
+  "level": "N3",
+  "pattern": "たとえ〜ても",
+  "meaning": "even if",
+  "attach": "たとえ + verb て form + も / い-adjective くて + も / noun or な-adjective + でも",
+  "note": "たとえ adds weight to the ても; it is often left out with no change in meaning.",
+  "examples": [
+   {
+    "ja": "たとえ両親が反対しても私は留学したい。",
+    "en": "I want to study abroad, even if my parents are against it.",
+    "source": "tatoeba",
+    "sourceId": "203450",
+    "enSourceId": "40688",
+    "form": "たとえ"
+   },
+   {
+    "ja": "たとえ忙しくてもあなたは約束を守るべきである。",
+    "en": "Even if you are busy, you should keep your promise.",
+    "source": "tatoeba",
+    "sourceId": "203453",
+    "enSourceId": "40691",
+    "form": "たとえ"
+   },
+   {
+    "ja": "たとえいやでもその仕事はしなければいけないよ。",
+    "en": "You must do the work, even if you do not like it.",
+    "source": "tatoeba",
+    "sourceId": "203562",
+    "enSourceId": "40800",
+    "form": "たとえ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "たとえ",
+   "choices": [
+    "たとえ",
+    "まるで",
+    "ぜひ",
+    "なぜ"
+   ]
+  },
+  "order": 70
+ },
+ {
+  "id": "n3-teki",
+  "level": "N3",
+  "pattern": "〜的",
+  "meaning": "-ic, -al (makes a な-adjective)",
+  "attach": "noun + 的 → 的な + noun, 的に + verb, 的だ",
+  "note": "Turns a noun into a な-adjective, much like English -ic or -al: 科学 (science) → 科学的 (scientific).",
+  "examples": [
+   {
+    "ja": "彼は知的な人です。",
+    "en": "He is a man of intellect.",
+    "source": "tatoeba",
+    "sourceId": "102235",
+    "enSourceId": "301458",
+    "form": "的"
+   },
+   {
+    "ja": "彼女は世界的に有名です。",
+    "en": "Her name is known all over the world.",
+    "source": "tatoeba",
+    "sourceId": "93915",
+    "enSourceId": "309792",
+    "form": "的"
+   },
+   {
+    "ja": "彼の方法は科学的ではない。",
+    "en": "His methods are not scientific.",
+    "source": "tatoeba",
+    "sourceId": "116134",
+    "enSourceId": "287535",
+    "form": "的"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "的",
+   "choices": [
+    "的",
+    "っぽい",
+    "らしい",
+    "さ"
+   ]
+  },
+  "order": 71
+ },
+ {
+  "id": "n3-ta-mono-da",
+  "level": "N3",
+  "pattern": "〜たものだ",
+  "meaning": "used to (do)",
+  "attach": "verb た form + ものだ",
+  "note": "Looks back fondly on a past habit, often with よく or 昔.",
+  "examples": [
+   {
+    "ja": "私たちはよく公園で遊んだものだ。",
+    "en": "We used to play in the park.",
+    "source": "tatoeba",
+    "sourceId": "166125",
+    "enSourceId": "248379",
+    "form": "ものだ"
+   },
+   {
+    "ja": "高校時代はよくテニスをしたものです。",
+    "en": "I used to play tennis in high school.",
+    "source": "tatoeba",
+    "sourceId": "173205",
+    "enSourceId": "241266",
+    "form": "ものです"
+   },
+   {
+    "ja": "父は以前はバスで仕事に行ったものだ。",
+    "en": "My father used to go to work by bus.",
+    "source": "tatoeba",
+    "sourceId": "84645",
+    "enSourceId": "319069",
+    "form": "ものだ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ものだ",
+   "choices": [
+    "ものだ",
+    "ながら",
+    "ましょう",
+    "たい"
+   ]
+  },
+  "order": 72
+ },
+ {
+  "id": "n3-darake",
+  "level": "N3",
+  "pattern": "〜だらけ",
+  "meaning": "full of, covered in",
+  "attach": "noun + だらけ (before a noun: だらけの + noun)",
+  "note": "Used for things that are messy or unwanted; for a neutral \"full of\" use いっぱい.",
+  "examples": [
+   {
+    "ja": "この本は間違いだらけだ。",
+    "en": "This book is full of mistakes.",
+    "source": "tatoeba",
+    "sourceId": "219654",
+    "enSourceId": "56975",
+    "form": "だらけ"
+   },
+   {
+    "ja": "うちの庭は雑草だらけだった。",
+    "en": "Our garden was full of weeds.",
+    "source": "tatoeba",
+    "sourceId": "228168",
+    "enSourceId": "65522",
+    "form": "だらけ"
+   },
+   {
+    "ja": "せっけんだらけの手で私にさわらないで。",
+    "en": "Don't touch me with your soapy hands.",
+    "source": "tatoeba",
+    "sourceId": "214032",
+    "enSourceId": "51322",
+    "form": "だらけ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "だらけ",
+   "choices": [
+    "だらけ",
+    "らしい",
+    "ながら",
+    "ように"
+   ]
+  },
+  "order": 73
+ },
+ {
+  "id": "n3-tate",
+  "level": "N3",
+  "pattern": "〜たて",
+  "meaning": "freshly (done), just (made)",
+  "attach": "verb ます stem + たて (before a noun: たての + noun)",
+  "note": "Mostly for food and things just made or done: 焼きたて, 生みたて.",
+  "examples": [
+   {
+    "ja": "生みたての卵が欲しい。",
+    "en": "I want some fresh eggs.",
+    "source": "tatoeba",
+    "sourceId": "142815",
+    "enSourceId": "271754",
+    "form": "たて"
+   },
+   {
+    "ja": "焼きたてのケーキは容易に切れない。",
+    "en": "A freshly baked cake doesn't cut easily.",
+    "source": "tatoeba",
+    "sourceId": "146386",
+    "enSourceId": "268176",
+    "form": "たて"
+   },
+   {
+    "ja": "彼は大学を出たてのほやほやだ。",
+    "en": "He is fresh from college.",
+    "source": "tatoeba",
+    "sourceId": "102442",
+    "enSourceId": "301251",
+    "form": "たて"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "たて",
+   "choices": [
+    "たて",
+    "ながら",
+    "たい",
+    "そう"
+   ]
+  },
+  "order": 74
+ },
+ {
+  "id": "n3-ta-totan-ni",
+  "level": "N3",
+  "pattern": "〜たとたん(に)",
+  "meaning": "just as, the moment (that)",
+  "attach": "verb た form + とたん(に)",
+  "note": "The second part is something sudden or unexpected, not your own planned next step.",
+  "examples": [
+   {
+    "ja": "家を出たとたんに大雨が降り出した。",
+    "en": "I had hardly left home when it began to rain heavily.",
+    "source": "tatoeba",
+    "sourceId": "186986",
+    "enSourceId": "24123",
+    "form": "たとたんに"
+   },
+   {
+    "ja": "彼女は私を見たとたんに笑い出しました。",
+    "en": "The moment she saw me, she began laughing.",
+    "source": "tatoeba",
+    "sourceId": "89274",
+    "enSourceId": "314432",
+    "form": "たとたんに"
+   },
+   {
+    "ja": "電話を切ったとたんにまた鳴り出した。",
+    "en": "No sooner had I hung up than the phone started ringing again.",
+    "source": "tatoeba",
+    "sourceId": "124657",
+    "enSourceId": "279337",
+    "form": "たとたんに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "たとたんに",
+   "choices": [
+    "たとたんに",
+    "ながら",
+    "ましょう",
+    "ません"
+   ]
+  },
+  "order": 75
+ },
+ {
+  "id": "n3-kke",
+  "level": "N3",
+  "pattern": "〜っけ",
+  "meaning": "(trying to recall) was it?",
+  "attach": "plain form (often past) + っけ; noun / な-adjective + だっけ (polite: でしたっけ)",
+  "note": "Conversational; you ask yourself or someone else to remind you of something you once knew.",
+  "examples": [
+   {
+    "ja": "次の時間は何だっけ？",
+    "en": "What is the next class?",
+    "source": "tatoeba",
+    "sourceId": "150277",
+    "enSourceId": "264279",
+    "form": "っけ"
+   },
+   {
+    "ja": "何の話をしていたっけ？",
+    "en": "What were we talking about?",
+    "source": "tatoeba",
+    "sourceId": "187697",
+    "enSourceId": "24835",
+    "form": "っけ"
+   },
+   {
+    "ja": "ホテルの名前は何でしたっけ。思い出せないんです。",
+    "en": "What was the name of the hotel? I can't recall it.",
+    "source": "tatoeba",
+    "sourceId": "196185",
+    "enSourceId": "33361",
+    "form": "っけ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "っけ",
+   "choices": [
+    "っけ",
+    "っぽい",
+    "らしい",
+    "ので"
+   ]
+  },
+  "order": 76
+ },
+ {
+  "id": "n3-ppoi",
+  "level": "N3",
+  "pattern": "〜っぽい",
+  "meaning": "-ish, -like; tends to",
+  "attach": "verb ます stem / noun / い-adjective stem + っぽい",
+  "note": "On a verb stem it means \"tends to\" (忘れっぽい); on a noun or color it means \"-ish\" (黒っぽい).",
+  "examples": [
+   {
+    "ja": "彼は忘れっぽい。",
+    "en": "He is apt to forget.",
+    "source": "tatoeba",
+    "sourceId": "100010",
+    "enSourceId": "303687",
+    "form": "っぽい"
+   },
+   {
+    "ja": "体が熱っぽいんだ。",
+    "en": "I feel feverish.",
+    "source": "tatoeba",
+    "sourceId": "138015",
+    "enSourceId": "275220",
+    "form": "っぽい"
+   },
+   {
+    "ja": "彼は黒っぽいセーターを着ていた。",
+    "en": "He wore a dark sweater.",
+    "source": "tatoeba",
+    "sourceId": "107239",
+    "enSourceId": "296447",
+    "form": "っぽい"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "っぽい",
+   "choices": [
+    "っぽい",
+    "がる",
+    "ずつ",
+    "ながら"
+   ]
+  },
+  "order": 77
+ },
+ {
+  "id": "n3-tsui",
+  "level": "N3",
+  "pattern": "つい",
+  "meaning": "without meaning to, can't help (doing)",
+  "attach": "つい + verb (often 〜てしまう)",
+  "note": "Before a time word (つい最近) つい means \"just, only\" instead.",
+  "examples": [
+   {
+    "ja": "つい眠ってしまった。",
+    "en": "I couldn't help falling asleep.",
+    "source": "tatoeba",
+    "sourceId": "202594",
+    "enSourceId": "39828",
+    "form": "つい"
+   },
+   {
+    "ja": "甘い物にはつい手が出てしまう。",
+    "en": "I can't resist sweet things.",
+    "source": "tatoeba",
+    "sourceId": "183881",
+    "enSourceId": "21006",
+    "form": "つい"
+   },
+   {
+    "ja": "ついうっかりしてバスを乗り間違えた。",
+    "en": "I wasn't being mindful and got on a wrong bus by mistake.",
+    "source": "tatoeba",
+    "sourceId": "202697",
+    "enSourceId": "39932",
+    "form": "つい"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "つい",
+   "choices": [
+    "つい",
+    "ぜひ",
+    "もし",
+    "決して"
+   ]
+  },
+  "order": 78
+ },
+ {
+  "id": "n3-tsuide-ni",
+  "level": "N3",
+  "pattern": "〜ついでに",
+  "meaning": "while (doing), on the way, while you're at it",
+  "attach": "verb plain form / noun (+ の) + ついでに; also alone: ついでに",
+  "note": "The ついでに action is an extra, done along with the main one at little extra effort.",
+  "examples": [
+   {
+    "ja": "あなたが入れるついでに私にもコーヒーを入れてください。",
+    "en": "While you are about it, please make a cup of coffee for me, too.",
+    "source": "tatoeba",
+    "sourceId": "233963",
+    "enSourceId": "71336",
+    "form": "ついでに"
+   },
+   {
+    "ja": "彼を迎えに行って、ついでにこの手紙をポストに入れておいて。",
+    "en": "Go and meet him, and while you're about it mail this letter.",
+    "source": "tatoeba",
+    "sourceId": "95908",
+    "enSourceId": "307797",
+    "form": "ついでに"
+   },
+   {
+    "ja": "父がついでに私を飛行場まで送ってくれることになっている。",
+    "en": "My father is dropping me off at the airport along the way.",
+    "source": "tatoeba",
+    "sourceId": "84881",
+    "enSourceId": "318832",
+    "form": "ついでに"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ついでに",
+   "choices": [
+    "ついでに",
+    "ばかり",
+    "しか",
+    "ほど"
+   ]
+  },
+  "order": 79
+ },
+ {
+  "id": "n3-tsumori-de",
+  "level": "N3",
+  "pattern": "〜つもりで",
+  "meaning": "with the intention of, meaning it as",
+  "attach": "verb dictionary form / noun + の + つもりで",
+  "note": "Tells the intention behind the action that follows it.",
+  "examples": [
+   {
+    "ja": "父は家を建てるつもりで土地を買いました。",
+    "en": "My father has bought land with a view to building a house.",
+    "source": "tatoeba",
+    "sourceId": "84630",
+    "enSourceId": "319084",
+    "form": "つもりで"
+   },
+   {
+    "ja": "私は教師になるつもりで英語を学び始めた。",
+    "en": "I started to learn English with the aim of becoming a teacher.",
+    "source": "tatoeba",
+    "sourceId": "157597",
+    "enSourceId": "256934",
+    "form": "つもりで"
+   },
+   {
+    "ja": "私はジョークのつもりでそれを言ったのだ。",
+    "en": "I said it by way of a joke.",
+    "source": "tatoeba",
+    "sourceId": "160603",
+    "enSourceId": "253917",
+    "form": "つもりで"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "つもりで",
+   "choices": [
+    "つもりで",
+    "ばかり",
+    "さえ",
+    "しか"
+   ]
+  },
+  "order": 80
+ },
+ {
+  "id": "n3-te-goran",
+  "level": "N3",
+  "pattern": "〜てごらん",
+  "meaning": "try (doing), have a go",
+  "attach": "verb て form + ごらん (fuller form: ごらんなさい)",
+  "note": "Said to children or people below you; to a superior say 〜てみてください.",
+  "examples": [
+   {
+    "ja": "あの山を見てごらん。",
+    "en": "Look at that mountain.",
+    "source": "tatoeba",
+    "sourceId": "230990",
+    "enSourceId": "68358",
+    "form": "てごらん"
+   },
+   {
+    "ja": "もう一度読んでごらん。",
+    "en": "Read it once more, please.",
+    "source": "tatoeba",
+    "sourceId": "194299",
+    "enSourceId": "31472",
+    "form": "でごらん"
+   },
+   {
+    "ja": "このセーターを着てごらんなさい。",
+    "en": "Try on this sweater.",
+    "source": "tatoeba",
+    "sourceId": "223601",
+    "enSourceId": "60937",
+    "form": "てごらん"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "てごらん",
+   "choices": [
+    "てごらん",
+    "ながら",
+    "たい",
+    "ない"
+   ]
+  },
+  "order": 81
+ },
+ {
+  "id": "n3-to-iu-koto-da",
+  "level": "N3",
+  "pattern": "〜ということだ・〜とのことだ",
+  "meaning": "I hear that, they say; that means",
+  "attach": "plain form + ということだ / とのことだ",
+  "note": "とのことだ is more formal and only passes on what you heard, often a message; ということだ can also sum up a meaning (\"so that means...\").",
+  "examples": [
+   {
+    "ja": "天気予報によると、明日は快晴になるということだ。",
+    "en": "According to the weather forecast, it will clear up tomorrow.",
+    "source": "tatoeba",
+    "sourceId": "125088",
+    "enSourceId": "278905",
+    "form": "ということだ"
+   },
+   {
+    "ja": "兄があなたによろしくとのことです。",
+    "en": "My brother sends you his regards.",
+    "source": "tatoeba",
+    "sourceId": "176636",
+    "enSourceId": "237827",
+    "form": "とのことです"
+   },
+   {
+    "ja": "それでは、あなたは来ないということですか。",
+    "en": "Does that mean you won't come?",
+    "source": "tatoeba",
+    "sourceId": "205771",
+    "enSourceId": "43015",
+    "form": "ということです"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "とのことです",
+   "choices": [
+    "とのことです",
+    "ようです",
+    "ばかりです",
+    "ところです"
+   ]
+  },
+  "order": 82
+ },
+ {
+  "id": "n3-to-wa-kagiranai",
+  "level": "N3",
+  "pattern": "〜とは限らない",
+  "meaning": "not necessarily, not always",
+  "attach": "plain form + とは限らない; noun / な-adjective (+ だ) + とは限らない",
+  "note": "Often with 必ずしも, いつも or みんな.",
+  "examples": [
+   {
+    "ja": "金持ちが幸せとは限らない。",
+    "en": "The rich are not always happy.",
+    "source": "tatoeba",
+    "sourceId": "179683",
+    "enSourceId": "18514",
+    "form": "とは限らない"
+   },
+   {
+    "ja": "全ての鳥が飛べるとは限らない。",
+    "en": "Not all birds can fly.",
+    "source": "tatoeba",
+    "sourceId": "214408",
+    "enSourceId": "51700",
+    "form": "とは限らない"
+   },
+   {
+    "ja": "日曜日はいつも家にいるとは限らない。",
+    "en": "I'm not always home on Sundays.",
+    "source": "tatoeba",
+    "sourceId": "122141",
+    "enSourceId": "281862",
+    "form": "とは限らない"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "とは限らない",
+   "choices": [
+    "とは限らない",
+    "に違いない",
+    "はずだ",
+    "そうだ"
+   ]
+  },
+  "order": 83
+ },
+ {
+  "id": "n3-tokoroga",
+  "level": "N3",
+  "pattern": "ところが",
+  "meaning": "however, but (unexpectedly)",
+  "attach": "at the start of a sentence, after a statement",
+  "note": "Shows a surprising turn; unlike しかし it is not used before a question or request.",
+  "examples": [
+   {
+    "ja": "ところが実はどうすることもできないのです。",
+    "en": "As it is, I can do nothing.",
+    "source": "tatoeba",
+    "sourceId": "200872",
+    "enSourceId": "38076",
+    "form": "ところが"
+   },
+   {
+    "ja": "ところが地球の磁場はごく弱いものです。",
+    "en": "But the earth's magnetic field is very weak.",
+    "source": "tatoeba",
+    "sourceId": "200873",
+    "enSourceId": "38077",
+    "form": "ところが"
+   },
+   {
+    "ja": "彼女は大丈夫だと言った。ところが実際はひどいけがをしていた。",
+    "en": "She said she was OK. In fact, she was terribly injured.",
+    "source": "tatoeba",
+    "sourceId": "88015",
+    "enSourceId": "315692",
+    "form": "ところが"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "ところが",
+   "choices": [
+    "ところが",
+    "だから",
+    "それから",
+    "ところで"
+   ]
+  },
+  "order": 84
+ },
+ {
+  "id": "n3-to-shitara",
+  "level": "N3",
+  "pattern": "〜としたら・〜とすれば・〜とすると",
+  "meaning": "supposing that, if",
+  "attach": "verb / い-adjective plain form, noun / な-adjective + だ + としたら・とすれば・とすると",
+  "note": "Imagines a situation that may not be real, then says what would follow.",
+  "examples": [
+   {
+    "ja": "１００万円持っているとしたらどうしますか。",
+    "en": "Supposing you had one million yen, what would you do with it?",
+    "source": "tatoeba",
+    "sourceId": "236104",
+    "enSourceId": "73480",
+    "form": "としたら"
+   },
+   {
+    "ja": "もう１度人生をやり直すとすれば音楽家になりたい。",
+    "en": "If I were to live again, I would like to be a musician.",
+    "source": "tatoeba",
+    "sourceId": "194545",
+    "enSourceId": "31718",
+    "form": "とすれば"
+   },
+   {
+    "ja": "君の話が本当だとすれば、私は何をすべきだろうか。",
+    "en": "Assuming what you say is true, what should I do?",
+    "source": "tatoeba",
+    "sourceId": "178002",
+    "enSourceId": "1500311",
+    "form": "とすれば"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "としたら",
+   "choices": [
+    "としたら",
+    "ながら",
+    "までに",
+    "ほど"
+   ]
+  },
+  "order": 85
+ },
+ {
+  "id": "n3-totemo-nai",
+  "level": "N3",
+  "pattern": "とても〜ない",
+  "meaning": "cannot possibly, no way",
+  "attach": "とても + verb potential negative (できない, 買えない...)",
+  "note": "With a negative, とても no longer means \"very\" but \"there's no way.\"",
+  "examples": [
+   {
+    "ja": "それはとてもできません。",
+    "en": "I cannot possibly do it.",
+    "source": "tatoeba",
+    "sourceId": "205444",
+    "enSourceId": "42688",
+    "form": "とても"
+   },
+   {
+    "ja": "とても車なんて買えないよ。",
+    "en": "I can't afford to buy a car.",
+    "source": "tatoeba",
+    "sourceId": "159275",
+    "enSourceId": "255249",
+    "form": "とても"
+   },
+   {
+    "ja": "とても彼には追いつけないよ。",
+    "en": "You can't hope to catch up with him.",
+    "source": "tatoeba",
+    "sourceId": "200567",
+    "enSourceId": "37768",
+    "form": "とても"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "とても",
+   "choices": [
+    "とても",
+    "ぜひ",
+    "どうぞ",
+    "ちょうど"
+   ]
+  },
+  "order": 86
+ },
+ {
+  "id": "n3-to-iu-no-wa",
+  "level": "N3",
+  "pattern": "〜というのは",
+  "meaning": "what ... means is, the reason is",
+  "attach": "noun / plain form + というのは; というのは at the start of a sentence gives a reason",
+  "note": "At the start of a sentence it means \"the reason is,\" often ending in から or ので.",
+  "examples": [
+   {
+    "ja": "ＵＮというのは何を表わしていますか。",
+    "en": "What does UN stand for?",
+    "source": "tatoeba",
+    "sourceId": "234789",
+    "enSourceId": "72166",
+    "form": "というのは"
+   },
+   {
+    "ja": "１０年というのは、長い年月だ。",
+    "en": "Ten years is a long time.",
+    "source": "tatoeba",
+    "sourceId": "236018",
+    "enSourceId": "73398",
+    "form": "というのは"
+   },
+   {
+    "ja": "私は早く寝た。というのは疲れていたので。",
+    "en": "I went to bed early, for I was tired.",
+    "source": "tatoeba",
+    "sourceId": "236840",
+    "enSourceId": "259169",
+    "form": "というのは"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "というのは",
+   "choices": [
+    "というのは",
+    "ために",
+    "までに",
+    "ながら"
+   ]
+  },
+  "order": 87
+ },
+ {
+  "id": "n3-to-iu-yori",
+  "level": "N3",
+  "pattern": "〜というより",
+  "meaning": "rather than, more ... than",
+  "attach": "noun / な-adjective stem / plain form + というより",
+  "note": "Often followed by むしろ: A というよりむしろ B, \"not so much A as B.\"",
+  "examples": [
+   {
+    "ja": "彼は天才というより努力家だ。",
+    "en": "He is not so much a genius as a hard worker.",
+    "source": "tatoeba",
+    "sourceId": "101928",
+    "enSourceId": "301765",
+    "form": "というより"
+   },
+   {
+    "ja": "ヘレンは美しいというよりかわいい。",
+    "en": "Helen is more pretty than beautiful.",
+    "source": "tatoeba",
+    "sourceId": "196654",
+    "enSourceId": "33833",
+    "form": "というより"
+   },
+   {
+    "ja": "私は悲しいというよりは腹が立った。",
+    "en": "I was more angry than sad.",
+    "source": "tatoeba",
+    "sourceId": "153158",
+    "enSourceId": "261386",
+    "form": "というより"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "というより",
+   "choices": [
+    "というより",
+    "について",
+    "ばかり",
+    "までに"
+   ]
+  },
+  "order": 88
+ },
+ {
+  "id": "n3-to-tomo-ni",
+  "level": "N3",
+  "pattern": "〜と共に",
+  "meaning": "together with, along with, as",
+  "attach": "noun + と共に; verb dictionary form + と共に",
+  "note": "A more formal と一緒に; with time or change it means \"as\": 年とともに.",
+  "examples": [
+   {
+    "ja": "私と共に来てくれませんか。",
+    "en": "Would you mind coming with me?",
+    "source": "tatoeba",
+    "sourceId": "164886",
+    "enSourceId": "249621",
+    "form": "と共に"
+   },
+   {
+    "ja": "彼女は友人達とともに立ち去った。",
+    "en": "She went off with her friends.",
+    "source": "tatoeba",
+    "sourceId": "86442",
+    "enSourceId": "317269",
+    "form": "とともに"
+   },
+   {
+    "ja": "年とともに彼女の髪は白くなった。",
+    "en": "Her hair became gray with the years.",
+    "source": "tatoeba",
+    "sourceId": "121855",
+    "enSourceId": "282149",
+    "form": "とともに"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "とともに",
+   "choices": [
+    "とともに",
+    "にとって",
+    "までに",
+    "として"
+   ]
+  },
+  "order": 89
+ },
+ {
+  "id": "n3-to-itte-mo",
+  "level": "N3",
+  "pattern": "〜といっても",
+  "meaning": "although, even if one says",
+  "attach": "noun / plain form + といっても",
+  "note": "Says something is less than its name suggests: \"I say X, but really only a little.\"",
+  "examples": [
+   {
+    "ja": "彼の作品を知っているといってもほんの少しです。",
+    "en": "My acquaintance with his works is slight.",
+    "source": "tatoeba",
+    "sourceId": "117264",
+    "enSourceId": "286400",
+    "form": "といっても"
+   },
+   {
+    "ja": "先生といってもいろいろある。",
+    "en": "There are teachers and then there are teachers.",
+    "source": "tatoeba",
+    "sourceId": "141760",
+    "enSourceId": "272810",
+    "form": "といっても"
+   },
+   {
+    "ja": "宿屋といってもまるで丸太小屋のようだった。",
+    "en": "The inn was no better than a log cabin.",
+    "source": "tatoeba",
+    "sourceId": "147897",
+    "enSourceId": "266663",
+    "form": "といっても"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "といっても",
+   "choices": [
+    "といっても",
+    "ながら",
+    "までに",
+    "ために"
+   ]
+  },
+  "order": 90
+ },
+ {
+  "id": "n3-nazenara",
+  "level": "N3",
+  "pattern": "なぜなら(〜から)",
+  "meaning": "because, the reason is",
+  "attach": "at the start of a sentence or clause; the reason usually ends in から(だ)",
+  "note": "Rather formal; in conversation people usually just add から.",
+  "examples": [
+   {
+    "ja": "なぜなら彼が招待したからです。",
+    "en": "Because he invited me.",
+    "source": "tatoeba",
+    "sourceId": "199223",
+    "enSourceId": "36424",
+    "form": "なぜなら"
+   },
+   {
+    "ja": "彼らは泳がなかった、なぜなら寒かったからである。",
+    "en": "They didn't swim because it was cold.",
+    "source": "tatoeba",
+    "sourceId": "97517",
+    "enSourceId": "306185",
+    "form": "なぜなら"
+   },
+   {
+    "ja": "私は山に登る、なぜならそれがそこにあるからだ。",
+    "en": "I climb mountains because they are there.",
+    "source": "tatoeba",
+    "sourceId": "156657",
+    "enSourceId": "257877",
+    "form": "なぜなら"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "なぜなら",
+   "choices": [
+    "なぜなら",
+    "だから",
+    "それから",
+    "ところで"
+   ]
+  },
+  "order": 91
+ },
+ {
+  "id": "n3-nanka",
+  "level": "N3",
+  "pattern": "〜なんか・〜なんて",
+  "meaning": "things like, such a thing as",
+  "attach": "noun + なんか / なんて",
+  "note": "Casual; makes the thing sound unimportant or unwanted, and often comes before a negative.",
+  "examples": [
+   {
+    "ja": "犬なんかちっとも恐くない。",
+    "en": "I am not in the least afraid of dogs.",
+    "source": "tatoeba",
+    "sourceId": "175332",
+    "enSourceId": "239134",
+    "form": "なんか"
+   },
+   {
+    "ja": "着物なんて、年に一回しか着ないよ。",
+    "en": "I only wear a kimono about once a year.",
+    "source": "tatoeba",
+    "sourceId": "126597",
+    "enSourceId": "277452",
+    "form": "なんて"
+   },
+   {
+    "ja": "食欲なんてありません。",
+    "en": "I don't feel like eating.",
+    "source": "tatoeba",
+    "sourceId": "145768",
+    "enSourceId": "268794",
+    "form": "なんて"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "なんか",
+   "choices": [
+    "なんか",
+    "について",
+    "までに",
+    "ずつ"
+   ]
+  },
+  "order": 92
+ },
+ {
+  "id": "n3-ni-kagiru",
+  "level": "N3",
+  "pattern": "〜に限る",
+  "meaning": "nothing beats, it's best to",
+  "attach": "noun + に限る; verb dictionary / ない form + に限る",
+  "note": "A personal opinion; in notices 〜に限る can also mean \"limited to.\"",
+  "examples": [
+   {
+    "ja": "夏はアイスクリームに限る。",
+    "en": "There is nothing like ice cream in the summer.",
+    "source": "tatoeba",
+    "sourceId": "187212",
+    "enSourceId": "24349",
+    "form": "に限る"
+   },
+   {
+    "ja": "ハイキングは秋に限る。",
+    "en": "Autumn is the best season for going on hikes.",
+    "source": "tatoeba",
+    "sourceId": "198349",
+    "enSourceId": "35540",
+    "form": "に限る"
+   },
+   {
+    "ja": "雨の日は外に出ないに限る。",
+    "en": "The best bet on a rainy day is to remain indoors.",
+    "source": "tatoeba",
+    "sourceId": "189566",
+    "enSourceId": "26719",
+    "form": "に限る"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "に限る",
+   "choices": [
+    "に限る",
+    "について",
+    "によって",
+    "までに"
+   ]
+  },
+  "order": 93
+ },
+ {
+  "id": "n3-ni-kawatte",
+  "level": "N3",
+  "pattern": "〜に代わって",
+  "meaning": "on behalf of, instead of",
+  "attach": "noun + に代わって",
+  "note": "Someone does what another person would normally do.",
+  "examples": [
+   {
+    "ja": "ジョンが妹に代わって答えた。",
+    "en": "John answered for his sister.",
+    "source": "tatoeba",
+    "sourceId": "215515",
+    "enSourceId": "52817",
+    "form": "に代わって"
+   },
+   {
+    "ja": "弟が私に代わってそれをやった。",
+    "en": "My brother did it on my behalf.",
+    "source": "tatoeba",
+    "sourceId": "125469",
+    "enSourceId": "1192593",
+    "form": "に代わって"
+   },
+   {
+    "ja": "私は母に代わってあなたに手紙を書いています。",
+    "en": "I am writing to you on behalf of my mother.",
+    "source": "tatoeba",
+    "sourceId": "152861",
+    "enSourceId": "261686",
+    "form": "に代わって"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "に代わって",
+   "choices": [
+    "に代わって",
+    "までに",
+    "ずつ",
+    "ほど"
+   ]
+  },
+  "order": 94
+ },
+ {
+  "id": "n3-ni-yotte",
+  "level": "N3",
+  "pattern": "〜によって・〜による",
+  "meaning": "by, due to, depending on",
+  "attach": "noun + によって; noun + による (+ noun)",
+  "note": "Also marks who did it in a passive sentence; によると (according to) is a different pattern.",
+  "examples": [
+   {
+    "ja": "制服は学校によって違う。",
+    "en": "Uniforms differ from school to school.",
+    "source": "tatoeba",
+    "sourceId": "143308",
+    "enSourceId": "271259",
+    "form": "によって"
+   },
+   {
+    "ja": "その絵はピカソによってかかれた。",
+    "en": "The picture was painted by Picasso.",
+    "source": "tatoeba",
+    "sourceId": "211731",
+    "enSourceId": "49008",
+    "form": "によって"
+   },
+   {
+    "ja": "明日の予定は、天候によるね。",
+    "en": "Our plans for tomorrow depend on the weather.",
+    "source": "tatoeba",
+    "sourceId": "80484",
+    "enSourceId": "323233",
+    "form": "による"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "によって",
+   "choices": [
+    "によって",
+    "について",
+    "にとって",
+    "に対して"
+   ]
+  },
+  "order": 95
+ },
+ {
+  "id": "n3-ni-taishite",
+  "level": "N3",
+  "pattern": "〜に対して・〜に対する",
+  "meaning": "toward, against, in response to",
+  "attach": "noun + に対して; noun + に対する + noun",
+  "note": "Points an attitude or action at someone or something; before a noun use に対する.",
+  "examples": [
+   {
+    "ja": "彼女は動物に対して優しい。",
+    "en": "She is gentle to animals.",
+    "source": "tatoeba",
+    "sourceId": "87698",
+    "enSourceId": "316010",
+    "form": "に対して"
+   },
+   {
+    "ja": "彼は私の質問に対してうなずいた。",
+    "en": "He nodded in response to my question.",
+    "source": "tatoeba",
+    "sourceId": "105809",
+    "enSourceId": "297878",
+    "form": "に対して"
+   },
+   {
+    "ja": "これが私の手紙に対する彼の返事だ。",
+    "en": "This is his answer to my letter.",
+    "source": "tatoeba",
+    "sourceId": "218889",
+    "enSourceId": "56204",
+    "form": "に対する"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "に対する",
+   "choices": [
+    "に対する",
+    "について",
+    "にとって",
+    "に比べて"
+   ]
+  },
+  "order": 96
+ },
+ {
+  "id": "n3-ni-kanshite",
+  "level": "N3",
+  "pattern": "〜に関して・〜に関する",
+  "meaning": "about, regarding",
+  "attach": "noun + に関して; noun + に関する + noun",
+  "note": "A more formal について; before a noun use に関する.",
+  "examples": [
+   {
+    "ja": "サムは仕事に関してまじめです。",
+    "en": "Sam is serious about his work.",
+    "source": "tatoeba",
+    "sourceId": "216718",
+    "enSourceId": "54024",
+    "form": "に関して"
+   },
+   {
+    "ja": "このことに関してまた君に電話するよ。",
+    "en": "I'll get in touch with you again about this matter.",
+    "source": "tatoeba",
+    "sourceId": "223783",
+    "enSourceId": "61119",
+    "form": "に関して"
+   },
+   {
+    "ja": "彼女は動物に関する本を書いた。",
+    "en": "She wrote a book about animals.",
+    "source": "tatoeba",
+    "sourceId": "87699",
+    "enSourceId": "316009",
+    "form": "に関する"
+   }
+  ],
+  "blank": {
+   "example": 2,
+   "answer": "に関する",
+   "choices": [
+    "に関する",
+    "に比べて",
+    "にとって",
+    "にしては"
+   ]
+  },
+  "order": 97
+ },
+ {
+  "id": "n3-ni-shite-wa",
+  "level": "N3",
+  "pattern": "〜にしては",
+  "meaning": "for (a ...), considering",
+  "attach": "noun / verb plain form + にしては",
+  "note": "The result is not what you would expect from that starting point.",
+  "examples": [
+   {
+    "ja": "６月にしては寒い朝だ。",
+    "en": "It is a cold morning for June.",
+    "source": "tatoeba",
+    "sourceId": "235070",
+    "enSourceId": "72449",
+    "form": "にしては"
+   },
+   {
+    "ja": "ビリーは彼の年にしてはとても背が高い。",
+    "en": "Billy is very tall for his age.",
+    "source": "tatoeba",
+    "sourceId": "197410",
+    "enSourceId": "34596",
+    "form": "にしては"
+   },
+   {
+    "ja": "中古車にしてはこの値段はやや高い。",
+    "en": "The price is kind of high for a used car.",
+    "source": "tatoeba",
+    "sourceId": "126512",
+    "enSourceId": "277477",
+    "form": "にしては"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "にしては",
+   "choices": [
+    "にしては",
+    "にとって",
+    "について",
+    "によって"
+   ]
+  },
+  "order": 98
+ },
+ {
+  "id": "n3-ba-hodo",
+  "level": "N3",
+  "pattern": "〜ば〜ほど",
+  "meaning": "the more ..., the more ...",
+  "attach": "ば form + the same word in plain form + ほど (い-adjective: 〜ければ〜いほど)",
+  "note": null,
+  "examples": [
+   {
+    "ja": "早ければ早いほどいい。",
+    "en": "The sooner, the better.",
+    "source": "tatoeba",
+    "sourceId": "139697",
+    "enSourceId": "2308",
+    "form": "ほど"
+   },
+   {
+    "ja": "彼を知れば知るほど、私は彼が好きになる。",
+    "en": "The more I know him, the more I like him.",
+    "source": "tatoeba",
+    "sourceId": "95812",
+    "enSourceId": "307893",
+    "form": "ほど"
+   },
+   {
+    "ja": "注意すればするほど、ミスをしなくなる。",
+    "en": "The more careful you are, the fewer mistakes you make.",
+    "source": "tatoeba",
+    "sourceId": "126343",
+    "enSourceId": "277648",
+    "form": "ほど"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ほど",
+   "choices": [
+    "ほど",
+    "のに",
+    "まで",
+    "ので"
+   ]
+  },
+  "order": 99
+ },
+ {
+  "id": "n3-ni-tsurete",
+  "level": "N3",
+  "pattern": "〜につれて",
+  "meaning": "as ..., (so) ...",
+  "attach": "verb dictionary form / noun + につれて",
+  "note": "Both halves are gradual changes that move together.",
+  "examples": [
+   {
+    "ja": "夜が更けるにつれて寒くなった。",
+    "en": "It became colder as the night wore on.",
+    "source": "tatoeba",
+    "sourceId": "79769",
+    "enSourceId": "323948",
+    "form": "につれて"
+   },
+   {
+    "ja": "彼は年をとるにつれてやさしくなった。",
+    "en": "As he grew older, he became gentler.",
+    "source": "tatoeba",
+    "sourceId": "101355",
+    "enSourceId": "302341",
+    "form": "につれて"
+   },
+   {
+    "ja": "時がたつにつれてそのことが理解できるだろう。",
+    "en": "You will understand it as time passes.",
+    "source": "tatoeba",
+    "sourceId": "150702",
+    "enSourceId": "263855",
+    "form": "につれて"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "につれて",
+   "choices": [
+    "につれて",
+    "について",
+    "にとって",
+    "に対して"
+   ]
+  },
+  "order": 100
+ },
+ {
+  "id": "n3-bakari-de-naku",
+  "level": "N3",
+  "pattern": "〜ばかりでなく",
+  "meaning": "not only ... but also",
+  "attach": "noun / verb & い-adjective plain form / な-adjective + な + ばかりでなく",
+  "note": "The second part usually takes も; だけでなく means the same.",
+  "examples": [
+   {
+    "ja": "彼は英語ばかりでなくドイツ語も話せる。",
+    "en": "He can speak not only English but also German.",
+    "source": "tatoeba",
+    "sourceId": "109693",
+    "enSourceId": "293997",
+    "form": "ばかりでなく"
+   },
+   {
+    "ja": "彼女は親切なばかりでなく正直である。",
+    "en": "She is not only kind but honest.",
+    "source": "tatoeba",
+    "sourceId": "88521",
+    "enSourceId": "309988",
+    "form": "ばかりでなく"
+   },
+   {
+    "ja": "彼女は美しいばかりでなく才能もあった。",
+    "en": "She was not merely beautiful, but also talented.",
+    "source": "tatoeba",
+    "sourceId": "87092",
+    "enSourceId": "316616",
+    "form": "ばかりでなく"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ばかりでなく",
+   "choices": [
+    "ばかりでなく",
+    "によって",
+    "に対して",
+    "にとって"
+   ]
+  },
+  "order": 101
+ },
+ {
+  "id": "n3-wa-betsu-to-shite",
+  "level": "N3",
+  "pattern": "〜は別として",
+  "meaning": "apart from, setting aside",
+  "attach": "noun + は別として",
+  "note": null,
+  "examples": [
+   {
+    "ja": "猫は別として動物は好きだ。",
+    "en": "Apart from cats, I like animals.",
+    "source": "tatoeba",
+    "sourceId": "121932",
+    "enSourceId": "282071",
+    "form": "は別として"
+   },
+   {
+    "ja": "妹は別として、私の家族はテレビを見ません。",
+    "en": "Apart from my sister, my family doesn't watch TV.",
+    "source": "tatoeba",
+    "sourceId": "81368",
+    "enSourceId": "322347",
+    "form": "は別として"
+   },
+   {
+    "ja": "値段は別として、そのドレスは私に似合わない。",
+    "en": "Apart from the cost, the dress doesn't suit me.",
+    "source": "tatoeba",
+    "sourceId": "127119",
+    "enSourceId": "276970",
+    "form": "は別として"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "は別として",
+   "choices": [
+    "は別として",
+    "について",
+    "にとって",
+    "によって"
+   ]
+  },
+  "order": 102
+ },
+ {
+  "id": "n3-beki-da",
+  "level": "N3",
+  "pattern": "〜べきだ",
+  "meaning": "should, ought to",
+  "attach": "verb dictionary form + べきだ (する → すべき or するべき)",
+  "note": "States what is right or proper; stronger than ほうがいい.",
+  "examples": [
+   {
+    "ja": "子供は外で遊ぶべきだ。",
+    "en": "Children should play outside.",
+    "source": "tatoeba",
+    "sourceId": "168544",
+    "enSourceId": "245948",
+    "form": "べきだ"
+   },
+   {
+    "ja": "真実を言うべきだ。",
+    "en": "You should tell the truth.",
+    "source": "tatoeba",
+    "sourceId": "144981",
+    "enSourceId": "269582",
+    "form": "べきだ"
+   },
+   {
+    "ja": "君はもっと注意すべきだ。",
+    "en": "You should be more careful.",
+    "source": "tatoeba",
+    "sourceId": "177510",
+    "enSourceId": "16359",
+    "form": "べきだ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "べきだ",
+   "choices": [
+    "べきだ",
+    "はずがない",
+    "ことがある",
+    "かもしれない"
+   ]
+  },
+  "order": 103
+ },
+ {
+  "id": "n3-beki-de-wa-nai",
+  "level": "N3",
+  "pattern": "〜べきではない",
+  "meaning": "should not",
+  "attach": "verb dictionary form + べきではない (する → すべき or するべき)",
+  "note": "Advice about what is not proper; softer than てはいけない.",
+  "examples": [
+   {
+    "ja": "そんな大声で話すべきではない。",
+    "en": "You should not speak so loud.",
+    "source": "tatoeba",
+    "sourceId": "204069",
+    "enSourceId": "41311",
+    "form": "べきではない"
+   },
+   {
+    "ja": "他人の悪口を言うべきではない。",
+    "en": "You should not speak ill of others.",
+    "source": "tatoeba",
+    "sourceId": "138523",
+    "enSourceId": "274642",
+    "form": "べきではない"
+   },
+   {
+    "ja": "人を外見で判断すべきではない。",
+    "en": "You shouldn't judge a person by his looks.",
+    "source": "tatoeba",
+    "sourceId": "144406",
+    "enSourceId": "270049",
+    "form": "べきではない"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "べきではない",
+   "choices": [
+    "べきではない",
+    "ことがある",
+    "ようにする",
+    "かもしれない"
+   ]
+  },
+  "order": 104
+ },
+ {
+  "id": "n3-betsu-ni-nai",
+  "level": "N3",
+  "pattern": "別に〜ない",
+  "meaning": "not particularly, not really",
+  "attach": "別に + negative",
+  "note": "Said alone, いや、別に is a casual \"no, not really\".",
+  "examples": [
+   {
+    "ja": "別に特定の人をさして言っているのではない。",
+    "en": "I am not alluding to any person in particular.",
+    "source": "tatoeba",
+    "sourceId": "83437",
+    "enSourceId": "320279",
+    "form": "別に"
+   },
+   {
+    "ja": "これは別に間違ったことではない。",
+    "en": "There is nothing wrong with this.",
+    "source": "tatoeba",
+    "sourceId": "218096",
+    "enSourceId": "55407",
+    "form": "別に"
+   },
+   {
+    "ja": "「何かする事があるの」「いや別に」",
+    "en": "\"Do you have anything to do?\" \"No, not really.\"",
+    "source": "tatoeba",
+    "sourceId": "236388",
+    "enSourceId": "73754",
+    "form": "別に"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "別に",
+   "choices": [
+    "別に",
+    "ぜひ",
+    "もし",
+    "たとえ"
+   ]
+  },
+  "order": 105
+ },
+ {
+  "id": "n3-hodo",
+  "level": "N3",
+  "pattern": "〜ほど",
+  "meaning": "to the point that, so ... that",
+  "attach": "verb / い-adjective plain form, な-adjective + な, noun + ほど",
+  "note": "Shows how far something goes, often with an exaggeration; くらい works the same way.",
+  "examples": [
+   {
+    "ja": "目が回るほど忙しいよ。",
+    "en": "I'm so busy it makes my head spin.",
+    "source": "tatoeba",
+    "sourceId": "80015",
+    "enSourceId": "4584600",
+    "form": "ほど"
+   },
+   {
+    "ja": "その風景は言い表せないほど美しい。",
+    "en": "The view is beautiful beyond words.",
+    "source": "tatoeba",
+    "sourceId": "206928",
+    "enSourceId": "44178",
+    "form": "ほど"
+   },
+   {
+    "ja": "お腹がよじれるほど笑ったよ。",
+    "en": "I doubled over with laughter.",
+    "source": "tatoeba",
+    "sourceId": "226687",
+    "enSourceId": "64030",
+    "form": "ほど"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ほど",
+   "choices": [
+    "ほど",
+    "ながら",
+    "たり",
+    "まま"
+   ]
+  },
+  "order": 106
+ },
+ {
+  "id": "n3-masaka",
+  "level": "N3",
+  "pattern": "まさか",
+  "meaning": "no way, surely not",
+  "attach": "まさか + 〜とは思わなかった / 〜とは思えない / 〜ないだろう",
+  "note": "Said alone, まさか！ means \"no way!\".",
+  "examples": [
+   {
+    "ja": "まさか彼に会えるとは思わなかった。",
+    "en": "He was the last person I expected to see.",
+    "source": "tatoeba",
+    "sourceId": "195665",
+    "enSourceId": "32839",
+    "form": "まさか"
+   },
+   {
+    "ja": "まさか彼女がそんな事をやるとはおもえない。",
+    "en": "I hardly think she'd do that.",
+    "source": "tatoeba",
+    "sourceId": "195664",
+    "enSourceId": "32838",
+    "form": "まさか"
+   },
+   {
+    "ja": "まさかあれは私たちの探している家じゃないだろう。",
+    "en": "That wouldn't be the house we're looking for, surely.",
+    "source": "tatoeba",
+    "sourceId": "195682",
+    "enSourceId": "32857",
+    "form": "まさか"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "まさか",
+   "choices": [
+    "まさか",
+    "たとえ",
+    "もし",
+    "ぜひ"
+   ]
+  },
+  "order": 107
+ },
+ {
+  "id": "n3-marude",
+  "level": "N3",
+  "pattern": "まるで(〜ようだ)",
+  "meaning": "just like, as if",
+  "attach": "まるで + noun の / verb plain form + ようだ; まるで + noun / plain form + みたいだ",
+  "note": "With a negative, まるで means \"not at all\".",
+  "examples": [
+   {
+    "ja": "彼女はまるで先生のように話します。",
+    "en": "She speaks as if she were a teacher.",
+    "source": "tatoeba",
+    "sourceId": "91437",
+    "enSourceId": "312276",
+    "form": "まるで"
+   },
+   {
+    "ja": "まるで夢を見ているようだよ。",
+    "en": "I feel as if I were dreaming.",
+    "source": "tatoeba",
+    "sourceId": "158843",
+    "enSourceId": "255684",
+    "form": "まるで"
+   },
+   {
+    "ja": "その犬はまるで人間みたいだ。",
+    "en": "This dog is almost human.",
+    "source": "tatoeba",
+    "sourceId": "210995",
+    "enSourceId": "48266",
+    "form": "まるで"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "まるで",
+   "choices": [
+    "まるで",
+    "まさか",
+    "別に",
+    "ちっとも"
+   ]
+  },
+  "order": 108
+ },
+ {
+  "id": "n3-wari-ni",
+  "level": "N3",
+  "pattern": "〜割に",
+  "meaning": "considering, for",
+  "attach": "noun + の + 割に(は); な-adjective + な + 割に(は); verb / い-adjective plain form + 割に(は)",
+  "note": "Often written in kana (わりに) and followed by は.",
+  "examples": [
+   {
+    "ja": "その少年は年の割に背が高い。",
+    "en": "The boy is tall for his age.",
+    "source": "tatoeba",
+    "sourceId": "209037",
+    "enSourceId": "46297",
+    "form": "割に"
+   },
+   {
+    "ja": "彼は経験がないわりによくやる。",
+    "en": "He does well considering that he has no experience.",
+    "source": "tatoeba",
+    "sourceId": "107988",
+    "enSourceId": "295697",
+    "form": "わりに"
+   },
+   {
+    "ja": "この布は値段の割に品質が良い。",
+    "en": "This cloth is good in quality for its price.",
+    "source": "tatoeba",
+    "sourceId": "220078",
+    "enSourceId": "57398",
+    "form": "割に"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "割に",
+   "choices": [
+    "割に",
+    "までに",
+    "ように",
+    "ばかり"
+   ]
+  },
+  "order": 109
+ },
+ {
+  "id": "n3-muki",
+  "level": "N3",
+  "pattern": "〜向き",
+  "meaning": "suitable for",
+  "attach": "noun + 向き (だ / の + noun)",
+  "note": "向き means it happens to suit someone; 向け means it was made for them on purpose.",
+  "examples": [
+   {
+    "ja": "その映画は子供向きだ。",
+    "en": "This movie is suitable for children.",
+    "source": "tatoeba",
+    "sourceId": "212256",
+    "enSourceId": "49537",
+    "form": "向き"
+   },
+   {
+    "ja": "この本は初心者向きである。",
+    "en": "This book is suitable for beginners.",
+    "source": "tatoeba",
+    "sourceId": "219595",
+    "enSourceId": "56917",
+    "form": "向き"
+   },
+   {
+    "ja": "これは若者向きの車です。",
+    "en": "This is a car for young people.",
+    "source": "tatoeba",
+    "sourceId": "218276",
+    "enSourceId": "55588",
+    "form": "向き"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "向き",
+   "choices": [
+    "向き",
+    "ながら",
+    "ように",
+    "ずつ"
+   ]
+  },
+  "order": 110
+ },
+ {
+  "id": "n3-mushiro",
+  "level": "N3",
+  "pattern": "むしろ",
+  "meaning": "rather, if anything",
+  "attach": "A より(も) むしろ B; also 〜というより むしろ",
+  "note": "Picks the second option as the better fit, often after より.",
+  "examples": [
+   {
+    "ja": "バスよりむしろ歩きたい。",
+    "en": "I'd rather walk than take a bus.",
+    "source": "tatoeba",
+    "sourceId": "198075",
+    "enSourceId": "35264",
+    "form": "むしろ"
+   },
+   {
+    "ja": "問題は費用よりむしろ時間だ。",
+    "en": "The problem is not so much the cost as the time.",
+    "source": "tatoeba",
+    "sourceId": "79806",
+    "enSourceId": "323911",
+    "form": "むしろ"
+   },
+   {
+    "ja": "彼女は歌手というよりむしろ女優だ。",
+    "en": "She is not so much a singer as an actress.",
+    "source": "tatoeba",
+    "sourceId": "90825",
+    "enSourceId": "312886",
+    "form": "むしろ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "むしろ",
+   "choices": [
+    "むしろ",
+    "めったに",
+    "ちっとも",
+    "なかなか"
+   ]
+  },
+  "order": 111
+ },
+ {
+  "id": "n3-you-to-shinai",
+  "level": "N3",
+  "pattern": "〜ようとしない",
+  "meaning": "won't (even try to), refuses to",
+  "attach": "verb volitional form + としない",
+  "note": "Used about someone else's stubborn refusal, not your own.",
+  "examples": [
+   {
+    "ja": "外に出ようとしない。",
+    "en": "He would not go out.",
+    "source": "tatoeba",
+    "sourceId": "184891",
+    "enSourceId": "22022",
+    "form": "ようとしない"
+   },
+   {
+    "ja": "ジョンはその質問に答えようとしない。",
+    "en": "John will not answer the question.",
+    "source": "tatoeba",
+    "sourceId": "215391",
+    "enSourceId": "52692",
+    "form": "ようとしない"
+   },
+   {
+    "ja": "彼は私の言うことなど聞こうとしない。",
+    "en": "He will not listen to me.",
+    "source": "tatoeba",
+    "sourceId": "105846",
+    "enSourceId": "291954",
+    "form": "こうとしない"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ようとしない",
+   "choices": [
+    "ようとしない",
+    "ようとする",
+    "てしまう",
+    "なければならない"
+   ]
+  },
+  "order": 112
+ },
+ {
+  "id": "n3-wake-ga-nai",
+  "level": "N3",
+  "pattern": "〜わけがない",
+  "meaning": "there's no way that, cannot be",
+  "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + の",
+  "note": "In speech が is often dropped: 分かるわけない.",
+  "examples": [
+   {
+    "ja": "私より年上のわけが無い。",
+    "en": "He cannot be older than I.",
+    "source": "tatoeba",
+    "sourceId": "152180",
+    "enSourceId": "262371",
+    "form": "わけが無い"
+   },
+   {
+    "ja": "そんなこと、分かるわけないでしょう。",
+    "en": "How should I know?",
+    "source": "tatoeba",
+    "sourceId": "204428",
+    "enSourceId": "25498",
+    "form": "わけない"
+   },
+   {
+    "ja": "化石燃料は永久に利用できるわけない。",
+    "en": "Fossil fuels won't be available forever.",
+    "source": "tatoeba",
+    "sourceId": "188201",
+    "enSourceId": "25341",
+    "form": "わけない"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "わけない",
+   "choices": [
+    "わけない",
+    "ばかり",
+    "ながら",
+    "まで"
+   ]
+  },
+  "order": 113
+ },
+ {
+  "id": "n3-wake-da",
+  "level": "N3",
+  "pattern": "〜わけだ",
+  "meaning": "that's why, no wonder, so",
+  "attach": "verb / い-adjective plain form + わけだ; な-adjective + な; noun + な / である / という",
+  "note": "Draws a conclusion that follows naturally; 道理で〜わけだ means \"no wonder\".",
+  "examples": [
+   {
+    "ja": "道理で、君が喜ぶわけだ。",
+    "en": "No wonder you are so happy.",
+    "source": "tatoeba",
+    "sourceId": "123542",
+    "enSourceId": "280455",
+    "form": "わけだ"
+   },
+   {
+    "ja": "道理で彼らが彼女の申し出を断ったわけだ。",
+    "en": "No wonder they turned down her offer.",
+    "source": "tatoeba",
+    "sourceId": "123541",
+    "enSourceId": "280456",
+    "form": "わけだ"
+   },
+   {
+    "ja": "まぁ、日本も鎖国していたわけだしなあ。",
+    "en": "Well, after all Japan also cut itself off from the world.",
+    "source": "tatoeba",
+    "sourceId": "76419",
+    "enSourceId": "327301",
+    "form": "わけだ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "わけだ",
+   "choices": [
+    "わけだ",
+    "ところだ",
+    "ことだ",
+    "ばかりだ"
+   ]
+  },
+  "order": 114
+ },
+ {
+  "id": "n3-wake-dewa-nai",
+  "level": "N3",
+  "pattern": "〜わけではない・〜というわけではない",
+  "meaning": "it doesn't mean that, not necessarily",
+  "attach": "verb / い-adjective plain form + わけではない; な-adjective + な; noun + という; any plain form + というわけではない",
+  "note": "Partly denies an idea: いつも〜わけではない means \"not always\".",
+  "examples": [
+   {
+    "ja": "全ての鳥が飛べるわけではない。",
+    "en": "Not all birds can fly.",
+    "source": "tatoeba",
+    "sourceId": "140850",
+    "enSourceId": "51700",
+    "form": "わけではない"
+   },
+   {
+    "ja": "北海道がいつも寒いわけではない。",
+    "en": "It is not always cold in Hokkaido.",
+    "source": "tatoeba",
+    "sourceId": "82454",
+    "enSourceId": "321262",
+    "form": "わけではない"
+   },
+   {
+    "ja": "全く悪いというわけではない。",
+    "en": "That is not altogether bad.",
+    "source": "tatoeba",
+    "sourceId": "140899",
+    "enSourceId": "273673",
+    "form": "というわけではない"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "わけではない",
+   "choices": [
+    "わけではない",
+    "ことにする",
+    "ばかりだ",
+    "ようになる"
+   ]
+  },
+  "order": 115
+ },
+ {
+  "id": "n3-mo-ba-mo",
+  "level": "N3",
+  "pattern": "〜も〜ば〜も",
+  "meaning": "both … and, some … and others",
+  "attach": "noun + も + ば form (あれば / いれば / verb ば), noun + も + verb",
+  "note": "〜もあれば〜もある and 〜もいれば〜もいる mean \"some … and some …\".",
+  "examples": [
+   {
+    "ja": "猫が好きな人もいれば、犬が好きな人もいる。",
+    "en": "Some people like cats, and others prefer dogs.",
+    "source": "tatoeba",
+    "sourceId": "121996",
+    "enSourceId": "282007",
+    "form": "いれば"
+   },
+   {
+    "ja": "赤いものもあれば白いのもある。",
+    "en": "Some are red and others are white.",
+    "source": "tatoeba",
+    "sourceId": "142281",
+    "enSourceId": "272289",
+    "form": "あれば"
+   },
+   {
+    "ja": "父は酒も飲まなければ煙草も吸わない。",
+    "en": "My father neither drinks nor smokes.",
+    "source": "tatoeba",
+    "sourceId": "84447",
+    "enSourceId": "319268",
+    "form": "なければ"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "いれば",
+   "choices": [
+    "いれば",
+    "いるので",
+    "いない",
+    "いろ"
+   ]
+  },
+  "order": 116
+ },
+ {
+  "id": "n3-mi",
+  "level": "N3",
+  "pattern": "〜み",
+  "meaning": "-ness (a felt quality)",
+  "attach": "い-adjective stem (drop い) + み",
+  "note": "Unlike さ, which measures a quality, み names a felt sense of it and only works with some adjectives: 重み, 強み, 赤み.",
+  "examples": [
+   {
+    "ja": "彼の意見には重みがある。",
+    "en": "His opinions carry weight.",
+    "source": "tatoeba",
+    "sourceId": "118176",
+    "enSourceId": "285488",
+    "form": "み"
+   },
+   {
+    "ja": "歌が彼女の強みだ。",
+    "en": "Singing is her strong point.",
+    "source": "tatoeba",
+    "sourceId": "186789",
+    "enSourceId": "23926",
+    "form": "み"
+   },
+   {
+    "ja": "東の空が赤みを帯びている。",
+    "en": "There is a tinge of red in the eastern sky.",
+    "source": "tatoeba",
+    "sourceId": "124293",
+    "enSourceId": "279701",
+    "form": "み"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "み",
+   "choices": [
+    "み",
+    "く",
+    "い",
+    "な"
+   ]
+  },
+  "order": 117
+ },
+ {
+  "id": "n3-mono",
+  "level": "N3",
+  "pattern": "〜もの・〜もん",
+  "meaning": "because (giving a reason, casual)",
+  "attach": "plain form + もの (な-adjective / noun + だ + もの; also んだもの)",
+  "note": "A casual, slightly childish way to justify yourself; もん is the more spoken form.",
+  "examples": [
+   {
+    "ja": "ハワイってまさにパラダイスだもの。",
+    "en": "Hawaii's really the land of milk and honey.",
+    "source": "tatoeba",
+    "sourceId": "197791",
+    "enSourceId": "34979",
+    "form": "もの"
+   },
+   {
+    "ja": "私たちがここにとどまる理由はないもの。",
+    "en": "We have no reason for staying here.",
+    "source": "tatoeba",
+    "sourceId": "167322",
+    "enSourceId": "247179",
+    "form": "もの"
+   },
+   {
+    "ja": "世界でいちばんいい仕事だものね。",
+    "en": "It's the best job in the world!",
+    "source": "tatoeba",
+    "sourceId": "143461",
+    "enSourceId": "271106",
+    "form": "もの"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "もの",
+   "choices": [
+    "もの",
+    "ながら",
+    "ばかり",
+    "ほど"
+   ]
+  },
+  "order": 118
+ },
+ {
+  "id": "n3-renyou-chuushikei",
+  "level": "N3",
+  "pattern": "連用中止形",
+  "meaning": "and (linking clauses, written)",
+  "attach": "verb ます stem + 、",
+  "note": "A written alternative to the て form: 置き、 means the same as 置いて.",
+  "examples": [
+   {
+    "ja": "私は本を置き、明かりをつけた。",
+    "en": "I put the book down and turned on the light.",
+    "source": "tatoeba",
+    "sourceId": "152804",
+    "enSourceId": "261744",
+    "form": "置き"
+   },
+   {
+    "ja": "彼は駅まで走り、その列車に乗った。",
+    "en": "He ran to the station and caught the train.",
+    "source": "tatoeba",
+    "sourceId": "109590",
+    "enSourceId": "294100",
+    "form": "走り"
+   },
+   {
+    "ja": "私たちは昼は働き、夜は休息する。",
+    "en": "We work by day and rest by night.",
+    "source": "tatoeba",
+    "sourceId": "165436",
+    "enSourceId": "249069",
+    "form": "働き"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "走り",
+   "choices": [
+    "走り",
+    "走ろう",
+    "走れ",
+    "走らない"
+   ]
+  },
+  "order": 119
+ },
+ {
+  "id": "n3-gatai",
+  "level": "N3",
+  "pattern": "〜がたい",
+  "meaning": "hard to (do), can hardly",
+  "attach": "verb ます stem + がたい",
+  "note": "More formal than 〜にくい; for things you can hardly bring yourself to do or accept.",
+  "examples": [
+   {
+    "ja": "君の言うことは信じがたい。",
+    "en": "I find it difficult to believe.",
+    "source": "tatoeba",
+    "sourceId": "178373",
+    "enSourceId": "17226",
+    "form": "がたい"
+   },
+   {
+    "ja": "忘れがたい事件が起こった。",
+    "en": "An unforgettable event occurred.",
+    "source": "tatoeba",
+    "sourceId": "82589",
+    "enSourceId": "321127",
+    "form": "がたい"
+   },
+   {
+    "ja": "気にいったものはなかなか手放しがたいものだ。",
+    "en": "It's not easy to part with one's favorite possessions.",
+    "source": "tatoeba",
+    "sourceId": "183278",
+    "enSourceId": "20401",
+    "form": "がたい"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "がたい",
+   "choices": [
+    "がたい",
+    "やすい",
+    "ながら",
+    "そうに"
+   ]
+  },
+  "order": 120
+ },
+ {
+  "id": "n3-kara-iu-to",
+  "level": "N3",
+  "pattern": "〜から言うと",
+  "meaning": "in terms of, from the point of view of",
+  "attach": "noun + から言うと (also から言えば, から言って)",
+  "note": "Names the angle you judge from; common with 観点, 立場, 経験.",
+  "examples": [
+   {
+    "ja": "我々の観点から言うと、彼の提案は妥当なものだ。",
+    "en": "From our point of view, his proposal is reasonable.",
+    "source": "tatoeba",
+    "sourceId": "186303",
+    "enSourceId": "23438",
+    "form": "から言うと"
+   },
+   {
+    "ja": "文学的な見地から言えば、彼の作品は失敗です。",
+    "en": "From a literary point of view, his work is a failure.",
+    "source": "tatoeba",
+    "sourceId": "83673",
+    "enSourceId": "320043",
+    "form": "から言えば"
+   },
+   {
+    "ja": "私の経験から言って、不眠が元で病気になることがよくある。",
+    "en": "From my own experience, illness often comes from sleeplessness.",
+    "source": "tatoeba",
+    "sourceId": "163775",
+    "enSourceId": "250735",
+    "form": "から言って"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "から言うと",
+   "choices": [
+    "から言うと",
+    "に対して",
+    "とともに",
+    "のおかげで"
+   ]
+  },
+  "order": 121
+ },
+ {
+  "id": "n3-shidai",
+  "level": "N3",
+  "pattern": "〜次第",
+  "meaning": "as soon as",
+  "attach": "verb ます stem + 次第 (also する-noun + 次第: 到着次第)",
+  "note": "Polite and used for things still to come, often promises or requests. 次第に means \"gradually\".",
+  "examples": [
+   {
+    "ja": "空港に着き次第、電話します。",
+    "en": "I'll phone you as soon as I get to the airport.",
+    "source": "tatoeba",
+    "sourceId": "179349",
+    "enSourceId": "18206",
+    "form": "次第"
+   },
+   {
+    "ja": "決まり次第教えてください。",
+    "en": "Please let me know as soon as it's decided.",
+    "source": "tatoeba",
+    "sourceId": "175922",
+    "enSourceId": "238542",
+    "form": "次第"
+   },
+   {
+    "ja": "私たちは雨が止み次第出発します。",
+    "en": "We'll start as soon as it stops raining.",
+    "source": "tatoeba",
+    "sourceId": "166065",
+    "enSourceId": "248439",
+    "form": "次第"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "次第",
+   "choices": [
+    "次第",
+    "かけ",
+    "すぎ",
+    "やすく"
+   ]
+  },
+  "order": 122
+ },
+ {
+  "id": "n3-zu-ni-wa-irarenai",
+  "level": "N3",
+  "pattern": "〜ずにはいられない",
+  "meaning": "can't help (doing)",
+  "attach": "verb ない form without ない + ずにはいられない (する → せずに)",
+  "note": "For feelings or actions the speaker cannot hold back.",
+  "examples": [
+   {
+    "ja": "笑わずにはいられなかった。",
+    "en": "I couldn't help but laugh.",
+    "source": "tatoeba",
+    "sourceId": "155823",
+    "enSourceId": "372354",
+    "form": "ずにはいられなかった"
+   },
+   {
+    "ja": "私は彼のことを考えずにはいられない。",
+    "en": "I cannot help thinking about him.",
+    "source": "tatoeba",
+    "sourceId": "154025",
+    "enSourceId": "260518",
+    "form": "ずにはいられない"
+   },
+   {
+    "ja": "彼女は娘のことを心配せずにはいられなかった。",
+    "en": "She could not but worry about her daughter.",
+    "source": "tatoeba",
+    "sourceId": "86579",
+    "enSourceId": "317132",
+    "form": "ずにはいられなかった"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "ずにはいられなかった",
+   "choices": [
+    "ずにはいられなかった",
+    "れなかった",
+    "ないでください",
+    "せた"
+   ]
+  },
+  "order": 123
+ },
+ {
+  "id": "n3-sunawachi",
+  "level": "N3",
+  "pattern": "すなわち",
+  "meaning": "namely, that is (to say)",
+  "attach": "A、すなわち B",
+  "note": "Restates or pins down what came before; formal, mostly written. つまり is the everyday word.",
+  "examples": [
+   {
+    "ja": "彼は５年前、すなわち、１２歳の時に東京へ来た。",
+    "en": "He came to Tokyo five years ago, that is to say, when he was twelve years old.",
+    "source": "tatoeba",
+    "sourceId": "115063",
+    "enSourceId": "288608",
+    "form": "すなわち"
+   },
+   {
+    "ja": "それは３年後、すなわち１９６５年に起こった。",
+    "en": "It happened three years later, that is in 1965.",
+    "source": "tatoeba",
+    "sourceId": "205579",
+    "enSourceId": "42825",
+    "form": "すなわち"
+   },
+   {
+    "ja": "彼は非常に知識のある人、すなわち生き字引である。",
+    "en": "He is a man of great knowledge, that is to say, a walking dictionary.",
+    "source": "tatoeba",
+    "sourceId": "100707",
+    "enSourceId": "290274",
+    "form": "すなわち"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "すなわち",
+   "choices": [
+    "すなわち",
+    "しかし",
+    "なぜなら",
+    "それでも"
+   ]
+  },
+  "order": 124
+ },
+ {
+  "id": "n3-ppanashi",
+  "level": "N3",
+  "pattern": "〜っぱなし",
+  "meaning": "leaving (something) on, left as is; keep on (doing)",
+  "attach": "verb ます stem + っぱなし (often っぱなしにする)",
+  "note": "Usually a complaint about something left on or open; with 立つ or 泣く it means \"nonstop\".",
+  "examples": [
+   {
+    "ja": "エアコンをつけっぱなしにしないで。",
+    "en": "Don't leave the air conditioner on.",
+    "source": "tatoeba",
+    "sourceId": "228044",
+    "enSourceId": "65397",
+    "form": "っぱなし"
+   },
+   {
+    "ja": "明かりがつけっぱなしでしたよ。",
+    "en": "You left your lights on.",
+    "source": "tatoeba",
+    "sourceId": "80744",
+    "enSourceId": "322971",
+    "form": "っぱなし"
+   },
+   {
+    "ja": "一日中立ちっぱなしだったのでくたくただ。",
+    "en": "I'm worn out, because I've been standing all day.",
+    "source": "tatoeba",
+    "sourceId": "190238",
+    "enSourceId": "27396",
+    "form": "っぱなし"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "っぱなし",
+   "choices": [
+    "っぱなし",
+    "ながら",
+    "たい",
+    "やすい"
+   ]
+  },
+  "order": 125
+ },
+ {
+  "id": "n3-te-hajimete",
+  "level": "N3",
+  "pattern": "〜て初めて",
+  "meaning": "not until, only after",
+  "attach": "verb て form + 初めて; time noun + になって初めて",
+  "note": "Stresses that only after A did B happen, often a late realization.",
+  "examples": [
+   {
+    "ja": "私は電話が鳴って初めて目が覚めた。",
+    "en": "It was not until the telephone rang that I woke up.",
+    "source": "tatoeba",
+    "sourceId": "154916",
+    "enSourceId": "259623",
+    "form": "て初めて"
+   },
+   {
+    "ja": "家に帰って初めて時計をなくしたのに気付いた。",
+    "en": "It was not until I got home that I missed my watch.",
+    "source": "tatoeba",
+    "sourceId": "187002",
+    "enSourceId": "24141",
+    "form": "て初めて"
+   },
+   {
+    "ja": "私は昨日になって初めてそれを知った。",
+    "en": "It was not until yesterday that I knew it.",
+    "source": "tatoeba",
+    "sourceId": "156797",
+    "enSourceId": "257737",
+    "form": "て初めて"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "て初めて",
+   "choices": [
+    "て初めて",
+    "てばかり",
+    "てほしい",
+    "ながら"
+   ]
+  },
+  "order": 126
+ },
+ {
+  "id": "n3-nagara-mo",
+  "level": "N3",
+  "pattern": "〜ながらも",
+  "meaning": "although, despite",
+  "attach": "verb ます stem / い-adjective / な-adjective stem / noun + ながらも",
+  "note": "A written-style \"although\"; the two parts usually describe the same person.",
+  "examples": [
+   {
+    "ja": "彼女は不本意ながらもそうした。",
+    "en": "She did it against her will.",
+    "source": "tatoeba",
+    "sourceId": "86975",
+    "enSourceId": "316735",
+    "form": "ながらも"
+   },
+   {
+    "ja": "幼いながらも、その子供は勇敢だった。",
+    "en": "Child as he was, he was brave.",
+    "source": "tatoeba",
+    "sourceId": "78923",
+    "enSourceId": "324793",
+    "form": "ながらも"
+   },
+   {
+    "ja": "彼は少ないながらも持ち合わせていた金を全部私にくれた。",
+    "en": "He gave me what little money he had about him.",
+    "source": "tatoeba",
+    "sourceId": "104088",
+    "enSourceId": "299604",
+    "form": "ながらも"
+   }
+  ],
+  "blank": {
+   "example": 1,
+   "answer": "ながらも",
+   "choices": [
+    "ながらも",
+    "までに",
+    "ずつ",
+    "ように"
+   ]
+  },
+  "order": 127
+ },
+ {
+  "id": "n3-ni-oite",
+  "level": "N3",
+  "pattern": "〜において・〜における",
+  "meaning": "in, at, in the area of",
+  "attach": "noun + において; noun + における + noun",
+  "note": "A formal で, used in writing and speeches.",
+  "examples": [
+   {
+    "ja": "英語は商業において役立つ。",
+    "en": "English is useful in commerce.",
+    "source": "tatoeba",
+    "sourceId": "189118",
+    "enSourceId": "26265",
+    "form": "において"
+   },
+   {
+    "ja": "人生において運は重要な役割を果たす。",
+    "en": "Luck plays an important part in your life.",
+    "source": "tatoeba",
+    "sourceId": "144032",
+    "enSourceId": "270534",
+    "form": "において"
+   },
+   {
+    "ja": "それは科学における偉大な発見の一つだった。",
+    "en": "It was one of the great discoveries in science.",
+    "source": "tatoeba",
+    "sourceId": "205310",
+    "enSourceId": "42553",
+    "form": "における"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "において",
+   "choices": [
+    "において",
+    "によると",
+    "までに",
+    "ずつ"
+   ]
+  },
+  "order": 128
+ },
+ {
+  "id": "n3-ni-hanshite",
+  "level": "N3",
+  "pattern": "〜に反して",
+  "meaning": "contrary to, against",
+  "attach": "noun + に反して; noun + に反する + noun",
+  "note": "Often with 予想 or 期待: things turned out the opposite way.",
+  "examples": [
+   {
+    "ja": "予想に反して楽に勝てましたね。",
+    "en": "Contrary to expectations, they won with ease.",
+    "source": "tatoeba",
+    "sourceId": "393792",
+    "enSourceId": "393793",
+    "form": "に反して"
+   },
+   {
+    "ja": "私は自分の意志に反してそれをした。",
+    "en": "I did it against my will.",
+    "source": "tatoeba",
+    "sourceId": "156277",
+    "enSourceId": "258257",
+    "form": "に反して"
+   },
+   {
+    "ja": "彼の返事は私達の期待に反するものだった。",
+    "en": "His response was contrary to our expectations.",
+    "source": "tatoeba",
+    "sourceId": "116183",
+    "enSourceId": "287486",
+    "form": "に反する"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "に反して",
+   "choices": [
+    "に反して",
+    "について",
+    "にとって",
+    "どおりに"
+   ]
+  },
+  "order": 129
+ },
+ {
+  "id": "n3-ni-shite-mo",
+  "level": "N3",
+  "pattern": "〜にしても",
+  "meaning": "even if, whatever",
+  "attach": "verb plain form / noun + にしても",
+  "note": "With a question word it means \"whatever\": 何をするにしても.",
+  "examples": [
+   {
+    "ja": "どんな本を読むにしても、注意深く読みなさい。",
+    "en": "Whatever book you read, read it carefully.",
+    "source": "tatoeba",
+    "sourceId": "199371",
+    "enSourceId": "36573",
+    "form": "にしても"
+   },
+   {
+    "ja": "彼はいつも何をするにしてもゆっくりやる。",
+    "en": "He always takes his time in everything he does.",
+    "source": "tatoeba",
+    "sourceId": "114575",
+    "enSourceId": "289096",
+    "form": "にしても"
+   },
+   {
+    "ja": "彼の英作文は誤りはあるにしても少ない。",
+    "en": "Errors are few, if any, in his English composition.",
+    "source": "tatoeba",
+    "sourceId": "118093",
+    "enSourceId": "285571",
+    "form": "にしても"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "にしても",
+   "choices": [
+    "にしても",
+    "から",
+    "ので",
+    "のに"
+   ]
+  },
+  "order": 130
+ },
+ {
+  "id": "n3-wake-ni-wa-ikanai",
+  "level": "N3",
+  "pattern": "〜わけにはいかない",
+  "meaning": "can't (because of duty or circumstances)",
+  "attach": "verb dictionary form + わけにはいかない",
+  "note": "With a negative verb it flips: 〜ないわけにはいかない means \"have no choice but to\".",
+  "examples": [
+   {
+    "ja": "それをさせるわけにはいかない。",
+    "en": "I can't allow you to do that.",
+    "source": "tatoeba",
+    "sourceId": "157461",
+    "enSourceId": "18018",
+    "form": "わけにはいかない"
+   },
+   {
+    "ja": "本当に捨てるわけにはいかないよ。",
+    "en": "We can't really throw it away!",
+    "source": "tatoeba",
+    "sourceId": "81520",
+    "enSourceId": "322194",
+    "form": "わけにはいかない"
+   },
+   {
+    "ja": "あなたの贈り物を受け取るわけにはいきません。",
+    "en": "I cannot accept your gift.",
+    "source": "tatoeba",
+    "sourceId": "233115",
+    "enSourceId": "17007",
+    "form": "わけにはいきません"
+   }
+  ],
+  "blank": {
+   "example": 0,
+   "answer": "わけにはいかない",
+   "choices": [
+    "わけにはいかない",
+    "わけではない",
+    "ことにした",
+    "つもりだ"
+   ]
+  },
+  "order": 131
+ }
+]

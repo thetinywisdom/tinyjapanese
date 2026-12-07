@@ -5,6 +5,7 @@ import { PracticeSheet } from './practice/PracticeSheet'
 import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
+import { GRAMMAR_COMING, GRAMMAR_LAST } from '@/content/grammar'
 import { grammarCounts, nextGrammar } from '@/learn/grammar'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
@@ -193,7 +194,9 @@ function HomePage() {
                 ))}
               </p>
             ) : (
-              <p className="text-base">You've learned every N5 and N4 grammar pattern. N3 is coming.</p>
+              <p className="text-base">
+                You've learned every grammar pattern up to {GRAMMAR_LAST}.{GRAMMAR_COMING && ` ${GRAMMAR_COMING} is coming.`}
+              </p>
             )}
             <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar`} />
             {grammarNext.length > 0 && (
