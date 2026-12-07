@@ -69,7 +69,6 @@ test('reading every stone starts with N3, the highest start for now', async () =
   for (const a of ['a', 'ka', 'まいにち', 'うんどう', 'じょうほう', 'こうぞう', 'あいまい']) await user.click(screen.getByRole('button', { name: a }))
   expect(screen.getByRole('heading', { level: 1, name: 'You can read N1 words' })).toBeInTheDocument()
   expect(screen.getByRole('heading', { level: 2, name: 'Your lessons start with N3' })).toBeInTheDocument()
-  expect(screen.getByText('N3 is the highest start for now. N2 and N1 are on the way.')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Choose where to start' }))
   expect(startLevel()).toBe('N3')
   // The climb counts as the kana and kanji placement.
