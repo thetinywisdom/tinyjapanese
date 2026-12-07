@@ -2659,7 +2659,7 @@
   "level": "N2",
   "pattern": "〜上で",
   "meaning": "after (doing), in (doing)",
-  "attach": "verb た form + 上で (after); verb dictionary form + 上で (in doing)",
+  "attach": "verb た form / noun + の + 上で (after); verb dictionary form + 上で (in doing)",
   "note": "After a た form it means after doing something first, often carefully.",
   "examples": [
    {
@@ -2929,7 +2929,7 @@
   "level": "N2",
   "pattern": "〜からには",
   "meaning": "now that, since (so of course)",
-  "attach": "verb plain form + からには",
+  "attach": "verb plain form / noun・な-adjective + である + からには",
   "note": "The second half states a duty, a resolve or advice.",
   "examples": [
    {
@@ -4418,12 +4418,12 @@
   "note": "Lists a few examples before a general noun: AやBといったN.",
   "examples": [
    {
-    "ja": "私はサッカーやラグビーと言ったスポーツが好きだ。",
+    "ja": "私はサッカーやラグビーといったスポーツが好きだ。",
     "en": "I like such sports as soccer and rugby.",
     "source": "tatoeba",
-    "sourceId": "160662",
+    "sourceId": "",
     "enSourceId": "253858",
-    "form": "と言った"
+    "form": "といった"
    },
    {
     "ja": "「美しい」とか「醜い」といった言葉は相対的な用語である。",
@@ -4775,7 +4775,7 @@
   "pattern": "〜ないわけにはいかない",
   "meaning": "have no choice but to, must",
   "attach": "verb ない form + わけにはいかない (は is sometimes dropped)",
-  "note": "Duty or circumstances leave no choice; compare わけにはいかない, which means \"can't\".",
+  "note": "Duty or circumstances leave no choice. With the dictionary form, 〜るわけにはいかない means the opposite: \"can't\".",
   "examples": [
    {
     "ja": "私たちは彼を勇敢な男だと認めないわけにはいかない。",
@@ -6574,7 +6574,7 @@
   "level": "N2",
   "pattern": "〜だけあって・〜だけのことはある",
   "meaning": "as expected of, living up to",
-  "attach": "noun / verb plain form / な-adjective + な + だけあって (だけのことはある)",
+  "attach": "noun / verb・い-adjective plain form / な-adjective + な + だけあって (だけのことはある)",
   "note": "Praises a result that fits what someone is or has done, often with さすが.",
   "examples": [
    {
@@ -6664,7 +6664,7 @@
   "level": "N2",
   "pattern": "〜というものだ",
   "meaning": "that's what … is, that's (just) …",
-  "attach": "noun / な-adjective + というものだ (often というものだろう・でしょう)",
+  "attach": "noun / な-adjective / verb plain form + というものだ (often というものだろう・でしょう)",
   "note": "A frank judgment of what something really amounts to: 無駄というものだ.",
   "examples": [
    {
