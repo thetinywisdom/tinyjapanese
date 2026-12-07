@@ -310,7 +310,7 @@ function Result({
       Change my answers
     </Button>
   )
-  // On the first visit nothing is saved yet: Continue goes on to the next test, and the first lesson saves all three.
+  // On the first visit nothing is saved yet: Continue goes on to the grammar test, and the first lesson saves both.
   const last = area === 'grammar'
   const flowButtons = flow && (
     <div className="mt-auto grid gap-2 pt-2">
@@ -321,7 +321,7 @@ function Result({
       ) : (
         <>
           <Button className={bigButton} onClick={() => flow.next(results)}>
-            Continue
+            Continue to grammar test
           </Button>
           <Button variant="secondary" className={bigButton} onClick={() => flow.finish(results)}>
             Start first lesson

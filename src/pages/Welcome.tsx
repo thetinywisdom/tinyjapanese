@@ -4,6 +4,7 @@ import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router'
 import { ItemTile } from '@/components/learn/ItemTile'
 import { Ruby } from '@/components/learn/Ruby'
+import { Logo } from '@/components/Logo'
 import { KANA, WORDMARK } from '@/components/logo-paths'
 import { Button } from '@/components/ui/button'
 import { STAIR, START_TOTALS, stairResult } from '@/learn/stair'
@@ -388,7 +389,13 @@ export default function Welcome() {
 
   return (
     <main className="tj-stair relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pb-[calc(max(16px,env(safe-area-inset-bottom))+136px)]">
-      <div className="flex h-14 shrink-0 items-center">
+      <div className="relative flex h-14 shrink-0 items-center">
+        {/* Once the welcome's own wordmark has turned into the stair, the logo sits on top, as on every other page. */}
+        {state.k !== 'w' && (
+          <div className="tj-onb-in pointer-events-none absolute inset-x-0 top-0 flex h-14 items-center justify-center" style={{ ['--in' as string]: '640ms' }}>
+            <Logo stone={18} />
+          </div>
+        )}
         {prev && (
           <button
             type="button"
@@ -517,7 +524,7 @@ export default function Welcome() {
             {/* Past kana, the verb forms and grammar tests follow: the normal Find your level tests, not the stair. */}
             {result.start !== 'kana' && (
               <Button key="continue" className={cn(bigButton, 'tj-onb-in')} onClick={() => begin(result.start, '/placement/first', { miss: miss! })}>
-                Continue
+                Continue to verb test
               </Button>
             )}
             <Button
