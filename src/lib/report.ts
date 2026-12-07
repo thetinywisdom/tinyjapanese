@@ -1,7 +1,9 @@
-const ISSUES = 'https://github.com/thetinywisdom/tinyjapanese/issues/new'
+/** Brian's "Report a mistake" Google Form: no account needed, unlike GitHub (decided 2026-12-07). */
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeDBEysQRC6NNv2zkm7tCuAxR1vw4Id3r8ahH8FM5JgfQrBng/viewform'
+/** The form's "What looks wrong?" question. */
+const WHAT_LOOKS_WRONG = 'entry.1059863939'
 
-/** A new GitHub issue, filled in with which card it is about, so a mistake can be reported in a few taps. */
+/** The form, with what the learner was studying at the start of "What looks wrong?", and its id for us to find it. */
 export function reportUrl(text: string, itemId: string) {
-  const body = [`Card: ${itemId}`, '', "What's wrong:", '', 'What it should say, if you know:', ''].join('\n')
-  return `${ISSUES}?${new URLSearchParams({ title: `Mistake on the card for ${text}`, body })}`
+  return `${FORM}?${new URLSearchParams({ usp: 'pp_url', [WHAT_LOOKS_WRONG]: `${text} (${itemId}): ` })}`
 }
