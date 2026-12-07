@@ -241,11 +241,11 @@
         "form": "が"
       },
       {
-        "ja": "何が飲みたい？",
-        "en": "What do you want to drink?",
-        "source": "tatoeba",
-        "sourceId": "672326",
-        "enSourceId": "400184",
+        "ja": "誰が来ましたか？",
+        "en": "Who came?",
+        "source": "komichi",
+        "sourceId": "",
+        "enSourceId": "",
         "form": "が"
       },
       {
@@ -999,10 +999,10 @@
     "examples": [
       {
         "ja": "秋ですね。",
-        "en": "Autumn is here.",
+        "en": "It's autumn, isn't it?",
         "source": "tatoeba",
         "sourceId": "10724051",
-        "enSourceId": "266339",
+        "enSourceId": "",
         "form": "ね"
       },
       {
@@ -1015,10 +1015,10 @@
       },
       {
         "ja": "早かったね。",
-        "en": "You are early.",
+        "en": "That was quick, wasn't it?",
         "source": "tatoeba",
         "sourceId": "140581",
-        "enSourceId": "273992",
+        "enSourceId": "",
         "form": "ね"
       }
     ],
@@ -3009,7 +3009,7 @@
     "id": "n5-kute",
     "level": "N5",
     "pattern": "〜くて",
-    "meaning": "and (joining い-adjectives)",
+    "meaning": "and; (and) so (joining い-adjectives)",
     "attach": "い-adjective, drop い + くて",
     "note": "For な-adjectives and nouns use で: 静かで, 学生で.",
     "examples": [
@@ -4036,7 +4036,7 @@
     "pattern": "何",
     "meaning": "what",
     "attach": "question word",
-    "note": "Read なん before で, の, ですか and counters (何時, 何人), otherwise なに. 何で is なんで for \"why\" but なにで for \"by what means\".",
+    "note": "Read なん before t, d and n sounds (何と, 何だ, 何の, 何ですか) and before counters (何時, 何人); otherwise なに (何を, 何が). 何で is なんで for \"why\" but なにで for \"by what means\".",
     "examples": [
       {
         "ja": "何を食べた？",
@@ -6279,10 +6279,10 @@
     "examples": [
       {
         "ja": "今夜は雨のようだ。",
-        "en": "I'm afraid it'll rain tonight.",
+        "en": "It looks like it will rain tonight.",
         "source": "tatoeba",
         "sourceId": "171129",
-        "enSourceId": "243350",
+        "enSourceId": "",
         "form": "ようだ"
       },
       {

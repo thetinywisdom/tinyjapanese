@@ -44,6 +44,8 @@ test('readings fixed in the review stay fixed', () => {
   expect(get('四時まで待ちます。')).toContain('四[よ]時[じ]')
   expect(get('たばこを止めなくてはならない。')).toContain('止[や]')
   expect(get('四月に日本へ行きます。')).toContain('日本[にほん]')
+  expect(get('娘は今年で十になります。')).toContain('十[とお]')
+  for (const [, f] of allFurigana()) expect(show(f)).not.toContain('手[って]')
 })
 
 test('each kanji card teaches a reading its example word really uses, and marks it', () => {
@@ -56,6 +58,7 @@ test('each kanji card teaches a reading its example word really uses, and marks 
 test('grammar examples show their own pattern', () => {
   const p = (id: string) => grammar.find((g) => g.id === id)!
   expect(p('n5-doushite').examples.every((e) => e.form === 'どうして')).toBe(true)
+  expect(p('n5-ga').examples.map((e) => e.ja)).not.toContain('何が飲みたい？')
   for (const g of grammar)
     for (const e of g.examples) {
       expect(e.ja.slice(e.at, e.at + e.form.length), `${g.id}: ${e.ja}`).toBe(e.form)

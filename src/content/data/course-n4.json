@@ -1743,7 +1743,7 @@
      "example": {
       "word": "方",
       "reading": "かた",
-      "meaning": "direction; way",
+      "meaning": "person (polite); way of doing (〜方)",
       "furigana": [
        [
         "方",
@@ -11976,11 +11976,11 @@
    "furigana": [
     [
      "切",
-     "き"
+     "きっ"
     ],
     [
      "手",
-     "って"
+     "て"
     ]
    ]
   },
@@ -14912,7 +14912,7 @@
   "1586270": {
    "word": "開く",
    "reading": "あく",
-   "meaning": "to open (e.g. doors); to open (e.g. business, etc.)"
+   "meaning": "to open (intransitive); to be open (of a shop, etc.)"
   },
   "1587040": {
    "word": "言う",

@@ -1726,7 +1726,7 @@
      "example": {
       "word": "水",
       "reading": "みず",
-      "meaning": "water (esp. cool or cold); fluid (esp. in an animal tissue)",
+      "meaning": "water (esp. cold); fresh water",
       "furigana": [
        [
         "水",
@@ -5917,7 +5917,7 @@
   "1371260": {
    "word": "水",
    "reading": "みず",
-   "meaning": "water (esp. cool or cold); fluid (esp. in an animal tissue)"
+   "meaning": "water (esp. cold); fresh water"
   },
   "1378690": {
    "word": "生まれる",
@@ -6587,7 +6587,7 @@
      ],
      [
       "十",
-      "じゅう"
+      "とお"
      ],
      [
       "になります。"
@@ -7016,7 +7016,7 @@
    },
    {
     "ja": "姉は女子大生です。",
-    "en": "My older sister is a women's-college student.",
+    "en": "My older sister is a university student.",
     "furigana": [
      [
       "姉",

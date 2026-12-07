@@ -6066,7 +6066,7 @@
   {
    "char": "君",
    "level": "N3",
-   "meaning": "mister",
+   "meaning": "you; -kun (for boys or juniors)",
    "readings": [
     {
      "kind": "kun",
@@ -21117,7 +21117,7 @@
   {
    "char": "供",
    "level": "N3",
-   "meaning": "submit",
+   "meaning": "offer; accompany",
    "readings": [
     {
      "kind": "on",
@@ -31225,8 +31225,8 @@
   },
   "1621470": {
    "word": "都",
-   "reading": "と",
-   "meaning": "Metropolis (of Tokyo); (Tokyo) Metropolitan District"
+   "reading": "みやこ",
+   "meaning": "capital; metropolis"
   },
   "2147990": {
    "word": "背",
