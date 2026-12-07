@@ -665,14 +665,39 @@ html.tj-theme-glide .tj-hop-pin * {
     }
 }
 
-/* The first visit (Welcome.tsx): each step's text rises in once the stones have turned over. */
+/* The first visit's stone stair (Welcome.tsx). The state's text rises in once the stair has moved. */
 @keyframes tj-onb-in {
     from { opacity: 0; transform: translateY(6px); }
 }
 .tj-onb-in {
     animation: tj-onb-in 220ms ease-out var(--in, 300ms) both;
 }
+/* Each right answer's burst, growing with every win: a ring, sparks, confetti, a glow, then confetti over the screen. */
+.tj-stair-fx .p { position: absolute; opacity: 0; }
+.tj-stair-fx .spark { transform-origin: 50% 6px; }
+@keyframes tj-stair-ring { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.45); } }
+@keyframes tj-stair-spark {
+    0% { opacity: 0; transform: rotate(var(--a)) translateY(-58px) scaleY(0.3); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: rotate(var(--a)) translateY(-84px) scaleY(1); }
+}
+@keyframes tj-stair-pop {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+    45% { opacity: 1; transform: translate(calc(var(--dx) * 0.7), var(--up)) rotate(calc(var(--r) * 0.5)); }
+    100% { opacity: 0; transform: translate(var(--dx), calc(var(--up) + var(--fall))) rotate(var(--r)); }
+}
+@keyframes tj-stair-glow { 0% { opacity: 0; transform: scale(0.6); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.2); } }
+@keyframes tj-stair-rain {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+    100% { opacity: 1; transform: translate(var(--sway), calc(100dvh + 48px)) rotate(var(--r)); }
+}
+@keyframes tj-stair-hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -14px; } 65% { translate: 0 0; } 82% { translate: 0 -4px; } }
+@keyframes tj-stair-hop-b { 0%, 100% { translate: 0 0; } 40% { translate: 0 -14px; } 65% { translate: 0 0; } 82% { translate: 0 -4px; } }
+.tj-stair-option { transition: scale 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.tj-stair-option:active { scale: 0.97; }
 @media (prefers-reduced-motion: reduce) {
+    .tj-stair-fx { display: none; }
     .tj-stair *, .tj-stair *::before { transition-delay: 0ms !important; animation-delay: 0ms !important; }
+    .tj-stair .tj-stair-hopper { animation: none !important; }
     .tj-onb-in { animation-name: tj-fade !important; animation-duration: 200ms !important; }
 }
