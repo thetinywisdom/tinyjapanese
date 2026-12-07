@@ -814,7 +814,7 @@
   "level": "N3",
   "pattern": "〜中・〜中",
   "meaning": "during, in the middle of; throughout, all over",
-  "attach": "noun + 中 (going on now) / noun + 中 (all through)",
+  "attach": "noun + 中 (during) / noun + 中 (all through)",
   "note": "Read ちゅう for \"during, in the middle of\" (会議中, 午前中) and じゅう for \"all through\" a whole time or place (一日中, 世界中).",
   "examples": [
    {
@@ -1264,7 +1264,7 @@
   "level": "N3",
   "pattern": "なかなか",
   "meaning": "quite, rather, pretty",
-  "attach": "なかなか + adjective; なかなかの + noun",
+  "attach": "なかなか + adjective; なかなかの + noun; なかなか + negative verb (not easily)",
   "note": "With a positive it praises (better than expected); with a negative it means \"not easily.\"",
   "examples": [
    {
@@ -2479,7 +2479,7 @@
   "level": "N3",
   "pattern": "〜さえ",
   "meaning": "even",
-  "attach": "noun + (で) + さえ",
+  "attach": "noun (+ particle: で, に, と) + さえ; verb ます stem + さえする",
   "note": "Gives an extreme example: if even this is true, the rest goes without saying. Often 〜さえも.",
   "examples": [
    {
@@ -2524,7 +2524,7 @@
   "level": "N3",
   "pattern": "〜さえ〜ば",
   "meaning": "if only, as long as",
-  "attach": "noun + さえ + verb / adjective ば form; verb ます stem + さえすれば; verb て form + さえいれば; い-adjective く + さえあれば",
+  "attach": "noun + さえ + verb / adjective ば form; verb ます stem + さえすれば; verb て form + さえいれば; い-adjective く + さえあれば; noun / な-adjective + でさえあれば",
   "note": "Says that one condition is all it takes: 来さえすればいい, \"you only have to come\".",
   "examples": [
    {
@@ -2844,10 +2844,10 @@
   "examples": [
    {
     "ja": "驚いたことに、彼は歌が上手かった。",
-    "en": "To my surprise, he had a beautiful voice.",
+    "en": "To my surprise, he was a good singer.",
     "source": "tatoeba",
     "sourceId": "180055",
-    "enSourceId": "18915",
+    "enSourceId": "",
     "form": "ことに"
    },
    {
@@ -4010,7 +4010,7 @@
   "pattern": "〜といっても",
   "meaning": "although, even if one says",
   "attach": "noun / plain form + といっても",
-  "note": "Says something is less than its name suggests: \"I say X, but really only a little.\"",
+  "note": "Says the word does not tell the whole story: it is less than you might think, or covers many kinds.",
   "examples": [
    {
     "ja": "彼の作品を知っているといってもほんの少しです。",
@@ -4099,7 +4099,7 @@
   "level": "N3",
   "pattern": "〜なんか・〜なんて",
   "meaning": "things like, such a thing as",
-  "attach": "noun + なんか / なんて",
+  "attach": "noun + なんか / なんて; plain form + なんて",
   "note": "Casual; makes the thing sound unimportant or unwanted, and often comes before a negative.",
   "examples": [
    {
@@ -4594,7 +4594,7 @@
   "level": "N3",
   "pattern": "〜べきだ",
   "meaning": "should, ought to",
-  "attach": "verb dictionary form + べきだ (する → すべき or するべき)",
+  "attach": "verb dictionary form + べきだ (する → すべき or するべき); noun / な-adjective + であるべきだ",
   "note": "States what is right or proper; stronger than ほうがいい.",
   "examples": [
    {
@@ -4639,7 +4639,7 @@
   "level": "N3",
   "pattern": "〜べきではない",
   "meaning": "should not",
-  "attach": "verb dictionary form + べきではない (する → すべき or するべき)",
+  "attach": "verb dictionary form + べきではない (する → すべき or するべき); noun / な-adjective + であるべきではない",
   "note": "Advice about what is not proper; softer than てはいけない.",
   "examples": [
    {
@@ -5854,7 +5854,7 @@
   "level": "N3",
   "pattern": "〜わけにはいかない",
   "meaning": "can't (because of duty or circumstances)",
-  "attach": "verb dictionary form + わけにはいかない",
+  "attach": "verb dictionary form / ない form + わけにはいかない",
   "note": "With a negative verb it flips: 〜ないわけにはいかない means \"have no choice but to\".",
   "examples": [
    {
