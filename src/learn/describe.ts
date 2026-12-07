@@ -27,7 +27,7 @@ export const itemText = (i: LessonItem) =>
     : i.kind === 'kana'
       ? i.kana.char
       : i.kind === 'form'
-        ? i.form.ending
+        ? `〜${i.form.ending}`
         : i.kind === 'exception'
           ? i.exception.verb.word
         : i.kind === 'grammar'

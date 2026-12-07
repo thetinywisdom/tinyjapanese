@@ -15,7 +15,7 @@ async function climb(user: ReturnType<typeof userEvent.setup>) {
   renderWithProgress(<AppRoutes />)
   // The wordmark plays, then its stones flip into the stair: no splash screen to tap through.
   expect(await screen.findByRole('heading', { level: 1, name: 'First, let’s find your level' }, { timeout: 3000 })).toBeInTheDocument()
-  expect(screen.queryByRole('button', { name: 'Back' })).not.toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'Previous step' })).not.toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Start' }))
 }
 
@@ -52,7 +52,7 @@ test('after a miss, Back shows the pick again, so it can be changed', async () =
   await climb(user)
   await user.click(screen.getByRole('button', { name: 'o' }))
   expect(screen.getByRole('heading', { level: 1, name: 'Let’s learn this one' })).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Back' }))
+  await user.click(screen.getByRole('button', { name: 'Previous step' }))
   expect(screen.getByRole('button', { name: 'o' })).toHaveAttribute('aria-pressed', 'true')
   expect(screen.getByRole('button', { name: 'a' })).toHaveAttribute('aria-pressed', 'false')
   await user.click(screen.getByRole('button', { name: 'a' }))
@@ -64,7 +64,7 @@ test('Not yet on the first kana starts with kana, and Back undoes each step', as
   await climb(user)
   await user.click(screen.getByRole('button', { name: 'Not yet' }))
   expect(screen.getByText('Sounds like “a”')).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Back' }))
+  await user.click(screen.getByRole('button', { name: 'Previous step' }))
   expect(screen.getByRole('heading', { level: 1, name: /How do you read this\?/ })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Not yet' }))
   await user.click(screen.getByRole('button', { name: 'Next' }))
@@ -100,7 +100,7 @@ test('past kana, Continue goes on to the verb forms and grammar tests, and Back 
   await user.click(screen.getByRole('button', { name: 'Continue to verb test' }))
   expect(startLevel()).toBe('N4')
   expect(await screen.findByRole('heading', { level: 1, name: 'Verb forms test' })).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Back' }))
+  await user.click(screen.getByRole('button', { name: 'Your level' }))
   expect(await screen.findByRole('heading', { level: 2, name: 'Your lessons start with N4' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Continue to verb test' }))
   await user.click(await screen.findByRole('button', { name: 'Skip this test' }))

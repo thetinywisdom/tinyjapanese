@@ -23,7 +23,7 @@ test('renders the home page once a start is chosen', () => {
 
 test('/learn starts a lesson', async () => {
   renderWithProgress(<AppRoutes />, '/learn')
-  expect(await screen.findByRole('heading', { level: 1, name: 'Learn' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { level: 1, name: /^Learn (kana|N5 kanji)$/ })).toBeInTheDocument()
 })
 
 test('going to another page moves focus to its heading and names the tab after it', async () => {

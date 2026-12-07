@@ -67,7 +67,7 @@ export function PracticeSheet({ open, onOpenChange, initial }: { open: boolean; 
             </Button>
           </div>
           <SheetDescription className="sr-only">Pick areas and kinds of question, then start.</SheetDescription>
-          <h3 className="mt-3.5 mb-2 text-xs font-bold text-muted-foreground">Area</h3>
+          <h3 className="mt-4 mb-2 text-base font-bold">Area</h3>
           <Chips<Area>
             name="Area"
             options={AREAS}
@@ -75,7 +75,7 @@ export function PracticeSheet({ open, onOpenChange, initial }: { open: boolean; 
             count={(a) => practiceCount(all, { ...pick, areas: a ? [a] : [] })}
             onChange={(areas) => setPick({ ...pick, areas })}
           />
-          <h3 className="mt-4 mb-2 text-xs font-bold text-muted-foreground">Questions</h3>
+          <h3 className="mt-5 mb-2 text-base font-bold">Questions</h3>
           <Chips<Ask>
             name="Questions"
             options={ASKS}

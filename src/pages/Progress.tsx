@@ -163,7 +163,7 @@ function FilterSheet({
             </Button>
           </div>
           <SheetDescription className="sr-only">Pick areas and progress, then show the tiles.</SheetDescription>
-          <h3 className="mt-3.5 mb-2 text-xs font-bold text-muted-foreground">Area</h3>
+          <h3 className="mt-4 mb-2 text-base font-bold">Area</h3>
           <Chips<Area>
             name="Area"
             options={AREAS}
@@ -171,7 +171,7 @@ function FilterSheet({
             count={(a) => countTiles(all, { ...draft, areas: a ? [a] : [] })}
             onChange={(areas) => setDraft({ ...draft, areas })}
           />
-          <h3 className="mt-4 mb-2 text-xs font-bold text-muted-foreground">Progress</h3>
+          <h3 className="mt-5 mb-2 text-base font-bold">Progress</h3>
           <Chips<State>
             name="Progress"
             options={STATES}

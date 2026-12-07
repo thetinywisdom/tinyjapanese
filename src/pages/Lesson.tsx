@@ -1,4 +1,6 @@
-import { ChevronLeft, ChevronRight, Leaf, PencilLine } from 'lucide-react'
+import { ChevronRight, Leaf, PencilLine } from 'lucide-react'
+import { BottomBar } from '@/components/BottomBar'
+import { StepBack } from '@/components/StepBack'
 import { EmptyState } from '@/components/EmptyState'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
@@ -29,7 +31,7 @@ import { cn } from '@/lib/utils'
 type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice'; questions: Question[] } | { kind: 'done' }
 
 // On phones the action sits at the bottom of the screen; on wider screens it follows the card.
-const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const wide = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** A card as a screen reader hears it: the kanji or word, then its meaning. */
 const cardName = (it: LessonItem) =>
@@ -74,11 +76,15 @@ function LessonPage({ seed }: { seed?: number }) {
     )
   }
 
+  // The session says what it teaches: "Learn kana", "Learn N5 kanji".
+  const firstKanji = items.find((i) => i.kind === 'kanji')
+  const title = items[0].kind === 'kana' ? 'Learn kana' : `Learn ${firstKanji?.kind === 'kanji' ? firstKanji.kanji.level : currentLevel(course, progress)} kanji`
+
   if (step.kind === 'teach') {
     const last = step.index === items.length - 1
     return (
       <main className={wide}>
-        <SessionHeader heading title="Learn" pos={step.index} total={items.length} label="Lesson progress" />
+        <SessionHeader heading title={title} pos={step.index} total={items.length} label="Lesson progress" />
         {/* Next keeps focus on the button, so the new card is announced here. */}
         <p role="status" className="sr-only">
           Card {step.index + 1} of {items.length}: {cardName(items[step.index])}
@@ -98,16 +104,8 @@ function LessonPage({ seed }: { seed?: number }) {
             ) : null
           }}
         />
-        <div className="mt-auto flex gap-3 pt-2">
-          <Button
-            variant="secondary"
-            aria-label="Previous card"
-            disabled={step.index === 0}
-            className="size-12 shrink-0 rounded-full"
-            onClick={() => setStep({ kind: 'teach', index: step.index - 1 })}
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+        <BottomBar row>
+          <StepBack label="Previous card" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
@@ -115,7 +113,7 @@ function LessonPage({ seed }: { seed?: number }) {
             {last ? `Practice these ${items.length}` : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
-        </div>
+        </BottomBar>
       </main>
     )
   }
@@ -123,7 +121,7 @@ function LessonPage({ seed }: { seed?: number }) {
   if (step.kind === 'ready') {
     return (
       <main className={wide}>
-        <SessionHeader title="Learn" value={100} label="Lesson progress" />
+        <SessionHeader title={title} value={100} label="Lesson progress" />
         <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
           <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
             Time to practice
@@ -135,22 +133,15 @@ function LessonPage({ seed }: { seed?: number }) {
           </p>
         </Card>
         {/* Back goes to the last card, for one more look before practicing. */}
-        <div className="mt-auto flex gap-3 pt-2">
-          <Button
-            variant="secondary"
-            aria-label="Back to the cards"
-            className="size-12 shrink-0 rounded-full"
-            onClick={() => setStep({ kind: 'teach', index: items.length - 1 })}
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+        <BottomBar row>
+          <StepBack label="Back to the cards" onClick={() => setStep({ kind: 'teach', index: items.length - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep({ kind: 'practice', questions: paused?.questions ?? lessonQuestions(items, course, seeded(base + round)) })}
           >
             {paused ? 'Back to practice' : 'Start practice'}
           </Button>
-        </div>
+        </BottomBar>
       </main>
     )
   }
@@ -221,7 +212,7 @@ function LessonPage({ seed }: { seed?: number }) {
           />
         )}
       </Card>
-      <div className="mt-auto grid gap-2 pt-2">
+      <BottomBar>
         {upcoming.length > 0 && (
           <Button
             className={bigButton}
@@ -237,7 +228,7 @@ function LessonPage({ seed }: { seed?: number }) {
         <Button asChild variant="secondary" className={bigButton}>
           <Link to="/">Done</Link>
         </Button>
-      </div>
+      </BottomBar>
     </main>
   )
 }

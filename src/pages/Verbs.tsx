@@ -1,5 +1,7 @@
-import { ChevronLeft, ChevronRight, Leaf } from 'lucide-react'
+import { ChevronRight, Leaf } from 'lucide-react'
+import { BottomBar } from '@/components/BottomBar'
 import { EmptyState } from '@/components/EmptyState'
+import { StepBack } from '@/components/StepBack'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Deck } from '@/components/learn/Deck'
@@ -18,7 +20,7 @@ import { exceptionId, exceptionsOf, FORMS, formId, formsLearned, lessonPractice,
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
-const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const wide = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice' } | { kind: 'done' }
@@ -63,16 +65,8 @@ export default function Verbs({ seed }: { seed?: number }) {
           Card {step.index + 1} of {cards.length}: {CARD_NAMES[cards[step.index]]}
         </p>
         <Deck index={step.index} total={cards.length} render={(i) => <VerbFormCard form={form} kind={cards[i]} />} />
-        <div className="mt-auto flex gap-3 pt-2">
-          <Button
-            variant="secondary"
-            aria-label="Previous card"
-            disabled={step.index === 0}
-            className="size-12 shrink-0 rounded-full"
-            onClick={() => setStep({ kind: 'teach', index: step.index - 1 })}
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+        <BottomBar row>
+          <StepBack label="Previous card" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
@@ -80,7 +74,7 @@ export default function Verbs({ seed }: { seed?: number }) {
             {last ? 'Practice it' : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
-        </div>
+        </BottomBar>
       </main>
     )
   }
@@ -95,23 +89,16 @@ export default function Verbs({ seed }: { seed?: number }) {
             Time to practice
           </h1>
           <div className="my-1 animate-rise [animation-delay:60ms]">
-            <ItemTile text={form.ending} level={0} className="h-11 min-w-11 px-3 text-xl" />
+            <ItemTile text={`〜${form.ending}`} level={0} className="h-11 min-w-11 px-3 text-xl" />
           </div>
           <p className="max-w-[34ch] animate-rise text-base text-muted-foreground [animation-delay:300ms]">Type each verb in the {form.name}.</p>
         </Card>
-        <div className="mt-auto flex gap-3 pt-2">
-          <Button
-            variant="secondary"
-            aria-label="Back"
-            className="size-12 shrink-0 rounded-full"
-            onClick={() => setStep({ kind: 'teach', index: cards.length - 1 })}
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+        <BottomBar row>
+          <StepBack label="Back to the cards" onClick={() => setStep({ kind: 'teach', index: cards.length - 1 })} />
           <Button className={cn(bigButton, 'flex-1')} onClick={() => setStep({ kind: 'practice' })}>
             {paused ? 'Back to practice' : 'Start practice'}
           </Button>
-        </div>
+        </BottomBar>
       </main>
     )
   }
@@ -148,13 +135,13 @@ export default function Verbs({ seed }: { seed?: number }) {
           You learned the {form.name}
         </h1>
         <div className="my-1 animate-pop">
-          <ItemTile text={form.ending} level={1} className="h-11 min-w-11 px-3 text-xl" />
+          <ItemTile text={`〜${form.ending}`} level={1} className="h-11 min-w-11 px-3 text-xl" />
         </div>
       </Card>
       <Card className="rounded-3xl px-5 py-5">
         <ProgressMeter done={learned} from={learned - 1} total={FORMS.length} text="Verb forms" />
       </Card>
-      <div className="mt-auto grid gap-2 pt-2">
+      <BottomBar>
         {upcoming && (
           <Button
             className={bigButton}
@@ -170,7 +157,7 @@ export default function Verbs({ seed }: { seed?: number }) {
         <Button asChild variant="secondary" className={bigButton}>
           <Link to="/">Done</Link>
         </Button>
-      </div>
+      </BottomBar>
     </main>
   )
 }

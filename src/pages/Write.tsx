@@ -1,4 +1,4 @@
-import { ChevronLeft, PenLine } from 'lucide-react'
+import { PenLine } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/button'
@@ -7,8 +7,10 @@ import { EmptyState } from '@/components/EmptyState'
 import { Card } from '@/components/ui/card'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import { getStrokes, STROKE_VIEWBOX } from '@/content/strokes'
+import { BottomBar } from '@/components/BottomBar'
+import { StepBack } from '@/components/StepBack'
 
-const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const column = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** Time from one stroke to the next: slower for a few strokes, quicker for many, so no character takes over about 4.5 seconds. */
 const strokeStep = (n: number) => Math.min(540, 4500 / n)
@@ -200,17 +202,8 @@ export default function Write() {
         </div>
       </Card>
       <p className="px-2 text-base text-muted-foreground">Watch the order, then trace it with your finger or mouse.</p>
-      <div className="mt-auto flex gap-3 pt-2">
-        <Button
-          type="button"
-          variant="secondary"
-          aria-label="Previous"
-          disabled={index === 0}
-          className="size-12 shrink-0 rounded-full"
-          onClick={() => setIndex(index - 1)}
-        >
-          <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-        </Button>
+      <BottomBar row>
+        <StepBack label="Previous" disabled={index === 0} onClick={() => setIndex(index - 1)} />
         {last ? (
           <Button asChild className={cn(bigButton, 'flex-1')}>
             <Link to="/">Done</Link>
@@ -226,7 +219,7 @@ export default function Write() {
             Next
           </Button>
         )}
-      </div>
+      </BottomBar>
     </main>
   )
 }

@@ -15,8 +15,9 @@ import { seeded } from '@/learn/random'
 import { pickRound, reviewItem } from '@/learn/schedule'
 import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
+import { BottomBar } from '@/components/BottomBar'
 
-const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const column = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
 interface Round {
@@ -87,7 +88,7 @@ function ReviewPage({ seed }: { seed?: number }) {
   return (
     <main className={`${column} justify-center`}>
       <RoundDone items={round.items} before={round.before} progress={progress} />
-      <div className="mt-auto grid gap-2 pt-2">
+      <BottomBar>
         {another && (
           <Button
             className={bigButton}
@@ -103,7 +104,7 @@ function ReviewPage({ seed }: { seed?: number }) {
         <Button asChild variant="secondary" className={bigButton}>
           <Link to="/">Done</Link>
         </Button>
-      </div>
+      </BottomBar>
     </main>
   )
 }

@@ -1,10 +1,11 @@
-import { Check, ChevronLeft } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router'
 import { ItemTile } from '@/components/learn/ItemTile'
 import { Ruby } from '@/components/learn/Ruby'
 import { Logo } from '@/components/Logo'
+import { StepBack } from '@/components/StepBack'
 import { KANA, WORDMARK } from '@/components/logo-paths'
 import { Button } from '@/components/ui/button'
 import { STAIR, START_TOTALS, stairResult } from '@/learn/stair'
@@ -401,21 +402,11 @@ export default function Welcome() {
   return (
     <main className="tj-stair relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pb-[calc(max(16px,env(safe-area-inset-bottom))+136px)]">
       <div className="relative flex h-14 shrink-0 items-center">
-        {/* Once the welcome's own wordmark has turned into the stair, the logo sits on top, as on every other page. */}
+        {/* Once the welcome's own wordmark has turned into the stair, the logo sits on top. A step back is the round ‹ beside the main button. */}
         {state.k !== 'w' && (
           <div className="tj-onb-in pointer-events-none absolute inset-x-0 top-0 flex h-14 items-center justify-center" style={{ ['--in' as string]: '640ms' }}>
             <Logo stone={18} />
           </div>
-        )}
-        {prev && (
-          <button
-            type="button"
-            onClick={back}
-            className="-ml-2 flex h-11 items-center gap-0.5 rounded-full pr-2 text-base font-bold outline-none transition-[scale] duration-150 ease-out focus-visible:ring-[3px] focus-visible:ring-ring active:scale-[0.96]"
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-            Back
-          </button>
         )}
       </div>
       <div className="flex-1" />
@@ -513,31 +504,41 @@ export default function Welcome() {
           </>
         )}
         {state.k === 's' && (
-          <Button key="not-yet" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => go({ k: 't', i: state.i })}>
-            Not yet
-          </Button>
+          <div className="flex items-center gap-3">
+            {prev && <StepBack label="Previous step" onClick={back} />}
+            <Button key="not-yet" variant="ghost" className={cn(ghostButton, 'tj-onb-in flex-1')} onClick={() => go({ k: 't', i: state.i })}>
+              Not yet
+            </Button>
+          </div>
         )}
         {state.k === 't' && (
-          <Button key={`next-${state.i}`} className={cn(bigButton, 'tj-onb-in')} onClick={() => go({ k: 'r', i: state.i })}>
-            Next
-          </Button>
+          <div className="flex items-center gap-3">
+            {prev && <StepBack label="Previous step" onClick={back} />}
+            <Button key={`next-${state.i}`} className={cn(bigButton, 'tj-onb-in flex-1')} onClick={() => go({ k: 'r', i: state.i })}>
+              Next
+            </Button>
+          </div>
         )}
         {result && (
           <>
             {/* Past kana, the verb forms and grammar tests follow: the normal Find your level tests, not the stair. */}
+            <div className="flex items-center gap-3">
+              {prev && <StepBack label="Previous step" onClick={back} />}
+              {result.start !== 'kana' ? (
+                <Button key="continue" className={cn(bigButton, 'tj-onb-in flex-1')} onClick={() => begin(result.start, '/placement/first', { miss: miss! })}>
+                  Continue to verb test
+                </Button>
+              ) : (
+                <Button key="first" className={cn(bigButton, 'tj-onb-in flex-1')} onClick={() => begin(result.start, '/learn')}>
+                  Start first lesson
+                </Button>
+              )}
+            </div>
             {result.start !== 'kana' && (
-              <Button key="continue" className={cn(bigButton, 'tj-onb-in')} onClick={() => begin(result.start, '/placement/first', { miss: miss! })}>
-                Continue to verb test
+              <Button key="first" variant="secondary" className={cn(bigButton, 'tj-onb-in')} onClick={() => begin(result.start, '/learn')}>
+                Start first lesson
               </Button>
             )}
-            <Button
-              key="first"
-              variant={result.start !== 'kana' ? 'secondary' : 'default'}
-              className={cn(bigButton, 'tj-onb-in')}
-              onClick={() => begin(result.start, '/learn')}
-            >
-              Start first lesson
-            </Button>
           </>
         )}
                 </div>

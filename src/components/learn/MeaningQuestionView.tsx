@@ -8,6 +8,7 @@ import type { Phase } from './practice-state'
 import { CheckBadge, STREAK_FROM } from './RightMark'
 import { StreakBadge } from './StreakBadge'
 import { Pieces } from './Ruby'
+import { BottomBar } from '@/components/BottomBar'
 
 export function MeaningQuestionView({
   question: q,
@@ -127,11 +128,11 @@ export function MeaningQuestionView({
       {right && phase.streak >= STREAK_FROM && <StreakBadge streak={phase.streak} className="self-center" />}
       {right && (
         // Next arrives with the check, so the way on is tied to the right answer.
-        <div className="mt-auto animate-rise-sm pt-2">
+        <BottomBar className="animate-rise-sm">
           <Button ref={next} type="button" onClick={onNext} className="h-13 w-full rounded-full text-base font-bold">
             Next
           </Button>
-        </div>
+        </BottomBar>
       )}
     </div>
   )
