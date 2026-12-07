@@ -1,5 +1,6 @@
 import { ChevronLeft } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { createPortal } from 'react-dom'
 import { useLocation, useNavigate } from 'react-router'
 import { ItemTile } from '@/components/learn/ItemTile'
 import { Ruby } from '@/components/learn/Ruby'
@@ -386,7 +387,7 @@ export default function Welcome() {
   else if (result) title = result.title
 
   return (
-    <main className="tj-stair relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
+    <main className="tj-stair relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pb-[calc(max(16px,env(safe-area-inset-bottom))+136px)]">
       <div className="flex h-14 shrink-0 items-center">
         {prev && (
           <button
@@ -400,7 +401,7 @@ export default function Welcome() {
         )}
       </div>
       <div className="flex-1" />
-      <div className="flex h-20 shrink-0 items-center justify-center">
+      <div className="flex h-20 shrink-0 items-center justify-center [@media(max-height:720px)]:h-16">
         {title && (
           <h1 key={title} ref={heading} tabIndex={-1} className={cn(titleClass, 'tj-onb-in outline-none')}>
             {title}
@@ -408,8 +409,11 @@ export default function Welcome() {
           </h1>
         )}
       </div>
-      <div className="relative h-[256px] shrink-0">
-        <Stones state={state} burst={burst} />
+      {/* On a short screen the stair shrinks, so the question and the fixed buttons below both stay in view. */}
+      <div className="relative h-[256px] shrink-0 [@media(max-height:720px)]:h-[180px]">
+        <div className="absolute inset-0 origin-top [@media(max-height:720px)]:scale-70">
+          <Stones state={state} burst={burst} />
+        </div>
         {burst && <Burst key={burst.id} k={burst.k} />}
       </div>
       <div className="relative min-h-[196px] shrink-0">
@@ -478,7 +482,11 @@ export default function Welcome() {
         )}
       </div>
       <div className="flex-1" />
-      <div className="relative flex min-h-[112px] shrink-0 flex-col justify-end gap-2">
+      {/* The buttons stay fixed at the bottom of the screen, so they're always in view however short the window is.
+          Through a portal: <main> keeps its arrival transform, which would make fixed scroll with the page. */}
+      {createPortal(
+        <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background from-80% to-transparent pt-6">
+          <div className="mx-auto flex min-h-[112px] w-full max-w-[430px] flex-col justify-end gap-2 px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
         {state.k === 'w' && (
           <Button className={bigButton} onClick={() => go({ k: 'f' })}>
             Get started
@@ -527,7 +535,10 @@ export default function Welcome() {
             )}
           </>
         )}
-      </div>
+                </div>
+        </div>,
+        document.body,
+      )}
       {state.k === 'done' && burst?.k === N && <Rain key={burst.id} />}
     </main>
   )
