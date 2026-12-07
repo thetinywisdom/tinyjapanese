@@ -1,4 +1,4 @@
-import { Check, ChevronLeft } from 'lucide-react'
+import { Check, ChevronLeft, CloudOff } from 'lucide-react'
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { Link, useLocation, useNavigate } from 'react-router'
@@ -8,11 +8,12 @@ import { ItemTile } from '@/components/learn/ItemTile'
 import { Pieces, Ruby } from '@/components/learn/Ruby'
 import { LevelGate } from '@/components/LevelGate'
 import { BackLink } from '@/components/BackLink'
+import { EmptyState } from '@/components/EmptyState'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import course from '@/content/course'
-import { GRAMMAR_INDEX, useGrammar, type GrammarPattern } from '@/content/grammar'
+import { GRAMMAR_INDEX, useGrammar, useGrammarFailed, type GrammarPattern } from '@/content/grammar'
 import { grammarId } from '@/learn/grammar'
 import {
   GRAMMAR_STAGES,
@@ -518,7 +519,29 @@ function Result({
 /** Grammar loads on demand: its test waits for it, quietly. */
 function GrammarPlacement({ seed, flow }: { seed?: number; flow?: Flow }) {
   const grammar = useGrammar(true)
-  if (!grammar) return null
+  const [failed, retry] = useGrammarFailed()
+  const exitTo = flow ? '/' : '/settings'
+  if (!grammar) {
+    // Offline with nothing saved yet: say so, with a way to try again and the way back.
+    if (failed)
+      return (
+        <EmptyState
+          icon={CloudOff}
+          title="Grammar didn't load"
+          note="Check your connection and try again."
+          actions={[
+            { onClick: retry, label: 'Try again', primary: true },
+            { to: exitTo, label: flow ? 'Back to Today' : 'Back to Settings' },
+          ]}
+        />
+      )
+    // While it loads, the test's header is already there, with its way out.
+    return (
+      <main className={column}>
+        <SessionHeader heading title="Grammar test" leaveTo={exitTo} />
+      </main>
+    )
+  }
   return <PlacementPage area="grammar" seed={seed} grammar={grammar} flow={flow} />
 }
 
