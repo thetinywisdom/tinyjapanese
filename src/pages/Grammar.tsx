@@ -16,7 +16,7 @@ import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
-import { useGrammar, useGrammarFailed } from '@/content/grammar'
+import { GRAMMAR_COMING, GRAMMAR_LAST, useGrammar, useGrammarFailed } from '@/content/grammar'
 import { grammarCounts, grammarId, nextGrammar } from '@/learn/grammar'
 import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
@@ -55,7 +55,7 @@ function GrammarPage({ seed }: { seed?: number }) {
 
   if (!items.length)
     return (
-      <EmptyState icon={Leaf} title="You’ve learned all N5 and N4 grammar" note="N3 is coming." actions={[
+      <EmptyState icon={Leaf} title={`You’ve learned all grammar up to ${GRAMMAR_LAST}`} note={GRAMMAR_COMING ? `${GRAMMAR_COMING} is coming.` : undefined} actions={[
           { to: '/review', label: 'Review', primary: true },
           { to: '/', label: 'Back to Today' },
         ]} />

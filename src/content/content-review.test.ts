@@ -25,7 +25,7 @@ function* allFurigana(): Generator<[string, Furigana]> {
 
 /** Words read as a whole (jukujikun and other special readings), so one reading spans their kanji. */
 const WHOLE = new Set(
-  '大人 今日 今年 一人 二人 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計'.split(' '),
+  '大人 今日 今年 一人 二人 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草'.split(' '),
 )
 
 test('one reading spans several kanji only for words read as a whole', () => {

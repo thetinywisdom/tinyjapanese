@@ -60,7 +60,7 @@ const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) 
   },
   grammar: {
     title: 'Grammar test',
-    intro: 'Pick what fills the gap in each sentence. About 3 minutes.',
+    intro: 'Pick what fills the gap in each sentence. About 4 minutes.',
     stageName: (s) => `${s} grammar`,
     known: (s) => `${s} patterns`,
   },

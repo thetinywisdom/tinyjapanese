@@ -21,6 +21,9 @@ export interface GrammarPattern {
   meaning: string
   attach: string
   note: string
+  /** The attach line and note with readings over their kanji, when they have any. */
+  attachFurigana?: Furigana
+  noteFurigana?: Furigana
   examples: GrammarExample[]
   /** One example with its form left out, and four forms to choose from. */
   blank: { example: number; answer: string; choices: string[] }
@@ -28,7 +31,13 @@ export interface GrammarPattern {
 
 /** Every pattern’s id, level and name (with furigana when it has kanji), in teaching order. Small, so it ships with the app; the rest loads when needed. */
 export const GRAMMAR_INDEX = index as { id: string; level: JlptLevel; pattern: string; furigana?: Furigana }[]
-export const GRAMMAR_LEVELS = ['N5', 'N4'] as const
+export const GRAMMAR_LEVELS = ['N5', 'N4', 'N3'] as const
+/** The level grammar is taught up to, and the one that comes after it (null once it reaches N1). */
+export const GRAMMAR_LAST = GRAMMAR_LEVELS[GRAMMAR_LEVELS.length - 1]
+export const GRAMMAR_COMING: JlptLevel | null = ({ N5: 'N4', N4: 'N3', N3: 'N2', N2: 'N1', N1: null } as const)[GRAMMAR_LAST]
+
+/** A pattern's name with readings over its kanji, for showing it. */
+export const patternFurigana = (id: string, pattern: string): Furigana => GRAMMAR_INDEX.find((p) => p.id === id)?.furigana ?? [[pattern]]
 
 let all: GrammarPattern[] | null = null
 let pending: Promise<GrammarPattern[]> | null = null
