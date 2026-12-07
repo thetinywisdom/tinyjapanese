@@ -54,7 +54,7 @@ export function itemState(item: ItemProgress | undefined): 'new' | 'learning' | 
 }
 
 export const FILL_LEVELS = 5
-/** How full an item's tile is, 0 to 5: a fifth more at each step while learning, full from well known on. */
+/** How full an item’s tile is, 0 to 5: a fifth more at each step while learning, full from well known on. */
 export function fillLevel(item: ItemProgress | undefined): number {
   return item ? Math.min(item.streak + 1, FILL_LEVELS) : 0
 }
@@ -67,7 +67,7 @@ export const PLACED_SPREAD_DAYS = 60
 /**
  * An item the learner showed they know in a placement test: counted as learned and mastered,
  * so it comes back in Review now and then, but rarely. `spread` (0 to 1) moves its first return
- * earlier, so a batch of placed items doesn't all come back on the same day.
+ * earlier, so a batch of placed items doesn’t all come back on the same day.
  */
 export function placeItem(id: string, now: number, spread = 0): ItemProgress {
   const intervalDays = LADDER[PLACED_STREAK]

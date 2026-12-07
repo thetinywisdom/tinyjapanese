@@ -41,7 +41,7 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
           )
         })}
       </ul>
-      {/* The sentences are Tatoeba's (CC BY 2.0 FR); each number opens its page there. */}
+      {/* The sentences are Tatoeba’s (CC BY 2.0 FR); each number opens its page there. */}
       <p className="text-xs text-muted-foreground">
         Examples from Tatoeba:{' '}
         {p.examples.map((e, i) => (

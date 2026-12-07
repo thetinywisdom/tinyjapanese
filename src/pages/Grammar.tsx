@@ -55,7 +55,7 @@ function GrammarPage({ seed }: { seed?: number }) {
 
   if (!items.length)
     return (
-      <EmptyState icon={Leaf} title="You've learned all N5 and N4 grammar" note="N3 is coming." actions={[
+      <EmptyState icon={Leaf} title="You’ve learned all N5 and N4 grammar" note="N3 is coming." actions={[
           { to: '/review', label: 'Review', primary: true },
           { to: '/', label: 'Back to Today' },
         ]} />
@@ -146,7 +146,7 @@ function GrammarPage({ seed }: { seed?: number }) {
   const upcoming = lessonItems(progress)
   return (
     <main className={`${wide} justify-center`}>
-      {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
+      {/* The lesson’s small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
       <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
         <Celebration kind={celebrationFor(base + round)} seed={base + round} />
         <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold text-balance outline-none">
@@ -188,7 +188,7 @@ export default function Grammar({ seed }: { seed?: number }) {
     return (
       <EmptyState
         icon={CloudOff}
-        title="Grammar didn't load"
+        title="Grammar didn’t load"
         note="Check your connection and try again."
         actions={[
           { onClick: retry, label: 'Try again', primary: true },
@@ -196,7 +196,7 @@ export default function Grammar({ seed }: { seed?: number }) {
         ]}
       />
     )
-  // While it loads, the lesson's header is already there, with its way out.
+  // While it loads, the lesson’s header is already there, with its way out.
   return (
     <main className={wide}>
       <SessionHeader heading title="Learn grammar" />

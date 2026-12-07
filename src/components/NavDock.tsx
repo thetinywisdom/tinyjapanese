@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router'
 import { cn } from '@/lib/utils'
 
-/** What the Progress tab shows when it holds the page's filter: the filter's name, or null for all tiles. */
+/** What the Progress tab shows when it holds the page’s filter: the filter’s name, or null for all tiles. */
 export interface DockFilter {
   label: string | null
   /** The filter in words, for screen readers: "All tiles", "N5", "N5 and grammar: learning". */
@@ -24,9 +24,9 @@ const off = 'text-foreground hover:bg-secondary/70'
 
 /**
  * The split dock: Today and Progress in one pill on the left, Settings in a circle on the right.
- * On Progress the tab holds the page's filter: "Progress · All ▾" opens the filter sheet, and with a filter
- * on, the filter's name takes the word's place ("N5 ×", the grid icon still says Progress) and × clears it.
- * Today shrinks to its icon there to make room. When even that doesn't fit (a small phone, larger text), the
+ * On Progress the tab holds the page’s filter: "Progress · All ▾" opens the filter sheet, and with a filter
+ * on, the filter’s name takes the word’s place ("N5 ×", the grid icon still says Progress) and × clears it.
+ * Today shrinks to its icon there to make room. When even that doesn’t fit (a small phone, larger text), the
  * tab drops "· All", and a long filter name is cut short as a last resort.
  */
 export function NavDock({ filter }: { filter?: DockFilter }) {
@@ -34,7 +34,7 @@ export function NavDock({ filter }: { filter?: DockFilter }) {
   const place = pathname === '/progress' ? 'progress' : pathname === '/settings' ? 'settings' : 'today'
   const onProgress = place === 'progress'
 
-  // Tight: the full dock doesn't fit beside the Settings circle. The full width is remembered so the dock
+  // Tight: the full dock doesn’t fit beside the Settings circle. The full width is remembered so the dock
   // can go back to full once there is room again.
   const box = useRef<HTMLDivElement>(null)
   const pill = useRef<HTMLElement>(null)
@@ -54,7 +54,7 @@ export function NavDock({ filter }: { filter?: DockFilter }) {
     const check = () => {
       if (!tight || full.current === 0) full.current = nav.scrollWidth
       const pad = getComputedStyle(el)
-      // Room for the pill: the row's inner width less the Settings circle (56) and the gap between them (8).
+      // Room for the pill: the row’s inner width less the Settings circle (56) and the gap between them (8).
       const room = el.clientWidth - parseFloat(pad.paddingLeft) - parseFloat(pad.paddingRight) - 56 - 8
       const next = full.current > room
       if (next !== tight) setTight(next)
@@ -67,11 +67,11 @@ export function NavDock({ filter }: { filter?: DockFilter }) {
     return () => ro.disconnect()
   }, [tight, key])
 
-  // Rendered into <body>: a page's arrival animation leaves a transform on <main>, which would pin a
+  // Rendered into <body>: a page’s arrival animation leaves a transform on <main>, which would pin a
   // fixed dock inside it to the bottom of the page instead of the screen.
   return createPortal(
     <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-30">
-      {/* As wide as the page under it, so the dock's two ends line up with the page's edges (Settings is narrower). */}
+      {/* As wide as the page under it, so the dock’s two ends line up with the page’s edges (Settings is narrower). */}
       <div ref={box} className={cn('mx-auto flex w-full items-center justify-between gap-2 px-4', place === 'settings' ? 'max-w-[480px]' : 'max-w-[720px] sm:px-6')}>
         <nav ref={pill} aria-label="Main" className={cn('pointer-events-auto flex min-w-0 items-center gap-1 rounded-full p-1.5', glass)}>
           <Link

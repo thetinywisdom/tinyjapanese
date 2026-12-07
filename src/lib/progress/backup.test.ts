@@ -18,7 +18,7 @@ test('refuses a file that is not JSON', () => {
   expect(importBackup('{')).toEqual({ ok: false, reason: 'not-json' })
 })
 
-test("refuses another app's file", () => {
+test("refuses another app’s file", () => {
   expect(importBackup('{"app":"other"}')).toEqual({ ok: false, reason: 'wrong-app' })
 })
 

@@ -32,12 +32,12 @@ export interface PracticePick {
   asks: Ask[]
 }
 
-/** Learned tiles a pick covers: only what's been taught can be practiced. */
+/** Learned tiles a pick covers: only what’s been taught can be practiced. */
 export function practiceCount(all: Section[], p: PracticePick): number {
   return all
     .filter((s) => (!p.areas.length || p.areas.includes(s.area)) && (!p.asks.length || asksOf(s).some((a) => p.asks.includes(a))))
     .reduce((ids, s) => {
-      // A word taught on its kanji's card shares the kanji's item: count each item once.
+      // A word taught on its kanji’s card shares the kanji’s item: count each item once.
       for (const t of s.tiles) if (t.item) ids.add(t.item.id)
       return ids
     }, new Set<string>()).size

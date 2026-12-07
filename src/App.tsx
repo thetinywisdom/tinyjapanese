@@ -18,7 +18,7 @@ import { AppRouter, isPreview } from './router'
 
 const PwaUpdater = lazy(() => import('./components/PwaUpdater'))
 /**
- * A lazy page that can be fetched ahead. Once fetched it renders straight away: React's lazy
+ * A lazy page that can be fetched ahead. Once fetched it renders straight away: React’s lazy
  * suspends on every first render, and a suspended page shows blank for at least 300ms.
  */
 function preloadable<P extends object>(load: () => Promise<{ default: ComponentType<P> }>) {
@@ -171,10 +171,10 @@ export function AppRoutes() {
   )
 }
 
-/** The top bar, on every page but the first visit's welcome, where the logo itself grows into the level check. */
+/** The top bar, on every page but the first visit’s welcome, where the logo itself grows into the level check. */
 /**
- * No logo bar: the name shows on onboarding and at the top of Today, and the dock and each page's way back do the
- * getting around. Other pages keep a little room at the top (more under a phone's status bar).
+ * No logo bar: the name shows on onboarding and at the top of Today, and the dock and each page’s way back do the
+ * getting around. Other pages keep a little room at the top (more under a phone’s status bar).
  */
 function Header() {
   const { pathname } = useLocation()

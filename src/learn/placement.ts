@@ -22,7 +22,7 @@ export type PickQuestion = { kind: 'pick'; itemId: string; prompt: string; choic
 /** One placement question: no teaching, no feedback; "Not sure" is always there too. */
 export type PlacementQuestion =
   | PickQuestion
-  /** A verb and a form's name: which of these is that form? */
+  /** A verb and a form’s name: which of these is that form? */
   | { kind: 'verb'; itemId: string; verb: Verb; formName: string; choices: string[]; answer: string }
   /** A sentence with a gap: which form fills it? */
   | { kind: 'blank'; itemId: string; before: Furigana; after: Furigana; en: string; choices: string[]; answer: string }
@@ -32,7 +32,7 @@ function ask(itemId: string, prompt: string, answer: string, pool: string[], rng
   return { kind: 'pick', itemId, prompt, answer, choices: shuffle([answer, ...others], rng) }
 }
 
-/** Eight questions for a stage: kana and their sounds, or a level's kanji and their meanings. */
+/** Eight questions for a stage: kana and their sounds, or a level’s kanji and their meanings. */
 export function placementStage(stage: Stage, course: Course, rng: Rng): PickQuestion[] {
   if (stage === 'kana') {
     // Single kana only, half of each script: enough to tell who can read them.
@@ -99,7 +99,7 @@ export function grammarStage(level: JlptLevel, all: GrammarPattern[], rng: Rng):
 
 /** Every item a stage stands for: the forms or patterns of that level. Kana and kanji stages only pick where lessons start. */
 export function stageItems(area: Area, stage: Stage): string[] {
-  // A form's exceptions go with the form that teaches them.
+  // A form’s exceptions go with the form that teaches them.
   if (area === 'verbs')
     return FORMS.filter((f) => FORM_LEVEL[f.key] === stage).flatMap((f) => [
       formId(f.key),
@@ -116,7 +116,7 @@ export interface StageResult {
   missed: string[]
 }
 
-/** Scores one stage's answers; a missing answer counts as Not sure. */
+/** Scores one stage’s answers; a missing answer counts as Not sure. */
 export function scoreStage(stage: Stage, questions: PlacementQuestion[], answers: (string | null | undefined)[]): StageResult {
   const missed = questions.filter((q, i) => answers[i] !== q.answer).map((q) => q.itemId)
   return { stage, right: questions.length - missed.length, missed }

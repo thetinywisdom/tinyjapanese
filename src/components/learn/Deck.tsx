@@ -33,14 +33,14 @@ export function Deck({
   index: number
   total: number
   render: (i: number, fresh: boolean) => ReactNode
-  /** Sits in the top card's top-right corner and travels with it; the copies tossed away don't carry it. */
+  /** Sits in the top card’s top-right corner and travels with it; the copies tossed away don’t carry it. */
   corner?: ReactNode
 }) {
   const [shown, setShown] = useState(index)
   const [dir, setDir] = useState<Dir>('next')
   const [furthest, setFurthest] = useState(index)
   const [fresh, setFresh] = useState(true)
-  // Every card still on its way out, so a quick second press doesn't cut the first one short.
+  // Every card still on its way out, so a quick second press doesn’t cut the first one short.
   const [out, setOut] = useState<{ list: Out[]; next: number }>({ list: [], next: 0 })
   if (shown !== index) {
     const d: Dir = index > shown ? 'next' : 'back'

@@ -6,7 +6,7 @@ import { firstTry, practiceReducer, startPractice, type PracticeState } from './
 import { ReadingQuestionView } from './ReadingQuestionView'
 import { SessionHeader } from './SessionHeader'
 
-const LESSON_LEAVE = "This lesson is saved when its practice ends. Leave now and it'll be here next time."
+const LESSON_LEAVE = "This lesson is saved when its practice ends. Leave now and it’ll be here next time."
 const LESSON_WHAT = { title: 'Leave this lesson?', stay: 'Keep going', leave: 'Leave lesson' }
 
 
@@ -27,9 +27,9 @@ export function Practice({
   onItemDone?: (itemId: string, firstTry: boolean) => void
   /** What leaving halfway means, asked before going home. */
   leaveNote?: string
-  /** The leave dialog's words: a lesson's by default. */
+  /** The leave dialog’s words: a lesson’s by default. */
   leaveWhat?: { title: string; stay: string; leave: string }
-  /** The header's title: what kind of round this is. */
+  /** The header’s title: what kind of round this is. */
   title?: string
   /** Back to what was taught, from the leave question, with the practice so far to pick up again. */
   onLookAgain?: (sofar: PracticeState) => void

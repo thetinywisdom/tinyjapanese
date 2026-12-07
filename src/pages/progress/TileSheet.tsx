@@ -19,7 +19,7 @@ import { furiganaOf, type Tile } from './sections'
 
 const FORM_NAMES = Object.fromEntries(FORMS.map((f) => [f.key, f.name])) as Record<FormKey, string>
 
-/** The sound a kana's row is named by: a, ka… n, kya. */
+/** The sound a kana’s row is named by: a, ka… n, kya. */
 function rowName(k: Kana): string {
   if (k.romaji === 'n') return 'n'
   if (k.char.length > 1) return k.romaji.slice(0, -1) + 'a'
@@ -53,7 +53,7 @@ function statusLine(t: Tile, now: number): string {
             : a.kind === 'form' || a.kind === 'exception'
               ? 'the verb form lessons'
               : `the ${a.level} grammar lessons`
-    return `You'll meet it in ${lessons}.`
+    return `You’ll meet it in ${lessons}.`
   }
   if (t.state === 'known')
     return placed(i)
@@ -221,7 +221,7 @@ function heading(t: Tile, grammarMeaning: string | undefined): { title: string; 
     case 'kanji':
       return { title: cap(a.kanji.meaning), sub: `${a.kanji.level} kanji` }
     case 'word':
-      // The reading is over the word's kanji already; a word with none reads as it is written.
+      // The reading is over the word’s kanji already; a word with none reads as it is written.
       return { title: cap(a.meaning || t.text), sub: [!t.furigana && a.reading !== t.text && a.reading, `${a.level} word`].filter(Boolean).join(' · ') }
     case 'form':
       return { title: cap(a.form.name), sub: 'Verb form' }
@@ -279,7 +279,7 @@ export function TileSheet({
     // Decide once, after a few pixels, whether this is a sideways swipe or a scroll.
     if (s.on === null && Math.hypot(dx, dy) > 8) s.on = Math.abs(dx) > Math.abs(dy) * 1.2
     if (!s.on) return
-    // Past either end it follows the finger less and less, so it can't go anywhere.
+    // Past either end it follows the finger less and less, so it can’t go anywhere.
     const end = (dx > 0 && at <= 0) || (dx < 0 && at >= tiles.length - 1)
     setDrag(end ? dx / 4 : dx)
   }

@@ -20,18 +20,18 @@ import { cn } from '@/lib/utils'
 import { Logo } from '@/components/Logo'
 
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
-/** A group's one card (design system, Layout): the content of each Home group sits in it. */
+/** A group’s one card (design system, Layout): the content of each Home group sits in it. */
 const groupCard = 'flex flex-col gap-4 rounded-2xl bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]'
 
 /**
- * Home's groups come in one after another only the first time Home shows after the app opens.
- * Home is seen many times a session; after that the page's own short fade is enough.
+ * Home’s groups come in one after another only the first time Home shows after the app opens.
+ * Home is seen many times a session; after that the page’s own short fade is enough.
  */
 let staggered = false
 
 /**
- * A section on Home: one card with its title inside, big and bold (Brian's review: a small grey label above the card
- * was too easy to miss here). Home's cards are destinations, not a settings list, so they lead with a title.
+ * A section on Home: one card with its title inside, big and bold (Brian’s review: a small grey label above the card
+ * was too easy to miss here). Home’s cards are destinations, not a settings list, so they lead with a title.
  * `order` brings the cards in one after another.
  */
 function HomeGroup({ label, order, children }: { label: string; order?: number; children: React.ReactNode }) {
@@ -59,7 +59,7 @@ function TestLink({ to }: { to: string }) {
   )
 }
 
-/** Review's tiles: what is ready, as tiles at their own level, one row of them and a +N stack for the rest. */
+/** Review’s tiles: what is ready, as tiles at their own level, one row of them and a +N stack for the rest. */
 
 function HomePage() {
   const { progress } = useProgress()
@@ -106,7 +106,7 @@ function HomePage() {
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 pt-[env(safe-area-inset-top)] pb-8 sm:px-6">
       <h1 className="sr-only">Komichi</h1>
-      {/* The app's name, once, where you land each day. It scrolls away with the page. */}
+      {/* The app’s name, once, where you land each day. It scrolls away with the page. */}
       <div className="-mb-2 flex h-14 items-center justify-center">
         <Logo stone={18} />
       </div>
@@ -116,7 +116,7 @@ function HomePage() {
             <>
               <ItemRow items={upcoming} label={`Your next ${describeItems(upcoming)}`} className="justify-start" />
               {pathMeter}
-              {/* With reviews due, Start review gets the filled button: reviews keep what you've learned. */}
+              {/* With reviews due, Start review gets the filled button: reviews keep what you’ve learned. */}
               <Button asChild variant={round.length ? 'secondary' : 'default'} className={`${bigButton} mt-auto`}>
                 <Link to="/learn">Start lesson</Link>
               </Button>
@@ -154,7 +154,7 @@ function HomePage() {
               <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary/70">
                 <Leaf className="size-6" strokeWidth={2} />
               </span>
-              <p className="text-base font-medium">You're all caught up</p>
+              <p className="text-base font-medium">You’re all caught up</p>
               <Button variant="secondary" className={`${bigButton} mt-1`} onClick={() => setPractice(true)}>
                 Practice anyway
               </Button>
@@ -172,7 +172,7 @@ function HomePage() {
                 <span className="text-base text-muted-foreground">{form.name}</span>
               </p>
             ) : (
-              <p className="text-base">You've learned every verb form.</p>
+              <p className="text-base">You’ve learned every verb form.</p>
             )}
             <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="Verb forms" />
             {form && (
@@ -194,7 +194,7 @@ function HomePage() {
                 ))}
               </p>
             ) : (
-              <p className="text-base">You've learned every N5 and N4 grammar pattern. N3 is coming.</p>
+              <p className="text-base">You’ve learned every N5 and N4 grammar pattern. N3 is coming.</p>
             )}
             <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar`} />
             {grammarNext.length > 0 && (

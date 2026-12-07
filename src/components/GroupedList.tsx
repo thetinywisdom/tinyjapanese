@@ -39,7 +39,7 @@ export function Group({
   )
 }
 
-/** One card holding a group's rows, divided by inset hairlines. */
+/** One card holding a group’s rows, divided by inset hairlines. */
 export function RowCard({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <ul className={cn('overflow-hidden rounded-2xl bg-card shadow-[inset_0_0_0_1px_var(--border)]', className)}>{children}</ul>
@@ -48,9 +48,10 @@ export function RowCard({ children, className }: { children: ReactNode; classNam
 
 const rowClass = cn(
   'relative flex min-h-13 w-full items-center justify-between gap-3 px-4 text-start text-base font-medium text-foreground',
-  'transition-[background-color] duration-150 ease-out outline-none hover:bg-secondary/60 focus-visible:bg-secondary/60',
+  // Touch has no hover: a press darkens the row at once, and it eases back on release.
+  'transition-[background-color] duration-150 ease-out outline-none hover:bg-secondary/60 focus-visible:bg-secondary/60 active:bg-secondary active:duration-0',
   'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset',
-  // The divider starts at the text, not the card's edge, and the last row has none.
+  // The divider starts at the text, not the card’s edge, and the last row has none.
   'after:absolute after:start-4 after:end-0 after:bottom-0 after:h-px after:bg-border in-[li:last-child]:after:hidden',
 )
 

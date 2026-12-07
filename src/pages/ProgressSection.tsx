@@ -121,7 +121,7 @@ export default function ProgressSection() {
         <Grid section={section} onOpen={setOpen} />
       </div>
       <TileSheet tile={open} tiles={pageOrder(section)} progress={progress} onStep={setOpen} onClose={() => setOpen(null)} />
-      {/* Practice what you've learned here: straight in, no sheet. */}
+      {/* Practice what you’ve learned here: straight in, no sheet. */}
       {c.learned > 0 &&
         createPortal(
           <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-30">

@@ -2,8 +2,8 @@ import { Flag } from 'lucide-react'
 import { reportUrl } from '@/lib/report'
 
 /**
- * A quiet way to report a mistake: a small flag in the card's corner, out of the way of learning.
- * Quiet by size, not by fading: the icon keeps the 3:1 a control's graphic needs.
+ * A quiet way to report a mistake: a small flag in the card’s corner, out of the way of learning.
+ * Quiet by size, not by fading: the icon keeps the 3:1 a control’s graphic needs.
  * It names itself in full to screen readers and on hover.
  */
 export function ReportMistake({ text, id }: { text: string; id: string }) {

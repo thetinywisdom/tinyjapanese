@@ -81,7 +81,7 @@ function Words({ words }: { words: string[] }) {
 }
 
 /**
- * A verb that breaks its kind's rule for this form (行く's te-form, ある's negative, くれる's command), with a
+ * A verb that breaks its kind’s rule for this form (行く's te-form, ある's negative, くれる's command), with a
  * reading over every kanji (design system).
  */
 function ExceptionNote({ e, form }: { e: VerbException; form: VerbForm }) {
@@ -106,7 +106,7 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
     return (
       <Card className="gap-3 rounded-3xl px-5 py-5">
         <h2 className="text-2xl font-bold">Three kinds of verbs</h2>
-        <p className="text-base">A verb's dictionary form ends in an u sound. How it changes depends on its kind.</p>
+        <p className="text-base">A verb’s dictionary form ends in an u sound. How it changes depends on its kind.</p>
         <ul className="grid gap-3 text-base">
           <li className="grid gap-1">
             <span>

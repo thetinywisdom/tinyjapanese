@@ -34,7 +34,7 @@ export function seasonOf(date: Date): Season {
 }
 
 /**
- * Picks a celebration for a lesson: the default and the season's falls take turns, so lesson
+ * Picks a celebration for a lesson: the default and the season’s falls take turns, so lesson
  * after lesson alternates between them.
  */
 export function celebrationFor(seed: number, date = new Date()): CelebrationKind {
@@ -45,7 +45,7 @@ export function celebrationFor(seed: number, date = new Date()): CelebrationKind
 }
 
 
-/** Party colours for the confetti: the app's teal, plus a few warm and cool friends. */
+/** Party colours for the confetti: the app’s teal, plus a few warm and cool friends. */
 const COLORS = ['var(--mastered)', '#f2b84b', '#f08a8a', '#7cc4f0', '#b9a3f0', '#8fd6a8']
 const PINK = ['#f6b7c8', '#f2a3b9', '#ee8fab', '#f9cbd7']
 const GOLD = ['#f2c230', '#e8b21c', '#f6d55c', '#dca528']
@@ -161,7 +161,7 @@ function fanVeins(f: Fan, count: number): string {
     const t = (i + 0.5) / count
     const [x, y] = fanPoint(f, t)
     const at = (k: number) => `${(12 + (x - 12) * k).toFixed(2)} ${(by + (y - by) * k).toFixed(2)}`
-    // Veins start a little up the blade, so they don't crowd together at the stalk.
+    // Veins start a little up the blade, so they don’t crowd together at the stalk.
     return `M${at(0.18)}L${at(0.9)}`
   }).join('')
 }
@@ -260,12 +260,12 @@ type Fall = {
   wind?: Range
   /** Rises from the bottom instead of falling. */
   rise?: boolean
-  /** How much of the screen's height it travels (vh). */
+  /** How much of the screen’s height it travels (vh). */
   reach?: Range
 }
 
 /**
- * Things falling naturally. Each piece is three nested layers, so the motions don't fight: the
+ * Things falling naturally. Each piece is three nested layers, so the motions don’t fight: the
  * outside falls at an even speed (light things in the air reach their speed almost at once), the
  * middle swings side to side and leans into each swing like a pendulum, and the inside turns over
  * at its own pace.

@@ -6,7 +6,7 @@ export interface GrammarExample {
   ja: string
   en: string
   furigana: Furigana
-  /** Where the pattern's form sits in the sentence, in characters. */
+  /** Where the pattern’s form sits in the sentence, in characters. */
   at: number
   form: string
   /** Tatoeba sentence numbers: the Japanese sentence and its English translation. */
@@ -26,7 +26,7 @@ export interface GrammarPattern {
   blank: { example: number; answer: string; choices: string[] }
 }
 
-/** Every pattern's id, level and name (with furigana when it has kanji), in teaching order. Small, so it ships with the app; the rest loads when needed. */
+/** Every pattern’s id, level and name (with furigana when it has kanji), in teaching order. Small, so it ships with the app; the rest loads when needed. */
 export const GRAMMAR_INDEX = index as { id: string; level: JlptLevel; pattern: string; furigana?: Furigana }[]
 export const GRAMMAR_LEVELS = ['N5', 'N4'] as const
 

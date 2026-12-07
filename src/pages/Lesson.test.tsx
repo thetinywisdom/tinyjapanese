@@ -125,7 +125,7 @@ test('a new kanji unlocks on its card the first time only; Previous goes back wi
   expect(top().querySelector('[data-effect="unlock"]')).not.toBeNull()
   expect(within(top()).getByText('Learning · 1 of 5')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Next' }))
-  // The tossed copy of the card doesn't unlock all over again.
+  // The tossed copy of the card doesn’t unlock all over again.
   expect(container.querySelector('[data-leaving] [data-effect]')).toBeNull()
   await user.click(prev())
   expect(screen.getByText('1 of 5')).toBeInTheDocument()

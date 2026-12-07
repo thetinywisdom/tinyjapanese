@@ -41,7 +41,7 @@ const NON_TEXT: [string, string][] = [
   ['ring', 'background'],
   ['ring', 'card'],
   ['muted-foreground', 'card'],
-  // The edge of a Mastered tile (Kin's gold fill is light, so it carries a deeper edge).
+  // The edge of a Mastered tile (Kin’s gold fill is light, so it carries a deeper edge).
   ['mastered-edge', 'background'],
   ['mastered-edge', 'card'],
   // The edge of a text field.

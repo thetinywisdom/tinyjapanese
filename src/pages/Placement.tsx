@@ -44,7 +44,7 @@ import { cn } from '@/lib/utils'
 const column = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
-/** What each area's test says about itself, and how it names its stages. */
+/** What each area’s test says about itself, and how it names its stages. */
 const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) => string; known: (s: Stage) => string }> = {
   kanji: {
     title: 'Kana and kanji test',
@@ -70,11 +70,11 @@ type Built = { stage: Stage; questions: PlacementQuestion[] }[]
 
 /** A test run as part of the first visit: the three tests one after another, saved together at the end. */
 export type Flow = {
-  /** Before the test: its intro's Back, or the first question's back when there is no intro. */
+  /** Before the test: its intro’s Back, or the first question’s back when there is no intro. */
   back: () => void
-  /** On to the next test, with this one's results (null when skipped). */
+  /** On to the next test, with this one’s results (null when skipped). */
   next: (results: StageResult[] | null) => void
-  /** Straight to the first lesson, with this test's results (null when skipped). */
+  /** Straight to the first lesson, with this test’s results (null when skipped). */
   finish: (results: StageResult[] | null) => void
 }
 
@@ -140,7 +140,7 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
 
 /**
  * A short test that suggests where to start in one area, stopping at the first stage the learner
- * doesn't pass. No marks, no right or wrong shown, and Back always goes to the last question,
+ * doesn’t pass. No marks, no right or wrong shown, and Back always goes to the last question,
  * with the answer given still picked, so any answer can be changed.
  */
 function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: number; grammar: GrammarPattern[] | null; flow?: Flow }) {
@@ -170,7 +170,7 @@ function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: numbe
     return (
       <main className={column}>
         {/* A page, not a card: the title says where you are, one line says what it is (design system, Hierarchy).
-            Its one way back names where it goes; the first visit's says which step it returns to. */}
+            Its one way back names where it goes; the first visit’s says which step it returns to. */}
         <div className="grid animate-rise gap-2 pt-1">
           <BackLink to={exitTo} label={flow ? (area === 'grammar' ? AREAS.verbs.title : 'Your level') : exitTo === '/' ? 'Today' : 'Settings'} onBack={flow?.back} />
           <h1 className="text-3xl font-bold tracking-[-0.01em]">{info.title}</h1>
@@ -220,14 +220,14 @@ function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: numbe
   return (
     <main className={column}>
       <h1 className="sr-only">{info.title}</h1>
-      {/* The same line as a lesson's: ✕ to leave, where you are, how far along. Back sits below, as in lessons. */}
+      {/* The same line as a lesson’s: ✕ to leave, where you are, how far along. Back sits below, as in lessons. */}
       <SessionHeader
         title={info.title}
         pos={at.question}
         total={questions.length}
         value={(at.question / questions.length) * 100}
         label="Test progress"
-        confirm="Your answers so far won't be saved."
+        confirm="Your answers so far won’t be saved."
         leaveTo={exitTo}
         leaveWhat={{ title: 'Leave this test?', stay: 'Keep going', leave: 'Leave test' }}
       />
@@ -276,7 +276,7 @@ function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: numbe
 }
 
 /**
- * The result, the same for every test: the test's bar with ✕, a card with a block per level taken ("You knew 6 of 8",
+ * The result, the same for every test: the test’s bar with ✕, a card with a block per level taken ("You knew 6 of 8",
  * its tiles), where lessons start, and Start here, with a way back to change answers.
  * Forms and patterns passed are shown as they will look: mastered.
  */
@@ -334,10 +334,10 @@ function Result({
   const one = area === 'verbs' ? 'form' : 'pattern'
   const name = start === 'kana' ? 'kana' : `${start} ${kanji ? 'kanji' : area === 'verbs' ? 'verb forms' : 'grammar'}`
   const title = passedAll && !kanji ? `You know the ${area === 'verbs' ? 'verb forms' : 'grammar patterns'} well` : `Start with ${name}`
-  // A form's exceptions are saved with it but not shown: the result counts forms.
+  // A form’s exceptions are saved with it but not shown: the result counts forms.
   const counted = placed.filter((id) => !id.startsWith('exception:'))
 
-  // Start here saves the result (and marks what's known as mastered), then Today shows the next lesson. Undo puts it back.
+  // Start here saves the result (and marks what’s known as mastered), then Today shows the next lesson. Undo puts it back.
   const startHere = () => {
     const before = progress.settings
     if (kanji) {
@@ -381,7 +381,7 @@ function Result({
         title={info.title}
         value={100}
         label="Test progress"
-        confirm="Your answers won't be saved."
+        confirm="Your answers won’t be saved."
         leaveTo={exitTo}
         leaveWhat={{ title: 'Leave this test?', stay: 'Keep going', leave: 'Leave test' }}
       />
@@ -389,7 +389,7 @@ function Result({
         <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
           {title}
         </h1>
-        {/* One block per level, so it's clear which tiles are which level and which count as mastered. */}
+        {/* One block per level, so it’s clear which tiles are which level and which count as mastered. */}
         <div className="flex w-full flex-col gap-6 py-2">
           {results.map((r, j) => {
             const isStart = kanji ? r.stage === start : !passedAll && r.stage === start
@@ -449,7 +449,7 @@ function Result({
           })}
         </div>
         {kanji ? (
-          passedAll && <p className="text-base text-muted-foreground">That's every level in the test. Lessons skip anything you already know.</p>
+          passedAll && <p className="text-base text-muted-foreground">That’s every level in the test. Lessons skip anything you already know.</p>
         ) : (
           <p className="text-base text-muted-foreground">
             {counted.length > 0
@@ -490,7 +490,7 @@ function GrammarPlacement({ seed, flow }: { seed?: number; flow?: Flow }) {
       return (
         <EmptyState
           icon={CloudOff}
-          title="Grammar didn't load"
+          title="Grammar didn’t load"
           note="Check your connection and try again."
           actions={[
             { onClick: retry, label: 'Try again', primary: true },
@@ -498,7 +498,7 @@ function GrammarPlacement({ seed, flow }: { seed?: number; flow?: Flow }) {
           ]}
         />
       )
-    // While it loads, the test's header is already there, with its way out.
+    // While it loads, the test’s header is already there, with its way out.
     return (
       <main className={column}>
         <SessionHeader heading title="Grammar test" leaveTo={exitTo} />
@@ -511,7 +511,7 @@ function GrammarPlacement({ seed, flow }: { seed?: number; flow?: Flow }) {
 const FIRST: Area[] = ['verbs', 'grammar']
 
 /**
- * The first visit, after the welcome's stair has placed kana and kanji: the verb forms test, then grammar.
+ * The first visit, after the welcome’s stair has placed kana and kanji: the verb forms test, then grammar.
  * Both stay mounted, so Back to the first finds it as it was. Nothing is saved until the first lesson.
  */
 function FirstPlacement({ seed }: { seed?: number }) {
@@ -541,7 +541,7 @@ function FirstPlacement({ seed }: { seed?: number }) {
   }
 
   const flowFor = (i: number): Flow => ({
-    // Back from the first test returns to the stair's result.
+    // Back from the first test returns to the stair’s result.
     back: () => (i === 0 ? navigate('/welcome', { replace: true, state: { miss } }) : setAt(i - 1)),
     next: (results) => {
       setFound((f) => ({ ...f, [FIRST[i]]: results }))

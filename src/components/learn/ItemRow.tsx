@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { ItemTile } from './ItemTile'
 import { StackTile } from '@/pages/progress/parts'
 
-/** About how wide an item's tile is, in px, for fitting a row: square for one character, else a pill. */
+/** About how wide an item’s tile is, in px, for fitting a row: square for one character, else a pill. */
 export function tileWidth(item: LessonItem): number {
   const text = itemText(item)
   const n = [...text].length
@@ -59,7 +59,7 @@ export function ItemRow({
   className?: string
   entrance?: 'pop' | 'rise'
   delay?: number
-  /** What the row holds, for screen readers ("Your next 5 kanji"): the tiles show it, so it isn't written out. */
+  /** What the row holds, for screen readers ("Your next 5 kanji"): the tiles show it, so it isn’t written out. */
   label?: string
 }) {
   const tall = items.some((i) => itemFurigana(i))

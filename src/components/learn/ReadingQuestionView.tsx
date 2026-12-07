@@ -37,14 +37,14 @@ export function ReadingQuestionView({
   useEffect(() => {
     if (right) next.current?.focus()
   }, [right])
-  // After "that's a reading too", clear the field for another try.
+  // After "that’s a reading too", clear the field for another try.
   const [seenPhase, setSeenPhase] = useState(phase)
   if (phase !== seenPhase) {
     setSeenPhase(phase)
     if (note) setValue('')
   }
 
-  // A kana's sound is typed as romaji and stays romaji: turned into kana, it would show the answer.
+  // A kana’s sound is typed as romaji and stays romaji: turned into kana, it would show the answer.
   const kana = q.type === 'kana-sound'
   const verb = q.type === 'verb-form' ? q.verb : null
   const word = q.type === 'kana-sound' ? q.kana : q.type === 'verb-form' ? q.verb.word : q.word
@@ -70,14 +70,14 @@ export function ReadingQuestionView({
 
   return (
     <form
-      // Each new question arrives with the house's smallest entrance: seen many times a lesson, so 150ms and 4px.
+      // Each new question arrives with the house’s smallest entrance: seen many times a lesson, so 150ms and 4px.
       className="flex flex-1 animate-rise-sm flex-col gap-3"
       onSubmit={(e) => {
         e.preventDefault()
         onSubmit(value)
       }}
     >
-      {/* The word's line is tall enough for furigana, so the card keeps one height with or without it. */}
+      {/* The word’s line is tall enough for furigana, so the card keeps one height with or without it. */}
       <Card className="items-center gap-0 rounded-3xl px-5 py-5 text-center">
         <label htmlFor={id} className="text-xl font-bold text-foreground text-balance">
           {kana
@@ -100,7 +100,7 @@ export function ReadingQuestionView({
             className="text-[40px] leading-[1.9] tracking-[0.02em]"
           />
         )}
-        {/* Most screen readers don't say what is marked, so the field says it. */}
+        {/* Most screen readers don’t say what is marked, so the field says it. */}
         <span id={`${id}-part`} className="sr-only">
           {kana
             ? `The kana is ${q.kana}.`
@@ -150,7 +150,7 @@ export function ReadingQuestionView({
         {right && phase.streak >= STREAK_FROM && <StreakBadge streak={phase.streak} />}
         {saidDifferently && (
           <span lang="ja" className="animate-rise-sm font-jp text-muted-foreground [animation-delay:60ms]">
-            In {q.word} it's said {q.highlight.sound}.
+            In {q.word} it’s said {q.highlight.sound}.
           </span>
         )}
       </p>

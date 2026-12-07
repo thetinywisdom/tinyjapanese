@@ -14,11 +14,11 @@ export interface ReadingQuestion {
   wordReading: string
   wordMeaning: string
   highlight: Highlight
-  /** Readings over the word's kanji; the part asked about hides its own. */
+  /** Readings over the word’s kanji; the part asked about hides its own. */
   furigana?: Furigana
   /** Answers that are right: the sound in the word, the stored reading, and for a lone kanji all its readings. */
   accepted: string[]
-  /** The kanji's other readings: typing one gets a gentle note, not a miss. */
+  /** The kanji’s other readings: typing one gets a gentle note, not a miss. */
   others: string[]
 }
 

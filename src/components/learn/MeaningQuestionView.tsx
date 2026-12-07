@@ -25,7 +25,7 @@ export function MeaningQuestionView({
   const next = useRef<HTMLButtonElement>(null)
   const right = phase.kind === 'right'
   // Focus starts on the question, not on a choice: an extra or held-down Enter from the last
-  // question must never pick an answer the learner didn't choose.
+  // question must never pick an answer the learner didn’t choose.
   useEffect(() => card.current?.focus(), [])
   useEffect(() => {
     if (right) next.current?.focus()
@@ -35,7 +35,7 @@ export function MeaningQuestionView({
   const text = (f: GrammarBlankQuestion['before']) => f.map(([t]) => t).join('')
 
   return (
-    // Each new question arrives with the house's smallest entrance: seen many times a lesson, so 150ms and 4px.
+    // Each new question arrives with the house’s smallest entrance: seen many times a lesson, so 150ms and 4px.
     <div className="flex flex-1 animate-rise-sm flex-col gap-3">
       <Card ref={card} tabIndex={-1} className="items-center gap-2 rounded-3xl px-5 py-5 text-center outline-none">
         {q.type === 'grammar-blank' ? (

@@ -64,7 +64,7 @@ test('a missed kana shows its sound', async () => {
     await user.click(screen.getAllByRole('button').find((b) => b.textContent !== first.answer && /^[ぁ-ゖ]+$/.test(b.textContent!))!)
   const kana = first.type === 'kana-sound' ? first.kana : first.type === 'kana-pick' ? first.answer : ''
   const romaji = first.type === 'kana-sound' || first.type === 'kana-pick' ? first.romaji : ''
-  expect(screen.getByRole('heading', { name: "Here's how it works" })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: "Here’s how it works" })).toBeInTheDocument()
   expect(screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === `${kana} sounds like ${romaji}`)).toBeInTheDocument()
 })
 

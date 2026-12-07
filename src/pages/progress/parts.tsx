@@ -9,7 +9,7 @@ import { tally, type State, type Tile } from './sections'
 
 export const STATE_NAME: Record<State, string> = { new: 'Not started', learning: 'Learning', known: 'Mastered' }
 
-/** One item as a tile, sized for its shape. Given `onOpen` it is a button that opens the tile's sheet. */
+/** One item as a tile, sized for its shape. Given `onOpen` it is a button that opens the tile’s sheet. */
 export function ProgressTile({
   tile,
   shape,
@@ -173,7 +173,7 @@ export const WordsHelp = () => (
       </>
     }
   >
-    <p>Some you learn on a kanji's card, and they count once that kanji is learned. The rest get lessons of their own.</p>
+    <p>Some you learn on a kanji’s card, and they count once that kanji is learned. The rest get lessons of their own.</p>
   </Explain>
 )
 

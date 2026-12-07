@@ -49,10 +49,10 @@ const STARTS: { value: StartLevel; label: string; sample: string; hint: string }
 ]
 
 const REASONS: Record<Extract<ImportResult, { ok: false }>['reason'], string> = {
-  'not-json': "This file isn't a Komichi backup.",
-  'wrong-app': "This file isn't a Komichi backup.",
+  'not-json': "This file isn’t a Komichi backup.",
+  'wrong-app': "This file isn’t a Komichi backup.",
   'newer-version': 'This backup is from a newer version of Komichi. Reload the page, then try again.',
-  invalid: "This backup is damaged, so it can't be restored. Try another backup file.",
+  invalid: "This backup is damaged, so it can’t be restored. Try another backup file.",
 }
 
 function localDate(d = new Date()): string {
@@ -90,7 +90,7 @@ function ChoiceCard({ id, value, label, children }: { id: string; value: string;
   )
 }
 
-/** Three sample tiles in a theme's own colours: mastered, learning, not started. */
+/** Three sample tiles in a theme’s own colours: mastered, learning, not started. */
 function ThemeSample({ swatch }: { swatch: Swatch }) {
   const tile = 'grid size-5 place-items-center rounded-[6px] text-xs leading-none'
   return (
@@ -166,7 +166,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
   const { hash } = useLocation()
   const sound = progress.settings.sound !== false
   const setSound = (on: boolean) => update((p) => ({ ...p, settings: { ...p.settings, sound: on } }))
-  // Arriving from the welcome's "Choose where to start": straight to that group, its picked level focused.
+  // Arriving from the welcome’s "Choose where to start": straight to that group, its picked level focused.
   useEffect(() => {
     if (hash !== '#start') return
     const group = document.getElementById('start')
@@ -294,7 +294,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
                 <span className="font-semibold">{s.value === 'kana' ? 'Kana' : `${s.label} kanji`}</span>: {s.hint}
               </p>
             ))}
-            <p className="text-muted-foreground">Anything you've already learned stays learned.</p>
+            <p className="text-muted-foreground">Anything you’ve already learned stays learned.</p>
           </InfoSheet>
         }
       >
@@ -334,14 +334,19 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             }
           />
           {preview && <ActionRow label="Fill in practice history" icon={<span />} onClick={fillHistory} />}
-          {/* Preview only: the first visit's welcome again, to try onboarding without clearing progress. */}
+          {/* Preview only: the first visit’s welcome again, to try onboarding without clearing progress. */}
           {preview && <ActionRow label="Show the welcome again" icon={<span />} onClick={() => navigate('/welcome')} />}
         </RowCard>
         <p role="status" className="px-1 text-base empty:hidden">
-          {done}
+          {/* A new message rises in, so it’s seen to arrive rather than being there all along. */}
+          {done && (
+            <span key={done} className="block animate-rise-sm">
+              {done}
+            </span>
+          )}
         </p>
         {error && (
-          <p role="alert" className="px-1 text-base font-semibold text-incorrect">
+          <p key={error} role="alert" className="animate-rise-sm px-1 text-base font-semibold text-incorrect">
             {error}
           </p>
         )}

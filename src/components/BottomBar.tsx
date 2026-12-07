@@ -2,11 +2,11 @@ import { createContext, useContext, useLayoutEffect, useRef, useState, type Reac
 import { createPortal } from 'react-dom'
 import { cn } from '@/lib/utils'
 
-/** False for a screen kept mounted but hidden (the first visit's earlier test): its bar stays away. */
+/** False for a screen kept mounted but hidden (the first visit’s earlier test): its bar stays away. */
 export const BarShown = createContext(true)
 
 /**
- * A screen's main buttons, fixed at the bottom so they're always in view, with room kept for them below the page
+ * A screen’s main buttons, fixed at the bottom so they’re always in view, with room kept for them below the page
  * (design system: one place for the next step). `row` lays them side by side, for a round ‹ beside the main button.
  * Through a portal: <main> keeps its arrival transform, which would make fixed scroll with the page.
  */

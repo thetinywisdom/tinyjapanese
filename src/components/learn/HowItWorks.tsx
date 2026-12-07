@@ -42,7 +42,7 @@ function VerbHow({ q, typed, close }: { q: VerbFormQuestion; typed?: string; clo
         <s className="text-muted-foreground" lang="ja">
           {typed}
         </s>
-        {". It's "}
+        {". It’s "}
         <u className="decoration-primary decoration-[3px] underline-offset-4" lang="ja">
           {q.answer.kana}
         </u>
@@ -75,7 +75,7 @@ function GrammarHow({ pattern: p, picked, blank }: { pattern: GrammarPattern; pi
         <s className="text-muted-foreground" lang={blank ? 'ja' : undefined}>
           {picked}
         </s>
-        {blank ? ". It's " : '. It means '}
+        {blank ? ". It’s " : '. It means '}
         <u className="decoration-primary decoration-[3px] underline-offset-4" lang={blank ? 'ja' : undefined}>
           {blank ? p.blank.answer : p.meaning}
         </u>
@@ -132,7 +132,7 @@ function KanaHow({
         <s className="text-muted-foreground" lang={q.type === 'kana-pick' ? 'ja' : undefined}>
           {q.type === 'kana-pick' ? picked : typed}
         </s>
-        {". It's "}
+        {". It’s "}
         <u className="decoration-primary decoration-[3px] underline-offset-4" lang={q.type === 'kana-pick' ? 'ja' : undefined}>
           {q.type === 'kana-pick' ? right : q.romaji}
         </u>
@@ -209,7 +209,7 @@ export function HowItWorks({
     return (
       <div className="flex flex-1 animate-rise flex-col gap-3">
         <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-          <h2 className="sr-only">Here's how it works</h2>
+          <h2 className="sr-only">Here’s how it works</h2>
           {grammar ? (
             <GrammarHow pattern={grammar} picked={picked} blank={q.type === 'grammar-blank'} />
           ) : q.type === 'verb-form' ? (
@@ -242,14 +242,14 @@ export function HowItWorks({
   return (
     <div className="flex flex-1 animate-rise flex-col gap-3">
       <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-        <h2 className="sr-only">Here's how it works</h2>
+        <h2 className="sr-only">Here’s how it works</h2>
         <p className="text-2xl">
           {close && 'Close. '}
           {q.type === 'meaning' ? 'You picked ' : 'You typed '}
           <s className="text-muted-foreground" lang={q.type === 'meaning' ? undefined : 'ja'}>
             {q.type === 'meaning' ? picked : typed}
           </s>
-          {". It's "}
+          {". It’s "}
           <u className="decoration-primary decoration-[3px] underline-offset-4" lang={q.type === 'meaning' ? undefined : 'ja'}>
             {expected}
           </u>

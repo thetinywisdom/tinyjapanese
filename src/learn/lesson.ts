@@ -21,7 +21,7 @@ const meaningPool = (course: Course) => [...course.kanji.map((k) => k.meaning), 
 
 export function courseItem(course: Course, id: string): LessonItem | null {
   if (id.startsWith('grammar:')) {
-    // Grammar loads on demand: until it has, a learned pattern can't be reviewed yet.
+    // Grammar loads on demand: until it has, a learned pattern can’t be reviewed yet.
     const pattern = grammarNow()?.find((p) => grammarId(p.id) === id)
     return pattern ? { kind: 'grammar', id, pattern } : null
   }
@@ -76,7 +76,7 @@ function meaningOf(item: Extract<LessonItem, { kind: 'kanji' | 'word' }>, course
     : meaningQuestion(item.id, item.word.word, item.word.meaning, meaningPool(course), rng)
 }
 
-/** Practice straight after teaching: every reading and the meaning of each kanji; a word's reading and meaning. */
+/** Practice straight after teaching: every reading and the meaning of each kanji; a word’s reading and meaning. */
 export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): Question[] {
   return shuffle(
     items.flatMap((item) =>

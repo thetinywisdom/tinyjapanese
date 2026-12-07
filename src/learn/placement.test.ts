@@ -71,7 +71,7 @@ test('passing a stage counts every item of it as learned, except the ones missed
   expect(placedItems('kanji', [{ stage: 'N5', right: 8, missed: [] }])).toEqual([])
 })
 
-test("a form's exceptions are placed with it, and stay to learn when it is missed", () => {
+test("a form’s exceptions are placed with it, and stay to learn when it is missed", () => {
   const all = placedItems('verbs', [{ stage: 'N5', right: 8, missed: [] }])
   expect(all).toEqual(expect.arrayContaining(['form:masu', 'exception:suru', 'exception:kuru', 'form:te', 'exception:iku', 'exception:aru']))
   expect(all).not.toContain('exception:kureru')
