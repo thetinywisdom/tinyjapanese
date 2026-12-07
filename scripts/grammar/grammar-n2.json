@@ -3379,7 +3379,7 @@
   "level": "N2",
   "pattern": "さすが(に)",
   "meaning": "as expected (of), just like (someone)",
-  "attach": "adverb: さすが(に) + sentence, or さすがだ on its own",
+  "attach": "adverb: さすが(に) + sentence; さすがの + noun (+ も); or さすがだ on its own",
   "note": "Praise for living up to what you'd expect; さすがに can also mean 'understandably, even so': さすがに疲れた.",
   "examples": [
    {
@@ -4279,7 +4279,7 @@
   "level": "N2",
   "pattern": "〜ところに・〜ところへ",
   "meaning": "just when, just as",
-  "attach": "verb た form / ている form, or volitional + としている・とした, + ところに / ところへ",
+  "attach": "verb dictionary / た / ている form, or volitional + としている・とした, + ところに / ところへ",
   "note": "Something, often unwelcome, happens just at that moment; ところに and ところへ mean the same.",
   "examples": [
    {
@@ -5089,7 +5089,7 @@
   "level": "N2",
   "pattern": "〜にせよ・〜にしろ",
   "meaning": "even if, whether, whatever",
-  "attach": "noun / verb plain form / い-adjective + にせよ (にしろ); after a question word: 何をやるにせよ",
+  "attach": "noun / verb plain form / い-adjective / な-adjective (+ である) + にせよ (にしろ); after a question word: 何をやるにせよ",
   "note": "A more formal にしても. にしろ is a little more spoken than にせよ.",
   "examples": [
    {
