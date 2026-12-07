@@ -31,7 +31,7 @@ export interface GrammarPattern {
 
 /** Every pattern’s id, level and name (with furigana when it has kanji), in teaching order. Small, so it ships with the app; the rest loads when needed. */
 export const GRAMMAR_INDEX = index as { id: string; level: JlptLevel; pattern: string; furigana?: Furigana }[]
-export const GRAMMAR_LEVELS = ['N5', 'N4', 'N3'] as const
+export const GRAMMAR_LEVELS = ['N5', 'N4', 'N3', 'N2'] as const
 /** The level grammar is taught up to, and the one that comes after it (null once it reaches N1). */
 export const GRAMMAR_LAST = GRAMMAR_LEVELS[GRAMMAR_LEVELS.length - 1]
 export const GRAMMAR_COMING: JlptLevel | null = ({ N5: 'N4', N4: 'N3', N3: 'N2', N2: 'N1', N1: null } as const)[GRAMMAR_LAST]

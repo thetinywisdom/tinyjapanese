@@ -38,7 +38,7 @@ interface SourcePattern {
 const root = resolve(import.meta.dirname, '..')
 const hasKanji = (s: string) => [...s].some((c) => KANJI_RE.test(c))
 const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8'))
-const SOURCES = ['grammar-n5n4.json', 'grammar-n3.json']
+const SOURCES = ['grammar-n5n4.json', 'grammar-n3.json', 'grammar-n2.json']
 const source = SOURCES.flatMap((f) => read<SourcePattern[]>(`scripts/grammar/${f}`))
 const kanji = read<Kanji[]>('src/content/data/kanji.json')
 const words = read<Word[]>('src/content/data/words.json')

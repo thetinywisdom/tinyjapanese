@@ -5,11 +5,13 @@ import { grammarId, grammarQuestions, nextGrammar, splitFurigana } from './gramm
 import { seeded } from './random'
 
 test('the index lists every pattern in teaching order, N5 first', () => {
-  expect(GRAMMAR_INDEX).toHaveLength(346)
+  expect(GRAMMAR_INDEX).toHaveLength(502)
   expect(GRAMMAR_INDEX[0]).toEqual({ id: 'n5-desu', level: 'N5', pattern: '〜です' })
   expect(GRAMMAR_INDEX.findIndex((p) => p.level === 'N4')).toBe(94)
   expect(GRAMMAR_INDEX.findIndex((p) => p.level === 'N3')).toBe(215)
   expect(GRAMMAR_INDEX.filter((p) => p.level === 'N3')).toHaveLength(131)
+  expect(GRAMMAR_INDEX.findIndex((p) => p.level === 'N2')).toBe(346)
+  expect(GRAMMAR_INDEX.filter((p) => p.level === 'N2')).toHaveLength(156)
 })
 
 test('the full patterns load on demand', async () => {
