@@ -152,10 +152,10 @@
    },
    {
     "ja": "挨拶抜きでいきなり用件を切り出す。",
-    "en": "Skip the pleasantries and get down to business.",
+    "en": "Skip the greetings and get straight down to business.",
     "source": "tatoeba",
     "sourceId": "191515",
-    "enSourceId": "28678",
+    "enSourceId": "",
     "form": "いきなり"
    },
    {
@@ -994,7 +994,7 @@
   "level": "N2",
   "pattern": "〜てしかたがない・〜てしょうがない",
   "meaning": "extremely, can't help (feeling)",
-  "attach": "い-adjective くて / な-adjective + で / verb たい → たくて + しかたがない (しょうがない)",
+  "attach": "verb て form / い-adjective くて / な-adjective + で / verb たい → たくて + しかたがない (しょうがない)",
   "note": "しょうがない is the more casual, spoken form.",
   "examples": [
    {
@@ -1579,7 +1579,7 @@
   "level": "N2",
   "pattern": "〜に決まっている",
   "meaning": "bound to, surely, must be",
-  "attach": "verb plain form / い-adjective / noun + に決まっている",
+  "attach": "verb plain form / い-adjective / な-adjective / noun + に決まっている",
   "note": "A strong, confident guess; in speech it is often に決まってる.",
   "examples": [
    {
@@ -2614,7 +2614,7 @@
   "level": "N2",
   "pattern": "〜上に",
   "meaning": "besides, on top of",
-  "attach": "verb plain form / い-adjective / な-adjective + な / noun + である + 上に",
+  "attach": "verb plain form / い-adjective / な-adjective + な / noun + の・である + 上に",
   "note": "Adds a second point in the same direction, good or bad.",
   "examples": [
    {
@@ -3694,7 +3694,7 @@
   "level": "N2",
   "pattern": "せっかく",
   "meaning": "with much effort, specially, precious (chance)",
-  "attach": "せっかく + verb … のに (effort wasted) / せっかくの + noun",
+  "attach": "せっかく + verb … のに (effort wasted) / せっかく … のだから (since you took the trouble) / せっかくの + noun",
   "note": "Often with のに when the effort comes to nothing.",
   "examples": [
    {
@@ -3887,10 +3887,10 @@
    },
    {
     "ja": "彼女が何を言ったって構わない。",
-    "en": "It makes no difference what she said.",
+    "en": "It makes no difference what she says.",
     "source": "tatoeba",
     "sourceId": "95504",
-    "enSourceId": "308201",
+    "enSourceId": "",
     "form": "たって"
    },
    {
@@ -6304,7 +6304,7 @@
   "level": "N2",
   "pattern": "一〜として〜ない",
   "meaning": "not even one",
-  "attach": "一 + counter (一つ, 一人) / 誰一人 + として + negative",
+  "attach": "一つ, 一人, 一度 (one + counter) / 誰一人 + として + negative",
   "note": "Formal and emphatic: not a single one.",
   "examples": [
    {
@@ -6439,7 +6439,7 @@
   "level": "N2",
   "pattern": "〜か〜ないかのうちに",
   "meaning": "no sooner than, as soon as",
-  "attach": "verb dictionary form + か + same verb ない form + かのうちに",
+  "attach": "verb dictionary or た form + か + same verb ない form + かのうちに",
   "note": "The verb is repeated, and the second event happens almost at once.",
   "examples": [
    {
@@ -6529,7 +6529,7 @@
   "level": "N2",
   "pattern": "〜てならない",
   "meaning": "can't help (feeling), terribly",
-  "attach": "verb て form (思える, 気になる…) / い-adjective くて + ならない",
+  "attach": "verb て form (思える, 気になる…) / い-adjective くて / な-adjective で + ならない",
   "note": "Mostly with feelings that well up on their own, as in 思えてならない; more formal than 〜てたまらない.",
   "examples": [
    {
@@ -6844,7 +6844,7 @@
   "level": "N2",
   "pattern": "〜にほかならない",
   "meaning": "nothing other than, none other than",
-  "attach": "noun + にほかならない",
+  "attach": "noun + にほかならない; 〜のは … からにほかならない (the reason is none other than)",
   "note": "Also written に他ならない. A firm, formal way to say \"this is exactly X.\"",
   "examples": [
    {
