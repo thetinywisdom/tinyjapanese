@@ -1,5 +1,5 @@
 import { Info } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { ItemTile } from '@/components/learn/ItemTile'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -194,7 +194,8 @@ export function useScrolledPast(ref: RefObject<HTMLElement | null>): boolean {
 export function useWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
   const ref = useRef<T>(null)
   const [w, setW] = useState(0)
-  useEffect(() => {
+  // Measured before the first paint, so a row sized from it never shows at the wrong length first.
+  useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
     setW(el.clientWidth)

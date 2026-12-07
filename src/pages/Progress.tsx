@@ -51,7 +51,7 @@ function StackLink({ section, more, className }: { section: Section; more: numbe
     <Link
       to={`/progress/${section.id}`}
       aria-label={`${more} more in ${section.title}`}
-      className={cn('block rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring', className)}
+      className={cn('relative block rounded-xl outline-none after:absolute after:-inset-y-1 focus-visible:ring-[3px] focus-visible:ring-ring', className)}
     >
       <StackTile more={more} />
     </Link>
@@ -158,7 +158,7 @@ function FilterSheet({
         <div className="flex min-h-0 flex-col overflow-y-auto">
           <div className="flex items-center justify-between">
             <SheetTitle className="text-2xl">What to show</SheetTitle>
-            <Button variant="ghost" size="sm" disabled={!isFiltered(draft)} onClick={() => setDraft(NO_FILTER)} className="text-muted-foreground">
+            <Button variant="ghost" size="sm" disabled={!isFiltered(draft)} onClick={() => setDraft(NO_FILTER)} className="relative text-muted-foreground after:absolute after:-inset-y-1.5">
               Reset
             </Button>
           </div>

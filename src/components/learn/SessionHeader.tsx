@@ -14,7 +14,8 @@ import {
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 
-const leaveButton = 'size-8 shrink-0 rounded-full text-muted-foreground -ml-1.5'
+// 32px to see, 44px to tap (the ring around it reaches out 6px each side).
+const leaveButton = 'relative size-8 shrink-0 rounded-full text-muted-foreground -ml-1.5 after:absolute after:-inset-1.5'
 
 /**
  * The line above a lesson, a practice or a writing session: a way home, the session's name,

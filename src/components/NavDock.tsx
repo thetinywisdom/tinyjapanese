@@ -71,7 +71,8 @@ export function NavDock({ filter }: { filter?: DockFilter }) {
   // fixed dock inside it to the bottom of the page instead of the screen.
   return createPortal(
     <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-30">
-      <div ref={box} className="mx-auto flex w-full max-w-[720px] items-center justify-between gap-2 px-4 sm:px-6">
+      {/* As wide as the page under it, so the dock's two ends line up with the page's edges (Settings is narrower). */}
+      <div ref={box} className={cn('mx-auto flex w-full items-center justify-between gap-2 px-4', place === 'settings' ? 'max-w-[480px]' : 'max-w-[720px] sm:px-6')}>
         <nav ref={pill} aria-label="Main" className={cn('pointer-events-auto flex min-w-0 items-center gap-1 rounded-full p-1.5', glass)}>
           <Link
             to="/"

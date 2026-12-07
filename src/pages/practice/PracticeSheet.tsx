@@ -61,7 +61,7 @@ export function PracticeSheet({ open, onOpenChange, initial }: { open: boolean; 
               size="sm"
               disabled={!pick.areas.length && !pick.asks.length}
               onClick={() => setPick({ areas: [], asks: [] })}
-              className="text-muted-foreground"
+              className="relative text-muted-foreground after:absolute after:-inset-y-1.5"
             >
               Reset
             </Button>

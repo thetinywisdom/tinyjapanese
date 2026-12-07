@@ -2,7 +2,8 @@ import { Leaf } from 'lucide-react'
 import { useEffect, useId, useState } from 'react'
 import { Link, Navigate } from 'react-router'
 import { PracticeSheet } from './practice/PracticeSheet'
-import { entranceDelay, ItemRow } from '@/components/learn/ItemRow'
+import { entranceDelay, fitRow, ItemRow } from '@/components/learn/ItemRow'
+import { useWidth } from './progress/parts'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
 import { grammarCounts, nextGrammar } from '@/learn/grammar'
@@ -58,8 +59,7 @@ function TestLink({ to }: { to: string }) {
   )
 }
 
-/** Review's tiles: what is ready, as tiles at their own level, at most a row of them. */
-const REVIEW_TILES = 6
+/** Review's tiles: what is ready, as tiles at their own level, one row of them and a +N stack for the rest. */
 
 function HomePage() {
   const { progress } = useProgress()
@@ -83,10 +83,9 @@ function HomePage() {
     round.some((i) => i.id.startsWith('form:') || i.id.startsWith('exception:')) && 'verb forms',
     round.some((i) => i.id.startsWith('grammar:')) && 'grammar patterns',
   ].filter((k): k is string => Boolean(k))
-  const dueTiles = round
-    .slice(0, REVIEW_TILES)
-    .map((i) => courseItem(course, i.id))
-    .filter((i): i is LessonItem => i !== null)
+  const [reviewRow, reviewWidth] = useWidth<HTMLUListElement>()
+  const dueAll = round.map((i) => courseItem(course, i.id)).filter((i): i is LessonItem => i !== null)
+  const dueTiles = dueAll.slice(0, fitRow(dueAll, reviewWidth))
   const level = currentLevel(course, progress)
   const { kanjiLearned, kanjiTotal, kanaLearned, kanaTotal } = counts(course, progress, level)
   const choosing = start === null && Object.keys(progress.items).length === 0
@@ -134,6 +133,8 @@ function HomePage() {
             <>
               <ItemRow
                 items={dueTiles}
+                more={dueAll.length - dueTiles.length}
+                rowRef={reviewRow}
                 label={`${listOf(readyKinds)} to review`}
                 levelOf={(i) => fillLevel(progress.items[i.id])}
                 className="justify-start"

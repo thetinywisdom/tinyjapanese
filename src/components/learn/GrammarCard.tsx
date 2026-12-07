@@ -51,7 +51,7 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
             target="_blank"
             rel="noreferrer"
             aria-label={`Example ${i + 1} on Tatoeba`}
-            className="inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2"
+            className="relative mx-0.5 inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2 after:absolute after:-inset-x-1 after:-inset-y-2.5"
           >
             {i + 1}
           </a>

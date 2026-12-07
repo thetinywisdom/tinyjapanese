@@ -415,7 +415,13 @@ function Result({
                   </p>
                 </div>
                 {sample.length > 0 && (
-                  <ul className="flex flex-wrap items-center justify-center gap-1.5">
+                  <ul
+                    className={cn(
+                      'gap-1.5',
+                      // Kanji: five tiles and the stack in six equal columns, so the narrowest phones shrink them instead of wrapping.
+                      kanji ? 'grid w-full max-w-[300px] grid-cols-6' : 'flex flex-wrap items-center justify-center',
+                    )}
+                  >
                     {sample.map((id, n) => {
                       const mastered = known.has(id)
                       const text = kanji ? id : tileText(id)
@@ -426,13 +432,13 @@ function Result({
                             level={mastered ? 5 : 0}
                             label={`${text}, ${mastered ? 'counted as mastered' : 'to learn'}`}
                             effect={mastered ? { kind: 'master', from: 0, delay: 250 + entranceDelay(j * 8 + n) * 2 } : undefined}
-                            className={kanji ? 'size-11 text-xl' : 'h-11 px-3 text-xl'}
+                            className={kanji ? 'aspect-square w-full text-xl' : 'h-11 px-3 text-xl'}
                           />
                         </li>
                       )
                     })}
                     {total > sample.length && (
-                      <li className="size-11 shrink-0" aria-label={`and ${total - sample.length} more`}>
+                      <li className={kanji ? 'aspect-square w-full' : 'size-11 shrink-0'} aria-label={`and ${total - sample.length} more`}>
                         <StackTile more={total - sample.length} />
                       </li>
                     )}

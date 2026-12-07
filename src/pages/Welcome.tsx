@@ -428,6 +428,9 @@ export default function Welcome() {
         <div className="absolute inset-0 origin-top [@media(max-height:720px)]:scale-70">
           <Stones state={state} burst={burst} />
         </div>
+        {/* Stones beyond the column fade into the page instead of stopping at a hard edge (tablet and desktop). */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 -left-4 w-16 bg-gradient-to-r from-background to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 -right-4 w-16 bg-gradient-to-l from-background to-transparent" />
         {burst && <Burst key={burst.id} k={burst.k} />}
       </div>
       {/* Room under the stair, so the level names under its lower stones never crowd what follows. */}
@@ -467,11 +470,12 @@ export default function Welcome() {
           <div key="result" className="tj-onb-in flex flex-col gap-4">
             <section className="flex flex-col items-center gap-3 rounded-[20px] bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]">
               <h2 className="text-center text-xl font-bold">Your lessons start with {result.start}</h2>
-              <div className="flex justify-center gap-2" role="img" aria-label={`${START_TOTALS[result.start].toLocaleString()} to learn`}>
+              {/* Six equal columns: on the narrowest phones the tiles shrink a little rather than spill out of the card. */}
+              <div className="grid w-full max-w-[304px] grid-cols-6 gap-2" role="img" aria-label={`${START_TOTALS[result.start].toLocaleString()} to learn`}>
                 {[...result.sample].map((c) => (
-                  <ItemTile key={c} text={c} level={0} className="size-11 text-xl" />
+                  <ItemTile key={c} text={c} level={0} className="aspect-square w-full text-xl" />
                 ))}
-                <div className="size-11 shrink-0">
+                <div className="aspect-square w-full">
                   <StackTile more={START_TOTALS[result.start] - result.sample.length} />
                 </div>
               </div>

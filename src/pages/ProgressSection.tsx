@@ -91,7 +91,7 @@ export default function ProgressSection() {
           folded ? 'opacity-100' : 'pointer-events-none -mb-[52px] opacity-0',
         )}
       >
-        <button type="button" tabIndex={folded ? 0 : -1} aria-label="Back to Progress" onClick={back} className="flex size-9 items-center justify-center rounded-full">
+        <button type="button" tabIndex={folded ? 0 : -1} aria-label="Back to Progress" onClick={back} className="relative flex size-9 items-center justify-center rounded-full after:absolute after:-inset-1">
           <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
         </button>
         <span className="text-base font-bold">{section.title}</span>
