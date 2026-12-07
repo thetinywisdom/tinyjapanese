@@ -1,8 +1,11 @@
-import { ChevronLeft } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { useNavigate } from 'react-router'
+import { createPortal } from 'react-dom'
+import { useLocation, useNavigate } from 'react-router'
 import { ItemTile } from '@/components/learn/ItemTile'
 import { Ruby } from '@/components/learn/Ruby'
+import { Logo } from '@/components/Logo'
+import { StepBack } from '@/components/StepBack'
 import { KANA, WORDMARK } from '@/components/logo-paths'
 import { Button } from '@/components/ui/button'
 import { STAIR, START_TOTALS, stairResult } from '@/learn/stair'
@@ -320,7 +323,7 @@ const backOf = (s: State): State | null => {
     case 'w':
       return null
     case 'f':
-      return { k: 'w' }
+      return null
     case 's':
       return s.i === 0 ? { k: 'f' } : { k: 's', i: s.i - 1 }
     case 't':
@@ -333,12 +336,27 @@ const backOf = (s: State): State | null => {
 }
 
 export default function Welcome() {
-  const { update } = useProgress()
+  const { progress, update } = useProgress()
   const navigate = useNavigate()
-  const [state, setState] = useState<State>({ k: 'w' })
+  const location = useLocation()
+  // Back from the verb forms test returns to the stair's result.
+  const [state, setState] = useState<State>(() => {
+    const miss = (location.state as { miss?: number } | null)?.miss
+    if (miss !== undefined) return miss >= N ? { k: 'done' } : { k: 'r', i: miss }
+    return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? { k: 'f' } : { k: 'w' }
+  })
   const [burst, setBurst] = useState<{ k: number; id: number } | null>(null)
+  /** What was picked on each step, so Back shows it again and it can be changed. */
+  const [picks, setPicks] = useState<Record<number, string>>({})
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
+
+  // Onboarding opens on the wordmark in the middle; after a beat its stones flip into the empty stair.
+  useEffect(() => {
+    if (state.k !== 'w') return
+    const t = setTimeout(() => setState({ k: 'f' }), 900)
+    return () => clearTimeout(t)
+  }, [state.k])
 
   // Each step's heading takes focus, as a new page's would, so keyboard and screen reader users follow along.
   useEffect(() => {
@@ -357,14 +375,19 @@ export default function Welcome() {
     go(prev)
   }
   const answer = (i: number, option: string) => {
+    setPicks((p) => ({ ...p, [i]: option }))
     if (option !== STAIR[i].answer) return go({ k: 't', i }) // a wrong pick is a "Not yet": it's taught, the climb stops
-    playWin(i)
+    if (progress.settings.sound !== false) playWin(i)
     setBurst({ k: i + 1, id: Date.now() })
     go(i + 1 < N ? { k: 's', i: i + 1 } : { k: 'done' })
   }
-  const begin = (startLevel: StartLevel, to: string) => {
-    update((p) => ({ ...p, settings: { ...p.settings, startLevel } }))
-    navigate(to, { replace: true })
+  const begin = (startLevel: StartLevel, to: string, state?: { miss: number }) => {
+    // The climb is a kana and kanji placement too: Settings' Find your level shows where it put you.
+    update((p) => ({
+      ...p,
+      settings: { ...p.settings, startLevel, placement: { ...p.settings.placement, kana: startLevel === 'kana' ? 'Kana' : startLevel } },
+    }))
+    navigate(to, { replace: true, state })
   }
 
   const miss = missOf(state)
@@ -377,41 +400,38 @@ export default function Welcome() {
   else if (result) title = result.title
 
   return (
-    <main className="tj-stair relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
-      <div className="flex h-14 shrink-0 items-center">
-        {prev && (
-          <button
-            type="button"
-            onClick={back}
-            className="-ml-2 flex h-11 items-center gap-0.5 rounded-full pr-2 text-base font-bold outline-none transition-[scale] duration-150 ease-out focus-visible:ring-[3px] focus-visible:ring-ring active:scale-[0.96]"
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-            Back
-          </button>
+    <main className="tj-stair relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pb-[calc(max(16px,env(safe-area-inset-bottom))+136px)]">
+      <div className="relative flex h-14 shrink-0 items-center">
+        {/* Once the welcome's own wordmark has turned into the stair, the logo sits on top. A step back is the round ‹ beside the main button. */}
+        {state.k !== 'w' && (
+          <div className="tj-onb-in pointer-events-none absolute inset-x-0 top-0 flex h-14 items-center justify-center" style={{ ['--in' as string]: '640ms' }}>
+            <Logo stone={18} />
+          </div>
         )}
       </div>
       <div className="flex-1" />
-      <div className="flex h-20 shrink-0 items-center justify-center">
+      <div className="flex h-20 shrink-0 items-center justify-center [@media(max-height:720px)]:h-16">
         {title && (
-          <h1 key={title} ref={heading} tabIndex={-1} className={cn(titleClass, 'tj-onb-in outline-none')}>
+          <h1 key={title} ref={heading} tabIndex={-1} className={cn(titleClass, 'tj-onb-in outline-none [@media(max-height:720px)]:text-2xl [@media(max-height:720px)]:leading-8')}>
             {title}
             {state.k === 's' && <span className="sr-only"> {STAIR[state.i].text}</span>}
           </h1>
         )}
       </div>
-      <div className="relative h-[256px] shrink-0">
-        <Stones state={state} burst={burst} />
+      {/* At first the wordmark sits in the middle of the screen; it glides up as its stones grow into the stair. */}
+      <div
+        className="flex shrink-0 flex-col"
+        style={{ transform: state.k === 'w' ? 'translateY(108px)' : 'none', transition: `transform 520ms ${EASE} 260ms` }}
+      >
+      {/* On a short screen the stair shrinks, so the question and the fixed buttons below both stay in view. */}
+      <div className="relative h-[256px] shrink-0 [@media(max-height:720px)]:h-[180px]">
+        <div className="absolute inset-0 origin-top [@media(max-height:720px)]:scale-70">
+          <Stones state={state} burst={burst} />
+        </div>
         {burst && <Burst key={burst.id} k={burst.k} />}
       </div>
-      <div className="relative min-h-[196px] shrink-0">
-        {/* The welcome's line stays in place and fades as the stones grow into the stair. */}
-        <p
-          className="absolute inset-x-0 top-0 text-center text-xl text-balance text-muted-foreground"
-          aria-hidden={state.k !== 'w'}
-          style={{ opacity: state.k === 'w' ? 1 : 0, transition: state.k === 'w' ? 'opacity 220ms ease-out 500ms' : 'opacity 120ms ease-out' }}
-        >
-          Japanese in tiny lessons, at your own pace
-        </p>
+      {/* Room under the stair, so the level names under its lower stones never crowd what follows. */}
+      <div className="relative mt-6 min-h-[196px] shrink-0 [@media(max-height:720px)]:mt-4">
         {state.k === 'w' && <h1 className="sr-only">Komichi</h1>}
         {state.k === 'f' && (
           <div className="tj-onb-in flex flex-col gap-2 text-center" style={{ ['--in' as string]: '640ms' }}>
@@ -426,15 +446,18 @@ export default function Welcome() {
             {STAIR[state.i].options.map((o) => (
               <button
                 key={o}
+                aria-pressed={picks[state.i] === o}
                 type="button"
                 lang={STAIR[state.i].romaji ? undefined : 'ja'}
                 onClick={() => answer(state.i, o)}
                 className={cn(
                   'tj-stair-option flex h-13 items-center justify-center rounded-2xl bg-card text-xl text-foreground shadow-[inset_0_0_0_1px_var(--border)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
                   STAIR[state.i].romaji ? 'font-bold' : 'font-jp font-medium',
+                  picks[state.i] === o && 'relative bg-primary/10 shadow-[inset_0_0_0_2px_var(--primary)]',
                 )}
               >
                 {o}
+                {picks[state.i] === o && <Check className="absolute right-4 size-4 animate-rise-sm text-primary" strokeWidth={3} aria-hidden="true" />}
               </button>
             ))}
           </div>
@@ -452,20 +475,25 @@ export default function Welcome() {
                   <StackTile more={START_TOTALS[result.start] - result.sample.length} />
                 </div>
               </div>
+              {/* Where to start is part of the result, so changing it sits inside the card. */}
+              <button
+                type="button"
+                onClick={() => begin(result.start, '/settings#start')}
+                className="-mb-2 h-11 rounded-full px-3 font-bold text-muted-foreground underline underline-offset-4 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              >
+                Choose where to start
+              </button>
             </section>
-            <p className="text-center text-balance text-muted-foreground">
-              {result.capped ? 'N3 is the highest start for now. N2 and N1 are on the way.' : 'Change it anytime in Settings.'}
-            </p>
           </div>
         )}
       </div>
+      </div>
       <div className="flex-1" />
-      <div className="relative flex min-h-[112px] shrink-0 flex-col justify-end gap-2">
-        {state.k === 'w' && (
-          <Button className={bigButton} onClick={() => go({ k: 'f' })}>
-            Get started
-          </Button>
-        )}
+      {/* The buttons stay fixed at the bottom of the screen, so they're always in view however short the window is.
+          Through a portal: <main> keeps its arrival transform, which would make fixed scroll with the page. */}
+      {createPortal(
+        <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background from-80% to-transparent pt-6">
+          <div className="mx-auto flex min-h-[112px] w-full max-w-[430px] flex-col justify-end gap-2 px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
         {state.k === 'f' && (
           <>
             <Button className={cn(bigButton, 'tj-onb-in')} style={{ ['--in' as string]: '720ms' }} onClick={() => go({ k: 's', i: 0 })}>
@@ -477,26 +505,47 @@ export default function Welcome() {
           </>
         )}
         {state.k === 's' && (
-          <Button key="not-yet" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => go({ k: 't', i: state.i })}>
-            Not yet
-          </Button>
+          <div className="flex items-center gap-3">
+            {prev && <StepBack label="Previous step" onClick={back} />}
+            <Button key="not-yet" variant="ghost" className={cn(ghostButton, 'tj-onb-in flex-1')} onClick={() => go({ k: 't', i: state.i })}>
+              Not yet
+            </Button>
+          </div>
         )}
         {state.k === 't' && (
-          <Button key={`next-${state.i}`} className={cn(bigButton, 'tj-onb-in')} onClick={() => go({ k: 'r', i: state.i })}>
-            Next
-          </Button>
+          <div className="flex items-center gap-3">
+            {prev && <StepBack label="Previous step" onClick={back} />}
+            <Button key={`next-${state.i}`} className={cn(bigButton, 'tj-onb-in flex-1')} onClick={() => go({ k: 'r', i: state.i })}>
+              Next
+            </Button>
+          </div>
         )}
         {result && (
           <>
-            <Button key="first" className={cn(bigButton, 'tj-onb-in')} onClick={() => begin(result.start, '/learn')}>
-              Start first lesson
-            </Button>
-            <Button key="choose" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => begin(result.start, '/settings')}>
-              Choose where to start
-            </Button>
+            {/* Past kana, the verb forms and grammar tests follow: the normal Find your level tests, not the stair. */}
+            <div className="flex items-center gap-3">
+              {prev && <StepBack label="Previous step" onClick={back} />}
+              {result.start !== 'kana' ? (
+                <Button key="continue" className={cn(bigButton, 'tj-onb-in flex-1')} onClick={() => begin(result.start, '/placement/first', { miss: miss! })}>
+                  Continue to verb test
+                </Button>
+              ) : (
+                <Button key="first" className={cn(bigButton, 'tj-onb-in flex-1')} onClick={() => begin(result.start, '/learn')}>
+                  Start first lesson
+                </Button>
+              )}
+            </div>
+            {result.start !== 'kana' && (
+              <Button key="first" variant="secondary" className={cn(bigButton, 'tj-onb-in')} onClick={() => begin(result.start, '/learn')}>
+                Start first lesson
+              </Button>
+            )}
           </>
         )}
-      </div>
+                </div>
+        </div>,
+        document.body,
+      )}
       {state.k === 'done' && burst?.k === N && <Rain key={burst.id} />}
     </main>
   )

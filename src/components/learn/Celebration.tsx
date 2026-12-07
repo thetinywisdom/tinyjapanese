@@ -44,7 +44,6 @@ export function celebrationFor(seed: number, date = new Date()): CelebrationKind
   return falls[Math.floor(n / 2) % falls.length]
 }
 
-const CHEERS = ['Nice work!', 'Well done!', 'Great job!', 'You did it!', 'Brilliant!']
 
 /** Party colours for the confetti: the app's teal, plus a few warm and cool friends. */
 const COLORS = ['var(--mastered)', '#f2b84b', '#f08a8a', '#7cc4f0', '#b9a3f0', '#8fd6a8']
@@ -456,11 +455,10 @@ function particles(kind: CelebrationKind, seed: number, ginkgo: GinkgoChoice): R
   }
 }
 
-/** The celebration for a lesson: a cheer above the heading and one of the effects. */
+/** The celebration for a lesson: one of the effects. The heading under it says what was learned (komichi-voice: no generic praise). */
 export function Celebration({ kind, seed = 1, ginkgo = 'mix' }: { kind: CelebrationKind; seed?: number; ginkgo?: GinkgoChoice }) {
   return (
     <>
-      <p className="animate-streak text-base font-bold text-foreground">{CHEERS[Math.abs(Math.floor(seed)) % CHEERS.length]}</p>
       <div aria-hidden="true" className="contents">
         {particles(kind, seed, ginkgo)}
       </div>

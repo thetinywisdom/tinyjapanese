@@ -18,11 +18,15 @@ test('writing practice goes through each character: its strokes in order, then a
   // Only the new character is drawn; the last one is gone.
   expect(screen.getAllByRole('img').map((i) => i.getAttribute('aria-label'))).toEqual(['The strokes of 語, in order'])
   expect(screen.getByRole('link', { name: 'Done' })).toHaveAttribute('href', '/')
+  // And back again to the one before.
+  await user.click(screen.getByRole('button', { name: 'Previous' }))
+  expect(await screen.findByRole('heading', { level: 1, name: 'Write 七' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Previous' })).toBeDisabled()
 })
 
 test('with nothing to write, the page offers a lesson and the way home instead of breaking', () => {
   renderWithProgress(<Write />, '/write')
   expect(screen.getByRole('heading', { level: 1, name: 'Writing practice' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('href', '/learn')
-  expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('link', { name: 'Back to Today' })).toHaveAttribute('href', '/')
 })

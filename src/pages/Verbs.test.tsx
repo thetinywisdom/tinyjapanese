@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { toRomaji } from 'wanakana'
-import { FORMS } from '@/learn/verbs'
+import { FORMS, lessonPractice } from '@/learn/verbs'
 import { seeded } from '@/learn/random'
 import { learnItem } from '@/learn/schedule'
 import { renderWithProgress, seedProgress, storedItems } from '@/test/progress'
@@ -23,7 +23,13 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
   await user.click(screen.getByRole('button', { name: 'Next' }))
   expect(screen.getByRole('heading', { level: 2, name: /^する and 来/ })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Practice it' }))
-  for (const q of FORMS[0].practice(seeded(3))) {
+  // A pause before practice, with the way back to the lesson.
+  expect(screen.getByRole('heading', { level: 1, name: 'Time to practice' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Back to the cards' }))
+  expect(screen.getByRole('heading', { level: 2, name: /^する and 来/ })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Practice it' }))
+  await user.click(screen.getByRole('button', { name: 'Start practice' }))
+  for (const q of lessonPractice(FORMS[0], seeded(3))) {
     expect(screen.getByText(`Type its ${q.formName}`)).toBeInTheDocument()
     await user.type(screen.getByRole('textbox'), toRomaji(q.answer.kana) + '{Enter}')
     await user.click(screen.getByRole('button', { name: 'Next' }))
@@ -31,7 +37,7 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
   expect(await screen.findByRole('heading', { level: 1, name: 'You learned the polite form' })).toBeInTheDocument()
   expect(screen.getByRole('progressbar', { name: 'Verb forms: 1 of 16' })).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Learn the polite negative' })).toBeInTheDocument()
-  expect(Object.keys(storedItems())).toEqual(['form:masu'])
+  expect(Object.keys(storedItems())).toEqual(['form:masu', 'exception:suru', 'exception:kuru'])
 })
 
 test('the next lesson is the first form not learned yet, without the three kinds again', () => {
@@ -55,5 +61,6 @@ test('the te-form card for u-verbs shows each ending by last sound, and 行く',
 test('with every form learned, it says so', () => {
   seedProgress(FORMS.map((f) => learnItem(`form:${f.key}`, 1)))
   renderWithProgress(<Verbs />, '/verbs')
-  expect(screen.getByText("You've learned all 16 verb forms. They'll keep coming back in reviews.")).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: "You've learned every verb form" })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Back to Today' })).toHaveAttribute('href', '/')
 })

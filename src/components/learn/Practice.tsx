@@ -2,11 +2,13 @@ import { useEffect, useReducer, useRef } from 'react'
 import type { Question } from '@/learn/questions'
 import { HowItWorks } from './HowItWorks'
 import { MeaningQuestionView } from './MeaningQuestionView'
-import { firstTry, practiceReducer, startPractice } from './practice-state'
+import { firstTry, practiceReducer, startPractice, type PracticeState } from './practice-state'
 import { ReadingQuestionView } from './ReadingQuestionView'
 import { SessionHeader } from './SessionHeader'
 
-const LESSON_LEAVE = "Nothing in this lesson is saved until its practice ends. It'll be here to start again next time."
+const LESSON_LEAVE = "This lesson is saved when its practice ends. Leave now and it'll be here next time."
+const LESSON_WHAT = { title: 'Leave this lesson?', stay: 'Keep going', leave: 'Leave lesson' }
+
 
 /** Asks each question in turn. A missed question explains itself and comes back at the end. */
 export function Practice({
@@ -14,6 +16,10 @@ export function Practice({
   onFinish,
   onItemDone,
   leaveNote = LESSON_LEAVE,
+  leaveWhat = LESSON_WHAT,
+  title = 'Practice',
+  onLookAgain,
+  resume,
 }: {
   questions: Question[]
   onFinish: (firstTry: Record<string, boolean>) => void
@@ -21,8 +27,16 @@ export function Practice({
   onItemDone?: (itemId: string, firstTry: boolean) => void
   /** What leaving halfway means, asked before going home. */
   leaveNote?: string
+  /** The leave dialog's words: a lesson's by default. */
+  leaveWhat?: { title: string; stay: string; leave: string }
+  /** The header's title: what kind of round this is. */
+  title?: string
+  /** Back to what was taught, from the leave question, with the practice so far to pick up again. */
+  onLookAgain?: (sofar: PracticeState) => void
+  /** A practice paused by onLookAgain, to carry on where it was. */
+  resume?: PracticeState
 }) {
-  const [state, dispatch] = useReducer(practiceReducer, questions, startPractice)
+  const [state, dispatch] = useReducer(practiceReducer, questions, (q) => resume ?? startPractice(q))
   const { queue, pos, phase, done } = state
   const reported = useRef(new Set<string>())
 
@@ -49,12 +63,14 @@ export function Practice({
   return (
     <div className="flex flex-1 flex-col gap-3">
       <SessionHeader
-        title="Practice"
+        title={title}
         pos={pos}
         total={queue.length}
         value={((pos + (phase.kind === 'right' ? 1 : 0)) / queue.length) * 100}
         label="Practice progress"
         confirm={leaveNote}
+        leaveBack={onLookAgain ? { label: 'Look at them again', onClick: () => onLookAgain(state) } : undefined}
+        leaveWhat={leaveWhat}
       />
       {phase.kind === 'how' ? (
         <HowItWorks key={`how-${pos}`} question={q} typed={phase.typed} picked={phase.picked} close={phase.close} onContinue={next} />

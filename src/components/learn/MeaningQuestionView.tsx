@@ -8,6 +8,7 @@ import type { Phase } from './practice-state'
 import { CheckBadge, STREAK_FROM } from './RightMark'
 import { StreakBadge } from './StreakBadge'
 import { Pieces } from './Ruby'
+import { BottomBar } from '@/components/BottomBar'
 
 export function MeaningQuestionView({
   question: q,
@@ -39,7 +40,7 @@ export function MeaningQuestionView({
       <Card ref={card} tabIndex={-1} className="items-center gap-2 rounded-3xl px-5 py-5 text-center outline-none">
         {q.type === 'grammar-blank' ? (
           <>
-            <p id={`${q.itemId}-prompt`} className="text-xs text-muted-foreground">
+            <p id={`${q.itemId}-prompt`} className="text-xl font-bold text-foreground">
               Fill the gap
             </p>
             <p id={`${q.itemId}-text`} className="sr-only">
@@ -58,7 +59,7 @@ export function MeaningQuestionView({
               </span>
               <Pieces text={q.after} />
             </p>
-            <p aria-hidden="true" className="text-xs text-muted-foreground">
+            <p aria-hidden="true" className="text-base text-muted-foreground">
               {q.en}
             </p>
           </>
@@ -67,7 +68,7 @@ export function MeaningQuestionView({
             <p id={`${q.itemId}-prompt`} className="sr-only">
               Which one is {q.romaji}?
             </p>
-            <p aria-hidden="true" className="text-xs text-muted-foreground">
+            <p aria-hidden="true" className="text-xl font-bold text-foreground">
               Which one is
             </p>
             <p aria-hidden="true" className="my-2 text-[56px] leading-none font-bold">
@@ -76,7 +77,7 @@ export function MeaningQuestionView({
           </>
         ) : (
           <>
-            <p id={`${q.itemId}-prompt`} className="text-xs text-muted-foreground">
+            <p id={`${q.itemId}-prompt`} className="text-xl font-bold text-foreground">
               What does it mean?
             </p>
             <p
@@ -127,11 +128,11 @@ export function MeaningQuestionView({
       {right && phase.streak >= STREAK_FROM && <StreakBadge streak={phase.streak} className="self-center" />}
       {right && (
         // Next arrives with the check, so the way on is tied to the right answer.
-        <div className="mt-auto animate-rise-sm pt-2">
+        <BottomBar className="animate-rise-sm">
           <Button ref={next} type="button" onClick={onNext} className="h-13 w-full rounded-full text-base font-bold">
             Next
           </Button>
-        </div>
+        </BottomBar>
       )}
     </div>
   )

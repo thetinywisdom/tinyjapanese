@@ -10,12 +10,14 @@ import type { Furigana, Kana } from '@/content/types'
 import { verbByWord } from '@/content/verbs'
 import { kanjiId } from '@/learn/questions'
 import { DAY, FILL_LEVELS, fillLevel, itemState, PLACED_STREAK } from '@/learn/schedule'
-import { conjugate } from '@/learn/verbs'
+import { byRule, conjugate, FORMS, type FormKey } from '@/learn/verbs'
 import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { cn } from '@/lib/utils'
 import { Pieces } from '@/components/learn/Ruby'
 import { cap, STATE_NAME } from './parts'
 import { furiganaOf, type Tile } from './sections'
+
+const FORM_NAMES = Object.fromEntries(FORMS.map((f) => [f.key, f.name])) as Record<FormKey, string>
 
 /** The sound a kana's row is named by: a, ka… n, kya. */
 function rowName(k: Kana): string {
@@ -48,15 +50,15 @@ function statusLine(t: Tile, now: number): string {
           ? `the ${a.kanji.level} lessons`
           : a.kind === 'word'
             ? `the ${a.level} lessons`
-            : a.kind === 'form'
+            : a.kind === 'form' || a.kind === 'exception'
               ? 'the verb form lessons'
               : `the ${a.level} grammar lessons`
     return `You'll meet it in ${lessons}.`
   }
   if (t.state === 'known')
     return placed(i)
-      ? 'You knew it in a placement test. It comes back now and then.'
-      : `Comes back now and then. Next ${when(i.dueAt, now)}.`
+      ? 'You knew it in a level test. It comes back now and then.'
+      : `Comes back now and then. Next review ${when(i.dueAt, now)}.`
   return `Next review ${when(i.dueAt, now)}. Each right answer fills it a bit more.`
 }
 
@@ -75,7 +77,7 @@ function Meter({ tile }: { tile: Tile }) {
 function Part({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="flex flex-col gap-1">
-      <h3 className="mt-4 mb-1 text-xs font-bold text-muted-foreground">{title}</h3>
+      <h3 className="mt-5 mb-1 text-base font-bold">{title}</h3>
       {children}
     </section>
   )
@@ -106,7 +108,7 @@ function MiniRow({ text, item, about }: { text: string; item: ItemProgress | und
     <p className="flex items-center gap-3 py-1">
       <ItemTile text={text} level={fillLevel(item)} className="size-9 text-xl" />
       <span className="text-base">{about}</span>
-      <span className="ml-auto text-xs text-muted-foreground">{STATE_NAME[itemState(item)]}</span>
+      <span className="ml-auto text-base text-muted-foreground">{STATE_NAME[itemState(item)]}</span>
     </p>
   )
 }
@@ -174,7 +176,28 @@ function Body({ tile, progress }: { tile: Tile; progress: Progress }) {
     const eat = verbByWord('食べる')
     return (
       <Part title="With 食べる">
-        <Line ja={eat ? <Ja text={conjugate(eat, a.form.key).furigana} /> : a.form.ending} about={cap(a.form.use)} />
+        <Line ja={eat ? <Ja text={conjugate(eat, a.form.key).furigana} /> : `〜${a.form.ending}`} about={cap(a.form.use)} />
+      </Part>
+    )
+  }
+  if (a.kind === 'exception') {
+    const { verb, forms } = a.exception
+    // する and 来る change in every form: three show how. The others break the rule in one or two.
+    const shown: FormKey[] = forms.length > 3 ? ['masu', 'nai', 'te'] : forms
+    return (
+      <Part title="Its own forms">
+        {shown.map((f) => {
+          const rule = byRule(verb, f)
+          const right = conjugate(verb, f)
+          return (
+            <Line
+              key={f}
+              ja={<Ja text={right.furigana} />}
+              about={cap(FORM_NAMES[f])}
+              end={rule.kana !== right.kana ? <s><Ja text={rule.furigana} /></s> : undefined}
+            />
+          )
+        })}
       </Part>
     )
   }
@@ -202,6 +225,8 @@ function heading(t: Tile, grammarMeaning: string | undefined): { title: string; 
       return { title: cap(a.meaning || t.text), sub: [!t.furigana && a.reading !== t.text && a.reading, `${a.level} word`].filter(Boolean).join(' · ') }
     case 'form':
       return { title: cap(a.form.name), sub: 'Verb form' }
+    case 'exception':
+      return { title: cap(a.exception.verb.meaning), sub: 'Verb exception' }
     case 'grammar':
       return { title: cap(grammarMeaning ?? a.pattern), sub: `${a.level} grammar` }
   }
@@ -356,14 +381,14 @@ function Content({ tile, position, progress, grammarMeaning }: { tile: Tile; pos
           <SheetTitle className="text-2xl leading-tight">{title}</SheetTitle>
           <SheetDescription className="text-base">{sub}</SheetDescription>
         </div>
-        {position && <span className="ml-auto self-start pt-1 text-xs whitespace-nowrap text-muted-foreground tabular-nums">{position}</span>}
+        {position && <span className="ml-auto self-start pt-1 text-base whitespace-nowrap text-muted-foreground tabular-nums">{position}</span>}
       </div>
       <div className="mt-4 flex flex-col gap-1.5 rounded-2xl bg-background px-4 py-3">
         <p className="flex items-center justify-between">
           <span className="text-base font-bold">{STATE_NAME[tile.state]}</span>
           {tile.state !== 'new' && <Meter tile={tile} />}
         </p>
-        <p className="text-xs text-muted-foreground">{statusLine(tile, now)}</p>
+        <p className="text-base text-muted-foreground">{statusLine(tile, now)}</p>
       </div>
       <Body tile={tile} progress={progress} />
     </>

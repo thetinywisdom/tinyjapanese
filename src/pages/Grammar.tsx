@@ -1,4 +1,7 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronRight, CloudOff, Leaf } from 'lucide-react'
+import { BottomBar } from '@/components/BottomBar'
+import { EmptyState } from '@/components/EmptyState'
+import { StepBack } from '@/components/StepBack'
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { Deck } from '@/components/learn/Deck'
@@ -6,13 +9,14 @@ import { ReportMistake } from '@/components/learn/ReportMistake'
 import { GrammarCard } from '@/components/learn/GrammarCard'
 import { ItemRow } from '@/components/learn/ItemRow'
 import { Practice } from '@/components/learn/Practice'
+import type { PracticeState } from '@/components/learn/practice-state'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
-import { GRAMMAR_INDEX, useGrammar } from '@/content/grammar'
+import { useGrammar, useGrammarFailed } from '@/content/grammar'
 import { grammarCounts, grammarId, nextGrammar } from '@/learn/grammar'
 import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
@@ -20,10 +24,10 @@ import { fillLevel, learnAll } from '@/learn/schedule'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 
-const wide = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const wide = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 
-type Step = { kind: 'teach'; index: number } | { kind: 'practice' } | { kind: 'done' }
+type Step = { kind: 'teach'; index: number } | { kind: 'ready' } | { kind: 'practice' } | { kind: 'done' }
 type GrammarItem = Extract<LessonItem, { kind: 'grammar' }>
 
 const lessonItems = (p: { items: Record<string, unknown> }) =>
@@ -41,31 +45,31 @@ function GrammarPage({ seed }: { seed?: number }) {
   const [step, setStep] = useState<Step>({ kind: 'teach', index: 0 })
   const [base] = useState(() => seed ?? Date.now())
   const [round, setRound] = useState(0)
+  /** A practice paused to look at the lesson again, picked up where it was. */
+  const [paused, setPaused] = useState<PracticeState | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
-    if (step.kind === 'done') heading.current?.focus()
+    if (step.kind === 'done' || step.kind === 'ready') heading.current?.focus()
   }, [step.kind])
 
   if (!items.length)
     return (
-      <main className={wide}>
-        <h1 className="sr-only">Grammar</h1>
-        <Card className="rounded-3xl px-5 py-5 text-center">
-          <p className="text-base font-bold">You've learned all {GRAMMAR_INDEX.length} N5 and N4 grammar patterns. N3 is coming.</p>
-        </Card>
-        <Button asChild variant="secondary" className={bigButton}>
-          <Link to="/">Done</Link>
-        </Button>
-      </main>
+      <EmptyState icon={Leaf} title="You've learned all N5 and N4 grammar" note="N3 is coming." actions={[
+          { to: '/review', label: 'Review', primary: true },
+          { to: '/', label: 'Back to Today' },
+        ]} />
     )
+
+  // The session says what it teaches: "Learn N5 grammar".
+  const title = `Learn ${items[0].pattern.level} grammar`
 
   if (step.kind === 'teach') {
     const last = step.index === items.length - 1
     const current = items[step.index].pattern
     return (
       <main className={wide}>
-        <SessionHeader heading title="Learn grammar" pos={step.index} total={items.length} label="Lesson progress" />
+        <SessionHeader heading title={title} pos={step.index} total={items.length} label="Lesson progress" />
         <p role="status" className="sr-only">
           Card {step.index + 1} of {items.length}: {current.pattern}, {current.meaning}
         </p>
@@ -75,27 +79,39 @@ function GrammarPage({ seed }: { seed?: number }) {
           corner={<ReportMistake text={current.pattern} id={items[step.index].id} />}
           render={(i) => <GrammarCard pattern={items[i].pattern} />}
         />
-        <div className="mt-auto flex gap-3 pt-2">
-          <Button
-            variant="secondary"
-            aria-label="Previous card"
-            disabled={step.index === 0}
-            className="size-12 shrink-0 rounded-full"
-            onClick={() => setStep({ kind: 'teach', index: step.index - 1 })}
-          >
-            <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
-          </Button>
+        <BottomBar row>
+          <StepBack label="Previous card" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
-            onClick={() => setStep(last ? { kind: 'practice' } : { kind: 'teach', index: step.index + 1 })}
+            onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
           >
             {last ? `Practice these ${items.length}` : 'Next'}
             {!last && <ChevronRight className="size-5" strokeWidth={2.5} aria-hidden="true" />}
           </Button>
-        </div>
+        </BottomBar>
       </main>
     )
   }
+
+  if (step.kind === 'ready')
+    return (
+      <main className={wide}>
+        <SessionHeader title={title} value={100} label="Lesson progress" />
+        <Card className="items-center gap-3 rounded-3xl px-5 py-6 text-center">
+          <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
+            Time to practice
+          </h1>
+          <ItemRow items={items} entrance="rise" delay={60} className="w-full" />
+          <p className="max-w-[34ch] animate-rise text-base text-muted-foreground [animation-delay:300ms]">Fill each gap and pick each meaning.</p>
+        </Card>
+        <BottomBar row>
+          <StepBack label="Back to the cards" onClick={() => setStep({ kind: 'teach', index: items.length - 1 })} />
+          <Button className={cn(bigButton, 'flex-1')} onClick={() => setStep({ kind: 'practice' })}>
+            {paused ? 'Back to practice' : 'Start practice'}
+          </Button>
+        </BottomBar>
+      </main>
+    )
 
   if (step.kind === 'practice')
     return (
@@ -104,6 +120,11 @@ function GrammarPage({ seed }: { seed?: number }) {
         <Practice
           key={round}
           questions={lessonQuestions(items, course, seeded(base + round))}
+          resume={paused ?? undefined}
+          onLookAgain={(sofar) => {
+            setPaused(sofar)
+            setStep({ kind: 'teach', index: items.length - 1 })
+          }}
           onFinish={() => {
             update((p) => ({
               ...p,
@@ -113,6 +134,7 @@ function GrammarPage({ seed }: { seed?: number }) {
                 Date.now(),
               ),
             }))
+            setPaused(null)
             setStep({ kind: 'done' })
           }}
         />
@@ -135,7 +157,7 @@ function GrammarPage({ seed }: { seed?: number }) {
       <Card className="rounded-3xl px-5 py-5">
         <ProgressMeter done={learned} from={learned - items.length} total={total} text={`${level} grammar`} />
       </Card>
-      <div className="mt-auto grid gap-2 pt-2">
+      <BottomBar>
         {upcoming.length > 0 && (
           <Button
             className={bigButton}
@@ -151,7 +173,7 @@ function GrammarPage({ seed }: { seed?: number }) {
         <Button asChild variant="secondary" className={bigButton}>
           <Link to="/">Done</Link>
         </Button>
-      </div>
+      </BottomBar>
     </main>
   )
 }
@@ -159,5 +181,25 @@ function GrammarPage({ seed }: { seed?: number }) {
 /** Shows the lesson once the grammar patterns have loaded. */
 export default function Grammar({ seed }: { seed?: number }) {
   const all = useGrammar(true)
-  return all ? <GrammarPage seed={seed} /> : null
+  const [failed, retry] = useGrammarFailed()
+  if (all) return <GrammarPage seed={seed} />
+  // Offline with nothing saved yet: say so, with a way to try again and the way back.
+  if (failed)
+    return (
+      <EmptyState
+        icon={CloudOff}
+        title="Grammar didn't load"
+        note="Check your connection and try again."
+        actions={[
+          { onClick: retry, label: 'Try again', primary: true },
+          { to: '/', label: 'Back to Today' },
+        ]}
+      />
+    )
+  // While it loads, the lesson's header is already there, with its way out.
+  return (
+    <main className={wide}>
+      <SessionHeader heading title="Learn grammar" />
+    </main>
+  )
 }

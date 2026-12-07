@@ -14,7 +14,7 @@ export function TeachCard({ kanji, fresh = false }: { kanji: CourseKanji; fresh?
     <Card className="gap-3 rounded-3xl px-5 py-5">
       <div className="flex flex-col items-center gap-2">
         <ItemTile text={kanji.char} level={1} effect={fresh ? { kind: 'unlock' } : undefined} className="size-32 rounded-[30px] text-[72px] leading-none" />
-        <p className={cn('text-xs font-bold text-primary', fresh && 'animate-rise [animation-delay:550ms]')}>Unlocked · level 1 of 5</p>
+        <p className={cn('text-xs font-bold text-primary', fresh && 'animate-rise [animation-delay:550ms]')}>Learning · 1 of 5</p>
       </div>
       <p className="text-center text-2xl font-bold">{kanji.meaning}</p>
       <Separator />

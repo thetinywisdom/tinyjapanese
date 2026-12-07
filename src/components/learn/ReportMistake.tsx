@@ -12,11 +12,11 @@ export function ReportMistake({ text, id }: { text: string; id: string }) {
       href={reportUrl(text, id)}
       target="_blank"
       rel="noreferrer"
-      title="Report a mistake on this card"
+      title="Report a mistake"
       className="grid size-9 place-items-center rounded-full text-muted-foreground transition-[color,background-color,scale] duration-150 ease-out hover:bg-secondary hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:outline-none active:scale-[0.94]"
     >
       <Flag className="size-4" strokeWidth={2} aria-hidden="true" />
-      <span className="sr-only">Report a mistake on this card (opens GitHub in a new tab)</span>
+      <span className="sr-only">Report a mistake (opens a form in a new tab)</span>
     </a>
   )
 }

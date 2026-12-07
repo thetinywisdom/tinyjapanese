@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react'
 import { Celebration, CELEBRATIONS, celebrationFor, DEFAULT_CELEBRATION, GINKGO_MIX, GINKGO_STYLES, seasonOf } from './Celebration'
-import { streakCheer } from './StreakBadge'
 
 const day = (month: number) => new Date(2026, month - 1, 15)
 
@@ -21,12 +20,9 @@ test('there are ten ginkgo drawings, and lessons mix five of them', () => {
   expect(GINKGO_MIX.map((i) => GINKGO_STYLES[i].name)).toEqual(['Classic', 'Two lobes', 'Wide fan', 'Tall', 'Scalloped'])
 })
 
-test.each(CELEBRATIONS)('the %s celebration cheers in words and keeps its decoration from screen readers', (kind) => {
+test.each(CELEBRATIONS)('the %s celebration keeps its decoration from screen readers, with no generic cheer', (kind) => {
   const { container } = render(<Celebration kind={kind} />)
-  expect(screen.getByText(/!$/)).toBeVisible()
+  expect(screen.queryByText(/!$/)).toBeNull()
   for (const fx of container.querySelectorAll('[data-fx], svg')) expect(fx.closest('[aria-hidden="true"]')).not.toBeNull()
 })
 
-test('a longer run earns bigger words', () => {
-  expect([3, 5, 7, 10].map(streakCheer)).toEqual(['Nice!', 'On a roll!', 'Great run!', 'Unstoppable!'])
-})

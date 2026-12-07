@@ -46,6 +46,23 @@ test('a whole lesson: teach, practice, then the learner chooses', async () => {
   expect(items.every((i) => i.intervalDays === 1)).toBe(true)
 })
 
+test('practice can step back to look at the lesson again, then carry on where it was', async () => {
+  const user = userEvent.setup()
+  renderWithProgress(<Lesson seed={1} />, '/learn')
+  await throughCards(user)
+  const [q] = lessonQuestions(nextLesson(course, emptyProgress()), course, seeded(1))
+  if (q.type === 'meaning') await user.click(screen.getByRole('button', { name: q.answer }))
+  else if (q.type !== 'kana-pick' && q.type !== 'grammar-blank') await user.type(screen.getByRole('textbox'), toRomaji(q.accepted[0]) + '{Enter}')
+  await user.click(screen.getByRole('button', { name: 'Next' }))
+  expect(screen.getByText(/^2 of \d+$/)).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Leave and go to Today' }))
+  await user.click(await screen.findByRole('button', { name: 'Look at them again' }))
+  expect(screen.getByText('Card 5 of 5: 五, five')).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Practice these 5' }))
+  await user.click(screen.getByRole('button', { name: 'Back to practice' }))
+  expect(screen.getByText(/^2 of \d+$/)).toBeInTheDocument()
+})
+
 test('leaving halfway keeps nothing, and the same lesson is offered again', async () => {
   const user = userEvent.setup()
   const first = renderWithProgress(<Lesson seed={1} />, '/learn')
@@ -106,7 +123,7 @@ test('a new kanji unlocks on its card the first time only; Previous goes back wi
   const top = () => container.querySelector('[data-top]') as HTMLElement
   expect(prev()).toBeDisabled()
   expect(top().querySelector('[data-effect="unlock"]')).not.toBeNull()
-  expect(within(top()).getByText('Unlocked · level 1 of 5')).toBeInTheDocument()
+  expect(within(top()).getByText('Learning · 1 of 5')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Next' }))
   // The tossed copy of the card doesn't unlock all over again.
   expect(container.querySelector('[data-leaving] [data-effect]')).toBeNull()
@@ -138,7 +155,7 @@ test('a kanji card explains what kun and on mean, in a sheet opened from the inf
   const info = within(top).getByRole('button', { name: 'What are kun and on?' })
   expect(screen.queryByText(/the native Japanese reading/)).toBeNull()
   await user.click(info)
-  const sheet = screen.getByRole('dialog', { name: 'Two kinds of reading' })
+  const sheet = screen.getByRole('dialog', { name: 'What are kun and on?' })
   expect(within(sheet).getByText(/the native Japanese reading/)).toBeVisible()
   expect(within(sheet).getByText(/came from Chinese/)).toBeVisible()
   await user.click(within(sheet).getByRole('button', { name: 'Close' }))
@@ -172,11 +189,10 @@ test('a teach card has furigana over its example sentence and example words', ()
   expect([...top.querySelectorAll('dl rt')].map((r) => r.textContent)).toEqual(exampleRt)
 })
 
-test('each teach card has a way to report a mistake in it, naming the card', () => {
+test('each teach card has a way to report a mistake, naming what was being studied', () => {
   renderWithProgress(<Lesson seed={1} />, '/learn')
   const link = screen.getByRole('link', { name: /Report a mistake/ })
   const url = new URL(link.getAttribute('href')!)
-  expect(url.origin + url.pathname).toBe('https://github.com/thetinywisdom/tinyjapanese/issues/new')
-  expect(url.searchParams.get('title')).toBe('Mistake on the card for 一')
-  expect(url.searchParams.get('body')).toContain('kanji:一')
+  expect(url.origin + url.pathname).toBe('https://docs.google.com/forms/d/e/1FAIpQLSeDBEysQRC6NNv2zkm7tCuAxR1vw4Id3r8ahH8FM5JgfQrBng/viewform')
+  expect(url.searchParams.get('entry.1059863939')).toBe('一 (kanji:一): ')
 })

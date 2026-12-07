@@ -2,12 +2,15 @@ import { PenLine } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { EmptyState } from '@/components/EmptyState'
 import { Card } from '@/components/ui/card'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import { getStrokes, STROKE_VIEWBOX } from '@/content/strokes'
+import { BottomBar } from '@/components/BottomBar'
+import { StepBack } from '@/components/StepBack'
 
-const column = 'mx-auto flex min-h-[calc(100dvh-4rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
+const column = 'mx-auto flex min-h-[calc(100dvh-1rem)] sm:min-h-0 w-full max-w-[480px] flex-col gap-3 px-4 pb-6'
 const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** Time from one stroke to the next: slower for a few strokes, quicker for many, so no character takes over about 4.5 seconds. */
 const strokeStep = (n: number) => Math.min(540, 4500 / n)
@@ -148,7 +151,7 @@ export default function Write() {
         note="Finish a lesson, then choose Practice writing them."
         actions={[
           { to: '/learn', label: 'Start lesson', primary: true },
-          { to: '/', label: 'Back to home' },
+          { to: '/', label: 'Back to Today' },
         ]}
       />
     )
@@ -199,15 +202,16 @@ export default function Write() {
         </div>
       </Card>
       <p className="px-2 text-base text-muted-foreground">Watch the order, then trace it with your finger or mouse.</p>
-      <div className="mt-auto grid gap-2 pt-2">
+      <BottomBar row>
+        <StepBack label="Previous" disabled={index === 0} onClick={() => setIndex(index - 1)} />
         {last ? (
-          <Button asChild className={bigButton}>
+          <Button asChild className={cn(bigButton, 'flex-1')}>
             <Link to="/">Done</Link>
           </Button>
         ) : (
           <Button
             type="button"
-            className={bigButton}
+            className={cn(bigButton, 'flex-1')}
             onClick={() => {
               setIndex(index + 1)
             }}
@@ -215,7 +219,7 @@ export default function Write() {
             Next
           </Button>
         )}
-      </div>
+      </BottomBar>
     </main>
   )
 }

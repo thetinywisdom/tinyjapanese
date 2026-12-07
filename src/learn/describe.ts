@@ -27,7 +27,9 @@ export const itemText = (i: LessonItem) =>
     : i.kind === 'kana'
       ? i.kana.char
       : i.kind === 'form'
-        ? i.form.ending
+        ? `〜${i.form.ending}`
+        : i.kind === 'exception'
+          ? i.exception.verb.word
         : i.kind === 'grammar'
           ? i.pattern.pattern
           : i.word.word
@@ -39,3 +41,9 @@ export function readingSummary(kanji: CourseKanji): string {
 
 /** Shown once every lesson is learned. */
 export const allLearnedText = "You've learned every kanji and word up to N3. N2 is coming."
+
+/** "Kana", "Kana and kanji", "Kana, kanji and words": a list read aloud, first word capitalized. */
+export function listOf(words: string[]): string {
+  const s = words.length > 1 ? `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}` : (words[0] ?? '')
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}

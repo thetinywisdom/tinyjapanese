@@ -1,15 +1,15 @@
-import { Check, ChevronRight } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { toast } from 'sonner'
 import { NavDock } from '@/components/NavDock'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet'
-import { Toggle } from '@/components/ui/toggle'
 import { useAllLevels } from '@/content/levels'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
 import { ProgressTile, StackTile, Summary, useScrolledPast, useWidth } from './progress/parts'
+import { Chips } from './progress/Chips'
 import { TileSheet } from './progress/TileSheet'
 import {
   AREAS,
@@ -37,9 +37,13 @@ import {
 const SQUARES = 7
 const PILL_GAP = 8
 const STACK_ROOM = 44 + 6 + PILL_GAP
-// About 15px a character, or 10px a kana of the furigana over it when that is wider.
-const pillWidth = (t: Tile) =>
-  (t.furigana ?? [[t.text]]).reduce((n, [text, reading]) => n + Math.max([...text].length * 15, reading ? [...reading].length * 10 : 0), 0) + 24 + PILL_GAP
+// A character is as wide as the type: 20px in a tall pill (it carries furigana), 16px otherwise; or 10px a kana
+// of the furigana over it when that is wider. Then 26px of padding and border; never narrower than 44px.
+const pillWidth = (t: Tile, tall: boolean) =>
+  Math.max(
+    44,
+    (t.furigana ?? [[t.text]]).reduce((n, [text, reading]) => n + Math.max([...text].length * (tall ? 20 : 16), reading ? [...reading].length * 10 : 0), 0) + 26,
+  ) + PILL_GAP
 
 /** The +N stack at the end of a row: it opens the section, like the row's title. */
 function StackLink({ section, more, className }: { section: Section; more: number; className?: string }) {
@@ -78,13 +82,14 @@ function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[];
   }
   // As many pills as fit on one line, then the stack; all of them when they fit without it.
   const room = width || 340
-  const total = tiles.reduce((n, t) => n + pillWidth(t), 0)
+  const tall = hasFurigana(section)
+  const total = tiles.reduce((n, t) => n + pillWidth(t, tall), 0)
   let used = 0
   let k = 0
   if (total <= room + PILL_GAP) k = tiles.length
   else
-    while (k < tiles.length && used + pillWidth(tiles[k]) <= room - STACK_ROOM) {
-      used += pillWidth(tiles[k])
+    while (k < tiles.length && used + pillWidth(tiles[k], tall) <= room - STACK_ROOM) {
+      used += pillWidth(tiles[k], tall)
       k++
     }
   const first = tiles.slice(0, Math.max(k, 1))
@@ -92,7 +97,7 @@ function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[];
     <ul ref={ref} aria-label={section.title} className="flex items-center gap-2">
       {first.map((t) => (
         <li key={t.key}>
-          <ProgressTile tile={t} shape="pill" tall={hasFurigana(section)} onOpen={onOpen} />
+          <ProgressTile tile={t} shape="pill" tall={tall} onOpen={onOpen} />
         </li>
       ))}
       {first.length < tiles.length && (
@@ -122,53 +127,6 @@ function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOp
       </Link>
       <RowTiles section={section} tiles={tiles} onOpen={onOpen} />
     </li>
-  )
-}
-
-/** Chips for one group of the filter sheet. Nothing picked means All; All clears the rest. */
-function Chips<T extends string>({
-  name,
-  options,
-  picked,
-  count,
-  onChange,
-}: {
-  name: string
-  options: { value: T; label: string }[]
-  picked: T[]
-  count: (v: T | null) => number
-  onChange: (next: T[]) => void
-}) {
-  const several = picked.length > 1
-  return (
-    <div role="group" aria-label={name} className="flex flex-wrap gap-2">
-      <Chip label="All" n={count(null)} on={picked.length === 0} onPress={() => onChange([])} />
-      {options.map((o) => {
-        const on = picked.includes(o.value)
-        const n = count(o.value)
-        return (
-          <Chip
-            key={o.value}
-            label={o.label}
-            n={n}
-            on={on}
-            tick={on && several}
-            disabled={!on && n === 0}
-            onPress={() => onChange(on ? picked.filter((p) => p !== o.value) : [...picked, o.value])}
-          />
-        )
-      })}
-    </div>
-  )
-}
-
-function Chip({ label, n, on, tick, disabled, onPress }: { label: string; n: number; on: boolean; tick?: boolean; disabled?: boolean; onPress: () => void }) {
-  return (
-    <Toggle variant="outline" size="lg" pressed={on} disabled={disabled} onPressedChange={onPress} className="gap-1 px-4 font-bold">
-      {tick && <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />}
-      {label}
-      <span className="font-semibold tabular-nums opacity-70">{n.toLocaleString()}</span>
-    </Toggle>
   )
 }
 
@@ -205,7 +163,7 @@ function FilterSheet({
             </Button>
           </div>
           <SheetDescription className="sr-only">Pick areas and progress, then show the tiles.</SheetDescription>
-          <h3 className="mt-3.5 mb-2 text-xs font-bold text-muted-foreground">Area</h3>
+          <h3 className="mt-4 mb-2 text-base font-bold">Area</h3>
           <Chips<Area>
             name="Area"
             options={AREAS}
@@ -213,7 +171,7 @@ function FilterSheet({
             count={(a) => countTiles(all, { ...draft, areas: a ? [a] : [] })}
             onChange={(areas) => setDraft({ ...draft, areas })}
           />
-          <h3 className="mt-4 mb-2 text-xs font-bold text-muted-foreground">Progress</h3>
+          <h3 className="mt-5 mb-2 text-base font-bold">Progress</h3>
           <Chips<State>
             name="Progress"
             options={STATES}
@@ -261,7 +219,7 @@ export default function Progress() {
   const clear = () => {
     const before = filter
     apply(NO_FILTER)
-    toast('Showing all tiles again', { duration: 5000, action: { label: 'Undo', onClick: () => apply(before) } })
+    toast('Filters cleared', { duration: 5000, action: { label: 'Undo', onClick: () => apply(before) } })
   }
 
   return (

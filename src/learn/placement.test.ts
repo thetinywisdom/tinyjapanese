@@ -65,8 +65,17 @@ test('passing a stage counts every item of it as learned, except the ones missed
   expect(passed.right).toBe(6)
   const n4 = scoreStage('N4', verbStage('N4', seeded(5)), [])
   const placed = placedItems('verbs', [passed, n4])
-  expect(placed).toHaveLength(6)
+  expect(placed.filter((id) => id.startsWith('form:'))).toHaveLength(6)
   expect(placed).not.toContain(qs[6].itemId)
   expect(placed.every((id) => stageItems('verbs', 'N5').includes(id))).toBe(true)
   expect(placedItems('kanji', [{ stage: 'N5', right: 8, missed: [] }])).toEqual([])
+})
+
+test("a form's exceptions are placed with it, and stay to learn when it is missed", () => {
+  const all = placedItems('verbs', [{ stage: 'N5', right: 8, missed: [] }])
+  expect(all).toEqual(expect.arrayContaining(['form:masu', 'exception:suru', 'exception:kuru', 'form:te', 'exception:iku', 'exception:aru']))
+  expect(all).not.toContain('exception:kureru')
+  const missedTe = placedItems('verbs', [{ stage: 'N5', right: 7, missed: ['form:te'] }])
+  expect(missedTe).not.toContain('exception:iku')
+  expect(missedTe).toContain('exception:aru')
 })

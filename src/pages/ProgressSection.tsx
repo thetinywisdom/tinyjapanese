@@ -1,6 +1,7 @@
-import { ChevronLeft } from 'lucide-react'
+import { ChevronLeft, Play } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router'
+import { createPortal } from 'react-dom'
 import { useAllLevels } from '@/content/levels'
 import { useProgress } from '@/lib/progress/useProgress'
 import { cn } from '@/lib/utils'
@@ -82,7 +83,7 @@ export default function ProgressSection() {
   const back = () => (location.key !== 'default' ? navigate(-1) : navigate('/progress'))
 
   return (
-    <main className="mx-auto flex w-full max-w-[720px] flex-col px-4 pb-10 sm:px-6">
+    <main className={cn('mx-auto flex w-full max-w-[720px] flex-col px-4 sm:px-6', c.learned > 0 ? 'pb-28' : 'pb-10')}>
       <div
         aria-hidden={!folded}
         className={cn(
@@ -120,6 +121,23 @@ export default function ProgressSection() {
         <Grid section={section} onOpen={setOpen} />
       </div>
       <TileSheet tile={open} tiles={pageOrder(section)} progress={progress} onStep={setOpen} onClose={() => setOpen(null)} />
+      {/* Practice what you've learned here: straight in, no sheet. */}
+      {c.learned > 0 &&
+        createPortal(
+          <div className="pointer-events-none fixed inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-30">
+            <div className="mx-auto flex w-full max-w-[720px] justify-center px-4 sm:px-6">
+              <button
+                type="button"
+                onClick={() => navigate(`/practice?section=${section.id}`)}
+                className="pointer-events-auto flex h-14 items-center gap-2 rounded-full bg-foreground px-6 text-base font-bold text-background shadow-[0_8px_24px_-8px_rgb(0_0_0/0.35)] transition-[scale] duration-150 active:scale-[0.96]"
+              >
+                <Play className="size-4 fill-current" aria-hidden="true" />
+                Practice {c.learned} {c.learned === 1 ? 'tile' : 'tiles'}
+              </button>
+            </div>
+          </div>,
+          document.body,
+        )}
     </main>
   )
 }

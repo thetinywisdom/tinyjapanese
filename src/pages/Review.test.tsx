@@ -49,7 +49,8 @@ test('a direct link with nothing ready says so and points to learning', () => {
   renderWithProgress(<Review />, '/review')
   expect(screen.getByText("You're all caught up")).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('href', '/learn')
-  expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('link', { name: 'Back to Today' })).toHaveAttribute('href', '/')
+  expect(screen.getByRole('button', { name: 'Practice anyway' })).toBeInTheDocument()
 })
 
 test('an item that becomes well known turns solid with a flourish, and the round says so', async () => {

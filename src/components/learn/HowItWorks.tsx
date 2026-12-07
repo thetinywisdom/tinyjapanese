@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type MouseEvent } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
@@ -13,6 +13,7 @@ import { Highlighted } from './Highlighted'
 import { readingSummary } from '@/learn/describe'
 import { Parts } from './KanjiFacts'
 import { Pieces, Ruby } from './Ruby'
+import { BottomBar } from '@/components/BottomBar'
 
 const kanjiByChar = (c: string) => course.kanji.find((k) => k.char === c)
 
@@ -37,7 +38,7 @@ function VerbHow({ q, typed, close }: { q: VerbFormQuestion; typed?: string; clo
   return (
     <>
       <p className="text-2xl">
-        {close && 'Close! '}You typed{' '}
+        {close && 'Close. '}You typed{' '}
         <s className="text-muted-foreground" lang="ja">
           {typed}
         </s>
@@ -126,7 +127,7 @@ function KanaHow({
   return (
     <>
       <p className="text-2xl">
-        {close && 'Close! '}
+        {close && 'Close. '}
         {q.type === 'kana-pick' ? 'You picked ' : 'You typed '}
         <s className="text-muted-foreground" lang={q.type === 'kana-pick' ? 'ja' : undefined}>
           {q.type === 'kana-pick' ? picked : typed}
@@ -172,6 +173,9 @@ function KanaHow({
 }
 
 /** What a wrong answer opens: the right answer in its word, and what the card taught. Nothing red, no score. */
+/** How long an explanation stays before Continue works: longer than a double press or a key repeat. */
+export const SETTLE_MS = 700
+
 export function HowItWorks({
   question: q,
   typed,
@@ -188,13 +192,24 @@ export function HowItWorks({
   const id = useId()
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => button.current?.focus(), [])
+  // A double or held-down Enter on the answer would land here and skip the explanation unread:
+  // Continue only works once the explanation has been on screen for a moment.
+  const shownAt = useRef(0)
+  useEffect(() => {
+    shownAt.current = performance.now()
+  }, [])
+  const proceed = (e: MouseEvent<HTMLButtonElement>) => {
+    // detail 0: pressed from the keyboard. A tap or click always works.
+    if (e.detail === 0 && performance.now() - shownAt.current < SETTLE_MS) return
+    onContinue()
+  }
 
   const grammar = q.itemId.startsWith('grammar:') ? grammarNow()?.find((p) => grammarId(p.id) === q.itemId) : undefined
   if (q.type === 'kana-sound' || q.type === 'kana-pick' || q.type === 'verb-form' || q.type === 'grammar-blank' || grammar)
     return (
       <div className="flex flex-1 animate-rise flex-col gap-3">
         <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-          <h2 className="text-xs font-semibold text-muted-foreground">Here's how it works</h2>
+          <h2 className="sr-only">Here's how it works</h2>
           {grammar ? (
             <GrammarHow pattern={grammar} picked={picked} blank={q.type === 'grammar-blank'} />
           ) : q.type === 'verb-form' ? (
@@ -203,18 +218,18 @@ export function HowItWorks({
             <KanaHow q={q} typed={typed} picked={picked} close={close} />
           ) : null}
         </Card>
-        <p className="text-center text-xs text-muted-foreground">This one comes back later in this practice.</p>
-        <div className="mt-auto pt-2">
+        <p className="text-center text-base text-muted-foreground">This one comes back later in this round.</p>
+        <BottomBar>
           <Button
             ref={button}
             type="button"
             aria-describedby={id}
-            onClick={onContinue}
+            onClick={proceed}
             className="h-13 w-full rounded-full text-base font-bold"
           >
             Continue
           </Button>
-        </div>
+        </BottomBar>
       </div>
     )
 
@@ -227,9 +242,9 @@ export function HowItWorks({
   return (
     <div className="flex flex-1 animate-rise flex-col gap-3">
       <Card id={id} className="gap-3 rounded-3xl px-5 py-5">
-        <h2 className="text-xs font-semibold text-muted-foreground">Here's how it works</h2>
+        <h2 className="sr-only">Here's how it works</h2>
         <p className="text-2xl">
-          {close && 'Close! '}
+          {close && 'Close. '}
           {q.type === 'meaning' ? 'You picked ' : 'You typed '}
           <s className="text-muted-foreground" lang={q.type === 'meaning' ? undefined : 'ja'}>
             {q.type === 'meaning' ? picked : typed}
@@ -282,18 +297,18 @@ export function HowItWorks({
           (word ?? meaningWord)?.kanji.map((c) => kanjiByChar(c)).map((k) => k && <KanjiLine key={k.char} kanji={k} />)
         )}
       </Card>
-      <p className="text-center text-xs text-muted-foreground">This one comes back later in this practice.</p>
-      <div className="mt-auto pt-2">
+      <p className="text-center text-base text-muted-foreground">This one comes back later in this round.</p>
+      <BottomBar>
         <Button
           ref={button}
           type="button"
           aria-describedby={id}
-          onClick={onContinue}
+          onClick={proceed}
           className="h-13 w-full rounded-full text-base font-bold"
         >
           Continue
         </Button>
-      </div>
+      </BottomBar>
     </div>
   )
 }

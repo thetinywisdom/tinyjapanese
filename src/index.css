@@ -243,13 +243,13 @@
     --border: #343028;
     --input: #6a6761;
     --ring: #efebe4;
-    --correct: #d9a00f;
+    --correct: #ecbd45;
     --incorrect: #f59e98;
-    --mastered: #d9a00f;
+    --mastered: #ecbd45;
     --on-mastered: #120f0a;
-    --mastered-edge: #d9a00f;
-    --learning: #8d7038;
-    --learning-fill: #513c0e;
+    --mastered-edge: #ecbd45;
+    --learning: #b39a58;
+    --learning-fill: #7d6826;
     --stack: #2d2821;
     --glass: rgba(27,24,18,0.86);
     --scrim: rgba(0,0,0,0.55);
@@ -276,8 +276,8 @@
         font-family: var(--font-jp);
     }
     /* Furigana: always 12px, so Japanese that carries it is set at 20px or more. */
-    /* A run of kanji has its reading centered over it (Pieces joins 学[がく]生[せい] into 学生[がくせい]):
-       the reading stays one tight word rather than spreading its letters, and the kanji never move apart. */
+    /* Each kanji has its reading centered over it. Where a reading is wider than its kanji, Pieces lets it share
+       its neighbours' room as one centered reading (学生[がくせい]), so the kanji never move apart. */
     ruby {
         ruby-align: center;
     }

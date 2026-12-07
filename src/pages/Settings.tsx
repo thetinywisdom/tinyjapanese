@@ -1,5 +1,7 @@
-import { useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
-import { Check, Download, Info, Monitor, Moon, Sun, Upload, type LucideIcon } from 'lucide-react'
+import { useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router'
+import { Check, Download, Info, Monitor, Moon, Sun, Upload, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
+import { toast } from 'sonner'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { ActionRow, Group, LabelRow, LinkRow, RowCard } from '@/components/GroupedList'
 import { ItemTile } from '@/components/learn/ItemTile'
@@ -40,17 +42,17 @@ const APPEARANCES: { value: ThemeChoice; label: string; icon: LucideIcon }[] = [
 
 /** Where Learn new starts, each shown by a character from it. Later levels join as their lessons arrive. */
 const STARTS: { value: StartLevel; label: string; sample: string; hint: string }[] = [
-  { value: 'kana', label: 'Kana', sample: 'あ', hint: 'Hiragana and katakana, then the first kanji.' },
-  { value: 'N5', label: 'N5', sample: '日', hint: 'For learners who can read kana.' },
-  { value: 'N4', label: 'N4', sample: '習', hint: 'Skips N5: its kanji count as known.' },
-  { value: 'N3', label: 'N3', sample: '政', hint: 'Skips N5 and N4.' },
+  { value: 'kana', label: 'Kana', sample: 'あ', hint: 'Hiragana and katakana, then N5 kanji.' },
+  { value: 'N5', label: 'N5', sample: '日', hint: 'Skips kana.' },
+  { value: 'N4', label: 'N4', sample: '習', hint: 'Skips kana and N5 kanji.' },
+  { value: 'N3', label: 'N3', sample: '政', hint: 'Skips kana, N5 and N4 kanji.' },
 ]
 
 const REASONS: Record<Extract<ImportResult, { ok: false }>['reason'], string> = {
   'not-json': "This file isn't a Komichi backup.",
   'wrong-app': "This file isn't a Komichi backup.",
-  'newer-version': 'This backup comes from a newer version. Reload the app and try again.',
-  invalid: "This backup is damaged and can't be restored.",
+  'newer-version': 'This backup is from a newer version of Komichi. Reload the page, then try again.',
+  invalid: "This backup is damaged, so it can't be restored. Try another backup file.",
 }
 
 function localDate(d = new Date()): string {
@@ -159,7 +161,19 @@ function placementValue(settings: SettingsData, area: keyof SettingsData['placem
 
 /** `preview`: the preview build, which can fill in made-up practice history to show what a review looks like. */
 export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1' }: { preview?: boolean }) {
+  const navigate = useNavigate()
   const { progress, update } = useProgress()
+  const { hash } = useLocation()
+  const sound = progress.settings.sound !== false
+  const setSound = (on: boolean) => update((p) => ({ ...p, settings: { ...p.settings, sound: on } }))
+  // Arriving from the welcome's "Choose where to start": straight to that group, its picked level focused.
+  useEffect(() => {
+    if (hash !== '#start') return
+    const group = document.getElementById('start')
+    group?.scrollIntoView?.({ block: 'start' })
+    const radio = group?.querySelector<HTMLElement>('[role=radio][data-state=checked]') ?? group?.querySelector<HTMLElement>('[role=radio]')
+    radio?.focus({ preventScroll: true })
+  }, [hash])
   const [pending, setPending] = useState<{ progress: Progress; exportedAt: number | null } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [done, setDone] = useState('')
@@ -202,9 +216,11 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
   function replace() {
     if (!pending) return
     const restored = pending.progress
+    const before = progress
     update(() => restored)
     setPending(null)
-    setDone('Progress restored.')
+    // Restoring is undoable: the progress it replaced stays in reach for a few seconds.
+    toast('Progress restored', { duration: 8000, action: { label: 'Undo', onClick: () => update(() => before) } })
   }
 
   const backupDate =
@@ -256,9 +272,21 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
         </RadioGroup>
       </Group>
 
+      <Group label="Sound" labelId={`${ids}-sound`}>
+        <RadioGroup aria-labelledby={`${ids}-sound`} value={sound ? 'on' : 'off'} onValueChange={(v) => setSound(v === 'on')} className="grid grid-cols-2 gap-2">
+          <ChoiceCard id={`${ids}-sound-on`} value="on" label="On">
+            <Volume2 className="size-6 text-muted-foreground" strokeWidth={2} aria-hidden="true" />
+          </ChoiceCard>
+          <ChoiceCard id={`${ids}-sound-off`} value="off" label="Off">
+            <VolumeX className="size-6 text-muted-foreground" strokeWidth={2} aria-hidden="true" />
+          </ChoiceCard>
+        </RadioGroup>
+      </Group>
+
       <Group
         label="Where lessons start"
         labelId={`${ids}-start`}
+        id="start"
         info={
           <InfoSheet label="About where lessons start" title="Where do lessons start?">
             {STARTS.map((s) => (
@@ -306,6 +334,8 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             }
           />
           {preview && <ActionRow label="Fill in practice history" icon={<span />} onClick={fillHistory} />}
+          {/* Preview only: the first visit's welcome again, to try onboarding without clearing progress. */}
+          {preview && <ActionRow label="Show the welcome again" icon={<span />} onClick={() => navigate('/welcome')} />}
         </RowCard>
         <p role="status" className="px-1 text-base empty:hidden">
           {done}
@@ -338,7 +368,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
             </div>
           </dl>
           <AlertDialogDescription className="text-base text-foreground">
-            The progress on this device is replaced. This can't be undone.
+            Your progress on this device will be replaced.
           </AlertDialogDescription>
           <div className="mt-2 grid gap-2">
             <AlertDialogAction className="h-13 w-full rounded-full text-base font-bold" onClick={replace}>

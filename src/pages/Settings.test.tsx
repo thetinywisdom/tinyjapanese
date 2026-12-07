@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react'
+import { toast } from 'sonner'
 import { MemoryRouter } from 'react-router'
 import userEvent from '@testing-library/user-event'
 import { ProgressProvider } from '@/lib/progress/useProgress'
@@ -15,7 +16,12 @@ function renderSettings(storage: Storage = localStorage) {
   )
 }
 
-beforeEach(() => localStorage.clear())
+vi.mock('sonner', () => ({ toast: vi.fn() }))
+
+beforeEach(() => {
+  localStorage.clear()
+  vi.mocked(toast).mockClear()
+})
 
 test('offers backup and restore', () => {
   renderSettings()
@@ -44,7 +50,23 @@ test('a good backup asks before replacing progress', async () => {
   expect(within(sheet).getByText(/^Backup, /)).toBeInTheDocument()
   await userEvent.click(screen.getByRole('button', { name: 'Replace progress' }))
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).updatedAt).toBeGreaterThanOrEqual(7)
-  expect(await screen.findByText('Progress restored.')).toBeInTheDocument()
+  expect(screen.queryByText(/undo/i)).not.toBeInTheDocument()
+})
+
+test('a restore can be undone, bringing back the progress it replaced', async () => {
+  const saved = { ...emptyProgress(), items: { 'kana:あ': { id: 'kana:あ', learnedAt: 1, dueAt: 2, intervalDays: 1, streak: 1, lapses: 0, lastReviewedAt: null } }, updatedAt: 42 }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(saved))
+  renderSettings()
+  const backup = { app: 'tinyjapanese', version: 1, exportedAt: 1, progress: { ...emptyProgress(), updatedAt: 7 } }
+  await userEvent.upload(screen.getByLabelText('Restore from a file'), new File([JSON.stringify(backup)], 'b.json'))
+  await screen.findByRole('alertdialog')
+  await userEvent.click(screen.getByRole('button', { name: 'Replace progress' }))
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).items).toEqual({})
+  const [message, options] = vi.mocked(toast).mock.calls[0] as [string, { action: { label: string; onClick: () => void } }]
+  expect(message).toBe('Progress restored')
+  expect(options.action.label).toBe('Undo')
+  options.action.onClick()
+  expect(Object.keys(JSON.parse(localStorage.getItem(STORAGE_KEY)!).items)).toEqual(['kana:あ'])
 })
 
 test('says when progress cannot be saved in this browser', () => {
@@ -116,4 +138,12 @@ test('where lessons start can be changed, and its ⓘ explains the choices', asy
   const sheet = screen.getByRole('dialog', { name: 'Where do lessons start?' })
   await user.click(within(sheet).getByRole('button', { name: 'Close' }))
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+})
+
+test('sound is On by default, and Off is saved', async () => {
+  renderSettings()
+  const group = screen.getByRole('radiogroup', { name: 'Sound' })
+  expect(within(group).getByRole('radio', { name: 'On' })).toBeChecked()
+  await userEvent.click(within(group).getByRole('radio', { name: 'Off' }))
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.sound).toBe(false)
 })

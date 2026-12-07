@@ -32,10 +32,15 @@ export const GRAMMAR_LEVELS = ['N5', 'N4'] as const
 
 let all: GrammarPattern[] | null = null
 let pending: Promise<GrammarPattern[]> | null = null
+let failed = false
 const listeners = new Set<() => void>()
 
 /** Loads every pattern, once. A failed load can be tried again. */
 export function loadGrammar(): Promise<GrammarPattern[]> {
+  if (!pending && failed) {
+    failed = false
+    listeners.forEach((l) => l())
+  }
   pending ??= import('./data/grammar.json')
     .then((m) => {
       all = m.default as GrammarPattern[]
@@ -44,6 +49,8 @@ export function loadGrammar(): Promise<GrammarPattern[]> {
     })
     .catch((err) => {
       pending = null
+      failed = true
+      listeners.forEach((l) => l())
       throw err
     })
   return pending
@@ -64,4 +71,16 @@ export function useGrammar(needed = true): GrammarPattern[] | null {
     if (needed) loadGrammar().catch(() => {})
   }, [needed])
   return ready
+}
+
+/** Whether the last try to load the patterns failed (offline, say), and a way to try again. */
+export function useGrammarFailed(): [boolean, () => void] {
+  const now = useSyncExternalStore(
+    (l) => {
+      listeners.add(l)
+      return () => listeners.delete(l)
+    },
+    () => failed,
+  )
+  return [now, () => void loadGrammar().catch(() => {})]
 }

@@ -2,7 +2,7 @@ import course from '@/content/course'
 import { emptyProgress } from '@/lib/progress/store'
 import type { Progress } from '@/lib/progress/types'
 import { itemText } from './describe'
-import { lessonQuestions, nextLesson, reviewQuestions } from './lesson'
+import { courseItem, lessonQuestions, nextLesson, reviewQuestions } from './lesson'
 import { seeded } from './random'
 import { learnItem } from './schedule'
 
@@ -53,4 +53,18 @@ test('reviews ask the meaning and a different reading each time, even at the top
     return r?.type === 'reading' ? r.word + r.highlight.start : ''
   })
   expect(new Set(asked).size).toBe(3)
+})
+
+test('a verb exception is reviewed on its own, only in forms already learned', () => {
+  const item = courseItem(course, 'exception:suru')!
+  expect(item.kind).toBe('exception')
+  const learned = (id: string) => id === 'form:masu' || id === 'form:nai'
+  const forms = new Set<string>()
+  for (let s = 0; s < 40; s++) {
+    const [q] = reviewQuestions(item, learnItem('exception:suru', 0), course, seeded(s), learned)
+    expect(q.itemId).toBe('exception:suru')
+    if (q.type === 'verb-form') forms.add(q.form)
+  }
+  expect([...forms].sort()).toEqual(['masu', 'nai'])
+  expect(itemText(courseItem(course, 'exception:iku')!)).toBe('行く')
 })

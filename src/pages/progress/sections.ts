@@ -8,7 +8,7 @@ import type { CourseKanji, Furigana, JlptLevel, Kana } from '@/content/types'
 import { grammarId } from '@/learn/grammar'
 import { kanaId, kanjiId, wordId } from '@/learn/questions'
 import { itemState } from '@/learn/schedule'
-import { FORMS, formId, type VerbForm } from '@/learn/verbs'
+import { EXCEPTIONS, exceptionId, FORMS, formId, type VerbException, type VerbForm } from '@/learn/verbs'
 import type { ItemProgress, Progress } from '@/lib/progress/types'
 
 export type State = 'new' | 'learning' | 'known'
@@ -20,6 +20,7 @@ export type About =
   | { kind: 'kanji'; kanji: CourseKanji }
   | { kind: 'word'; reading: string; meaning: string; level: JlptLevel; chars: string[] }
   | { kind: 'form'; form: VerbForm }
+  | { kind: 'exception'; exception: VerbException }
   | { kind: 'grammar'; id: string; level: JlptLevel; pattern: string }
 
 export interface Tile {
@@ -133,7 +134,7 @@ function wordTiles(level: JlptLevel, p: Progress): Tile[] {
   return [...own, ...onCards]
 }
 
-/** Every section of the course in teaching order: kana, each level's kanji and words, verb forms, grammar. */
+/** Every section of the course in teaching order: kana, each level's kanji and words, verb forms and their exceptions, grammar. */
 export function sections(p: Progress): Section[] {
   const levels = COURSE_LEVELS.filter((l) => course.kanji.some((k) => k.level === l))
   return [
@@ -157,7 +158,16 @@ export function sections(p: Progress): Section[] {
       title: 'Verb forms',
       area: 'verbs',
       shape: 'pill',
-      tiles: FORMS.map((f) => tile(f.key, f.ending, p.items[formId(f.key)], { kind: 'form', form: f }, f.name)),
+      tiles: FORMS.map((f) => tile(f.key, `〜${f.ending}`, p.items[formId(f.key)], { kind: 'form', form: f }, f.name)),
+    },
+    {
+      id: 'verb-exceptions',
+      title: 'Verb exceptions',
+      area: 'verbs',
+      shape: 'pill',
+      tiles: EXCEPTIONS.map((e) =>
+        tile(e.key, e.verb.word, p.items[exceptionId(e.key)], { kind: 'exception', exception: e }, `${e.verb.reading}, ${e.verb.meaning}`, e.verb.furigana),
+      ),
     },
     ...GRAMMAR_LEVELS.map(
       (level): Section => ({

@@ -19,7 +19,7 @@ export class RouteErrorBoundary extends Component<{ children: ReactNode }, { fai
       <main className="mx-auto flex w-full max-w-[480px] flex-col gap-3 px-4 pb-8">
         <Card className="gap-2 rounded-3xl px-5 py-5 text-center">
           <h1 className="text-2xl font-bold">This page didn't load</h1>
-          <p className="text-base text-muted-foreground">A newer version of Komichi is probably ready.</p>
+          <p className="text-base text-muted-foreground">Reload to get the newest version of Komichi.</p>
         </Card>
         <Button className="h-13 w-full rounded-full text-base font-bold" onClick={() => window.location.reload()}>
           Reload

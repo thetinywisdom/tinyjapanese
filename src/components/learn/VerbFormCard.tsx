@@ -4,7 +4,7 @@ import { Separator } from '@/components/ui/separator'
 import type { Furigana } from '@/content/types'
 import { verbByWord, type Verb } from '@/content/verbs'
 import { Pieces, Ruby } from './Ruby'
-import { conjugate, explain, formRule, soundChanges, type VerbForm } from '@/learn/verbs'
+import { byRule, conjugate, EXCEPTIONS, formRule, soundChanges, type VerbException, type VerbForm } from '@/learn/verbs'
 
 export type VerbCardKind = 'intro' | 'ru' | 'u' | 'irregular'
 
@@ -81,21 +81,24 @@ function Words({ words }: { words: string[] }) {
 }
 
 /**
- * 行く's one exception, for te, ta and tara: with a reading over every kanji (design system), so it is written
- * here rather than taken from explain()'s plain sentence.
+ * A verb that breaks its kind's rule for this form (行く's te-form, ある's negative, くれる's command), with a
+ * reading over every kanji (design system).
  */
-function IkuNote({ form }: { form: VerbForm }) {
-  const iku = v('行く')
-  const c = conjugate(iku, form.key)
-  if (!c.written.startsWith('行っ')) return <p className="text-base">{explain(iku, form.key)}</p>
-  const wrong: Furigana = c.furigana.map(([t, r], i) => (i === 1 ? [t.replace(/^っ/, 'い'), r] : [t, r]))
+function ExceptionNote({ e, form }: { e: VerbException; form: VerbForm }) {
   return (
     <p className="text-base leading-9">
-      <Ruby text={iku.furigana} className="text-xl" /> is the one exception: <Ruby text={c.furigana} className="text-xl" />, not{' '}
-      <Ruby text={wrong} className="text-xl" />.
+      {/* Each form stays on one line. */}
+      <Ruby text={e.verb.furigana} className="text-xl whitespace-nowrap" /> is the one exception:{' '}
+      <Ruby text={conjugate(e.verb, form.key).furigana} className="text-xl whitespace-nowrap" />, not{' '}
+      <Ruby text={byRule(e.verb, form.key).furigana} className="text-xl whitespace-nowrap" />.
     </p>
   )
 }
+
+/** The exceptions a card of this kind shows for a form: those it breaks, for the kind it belongs to. */
+const notesFor = (form: VerbForm, kind: VerbCardKind) =>
+  kind === 'ru' || kind === 'u' ? EXCEPTIONS.filter((e) => e.forms.includes(form.key) && e.verb.group === kind) : []
+
 
 /** One card of a verb form lesson: what verbs are (first lesson only), then how each kind makes the form. */
 export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKind }) {
@@ -134,7 +137,7 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
       <p className="text-xs font-bold text-primary">
         The {form.name} ·{' '}
         <span lang="ja" className="font-jp">
-          {form.ending}
+          〜{form.ending}
         </span>
       </p>
       <h2 className="-mt-2 text-2xl font-bold">{TITLES[kind]}</h2>
@@ -171,7 +174,6 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
               ))}
             </tbody>
           </table>
-          <IkuNote form={form} />
         </>
       ) : (
         <ul className="grid gap-1">
@@ -180,6 +182,9 @@ export function VerbFormCard({ form, kind }: { form: VerbForm; kind: VerbCardKin
           ))}
         </ul>
       )}
+      {notesFor(form, kind).map((e) => (
+        <ExceptionNote key={e.key} e={e} form={form} />
+      ))}
       {kind === 'ru' && (
         <p className="text-base text-muted-foreground">
           <Ruby text={conjugate(v('食べる'), form.key).furigana} className="text-xl text-foreground" />{' '}

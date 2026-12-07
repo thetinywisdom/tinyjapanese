@@ -54,6 +54,19 @@ export function ReadingQuestionView({
   const part = [...word].slice(highlight.start, highlight.end).join('')
   const saidDifferently = right && q.type === 'reading' && q.word !== q.kanji && phase.typed !== q.highlight.sound
   const convert = (raw: string) => (kana ? raw : asKana(raw))
+  // Once the keyboard has opened, scroll just enough that Check shows above it.
+  const scrollTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(scrollTimer.current), [])
+  const keepInView = () => {
+    clearTimeout(scrollTimer.current)
+    scrollTimer.current = setTimeout(() => {
+      const button = next.current
+      const view = typeof window === 'undefined' ? undefined : window.visualViewport
+      if (!button || !view) return
+      const hidden = button.getBoundingClientRect().bottom + 12 - (view.offsetTop + view.height)
+      if (hidden > 0) window.scrollBy({ top: hidden, behavior: 'smooth' })
+    }, 350)
+  }
 
   return (
     <form
@@ -66,7 +79,7 @@ export function ReadingQuestionView({
     >
       {/* The word's line is tall enough for furigana, so the card keeps one height with or without it. */}
       <Card className="items-center gap-0 rounded-3xl px-5 py-5 text-center">
-        <label htmlFor={id} className="text-xs text-muted-foreground">
+        <label htmlFor={id} className="text-xl font-bold text-foreground text-balance">
           {kana
             ? 'Type its sound in romaji'
             : q.type === 'verb-form'
@@ -95,7 +108,7 @@ export function ReadingQuestionView({
               ? `The verb is ${verb.word}, read ${verb.reading}, ${groupName(verb.group)}.`
               : `In ${word}, the highlighted part is ${part}.`}
         </span>
-        {meaning && <p className="text-xs text-muted-foreground">{meaning}</p>}
+        {meaning && <p className="text-base text-muted-foreground">{meaning}</p>}
       </Card>
       {/* A right answer is checked inside the field, the way a right choice is checked on the choice. */}
       <div className="relative">
@@ -111,6 +124,7 @@ export function ReadingQuestionView({
           enterKeyHint="done"
           readOnly={right}
           value={value}
+          onFocus={keepInView}
           onCompositionStart={() => (composing.current = true)}
           onCompositionEnd={(e) => {
             composing.current = false
@@ -140,7 +154,9 @@ export function ReadingQuestionView({
           </span>
         )}
       </p>
-      <div className="mt-auto pt-2">
+      {/* On a phone the keyboard covers the bottom of the screen, so Check sits right under the field, where it stays
+          in view above the keyboard. */}
+      <div className="mt-auto pt-2 pointer-coarse:mt-0">
         <Button ref={next} type="submit" className="h-13 w-full rounded-full text-base font-bold">
           {right ? 'Next' : 'Check'}
         </Button>
