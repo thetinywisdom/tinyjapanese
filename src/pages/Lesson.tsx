@@ -62,14 +62,14 @@ function LessonPage({ seed }: { seed?: number }) {
   const [paused, setPaused] = useState<{ questions: Question[]; sofar: PracticeState } | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
-  // The break between learning and practicing, and the lesson's end, each start with their heading.
+  // The break between learning and practicing, and the lesson’s end, each start with their heading.
   useEffect(() => {
     if (step.kind === 'done' || step.kind === 'ready') heading.current?.focus()
   }, [step.kind])
 
   if (!items.length) {
     return (
-      <EmptyState icon={Leaf} title="You've learned everything up to N3" note="N2 is coming." actions={[
+      <EmptyState icon={Leaf} title="You’ve learned everything up to N3" note="N2 is coming." actions={[
           { to: '/review', label: 'Review', primary: true },
           { to: '/', label: 'Back to Today' },
         ]} />
@@ -184,7 +184,7 @@ function LessonPage({ seed }: { seed?: number }) {
   const written = items.flatMap((i) => (i.kind === 'kanji' ? [i.kanji.char] : i.kind === 'kana' ? [i.kana.char] : []))
   return (
     <main className={`${wide} justify-center`}>
-      {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
+      {/* The lesson’s small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
       <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
         <Celebration kind={celebrationFor(base + round)} seed={base + round} />
         <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold text-balance outline-none">

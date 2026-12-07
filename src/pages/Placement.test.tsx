@@ -10,7 +10,7 @@ import Placement from './Placement'
 
 beforeEach(() => localStorage.clear())
 
-/** The test's header: the test's name, and which question of 8 in the level being asked. */
+/** The test’s header: the test’s name, and which question of 8 in the level being asked. */
 function expectAt(test: string, n: number) {
   expect(screen.getByText(test, { selector: 'span' })).toBeInTheDocument()
   expect(screen.getByText(`${n} of 8`)).toBeInTheDocument()

@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
 import { StackTile } from './progress/parts'
 
 /**
- * The first visit. The logo's stones grow into a stair and ask the learner to read, from the first kana up to N1.
+ * The first visit. The logo’s stones grow into a stair and ask the learner to read, from the first kana up to N1.
  * Each right answer fills a stone and the stair hops down a step; the first miss (or "Not yet") is taught on the spot,
  * and lessons start at its level. The stones are drawn from the logo: dashed = not started, light = learning,
  * theme colour = mastered.
@@ -67,7 +67,7 @@ function seeded(seed: number) {
 
 const CONFETTI = ['var(--mastered)', 'var(--learning-fill)', 'var(--learning)']
 
-/** One right answer's burst at the stone just read; win k (1–7) celebrates more than the one before. */
+/** One right answer’s burst at the stone just read; win k (1–7) celebrates more than the one before. */
 function Burst({ k }: { k: number }) {
   const parts = useMemo(() => {
     const rnd = seeded(7 * k)
@@ -212,7 +212,7 @@ function Stones({ state, burst }: { state: State; burst: { k: number; id: number
               style={{ transform: `translateY(${quiz ? DY * p : 0}px)`, transition: `transform 460ms cubic-bezier(.36,-1.15,.6,1) ${delay}ms` }}
             >
               {i < 3 ? (
-                // The logo's stones flip over to empty ones.
+                // The logo’s stones flip over to empty ones.
                 <div className="absolute inset-0 [perspective:700px]">
                   <div
                     className="absolute inset-0 [transform-style:preserve-3d]"
@@ -339,7 +339,7 @@ export default function Welcome() {
   const { progress, update } = useProgress()
   const navigate = useNavigate()
   const location = useLocation()
-  // Back from the verb forms test returns to the stair's result.
+  // Back from the verb forms test returns to the stair’s result.
   const [state, setState] = useState<State>(() => {
     const miss = (location.state as { miss?: number } | null)?.miss
     if (miss !== undefined) return miss >= N ? { k: 'done' } : { k: 'r', i: miss }
@@ -358,7 +358,7 @@ export default function Welcome() {
     return () => clearTimeout(t)
   }, [state.k])
 
-  // Each step's heading takes focus, as a new page's would, so keyboard and screen reader users follow along.
+  // Each step’s heading takes focus, as a new page’s would, so keyboard and screen reader users follow along.
   useEffect(() => {
     if (!moved.current) return
     heading.current?.focus({ preventScroll: true })
@@ -376,7 +376,7 @@ export default function Welcome() {
   }
   const answer = (i: number, option: string) => {
     setPicks((p) => ({ ...p, [i]: option }))
-    if (option !== STAIR[i].answer) return go({ k: 't', i }) // a wrong pick is a "Not yet": it's taught, the climb stops
+    if (option !== STAIR[i].answer) return go({ k: 't', i }) // a wrong pick is a "Not yet": it’s taught, the climb stops
     if (progress.settings.sound !== false) playWin(i)
     setBurst({ k: i + 1, id: Date.now() })
     go(i + 1 < N ? { k: 's', i: i + 1 } : { k: 'done' })
@@ -402,7 +402,7 @@ export default function Welcome() {
   return (
     <main className="tj-stair relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pb-[calc(max(16px,env(safe-area-inset-bottom))+136px)]">
       <div className="relative flex h-14 shrink-0 items-center">
-        {/* Once the welcome's own wordmark has turned into the stair, the logo sits on top. A step back is the round ‹ beside the main button. */}
+        {/* Once the welcome’s own wordmark has turned into the stair, the logo sits on top. A step back is the round ‹ beside the main button. */}
         {state.k !== 'w' && (
           <div className="tj-onb-in pointer-events-none absolute inset-x-0 top-0 flex h-14 items-center justify-center" style={{ ['--in' as string]: '640ms' }}>
             <Logo stone={18} />
@@ -428,6 +428,9 @@ export default function Welcome() {
         <div className="absolute inset-0 origin-top [@media(max-height:720px)]:scale-70">
           <Stones state={state} burst={burst} />
         </div>
+        {/* Stones beyond the column, and the level names under them, fade into the page instead of stopping at a hard edge. Tablet and desktop only: on a phone the screen edge is the edge, and a fade there would wash out the stone just answered. */}
+        <div aria-hidden="true" className="pointer-events-none absolute top-0 -bottom-6 -left-4 hidden w-12 sm:block [@media(max-height:720px)]:-bottom-4 bg-gradient-to-r from-background from-40% to-transparent" />
+        <div aria-hidden="true" className="pointer-events-none absolute top-0 -bottom-6 -right-4 hidden w-12 sm:block [@media(max-height:720px)]:-bottom-4 bg-gradient-to-l from-background from-40% to-transparent" />
         {burst && <Burst key={burst.id} k={burst.k} />}
       </div>
       {/* Room under the stair, so the level names under its lower stones never crowd what follows. */}
@@ -467,11 +470,12 @@ export default function Welcome() {
           <div key="result" className="tj-onb-in flex flex-col gap-4">
             <section className="flex flex-col items-center gap-3 rounded-[20px] bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]">
               <h2 className="text-center text-xl font-bold">Your lessons start with {result.start}</h2>
-              <div className="flex justify-center gap-2" role="img" aria-label={`${START_TOTALS[result.start].toLocaleString()} to learn`}>
+              {/* Six equal columns: on the narrowest phones the tiles shrink a little rather than spill out of the card. */}
+              <div className="grid w-full max-w-[304px] grid-cols-6 gap-2" role="img" aria-label={`${START_TOTALS[result.start].toLocaleString()} to learn`}>
                 {[...result.sample].map((c) => (
-                  <ItemTile key={c} text={c} level={0} className="size-11 text-xl" />
+                  <ItemTile key={c} text={c} level={0} className="aspect-square w-full text-xl" />
                 ))}
-                <div className="size-11 shrink-0">
+                <div className="aspect-square w-full">
                   <StackTile more={START_TOTALS[result.start] - result.sample.length} />
                 </div>
               </div>
@@ -489,7 +493,7 @@ export default function Welcome() {
       </div>
       </div>
       <div className="flex-1" />
-      {/* The buttons stay fixed at the bottom of the screen, so they're always in view however short the window is.
+      {/* The buttons stay fixed at the bottom of the screen, so they’re always in view however short the window is.
           Through a portal: <main> keeps its arrival transform, which would make fixed scroll with the page. */}
       {createPortal(
         <div className="fixed inset-x-0 bottom-0 z-20 bg-gradient-to-t from-background from-80% to-transparent pt-6">
@@ -551,7 +555,7 @@ export default function Welcome() {
   )
 }
 
-/** What a missed stone was: the reading over the word and its meaning, or a kana's sound; then its level. */
+/** What a missed stone was: the reading over the word and its meaning, or a kana’s sound; then its level. */
 function TeachCard({ i }: { i: number }) {
   const step = STAIR[i]
   return (

@@ -1,6 +1,6 @@
 import type { ColorTheme } from './theme'
 
-/** Each colour theme's own colours, light and dark, so the Theme choices on Settings can show all three at once (from the design system's tokens.json). */
+/** Each colour theme’s own colours, light and dark, so the Theme choices on Settings can show all three at once (from the design system’s tokens.json). */
 export interface Swatch {
   page: string
   mastered: string

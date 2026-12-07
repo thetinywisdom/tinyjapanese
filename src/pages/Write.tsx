@@ -108,7 +108,7 @@ function TracePad() {
 }
 
 /**
- * Writing practice for a few characters, given as ?c=: each one's strokes are drawn in order,
+ * Writing practice for a few characters, given as ?c=: each one’s strokes are drawn in order,
  * then stay as a faint guide to trace over.
  */
 export default function Write() {
@@ -183,7 +183,7 @@ export default function Write() {
           {strokes && <TracePad key={`trace-${char}-${clear}`} />}
           {strokes === null && (
             <p className="absolute inset-0 grid place-items-center px-6 text-center text-base text-muted-foreground">
-              The stroke order for this character isn't here yet.
+              The stroke order for this character isn’t here yet.
             </p>
           )}
         </div>

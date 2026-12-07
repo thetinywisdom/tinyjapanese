@@ -20,7 +20,7 @@ export type FormKey =
   | 'causative'
   | 'causative-passive'
 
-/** How a u-verb's last sound changes before the ending: to another row of the kana table, or the te/ta sound change. */
+/** How a u-verb’s last sound changes before the ending: to another row of the kana table, or the te/ta sound change. */
 type Change = 'i' | 'a' | 'e' | 'o' | 'te' | 'ta'
 
 interface Rule {
@@ -114,7 +114,7 @@ export function conjugate(v: Verb, form: FormKey): Conjugated {
   return spell(v, kana)
 }
 
-/** A form given as kana, written with the verb's kanji: the kanji keep their reading, only the ending changes. */
+/** A form given as kana, written with the verb’s kanji: the kanji keep their reading, only the ending changes. */
 function spell(v: Verb, kana: string): Conjugated {
   const [head, tail] = v.furigana
   if (!tail) return { kana, written: kana, furigana: [[kana]] }
@@ -160,11 +160,11 @@ export interface VerbFormQuestion {
   formName: string
   verb: Verb
   answer: Conjugated
-  /** As kana and as written; for a u-verb's causative-passive also the longer せられる form. */
+  /** As kana and as written; for a u-verb’s causative-passive also the longer せられる form. */
   accepted: string[]
 }
 
-/** How a learner sees a verb's kind: ru-verb, u-verb, irregular. */
+/** How a learner sees a verb’s kind: ru-verb, u-verb, irregular. */
 export const groupName = (g: VerbGroup) => (g === 'irregular' ? 'irregular' : `${g}-verb`)
 
 export const formId = (form: FormKey) => `form:${form}`
@@ -209,15 +209,15 @@ const form = (key: FormKey, name: string, ending: string, use: string): VerbForm
 /** In teaching order: polite forms first, then the plain ones, then the rest. */
 export const FORMS: VerbForm[] = [
   form('masu', 'polite form', 'ます', 'I eat, I will eat (polite)'),
-  form('masen', 'polite negative', 'ません', "I don't eat (polite)"),
+  form('masen', 'polite negative', 'ません', "I don’t eat (polite)"),
   form('mashita', 'polite past', 'ました', 'I ate (polite)'),
-  form('masendeshita', 'polite past negative', 'ませんでした', "I didn't eat (polite)"),
-  form('nai', 'plain negative', 'ない', "don't eat (casual)"),
+  form('masendeshita', 'polite past negative', 'ませんでした', "I didn’t eat (polite)"),
+  form('nai', 'plain negative', 'ない', "don’t eat (casual)"),
   form('te', 'te-form', 'て', 'eat and…; with ください, please eat'),
   form('ta', 'plain past', 'た', 'ate (casual)'),
-  form('nakatta', 'plain past negative', 'なかった', "didn't eat (casual)"),
+  form('nakatta', 'plain past negative', 'なかった', "didn’t eat (casual)"),
   form('potential', 'potential form', 'られる', 'can eat'),
-  form('volitional', 'volitional form', 'よう', "let's eat (casual)"),
+  form('volitional', 'volitional form', 'よう', "let’s eat (casual)"),
   form('tara', 'tara form', 'たら', 'if I eat, when I eat'),
   form('ba', 'ba form', 'ば', 'if I eat'),
   form('imperative', 'command form', 'ろ', 'eat! (blunt)'),
@@ -262,7 +262,7 @@ export function soundChanges(key: 'te' | 'ta' | 'tara'): { sounds: string; endin
 
 export type ExceptionKey = 'suru' | 'kuru' | 'iku' | 'aru' | 'kureru'
 
-/** A verb that doesn't follow its kind's rule, learned and reviewed as an item of its own. */
+/** A verb that doesn’t follow its kind’s rule, learned and reviewed as an item of its own. */
 export interface VerbException {
   key: ExceptionKey
   verb: Verb
@@ -295,21 +295,21 @@ export const EXCEPTIONS: VerbException[] = [
 export const exceptionId = (key: ExceptionKey) => `exception:${key}`
 export const exceptionByKey = (key: ExceptionKey) => EXCEPTIONS.find((e) => e.key === key)!
 
-/** The exceptions a form's lesson teaches. */
+/** The exceptions a form’s lesson teaches. */
 export const exceptionsOf = (form: FormKey) => EXCEPTIONS.filter((e) => e.lesson === form)
 
-/** Ask an exception's form; the answer counts toward the exception, not the form. */
+/** Ask an exception’s form; the answer counts toward the exception, not the form. */
 export function exceptionQuestion(e: VerbException, form: FormKey): VerbFormQuestion {
   return { ...formQuestion(form, e.verb), itemId: exceptionId(e.key) }
 }
 
-/** The forms of an exception a learner has met: those whose lesson is learned, or its own lesson's form. */
+/** The forms of an exception a learner has met: those whose lesson is learned, or its own lesson’s form. */
 export function metForms(e: VerbException, learned: (id: string) => boolean): FormKey[] {
   const met = e.forms.filter((f) => learned(formId(f)))
   return met.length ? met : [e.lesson]
 }
 
-/** A lesson's practice with its exceptions in it: each once, unless the practice already asks that verb. */
+/** A lesson’s practice with its exceptions in it: each once, unless the practice already asks that verb. */
 export function lessonPractice(form: VerbForm, rng: Rng): VerbFormQuestion[] {
   const qs = form.practice(rng)
   const extra = exceptionsOf(form.key).map((e) => {

@@ -123,7 +123,7 @@ export default function Celebrations() {
       <StreakStyles />
       <h2 className="mt-6 text-xl font-bold">End of a lesson</h2>
       <p className="-mt-2 text-base text-muted-foreground">
-        Lessons take turns between the default and what falls this season. It's {SEASON_NAMES[now].toLowerCase()} now, so that's{' '}
+        Lessons take turns between the default and what falls this season. It’s {SEASON_NAMES[now].toLowerCase()} now, so that’s{' '}
         {SEASONAL[now].map((k) => NAMES[k].toLowerCase()).join(' and ')}.
       </p>
       <div className="flex flex-col gap-2">
@@ -166,7 +166,7 @@ export default function Celebrations() {
             </li>
           ))}
         </ul>
-        <p className="text-xs text-muted-foreground">They'll come back for review when they're due.</p>
+        <p className="text-xs text-muted-foreground">They’ll come back for review when they’re due.</p>
       </Card>
       <div className="flex gap-2">
         <Button variant="secondary" className="h-11 flex-1 rounded-full font-bold" onClick={() => show(kind)}>

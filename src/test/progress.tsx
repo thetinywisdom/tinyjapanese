@@ -16,7 +16,7 @@ export function storedItems(): Record<string, ItemProgress> {
   return (JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{"items":{}}') as Progress).items
 }
 
-/** Renders a page with the app's progress provider over localStorage. */
+/** Renders a page with the app’s progress provider over localStorage. */
 export function renderWithProgress(ui: ReactNode, path = '/') {
   return render(
     <ProgressProvider storage={localStorage}>

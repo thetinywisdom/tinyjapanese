@@ -28,7 +28,7 @@ export function joinRuns(text: Furigana): Furigana {
 /**
  * Groups a run of kanji so every reading sits over its own kanji wherever it fits (鼻[び] 科[か]). Only where a reading
  * is wider than its kanji does it share the room of its neighbours, as one centered reading, so no kanji is pushed
- * apart. `base` is the kanji's size and `rt` the reading's, in px.
+ * apart. `base` is the kanji’s size and `rt` the reading’s, in px.
  */
 export function groupRun(run: Piece[], base: number, rt: number): Piece[] {
   const fits = (g: Piece[]) =>

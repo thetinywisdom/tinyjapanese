@@ -55,7 +55,7 @@ export function blankQuestion(p: GrammarPattern, rng: Rng): GrammarBlankQuestion
   }
 }
 
-/** A pattern's meaning among others of its level. */
+/** A pattern’s meaning among others of its level. */
 export function grammarMeaning(p: GrammarPattern, all: GrammarPattern[], rng: Rng): Question {
   const pool = all.filter((x) => x.level === p.level && x.id !== p.id).map((x) => x.meaning)
   return meaningQuestion(grammarId(p.id), p.pattern, p.meaning, pool, rng)
@@ -66,7 +66,7 @@ export function grammarQuestions(p: GrammarPattern, all: GrammarPattern[], rng: 
   return [blankQuestion(p, rng), grammarMeaning(p, all, rng)]
 }
 
-/** Patterns learned out of a level's total. */
+/** Patterns learned out of a level’s total. */
 export function grammarCounts(progress: { items: Record<string, unknown> }, level: string) {
   const ofLevel = GRAMMAR_INDEX.filter((p) => p.level === level)
   return { learned: ofLevel.filter((p) => grammarId(p.id) in progress.items).length, total: ofLevel.length }

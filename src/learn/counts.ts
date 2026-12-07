@@ -4,7 +4,7 @@ import { JLPT_LEVELS, type Course, type JlptLevel } from '@/content/types'
 import type { Progress } from '@/lib/progress/types'
 import { kanaId, kanjiId, wordId } from './questions'
 
-/** How far the learner is through one level of the course (N5 unless said). Ids the course doesn't know are ignored. */
+/** How far the learner is through one level of the course (N5 unless said). Ids the course doesn’t know are ignored. */
 export function counts(course: Course, progress: Progress, level: JlptLevel = 'N5') {
   const has = (id: string) => id in progress.items
   const levelKanji = course.kanji.filter((k) => k.level === level)

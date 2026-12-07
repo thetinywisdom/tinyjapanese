@@ -49,7 +49,7 @@ export default function Verbs({ seed }: { seed?: number }) {
 
   if (!form)
     return (
-      <EmptyState icon={Leaf} title="You've learned every verb form" actions={[
+      <EmptyState icon={Leaf} title="You’ve learned every verb form" actions={[
           { to: '/review', label: 'Review', primary: true },
           { to: '/', label: 'Back to Today' },
         ]} />
@@ -128,7 +128,7 @@ export default function Verbs({ seed }: { seed?: number }) {
   const upcoming = nextForm(progress)
   return (
     <main className={`${wide} justify-center`}>
-      {/* The lesson's small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
+      {/* The lesson’s small win: a cheer and one of ten celebrations, taking turns lesson by lesson. */}
       <Card className="relative items-center gap-2 overflow-visible rounded-3xl px-5 py-5 text-center">
         <Celebration kind={celebrationFor(base + round)} seed={base + round} />
         <h1 ref={heading} tabIndex={-1} className="text-2xl font-bold text-balance outline-none">

@@ -106,7 +106,7 @@ export default function DesignPreview() {
             </CardHeader>
             <CardContent className="flex flex-col gap-2 text-base font-semibold">
               <p className="text-foreground">✓ Correct: かう</p>
-              <p className="text-incorrect">✗ Not quite: it's かう</p>
+              <p className="text-incorrect">✗ Not quite: it’s かう</p>
             </CardContent>
           </Card>
         </div>
@@ -125,8 +125,8 @@ export default function DesignPreview() {
 
       <Section title="Messages">
         <Alert role="status">
-          <AlertTitle>Progress can't be saved in this browser</AlertTitle>
-          <AlertDescription>You can keep learning, but it won't be remembered after you close the tab.</AlertDescription>
+          <AlertTitle>Progress can’t be saved in this browser</AlertTitle>
+          <AlertDescription>You can keep learning, but it won’t be remembered after you close the tab.</AlertDescription>
         </Alert>
         <Separator />
         <div className="flex flex-wrap gap-3">

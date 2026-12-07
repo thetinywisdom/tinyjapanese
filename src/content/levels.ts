@@ -14,7 +14,7 @@ let loaded = false
 let pending: Promise<void> | null = null
 const listeners = new Set<() => void>()
 
-/** Adds a level's course to the one course everything reads, keeping the levels in order. */
+/** Adds a level’s course to the one course everything reads, keeping the levels in order. */
 function add(c: Course) {
   course.kanji.push(...c.kanji)
   course.words.push(...c.words)
@@ -59,7 +59,7 @@ export function useAllLevels(needed = true): boolean {
 const levelIndex = (l: JlptLevel) => JLPT_LEVELS.indexOf(l)
 const kanjiLevel = new Map<string, JlptLevel>()
 
-/** The course a word is taught in: the later of its own level and its hardest kanji's. */
+/** The course a word is taught in: the later of its own level and its hardest kanji’s. */
 export function courseLevelOfWord(w: Word): JlptLevel {
   if (kanjiLevel.size !== course.kanji.length) {
     kanjiLevel.clear()
@@ -68,7 +68,7 @@ export function courseLevelOfWord(w: Word): JlptLevel {
   return JLPT_LEVELS[Math.max(levelIndex(w.level), ...w.kanji.map((c) => levelIndex(kanjiLevel.get(c) ?? 'N5')))]
 }
 
-/** True when a learner's progress reaches past N5, so the later levels must load before lessons can be picked. */
+/** True when a learner’s progress reaches past N5, so the later levels must load before lessons can be picked. */
 export function needsAllLevels(progress: { settings: { startLevel: string | null }; items: Record<string, unknown> }): boolean {
   const start = progress.settings.startLevel
   if (start && start !== 'kana' && start !== 'N5') return true

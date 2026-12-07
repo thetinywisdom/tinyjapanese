@@ -26,7 +26,7 @@ export type About =
 export interface Tile {
   key: string
   text: string
-  /** Read out with the text and its state: a word's reading and meaning, a form's name. */
+  /** Read out with the text and its state: a word’s reading and meaning, a form’s name. */
   label?: string
   item: ItemProgress | undefined
   state: State
@@ -71,7 +71,7 @@ const tile = (key: string, text: string, item: ItemProgress | undefined, about: 
 })
 
 const readings = new Map<string, string[]>()
-/** The readings a course kanji can take in a word, for splitting a word's reading over its kanji. */
+/** The readings a course kanji can take in a word, for splitting a word’s reading over its kanji. */
 function readingsOf(char: string): string[] {
   let r = readings.get(char)
   if (!r) {
@@ -101,7 +101,7 @@ function kanaSection(script: 'hiragana' | 'katakana', p: Progress): Section {
   }
 }
 
-/** Every word a level teaches: its own word lessons, then the words learned on its kanji's cards. */
+/** Every word a level teaches: its own word lessons, then the words learned on its kanji’s cards. */
 function wordTiles(level: JlptLevel, p: Progress): Tile[] {
   const isKanji = (c: string) => course.kanji.some((k) => k.char === c)
   const own = course.words
@@ -134,7 +134,7 @@ function wordTiles(level: JlptLevel, p: Progress): Tile[] {
   return [...own, ...onCards]
 }
 
-/** Every section of the course in teaching order: kana, each level's kanji and words, verb forms and their exceptions, grammar. */
+/** Every section of the course in teaching order: kana, each level’s kanji and words, verb forms and their exceptions, grammar. */
 export function sections(p: Progress): Section[] {
   const levels = COURSE_LEVELS.filter((l) => course.kanji.some((k) => k.level === l))
   return [
@@ -310,6 +310,6 @@ export function kanaGroups(tiles: Tile[]): KanaGroup[] {
   return [basic, voiced, combined].filter((g) => g.rows.length)
 }
 
-/** Tiles in the order a section's page shows them, for stepping through them in the tile sheet. */
+/** Tiles in the order a section’s page shows them, for stepping through them in the tile sheet. */
 export const pageOrder = (s: Section, tiles: Tile[] = s.tiles): Tile[] =>
   s.area === 'kana' ? kanaGroups(tiles).flatMap((g) => g.rows.flatMap((r) => r.cells.filter((c): c is Tile => c !== null))) : tiles

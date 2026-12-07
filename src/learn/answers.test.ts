@@ -42,7 +42,7 @@ test('a kanji on its own accepts any of its readings that stand on their own', (
 })
 
 test('a kanji on its own does not accept a reading that needs kana after it, nor a voiced form', () => {
-  // 上 alone is うえ or じょう, never あがる (that's 上がる).
+  // 上 alone is うえ or じょう, never あがる (that’s 上がる).
   expect(judgeReading('agaru', q('上', 'うえ')).kind).toBe('other-reading')
   expect(judgeReading('jou', q('上', 'うえ')).kind).toBe('right')
   // 日 alone is ひ or にち; び is only how ひ is said inside a word.

@@ -1,7 +1,7 @@
 /**
- * The onboarding stair's notes: a soft pluck per right answer, climbing the C major pentatonic
+ * The onboarding stair’s notes: a soft pluck per right answer, climbing the C major pentatonic
  * (C5 D5 E5 G5 A5 C6 E6). Later wins add an octave shimmer, then a fifth; the last one rolls a little run upward.
- * Komichi's first sound. Anything that goes wrong (no Web Audio, autoplay rules) stays silent.
+ * Komichi’s first sound. Anything that goes wrong (no Web Audio, autoplay rules) stays silent.
  */
 const NOTES = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1318.51]
 

@@ -272,6 +272,13 @@
     body {
         @apply bg-background text-foreground;
     }
+    /* Titles break into even lines and sentences never end on one lonely word, at every width. */
+    h1, h2, h3 {
+        text-wrap: balance;
+    }
+    p, li, dd {
+        text-wrap: pretty;
+    }
     :lang(ja) {
         font-family: var(--font-jp);
     }

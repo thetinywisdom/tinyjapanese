@@ -22,7 +22,7 @@ export function EmptyState({
 }: {
   icon: LucideIcon
   title: string
-  /** The page's own heading by default; a page whose h1 is elsewhere passes 'p'. */
+  /** The page’s own heading by default; a page whose h1 is elsewhere passes 'p'. */
   titleAs?: 'h1' | 'p'
   note?: ReactNode
   actions: EmptyAction[]

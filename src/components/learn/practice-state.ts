@@ -63,15 +63,15 @@ export function practiceReducer(s: PracticeState, a: PracticeAction): PracticeSt
   const v = judgeReading(a.text, q)
   if (v.kind === 'right') return right(s, { typed })
   if (v.kind === 'other-reading' && q.type === 'reading')
-    return { ...s, phase: { kind: 'ask', note: `That's a reading of ${q.kanji} too. In this word it's ${v.expected}.` } }
+    return { ...s, phase: { kind: 'ask', note: `That’s a reading of ${q.kanji} too. In this word it’s ${v.expected}.` } }
   return miss(s, { kind: 'how', close: v.kind === 'close', typed })
 }
 
-/** Right first time per item: false once any of the item's questions was missed. */
+/** Right first time per item: false once any of the item’s questions was missed. */
 export function firstTry(s: PracticeState): Record<string, boolean> {
   return Object.fromEntries(s.queue.map((q) => [q.itemId, !s.missed.includes(q.itemId)]))
 }
 
 /** Review and practice rounds save as they go: leaving loses nothing. */
-export const ROUND_LEAVE = "Everything you've answered so far is saved."
+export const ROUND_LEAVE = "Everything you’ve answered so far is saved."
 export const ROUND_WHAT = { title: 'Leave this round?', stay: 'Keep going', leave: 'Leave round' }

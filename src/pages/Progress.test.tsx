@@ -144,7 +144,7 @@ test('the sheet steps through the section: ‹ and ›, the arrow keys and a swi
   expect(within(sheet).getByText('1 / 79')).toBeInTheDocument()
   await user.keyboard('{ArrowRight}{ArrowRight}')
   expect(within(sheet).getByText('3 / 79')).toBeInTheDocument()
-  // A swipe to the left steps on; a short one doesn't.
+  // A swipe to the left steps on; a short one doesn’t.
   const body = within(sheet).getByText('3 / 79').closest('.touch-pan-y')!
   fireEvent.pointerDown(body, { clientX: 300, clientY: 100, pointerType: 'touch' })
   fireEvent.pointerMove(body, { clientX: 200, clientY: 104, pointerType: 'touch' })

@@ -49,7 +49,7 @@ function AlertDialogContent({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
   size?: "default" | "sm"
-  /** "bottom": a bottom sheet, like every other surface that isn't a page (design system, Sheets). */
+  /** "bottom": a bottom sheet, like every other surface that isn’t a page (design system, Sheets). */
   side?: "center" | "bottom"
 }) {
   return (
@@ -62,7 +62,7 @@ function AlertDialogContent({
         className={cn(
           "group/alert-dialog-content fixed z-50 grid w-full gap-6 bg-popover p-6 text-popover-foreground ring-1 ring-foreground/5 duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] outline-none data-closed:duration-150 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
           side === "center" &&
-            "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-4xl data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-md data-open:zoom-in-95 data-closed:zoom-out-95",
+            "top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-4xl data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:zoom-in-95 data-closed:zoom-out-95",
           side === "bottom" &&
             "inset-x-0 bottom-0 mx-auto max-w-lg rounded-t-3xl px-6 pt-6 pb-8 data-open:duration-300 data-open:slide-in-from-bottom data-closed:slide-out-to-bottom",
           className
@@ -81,7 +81,8 @@ function AlertDialogHeader({
     <div
       data-slot="alert-dialog-header"
       className={cn(
-        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+        // One look at every size (design principle 6): centred, like the rest of the app’s confirmations.
+        "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6",
         className
       )}
       {...props}
@@ -97,7 +98,8 @@ function AlertDialogFooter({
     <div
       data-slot="alert-dialog-footer"
       className={cn(
-        "flex flex-col-reverse gap-2 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
+        // Stacked full-width buttons at every size, the one to stay at the bottom where the thumb is.
+        "flex flex-col-reverse gap-2",
         className
       )}
       {...props}
@@ -129,7 +131,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "font-heading text-xl font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+        "font-heading text-xl font-bold sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
         className
       )}
       {...props}
@@ -164,7 +166,7 @@ function AlertDialogAction({
     <Button variant={variant} size={size} asChild>
       <AlertDialogPrimitive.Action
         data-slot="alert-dialog-action"
-        className={cn(className)}
+        className={cn("h-13 w-full rounded-full px-5 text-base font-bold", className)}
         {...props}
       />
     </Button>
@@ -182,7 +184,7 @@ function AlertDialogCancel({
     <Button variant={variant} size={size} asChild>
       <AlertDialogPrimitive.Cancel
         data-slot="alert-dialog-cancel"
-        className={cn(className)}
+        className={cn("h-13 w-full rounded-full px-5 text-base font-bold", className)}
         {...props}
       />
     </Button>

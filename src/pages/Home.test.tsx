@@ -30,7 +30,7 @@ test('once every kana is learned, lessons move on to kanji', () => {
   )
   renderWithProgress(<Home />)
   expect(screen.getByRole('list', { name: 'Your next 5 kanji' })).toBeInTheDocument()
-  // Each path's card holds its own progress, as the verb and grammar cards do.
+  // Each path’s card holds its own progress, as the verb and grammar cards do.
   expect(within(screen.getByRole('region', { name: 'Learn new' })).getByRole('progressbar', { name: 'N5 kanji: 0 of 79' })).toBeInTheDocument()
 })
 
@@ -47,7 +47,7 @@ test('a new learner sees the next 5 kanji and nothing to review', () => {
   const next = screen.getByRole('list', { name: 'Your next 5 kanji' })
   for (const c of '一二三四五') expect(within(next).getByText(c)).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('href', '/learn')
-  expect(within(screen.getByRole('region', { name: 'Review' })).getByText("You're all caught up")).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByText("You’re all caught up")).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Start review' })).not.toBeInTheDocument()
   expect(screen.getByRole('progressbar', { name: 'N5 kanji: 0 of 79' })).toBeInTheDocument()
 })

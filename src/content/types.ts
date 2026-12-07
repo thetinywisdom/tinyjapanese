@@ -61,7 +61,7 @@ export interface CourseKanji extends Kanji {
   highlights: (Highlight | null)[]
 }
 
-/** Everything one level's course shows. */
+/** Everything one level’s course shows. */
 export interface Course {
   level: JlptLevel
   /** In teaching order. */
@@ -81,7 +81,7 @@ export interface Kana {
   char: string
   romaji: string
   script: 'hiragana' | 'katakana'
-  /** The first kana of its lesson's row: か for かきくけこ. */
+  /** The first kana of its lesson’s row: か for かきくけこ. */
   row: string
   /** For katakana, the hiragana with the same sound. */
   twin?: string

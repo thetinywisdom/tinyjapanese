@@ -45,13 +45,13 @@ const pillWidth = (t: Tile, tall: boolean) =>
     (t.furigana ?? [[t.text]]).reduce((n, [text, reading]) => n + Math.max([...text].length * (tall ? 20 : 16), reading ? [...reading].length * 10 : 0), 0) + 26,
   ) + PILL_GAP
 
-/** The +N stack at the end of a row: it opens the section, like the row's title. */
+/** The +N stack at the end of a row: it opens the section, like the row’s title. */
 function StackLink({ section, more, className }: { section: Section; more: number; className?: string }) {
   return (
     <Link
       to={`/progress/${section.id}`}
       aria-label={`${more} more in ${section.title}`}
-      className={cn('block rounded-xl outline-none focus-visible:ring-[3px] focus-visible:ring-ring', className)}
+      className={cn('relative block rounded-xl outline-none after:absolute after:-inset-y-1 focus-visible:ring-[3px] focus-visible:ring-ring', className)}
     >
       <StackTile more={more} />
     </Link>
@@ -109,7 +109,7 @@ function RowTiles({ section, tiles, onOpen }: { section: Section; tiles: Tile[];
   )
 }
 
-/** A section's row: its title and › open its page, each tile opens the tile's sheet. */
+/** A section’s row: its title and › open its page, each tile opens the tile’s sheet. */
 function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOpen: (t: Tile) => void }) {
   const c = tally(section.tiles)
   return (
@@ -117,7 +117,7 @@ function Row({ section, tiles, onOpen }: { section: Section; tiles: Tile[]; onOp
       <Link
         to={`/progress/${section.id}`}
         aria-label={`${section.title}, ${c.learned} of ${c.total} learned`}
-        className="flex items-center justify-between py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+        className="flex items-center justify-between py-3 outline-none transition-opacity duration-150 ease-out focus-visible:ring-[3px] focus-visible:ring-ring active:opacity-60 active:duration-0"
       >
         <span className="text-base font-bold">{section.title}</span>
         <span className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
@@ -158,7 +158,7 @@ function FilterSheet({
         <div className="flex min-h-0 flex-col overflow-y-auto">
           <div className="flex items-center justify-between">
             <SheetTitle className="text-2xl">What to show</SheetTitle>
-            <Button variant="ghost" size="sm" disabled={!isFiltered(draft)} onClick={() => setDraft(NO_FILTER)} className="text-muted-foreground">
+            <Button variant="ghost" size="sm" disabled={!isFiltered(draft)} onClick={() => setDraft(NO_FILTER)} className="relative text-muted-foreground after:absolute after:-inset-y-1.5">
               Reset
             </Button>
           </div>
@@ -193,7 +193,7 @@ function FilterSheet({
 }
 
 /**
- * How far through kana, each level's kanji and words, verb forms and grammar the learner is.
+ * How far through kana, each level’s kanji and words, verb forms and grammar the learner is.
  * One row per section, the same in every view: a filter only changes which rows and tiles are in it.
  * Shows what is learned, never what is owed.
  */
@@ -208,7 +208,7 @@ export default function Progress() {
   const rows = shown(all, filter)
   const tiles = rows.flatMap((r) => r.tiles)
   const [sheet, setSheet] = useState(false)
-  // The open tile and the row it was opened from: the sheet steps through that row's tiles.
+  // The open tile and the row it was opened from: the sheet steps through that row’s tiles.
   const [open, setOpen] = useState<{ tile: Tile; from: string } | null>(null)
   const from = rows.find((r) => r.section.id === open?.from)
   const hero = useRef<HTMLDivElement>(null)

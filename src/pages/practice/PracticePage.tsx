@@ -62,7 +62,7 @@ export function makePracticeRound(progress: Progress, choice: PracticeChoice, se
   while (picked.length < PRACTICE_ROUND && lines.some((q) => q.length)) {
     for (const q of lines) {
       if (picked.length === PRACTICE_ROUND) break
-      // Skip what this choice can't ask (e.g. a verb form when only Reading is picked).
+      // Skip what this choice can’t ask (e.g. a verb form when only Reading is picked).
       while (q.length) {
         const before = q.shift()!
         const item = courseItem(course, before.id)!

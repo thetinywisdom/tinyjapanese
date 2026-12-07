@@ -35,7 +35,7 @@ type Effect =
 /**
  * One item as a tile, drawn the same everywhere: the Progress grid, the teach card, the end of a review.
  * `label` makes it an image with that name; without one the text inside is read as it is.
- * `furigana` puts a reading over each kanji of a word; a single kanji's tile has none.
+ * `furigana` puts a reading over each kanji of a word; a single kanji’s tile has none.
  */
 export function ItemTile({
   text,

@@ -20,14 +20,14 @@ function tidy(f: Furigana): Furigana {
 
 /**
  * Furigana for one word whose reading is known. Each kanji gets its own part
- * of the reading when the reading splits by the kanji's readings; otherwise
+ * of the reading when the reading splits by the kanji’s readings; otherwise
  * (今日 きょう) the whole run of kanji shares it.
  */
 export function wordFurigana(word: string, reading: string, readingsOf: (kanji: string) => string[]): Furigana {
   const r = toHiragana(reading)
   if (!r || !hasKanji(word)) return [[word]]
   const chars = [...word]
-  // A kanji whose readings we don't know could take any split, so only words of known kanji are split.
+  // A kanji whose readings we don’t know could take any split, so only words of known kanji are split.
   const known = chars.every((c) => !KANJI_RE.test(c) || c === '々' || readingsOf(c).length > 0)
   const segs = known ? alignReading(word, r, readingsOf) : null
   if (segs) return tidy(chars.map((c, i) => (KANJI_RE.test(c) ? [c, segs[i]] : [c])))
@@ -44,15 +44,15 @@ export function wordFurigana(word: string, reading: string, readingsOf: (kanji: 
 
 export interface Token {
   surface: string
-  /** In katakana or hiragana; empty when the analyser doesn't know the word. */
+  /** In katakana or hiragana; empty when the analyser doesn’t know the word. */
   reading: string
 }
 
 /**
- * The analyser sometimes splits or reads a word the way a learner wouldn't
+ * The analyser sometimes splits or reads a word the way a learner wouldn’t
  * meet it (一人 as いち・にん). Runs of up to three tokens that spell a learner
- * word take that word's reading; a single token only when the word is two or
- * more characters, so a lone 何 keeps the analyser's reading.
+ * word take that word’s reading; a single token only when the word is two or
+ * more characters, so a lone 何 keeps the analyser’s reading.
  */
 export function mergeTokens(tokens: Token[], lexicon: Map<string, string>): Token[] {
   const out: Token[] = []
@@ -75,7 +75,7 @@ export function mergeTokens(tokens: Token[], lexicon: Map<string, string>): Toke
   return out
 }
 
-/** Furigana for a sentence from its tokens. A token the analyser couldn't read is left without. */
+/** Furigana for a sentence from its tokens. A token the analyser couldn’t read is left without. */
 export function sentenceFurigana(tokens: Token[], lexicon: Map<string, string>, readingsOf: (kanji: string) => string[]): Furigana {
   return tidy(mergeTokens(tokens, lexicon).flatMap((t) => wordFurigana(t.surface, t.reading, readingsOf)))
 }

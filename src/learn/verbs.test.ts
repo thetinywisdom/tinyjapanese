@@ -70,12 +70,12 @@ test('a form question asks for one form of one verb, and takes kana or kanji', (
   const q = formQuestion('te', verbByWord('書く')!)
   expect(q).toMatchObject({ type: 'verb-form', itemId: 'form:te', form: 'te' })
   expect(q.accepted).toEqual(expect.arrayContaining(['かいて', '書いて']))
-  // A lesson's questions cover each kind of verb.
+  // A lesson’s questions cover each kind of verb.
   const qs = FORMS[0].practice(seeded(1))
   expect(new Set(qs.map((x) => x.verb.group))).toEqual(new Set(['ru', 'u', 'irregular']))
 })
 
-test("a u-verb's causative-passive also takes the longer form", () => {
+test("a u-verb’s causative-passive also takes the longer form", () => {
   expect(formQuestion('causative-passive', verbByWord('書く')!).accepted).toEqual(['かかされる', '書かされる', 'かかせられる', '書かせられる'])
 })
 
@@ -112,7 +112,7 @@ describe('exceptions', () => {
     expect(exceptionsOf('masu').map((e) => e.key)).toEqual(['suru', 'kuru'])
   })
 
-  test("a lesson's practice asks each of its exceptions once, counted toward the exception", () => {
+  test("a lesson’s practice asks each of its exceptions once, counted toward the exception", () => {
     for (let s = 0; s < 20; s++) {
       const qs = lessonPractice(formByKey('nai'), seeded(s))
       const aru = qs.filter((q) => q.verb.word === 'ある')
