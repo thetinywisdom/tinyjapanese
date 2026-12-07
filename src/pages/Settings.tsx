@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { useLocation } from 'react-router'
-import { Check, Download, Info, Monitor, Moon, Sun, Upload, Volume2, VolumeX, type LucideIcon } from 'lucide-react'
+import { Check, Download, Info, Monitor, Moon, Sun, Upload, type LucideIcon } from 'lucide-react'
 import { ProgressNotice } from '@/components/ProgressNotice'
 import { ActionRow, Group, LabelRow, LinkRow, RowCard } from '@/components/GroupedList'
 import { ItemTile } from '@/components/learn/ItemTile'
@@ -162,8 +162,6 @@ function placementValue(settings: SettingsData, area: keyof SettingsData['placem
 export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1' }: { preview?: boolean }) {
   const { progress, update } = useProgress()
   const { hash } = useLocation()
-  const sound = progress.settings.sound !== false
-  const setSound = (on: boolean) => update((p) => ({ ...p, settings: { ...p.settings, sound: on } }))
   // Arriving from the welcome's "Choose where to start": straight to that group, its picked level focused.
   useEffect(() => {
     if (hash !== '#start') return
@@ -265,17 +263,6 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
               <a.icon className="size-6 text-muted-foreground" strokeWidth={2} aria-hidden="true" />
             </ChoiceCard>
           ))}
-        </RadioGroup>
-      </Group>
-
-      <Group label="Sound" labelId={`${ids}-sound`}>
-        <RadioGroup aria-labelledby={`${ids}-sound`} value={sound ? 'on' : 'off'} onValueChange={(v) => setSound(v === 'on')} className="grid grid-cols-2 gap-2">
-          <ChoiceCard id={`${ids}-sound-on`} value="on" label="On">
-            <Volume2 className="size-6 text-muted-foreground" strokeWidth={2} aria-hidden="true" />
-          </ChoiceCard>
-          <ChoiceCard id={`${ids}-sound-off`} value="off" label="Off">
-            <VolumeX className="size-6 text-muted-foreground" strokeWidth={2} aria-hidden="true" />
-          </ChoiceCard>
         </RadioGroup>
       </Group>
 

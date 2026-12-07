@@ -63,6 +63,16 @@ const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) 
 
 type Built = { stage: Stage; questions: PlacementQuestion[] }[]
 
+/** A test run as part of the first visit: the three tests one after another, saved together at the end. */
+export type Flow = {
+  /** Before the test: its intro's Back, or the first question's back when there is no intro. */
+  back: () => void
+  /** On to the next test, with this one's results (null when skipped). */
+  next: (results: StageResult[] | null) => void
+  /** Straight to the first lesson, with this test's results (null when skipped). */
+  finish: (results: StageResult[] | null) => void
+}
+
 function build(area: Area, seed: number, grammar: GrammarPattern[] | null): Built {
   const rng = seeded(seed)
   if (area === 'verbs') return VERB_STAGES.map((stage) => ({ stage, questions: verbStage(stage, rng) }))
@@ -139,18 +149,19 @@ function Question({ q, stage }: { q: PlacementQuestion; stage: Stage }) {
  * doesn't pass. No marks, no right or wrong shown, and Back always goes to the last question,
  * with the answer given still picked, so any answer can be changed.
  */
-function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; grammar: GrammarPattern[] | null }) {
+function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: number; grammar: GrammarPattern[] | null; flow?: Flow }) {
   const { progress } = useProgress()
   const info = AREAS[area]
   const [stages] = useState(() => build(area, seed ?? Date.now(), grammar))
-  const [started, setStarted] = useState(false)
+  // On the first visit the welcome has already said what's coming, so the first test opens on its first question.
+  const [started, setStarted] = useState(!!flow && area === 'kanji')
   const [at, setAt] = useState({ stage: 0, question: 0 })
   /** The answer given to each question; null for Not sure, undefined for not reached yet. */
   const [answers, setAnswers] = useState<(string | null | undefined)[][]>(() => stages.map(() => []))
   const [done, setDone] = useState(false)
   const heading = useRef<HTMLHeadingElement>(null)
   // Where Not now and leaving go: home on a first visit, else Settings, where the tests live.
-  const exitTo = area === 'kanji' && !progress.settings.startLevel ? '/' : '/settings'
+  const exitTo = flow || (area === 'kanji' && !progress.settings.startLevel) ? '/' : '/settings'
 
   useEffect(() => {
     if (done) heading.current?.focus()
@@ -167,7 +178,7 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
       <main className={column}>
         {/* A page, not a card: the title says where you are, one line says what it is (design system, Hierarchy). */}
         <div className="grid animate-rise gap-2 pt-1">
-          <BackLink to={exitTo} label="Back" />
+          <BackLink to={exitTo} label="Back" onBack={flow?.back} />
           <h1 className="text-3xl font-bold tracking-[-0.01em]">{info.title}</h1>
           <p className="text-base text-muted-foreground">{info.intro}</p>
         </div>
@@ -175,9 +186,19 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
           <Button className={bigButton} onClick={() => setStarted(true)}>
             Start the test
           </Button>
-          <Button asChild variant="ghost" className={cn(bigButton, 'text-muted-foreground')}>
-            <Link to={exitTo}>Not now</Link>
-          </Button>
+          {flow ? (
+            <Button
+              variant="ghost"
+              className={cn(bigButton, 'text-muted-foreground')}
+              onClick={() => (area === 'grammar' ? flow.finish(null) : flow.next(null))}
+            >
+              Skip this test
+            </Button>
+          ) : (
+            <Button asChild variant="ghost" className={cn(bigButton, 'text-muted-foreground')}>
+              <Link to={exitTo}>Not now</Link>
+            </Button>
+          )}
         </div>
       </main>
     )
@@ -186,10 +207,11 @@ function PlacementPage({ area, seed, grammar }: { area: Area; seed?: number; gra
     if (done) return setDone(false)
     if (at.question > 0) return setAt({ ...at, question: at.question - 1 })
     if (at.stage > 0) return setAt({ stage: at.stage - 1, question: stages[at.stage - 1].questions.length - 1 })
+    if (flow && area === 'kanji') return flow.back()
     setStarted(false)
   }
 
-  if (done) return <Result area={area} results={results} heading={heading} onBack={back} />
+  if (done) return <Result area={area} results={results} heading={heading} onBack={back} flow={flow} />
 
   const { stage, questions } = stages[at.stage]
   const q = questions[at.question]
@@ -271,11 +293,13 @@ function Result({
   results,
   heading,
   onBack,
+  flow,
 }: {
   area: Area
   results: StageResult[]
   heading: RefObject<HTMLHeadingElement | null>
   onBack: () => void
+  flow?: Flow
 }) {
   const { progress, update } = useProgress()
   const navigate = useNavigate()
@@ -287,6 +311,28 @@ function Result({
       <ChevronLeft className="size-4" strokeWidth={2.5} aria-hidden="true" />
       Change my answers
     </Button>
+  )
+  // On the first visit nothing is saved yet: Continue goes on to the next test, and the first lesson saves all three.
+  // A learner starting with kana goes straight to lessons: verbs and grammar come later.
+  const last = area === 'grammar' || (area === 'kanji' && start === 'kana')
+  const flowButtons = flow && (
+    <div className="mt-auto grid gap-2 pt-2">
+      {last ? (
+        <Button className={bigButton} onClick={() => flow.finish(results)}>
+          Start first lesson
+        </Button>
+      ) : (
+        <>
+          <Button className={bigButton} onClick={() => flow.next(results)}>
+            Continue
+          </Button>
+          <Button variant="secondary" className={bigButton} onClick={() => flow.finish(results)}>
+            Start first lesson
+          </Button>
+        </>
+      )}
+      {changeAnswers}
+    </div>
   )
 
   if (area === 'kanji') {
@@ -302,6 +348,7 @@ function Result({
             <p className="text-base text-muted-foreground">That's every level in the test. Lessons skip anything you already know.</p>
           )}
         </Card>
+        {flowButtons || (
         <div className="mt-auto grid gap-2 pt-2">
           <Button
             className={bigButton}
@@ -328,6 +375,7 @@ function Result({
           </Button>
           {changeAnswers}
         </div>
+        )}
       </main>
     )
   }
@@ -380,6 +428,7 @@ function Result({
           <p className="text-base text-muted-foreground">Lessons start with the first {one}.</p>
         )}
       </Card>
+      {flowButtons || (
       <div className="mt-auto grid gap-2 pt-2">
         {counted.length > 0 ? (
           <Button
@@ -407,7 +456,7 @@ function Result({
         ) : (
           <Button asChild className={bigButton}>
             <Link to={area === 'verbs' ? '/verbs' : '/grammar'} onClick={() => update((p) => ({ ...p, settings: recordResult(p.settings) }))}>
-              Start the first lesson
+              Start first lesson
             </Link>
           </Button>
         )}
@@ -416,18 +465,81 @@ function Result({
         </Button>
         {changeAnswers}
       </div>
+      )}
     </main>
   )
 }
 
 /** Grammar loads on demand: its test waits for it, quietly. */
-function GrammarPlacement({ seed }: { seed?: number }) {
+function GrammarPlacement({ seed, flow }: { seed?: number; flow?: Flow }) {
   const grammar = useGrammar(true)
   if (!grammar) return null
-  return <PlacementPage area="grammar" seed={seed} grammar={grammar} />
+  return <PlacementPage area="grammar" seed={seed} grammar={grammar} flow={flow} />
 }
 
-export default function Placement({ seed, area = 'kanji' }: { seed?: number; area?: Area }) {
+const FIRST: Area[] = ['kanji', 'verbs', 'grammar']
+
+/**
+ * The first visit's Find your level: the kana and kanji test, then verb forms, then grammar, one after another.
+ * Every test stays mounted, so Back to an earlier one finds it as it was. Nothing is saved until the first lesson.
+ */
+function FirstPlacement({ seed }: { seed?: number }) {
+  const { update } = useProgress()
+  const navigate = useNavigate()
+  const [at, setAt] = useState(0)
+  const [found, setFound] = useState<Partial<Record<Area, StageResult[] | null>>>({})
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [at])
+
+  const save = (all: Partial<Record<Area, StageResult[] | null>>) => {
+    const placed = (['verbs', 'grammar'] as const).flatMap((a) => (all[a] ? placedItems(a, all[a]) : []))
+    update((p) => {
+      const placement = { ...p.settings.placement }
+      let startLevel = p.settings.startLevel
+      if (all.kanji) {
+        startLevel = suggestStart(all.kanji).start
+        placement.kana = startLevel === 'kana' ? 'Kana' : startLevel
+      }
+      for (const a of ['verbs', 'grammar'] as const) {
+        const r = all[a]
+        if (!r) continue
+        const { start, passedAll } = suggestStart(r)
+        placement[a] = passedAll ? 'All' : start
+      }
+      return { ...p, items: placeAll(p.items, placed, Date.now()), settings: { ...p.settings, startLevel, placement } }
+    })
+    navigate('/learn', { replace: true })
+  }
+
+  const flowFor = (i: number): Flow => ({
+    back: () => (i === 0 ? navigate('/welcome', { replace: true, state: { step: 'f' } }) : setAt(i - 1)),
+    next: (results) => {
+      setFound((f) => ({ ...f, [FIRST[i]]: results }))
+      setAt(i + 1)
+    },
+    // Only the tests up to this one count: a later one done before coming Back is left out.
+    finish: (results) => save({ ...Object.fromEntries(FIRST.slice(0, i).map((a) => [a, found[a]])), [FIRST[i]]: results }),
+  })
+
+  return (
+    <LevelGate always>
+      {FIRST.map((area, i) => (
+        <div key={area} hidden={i !== at}>
+          {i <= at &&
+            (area === 'grammar' ? (
+              <GrammarPlacement seed={seed} flow={flowFor(i)} />
+            ) : (
+              <PlacementPage area={area} seed={seed} grammar={null} flow={flowFor(i)} />
+            ))}
+        </div>
+      ))}
+    </LevelGate>
+  )
+}
+
+export default function Placement({ seed, area = 'kanji', first = false }: { seed?: number; area?: Area; first?: boolean }) {
+  if (first) return <FirstPlacement seed={seed} />
   return (
     <LevelGate always={area === 'kanji'}>
       {area === 'grammar' ? <GrammarPlacement seed={seed} /> : <PlacementPage area={area} seed={seed} grammar={null} />}

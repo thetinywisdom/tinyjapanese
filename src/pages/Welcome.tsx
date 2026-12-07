@@ -1,33 +1,23 @@
 import { ChevronLeft } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import { useNavigate } from 'react-router'
-import { ItemTile } from '@/components/learn/ItemTile'
-import { Ruby } from '@/components/learn/Ruby'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { KANA, WORDMARK } from '@/components/logo-paths'
 import { Button } from '@/components/ui/button'
-import { STAIR, START_TOTALS, stairResult } from '@/learn/stair'
-import type { StartLevel } from '@/lib/progress/types'
 import { useProgress } from '@/lib/progress/useProgress'
-import { playWin } from '@/lib/sound'
 import { cn } from '@/lib/utils'
-import { StackTile } from './progress/parts'
 
 /**
- * The first visit. The logo's stones grow into a stair and ask the learner to read, from the first kana up to N1.
- * Each right answer fills a stone and the stair hops down a step; the first miss (or "Not yet") is taught on the spot,
- * and lessons start at its level. The stones are drawn from the logo: dashed = not started, light = learning,
- * theme colour = mastered.
+ * The first visit. The logo's stones flip over to empty ones, and the learner finds their level with the three
+ * Find your level tests (kana and kanji, verb forms, grammar), or starts from the first kana.
  */
-type State = { k: 'w' } | { k: 'f' } | { k: 's' | 't' | 'r'; i: number } | { k: 'done' }
+type State = { k: 'w' } | { k: 'f' }
 
-const N = STAIR.length
 const SIZE = 96
 const DX = 115 // one step to the right…
 const DY = 31 // …and up
-const T = 72 // top of the current stone in the stage
+const T = 72 // top of the first stone in the stage
 const K = 34 / SIZE // the stones' size inside the wordmark
 const EASE = 'cubic-bezier(.32,.72,0,1)'
-const POP = 'cubic-bezier(.34,1.56,.64,1)'
 /** The wordmark: stones and name centred together in the stage. */
 const WM = { left: -149.25, top: 114, nameLeft: -22.75, nameWidth: 172 }
 const NAME_HEIGHT = (WM.nameWidth * WORDMARK.height) / WORDMARK.width
@@ -39,258 +29,43 @@ const LOGO_FACES = [
 ]
 const DASHED = 'border-dashed border-muted-foreground'
 
-/** Where the climb stands: the index of the current stone (N once every stone is read). */
-function stepOf(s: State): number | null {
-  if (s.k === 's' || s.k === 't' || s.k === 'r') return s.i
-  if (s.k === 'done') return N
-  return null
-}
-
-function missOf(s: State): number | null {
-  return s.k === 'r' ? s.i : s.k === 'done' ? N : null
-}
-
-/** A small seeded random, so every burst looks the same each time. */
-function seeded(seed: number) {
-  let a = seed
-  return () => {
-    a |= 0
-    a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
-
-const CONFETTI = ['var(--mastered)', 'var(--learning-fill)', 'var(--learning)']
-
-/** One right answer's burst at the stone just read; win k (1–7) celebrates more than the one before. */
-function Burst({ k }: { k: number }) {
-  const parts = useMemo(() => {
-    const rnd = seeded(7 * k)
-    const pick = <T,>(xs: readonly T[]) => xs[Math.floor(rnd() * xs.length)]
-    const between = (a: number, b: number) => a + rnd() * (b - a)
-    const cy = T + SIZE / 2
-    const out: { cls: string; style: CSSProperties }[] = []
-    out.push({
-      cls: 'ring rounded-[26px]',
-      style: { left: -48, top: cy - 48, width: 96, height: 96, boxShadow: '0 0 0 2px var(--mastered)', animation: `tj-stair-ring ${360 + 40 * k}ms cubic-bezier(.23,1,.32,1) both` },
-    })
-    const sparks = [0, 0, 4, 6, 8, 8, 10, 10][k]
-    for (let j = 0; j < sparks; j++)
-      out.push({
-        cls: 'spark rounded-[2px] bg-mastered',
-        style: {
-          left: -1.5,
-          top: cy - 6,
-          width: 3,
-          height: 12,
-          ['--a' as string]: `${(360 / sparks) * j + (sparks === 4 ? 22 : 0)}deg`,
-          animation: `tj-stair-spark ${380 + 20 * k}ms cubic-bezier(.23,1,.32,1) both`,
-        },
-      })
-    const pop = [0, 0, 0, 0, 8, 14, 22, 0][k]
-    const reach = [0, 0, 0, 0, 70, 100, 130, 0][k]
-    for (let j = 0; j < pop; j++) {
-      const ang = (between(-160, -20) * Math.PI) / 180
-      const dist = between(0.5, 1) * reach
-      const w = pick([8, 10, 12])
-      out.push({
-        cls: 'rounded-[2px]',
-        style: {
-          left: -w / 2,
-          top: cy - 4,
-          width: w,
-          height: Math.round(w * 0.45),
-          background: pick(CONFETTI),
-          ['--dx' as string]: `${Math.round(Math.cos(ang) * dist * 1.4)}px`,
-          ['--up' as string]: `${Math.round(Math.sin(ang) * dist)}px`,
-          ['--fall' as string]: `${Math.round(between(60, 140))}px`,
-          ['--r' as string]: `${Math.round(between(-540, 540))}deg`,
-          animation: `tj-stair-pop 900ms cubic-bezier(.2,.6,.35,1) ${Math.round(between(0, 80))}ms both`,
-        },
-      })
-    }
-    if (k >= 6)
-      out.push({
-        cls: 'rounded-full',
-        style: {
-          left: -160,
-          top: cy - 160,
-          width: 320,
-          height: 320,
-          background: 'radial-gradient(closest-side,color-mix(in oklab,var(--mastered) 22%,transparent),transparent)',
-          animation: 'tj-stair-glow 900ms ease-out both',
-        },
-      })
-    return out
-  }, [k])
-  return (
-    <div aria-hidden="true" className="tj-stair-fx pointer-events-none absolute top-0 left-1/2">
-      {parts.map((p, j) => (
-        <span key={j} className={cn('p', p.cls)} style={p.style} />
-      ))}
-    </div>
-  )
-}
-
-/** The last win: confetti falls over the whole screen. */
-function Rain() {
-  const parts = useMemo(() => {
-    const rnd = seeded(49)
-    const pick = <T,>(xs: readonly T[]) => xs[Math.floor(rnd() * xs.length)]
-    const between = (a: number, b: number) => a + rnd() * (b - a)
-    return Array.from({ length: 36 }, () => {
-      const w = pick([8, 10, 12, 14])
-      return {
-        left: `${between(0, 97).toFixed(1)}%`,
-        top: -24,
-        width: w,
-        height: Math.round(w * 0.45),
-        background: pick(CONFETTI),
-        ['--sway' as string]: `${Math.round(between(-40, 40))}px`,
-        ['--r' as string]: `${Math.round(between(-720, 720))}deg`,
-        animation: `tj-stair-rain ${Math.round(between(1500, 2400))}ms cubic-bezier(.3,.1,.6,1) ${Math.round(between(0, 500))}ms both`,
-      } as CSSProperties
-    })
-  }, [])
-  return (
-    <div aria-hidden="true" className="tj-stair-fx pointer-events-none absolute inset-0 overflow-hidden">
-      {parts.map((style, j) => (
-        <span key={j} className="p rounded-[2px]" style={style} />
-      ))}
-    </div>
-  )
-}
-
-function Stones({ state, burst }: { state: State; burst: { k: number; id: number } | null }) {
-  const n = stepOf(state)
-  const miss = missOf(state)
-  const home = miss === null ? null : stairResult(miss).home
-  const quiz = n !== null
-  const p = home ?? Math.min(n ?? 0, N - 1) // after the last stone the stair stays put: it only fills
-  const lead = state.k === 'done' ? 900 : 60 // after the last win, the celebration plays before the stair steps back
-  const wave: Record<number, number> = { [p - 2]: 0, [p - 1]: 40, [p]: 80, [p + 1]: 110, [p + 2]: 130 }
+/** The logo's three stones and name; on "find your level" the name fades and the stones grow and turn over. */
+function Stones({ state }: { state: State }) {
   const welcome = state.k === 'w'
-  const container: CSSProperties =
-    state.k === 'w'
-      ? { transform: `translate(${WM.left + SIZE * K * 0.5}px,${WM.top - K * T}px) scale(${K})`, transition: `transform 520ms ${EASE} 260ms` }
-      : state.k === 'f'
-        ? { transform: `translate(${-DX}px,22px)`, transition: `transform 560ms ${EASE} 60ms` }
-        : { transform: 'none', transition: `transform 480ms ${EASE} 80ms` }
-  // The hop of earlier stones on big wins (5 and up), once the stair has landed.
-  const hopFrom = burst && burst.k >= 5 ? Math.max(0, Math.min(burst.k, N - 1) - 3) : null
+  const container: CSSProperties = welcome
+    ? { transform: `translate(${WM.left + SIZE * K * 0.5}px,${WM.top - K * T}px) scale(${K})`, transition: `transform 520ms ${EASE} 260ms` }
+    : { transform: `translate(${-DX}px,22px)`, transition: `transform 560ms ${EASE} 60ms` }
   const dashWidth = welcome ? `${1.5 / K}px` : '1.5px'
   const dashTransition = `border-width 560ms ${EASE} 60ms`
+  const face = 'absolute inset-0 flex items-center justify-center rounded-[28%] font-jp font-medium'
   return (
     <div aria-hidden="true" className="absolute top-0 left-1/2 size-0 origin-top-left" style={container}>
-      {STAIR.map((step, i) => {
-        const delay = quiz ? lead + (wave[i] ?? (i > p ? 130 : 0)) : 0
-        const mastered = n !== null && i < n
-        const current = n === i && state.k === 's'
-        const learning = n === i && (state.k === 't' || state.k === 'r')
-        const ringed = home === i
-        const char = step.text.length === 1 ? 'text-[44px]' : 'text-[32px]'
-        const face = 'absolute inset-0 flex items-center justify-center rounded-[28%] font-jp font-medium'
-        return (
-          <div
-            key={step.text}
-            className="absolute size-24"
-            style={{
-              left: -SIZE / 2 + DX * i,
-              top: T - DY * i,
-              translate: quiz ? `${-DX * p}px 0` : '0 0',
-              opacity: i >= 3 && !quiz ? 0 : 1,
-              transition: `translate 460ms cubic-bezier(.3,.7,.4,1) ${delay}ms, opacity 300ms ease-out`,
-            }}
-          >
+      {KANA.map((kana, i) => (
+        <div key={i} className="absolute size-24" style={{ left: -SIZE / 2 + DX * i, top: T - DY * i }}>
+          <div className="absolute inset-0 [perspective:700px]">
             <div
-              className="absolute inset-0"
-              style={{ transform: `translateY(${quiz ? DY * p : 0}px)`, transition: `transform 460ms cubic-bezier(.36,-1.15,.6,1) ${delay}ms` }}
+              className="absolute inset-0 [transform-style:preserve-3d]"
+              style={{
+                transform: welcome ? 'none' : 'rotateY(180deg)',
+                transition: `transform 560ms cubic-bezier(.77,0,.175,1) ${welcome ? 0 : 420 + 120 * i}ms`,
+              }}
             >
-              {i < 3 ? (
-                // The logo's stones flip over to empty ones.
-                <div className="absolute inset-0 [perspective:700px]">
-                  <div
-                    className="absolute inset-0 [transform-style:preserve-3d]"
-                    style={{
-                      transform: welcome ? 'none' : 'rotateY(180deg)',
-                      transition: `transform 560ms cubic-bezier(.77,0,.175,1) ${welcome ? 0 : 420 + 120 * i}ms`,
-                    }}
-                  >
-                    <div
-                      className={cn(face, LOGO_FACES[i], '[backface-visibility:hidden]')}
-                      style={i === 0 ? { borderWidth: dashWidth, transition: dashTransition } : undefined}
-                    >
-                      <svg viewBox={KANA[i].viewBox} className="size-[60%]" fill="currentColor">
-                        <path d={KANA[i].d} />
-                      </svg>
-                    </div>
-                    <div
-                      className={cn(face, DASHED, '[backface-visibility:hidden] [transform:rotateY(180deg)]')}
-                      style={{ borderWidth: dashWidth, transition: dashTransition }}
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div className={cn(face, DASHED)} style={{ borderWidth: '1.5px' }} />
-              )}
               <div
-                className="absolute inset-0"
-                style={{ opacity: current ? 1 : 0, transition: `opacity 160ms ease-out ${current ? 140 : 0}ms` }}
+                className={cn(face, LOGO_FACES[i], '[backface-visibility:hidden]')}
+                style={i === 0 ? { borderWidth: dashWidth, transition: dashTransition } : undefined}
               >
-                <div
-                  lang="ja"
-                  className={cn(face, char, 'bg-card text-foreground shadow-[inset_0_0_0_1px_var(--border)]')}
-                  style={{ transform: current ? 'none' : 'scale(.88)', transition: `transform 320ms ${POP} ${current ? 140 : 0}ms` }}
-                >
-                  {step.text}
-                </div>
-              </div>
-              <div className="absolute inset-0" style={{ opacity: learning ? 1 : 0, transition: 'opacity 160ms ease-out' }}>
-                <div lang="ja" className={cn(face, char, 'bg-learning-fill text-foreground')}>
-                  {step.text}
-                </div>
-              </div>
-              <div className="absolute inset-0" style={{ opacity: mastered ? 1 : 0, transition: 'opacity 160ms ease-out' }}>
-                <div
-                  className="tj-stair-hopper absolute inset-0"
-                  style={
-                    hopFrom !== null && burst && i >= hopFrom && i < burst.k
-                      ? // consecutive wins alternate two identical keyframes, so the hop plays again each time
-                        { animation: `tj-stair-hop${burst.k % 2 ? '' : '-b'} 520ms ease-out ${620 + 70 * (i - hopFrom)}ms both` }
-                      : undefined
-                  }
-                >
-                  <div
-                    lang="ja"
-                    className={cn(face, char, 'bg-mastered text-on-mastered shadow-[inset_0_0_0_1px_var(--mastered-edge)]')}
-                    style={{ transform: mastered ? 'none' : 'scale(.9)', transition: `transform 280ms ${POP}` }}
-                  >
-                    {step.text}
-                  </div>
-                </div>
+                <svg viewBox={kana.viewBox} className="size-[60%]" fill="currentColor">
+                  <path d={kana.d} />
+                </svg>
               </div>
               <div
-                className="absolute -inset-x-8 top-[104px] text-center font-bold"
-                style={{ opacity: mastered || learning ? 1 : 0, transition: 'opacity 200ms ease-out 200ms' }}
-              >
-                {step.level}
-              </div>
-              <span
-                className="absolute -inset-1.5 rounded-[32px] shadow-[0_0_0_2px_var(--foreground)]"
-                style={{ opacity: ringed ? 1 : 0, transition: `opacity 200ms ease-out ${ringed ? lead + 560 : 0}ms` }}
+                className={cn(face, DASHED, '[backface-visibility:hidden] [transform:rotateY(180deg)]')}
+                style={{ borderWidth: dashWidth, transition: dashTransition }}
               />
-              <div
-                className="absolute -inset-x-10 top-[128px] text-center text-muted-foreground"
-                style={{ opacity: ringed ? 1 : 0, transition: `opacity 200ms ease-out ${ringed ? lead + 560 : 0}ms` }}
-              >
-                Start here
-              </div>
             </div>
           </div>
-        )
-      })}
+        </div>
+      ))}
       {/* The name beside the stones in the wordmark, at the stones' scale undone. */}
       <svg
         viewBox={WORDMARK.viewBox}
@@ -315,28 +90,12 @@ const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 const ghostButton = cn(bigButton, 'text-muted-foreground')
 const titleClass = 'text-center text-[32px] leading-10 font-bold tracking-[-0.01em] text-balance'
 
-const backOf = (s: State): State | null => {
-  switch (s.k) {
-    case 'w':
-      return null
-    case 'f':
-      return { k: 'w' }
-    case 's':
-      return s.i === 0 ? { k: 'f' } : { k: 's', i: s.i - 1 }
-    case 't':
-      return { k: 's', i: s.i }
-    case 'r':
-      return { k: 't', i: s.i }
-    case 'done':
-      return { k: 's', i: N - 1 }
-  }
-}
-
 export default function Welcome() {
-  const { progress, update } = useProgress()
+  const { update } = useProgress()
   const navigate = useNavigate()
-  const [state, setState] = useState<State>({ k: 'w' })
-  const [burst, setBurst] = useState<{ k: number; id: number } | null>(null)
+  const location = useLocation()
+  // Back from the first test comes back to "First, let's find your level".
+  const [state, setState] = useState<State>(() => ((location.state as { step?: string } | null)?.step === 'f' ? { k: 'f' } : { k: 'w' }))
   const heading = useRef<HTMLHeadingElement>(null)
   const moved = useRef(false)
 
@@ -350,43 +109,18 @@ export default function Welcome() {
     moved.current = true
     setState(next)
   }
-  const back = () => {
-    const prev = backOf(state)
-    if (!prev) return
-    setBurst(null)
-    go(prev)
+  const beginNew = () => {
+    update((p) => ({ ...p, settings: { ...p.settings, startLevel: 'kana', placement: { ...p.settings.placement, kana: 'Kana' } } }))
+    navigate('/learn', { replace: true })
   }
-  const answer = (i: number, option: string) => {
-    if (option !== STAIR[i].answer) return go({ k: 't', i }) // a wrong pick is a "Not yet": it's taught, the climb stops
-    if (progress.settings.sound !== false) playWin(i)
-    setBurst({ k: i + 1, id: Date.now() })
-    go(i + 1 < N ? { k: 's', i: i + 1 } : { k: 'done' })
-  }
-  const begin = (startLevel: StartLevel, to: string) => {
-    // The climb is a kana and kanji placement too: Settings' Find your level shows where it put you.
-    update((p) => ({
-      ...p,
-      settings: { ...p.settings, startLevel, placement: { ...p.settings.placement, kana: startLevel === 'kana' ? 'Kana' : startLevel } },
-    }))
-    navigate(to, { replace: true })
-  }
-
-  const miss = missOf(state)
-  const result = miss === null ? null : stairResult(miss)
-  const prev = backOf(state)
-
-  let title: string | null = null
-  if (state.k === 's') title = state.i === 0 ? 'How do you read this?' : 'And this one?'
-  else if (state.k === 't') title = 'Let’s learn this one'
-  else if (result) title = result.title
 
   return (
     <main className="tj-stair relative mx-auto flex min-h-dvh w-full max-w-[430px] flex-col overflow-hidden px-4 pb-[max(16px,env(safe-area-inset-bottom))]">
       <div className="flex h-14 shrink-0 items-center">
-        {prev && (
+        {state.k === 'f' && (
           <button
             type="button"
-            onClick={back}
+            onClick={() => go({ k: 'w' })}
             className="-ml-2 flex h-11 items-center gap-0.5 rounded-full pr-2 text-base font-bold outline-none transition-[scale] duration-150 ease-out focus-visible:ring-[3px] focus-visible:ring-ring active:scale-[0.96]"
           >
             <ChevronLeft className="size-5" strokeWidth={2.5} aria-hidden="true" />
@@ -395,20 +129,12 @@ export default function Welcome() {
         )}
       </div>
       <div className="flex-1" />
-      <div className="flex h-20 shrink-0 items-center justify-center">
-        {title && (
-          <h1 key={title} ref={heading} tabIndex={-1} className={cn(titleClass, 'tj-onb-in outline-none')}>
-            {title}
-            {state.k === 's' && <span className="sr-only"> {STAIR[state.i].text}</span>}
-          </h1>
-        )}
-      </div>
+      <div className="h-20 shrink-0" />
       <div className="relative h-[256px] shrink-0">
-        <Stones state={state} burst={burst} />
-        {burst && <Burst key={burst.id} k={burst.k} />}
+        <Stones state={state} />
       </div>
       <div className="relative min-h-[196px] shrink-0">
-        {/* The welcome's line stays in place and fades as the stones grow into the stair. */}
+        {/* The welcome's line stays in place and fades as the stones turn over. */}
         <p
           className="absolute inset-x-0 top-0 text-center text-xl text-balance text-muted-foreground"
           aria-hidden={state.k !== 'w'}
@@ -422,44 +148,7 @@ export default function Welcome() {
             <h1 ref={heading} tabIndex={-1} className={cn(titleClass, 'outline-none')}>
               First, let’s find your level
             </h1>
-            <p className="text-balance text-muted-foreground">Read what you can, from the first kana up. Anything new, we’ll teach you.</p>
-          </div>
-        )}
-        {state.k === 's' && (
-          <div key={state.i} className="tj-onb-in flex flex-col gap-2" style={{ ['--in' as string]: '340ms' }}>
-            {STAIR[state.i].options.map((o) => (
-              <button
-                key={o}
-                type="button"
-                lang={STAIR[state.i].romaji ? undefined : 'ja'}
-                onClick={() => answer(state.i, o)}
-                className={cn(
-                  'tj-stair-option flex h-13 items-center justify-center rounded-2xl bg-card text-xl text-foreground shadow-[inset_0_0_0_1px_var(--border)] outline-none focus-visible:ring-[3px] focus-visible:ring-ring',
-                  STAIR[state.i].romaji ? 'font-bold' : 'font-jp font-medium',
-                )}
-              >
-                {o}
-              </button>
-            ))}
-          </div>
-        )}
-        {state.k === 't' && <TeachCard i={state.i} />}
-        {result && (
-          <div key="result" className="tj-onb-in flex flex-col gap-4">
-            <section className="flex flex-col items-center gap-3 rounded-[20px] bg-card p-4 shadow-[inset_0_0_0_1px_var(--border)]">
-              <h2 className="text-center text-xl font-bold">Your lessons start with {result.start}</h2>
-              <div className="flex justify-center gap-2" role="img" aria-label={`${START_TOTALS[result.start].toLocaleString()} to learn`}>
-                {[...result.sample].map((c) => (
-                  <ItemTile key={c} text={c} level={0} className="size-11 text-xl" />
-                ))}
-                <div className="size-11 shrink-0">
-                  <StackTile more={START_TOTALS[result.start] - result.sample.length} />
-                </div>
-              </div>
-            </section>
-            <p className="text-center text-balance text-muted-foreground">
-              {result.capped ? 'N3 is the highest start for now. N2 and N1 are coming.' : 'Change it anytime in Settings.'}
-            </p>
+            <p className="text-balance text-muted-foreground">Three short tests: kana and kanji, verb forms, then grammar.</p>
           </div>
         )}
       </div>
@@ -472,59 +161,15 @@ export default function Welcome() {
         )}
         {state.k === 'f' && (
           <>
-            <Button className={cn(bigButton, 'tj-onb-in')} style={{ ['--in' as string]: '720ms' }} onClick={() => go({ k: 's', i: 0 })}>
+            <Button className={cn(bigButton, 'tj-onb-in')} style={{ ['--in' as string]: '720ms' }} onClick={() => navigate('/placement/first')}>
               Start
             </Button>
-            <Button variant="ghost" className={cn(ghostButton, 'tj-onb-in')} style={{ ['--in' as string]: '760ms' }} onClick={() => begin('kana', '/learn')}>
+            <Button variant="ghost" className={cn(ghostButton, 'tj-onb-in')} style={{ ['--in' as string]: '760ms' }} onClick={beginNew}>
               I’m new to Japanese
             </Button>
           </>
         )}
-        {state.k === 's' && (
-          <Button key="not-yet" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => go({ k: 't', i: state.i })}>
-            Not yet
-          </Button>
-        )}
-        {state.k === 't' && (
-          <Button key={`next-${state.i}`} className={cn(bigButton, 'tj-onb-in')} onClick={() => go({ k: 'r', i: state.i })}>
-            Next
-          </Button>
-        )}
-        {result && (
-          <>
-            <Button key="first" className={cn(bigButton, 'tj-onb-in')} onClick={() => begin(result.start, '/learn')}>
-              Start first lesson
-            </Button>
-            <Button key="choose" variant="ghost" className={cn(ghostButton, 'tj-onb-in')} onClick={() => begin(result.start, '/settings#start')}>
-              Choose where to start
-            </Button>
-          </>
-        )}
       </div>
-      {state.k === 'done' && burst?.k === N && <Rain key={burst.id} />}
     </main>
-  )
-}
-
-/** What a missed stone was: the reading over the word and its meaning, or a kana's sound; then its level. */
-function TeachCard({ i }: { i: number }) {
-  const step = STAIR[i]
-  return (
-    <div className="tj-onb-in flex flex-col items-center gap-2 rounded-[20px] bg-card px-4 py-5 text-center shadow-[inset_0_0_0_1px_var(--border)]">
-      {step.meaning ? (
-        <>
-          <Ruby text={[[step.text, step.answer]]} className="text-[40px] leading-12 font-medium" />
-          <span className="text-xl font-bold">{step.meaning}</span>
-        </>
-      ) : (
-        <>
-          <span lang="ja" className="font-jp text-[40px] leading-12 font-medium">
-            {step.text}
-          </span>
-          <span className="text-xl font-bold">Sounds like “{step.romaji}”</span>
-        </>
-      )}
-      <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-bold">{step.level}</span>
-    </div>
   )
 }

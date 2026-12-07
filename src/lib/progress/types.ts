@@ -28,8 +28,6 @@ export interface Settings {
   startLevel: StartLevel | null
   /** The result of each placement test you have taken, by area. */
   placement: Partial<Record<PlacementArea, string>>
-  /** Sounds are on unless this is false. */
-  sound?: boolean
 }
 
 export interface Progress {
