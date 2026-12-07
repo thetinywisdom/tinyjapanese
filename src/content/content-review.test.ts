@@ -1,0 +1,70 @@
+/**
+ * Guards for the content review of 2026-12-08: each line here is a mistake that was found and fixed,
+ * so it can't come back when the data is rebuilt.
+ */
+import type { Course, Furigana } from './types'
+import type { GrammarPattern } from './grammar'
+import n5 from './data/course-n5.json'
+import n4 from './data/course-n4.json'
+import n3 from './data/course-n3.json'
+import grammarJson from './data/grammar.json'
+
+const courses = [n5, n4, n3] as unknown as Course[]
+const grammar = grammarJson as unknown as GrammarPattern[]
+const KANJI = /[㐀-鿿々]/u
+const show = (f: Furigana) => f.map(([t, r]) => (r ? `${t}[${r}]` : t)).join('')
+
+function* allFurigana(): Generator<[string, Furigana]> {
+  for (const c of courses) {
+    for (const k of c.kanji) for (const r of k.readings) if (r.example?.furigana) yield [`${k.char} card`, r.example.furigana]
+    for (const w of c.words) if (w.furigana) yield [w.word, w.furigana]
+    for (const list of Object.values(c.examples)) for (const e of list) yield [e.ja, e.furigana ?? []]
+  }
+  for (const p of grammar) for (const e of p.examples) yield [e.ja, e.furigana]
+}
+
+/** Words read as a whole (jukujikun and other special readings), so one reading spans their kanji. */
+const WHOLE = new Set(
+  '大人 今日 今年 一人 二人 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計'.split(' '),
+)
+
+test('one reading spans several kanji only for words read as a whole', () => {
+  const spans = new Set<string>()
+  for (const [, f] of allFurigana()) for (const [t, r] of f) if (r && [...t].filter((c) => KANJI.test(c)).length > 1 && !WHOLE.has(t)) spans.add(`${t}[${r}]`)
+  expect([...spans]).toEqual([])
+})
+
+test('readings fixed in the review stay fixed', () => {
+  const pieces = new Map<string, string[]>()
+  for (const [where, f] of allFurigana()) pieces.set(where, [...(pieces.get(where) ?? []), show(f)])
+  const get = (ja: string) => pieces.get(ja)?.join(' ')
+  expect(get('庭の土を触りました。')).toContain('土[つち]')
+  expect(get('家族は四人です。')).toContain('四[よ]人[にん]')
+  expect(get('何色がいいですか。')).toContain('何[なに]色[いろ]')
+  expect(get('四時まで待ちます。')).toContain('四[よ]時[じ]')
+  expect(get('たばこを止めなくてはならない。')).toContain('止[や]')
+  expect(get('四月に日本へ行きます。')).toContain('日本[にほん]')
+  expect(get('娘は今年で十になります。')).toContain('十[とお]')
+  expect(get('年に一度、実家に帰ります。')).toContain('年[ねん]')
+  expect(get('間に合う')).toBe('間[ま]に合[あ]う')
+  for (const [, f] of allFurigana()) expect(show(f)).not.toContain('手[って]')
+})
+
+test('each kanji card teaches a reading its example word really uses, and marks it', () => {
+  const card = (c: string) => courses.flatMap((x) => x.kanji).find((k) => k.char === c)!
+  expect(card('右').readings[1]).toMatchObject({ kind: 'on', kana: 'ゆう', example: { word: '左右' } })
+  expect(card('何').readings.find((r) => r.kana === 'なん')?.kind).toBe('kun')
+  for (const c of courses) for (const k of c.kanji) expect(k.highlights.every((h) => h !== null), k.char).toBe(true)
+})
+
+test('grammar examples show their own pattern', () => {
+  const p = (id: string) => grammar.find((g) => g.id === id)!
+  expect(p('n5-doushite').examples.every((e) => e.form === 'どうして')).toBe(true)
+  expect(p('n5-ga').examples.map((e) => e.ja)).not.toContain('何が飲みたい？')
+  for (const g of grammar)
+    for (const e of g.examples) {
+      expect(e.ja.slice(e.at, e.at + e.form.length), `${g.id}: ${e.ja}`).toBe(e.form)
+      // A sentence written for Komichi has no Tatoeba number; a Tatoeba sentence keeps one.
+      expect(typeof e.sourceId).toBe('string')
+    }
+})

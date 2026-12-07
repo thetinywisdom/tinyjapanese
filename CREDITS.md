@@ -18,3 +18,5 @@ The content derived from these sources (`src/content/data/`) is shared under
 CC BY-SA 4.0. The grammar explanations (meaning, how it attaches, notes) were
 written for Komichi; the example sentences in `src/content/data/grammar.json`
 keep their Tatoeba numbers (`sourceId`, and `enSourceId` for the translation).
+An empty `enSourceId` marks an English line rewritten for Komichi to match the
+Japanese more closely; an empty `sourceId` marks a sentence written for Komichi.
