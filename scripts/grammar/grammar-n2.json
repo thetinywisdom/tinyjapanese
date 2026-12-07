@@ -5404,7 +5404,7 @@
   "level": "N2",
   "pattern": "〜のみならず",
   "meaning": "not only ... but also",
-  "attach": "noun / plain form + のみならず (... も)",
+  "attach": "verb / い-adjective plain form + のみならず; noun / な-adjective (+ である) + のみならず (... も)",
   "note": "A formal ばかりでなく or だけでなく. The second part usually has も.",
   "examples": [
    {
@@ -6767,10 +6767,10 @@
    },
    {
     "ja": "彼は背が高いが、兄はなお高い。",
-    "en": "He is tall, but his brother is much taller.",
+    "en": "He is tall, but my older brother is even taller.",
     "source": "tatoeba",
     "sourceId": "101293",
-    "enSourceId": "302403",
+    "enSourceId": "",
     "form": "なお"
    },
    {
