@@ -1,4 +1,4 @@
-// Leads getkomichi.app and the www addresses to getkomichi.com. Deploy with `npm run deploy:site`.
+// Leads getkomichi.app and the www addresses to getkomichi.com. Deployed by .github/workflows/site.yml.
 {
   "name": "komichi-redirect",
   "main": "index.ts",
