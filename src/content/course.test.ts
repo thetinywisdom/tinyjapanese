@@ -7,10 +7,10 @@ const hl = (c: string, kana: string) => {
   return kj.highlights[kj.readings.findIndex((r) => r.kana === kana)]
 }
 
-test('teaches the 79 N5 kanji once each, numbers first', () => {
-  expect(course.kanji).toHaveLength(79)
+test('teaches the 80 N5 kanji once each, numbers first', () => {
+  expect(course.kanji).toHaveLength(80)
   expect(course.kanji.every((x) => x.level === 'N5')).toBe(true)
-  expect(new Set(course.kanji.map((x) => x.char)).size).toBe(79)
+  expect(new Set(course.kanji.map((x) => x.char)).size).toBe(80)
   expect(
     course.kanji
       .slice(0, 13)
@@ -36,11 +36,11 @@ test('highlights the part of the word each reading covers, as it is said there',
   expect(hl('出', 'しゅつ')?.sound).toBe('しゅっ')
 })
 
-test('95 N5 words: 24 taught on their own, 71 learned with a kanji', () => {
+test('97 N5 words: 24 taught on their own, 73 learned with a kanji', () => {
   expect(course.words).toHaveLength(24)
-  expect(Object.keys(course.covered)).toHaveLength(71)
+  expect(Object.keys(course.covered)).toHaveLength(73)
   const ids = new Set([...course.words.map((w) => w.id), ...Object.keys(course.covered)])
-  expect(ids.size).toBe(95)
+  expect(ids.size).toBe(97)
   const chars = new Set(course.kanji.map((x) => x.char))
   for (const w of course.words) {
     expect(w.kanji.length).toBeGreaterThan(0)

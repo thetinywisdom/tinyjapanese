@@ -29,7 +29,7 @@ function* allFurigana(): Generator<[string, Furigana]> {
 const WHOLE = new Set([
   ...'大人 今日 今年 一人 二人 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
   // N2 and N1 (JmdictFurigana reads these as a whole too).
-  ...'予言 祖父 可哀相 余所 真面目 呆気 気障 出鱈目 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰'.split(' '),
+  ...'予言 祖父 可哀相 余所 真面目 呆気 気障 出鱈目 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇'.split(' '),
 ])
 
 test('one reading spans several kanji only for words read as a whole', () => {
@@ -71,4 +71,30 @@ test('grammar examples show their own pattern', () => {
       // A sentence written for Komichi has no Tatoeba number; a Tatoeba sentence keeps one.
       expect(typeof e.sourceId).toBe('string')
     }
+})
+
+test('N2 and N1 fixes from the independent review stay fixed', () => {
+  const card = (c: string) => courses.flatMap((x) => x.kanji).find((k) => k.char === c)!
+  // 分 is on Waller's N5 list (missing from kanji-data), so it sits in the N5 course.
+  expect(courses[0].kanji.some((k) => k.char === '分')).toBe(true)
+  expect(courses.slice(1).some((c) => c.kanji.some((k) => k.char === '分'))).toBe(false)
+  expect(card('贅').readings[0].kana).toBe('ぜい')
+  expect(card('頑').readings[1].kana).toBe('かたくな')
+  expect(card('莫').meaning).not.toContain('vast')
+  // Bare spellings teach their everyday reading, not a rare or literary one.
+  const upper = [n2, n1] as unknown as Course[]
+  const taught = upper.flatMap((c) => [...c.words, ...Object.values(c.coveredWords)])
+  const reading = (w: string) => taught.filter((x) => x.word === w).map((x) => x.reading)
+  expect(reading('潮')).toEqual(['しお'])
+  expect(reading('基')).toEqual(['もと'])
+  expect(reading('敵')).toEqual(['てき'])
+  expect(reading('上下')).toEqual(['じょうげ'])
+  expect(reading('一目')).toEqual(['ひとめ'])
+  expect(reading('寒気')).toEqual(['さむけ'])
+  for (const w of ['大事', '音', '潜る']) expect(reading(w)).not.toContain({ 大事: 'おおごと', 音: 'ね', 潜る: 'くぐる' }[w])
+  for (const [ja, f] of allFurigana()) if (ja.includes('日本')) expect(show(f), ja).toContain('日本[にほん]')
+  const get = (ja: string) => show(upper.flatMap((c) => Object.values(c.examples).flat()).find((e) => e.ja === ja)!.furigana!)
+  expect(get('いい厄介払いだ。')).toContain('払[ばら]')
+  expect(get('下痢止めです。')).toContain('止[ど]')
+  expect(get('彼は冒険好きだ。')).toContain('好[ず]')
 })

@@ -31,7 +31,7 @@ test('a whole lesson: teach, practice, then the learner chooses', async () => {
   expect(screen.getByText('You learned 5 kanji')).toBeInTheDocument()
   // The N5 bar grows from where it was before this lesson (0) to 5.
   const fill = screen
-    .getByRole('progressbar', { name: 'N5 kanji: 5 of 79' })
+    .getByRole('progressbar', { name: 'N5 kanji: 5 of 80' })
     .querySelector('[data-slot="progress-indicator"]') as HTMLElement
   expect(fill.style.getPropertyValue('--bar-from')).toBe('translateX(-100%)')
   expect(screen.getByRole('button', { name: 'Learn 5 more' })).toBeInTheDocument()

@@ -26422,6 +26422,27 @@
    ]
   },
   {
+   "id": "1220060",
+   "word": "幾分",
+   "reading": "いくぶん",
+   "meaning": "somewhat; to some extent",
+   "level": "N2",
+   "kanji": [
+    "幾",
+    "分"
+   ],
+   "furigana": [
+    [
+     "幾",
+     "いく"
+    ],
+    [
+     "分",
+     "ぶん"
+    ]
+   ]
+  },
+  {
    "id": "1587180",
    "word": "生け花",
    "reading": "いけばな",
@@ -30437,6 +30458,27 @@
    ]
   },
   {
+   "id": "1372010",
+   "word": "水分",
+   "reading": "すいぶん",
+   "meaning": "moisture; water content; fluids",
+   "level": "N2",
+   "kanji": [
+    "水",
+    "分"
+   ],
+   "furigana": [
+    [
+     "水",
+     "すい"
+    ],
+    [
+     "分",
+     "ぶん"
+    ]
+   ]
+  },
+  {
    "id": "1372060",
    "word": "水平線",
    "reading": "すいへいせん",
@@ -30732,6 +30774,27 @@
     [
      "能",
      "のう"
+    ]
+   ]
+  },
+  {
+   "id": "1375860",
+   "word": "成分",
+   "reading": "せいぶん",
+   "meaning": "ingredient; component",
+   "level": "N2",
+   "kanji": [
+    "成",
+    "分"
+   ],
+   "furigana": [
+    [
+     "成",
+     "せい"
+    ],
+    [
+     "分",
+     "ぶん"
     ]
    ]
   },
@@ -32671,6 +32734,27 @@
    ]
   },
   {
+   "id": "1189310",
+   "word": "何分",
+   "reading": "なにぶん",
+   "meaning": "anyhow; after all; please (kindly)",
+   "level": "N2",
+   "kanji": [
+    "何",
+    "分"
+   ],
+   "furigana": [
+    [
+     "何",
+     "なに"
+    ],
+    [
+     "分",
+     "ぶん"
+    ]
+   ]
+  },
+  {
    "id": "1460570",
    "word": "南米",
    "reading": "なんべい",
@@ -33527,6 +33611,27 @@
     [
      "芸",
      "げい"
+    ]
+   ]
+  },
+  {
+   "id": "1503860",
+   "word": "分数",
+   "reading": "ぶんすう",
+   "meaning": "fraction",
+   "level": "N2",
+   "kanji": [
+    "分",
+    "数"
+   ],
+   "furigana": [
+    [
+     "分",
+     "ぶん"
+    ],
+    [
+     "数",
+     "すう"
     ]
    ]
   },
@@ -36714,6 +36819,30 @@
    ]
   },
   {
+   "id": "1244230",
+   "word": "区分する",
+   "reading": "くぶんする",
+   "meaning": "to divide; to classify",
+   "level": "N2",
+   "kanji": [
+    "区",
+    "分"
+   ],
+   "furigana": [
+    [
+     "区",
+     "く"
+    ],
+    [
+     "分",
+     "ぶん"
+    ],
+    [
+     "する"
+    ]
+   ]
+  },
+  {
    "id": "1397580",
    "word": "組み立てる",
    "reading": "くみたてる",
@@ -39401,6 +39530,30 @@
    ]
   },
   {
+   "id": "1449510",
+   "word": "等分する",
+   "reading": "とうぶんする",
+   "meaning": "to divide equally",
+   "level": "N2",
+   "kanji": [
+    "等",
+    "分"
+   ],
+   "furigana": [
+    [
+     "等",
+     "とう"
+    ],
+    [
+     "分",
+     "ぶん"
+    ],
+    [
+     "する"
+    ]
+   ]
+  },
+  {
    "id": "1546050",
    "word": "溶く",
    "reading": "とく",
@@ -40477,6 +40630,78 @@
    ]
   },
   {
+   "id": "1503210",
+   "word": "分解する",
+   "reading": "ぶんかいする",
+   "meaning": "to take apart; to break down; to decompose",
+   "level": "N2",
+   "kanji": [
+    "分",
+    "解"
+   ],
+   "furigana": [
+    [
+     "分",
+     "ぶん"
+    ],
+    [
+     "解",
+     "かい"
+    ],
+    [
+     "する"
+    ]
+   ]
+  },
+  {
+   "id": "1504160",
+   "word": "分布する",
+   "reading": "ぶんぷする",
+   "meaning": "to be distributed; to range",
+   "level": "N2",
+   "kanji": [
+    "分",
+    "布"
+   ],
+   "furigana": [
+    [
+     "分",
+     "ぶん"
+    ],
+    [
+     "布",
+     "ぷ"
+    ],
+    [
+     "する"
+    ]
+   ]
+  },
+  {
+   "id": "1504460",
+   "word": "分類する",
+   "reading": "ぶんるいする",
+   "meaning": "to classify; to categorize",
+   "level": "N2",
+   "kanji": [
+    "分",
+    "類"
+   ],
+   "furigana": [
+    [
+     "分",
+     "ぶん"
+    ],
+    [
+     "類",
+     "るい"
+    ],
+    [
+     "する"
+    ]
+   ]
+  },
+  {
    "id": "1508600",
    "word": "閉会する",
    "reading": "へいかいする",
@@ -41478,6 +41703,25 @@
     ],
     [
      "する"
+    ]
+   ]
+  },
+  {
+   "id": "1606600",
+   "word": "分かれる",
+   "reading": "わかれる",
+   "meaning": "to split; to be divided; to branch off",
+   "level": "N2",
+   "kanji": [
+    "分"
+   ],
+   "furigana": [
+    [
+     "分",
+     "わ"
+    ],
+    [
+     "かれる"
     ]
    ]
   }
@@ -48171,12 +48415,8 @@
     "en": "Japan depends on foreign trade.",
     "furigana": [
      [
-      "日",
-      "に"
-     ],
-     [
-      "本",
-      "ほん"
+      "日本",
+      "にほん"
      ],
      [
       "は"
@@ -48872,12 +49112,8 @@
     "en": "Japan is hot and sticky in summer.",
     "furigana": [
      [
-      "日",
-      "にっ"
-     ],
-     [
-      "本",
-      "ぽん"
+      "日本",
+      "にほん"
      ],
      [
       "の"
@@ -50292,7 +50528,7 @@
      ],
      [
       "払",
-      "はら"
+      "ばら"
      ],
      [
       "いだ。"
