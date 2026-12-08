@@ -75332,22 +75332,6 @@
    ]
   },
   {
-   "id": "1702990",
-   "word": "碑",
-   "reading": "いしぶみ",
-   "meaning": "stone monument; stele",
-   "level": "N1",
-   "kanji": [
-    "碑"
-   ],
-   "furigana": [
-    [
-     "碑",
-     "いしぶみ"
-    ]
-   ]
-  },
-  {
    "id": "1158760",
    "word": "衣装",
    "reading": "いしょう",
@@ -84654,7 +84638,7 @@
    "id": "1411560",
    "word": "代",
    "reading": "しろ",
-   "meaning": "price; charge; substitute; margin (space set aside)",
+   "meaning": "substitute; price; margin (space set aside)",
    "level": "N1",
    "kanji": [
     "代"
@@ -86548,22 +86532,6 @@
     ],
     [
      "まり"
-    ]
-   ]
-  },
-  {
-   "id": "2713240",
-   "word": "例",
-   "reading": "ためし",
-   "meaning": "precedent; example",
-   "level": "N1",
-   "kanji": [
-    "例"
-   ],
-   "furigana": [
-    [
-     "例",
-     "ためし"
     ]
    ]
   },
@@ -93495,7 +93463,7 @@
    "id": "1146810",
    "word": "ローマ字",
    "reading": "ローマじ",
-   "meaning": "Latin alphabet; Roman alphabet",
+   "meaning": "romaji; Roman alphabet",
    "level": "N1",
    "kanji": [
     "字"
@@ -94432,9 +94400,9 @@
   },
   {
    "id": "1166400",
-   "word": "一別する",
-   "reading": "いちべつする",
-   "meaning": "to part (from someone)",
+   "word": "一別",
+   "reading": "いちべつ",
+   "meaning": "parting; separation",
    "level": "N1",
    "kanji": [
     "一",
@@ -94448,17 +94416,14 @@
     [
      "別",
      "べつ"
-    ],
-    [
-     "する"
     ]
    ]
   },
   {
    "id": "2810460",
-   "word": "一目する",
-   "reading": "いちもくする",
-   "meaning": "to glance at; to take a look",
+   "word": "一目",
+   "reading": "いちもく",
+   "meaning": "a glance; a look",
    "level": "N1",
    "kanji": [
     "一",
@@ -94472,9 +94437,6 @@
     [
      "目",
      "もく"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -103794,7 +103756,7 @@
    "id": "1363100",
    "word": "申告する",
    "reading": "しんこくする",
-   "meaning": "to report; to file (e.g. a tax return)",
+   "meaning": "to report; to declare; to file (a tax return)",
    "level": "N1",
    "kanji": [
     "申",
@@ -121030,7 +120992,7 @@
   "1596830": {
    "word": "炊く",
    "reading": "たく",
-   "meaning": "to cook (grains, e.g. rice); to boil"
+   "meaning": "to cook (rice); to boil"
   },
   "1596840": {
    "word": "焚く",
