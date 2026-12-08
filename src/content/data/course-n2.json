@@ -9001,24 +9001,6 @@
        ]
       ]
      }
-    },
-    {
-     "kind": "kun",
-     "kana": "じゅんじる",
-     "example": {
-      "word": "準じる",
-      "reading": "じゅんじる",
-      "meaning": "to follow; to conform to",
-      "furigana": [
-       [
-        "準",
-        "じゅん"
-       ],
-       [
-        "じる"
-       ]
-      ]
-     }
     }
    ],
    "parts": [
@@ -9042,11 +9024,6 @@
      "start": 0,
      "end": 1,
      "sound": "じゅん"
-    },
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "じゅんじる"
     }
    ]
   },
