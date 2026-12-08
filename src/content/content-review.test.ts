@@ -111,4 +111,7 @@ test('N2 and N1 fixes from the independent review stay fixed', () => {
   expect(get('いい厄介払いだ。')).toContain('払[ばら]')
   expect(get('下痢止めです。')).toContain('止[ど]')
   expect(get('彼は冒険好きだ。')).toContain('好[ず]')
+  // Pass 4: 準じる is じゅん plus じる, not a kun reading; 襁 alone is swaddling cloth.
+  expect(card('準').readings.map((r) => r.kana)).toEqual(['じゅん'])
+  expect(card('襁').meaning).toContain('swaddling')
 })
