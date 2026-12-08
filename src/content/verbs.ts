@@ -1,4 +1,4 @@
-import type { Furigana } from './types'
+import { JLPT_LEVELS, type Furigana, type JlptLevel } from './types'
 import verbs from './data/verbs.json'
 
 export type VerbGroup = 'ru' | 'u' | 'irregular'
@@ -10,6 +10,8 @@ export interface Verb {
   /** The first sense only, so it fits under the verb. */
   meaning: string
   group: VerbGroup
+  /** N5 for the core verbs; higher verbs join practice once the learner reaches their level. */
+  level: JlptLevel
   furigana: Furigana
 }
 
@@ -25,11 +27,18 @@ export function verbFurigana(word: string, reading: string): Furigana {
   return [[chars.slice(0, i).join(''), reading.slice(0, reading.length - tail.length)], [tail]]
 }
 
-/** Common N5 verbs to practice verb forms on (built by scripts/build-verbs.ts). */
-export const VERBS: Verb[] = verbs.map((v) => ({
+/** Every verb that forms are practised on (built by scripts/build-verbs.ts). */
+export const ALL_VERBS: Verb[] = verbs.map((v) => ({
   ...v,
   group: v.group as VerbGroup,
+  level: v.level as JlptLevel,
   furigana: verbFurigana(v.word, v.reading),
 }))
 
-export const verbByWord = (w: string) => VERBS.find((v) => v.word === w)
+/** The common N5 verbs: the teach cards and placement use these. */
+export const VERBS: Verb[] = ALL_VERBS.filter((v) => v.level === 'N5')
+
+/** The verbs to practise on for a learner at this level: the N5 ones plus every higher verb up to it. */
+export const verbsUpTo = (level: JlptLevel): Verb[] => ALL_VERBS.filter((v) => JLPT_LEVELS.indexOf(v.level) <= JLPT_LEVELS.indexOf(level))
+
+export const verbByWord = (w: string) => ALL_VERBS.find((v) => v.word === w)

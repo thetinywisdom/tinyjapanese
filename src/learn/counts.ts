@@ -1,4 +1,5 @@
 import kana from '@/content/kana-course'
+import { verbsUpTo, type Verb } from '@/content/verbs'
 import { COURSE_LEVELS, courseLevelOfWord } from '@/content/levels'
 import { JLPT_LEVELS, type Course, type JlptLevel } from '@/content/types'
 import type { Progress } from '@/lib/progress/types'
@@ -28,3 +29,6 @@ export function currentLevel(course: Course, progress: Progress): JlptLevel {
   const levels = COURSE_LEVELS.filter((l) => JLPT_LEVELS.indexOf(l) >= from && course.kanji.some((k) => k.level === l))
   return levels.find((l) => course.kanji.some((k) => k.level === l && !(kanjiId(k.char) in progress.items))) ?? levels[levels.length - 1] ?? 'N5'
 }
+
+/** The verbs to practise forms on: the N5 ones, plus the higher verbs up to the level the learner has reached. */
+export const practiceVerbs = (course: Course, progress: Progress): Verb[] => verbsUpTo(currentLevel(course, progress))

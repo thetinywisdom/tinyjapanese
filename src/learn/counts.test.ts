@@ -30,3 +30,14 @@ test('kana count on their own', () => {
   const p = { ...emptyProgress(), items: { 'kana:あ': learnItem('kana:あ', 0), 'kana:ア': learnItem('kana:ア', 0) } }
   expect(counts(course, p)).toMatchObject({ kanaLearned: 2, kanaTotal: 208, kanjiLearned: 0 })
 })
+
+test('practice verbs follow the level a learner has reached', async () => {
+  const { loadAllLevels } = await import('@/content/levels')
+  const { practiceVerbs } = await import('./counts')
+  await loadAllLevels()
+  const words = (startLevel: 'N5' | 'N3' | 'N1') => practiceVerbs(course, { ...emptyProgress(), settings: { ...emptyProgress().settings, startLevel } }).map((v) => v.word)
+  expect(words('N5')).not.toContain('信じる')
+  expect(words('N3')).toContain('信じる')
+  expect(words('N3')).not.toContain('預ける')
+  expect(words('N1')).toContain('遮る')
+})

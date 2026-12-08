@@ -8,6 +8,7 @@ import { ROUND_LEAVE, ROUND_WHAT } from '@/components/learn/practice-state'
 import { RoundDone } from '@/components/learn/RoundDone'
 import { Button } from '@/components/ui/button'
 import course from '@/content/course'
+import { practiceVerbs } from '@/learn/counts'
 import { courseItem, reviewQuestions, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
@@ -57,6 +58,7 @@ export function makePracticeRound(progress: Progress, choice: PracticeChoice, se
   const allowed = choice.asks.length ? choice.asks.flatMap((a) => ASKED[a]) : null
   const rng = seeded(seed)
   const learned = (id: string) => id in progress.items
+  const verbs = practiceVerbs(course, progress)
   const picked: { item: LessonItem; before: ItemProgress; questions: Question[] }[] = []
   const lines = [...queues.values()]
   while (picked.length < PRACTICE_ROUND && lines.some((q) => q.length)) {
@@ -66,7 +68,7 @@ export function makePracticeRound(progress: Progress, choice: PracticeChoice, se
       while (q.length) {
         const before = q.shift()!
         const item = courseItem(course, before.id)!
-        const qs = reviewQuestions(item, before, course, rng, learned).filter((x) => !allowed || allowed.includes(x.type))
+        const qs = reviewQuestions(item, before, course, rng, learned, verbs).filter((x) => !allowed || allowed.includes(x.type))
         if (qs.length) {
           picked.push({ item, before, questions: qs })
           break

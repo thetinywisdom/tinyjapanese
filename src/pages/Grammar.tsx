@@ -16,6 +16,7 @@ import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
+import { practiceVerbs } from '@/learn/counts'
 import { GRAMMAR_COMING, GRAMMAR_LAST, useGrammar, useGrammarFailed } from '@/content/grammar'
 import { grammarCounts, grammarId, nextGrammar } from '@/learn/grammar'
 import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
@@ -119,7 +120,7 @@ function GrammarPage({ seed }: { seed?: number }) {
         <h1 className="sr-only">Practice</h1>
         <Practice
           key={round}
-          questions={lessonQuestions(items, course, seeded(base + round))}
+          questions={lessonQuestions(items, course, seeded(base + round), practiceVerbs(course, progress))}
           resume={paused ?? undefined}
           onLookAgain={(sofar) => {
             setPaused(sofar)

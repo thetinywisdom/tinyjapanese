@@ -14,6 +14,8 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
+import course from '@/content/course'
+import { practiceVerbs } from '@/learn/counts'
 import { seeded } from '@/learn/random'
 import { learnAll } from '@/learn/schedule'
 import { exceptionId, exceptionsOf, FORMS, formId, formsLearned, lessonPractice, nextForm, type VerbForm } from '@/learn/verbs'
@@ -109,7 +111,7 @@ export default function Verbs({ seed }: { seed?: number }) {
         <h1 className="sr-only">Practice</h1>
         <Practice
           key={round}
-          questions={lessonPractice(form, seeded(base + round))}
+          questions={lessonPractice(form, seeded(base + round), practiceVerbs(course, progress))}
           resume={paused ?? undefined}
           onLookAgain={(sofar) => {
             setPaused(sofar)
