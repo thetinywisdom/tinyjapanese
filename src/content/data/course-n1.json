@@ -72418,7 +72418,7 @@
    "id": "1242220",
    "word": "近眼",
    "reading": "きんがん",
-   "meaning": "nearsightedness; shortsightedness",
+   "meaning": "nearsightedness; myopia",
    "level": "N1",
    "kanji": [
     "近",
@@ -74036,22 +74036,6 @@
     [
      "気",
      "き"
-    ]
-   ]
-  },
-  {
-   "id": "1604010",
-   "word": "区々",
-   "reading": "まちまち",
-   "meaning": "various; diverse",
-   "level": "N1",
-   "kanji": [
-    "区"
-   ],
-   "furigana": [
-    [
-     "区々",
-     "まちまち"
     ]
    ]
   },
@@ -76093,12 +76077,8 @@
    ],
    "furigana": [
     [
-     "自",
-     "うぬ"
-    ],
-    [
-     "惚",
-     "ぼ"
+     "自惚",
+     "うぬぼ"
     ],
     [
      "れ"
@@ -83528,6 +83508,22 @@
    ]
   },
   {
+   "id": "1333240",
+   "word": "衆",
+   "reading": "しゅう",
+   "meaning": "the masses; crowd; group of people",
+   "level": "N1",
+   "kanji": [
+    "衆"
+   ],
+   "furigana": [
+    [
+     "衆",
+     "しゅう"
+    ]
+   ]
+  },
+  {
    "id": "1333910",
    "word": "住",
    "reading": "じゅう",
@@ -84658,7 +84654,7 @@
    "id": "1411560",
    "word": "代",
    "reading": "しろ",
-   "meaning": "price; substitute; space set aside (e.g. a margin)",
+   "meaning": "price; charge; substitute; margin (space set aside)",
    "level": "N1",
    "kanji": [
     "代"
@@ -97214,9 +97210,9 @@
   },
   {
    "id": "1212720",
-   "word": "慣用する",
-   "reading": "かんようする",
-   "meaning": "to use habitually; to be in common use",
+   "word": "慣用",
+   "reading": "かんよう",
+   "meaning": "common use; customary usage",
    "level": "N1",
    "kanji": [
     "慣",
@@ -97230,9 +97226,6 @@
     [
      "用",
      "よう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -105744,30 +105737,6 @@
    ]
   },
   {
-   "id": "1397740",
-   "word": "訴訟する",
-   "reading": "そしょうする",
-   "meaning": "to sue; to file a lawsuit",
-   "level": "N1",
-   "kanji": [
-    "訴",
-    "訟"
-   ],
-   "furigana": [
-    [
-     "訴",
-     "そ"
-    ],
-    [
-     "訟",
-     "しょう"
-    ],
-    [
-     "する"
-    ]
-   ]
-  },
-  {
    "id": "1396530",
    "word": "措置する",
    "reading": "そちする",
@@ -108158,9 +108127,9 @@
   },
   {
    "id": "1339740",
-   "word": "出直しする",
-   "reading": "でなおしする",
-   "meaning": "to start over; to make a fresh start",
+   "word": "出直し",
+   "reading": "でなおし",
+   "meaning": "fresh start; starting over",
    "level": "N1",
    "kanji": [
     "出",
@@ -108176,7 +108145,7 @@
      "なお"
     ],
     [
-     "しする"
+     "し"
     ]
    ]
   },
@@ -108687,9 +108656,9 @@
   },
   {
    "id": "1452020",
-   "word": "同感する",
-   "reading": "どうかんする",
-   "meaning": "to agree; to feel the same way",
+   "word": "同感",
+   "reading": "どうかん",
+   "meaning": "agreement; same opinion; sympathy",
    "level": "N1",
    "kanji": [
     "同",
@@ -108703,9 +108672,6 @@
     [
      "感",
      "かん"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -110616,9 +110582,9 @@
   },
   {
    "id": "1600460",
-   "word": "乗り換えする",
-   "reading": "のりかえする",
-   "meaning": "to transfer (trains, buses, etc.); to change",
+   "word": "乗り換え",
+   "reading": "のりかえ",
+   "meaning": "transfer (between trains, buses, etc.); change",
    "level": "N1",
    "kanji": [
     "乗",
@@ -110637,7 +110603,7 @@
      "か"
     ],
     [
-     "えする"
+     "え"
     ]
    ]
   },
@@ -116429,9 +116395,9 @@
   },
   {
    "id": "1606880",
-   "word": "割り算する",
-   "reading": "わりざんする",
-   "meaning": "to divide (arithmetic)",
+   "word": "割り算",
+   "reading": "わりざん",
+   "meaning": "division (arithmetic)",
    "level": "N1",
    "kanji": [
     "割",
@@ -116448,9 +116414,6 @@
     [
      "算",
      "ざん"
-    ],
-    [
-     "する"
     ]
    ]
   }
@@ -116736,7 +116699,6 @@
   "1330290": "授",
   "1330400": "樹",
   "1331530": "就",
-  "1333240": "衆",
   "1333330": "襲",
   "1333400": "蹴",
   "1333810": "醜",
@@ -116846,6 +116808,7 @@
   "1396910": "粗",
   "1397340": "素",
   "1397390": "朴",
+  "1397740": "訟",
   "1397800": "阻",
   "1397830": "遡",
   "1398030": "僧",
@@ -118674,11 +118637,6 @@
    "reading": "つく",
    "meaning": "to take (a post, seat); to assume (office)"
   },
-  "1333240": {
-   "word": "衆",
-   "reading": "しゅう",
-   "meaning": "great numbers (of people); numerical superiority"
-  },
   "1333330": {
    "word": "襲う",
    "reading": "おそう",
@@ -119223,6 +119181,11 @@
    "word": "素朴",
    "reading": "そぼく",
    "meaning": "simple; artless"
+  },
+  "1397740": {
+   "word": "訴訟",
+   "reading": "そしょう",
+   "meaning": "lawsuit; litigation"
   },
   "1397800": {
    "word": "阻む",
@@ -120122,7 +120085,7 @@
   "1515580": {
    "word": "呆れる",
    "reading": "あきれる",
-   "meaning": "to be amazed; to be shocked"
+   "meaning": "to be appalled; to be dumbfounded"
   },
   "1515700": {
    "word": "報酬",
@@ -120207,7 +120170,7 @@
   "1523400": {
    "word": "翻訳",
    "reading": "ほんやく",
-   "meaning": "translation; to translate"
+   "meaning": "translation"
   },
   "1523450": {
    "word": "凡そ",

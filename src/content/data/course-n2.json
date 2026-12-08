@@ -27933,7 +27933,7 @@
    "id": "1226760",
    "word": "客席",
    "reading": "きゃくせき",
-   "meaning": "audience seating; passenger seat",
+   "meaning": "audience seating; seats (for guests or passengers)",
    "level": "N2",
    "kanji": [
     "客",
@@ -34853,12 +34853,8 @@
    ],
    "furigana": [
     [
-     "余",
-     "よ"
-    ],
-    [
-     "所",
-     "そ"
+     "余所",
+     "よそ"
     ]
    ]
   },
@@ -37235,9 +37231,9 @@
   },
   {
    "id": "1291090",
-   "word": "差し引きする",
-   "reading": "さしひきする",
-   "meaning": "to deduct; to subtract",
+   "word": "差し引き",
+   "reading": "さしひき",
+   "meaning": "deduction; subtraction; balance",
    "level": "N2",
    "kanji": [
     "差",
@@ -37256,7 +37252,7 @@
      "ひ"
     ],
     [
-     "きする"
+     "き"
     ]
    ]
   },
