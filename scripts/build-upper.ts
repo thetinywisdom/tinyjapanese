@@ -23,7 +23,9 @@ const dataDir = join(root, 'src', 'content', 'data')
 const read = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T
 
 const kanji = read<Kanji[]>(join(dataDir, 'kanji.json'))
-const words = read<Word[]>(join(dataDir, 'words.json'))
+// Words a review found unfit to teach (a rare or dubious entry on the JLPT lists), by JMdict id.
+const drops = new Set(read<string[]>(join(root, 'scripts', 'kanji', 'word-drops.json')))
+const words = read<Word[]>(join(dataDir, 'words.json')).filter((w) => !drops.has(w.id))
 const examples = read<Record<string, Example[]>>(join(dataDir, 'examples.json'))
 const upper = read<Record<string, UpperKanji>>(join(root, 'scripts', 'kanji', 'upper.json'))
 

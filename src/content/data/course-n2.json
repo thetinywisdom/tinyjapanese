@@ -24759,7 +24759,7 @@
    "id": "1179330",
    "word": "奥さん",
    "reading": "おくさん",
-   "meaning": "wife; your wife",
+   "meaning": "(someone else's) wife; ma'am",
    "level": "N5",
    "kanji": [
     "奥"
@@ -24837,7 +24837,7 @@
    "id": "1201940",
    "word": "灰皿",
    "reading": "はいざら",
-   "meaning": "ashtray (old-fashioned)",
+   "meaning": "ashtray",
    "level": "N5",
    "kanji": [
     "灰",
@@ -24903,7 +24903,7 @@
    "id": "1227370",
    "word": "久しぶり",
    "reading": "ひさしぶり",
-   "meaning": "a long time (since the last time); first in a long time",
+   "meaning": "first time in a while; long time no see",
    "level": "N4",
    "kanji": [
     "久"
@@ -24922,7 +24922,7 @@
    "id": "1612770",
    "word": "お祝い",
    "reading": "おいわい",
-   "meaning": "congratulation; congratulations",
+   "meaning": "congratulations; celebration",
    "level": "N4",
    "kanji": [
     "祝"
@@ -25072,7 +25072,7 @@
    "id": "1599800",
    "word": "二階建て",
    "reading": "にかいだて",
-   "meaning": "two-storied building",
+   "meaning": "two-story building",
    "level": "N4",
    "kanji": [
     "二",
@@ -25101,7 +25101,7 @@
    "id": "1500800",
    "word": "復習",
    "reading": "ふくしゅう",
-   "meaning": "review; to review (a lesson)",
+   "meaning": "review (of a lesson)",
    "level": "N4",
    "kanji": [
     "復",
@@ -25122,7 +25122,7 @@
    "id": "1496890",
    "word": "布団",
    "reading": "ふとん",
-   "meaning": "futon; Japanese bedding consisting of a mattress and a duvet",
+   "meaning": "futon; Japanese bedding",
    "level": "N4",
    "kanji": [
     "布",
@@ -25160,7 +25160,7 @@
    "id": "1538870",
    "word": "輸入",
    "reading": "ゆにゅう",
-   "meaning": "import; to bring in",
+   "meaning": "import; importation",
    "level": "N4",
    "kanji": [
     "輸",
@@ -25283,7 +25283,7 @@
    "id": "1346370",
    "word": "召し上がる",
    "reading": "めしあがる",
-   "meaning": "to eat; to drink",
+   "meaning": "to eat; to drink (honorific)",
    "level": "N4",
    "kanji": [
     "召",
@@ -25460,7 +25460,7 @@
    "id": "1155780",
    "word": "偉い",
    "reading": "えらい",
-   "meaning": "great; excellent",
+   "meaning": "great; admirable; important (person)",
    "level": "N2",
    "kanji": [
     "偉"
@@ -25646,7 +25646,7 @@
    "id": "1983730",
    "word": "茶色い",
    "reading": "ちゃいろい",
-   "meaning": "light brown; tawny",
+   "meaning": "brown",
    "level": "N2",
    "kanji": [
     "茶",
@@ -25731,7 +25731,7 @@
    "id": "1153720",
    "word": "安易",
    "reading": "あんい",
-   "meaning": "easy; simple",
+   "meaning": "facile; easygoing; careless",
    "level": "N2",
    "kanji": [
     "安",
@@ -25902,7 +25902,7 @@
    "id": "1283850",
    "word": "高等",
    "reading": "こうとう",
-   "meaning": "high class; high grade",
+   "meaning": "advanced; higher; high-grade",
    "level": "N2",
    "kanji": [
     "高",
@@ -26202,7 +26202,7 @@
    "id": "1507180",
    "word": "平気",
    "reading": "へいき",
-   "meaning": "cool; calm",
+   "meaning": "calm; unconcerned; all right",
    "level": "N2",
    "kanji": [
     "平",
@@ -26291,7 +26291,7 @@
    "id": "1604080",
    "word": "真っ青",
    "reading": "まっさお",
-   "meaning": "deep blue; bright blue",
+   "meaning": "deep blue; deathly pale",
    "level": "N2",
    "kanji": [
     "真",
@@ -26315,7 +26315,7 @@
    "id": "1580620",
    "word": "真っ白",
    "reading": "まっしろ",
-   "meaning": "pure white; blank (e.g. mind, paper)",
+   "meaning": "pure white; blank",
    "level": "N2",
    "kanji": [
     "真",
@@ -26359,7 +26359,7 @@
    "id": "1544090",
    "word": "余計",
    "reading": "よけい",
-   "meaning": "extra; more",
+   "meaning": "unnecessary; excessive; all the more",
    "level": "N2",
    "kanji": [
     "余",
@@ -26562,7 +26562,7 @@
    "id": "1169720",
    "word": "引力",
    "reading": "いんりょく",
-   "meaning": "attraction (e.g. magnetic, gravitation); affinity",
+   "meaning": "gravitation; attraction; affinity",
    "level": "N2",
    "kanji": [
     "引",
@@ -26604,7 +26604,7 @@
    "id": "1550270",
    "word": "裏口",
    "reading": "うらぐち",
-   "meaning": "backdoor; rear entrance",
+   "meaning": "back door; rear entrance",
    "level": "N2",
    "kanji": [
     "裏",
@@ -26625,7 +26625,7 @@
    "id": "1473870",
    "word": "売り切れ",
    "reading": "うりきれ",
-   "meaning": "sold-out",
+   "meaning": "sold out",
    "level": "N2",
    "kanji": [
     "売",
@@ -26868,7 +26868,7 @@
    "id": "1612780",
    "word": "お帰り",
    "reading": "おかえり",
-   "meaning": "return; welcome home",
+   "meaning": "welcome home; return",
    "level": "N2",
    "kanji": [
     "帰"
@@ -26958,7 +26958,7 @@
    "id": "2826190",
    "word": "各々",
    "reading": "おのおの",
-   "meaning": "each; you (plural)",
+   "meaning": "each; every one",
    "level": "N2",
    "kanji": [
     "各"
@@ -27222,7 +27222,7 @@
    "id": "1589960",
    "word": "書留",
    "reading": "かきとめ",
-   "meaning": "registered mail; registered post",
+   "meaning": "registered mail",
    "level": "N2",
    "kanji": [
     "書",
@@ -27327,7 +27327,7 @@
    "id": "1207180",
    "word": "学力",
    "reading": "がくりょく",
-   "meaning": "scholarly ability; scholarship",
+   "meaning": "academic ability; scholastic attainment",
    "level": "N2",
    "kanji": [
     "学",
@@ -27435,7 +27435,7 @@
    "id": "1192940",
    "word": "果実",
    "reading": "かじつ",
-   "meaning": "fruit; nut",
+   "meaning": "fruit",
    "level": "N2",
    "kanji": [
     "果",
@@ -27718,7 +27718,7 @@
    "id": "1215910",
    "word": "関西",
    "reading": "かんさい",
-   "meaning": "Kansai (region comprising Kyoto, Osaka, Kobe and surrounding prefectures); Kansai (western half of Japan; during the feudal era)",
+   "meaning": "Kansai (the Osaka-Kyoto-Kobe region)",
    "level": "N2",
    "kanji": [
     "関",
@@ -27802,7 +27802,7 @@
    "id": "1216010",
    "word": "関東",
    "reading": "かんとう",
-   "meaning": "Kantō (region comprising Tokyo and surrounding prefectures); Kantō (eastern half of Japan; during the feudal era)",
+   "meaning": "Kantō region (Tokyo and surrounding prefectures)",
    "level": "N2",
    "kanji": [
     "関",
@@ -27870,7 +27870,7 @@
    "id": "1220560",
    "word": "期限",
    "reading": "きげん",
-   "meaning": "term; period",
+   "meaning": "deadline; time limit; period",
    "level": "N2",
    "kanji": [
     "期",
@@ -27912,7 +27912,7 @@
    "id": "1222460",
    "word": "気体",
    "reading": "きたい",
-   "meaning": "gas; vapour",
+   "meaning": "gas; vapor",
    "level": "N2",
    "kanji": [
     "気",
@@ -28017,7 +28017,7 @@
    "id": "1223120",
    "word": "規律",
    "reading": "きりつ",
-   "meaning": "order; observance",
+   "meaning": "discipline; order; rules",
    "level": "N2",
    "kanji": [
     "規",
@@ -28038,7 +28038,7 @@
    "id": "1242750",
    "word": "金魚",
    "reading": "きんぎょ",
-   "meaning": "goldfish (Carassius auratus)",
+   "meaning": "goldfish",
    "level": "N2",
    "kanji": [
     "金",
@@ -28101,7 +28101,7 @@
    "id": "1244520",
    "word": "苦情",
    "reading": "くじょう",
-   "meaning": "complaint; troubles",
+   "meaning": "complaint; grievance",
    "level": "N2",
    "kanji": [
     "苦",
@@ -28143,7 +28143,7 @@
    "id": "1250750",
    "word": "敬語",
    "reading": "けいご",
-   "meaning": "honorific; term of respect",
+   "meaning": "honorific language; polite speech",
    "level": "N2",
    "kanji": [
     "敬",
@@ -28253,7 +28253,7 @@
    "id": "1250450",
    "word": "形容動詞",
    "reading": "けいようどうし",
-   "meaning": "adjectival noun (in Japanese); quasi-adjective",
+   "meaning": "na-adjective; adjectival noun",
    "level": "N2",
    "kanji": [
     "形",
@@ -28326,7 +28326,7 @@
    "id": "1185510",
    "word": "下水",
    "reading": "げすい",
-   "meaning": "drainage; ditch",
+   "meaning": "sewage; sewer; drainage",
    "level": "N2",
    "kanji": [
     "下",
@@ -28452,7 +28452,7 @@
    "id": "1261500",
    "word": "原始",
    "reading": "げんし",
-   "meaning": "origin; beginning",
+   "meaning": "primitive; origin",
    "level": "N2",
    "kanji": [
     "原",
@@ -28620,7 +28620,7 @@
    "id": "1273820",
    "word": "公式",
    "reading": "こうしき",
-   "meaning": "official; formal",
+   "meaning": "official; formal; formula",
    "level": "N2",
    "kanji": [
     "公",
@@ -28683,7 +28683,7 @@
    "id": "1280990",
    "word": "耕地",
    "reading": "こうち",
-   "meaning": "arable land; plantation",
+   "meaning": "arable land; cultivated land",
    "level": "N2",
    "kanji": [
     "耕",
@@ -28819,7 +28819,7 @@
    "id": "1286160",
    "word": "国王",
    "reading": "こくおう",
-   "meaning": "king; queen",
+   "meaning": "king; monarch",
    "level": "N2",
    "kanji": [
     "国",
@@ -29067,7 +29067,7 @@
    "id": "1299280",
    "word": "雑音",
    "reading": "ざつおん",
-   "meaning": "noise (usu. unpleasant); interference (e.g. radio)",
+   "meaning": "noise; static (on radio, etc.)",
    "level": "N2",
    "kanji": [
     "雑",
@@ -29224,7 +29224,7 @@
    "id": "1315960",
    "word": "時間割",
    "reading": "じかんわり",
-   "meaning": "timetable (esp. a weekly school timetable); schedule",
+   "meaning": "timetable; class schedule",
    "level": "N2",
    "kanji": [
     "時",
@@ -29344,7 +29344,7 @@
    "id": "1185940",
    "word": "下町",
    "reading": "したまち",
-   "meaning": "low-lying part of a city (usu. containing shops, factories, etc.); Shitamachi (low-lying area of eastern Tokyo near Tokyo Bay, incl. Asakusa, Shitaya, Kanda, Fukugawa, Honjo, Nihonbashi, Kyobashi and surrounds)",
+   "meaning": "old downtown area; traditional working-class district",
    "level": "N2",
    "kanji": [
     "下",
@@ -29711,7 +29711,7 @@
    "id": "1325420",
    "word": "主語",
    "reading": "しゅご",
-   "meaning": "subject",
+   "meaning": "subject (of a sentence)",
    "level": "N2",
    "kanji": [
     "主",
@@ -29732,7 +29732,7 @@
    "id": "1340840",
    "word": "述語",
    "reading": "じゅつご",
-   "meaning": "predicate; predicate",
+   "meaning": "predicate",
    "level": "N2",
    "kanji": [
     "述",
@@ -29820,7 +29820,7 @@
    "id": "1356930",
    "word": "蒸気",
    "reading": "じょうき",
-   "meaning": "steam; vapour",
+   "meaning": "steam; vapor",
    "level": "N2",
    "kanji": [
     "蒸",
@@ -29904,7 +29904,7 @@
    "id": "1348370",
    "word": "小数",
    "reading": "しょうすう",
-   "meaning": "fraction (part of); decimal fraction",
+   "meaning": "decimal; decimal fraction",
    "level": "N2",
    "kanji": [
     "小",
@@ -29967,7 +29967,7 @@
    "id": "1351960",
    "word": "賞品",
    "reading": "しょうひん",
-   "meaning": "prize; trophy",
+   "meaning": "prize; award",
    "level": "N2",
    "kanji": [
     "賞",
@@ -30119,7 +30119,7 @@
    "id": "1344130",
    "word": "書道",
    "reading": "しょどう",
-   "meaning": "calligraphy (esp. Asian calligraphy based on Chinese characters)",
+   "meaning": "calligraphy",
    "level": "N2",
    "kanji": [
     "書",
@@ -30140,7 +30140,7 @@
    "id": "1583050",
    "word": "白髪",
    "reading": "しらが",
-   "meaning": "white hair; grey hair",
+   "meaning": "white hair; gray hair",
    "level": "N2",
    "kanji": [
     "白",
@@ -30178,7 +30178,7 @@
    "id": "1312820",
    "word": "資料",
    "reading": "しりょう",
-   "meaning": "material; materials",
+   "meaning": "materials; data; documents",
    "level": "N2",
    "kanji": [
     "資",
@@ -30199,7 +30199,7 @@
    "id": "1363600",
    "word": "真空",
    "reading": "しんくう",
-   "meaning": "vacuum; absolute void",
+   "meaning": "vacuum",
    "level": "N2",
    "kanji": [
     "真",
@@ -30440,7 +30440,7 @@
    "id": "1372060",
    "word": "水平線",
    "reading": "すいへいせん",
-   "meaning": "horizon (related to bodies of water)",
+   "meaning": "horizon (over the sea)",
    "level": "N2",
    "kanji": [
     "水",
@@ -30640,7 +30640,7 @@
    "id": "1375390",
    "word": "性質",
    "reading": "せいしつ",
-   "meaning": "nature (of a person); disposition",
+   "meaning": "nature; character; property (of a thing)",
    "level": "N2",
    "kanji": [
     "性",
@@ -30718,7 +30718,7 @@
    "id": "1375470",
    "word": "性能",
    "reading": "せいのう",
-   "meaning": "ability; performance",
+   "meaning": "performance; capability",
    "level": "N2",
    "kanji": [
     "性",
@@ -30739,7 +30739,7 @@
    "id": "1375520",
    "word": "性別",
    "reading": "せいべつ",
-   "meaning": "(distinction of) sex; gender",
+   "meaning": "sex; gender",
    "level": "N2",
    "kanji": [
     "性",
@@ -30807,7 +30807,7 @@
    "id": "1383560",
    "word": "赤道",
    "reading": "せきどう",
-   "meaning": "equator; (celestial) equator",
+   "meaning": "equator",
    "level": "N2",
    "kanji": [
     "赤",
@@ -30828,7 +30828,7 @@
    "id": "1596090",
    "word": "折角",
    "reading": "せっかく",
-   "meaning": "with trouble; at great pains",
+   "meaning": "with much trouble; specially; kindly",
    "level": "N2",
    "kanji": [
     "折",
@@ -31004,7 +31004,7 @@
    "id": "1401820",
    "word": "総理大臣",
    "reading": "そうりだいじん",
-   "meaning": "prime minister (as the head of a cabinet government); premier",
+   "meaning": "prime minister; premier",
    "level": "N2",
    "kanji": [
     "総",
@@ -31035,7 +31035,7 @@
    "id": "1402870",
    "word": "送料",
    "reading": "そうりょう",
-   "meaning": "postage; carriage",
+   "meaning": "shipping cost; postage",
    "level": "N2",
    "kanji": [
     "送",
@@ -31187,7 +31187,7 @@
    "id": "1409550",
    "word": "体制",
    "reading": "たいせい",
-   "meaning": "order; system",
+   "meaning": "system; structure; establishment",
    "level": "N2",
    "kanji": [
     "体",
@@ -31271,7 +31271,7 @@
    "id": "1412340",
    "word": "代名詞",
    "reading": "だいめいし",
-   "meaning": "pronoun; synonym",
+   "meaning": "pronoun; byword (for something)",
    "level": "N2",
    "kanji": [
     "代",
@@ -31380,7 +31380,7 @@
    "id": "1418760",
    "word": "短所",
    "reading": "たんしょ",
-   "meaning": "defect; demerit",
+   "meaning": "shortcoming; weak point",
    "level": "N2",
    "kanji": [
     "短",
@@ -31401,7 +31401,7 @@
    "id": "1417670",
    "word": "単数",
    "reading": "たんすう",
-   "meaning": "single; one",
+   "meaning": "singular (number)",
    "level": "N2",
    "kanji": [
     "単",
@@ -31574,7 +31574,7 @@
    "id": "1424690",
    "word": "中世",
    "reading": "ちゅうせい",
-   "meaning": "Middle Ages (in Japan esp. the Kamakura and Muromachi periods); medieval times",
+   "meaning": "Middle Ages; medieval times",
    "level": "N2",
    "kanji": [
     "中",
@@ -31595,7 +31595,7 @@
    "id": "1424710",
    "word": "中性",
    "reading": "ちゅうせい",
-   "meaning": "neutrality (incl. chemical, electrical, etc.); indifference",
+   "meaning": "neutrality; neutral; neuter (gender)",
    "level": "N2",
    "kanji": [
     "中",
@@ -31637,7 +31637,7 @@
    "id": "1425240",
    "word": "中年",
    "reading": "ちゅうねん",
-   "meaning": "middle-age; middle age",
+   "meaning": "middle age",
    "level": "N2",
    "kanji": [
     "中",
@@ -31721,7 +31721,7 @@
    "id": "1430240",
    "word": "頂点",
    "reading": "ちょうてん",
-   "meaning": "vertex; apex",
+   "meaning": "peak; apex; vertex",
    "level": "N2",
    "kanji": [
     "頂",
@@ -31742,7 +31742,7 @@
    "id": "1430080",
    "word": "長男",
    "reading": "ちょうなん",
-   "meaning": "eldest son (may be the only son); first-born son",
+   "meaning": "eldest son",
    "level": "N2",
    "kanji": [
     "長",
@@ -31989,7 +31989,7 @@
    "id": "1328020",
    "word": "手洗い",
    "reading": "てあらい",
-   "meaning": "washing one's hands; water (or basin, etc.) for washing one's hands",
+   "meaning": "washing one's hands; restroom",
    "level": "N2",
    "kanji": [
     "手",
@@ -32013,7 +32013,7 @@
    "id": "1435400",
    "word": "定員",
    "reading": "ていいん",
-   "meaning": "fixed number (of people); prescribed number (of regular personnel, students, etc.)",
+   "meaning": "capacity; fixed number of people",
    "level": "N2",
    "kanji": [
     "定",
@@ -32160,7 +32160,7 @@
    "id": "1328030",
    "word": "手前",
    "reading": "てまえ",
-   "meaning": "before oneself; in front of one",
+   "meaning": "this side (of); just before",
    "level": "N2",
    "kanji": [
     "手",
@@ -32181,7 +32181,7 @@
    "id": "1338710",
    "word": "出迎え",
    "reading": "でむかえ",
-   "meaning": "meeting; reception",
+   "meaning": "meeting (someone on arrival); welcome",
    "level": "N2",
    "kanji": [
     "出",
@@ -32247,7 +32247,7 @@
    "id": "1441660",
    "word": "点数",
    "reading": "てんすう",
-   "meaning": "marks; points",
+   "meaning": "score; points",
    "level": "N2",
    "kanji": [
     "点",
@@ -32399,7 +32399,7 @@
    "id": "1448730",
    "word": "灯台",
    "reading": "とうだい",
-   "meaning": "lighthouse; old-fashioned interior light fixture comprising a wooden pole with an oil-filled dish and a wick atop it",
+   "meaning": "lighthouse",
    "level": "N2",
    "kanji": [
     "灯",
@@ -32590,7 +32590,7 @@
    "id": "1445000",
    "word": "都心",
    "reading": "としん",
-   "meaning": "city centre (esp. of Tokyo); heart of a city",
+   "meaning": "city center (esp. of Tokyo); heart of a city",
    "level": "N2",
    "kanji": [
     "都",
@@ -32653,7 +32653,7 @@
    "id": "1581690",
    "word": "中指",
    "reading": "なかゆび",
-   "meaning": "middle finger; long finger",
+   "meaning": "middle finger",
    "level": "N2",
    "kanji": [
     "中",
@@ -32716,7 +32716,7 @@
    "id": "1464110",
    "word": "日時",
    "reading": "にちじ",
-   "meaning": "date and time (of a meeting, departure, etc.); days and hours",
+   "meaning": "date and time",
    "level": "N2",
    "kanji": [
     "日",
@@ -32805,7 +32805,7 @@
    "id": "1469050",
    "word": "年度",
    "reading": "ねんど",
-   "meaning": "fiscal year (usu. April 1 to March 31 in Japan); financial year",
+   "meaning": "fiscal year; school year",
    "level": "N2",
    "kanji": [
     "年",
@@ -33039,7 +33039,7 @@
    "id": "1478560",
    "word": "判事",
    "reading": "はんじ",
-   "meaning": "judge; judiciary",
+   "meaning": "judge",
    "level": "N2",
    "kanji": [
     "判",
@@ -33204,7 +33204,7 @@
    "id": "1486670",
    "word": "美容",
    "reading": "びよう",
-   "meaning": "beauty; good figure",
+   "meaning": "beauty; beauty care",
    "level": "N2",
    "kanji": [
     "美",
@@ -33265,7 +33265,7 @@
    "id": "1499940",
    "word": "風船",
    "reading": "ふうせん",
-   "meaning": "balloon (toy or decoration); balloon (hot-air or gas)",
+   "meaning": "balloon",
    "level": "N2",
    "kanji": [
     "風",
@@ -33286,7 +33286,7 @@
    "id": "1496240",
    "word": "付近",
    "reading": "ふきん",
-   "meaning": "neighborhood; neighbourhood",
+   "meaning": "vicinity; neighborhood",
    "level": "N2",
    "kanji": [
     "付",
@@ -33412,7 +33412,7 @@
    "id": "1493860",
    "word": "不通",
    "reading": "ふつう",
-   "meaning": "suspension; interruption",
+   "meaning": "suspension (of service); being cut off",
    "level": "N2",
    "kanji": [
     "不",
@@ -33454,7 +33454,7 @@
    "id": "1499480",
    "word": "部品",
    "reading": "ぶひん",
-   "meaning": "parts; accessories",
+   "meaning": "parts; components",
    "level": "N2",
    "kanji": [
     "部",
@@ -33475,7 +33475,7 @@
    "id": "1370780",
    "word": "吹雪",
    "reading": "ふぶき",
-   "meaning": "snow storm; blizzard",
+   "meaning": "snowstorm; blizzard",
    "level": "N2",
    "kanji": [
     "吹",
@@ -33534,7 +33534,7 @@
    "id": "1505510",
    "word": "文体",
    "reading": "ぶんたい",
-   "meaning": "literary style; form of (written) language (e.g. classical, modern)",
+   "meaning": "writing style; literary style",
    "level": "N2",
    "kanji": [
     "文",
@@ -33555,7 +33555,7 @@
    "id": "1507720",
    "word": "平日",
    "reading": "へいじつ",
-   "meaning": "weekday; ordinary days (i.e. non-holiday)",
+   "meaning": "weekday",
    "level": "N2",
    "kanji": [
     "平",
@@ -33639,7 +33639,7 @@
    "id": "1516980",
    "word": "方言",
    "reading": "ほうげん",
-   "meaning": "dialect; provincialism",
+   "meaning": "dialect",
    "level": "N2",
    "kanji": [
     "方",
@@ -33812,7 +33812,7 @@
    "id": "1524630",
    "word": "枚数",
    "reading": "まいすう",
-   "meaning": "the number of flat things; win-loss difference which influences the ranking of wrestlers",
+   "meaning": "number of sheets (of paper, etc.)",
    "level": "N2",
    "kanji": [
     "枚",
@@ -33880,7 +33880,7 @@
    "id": "1363260",
    "word": "真っ先",
    "reading": "まっさき",
-   "meaning": "the head; the foremost",
+   "meaning": "the very first; the forefront",
    "level": "N2",
    "kanji": [
     "真",
@@ -33904,7 +33904,7 @@
    "id": "1401420",
    "word": "窓口",
    "reading": "まどぐち",
-   "meaning": "counter; window",
+   "meaning": "service counter; point of contact",
    "level": "N2",
    "kanji": [
     "窓",
@@ -34185,7 +34185,7 @@
    "id": "1531810",
    "word": "名物",
    "reading": "めいぶつ",
-   "meaning": "famous product; special product",
+   "meaning": "local specialty; famous product",
    "level": "N2",
    "kanji": [
     "名",
@@ -34206,7 +34206,7 @@
    "id": "1535490",
    "word": "目上",
    "reading": "めうえ",
-   "meaning": "superior; superiors",
+   "meaning": "one's superiors; one's elders",
    "level": "N2",
    "kanji": [
     "目",
@@ -34227,7 +34227,7 @@
    "id": "1535320",
    "word": "目下",
    "reading": "めした",
-   "meaning": "subordinate; subordinates",
+   "meaning": "subordinate; one's junior",
    "level": "N2",
    "kanji": [
     "目",
@@ -34248,7 +34248,7 @@
    "id": "1535300",
    "word": "目印",
    "reading": "めじるし",
-   "meaning": "mark (for quick identification or recognition); sign",
+   "meaning": "mark; sign; landmark",
    "level": "N2",
    "kanji": [
     "目",
@@ -34419,7 +34419,7 @@
    "id": "1605370",
    "word": "薬缶",
    "reading": "やかん",
-   "meaning": "kettle; bald head",
+   "meaning": "kettle",
    "level": "N2",
    "kanji": [
     "薬",
@@ -34503,7 +34503,7 @@
    "id": "1538280",
    "word": "薬品",
    "reading": "やくひん",
-   "meaning": "medicine; drug",
+   "meaning": "medicine; chemicals",
    "level": "N2",
    "kanji": [
     "薬",
@@ -34634,7 +34634,7 @@
    "id": "1542820",
    "word": "夕立",
    "reading": "ゆうだち",
-   "meaning": "(sudden, heavy) shower (on a summer afternoon or evening); evening shower",
+   "meaning": "sudden evening shower (in summer)",
    "level": "N2",
    "kanji": [
     "夕",
@@ -34697,7 +34697,7 @@
    "id": "1584990",
    "word": "浴衣",
    "reading": "ゆかた",
-   "meaning": "yukata; light cotton kimono worn in the summer or used as a bathrobe",
+   "meaning": "yukata; light cotton summer kimono",
    "level": "N2",
    "kanji": [
     "浴",
@@ -34714,7 +34714,7 @@
    "id": "1448600",
    "word": "湯気",
    "reading": "ゆげ",
-   "meaning": "steam; vapour",
+   "meaning": "steam; vapor",
    "level": "N2",
    "kanji": [
     "湯",
@@ -34777,7 +34777,7 @@
    "id": "1546380",
    "word": "用途",
    "reading": "ようと",
-   "meaning": "use; service",
+   "meaning": "use; purpose; application",
    "level": "N2",
    "kanji": [
     "用",
@@ -34798,7 +34798,7 @@
    "id": "1794470",
    "word": "洋品店",
    "reading": "ようひんてん",
-   "meaning": "shop that handles Western-style apparel and accessories",
+   "meaning": "Western clothing store",
    "level": "N2",
    "kanji": [
     "洋",
@@ -34824,7 +34824,7 @@
    "id": "1546850",
    "word": "要領",
    "reading": "ようりょう",
-   "meaning": "point; gist",
+   "meaning": "knack; gist; main point",
    "level": "N2",
    "kanji": [
     "要",
@@ -34866,7 +34866,7 @@
    "id": "1307060",
    "word": "四つ角",
    "reading": "よつかど",
-   "meaning": "four corners; crossroads",
+   "meaning": "crossroads; intersection",
    "level": "N2",
    "kanji": [
     "四",
@@ -34911,7 +34911,7 @@
    "id": "1549900",
    "word": "理科",
    "reading": "りか",
-   "meaning": "science (natural sciences and related fields, incl. mathematics, engineering, medicine, etc.); faculties of science, engineering, medicine, etc. (at a university)",
+   "meaning": "science (school subject); natural sciences",
    "level": "N2",
    "kanji": [
     "理",
@@ -34953,7 +34953,7 @@
    "id": "1552230",
    "word": "流域",
    "reading": "りゅういき",
-   "meaning": "drainage basin; catchment basin",
+   "meaning": "river basin; drainage basin",
    "level": "N2",
    "kanji": [
     "流",
@@ -35245,7 +35245,7 @@
    "id": "1609130",
    "word": "生き生きする",
    "reading": "いきいきする",
-   "meaning": "(する) in a lively way; vividly",
+   "meaning": "to be lively; to be full of life",
    "level": "N2",
    "kanji": [
     "生"
@@ -35271,7 +35271,7 @@
    "id": "1160630",
    "word": "育児する",
    "reading": "いくじする",
-   "meaning": "(する) childcare; child-rearing",
+   "meaning": "to raise children; to look after a child",
    "level": "N2",
    "kanji": [
     "育",
@@ -35295,7 +35295,7 @@
    "id": "1164950",
    "word": "一定する",
    "reading": "いっていする",
-   "meaning": "to fix; to settle",
+   "meaning": "to be constant; to be fixed",
    "level": "N2",
    "kanji": [
     "一",
@@ -35319,7 +35319,7 @@
    "id": "1158390",
    "word": "移転する",
    "reading": "いてんする",
-   "meaning": "(する) moving; relocation",
+   "meaning": "to move; to relocate",
    "level": "N2",
    "kanji": [
     "移",
@@ -35343,7 +35343,7 @@
    "id": "1497360",
    "word": "浮かべる",
    "reading": "うかべる",
-   "meaning": "to float; to set afloat",
+   "meaning": "to float; to show (a smile, tears)",
    "level": "N2",
    "kanji": [
     "浮"
@@ -35362,7 +35362,7 @@
    "id": "1497420",
    "word": "浮く",
    "reading": "うく",
-   "meaning": "to float; to become merry",
+   "meaning": "to float; to be left over (money, time); to feel out of place",
    "level": "N2",
    "kanji": [
     "浮"
@@ -35381,7 +35381,7 @@
    "id": "1329640",
    "word": "受け持つ",
    "reading": "うけもつ",
-   "meaning": "to take (be in) charge of",
+   "meaning": "to be in charge of; to take charge of",
    "level": "N2",
    "kanji": [
     "受",
@@ -35492,7 +35492,7 @@
    "id": "1173710",
    "word": "映る",
    "reading": "うつる",
-   "meaning": "to be reflected; to harmonize with (harmonise)",
+   "meaning": "to be reflected; to appear (on screen); to suit",
    "level": "N2",
    "kanji": [
     "映"
@@ -35562,7 +35562,7 @@
    "id": "1178260",
    "word": "遠足する",
    "reading": "えんそくする",
-   "meaning": "(する) school trip; field trip",
+   "meaning": "to go on an outing; to go on a school trip",
    "level": "N2",
    "kanji": [
     "遠",
@@ -35586,7 +35586,7 @@
    "id": "1176510",
    "word": "延長する",
    "reading": "えんちょうする",
-   "meaning": "(する) extension; elongation",
+   "meaning": "to extend; to prolong",
    "level": "N2",
    "kanji": [
     "延",
@@ -35637,7 +35637,7 @@
    "id": "1612800",
    "word": "お代わりする",
    "reading": "おかわりする",
-   "meaning": "(する) another helping; second helping",
+   "meaning": "to have a second helping; to get a refill",
    "level": "N2",
    "kanji": [
     "代"
@@ -35697,7 +35697,7 @@
    "id": "1001950",
    "word": "お参りする",
    "reading": "おまいりする",
-   "meaning": "(する) visit (to a shrine, grave, etc.); worship",
+   "meaning": "to visit (a shrine, temple, or grave); to worship",
    "level": "N2",
    "kanji": [
     "参"
@@ -35746,7 +35746,7 @@
    "id": "1202560",
    "word": "開会する",
    "reading": "かいかいする",
-   "meaning": "(する) opening of a meeting",
+   "meaning": "to open a meeting",
    "level": "N2",
    "kanji": [
     "開",
@@ -35770,7 +35770,7 @@
    "id": "1200840",
    "word": "改札する",
    "reading": "かいさつする",
-   "meaning": "(する) examination of tickets",
+   "meaning": "to check tickets",
    "level": "N2",
    "kanji": [
     "改",
@@ -35794,7 +35794,7 @@
    "id": "1199000",
    "word": "解散する",
    "reading": "かいさんする",
-   "meaning": "(する) breaking up (a meeting, gathering, etc.); dispersal (e.g. of a crowd)",
+   "meaning": "to break up; to disperse; to dissolve",
    "level": "N2",
    "kanji": [
     "解",
@@ -35818,7 +35818,7 @@
    "id": "1200930",
    "word": "改正する",
    "reading": "かいせいする",
-   "meaning": "(する) revision; amendment",
+   "meaning": "to revise; to amend",
    "level": "N2",
    "kanji": [
     "改",
@@ -35842,7 +35842,7 @@
    "id": "1199080",
    "word": "解説する",
    "reading": "かいせつする",
-   "meaning": "(する) explanation; commentary",
+   "meaning": "to explain; to comment on",
    "level": "N2",
    "kanji": [
     "解",
@@ -35866,7 +35866,7 @@
    "id": "1201000",
    "word": "改造する",
    "reading": "かいぞうする",
-   "meaning": "(する) remodeling; remodelling",
+   "meaning": "to remodel; to convert; to modify",
    "level": "N2",
    "kanji": [
     "改",
@@ -35890,7 +35890,7 @@
    "id": "1202850",
    "word": "開通する",
    "reading": "かいつうする",
-   "meaning": "(する) opening (of a new road, railway, etc.); going into operation (e.g. telephone communication)",
+   "meaning": "to open (to traffic); to be opened (road, railway)",
    "level": "N2",
    "kanji": [
     "開",
@@ -35914,7 +35914,7 @@
    "id": "1199640",
    "word": "回転する",
    "reading": "かいてんする",
-   "meaning": "(する) rotation; revolution",
+   "meaning": "to rotate; to revolve; to spin",
    "level": "N2",
    "kanji": [
     "回",
@@ -35938,7 +35938,7 @@
    "id": "1199680",
    "word": "回答する",
    "reading": "かいとうする",
-   "meaning": "(する) reply; answer",
+   "meaning": "to reply; to answer",
    "level": "N2",
    "kanji": [
     "回",
@@ -35962,7 +35962,7 @@
    "id": "1199160",
    "word": "解答する",
    "reading": "かいとうする",
-   "meaning": "(する) answer; solution",
+   "meaning": "to answer; to solve",
    "level": "N2",
    "kanji": [
     "解",
@@ -35986,7 +35986,7 @@
    "id": "1199250",
    "word": "解放する",
    "reading": "かいほうする",
-   "meaning": "(する) release; unleashing",
+   "meaning": "to release; to liberate; to set free",
    "level": "N2",
    "kanji": [
     "解",
@@ -36010,7 +36010,7 @@
    "id": "1202950",
    "word": "開放する",
    "reading": "かいほうする",
-   "meaning": "(する) opening (a door, window, etc.); leaving open",
+   "meaning": "to open (to the public); to leave open",
    "level": "N2",
    "kanji": [
     "開",
@@ -36053,7 +36053,7 @@
    "id": "1184940",
    "word": "下降する",
    "reading": "かこうする",
-   "meaning": "(する) descent; fall",
+   "meaning": "to descend; to fall",
    "level": "N2",
    "kanji": [
     "下",
@@ -36115,7 +36115,7 @@
    "id": "1195790",
    "word": "課税する",
    "reading": "かぜいする",
-   "meaning": "(する) taxation",
+   "meaning": "to tax; to impose a tax",
    "level": "N2",
    "kanji": [
     "課",
@@ -36139,7 +36139,7 @@
    "id": "1190370",
    "word": "加速する",
    "reading": "かそくする",
-   "meaning": "(する) acceleration; speeding up",
+   "meaning": "to accelerate; to speed up",
    "level": "N2",
    "kanji": [
     "加",
@@ -36163,7 +36163,7 @@
    "id": "1511770",
    "word": "片付く",
    "reading": "かたづく",
-   "meaning": "to be put in order; to be put to rights",
+   "meaning": "to be tidied up; to be settled; to be put in order",
    "level": "N2",
    "kanji": [
     "片",
@@ -36206,7 +36206,7 @@
    "id": "1190470",
    "word": "加熱する",
    "reading": "かねつする",
-   "meaning": "(する) heating; application of heat",
+   "meaning": "to heat",
    "level": "N2",
    "kanji": [
     "加",
@@ -36230,7 +36230,7 @@
    "id": "1484320",
    "word": "被せる",
    "reading": "かぶせる",
-   "meaning": "to cover (with something); to put on (e.g. someone's head)",
+   "meaning": "to cover (with); to put on (a hat, lid, etc.)",
    "level": "N2",
    "kanji": [
     "被"
@@ -36249,7 +36249,7 @@
    "id": "1212780",
    "word": "換気する",
    "reading": "かんきする",
-   "meaning": "(する) ventilation",
+   "meaning": "to ventilate",
    "level": "N2",
    "kanji": [
     "換",
@@ -36273,7 +36273,7 @@
    "id": "1209920",
    "word": "乾燥する",
    "reading": "かんそうする",
-   "meaning": "(する) dryness; aridity",
+   "meaning": "to dry; to become dry",
    "level": "N2",
    "kanji": [
     "乾",
@@ -36297,7 +36297,7 @@
    "id": "1214980",
    "word": "観測する",
    "reading": "かんそくする",
-   "meaning": "(する) observation; survey",
+   "meaning": "to observe; to survey",
    "level": "N2",
    "kanji": [
     "観",
@@ -36321,7 +36321,7 @@
    "id": "1215010",
    "word": "観念する",
    "reading": "かんねんする",
-   "meaning": "(する) resignation (to one's fate); acceptance",
+   "meaning": "to resign oneself; to give up",
    "level": "N2",
    "kanji": [
     "観",
@@ -36345,7 +36345,7 @@
    "id": "1590950",
    "word": "乾杯する",
    "reading": "かんぱいする",
-   "meaning": "(する) toast; drink (in honor or celebration of someone or something)",
+   "meaning": "to toast; to drink a toast",
    "level": "N2",
    "kanji": [
     "乾",
@@ -36369,7 +36369,7 @@
    "id": "1423160",
    "word": "着替えする",
    "reading": "きがえする",
-   "meaning": "(する) changing clothes; change of clothes",
+   "meaning": "to change clothes",
    "level": "N2",
    "kanji": [
     "着",
@@ -36412,7 +36412,7 @@
    "id": "1223820",
    "word": "起床する",
    "reading": "きしょうする",
-   "meaning": "(する) rising (from one's bed); getting up",
+   "meaning": "to get up; to get out of bed",
    "level": "N2",
    "kanji": [
     "起",
@@ -36455,7 +36455,7 @@
    "id": "1227700",
    "word": "休業する",
    "reading": "きゅうぎょうする",
-   "meaning": "(する) suspension of business; temporary closure (of a store, school, etc.)",
+   "meaning": "to close temporarily; to suspend business",
    "level": "N2",
    "kanji": [
     "休",
@@ -36503,7 +36503,7 @@
    "id": "1227940",
    "word": "休息する",
    "reading": "きゅうそくする",
-   "meaning": "(する) rest; relief",
+   "meaning": "to rest; to take a break",
    "level": "N2",
    "kanji": [
     "休",
@@ -36527,7 +36527,7 @@
    "id": "1230350",
    "word": "給与する",
    "reading": "きゅうよする",
-   "meaning": "(する) allowance; grant",
+   "meaning": "to pay (a salary); to grant (an allowance)",
    "level": "N2",
    "kanji": [
     "給",
@@ -36551,7 +36551,7 @@
    "id": "1236200",
    "word": "強化する",
    "reading": "きょうかする",
-   "meaning": "(する) strengthening; intensifying",
+   "meaning": "to strengthen; to intensify",
    "level": "N2",
    "kanji": [
     "強",
@@ -36575,7 +36575,7 @@
    "id": "1282220",
    "word": "行列する",
    "reading": "ぎょうれつする",
-   "meaning": "(する) line; queue",
+   "meaning": "to line up; to queue",
    "level": "N2",
    "kanji": [
     "行",
@@ -36599,7 +36599,7 @@
    "id": "1245730",
    "word": "空想する",
    "reading": "くうそうする",
-   "meaning": "(する) daydream; fantasy",
+   "meaning": "to daydream; to fantasize",
    "level": "N2",
    "kanji": [
     "空",
@@ -36647,7 +36647,7 @@
    "id": "1244530",
    "word": "苦心する",
    "reading": "くしんする",
-   "meaning": "(する) pains; hard work",
+   "meaning": "to take pains; to work hard (at)",
    "level": "N2",
    "kanji": [
     "苦",
@@ -36709,7 +36709,7 @@
    "id": "1278220",
    "word": "工夫する",
    "reading": "くふうする",
-   "meaning": "(する) devising (a way); contriving",
+   "meaning": "to devise; to come up with (a way)",
    "level": "N2",
    "kanji": [
     "工",
@@ -36760,7 +36760,7 @@
    "id": "1252490",
    "word": "警備する",
    "reading": "けいびする",
-   "meaning": "(する) defense; defence",
+   "meaning": "to guard; to defend",
    "level": "N2",
    "kanji": [
     "警",
@@ -36784,7 +36784,7 @@
    "id": "1185170",
    "word": "下車する",
    "reading": "げしゃする",
-   "meaning": "(する) alighting (from a train, bus, etc.); getting off",
+   "meaning": "to get off (a train, bus, etc.)",
    "level": "N2",
    "kanji": [
     "下",
@@ -36808,7 +36808,7 @@
    "id": "1259440",
    "word": "見学する",
    "reading": "けんがくする",
-   "meaning": "(する) inspection; study by observation",
+   "meaning": "to tour (for study); to observe",
    "level": "N2",
    "kanji": [
     "見",
@@ -36832,7 +36832,7 @@
    "id": "1271970",
    "word": "交差する",
    "reading": "こうさする",
-   "meaning": "(する) crossing; intersection",
+   "meaning": "to cross; to intersect",
    "level": "N2",
    "kanji": [
     "交",
@@ -36856,7 +36856,7 @@
    "id": "1278130",
    "word": "工事する",
    "reading": "こうじする",
-   "meaning": "(する) construction work",
+   "meaning": "to do construction work",
    "level": "N2",
    "kanji": [
     "工",
@@ -36880,7 +36880,7 @@
    "id": "1281180",
    "word": "肯定する",
    "reading": "こうていする",
-   "meaning": "(する) affirmation",
+   "meaning": "to affirm; to acknowledge",
    "level": "N2",
    "kanji": [
     "肯",
@@ -36904,7 +36904,7 @@
    "id": "1285140",
    "word": "合同する",
    "reading": "ごうどうする",
-   "meaning": "(する) combination; union",
+   "meaning": "to combine; to unite",
    "level": "N2",
    "kanji": [
     "合",
@@ -36928,7 +36928,7 @@
    "id": "1274550",
    "word": "公表する",
    "reading": "こうひょうする",
-   "meaning": "(する) official announcement; proclamation",
+   "meaning": "to announce publicly; to make public",
    "level": "N2",
    "kanji": [
     "公",
@@ -36952,7 +36952,7 @@
    "id": "1578780",
    "word": "紅葉する",
    "reading": "こうようする",
-   "meaning": "(する) leaves turning red (in autumn); red leaves",
+   "meaning": "to turn red (of autumn leaves)",
    "level": "N2",
    "kanji": [
     "紅",
@@ -36976,7 +36976,7 @@
    "id": "1272580",
    "word": "交流する",
    "reading": "こうりゅうする",
-   "meaning": "(する) exchange (e.g. cultural); interchange",
+   "meaning": "to interact; to exchange (culturally, etc.)",
    "level": "N2",
    "kanji": [
     "交",
@@ -37000,7 +37000,7 @@
    "id": "1285390",
    "word": "合流する",
    "reading": "ごうりゅうする",
-   "meaning": "(する) confluence (of rivers); flowing together",
+   "meaning": "to merge; to join up; to flow together",
    "level": "N2",
    "kanji": [
     "合",
@@ -37072,7 +37072,7 @@
    "id": "1593330",
    "word": "言付ける",
    "reading": "ことづける",
-   "meaning": "to have someone send (a message, parcel, etc.); to send (via someone else)",
+   "meaning": "to send word (via someone); to leave a message",
    "level": "N2",
    "kanji": [
     "言",
@@ -37134,7 +37134,7 @@
    "id": "1290360",
    "word": "混合する",
    "reading": "こんごうする",
-   "meaning": "(する) mixing; mixture",
+   "meaning": "to mix; to blend",
    "level": "N2",
    "kanji": [
     "混",
@@ -37158,7 +37158,7 @@
    "id": "1296440",
    "word": "在学する",
    "reading": "ざいがくする",
-   "meaning": "(する) attending (school, college, etc.); being enrolled",
+   "meaning": "to be enrolled (at a school)",
    "level": "N2",
    "kanji": [
     "在",
@@ -37182,7 +37182,7 @@
    "id": "1294850",
    "word": "採点する",
    "reading": "さいてんする",
-   "meaning": "(する) marking; grading",
+   "meaning": "to grade; to mark; to score",
    "level": "N2",
    "kanji": [
     "採",
@@ -37206,7 +37206,7 @@
    "id": "1297760",
    "word": "作成する",
    "reading": "さくせいする",
-   "meaning": "(する) making (a report, plan, contract, etc.); drawing up",
+   "meaning": "to draw up; to make (a document, plan, etc.)",
    "level": "N2",
    "kanji": [
     "作",
@@ -37230,7 +37230,7 @@
    "id": "1418260",
    "word": "探る",
    "reading": "さぐる",
-   "meaning": "to feel around for; to fumble for",
+   "meaning": "to search for; to probe; to feel around for",
    "level": "N2",
    "kanji": [
     "探"
@@ -37249,7 +37249,7 @@
    "id": "1291090",
    "word": "差し引きする",
    "reading": "さしひきする",
-   "meaning": "(する) deduction; subtraction",
+   "meaning": "to deduct; to subtract",
    "level": "N2",
    "kanji": [
     "差",
@@ -37295,7 +37295,7 @@
    "id": "1556740",
    "word": "冷ます",
    "reading": "さます",
-   "meaning": "to cool (e.g. from a high temperature to room temperature); to let cool",
+   "meaning": "to cool (down); to let cool; to dampen",
    "level": "N2",
    "kanji": [
     "冷"
@@ -37357,7 +37357,7 @@
    "id": "1315790",
    "word": "持参する",
    "reading": "じさんする",
-   "meaning": "(する) bringing; taking",
+   "meaning": "to bring (with one); to take",
    "level": "N2",
    "kanji": [
     "持",
@@ -37381,7 +37381,7 @@
    "id": "1307250",
    "word": "四捨五入する",
    "reading": "ししゃごにゅうする",
-   "meaning": "(する) rounding (off; a number); rounding half away from zero",
+   "meaning": "to round off (a number)",
    "level": "N2",
    "kanji": [
     "四",
@@ -37415,7 +37415,7 @@
    "id": "1317900",
    "word": "自習する",
    "reading": "じしゅうする",
-   "meaning": "(する) self-study; teaching oneself",
+   "meaning": "to study by oneself; to teach oneself",
    "level": "N2",
    "kanji": [
     "自",
@@ -37458,7 +37458,7 @@
    "id": "1185370",
    "word": "下書きする",
    "reading": "したがきする",
-   "meaning": "(する) draft; rough copy",
+   "meaning": "to make a rough draft",
    "level": "N2",
    "kanji": [
     "下",
@@ -37506,7 +37506,7 @@
    "id": "1321200",
    "word": "実習する",
    "reading": "じっしゅうする",
-   "meaning": "(する) practice (in the field); training (esp. practical and hands-on)",
+   "meaning": "to practice (in the field); to train hands-on",
    "level": "N2",
    "kanji": [
     "実",
@@ -37530,7 +37530,7 @@
    "id": "1320250",
    "word": "失恋する",
    "reading": "しつれんする",
-   "meaning": "(する) disappointed love; broken heart",
+   "meaning": "to be heartbroken; to be disappointed in love",
    "level": "N2",
    "kanji": [
     "失",
@@ -37554,7 +37554,7 @@
    "id": "1309910",
    "word": "指定する",
    "reading": "していする",
-   "meaning": "(する) designation; specification",
+   "meaning": "to designate; to specify",
    "level": "N2",
    "kanji": [
     "指",
@@ -37578,7 +37578,7 @@
    "id": "1322120",
    "word": "写生する",
    "reading": "しゃせいする",
-   "meaning": "(する) sketching; drawing from nature",
+   "meaning": "to sketch (from life)",
    "level": "N2",
    "kanji": [
     "写",
@@ -37602,7 +37602,7 @@
    "id": "1333600",
    "word": "集会する",
    "reading": "しゅうかいする",
-   "meaning": "(する) meeting; assembly",
+   "meaning": "to meet; to assemble",
    "level": "N2",
    "kanji": [
     "集",
@@ -37626,7 +37626,7 @@
    "id": "2841455",
    "word": "住居する",
    "reading": "じゅうきょする",
-   "meaning": "(する) dwelling; house",
+   "meaning": "to reside; to dwell",
    "level": "N2",
    "kanji": [
     "住",
@@ -37650,7 +37650,7 @@
    "id": "1333620",
    "word": "集金する",
    "reading": "しゅうきんする",
-   "meaning": "(する) money collection",
+   "meaning": "to collect money (payments, dues)",
    "level": "N2",
    "kanji": [
     "集",
@@ -37674,7 +37674,7 @@
    "id": "1333680",
    "word": "集合する",
    "reading": "しゅうごうする",
-   "meaning": "(する) meeting up; gathering",
+   "meaning": "to gather; to assemble; to meet up",
    "level": "N2",
    "kanji": [
     "集",
@@ -37698,7 +37698,7 @@
    "id": "1333040",
    "word": "終了する",
    "reading": "しゅうりょうする",
-   "meaning": "(する) end; close",
+   "meaning": "to end; to finish",
    "level": "N2",
    "kanji": [
     "終",
@@ -37722,7 +37722,7 @@
    "id": "1329740",
    "word": "受験する",
    "reading": "じゅけんする",
-   "meaning": "(する) taking an examination (esp. for entrance to a school or university)",
+   "meaning": "to take an exam (esp. an entrance exam)",
    "level": "N2",
    "kanji": [
     "受",
@@ -37746,7 +37746,7 @@
    "id": "1338600",
    "word": "出勤する",
    "reading": "しゅっきんする",
-   "meaning": "(する) going to work; leaving for work",
+   "meaning": "to go to work; to report for work",
    "level": "N2",
    "kanji": [
     "出",
@@ -37770,7 +37770,7 @@
    "id": "1350140",
    "word": "消化する",
    "reading": "しょうかする",
-   "meaning": "(する) digestion (of food)",
+   "meaning": "to digest",
    "level": "N2",
    "kanji": [
     "消",
@@ -37794,7 +37794,7 @@
    "id": "1352710",
    "word": "上下する",
    "reading": "じょうげする",
-   "meaning": "(する) going up and down; rising and falling",
+   "meaning": "to go up and down; to rise and fall",
    "level": "N2",
    "kanji": [
     "上",
@@ -37818,7 +37818,7 @@
    "id": "1355270",
    "word": "乗車する",
    "reading": "じょうしゃする",
-   "meaning": "(する) boarding (a train, bus, etc.); getting into (e.g. a taxi)",
+   "meaning": "to board (a train, bus, etc.); to get in (a taxi)",
    "level": "N2",
    "kanji": [
     "乗",
@@ -37842,7 +37842,7 @@
    "id": "1350270",
    "word": "消毒する",
    "reading": "しょうどくする",
-   "meaning": "(する) disinfection; sterilization",
+   "meaning": "to disinfect; to sterilize",
    "level": "N2",
    "kanji": [
     "消",
@@ -37866,7 +37866,7 @@
    "id": "1356960",
    "word": "蒸発する",
    "reading": "じょうはつする",
-   "meaning": "(する) evaporation",
+   "meaning": "to evaporate; to vanish",
    "level": "N2",
    "kanji": [
     "蒸",
@@ -37890,7 +37890,7 @@
    "id": "1346230",
    "word": "勝負する",
    "reading": "しょうぶする",
-   "meaning": "(する) match; contest",
+   "meaning": "to compete; to have a match",
    "level": "N2",
    "kanji": [
     "勝",
@@ -37914,7 +37914,7 @@
    "id": "1580280",
    "word": "小便する",
    "reading": "しょうべんする",
-   "meaning": "(する) urine; piss",
+   "meaning": "to urinate; to pee",
    "level": "N2",
    "kanji": [
     "小",
@@ -37938,7 +37938,7 @@
    "id": "1351120",
    "word": "省略する",
    "reading": "しょうりゃくする",
-   "meaning": "(する) omission; leaving out",
+   "meaning": "to omit; to abbreviate",
    "level": "N2",
    "kanji": [
     "省",
@@ -37981,7 +37981,7 @@
    "id": "1374810",
    "word": "制作する",
    "reading": "せいさくする",
-   "meaning": "(する) work (film, book)",
+   "meaning": "to produce (a film, artwork); to create",
    "level": "N2",
    "kanji": [
     "制",
@@ -38005,7 +38005,7 @@
    "id": "1378240",
    "word": "清書する",
    "reading": "せいしょする",
-   "meaning": "(する) fair copy; clean copy",
+   "meaning": "to make a clean copy",
    "level": "N2",
    "kanji": [
     "清",
@@ -38029,7 +38029,7 @@
    "id": "1378320",
    "word": "清掃する",
    "reading": "せいそうする",
-   "meaning": "(する) cleaning; clean-up",
+   "meaning": "to clean; to clean up",
    "level": "N2",
    "kanji": [
     "清",
@@ -38053,7 +38053,7 @@
    "id": "1379230",
    "word": "生存する",
    "reading": "せいぞんする",
-   "meaning": "(する) existence; being",
+   "meaning": "to exist; to survive",
    "level": "N2",
    "kanji": [
     "生",
@@ -38077,7 +38077,7 @@
    "id": "1379370",
    "word": "生長する",
    "reading": "せいちょうする",
-   "meaning": "(する) growth (of a plant)",
+   "meaning": "to grow (of plants)",
    "level": "N2",
    "kanji": [
     "生",
@@ -38101,7 +38101,7 @@
    "id": "1375880",
    "word": "成立する",
    "reading": "せいりつする",
-   "meaning": "(する) formation; establishment",
+   "meaning": "to be formed; to be established; to come into being",
    "level": "N2",
    "kanji": [
     "成",
@@ -38149,7 +38149,7 @@
    "id": "1385370",
    "word": "接近する",
    "reading": "せっきんする",
-   "meaning": "(する) getting closer; drawing nearer",
+   "meaning": "to approach; to draw near",
    "level": "N2",
    "kanji": [
     "接",
@@ -38192,7 +38192,7 @@
    "id": "1385480",
    "word": "接続する",
    "reading": "せつぞくする",
-   "meaning": "(する) connection; attachment",
+   "meaning": "to connect; to join",
    "level": "N2",
    "kanji": [
     "接",
@@ -38216,7 +38216,7 @@
    "id": "1392910",
    "word": "前後する",
    "reading": "ぜんごする",
-   "meaning": "(する) inversion; reversion",
+   "meaning": "to get out of order; to go back and forth",
    "level": "N2",
    "kanji": [
     "前",
@@ -38240,7 +38240,7 @@
    "id": "1389810",
    "word": "専制する",
    "reading": "せんせいする",
-   "meaning": "(する) despotism; autocracy",
+   "meaning": "to rule despotically",
    "level": "N2",
    "kanji": [
     "専",
@@ -38264,7 +38264,7 @@
    "id": "1400820",
    "word": "相違する",
    "reading": "そういする",
-   "meaning": "(する) difference; discrepancy",
+   "meaning": "to differ; to be different",
    "level": "N2",
    "kanji": [
     "相",
@@ -38288,7 +38288,7 @@
    "id": "1403200",
    "word": "増減する",
    "reading": "ぞうげんする",
-   "meaning": "(する) increase and decrease; fluctuation",
+   "meaning": "to increase and decrease; to fluctuate",
    "level": "N2",
    "kanji": [
     "増",
@@ -38312,7 +38312,7 @@
    "id": "1403720",
    "word": "造船する",
    "reading": "ぞうせんする",
-   "meaning": "(する) shipbuilding",
+   "meaning": "to build ships",
    "level": "N2",
    "kanji": [
     "造",
@@ -38336,7 +38336,7 @@
    "id": "1403310",
    "word": "増大する",
    "reading": "ぞうだいする",
-   "meaning": "(する) enlargement; increase",
+   "meaning": "to increase; to enlarge",
    "level": "N2",
    "kanji": [
     "増",
@@ -38360,7 +38360,7 @@
    "id": "1402850",
    "word": "送別する",
    "reading": "そうべつする",
-   "meaning": "(する) farewell; send-off",
+   "meaning": "to see off; to bid farewell",
    "level": "N2",
    "kanji": [
     "送",
@@ -38384,7 +38384,7 @@
    "id": "1405030",
    "word": "速達する",
    "reading": "そくたつする",
-   "meaning": "(する) express; special delivery",
+   "meaning": "to send by express delivery",
    "level": "N2",
    "kanji": [
     "速",
@@ -38408,7 +38408,7 @@
    "id": "1404570",
    "word": "測定する",
    "reading": "そくていする",
-   "meaning": "(する) measurement",
+   "meaning": "to measure",
    "level": "N2",
    "kanji": [
     "測",
@@ -38432,7 +38432,7 @@
    "id": "1404590",
    "word": "測量する",
    "reading": "そくりょうする",
-   "meaning": "(する) measurement; surveying",
+   "meaning": "to survey; to measure",
    "level": "N2",
    "kanji": [
     "測",
@@ -38456,7 +38456,7 @@
    "id": "1406140",
    "word": "存じる",
    "reading": "ぞんじる",
-   "meaning": "to know; to be aware (of)",
+   "meaning": "to know; to think (humble)",
    "level": "N2",
    "kanji": [
     "存"
@@ -38475,7 +38475,7 @@
    "id": "1410080",
    "word": "対照する",
    "reading": "たいしょうする",
-   "meaning": "(する) contrast; antithesis",
+   "meaning": "to contrast; to compare",
    "level": "N2",
    "kanji": [
     "対",
@@ -38640,7 +38640,7 @@
    "id": "1419660",
    "word": "断水する",
    "reading": "だんすいする",
-   "meaning": "(する) suspension of water supply; water outage",
+   "meaning": "to cut off the water supply",
    "level": "N2",
    "kanji": [
     "断",
@@ -38664,7 +38664,7 @@
    "id": "1419740",
    "word": "断定する",
    "reading": "だんていする",
-   "meaning": "(する) conclusion; decision",
+   "meaning": "to conclude; to state definitively",
    "level": "N2",
    "kanji": [
     "断",
@@ -38712,7 +38712,7 @@
    "id": "1429410",
    "word": "超過する",
    "reading": "ちょうかする",
-   "meaning": "(する) excess; surplus",
+   "meaning": "to exceed; to go over (a limit)",
    "level": "N2",
    "kanji": [
     "超",
@@ -38736,7 +38736,7 @@
    "id": "1431440",
    "word": "直通する",
    "reading": "ちょくつうする",
-   "meaning": "(する) direct line; direct communication",
+   "meaning": "to connect directly; to run direct (to)",
    "level": "N2",
    "kanji": [
     "直",
@@ -38760,7 +38760,7 @@
    "id": "1427220",
    "word": "貯蔵する",
    "reading": "ちょぞうする",
-   "meaning": "(する) storage; preservation",
+   "meaning": "to store; to preserve",
    "level": "N2",
    "kanji": [
     "貯",
@@ -38860,7 +38860,7 @@
    "id": "1432460",
    "word": "追加する",
    "reading": "ついかする",
-   "meaning": "(する) addition; supplement",
+   "meaning": "to add; to append",
    "level": "N2",
    "kanji": [
     "追",
@@ -38884,7 +38884,7 @@
    "id": "1433140",
    "word": "通勤する",
    "reading": "つうきんする",
-   "meaning": "(する) commuting to work",
+   "meaning": "to commute to work",
    "level": "N2",
    "kanji": [
     "通",
@@ -38908,7 +38908,7 @@
    "id": "1433470",
    "word": "通知する",
    "reading": "つうちする",
-   "meaning": "(する) notice; notification",
+   "meaning": "to notify; to inform",
    "level": "N2",
    "kanji": [
     "通",
@@ -38932,7 +38932,7 @@
    "id": "1433570",
    "word": "通用する",
    "reading": "つうようする",
-   "meaning": "to be accepted (e.g. of a way of thinking); to work (of an excuse, trick, etc.)",
+   "meaning": "to be accepted; to be valid; to work (of an excuse)",
    "level": "N2",
    "kanji": [
     "通",
@@ -38956,7 +38956,7 @@
    "id": "1456780",
    "word": "突き当たる",
    "reading": "つきあたる",
-   "meaning": "to run into; to collide with",
+   "meaning": "to run into; to come to the end (of a street)",
    "level": "N2",
    "kanji": [
     "突",
@@ -39040,7 +39040,7 @@
    "id": "1441900",
    "word": "伝わる",
    "reading": "つたわる",
-   "meaning": "to spread (of a rumour, news, etc.); to travel",
+   "meaning": "to spread (of news); to be conveyed; to be handed down",
    "level": "N2",
    "kanji": [
     "伝"
@@ -39086,7 +39086,7 @@
    "id": "1240820",
    "word": "努める",
    "reading": "つとめる",
-   "meaning": "to endeavor (to do); to endeavour",
+   "meaning": "to endeavor; to strive",
    "level": "N2",
    "kanji": [
     "努"
@@ -39124,7 +39124,7 @@
    "id": "1434250",
    "word": "低下する",
    "reading": "ていかする",
-   "meaning": "(する) fall; decline",
+   "meaning": "to fall; to decline; to drop",
    "level": "N2",
    "kanji": [
     "低",
@@ -39148,7 +39148,7 @@
    "id": "1434920",
    "word": "停止する",
    "reading": "ていしする",
-   "meaning": "(する) stoppage; coming to a stop",
+   "meaning": "to stop; to suspend",
    "level": "N2",
    "kanji": [
     "停",
@@ -39172,7 +39172,7 @@
    "id": "1434960",
    "word": "停車する",
    "reading": "ていしゃする",
-   "meaning": "(する) stopping (of a train, car, etc.); stop",
+   "meaning": "to stop (of a train, car, etc.)",
    "level": "N2",
    "kanji": [
     "停",
@@ -39196,7 +39196,7 @@
    "id": "1435020",
    "word": "停電する",
    "reading": "ていでんする",
-   "meaning": "(する) power outage; power failure",
+   "meaning": "to have a power outage; (power) to go out",
    "level": "N2",
    "kanji": [
     "停",
@@ -39220,7 +39220,7 @@
    "id": "1339910",
    "word": "出入りする",
    "reading": "でいりする",
-   "meaning": "(する) going in and out; entering and exiting",
+   "meaning": "to go in and out; to frequent",
    "level": "N2",
    "kanji": [
     "出",
@@ -39244,7 +39244,7 @@
    "id": "1328250",
    "word": "手入れする",
    "reading": "ていれする",
-   "meaning": "(する) care; looking after",
+   "meaning": "to maintain; to take care of",
    "level": "N2",
    "kanji": [
     "手",
@@ -39321,7 +39321,7 @@
    "id": "1350860",
    "word": "照る",
    "reading": "てる",
-   "meaning": "to shine; to look slightly upward (of a noh mask; indicating joy, etc.)",
+   "meaning": "to shine; to be sunny",
    "level": "N2",
    "kanji": [
     "照"
@@ -39340,7 +39340,7 @@
    "id": "1704220",
    "word": "転々する",
    "reading": "てんてんする",
-   "meaning": "(する) moving from place to place; being passed around repeatedly",
+   "meaning": "to move from place to place; to change hands often",
    "level": "N2",
    "kanji": [
     "転"
@@ -39363,7 +39363,7 @@
    "id": "1451350",
    "word": "動作する",
    "reading": "どうさする",
-   "meaning": "(する) operation (of a machine, software, etc.); running",
+   "meaning": "to operate; to run (of a machine, software)",
    "level": "N2",
    "kanji": [
     "動",
@@ -39387,7 +39387,7 @@
    "id": "1444800",
    "word": "登場する",
    "reading": "とうじょうする",
-   "meaning": "(する) entrance (on the stage); appearance (in a book, film, etc.)",
+   "meaning": "to appear (on stage, in a story); to enter",
    "level": "N2",
    "kanji": [
     "登",
@@ -39411,7 +39411,7 @@
    "id": "1447270",
    "word": "投書する",
    "reading": "とうしょする",
-   "meaning": "(する) letter (e.g. of complaint); letter to the editor",
+   "meaning": "to write a letter (to the editor, etc.)",
    "level": "N2",
    "kanji": [
     "投",
@@ -39435,7 +39435,7 @@
    "id": "1546050",
    "word": "溶く",
    "reading": "とく",
-   "meaning": "to mix (e.g. water with flour); to dissolve (salt in water, paint, etc.)",
+   "meaning": "to dissolve; to mix (into a liquid)",
    "level": "N2",
    "kanji": [
     "溶"
@@ -39473,7 +39473,7 @@
    "id": "1455210",
    "word": "特定する",
    "reading": "とくていする",
-   "meaning": "(する) specifying; designating",
+   "meaning": "to specify; to identify; to pinpoint",
    "level": "N2",
    "kanji": [
     "特",
@@ -39497,7 +39497,7 @@
    "id": "1455250",
    "word": "特売する",
    "reading": "とくばいする",
-   "meaning": "(する) special sale; bargain sale",
+   "meaning": "to sell at a special price; to have a sale",
    "level": "N2",
    "kanji": [
     "特",
@@ -39713,7 +39713,7 @@
    "id": "1426000",
    "word": "仲直りする",
    "reading": "なかなおりする",
-   "meaning": "(する) reconciliation; making up (with)",
+   "meaning": "to make up; to reconcile",
    "level": "N2",
    "kanji": [
     "仲",
@@ -39758,34 +39758,10 @@
    ]
   },
   {
-   "id": "1426100",
-   "word": "仲良しする",
-   "reading": "なかよしする",
-   "meaning": "(する) intimate relations; sexual intercourse",
-   "level": "N2",
-   "kanji": [
-    "仲",
-    "良"
-   ],
-   "furigana": [
-    [
-     "仲",
-     "なか"
-    ],
-    [
-     "良",
-     "よ"
-    ],
-    [
-     "しする"
-    ]
-   ]
-  },
-  {
    "id": "2835808",
    "word": "亡くす",
    "reading": "なくす",
-   "meaning": "to lose (through death; e.g. a wife, child)",
+   "meaning": "to lose (through death)",
    "level": "N2",
    "kanji": [
     "亡"
@@ -39861,7 +39837,7 @@
    "id": "1466260",
    "word": "入社する",
    "reading": "にゅうしゃする",
-   "meaning": "(する) joining a company; getting a job with a company",
+   "meaning": "to join a company; to start work at a company",
    "level": "N2",
    "kanji": [
     "入",
@@ -39904,7 +39880,7 @@
    "id": "1474050",
    "word": "売買する",
    "reading": "ばいばいする",
-   "meaning": "(する) trade; buying and selling",
+   "meaning": "to buy and sell; to trade",
    "level": "N2",
    "kanji": [
     "売",
@@ -39966,7 +39942,7 @@
    "id": "1203310",
    "word": "外れる",
    "reading": "はずれる",
-   "meaning": "to be disconnected; to get out of place",
+   "meaning": "to come off; to miss (the mark); to be wrong",
    "level": "N2",
    "kanji": [
     "外"
@@ -39985,7 +39961,7 @@
    "id": "1477660",
    "word": "発想する",
    "reading": "はっそうする",
-   "meaning": "(する) idea; conception",
+   "meaning": "to conceive (an idea); to think up",
    "level": "N2",
    "kanji": [
     "発",
@@ -40009,7 +39985,7 @@
    "id": "1477750",
    "word": "発電する",
    "reading": "はつでんする",
-   "meaning": "(する) generation of electricity; power generation",
+   "meaning": "to generate electricity",
    "level": "N2",
    "kanji": [
     "発",
@@ -40033,7 +40009,7 @@
    "id": "1477810",
    "word": "発売する",
    "reading": "はつばいする",
-   "meaning": "(する) sale; offering for sale",
+   "meaning": "to put on sale; to release",
    "level": "N2",
    "kanji": [
     "発",
@@ -40076,7 +40052,7 @@
    "id": "1601040",
    "word": "歯磨きする",
    "reading": "はみがきする",
-   "meaning": "(する) dental brushing; brushing one's teeth",
+   "meaning": "to brush one's teeth",
    "level": "N2",
    "kanji": [
     "歯",
@@ -40147,7 +40123,7 @@
    "id": "1501610",
    "word": "払い戻す",
    "reading": "はらいもどす",
-   "meaning": "to repay; to pay back",
+   "meaning": "to refund; to pay back",
    "level": "N2",
    "kanji": [
     "払",
@@ -40174,7 +40150,7 @@
    "id": "1601160",
    "word": "反映する",
    "reading": "はんえいする",
-   "meaning": "(する) reflection (of light)",
+   "meaning": "to reflect (e.g. opinions); to be reflected (in)",
    "level": "N2",
    "kanji": [
     "反",
@@ -40196,9 +40172,9 @@
   },
   {
    "id": "1601350",
-   "word": "万歳する",
-   "reading": "ばんざいする",
-   "meaning": "(する) banzai; hurray",
+   "word": "万歳",
+   "reading": "ばんざい",
+   "meaning": "banzai; hurrah; cheers",
    "level": "N2",
    "kanji": [
     "万",
@@ -40212,9 +40188,6 @@
     [
      "歳",
      "ざい"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -40222,7 +40195,7 @@
    "id": "1480540",
    "word": "反省する",
    "reading": "はんせいする",
-   "meaning": "(する) reflection; reconsideration",
+   "meaning": "to reflect on (one's conduct); to regret",
    "level": "N2",
    "kanji": [
     "反",
@@ -40246,7 +40219,7 @@
    "id": "1463920",
    "word": "日帰りする",
    "reading": "ひがえりする",
-   "meaning": "(する) day trip",
+   "meaning": "to make a day trip",
    "level": "N2",
    "kanji": [
     "日",
@@ -40270,7 +40243,7 @@
    "id": "1601750",
    "word": "引き止める",
    "reading": "ひきとめる",
-   "meaning": "to detain; to check",
+   "meaning": "to stop (someone) leaving; to detain",
    "level": "N2",
    "kanji": [
     "引",
@@ -40297,7 +40270,7 @@
    "id": "1487800",
    "word": "筆記する",
    "reading": "ひっきする",
-   "meaning": "(する) writing down; taking notes",
+   "meaning": "to write down; to take notes",
    "level": "N2",
    "kanji": [
     "筆",
@@ -40321,7 +40294,7 @@
    "id": "1169390",
    "word": "引っ込む",
    "reading": "ひっこむ",
-   "meaning": "to draw back; to sink",
+   "meaning": "to withdraw; to draw back; to stay in",
    "level": "N2",
    "kanji": [
     "引",
@@ -40348,7 +40321,7 @@
    "id": "1161830",
    "word": "一休みする",
    "reading": "ひとやすみする",
-   "meaning": "(する) (short) rest; breather",
+   "meaning": "to take a short rest; to take a breather",
    "level": "N2",
    "kanji": [
     "一",
@@ -40391,7 +40364,7 @@
    "id": "1426370",
    "word": "昼寝する",
    "reading": "ひるねする",
-   "meaning": "(する) (afternoon) nap; sleeping during the day",
+   "meaning": "to take a nap",
    "level": "N2",
    "kanji": [
     "昼",
@@ -40495,7 +40468,7 @@
    "id": "1501390",
    "word": "複写する",
    "reading": "ふくしゃする",
-   "meaning": "(する) copying; duplication",
+   "meaning": "to copy; to duplicate",
    "level": "N2",
    "kanji": [
     "複",
@@ -40557,7 +40530,7 @@
    "id": "1508600",
    "word": "閉会する",
    "reading": "へいかいする",
-   "meaning": "(する) closure (of a ceremony, event, meeting, etc.)",
+   "meaning": "to close (a meeting, event, etc.)",
    "level": "N2",
    "kanji": [
     "閉",
@@ -40581,7 +40554,7 @@
    "id": "1508480",
    "word": "並行する",
    "reading": "へいこうする",
-   "meaning": "(する) going side-by-side; going abreast",
+   "meaning": "to run parallel; to happen at the same time",
    "level": "N2",
    "kanji": [
     "並",
@@ -40605,7 +40578,7 @@
    "id": "1603240",
    "word": "編集する",
    "reading": "へんしゅうする",
-   "meaning": "(する) editing; compilation",
+   "meaning": "to edit; to compile",
    "level": "N2",
    "kanji": [
     "編",
@@ -40629,7 +40602,7 @@
    "id": "1520380",
    "word": "防止する",
    "reading": "ぼうしする",
-   "meaning": "(する) prevention; check",
+   "meaning": "to prevent; to check",
    "level": "N2",
    "kanji": [
     "防",
@@ -40677,7 +40650,7 @@
    "id": "1603360",
    "word": "包帯する",
    "reading": "ほうたいする",
-   "meaning": "(する) bandage; dressing",
+   "meaning": "to bandage; to dress (a wound)",
    "level": "N2",
    "kanji": [
     "包",
@@ -40720,7 +40693,7 @@
    "id": "1514830",
    "word": "募集する",
    "reading": "ぼしゅうする",
-   "meaning": "(する) recruitment; invitation",
+   "meaning": "to recruit; to invite applications",
    "level": "N2",
    "kanji": [
     "募",
@@ -40801,7 +40774,7 @@
    "id": "1410520",
    "word": "待ち合わせる",
    "reading": "まちあわせる",
-   "meaning": "to rendezvous; to meet at a prearranged place and time",
+   "meaning": "to meet up (at a set time and place)",
    "level": "N2",
    "kanji": [
     "待",
@@ -40828,7 +40801,7 @@
    "id": "1295250",
    "word": "祭る",
    "reading": "まつる",
-   "meaning": "to deify; to enshrine",
+   "meaning": "to enshrine; to worship (as a god)",
    "level": "N2",
    "kanji": [
     "祭"
@@ -40867,7 +40840,7 @@
    "id": "1199360",
    "word": "回り道する",
    "reading": "まわりみちする",
-   "meaning": "(する) detour; circuitous route",
+   "meaning": "to take a detour",
    "level": "N2",
    "kanji": [
     "回",
@@ -40918,7 +40891,7 @@
    "id": "1259370",
    "word": "見下ろす",
    "reading": "みおろす",
-   "meaning": "to overlook; to command a view of",
+   "meaning": "to look down at; to overlook",
    "level": "N2",
    "kanji": [
     "見",
@@ -40942,7 +40915,7 @@
    "id": "1259900",
    "word": "見直す",
    "reading": "みなおす",
-   "meaning": "to look at again; to re-examine (policy, estimate, plan, etc.)",
+   "meaning": "to re-examine; to review; to see in a new light",
    "level": "N2",
    "kanji": [
     "見",
@@ -41009,7 +40982,7 @@
    "id": "1259990",
    "word": "見舞う",
    "reading": "みまう",
-   "meaning": "to visit and comfort or console; to go to see (e.g. someone in hospital)",
+   "meaning": "to visit (someone sick); to strike (of a disaster)",
    "level": "N2",
    "kanji": [
     "見",
@@ -41081,7 +41054,7 @@
    "id": "1533510",
    "word": "面接する",
    "reading": "めんせつする",
-   "meaning": "(する) interview (e.g. for a job)",
+   "meaning": "to interview",
    "level": "N2",
    "kanji": [
     "面",
@@ -41105,7 +41078,7 @@
    "id": "1502490",
    "word": "物語る",
    "reading": "ものがたる",
-   "meaning": "to tell (a story); to give an account of (an event, experience, etc.)",
+   "meaning": "to tell (a story); to show; to attest to",
    "level": "N2",
    "kanji": [
     "物",
@@ -41129,7 +41102,7 @@
    "id": "1536060",
    "word": "問答する",
    "reading": "もんどうする",
-   "meaning": "(する) questions and answers; dialogue",
+   "meaning": "to exchange questions and answers; to argue",
    "level": "N2",
    "kanji": [
     "問",
@@ -41153,7 +41126,7 @@
    "id": "1584820",
    "word": "夜行する",
    "reading": "やこうする",
-   "meaning": "(する) night travel; walking around at night",
+   "meaning": "to travel by night",
    "level": "N2",
    "kanji": [
     "夜",
@@ -41215,7 +41188,7 @@
    "id": "1542380",
    "word": "郵送する",
    "reading": "ゆうそうする",
-   "meaning": "(する) mailing; posting",
+   "meaning": "to mail; to send by post",
    "level": "N2",
    "kanji": [
     "郵",
@@ -41239,7 +41212,7 @@
    "id": "1538810",
    "word": "輸血する",
    "reading": "ゆけつする",
-   "meaning": "(する) blood transfusion",
+   "meaning": "to give a blood transfusion",
    "level": "N2",
    "kanji": [
     "輸",
@@ -41263,7 +41236,7 @@
    "id": "1538850",
    "word": "輸送する",
    "reading": "ゆそうする",
-   "meaning": "(する) transport; transportation",
+   "meaning": "to transport; to ship",
    "level": "N2",
    "kanji": [
     "輸",
@@ -41287,7 +41260,7 @@
    "id": "1538690",
    "word": "油断する",
    "reading": "ゆだんする",
-   "meaning": "(する) negligence; carelessness",
+   "meaning": "to be careless; to let one's guard down",
    "level": "N2",
    "kanji": [
     "油",
@@ -41311,7 +41284,7 @@
    "id": "1178960",
    "word": "汚す",
    "reading": "よごす",
-   "meaning": "to pollute; to contaminate",
+   "meaning": "to make dirty; to soil; to pollute",
    "level": "N2",
    "kanji": [
     "汚"
@@ -41330,7 +41303,7 @@
    "id": "1219560",
    "word": "寄せる",
    "reading": "よせる",
-   "meaning": "to come near; to let someone approach",
+   "meaning": "to bring near; to draw closer; to send (e.g. a message)",
    "level": "N2",
    "kanji": [
     "寄"
@@ -41349,7 +41322,7 @@
    "id": "1266350",
    "word": "呼び出す",
    "reading": "よびだす",
-   "meaning": "to call (someone) to (the door, phone, etc.); to tell (someone) to come",
+   "meaning": "to summon; to call (someone) out; to page",
    "level": "N2",
    "kanji": [
     "呼",
@@ -41376,7 +41349,7 @@
    "id": "1548200",
    "word": "来日する",
    "reading": "らいにちする",
-   "meaning": "(する) coming to Japan; visit to Japan",
+   "meaning": "to come to Japan; to visit Japan",
    "level": "N2",
    "kanji": [
     "来",
@@ -41400,7 +41373,7 @@
    "id": "1549100",
    "word": "乱暴する",
    "reading": "らんぼうする",
-   "meaning": "(する) violence; assault",
+   "meaning": "to use violence; to assault",
    "level": "N2",
    "kanji": [
     "乱",
@@ -41443,7 +41416,7 @@
    "id": "1554750",
    "word": "領収する",
    "reading": "りょうしゅうする",
-   "meaning": "(する) receipt (of money); receiving",
+   "meaning": "to receive (payment)",
    "level": "N2",
    "kanji": [
     "領",
@@ -41467,7 +41440,7 @@
    "id": "1552800",
    "word": "留守番する",
    "reading": "るすばんする",
-   "meaning": "(する) care-taking; house-sitting",
+   "meaning": "to house-sit; to look after the house",
    "level": "N2",
    "kanji": [
     "留",
@@ -41496,7 +41469,7 @@
    "id": "1557170",
    "word": "冷凍する",
    "reading": "れいとうする",
-   "meaning": "(する) freezing; cold storage",
+   "meaning": "to freeze",
    "level": "N2",
    "kanji": [
     "冷",
@@ -41520,7 +41493,7 @@
    "id": "1559450",
    "word": "連合する",
    "reading": "れんごうする",
-   "meaning": "(する) union; combination",
+   "meaning": "to unite; to combine",
    "level": "N2",
    "kanji": [
     "連",
@@ -41544,7 +41517,7 @@
    "id": "1561590",
    "word": "録音する",
    "reading": "ろくおんする",
-   "meaning": "(する) (audio) recording",
+   "meaning": "to record (audio)",
    "level": "N2",
    "kanji": [
     "録",
@@ -41845,12 +41818,12 @@
   "1158160": {
    "word": "移す",
    "reading": "うつす",
-   "meaning": "to transfer (to a different place, group, etc.); to change"
+   "meaning": "to move; to transfer; to change"
   },
   "1158210": {
    "word": "移る",
    "reading": "うつる",
-   "meaning": "to move (to another place or state); to change (e.g. of state, affiliation, scenery, etc.)"
+   "meaning": "to move; to shift; to change"
   },
   "1168390": {
    "word": "印象",
@@ -41865,7 +41838,7 @@
   "1176860": {
    "word": "演劇",
    "reading": "えんげき",
-   "meaning": "drama; theatre"
+   "meaning": "drama; theater"
   },
   "1178940": {
    "word": "汚い",
@@ -41915,7 +41888,7 @@
   "1201970": {
    "word": "灰色",
    "reading": "はいいろ",
-   "meaning": "grey; gray"
+   "meaning": "gray"
   },
   "1203090": {
    "word": "階段",
@@ -41980,7 +41953,7 @@
   "1213400": {
    "word": "甘い",
    "reading": "あまい",
-   "meaning": "sweet-tasting; sweet"
+   "meaning": "sweet; lenient; naive"
   },
   "1213440": {
    "word": "甘える",
@@ -41995,12 +41968,12 @@
   "1214560": {
    "word": "缶詰",
    "reading": "かんづめ",
-   "meaning": "canned food; tinned food"
+   "meaning": "canned food"
   },
   "1216890": {
    "word": "含める",
    "reading": "ふくめる",
-   "meaning": "to include (in a group or scope); to instruct"
+   "meaning": "to include"
   },
   "1220210": {
    "word": "机",
@@ -42030,7 +42003,7 @@
   "1225130": {
    "word": "技術",
    "reading": "ぎじゅつ",
-   "meaning": "technology; engineering"
+   "meaning": "technology; technique; skill"
   },
   "1226440": {
    "word": "喫茶店",
@@ -42120,7 +42093,7 @@
   "1252560": {
    "word": "軽い",
    "reading": "かるい",
-   "meaning": "light (i.e. not heavy); feeling light (i.e. offering little resistance, moving easily)"
+   "meaning": "light (not heavy); slight; easy"
   },
   "1253130": {
    "word": "芸能",
@@ -42150,7 +42123,7 @@
   "1263110": {
    "word": "減らす",
    "reading": "へらす",
-   "meaning": "to abate; to decrease"
+   "meaning": "to decrease; to reduce"
   },
   "1263120": {
    "word": "減る",
@@ -42165,7 +42138,7 @@
   "1267220": {
    "word": "枯れる",
    "reading": "かれる",
-   "meaning": "to wither (of a plant); to be blasted"
+   "meaning": "to wither; to die (of a plant)"
   },
   "1267280": {
    "word": "湖",
@@ -42175,7 +42148,7 @@
   "1275320": {
    "word": "厚い",
    "reading": "あつい",
-   "meaning": "thick; deep"
+   "meaning": "thick; kind; warm (hospitality)"
   },
   "1276110": {
    "word": "口紅",
@@ -42210,7 +42183,7 @@
   "1282490": {
    "word": "郊外",
    "reading": "こうがい",
-   "meaning": "suburb; residential area on the outskirt of a city"
+   "meaning": "suburbs; outskirts"
   },
   "1282650": {
    "word": "鉱物",
@@ -42245,7 +42218,7 @@
   "1291980": {
    "word": "座布団",
    "reading": "ざぶとん",
-   "meaning": "zabuton; flat floor cushion used when sitting or kneeling; usu. rectangular"
+   "meaning": "floor cushion (zabuton)"
   },
   "1293660": {
    "word": "再来年",
@@ -42285,7 +42258,7 @@
   "1298670": {
    "word": "刷る",
    "reading": "する",
-   "meaning": "to print; to color or pattern fabric using a wooden mold"
+   "meaning": "to print"
   },
   "1299400": {
    "word": "雑誌",
@@ -42295,7 +42268,7 @@
   "1305700": {
    "word": "伺う",
    "reading": "うかがう",
-   "meaning": "to call on someone; to call at a place"
+   "meaning": "to visit (humble); to ask (humble); to hear (humble)"
   },
   "1306390": {
    "word": "刺さる",
@@ -42375,7 +42348,7 @@
   "1323280": {
    "word": "車輪",
    "reading": "しゃりん",
-   "meaning": "(vehicle) wheel"
+   "meaning": "wheel"
   },
   "1324520": {
    "word": "弱い",
@@ -42390,7 +42363,7 @@
   "1331300": {
    "word": "周辺",
    "reading": "しゅうへん",
-   "meaning": "circumference; outskirts"
+   "meaning": "surroundings; vicinity; outskirts"
   },
   "1332570": {
    "word": "拾う",
@@ -42425,17 +42398,17 @@
   "1349410": {
    "word": "床屋",
    "reading": "とこや",
-   "meaning": "barbershop; barber shop"
+   "meaning": "barbershop; barber"
   },
   "1349440": {
    "word": "承る",
    "reading": "うけたまわる",
-   "meaning": "to hear; to be told"
+   "meaning": "to hear; to receive (an order) (humble)"
   },
   "1349480": {
    "word": "承知",
    "reading": "しょうち",
-   "meaning": "consent; to give consent; to acknowledge"
+   "meaning": "knowledge (of); consent; acknowledgment"
   },
   "1350600": {
    "word": "焼く",
@@ -42455,7 +42428,7 @@
   "1351430": {
    "word": "紹介",
    "reading": "しょうかい",
-   "meaning": "introduction; to introduce"
+   "meaning": "introduction; referral"
   },
   "1351930": {
    "word": "賞金",
@@ -42500,7 +42473,7 @@
   "1362490": {
    "word": "森",
    "reading": "もり",
-   "meaning": "forest; shrine grove"
+   "meaning": "forest; woods"
   },
   "1362530": {
    "word": "森林",
@@ -42520,12 +42493,12 @@
   "1371660": {
    "word": "水蒸気",
    "reading": "すいじょうき",
-   "meaning": "water vapour; water vapor"
+   "meaning": "water vapor; steam"
   },
   "1371880": {
    "word": "水滴",
    "reading": "すいてき",
-   "meaning": "drop of water; vessel for replenishing inkstone water"
+   "meaning": "drop of water"
   },
   "1375190": {
    "word": "姓",
@@ -42540,7 +42513,7 @@
   "1376310": {
    "word": "星",
    "reading": "ほし",
-   "meaning": "star (usu. excluding the Sun); planet (usu. excluding Earth)"
+   "meaning": "star"
   },
   "1378140": {
    "word": "清い",
@@ -42575,7 +42548,7 @@
   "1390980": {
    "word": "洗濯",
    "reading": "せんたく",
-   "meaning": "laundry; to do laundry"
+   "meaning": "laundry; washing"
   },
   "1391780": {
    "word": "線",
@@ -42665,7 +42638,7 @@
   "1422230": {
    "word": "竹",
    "reading": "たけ",
-   "meaning": "bamboo (any grass of subfamily Bambusoideae); middle (of a three-tier ranking system)"
+   "meaning": "bamboo"
   },
   "1425790": {
    "word": "仲間",
@@ -42680,7 +42653,7 @@
   "1426920": {
    "word": "駐車場",
    "reading": "ちゅうしゃじょう",
-   "meaning": "parking lot; car park"
+   "meaning": "parking lot"
   },
   "1427080": {
    "word": "著す",
@@ -42700,7 +42673,7 @@
   "1434180": {
    "word": "低い",
    "reading": "ひくい",
-   "meaning": "low (rank, degree, value, content, quality, etc.); low (position)"
+   "meaning": "low; short (in height)"
   },
   "1437820": {
    "word": "鉄橋",
@@ -42745,7 +42718,7 @@
   "1448760": {
    "word": "灯油",
    "reading": "とうゆ",
-   "meaning": "kerosene; paraffin"
+   "meaning": "kerosene"
   },
   "1457200": {
    "word": "届く",
@@ -42795,7 +42768,7 @@
   "1472230": {
    "word": "拝む",
    "reading": "おがむ",
-   "meaning": "to assume the posture of praying; to press the palms and fingers of both hands together"
+   "meaning": "to pray (palms together); to worship; to beg"
   },
   "1473230": {
    "word": "倍",
@@ -42820,7 +42793,7 @@
   "1479770": {
    "word": "半島",
    "reading": "はんとう",
-   "meaning": "peninsula; Korea"
+   "meaning": "peninsula"
   },
   "1483540": {
    "word": "比べる",
@@ -42930,7 +42903,7 @@
   "1524500": {
    "word": "埋める",
    "reading": "うめる",
-   "meaning": "to bury (e.g. in the ground); to fill up (e.g. audience fills a hall)"
+   "meaning": "to bury; to fill up"
   },
   "1531550": {
    "word": "名刺",
@@ -42960,7 +42933,7 @@
   "1538820": {
    "word": "輸出",
    "reading": "ゆしゅつ",
-   "meaning": "export; to send abroad"
+   "meaning": "export; exportation"
   },
   "1542430": {
    "word": "郵便局",
@@ -43005,17 +42978,17 @@
   "1547450": {
    "word": "浴びる",
    "reading": "あびる",
-   "meaning": "to dash over oneself (e.g. water); to take (e.g. shower)"
+   "meaning": "to pour over oneself; to take (a shower); to bask in"
   },
   "1549140": {
    "word": "卵",
    "reading": "たまご",
-   "meaning": "eggs; egg"
+   "meaning": "egg"
   },
   "1550190": {
    "word": "裏",
    "reading": "うら",
-   "meaning": "opposite side; bottom"
+   "meaning": "back; reverse side; behind"
   },
   "1552890": {
    "word": "粒",
@@ -43045,7 +43018,7 @@
   "1557630": {
    "word": "零",
    "reading": "れい",
-   "meaning": "zero; nought"
+   "meaning": "zero"
   },
   "1558050": {
    "word": "歴史",
@@ -43055,12 +43028,12 @@
   "1559160": {
    "word": "練習",
    "reading": "れんしゅう",
-   "meaning": "practice; to train"
+   "meaning": "practice; training"
   },
   "1559900": {
    "word": "連絡",
    "reading": "れんらく",
-   "meaning": "contact; to get in touch"
+   "meaning": "contact; communication; connection"
   },
   "1562850": {
    "word": "腕",
@@ -43070,7 +43043,7 @@
   "1576630": {
    "word": "塩",
    "reading": "しお",
-   "meaning": "salt; common salt"
+   "meaning": "salt"
   },
   "1576760": {
    "word": "黄色",
@@ -43085,17 +43058,17 @@
   "1581330": {
    "word": "足跡",
    "reading": "あしあと",
-   "meaning": "footprints; record of page visitors (e.g. in social networking sites)"
+   "meaning": "footprints; tracks; achievements"
   },
   "1582390": {
    "word": "銅",
    "reading": "どう",
-   "meaning": "copper (Cu); bronze (medal)"
+   "meaning": "copper; bronze (medal)"
   },
   "1582430": {
    "word": "鈍い",
    "reading": "にぶい",
-   "meaning": "dull (e.g. a knife); blunt"
+   "meaning": "dull; blunt; slow (to react)"
   },
   "1582900": {
    "word": "燃やす",
@@ -43130,7 +43103,7 @@
   "1599160": {
    "word": "採る",
    "reading": "とる",
-   "meaning": "to adopt (a method, proposal, etc.); to take (a measure, course of action, etc.)"
+   "meaning": "to adopt (a policy); to take (measures); to collect"
   },
   "1599340": {
    "word": "泥棒",
@@ -43170,7 +43143,7 @@
   "1606680": {
    "word": "沸く",
    "reading": "わく",
-   "meaning": "to grow hot (e.g. water); to boil"
+   "meaning": "to boil; to get hot; to get excited"
   },
   "1609390": {
    "word": "欧米",
