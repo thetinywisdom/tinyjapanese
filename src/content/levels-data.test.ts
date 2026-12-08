@@ -10,8 +10,8 @@ test.each(courses.map((c) => [c.level, c] as const))('the %s course teaches only
   expect(new Set(c.kanji.map((k) => k.char)).size).toBe(c.kanji.length)
 })
 
-test('N4 has 166 kanji and N3 has 367', () => {
-  expect(courses.map((c) => c.kanji.length)).toEqual([79, 166, 367])
+test('N5 has 80 kanji, N4 has 166 and N3 has 367', () => {
+  expect(courses.map((c) => c.kanji.length)).toEqual([80, 166, 367])
 })
 
 test("every word’s kanji are taught in its course or an earlier one", () => {

@@ -33,14 +33,14 @@ export const STAIR: StairStep[] = [
 export const START_MAX = 6
 
 /** How many tiles each start holds (src/content/data; a test keeps these in step). */
-export const START_TOTALS = { kana: 208, N5: 79, N4: 166, N3: 367, N2: 363, N1: 1037 } as const
+export const START_TOTALS = { kana: 208, N5: 80, N4: 166, N3: 367, N2: 363, N1: 1036 } as const
 
 type Start = keyof typeof START_TOTALS
 
 const START_OF: Start[] = ['kana', 'kana', 'N5', 'N4', 'N3', 'N2', 'N1']
 
 /** A sample row for each start: five of its first tiles. */
-export const SAMPLES: Record<Start, string> = { kana: 'あいうえお', N5: '一二三四五', N4: '習計研究試', N3: '政経議論際', N2: '竹虫林森玉', N1: '刀弓汽里分' }
+export const SAMPLES: Record<Start, string> = { kana: 'あいうえお', N5: '一二三四五', N4: '習計研究試', N3: '政経議論際', N2: '竹虫林森玉', N1: '刀弓汽里矢' }
 
 const TITLES = [
   'You’ve learned your first kana',

@@ -1,7 +1,7 @@
 import { Progress } from '@/components/ui/progress'
 
 /**
- * What it counts on the left ("N5 kanji"), learned of total in grey on the right ("23 / 79"), and a bar
+ * What it counts on the left ("N5 kanji"), learned of total in grey on the right ("23 / 80"), and a bar
  * (design system: counts read learned of total). Given `from`, the bar grows from that count.
  */
 export function ProgressMeter({ done, from, total, text }: { done: number; from?: number; total: number; text: string }) {
