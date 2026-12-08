@@ -54,11 +54,11 @@ module.exports = {
     { type: 'close', lines: [T('So I made Komichi.', 't-m'), T('It teaches kanji, verb forms and grammar together.', 't-m soft')] } ] },
   // Storyboard: Post 5 "A week away", three layouts
   'storyboard-post-5/a-two-slides-card': { slides: [
-    { type: 'text', lines: [T('I took a week off.', 't-l'), T('This is what was waiting.', 't-l soft')] },
+    { type: 'text', lines: [T('{久|ひさ}しぶり。', 'jp jp-hero ruby'), T("It's been a while.", 't-s soft'), T('I took a week off.<br>This is what was waiting.', 't-m')] },
     { type: 'shot', nolabel: true, img: 'week-review', w: 888 } ] },
   'storyboard-post-5/b-one-image': { slides: [
-    { type: 'shot', label: 'I took a week off.<br><span class="soft">This is what was waiting.</span>', big: true, img: 'week-review', w: 888 } ] },
+    { type: 'shot', label: '<span class="jp" style="font-size:120px;line-height:190px;margin:0">{久|ひさ}しぶり。</span><br><span class="soft" style="font-size:52px;line-height:64px;display:block">It\'s been a while.</span><span style="font-size:64px;line-height:76px;display:block;margin-top:24px">I took a week off.<br>This is what was waiting.</span>', big: true, img: 'week-review', w: 760 } ] },
   'storyboard-post-5/c-two-slides-today': { slides: [
-    { type: 'text', lines: [T('I took a week off.', 't-l'), T('This is what was waiting.', 't-l soft')] },
+    { type: 'text', lines: [T('{久|ひさ}しぶり。', 'jp jp-hero ruby'), T("It's been a while.", 't-s soft'), T('I took a week off.<br>This is what was waiting.', 't-m')] },
     { type: 'shot', nolabel: true, img: 'week-today', cls: 'screen', w: 500 } ] },
 }
