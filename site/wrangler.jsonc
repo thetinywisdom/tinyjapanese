@@ -1,5 +1,5 @@
 // The Komichi site: the landing page and POST /api/subscribe.
-// Deployed by .github/workflows/site.yml on every push to main. The Kit key is a secret set in Cloudflare (KIT_API_KEY), never here.
+// Deployed by .github/workflows/site.yml on every push to main.
 {
   "name": "komichi",
   "main": "src/index.ts",
@@ -12,6 +12,9 @@
     "run_worker_first": ["/api/*"]
   },
   "routes": [{ "pattern": "getkomichi.com", "custom_domain": true }],
+  "d1_databases": [
+    { "binding": "DB", "database_name": "komichi", "database_id": "3d030382-8f58-414f-a9cf-8345f39b8ad6", "migrations_dir": "migrations" }
+  ],
   "ratelimits": [{ "name": "SIGNUP_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
   "observability": { "enabled": true }
 }

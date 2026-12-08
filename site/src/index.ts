@@ -1,15 +1,16 @@
 /**
  * The Komichi site on Cloudflare: the landing page (static files) and its one endpoint,
- * POST /api/subscribe, which adds a sign-up to Kit. The Kit key lives here as a secret,
- * never in the page.
+ * POST /api/subscribe, which saves a sign-up in the site's database (D1).
  */
+
+/** The part of D1 this Worker uses. */
+export interface Database {
+  prepare(sql: string): { bind(...values: unknown[]): { run(): Promise<unknown> } }
+}
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
-  /** Secret: a Kit V4 API key. */
-  KIT_API_KEY?: string
-  /** Optional Kit form to add each sign-up to (it sends the form's own emails). */
-  KIT_FORM_ID?: string
+  DB: Database
   /** Optional limiter; absent in tests and local runs. */
   SIGNUP_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> }
 }
@@ -17,12 +18,8 @@ export interface Env {
 /** The "Where are you now?" choices, in the page's order. The page sends the index. */
 export const LEVELS = ['Starting from zero', 'Know some kana', 'Know some kanji', 'Studying for a JLPT level'] as const
 
-/** The key of the Kit custom field that holds the choice. */
-export const LEVEL_FIELD = 'level'
-
-const KIT = 'https://api.kit.com/v4'
 const MAX_BODY = 2048
-// Deliberately loose: one @, no spaces, a dot in the domain. Kit does the real check.
+// Deliberately loose: one @, no spaces, a dot in the domain.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 function json(body: unknown, status = 200): Response {
@@ -53,32 +50,19 @@ export function parseSignup(raw: string): (Signup & { trap: boolean }) | null {
   return { email: clean, level, trap: typeof website === 'string' && website !== '' }
 }
 
-async function kit(env: Env, path: string, body: unknown): Promise<Response> {
-  return fetch(KIT + path, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'X-Kit-Api-Key': env.KIT_API_KEY ?? '' },
-    body: JSON.stringify(body),
-  })
-}
-
-/** Adds the sign-up to Kit. True when Kit has the subscriber. */
-export async function addToKit(env: Env, signup: Signup, referrer: string): Promise<boolean> {
-  const created = await kit(env, '/subscribers', {
-    email_address: signup.email,
-    fields: { [LEVEL_FIELD]: LEVELS[signup.level] },
-  })
-  if (!created.ok) {
-    console.error('kit subscribers', created.status)
-    return false
-  }
-  if (env.KIT_FORM_ID) {
-    const added = await kit(env, `/forms/${env.KIT_FORM_ID}/subscribers`, { email_address: signup.email, referrer })
-    if (!added.ok) {
-      console.error('kit form', added.status)
-      return false
-    }
-  }
-  return true
+/**
+ * Saves the sign-up. Signing up again with the same email keeps the first row, takes the new
+ * level, and undoes an earlier unsubscribe: they asked to be on the list again.
+ */
+export async function saveSignup(db: Database, signup: Signup, now = new Date()): Promise<void> {
+  const at = now.toISOString()
+  await db
+    .prepare(
+      `INSERT INTO signups (email, level, token, created_at, updated_at) VALUES (?1, ?2, ?3, ?4, ?4)
+       ON CONFLICT (email) DO UPDATE SET level = excluded.level, updated_at = excluded.updated_at, unsubscribed_at = NULL`,
+    )
+    .bind(signup.email, LEVELS[signup.level], crypto.randomUUID(), at)
+    .run()
 }
 
 async function subscribe(request: Request, env: Env): Promise<Response> {
@@ -96,15 +80,11 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
     const { success } = await env.SIGNUP_LIMIT.limit({ key: who })
     if (!success) return json({ ok: false }, 429)
   }
-  if (!env.KIT_API_KEY) {
-    console.error('KIT_API_KEY is not set')
-    return json({ ok: false }, 503)
-  }
   try {
-    const ok = await addToKit(env, signup, new URL(request.url).origin + '/')
-    return ok ? json({ ok: true }) : json({ ok: false }, 502)
+    await saveSignup(env.DB, signup)
+    return json({ ok: true })
   } catch {
-    console.error('kit unreachable')
+    console.error('sign-up not saved')
     return json({ ok: false }, 502)
   }
 }

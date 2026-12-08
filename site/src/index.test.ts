@@ -1,11 +1,29 @@
 // @vitest-environment node
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import worker, { LEVELS, parseSignup, type Env } from './index'
+import { readFileSync } from 'node:fs'
+import { DatabaseSync } from 'node:sqlite'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import worker, { LEVELS, parseSignup, saveSignup, type Database, type Env } from './index'
 
 const assets = { fetch: vi.fn(async () => new Response('page')) }
 
+/** A real SQLite database with the site's migrations, behind the part of D1 the Worker uses. */
+function database() {
+  const sqlite = new DatabaseSync(':memory:')
+  sqlite.exec(readFileSync(new URL('../migrations/0001_signups.sql', import.meta.url), 'utf8'))
+  const db: Database = {
+    prepare: (sql) => ({ bind: (...values) => ({ run: async () => sqlite.prepare(sql).run(...(values as string[])) }) }),
+  }
+  const rows = () => sqlite.prepare('SELECT * FROM signups ORDER BY id').all() as Record<string, string | null>[]
+  return { db, rows, sqlite }
+}
+
+let data: ReturnType<typeof database>
+beforeEach(() => {
+  data = database()
+})
+
 function env(extra: Partial<Env> = {}): Env {
-  return { ASSETS: assets, KIT_API_KEY: 'test-key', ...extra }
+  return { ASSETS: assets, DB: data.db, ...extra }
 }
 
 function post(body: unknown, headers: Record<string, string> = {}): Request {
@@ -16,18 +34,7 @@ function post(body: unknown, headers: Record<string, string> = {}): Request {
   })
 }
 
-function kitReplies(...statuses: number[]) {
-  const calls: { url: string; headers: Headers; body: Record<string, unknown> }[] = []
-  const mock = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
-    calls.push({ url: String(url), headers: new Headers(init?.headers), body: JSON.parse(String(init?.body)) })
-    return new Response('{}', { status: statuses[calls.length - 1] ?? 200 })
-  })
-  vi.stubGlobal('fetch', mock)
-  return calls
-}
-
 afterEach(() => {
-  vi.unstubAllGlobals()
   vi.restoreAllMocks()
 })
 
@@ -50,77 +57,76 @@ describe('parseSignup', () => {
   })
 })
 
+describe('saveSignup', () => {
+  it('saves the email, the level as the page words it, and a token', async () => {
+    await saveSignup(data.db, { email: 'a@b.co', level: 2 }, new Date('2026-12-08T10:00:00Z'))
+    const [row] = data.rows()
+    expect(row).toMatchObject({ email: 'a@b.co', level: 'Know some kanji', created_at: '2026-12-08T10:00:00.000Z', unsubscribed_at: null })
+    expect(row.token).toMatch(/^[0-9a-f-]{36}$/)
+  })
+
+  it('keeps one row for an email that signs up again, with the new level and the first token', async () => {
+    await saveSignup(data.db, { email: 'a@b.co', level: 0 }, new Date('2026-12-08T10:00:00Z'))
+    const first = data.rows()[0]
+    await saveSignup(data.db, { email: 'A@B.co', level: 3 }, new Date('2026-12-09T10:00:00Z'))
+    const rows = data.rows()
+    expect(rows).toHaveLength(1)
+    expect(rows[0]).toMatchObject({
+      level: 'Studying for a JLPT level',
+      token: first.token,
+      created_at: '2026-12-08T10:00:00.000Z',
+      updated_at: '2026-12-09T10:00:00.000Z',
+    })
+  })
+
+  it('puts someone who unsubscribed back on the list when they sign up again', async () => {
+    await saveSignup(data.db, { email: 'a@b.co', level: 0 })
+    data.sqlite.exec("UPDATE signups SET unsubscribed_at = '2026-12-08T11:00:00.000Z'")
+    await saveSignup(data.db, { email: 'a@b.co', level: 0 })
+    expect(data.rows()[0].unsubscribed_at).toBeNull()
+  })
+})
+
 describe('POST /api/subscribe', () => {
-  it('adds the subscriber to Kit with the level, and says ok', async () => {
-    const calls = kitReplies(201)
+  it('saves the sign-up and says ok', async () => {
     const res = await worker.fetch(post({ email: 'a@b.co', level: 2 }), env())
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({ ok: true })
-    expect(calls).toHaveLength(1)
-    expect(calls[0].url).toBe('https://api.kit.com/v4/subscribers')
-    expect(calls[0].headers.get('X-Kit-Api-Key')).toBe('test-key')
-    expect(calls[0].body).toEqual({ email_address: 'a@b.co', fields: { level: 'Know some kanji' } })
+    expect(data.rows()).toMatchObject([{ email: 'a@b.co', level: 'Know some kanji' }])
   })
 
-  it('also adds them to the form when one is set', async () => {
-    const calls = kitReplies(201, 201)
-    const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }), env({ KIT_FORM_ID: '42' }))
-    expect(res.status).toBe(200)
-    expect(calls[1].url).toBe('https://api.kit.com/v4/forms/42/subscribers')
-    expect(calls[1].body).toEqual({ email_address: 'a@b.co', referrer: 'https://getkomichi.com/' })
-  })
-
-  it('reports a failure when Kit refuses, without Kit’s details', async () => {
-    kitReplies(422)
+  it('reports a failure when the database can’t save, without its details', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }), env())
+    const DB: Database = { prepare: () => ({ bind: () => ({ run: async () => Promise.reject(new Error('D1 down')) }) }) }
+    const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }), env({ DB }))
     expect(res.status).toBe(502)
     expect(await res.json()).toEqual({ ok: false })
   })
 
-  it('reports a failure when Kit can’t be reached', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new Error('down'))))
-    vi.spyOn(console, 'error').mockImplementation(() => {})
-    const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }), env())
-    expect(res.status).toBe(502)
-  })
-
-  it('refuses a bad body without calling Kit', async () => {
-    const calls = kitReplies()
+  it('refuses a bad body and saves nobody', async () => {
     const res = await worker.fetch(post({ email: 'nope', level: 0 }), env())
     expect(res.status).toBe(400)
-    expect(calls).toHaveLength(0)
+    expect(data.rows()).toHaveLength(0)
   })
 
   it('refuses another site’s form', async () => {
-    const calls = kitReplies()
     const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }, { origin: 'https://example.com' }), env())
     expect(res.status).toBe(403)
-    expect(calls).toHaveLength(0)
+    expect(data.rows()).toHaveLength(0)
   })
 
-  it('says ok to a script that fills the hidden field, and adds nobody', async () => {
-    const calls = kitReplies()
+  it('says ok to a script that fills the hidden field, and saves nobody', async () => {
     const res = await worker.fetch(post({ email: 'a@b.co', level: 0, website: 'http://spam' }), env())
     expect(res.status).toBe(200)
-    expect(calls).toHaveLength(0)
+    expect(data.rows()).toHaveLength(0)
   })
 
   it('slows down a caller over the limit', async () => {
-    const calls = kitReplies()
     const SIGNUP_LIMIT = { limit: vi.fn(async () => ({ success: false })) }
     const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }, { 'cf-connecting-ip': '1.2.3.4' }), env({ SIGNUP_LIMIT }))
     expect(res.status).toBe(429)
     expect(SIGNUP_LIMIT.limit).toHaveBeenCalledWith({ key: '1.2.3.4' })
-    expect(calls).toHaveLength(0)
-  })
-
-  it('fails plainly when the key is missing', async () => {
-    const calls = kitReplies()
-    vi.spyOn(console, 'error').mockImplementation(() => {})
-    const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }), env({ KIT_API_KEY: undefined }))
-    expect(res.status).toBe(503)
-    expect(calls).toHaveLength(0)
+    expect(data.rows()).toHaveLength(0)
   })
 
   it('only takes POST', async () => {
