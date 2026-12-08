@@ -226,7 +226,8 @@ export async function courseBuilder({ root, kanji, words, examples, courseLevels
     const withSentenceFixes = (ja: string) => {
       const f = furiganaOf(ja)
       const own = sentenceFixes.get(ja)
-      return own ? applyRunFixes(f, own, true) : f
+      // ヶ (as in 二ヶ月, 三ヶ所) is read か; learners need it spelled out like the kanji around it.
+      return (own ? applyRunFixes(f, own, true) : f).map((p, i, all) => (p[0] === 'ヶ' && !p[1] && /^[\u3400-\u9fff]/u.test(all[i + 1]?.[0] ?? '') ? (['ヶ', 'か'] as typeof p) : p))
     }
 
     for (const k of courseKanji)
