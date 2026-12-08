@@ -23,4 +23,6 @@ Each agent starts with three skills loaded, so they all work from the same facts
 - `komichi-house-rules`: Brian's standing decisions (working style, design principles, look, words, delivery).
 - `komichi-voice`: the voice and writing guide for every word Komichi shows or sends.
 
+The Language Expert also uses two Japanese skills Brian picked: `natural-japanese` (in `.claude/skills/`) and the `jlpt` level checker, which it installs for itself because its data is for non-commercial use only and stays out of this repo.
+
 All three live in `.claude/skills/`. When the brief, a rule or the voice changes, update the file there and every agent picks it up.
