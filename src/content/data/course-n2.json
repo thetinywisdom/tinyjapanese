@@ -31271,7 +31271,7 @@
    "id": "1409560",
    "word": "体積",
    "reading": "たいせき",
-   "meaning": "volume; capacity",
+   "meaning": "volume (of a solid); cubic measure",
    "level": "N2",
    "kanji": [
     "体",
@@ -34861,7 +34861,7 @@
    "id": "1545420",
    "word": "容積",
    "reading": "ようせき",
-   "meaning": "capacity; volume",
+   "meaning": "capacity (of a container); volume",
    "level": "N2",
    "kanji": [
     "容",
@@ -42666,7 +42666,7 @@
   "1362530": {
    "word": "森林",
    "reading": "しんりん",
-   "meaning": "forest; woods"
+   "meaning": "forest; woodland (large area)"
   },
   "1365850": {
    "word": "辛い",
