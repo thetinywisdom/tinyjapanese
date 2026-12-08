@@ -21,3 +21,15 @@ on the device. Design: `docs/superpowers/specs/2026-12-05-tinyjapanese-design.md
 - `npm test`: unit tests (Vitest)
 - `npm run e2e`: browser tests (Playwright)
 - `npm run build:preview`: a build that opens from any folder (relative paths, in-memory router, no service worker), for previews
+
+## Komichi App Team
+
+Five subagents in `.claude/agents/komichi-app-team/` (see `docs/komichi-app-team/README.md`). Hand work to the one whose role fits:
+
+- `language-expert`: study content (kanji, words, verb forms, grammar, furigana, JLPT levels, sources)
+- `graphic-designer`: brand, social posts and still marketing visuals
+- `motion-video-editor`: reels, videos and motion for marketing
+- `web-engineer`: landing page, sign-up and services, deploys, app store submission, app code
+- `business-strategist`: ways to make money, partnerships, launch and growth strategy
+
+Each one starts with the `komichi-context` (the context brief), `komichi-house-rules` and `komichi-voice` skills from `.claude/skills/`.
