@@ -52,4 +52,13 @@ module.exports = {
     { type: 'text', top: true, lines: [T('<span class="dim">{食|た}</span>べてもいい<span class="dim">ですか。</span>', 'jp jp-line'), T("I'd never learned [[{食|た}べて]], or [[てもいい]].", 't-m'), T('I had the kanji and nothing to use it with.', 't-m soft')] },
     { type: 'text', lines: [T('That was me for more than two years.', 't-m'), T('N3 kanji, and I could barely put a sentence together.', 't-m soft')] },
     { type: 'close', lines: [T('So I made Komichi.', 't-m'), T('It teaches kanji, verb forms and grammar together.', 't-m soft')] } ] },
+  // Storyboard: Post 5 "A week away", three layouts
+  'storyboard-post-5/a-two-slides-card': { slides: [
+    { type: 'text', lines: [T('I took a week off.', 't-l'), T('This is what was waiting.', 't-l soft')] },
+    { type: 'shot', nolabel: true, img: 'week-review', w: 888 } ] },
+  'storyboard-post-5/b-one-image': { slides: [
+    { type: 'shot', label: 'I took a week off.<br><span class="soft">This is what was waiting.</span>', big: true, img: 'week-review', w: 888 } ] },
+  'storyboard-post-5/c-two-slides-today': { slides: [
+    { type: 'text', lines: [T('I took a week off.', 't-l'), T('This is what was waiting.', 't-l soft')] },
+    { type: 'shot', nolabel: true, img: 'week-today', cls: 'screen', w: 500 } ] },
 }
