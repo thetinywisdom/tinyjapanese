@@ -81,7 +81,7 @@ export default function About() {
         <BackLink to="/settings" label="Settings" />
         <h1 className="text-3xl font-bold tracking-[-0.01em]">About</h1>
         <p className="text-base text-muted-foreground">
-          Komichi is an app for learning Japanese at your own pace, from your first kana to N1 kanji and words. Grammar goes up to N2 for now. There’s no account: your progress stays on
+          Komichi is an app for learning Japanese at your own pace, from your first kana to N1 kanji, words and grammar. There’s no account: your progress stays on
           this device.
         </p>
         <p className="text-base text-muted-foreground">
