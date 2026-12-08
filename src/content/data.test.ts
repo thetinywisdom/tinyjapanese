@@ -19,10 +19,9 @@ test('has every kanji and word', () => {
   expect(words).toHaveLength(5531)
 })
 
-test('every N5 to N3 kanji can be taught', () => {
-  const early = kanji.filter((k) => ['N5', 'N4', 'N3'].includes(k.level))
-  expect(early).toHaveLength(612)
-  expect(early.every((k) => k.teachable)).toBe(true)
+test('every kanji, N5 to N1, can be taught', () => {
+  expect(kanji).toHaveLength(2012)
+  expect(kanji.every((k) => k.teachable)).toBe(true)
 })
 
 test('lists real parts instead of dictionary stand-ins', () => {

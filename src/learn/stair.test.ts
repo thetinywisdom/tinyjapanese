@@ -22,8 +22,9 @@ test('lessons start at the level of the first miss, N3 at most', () => {
   expect(stairResult(2)).toMatchObject({ start: 'N5', home: 2 })
   expect(stairResult(3)).toMatchObject({ start: 'N4', home: 3 })
   expect(stairResult(4)).toMatchObject({ start: 'N3', home: 4, capped: false })
-  expect(stairResult(5)).toMatchObject({ start: 'N3', home: 4, capped: true })
-  expect(stairResult(7)).toMatchObject({ start: 'N3', home: 4, capped: true, title: 'You can read N1 words' })
+  expect(stairResult(5)).toMatchObject({ start: 'N2', home: 5, capped: false })
+  expect(stairResult(6)).toMatchObject({ start: 'N1', home: 6, capped: false })
+  expect(stairResult(7)).toMatchObject({ start: 'N1', home: 6, capped: true, title: 'You can read N1 words' })
 })
 
 test('the sample tiles are in their start', () => {

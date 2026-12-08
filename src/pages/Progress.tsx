@@ -199,7 +199,7 @@ function FilterSheet({
  */
 export default function Progress() {
   const { progress } = useProgress()
-  // Every level is shown; N4 and N3 join once they load.
+  // Every level is shown; N4 to N1 join once they load.
   useAllLevels(true)
   const [params, setParams] = useSearchParams()
   const filter = readFilter(params)

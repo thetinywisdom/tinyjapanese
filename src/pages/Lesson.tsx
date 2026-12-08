@@ -69,7 +69,7 @@ function LessonPage({ seed }: { seed?: number }) {
 
   if (!items.length) {
     return (
-      <EmptyState icon={Leaf} title="You’ve learned everything up to N3" note="N2 is coming." actions={[
+      <EmptyState icon={Leaf} title="You’ve learned every kanji and word" note="Review keeps them fresh." actions={[
           { to: '/review', label: 'Review', primary: true },
           { to: '/', label: 'Back to Today' },
         ]} />

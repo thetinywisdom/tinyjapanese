@@ -29,18 +29,18 @@ export const STAIR: StairStep[] = [
   { text: '曖昧', level: 'N1', options: ['あいまい', 'えいまい', 'あいみ'], answer: 'あいまい', meaning: 'vague' },
 ]
 
-/** The highest start today is N3 (its stone is the fifth). N2 and N1 lessons are on the way. */
-export const START_MAX = 4
+/** The highest start is N1, the last stone. */
+export const START_MAX = 6
 
 /** How many tiles each start holds (src/content/data; a test keeps these in step). */
-export const START_TOTALS = { kana: 208, N5: 79, N4: 166, N3: 367 } as const
+export const START_TOTALS = { kana: 208, N5: 79, N4: 166, N3: 367, N2: 363, N1: 1037 } as const
 
 type Start = keyof typeof START_TOTALS
 
-const START_OF: Start[] = ['kana', 'kana', 'N5', 'N4', 'N3']
+const START_OF: Start[] = ['kana', 'kana', 'N5', 'N4', 'N3', 'N2', 'N1']
 
 /** A sample row for each start: five of its first tiles. */
-export const SAMPLES: Record<Start, string> = { kana: 'あいうえお', N5: '一二三四五', N4: '習計研究試', N3: '政経議論際' }
+export const SAMPLES: Record<Start, string> = { kana: 'あいうえお', N5: '一二三四五', N4: '習計研究試', N3: '政経議論際', N2: '竹虫林森玉', N1: '刀弓汽里分' }
 
 const TITLES = [
   'You’ve learned your first kana',

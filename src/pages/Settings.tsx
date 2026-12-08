@@ -46,6 +46,8 @@ const STARTS: { value: StartLevel; label: string; sample: string; hint: string }
   { value: 'N5', label: 'N5', sample: '日', hint: 'Skips kana.' },
   { value: 'N4', label: 'N4', sample: '習', hint: 'Skips kana and N5 kanji.' },
   { value: 'N3', label: 'N3', sample: '政', hint: 'Skips kana, N5 and N4 kanji.' },
+  { value: 'N2', label: 'N2', sample: '械', hint: 'Skips kana and N5 to N3 kanji.' },
+  { value: 'N1', label: 'N1', sample: '曖', hint: 'Skips kana and N5 to N2 kanji.' },
 ]
 
 const REASONS: Record<Extract<ImportResult, { ok: false }>['reason'], string> = {
@@ -302,7 +304,7 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
           aria-labelledby={`${ids}-start`}
           value={settings.startLevel ?? (Object.keys(progress.items).length ? 'N5' : '')}
           onValueChange={(v) => set({ startLevel: v as StartLevel })}
-          className="grid grid-cols-4 gap-2"
+          className="grid grid-cols-3 gap-2"
         >
           {STARTS.map((s) => (
             <ChoiceCard key={s.value} id={`${ids}-start-${s.value}`} value={s.value} label={s.label}>

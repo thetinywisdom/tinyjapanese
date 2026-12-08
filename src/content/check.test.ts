@@ -56,9 +56,17 @@ describe('checkContent', () => {
     expect(checkContent([one], []).map((p) => p.code)).toContain('not-teachable')
   })
 
-  test('does not flag an N1 kanji that is not teachable yet', () => {
+  test('flags an N1 kanji with no example word, since every level is taught', () => {
     const rare = kanji({ char: '鬱', level: 'N1', teachable: false, readings: [{ kind: 'on', kana: 'うつ', example: null }] })
-    expect(checkContent([rare], [])).toEqual([])
+    expect(checkContent([rare], []).map((p) => p.code)).toContain('not-teachable')
+  })
+
+  test('accepts a kun verb taught through its stem in a compound', () => {
+    const repeat = kanji({
+      char: '繰', level: 'N1',
+      readings: [{ kind: 'kun', kana: 'くる', example: { word: '繰り返す', reading: 'くりかえす', meaning: 'to repeat' } }],
+    })
+    expect(checkContent([repeat], []).map((p) => p.code)).not.toContain('example-reading-mismatch')
   })
 
   test('flags a stand-in part', () => {
