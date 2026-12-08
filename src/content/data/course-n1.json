@@ -277,18 +277,18 @@
     },
     {
      "kind": "kun",
-     "kana": "わける",
+     "kana": "わかる",
      "example": {
-      "word": "分ける",
-      "reading": "わける",
-      "meaning": "to divide; to split; to share",
+      "word": "分かる",
+      "reading": "わかる",
+      "meaning": "to understand; to know",
       "furigana": [
        [
         "分",
         "わ"
        ],
        [
-        "ける"
+        "かる"
        ]
       ]
      }
@@ -320,7 +320,7 @@
     {
      "start": 0,
      "end": 3,
-     "sound": "わける"
+     "sound": "わかる"
     }
    ]
   },
@@ -25086,7 +25086,7 @@
   {
    "char": "鬼",
    "level": "N1",
-   "meaning": "ogre; demon; ghost",
+   "meaning": "demon; ogre",
    "readings": [
     {
      "kind": "kun",
@@ -28239,7 +28239,7 @@
   {
    "char": "嬢",
    "level": "N1",
-   "meaning": "young lady; daughter; Miss",
+   "meaning": "young lady; daughter",
    "readings": [
     {
      "kind": "on",
@@ -65498,25 +65498,6 @@
    ]
   },
   {
-   "id": "1606560",
-   "word": "分かる",
-   "reading": "わかる",
-   "meaning": "to understand; to comprehend",
-   "level": "N5",
-   "kanji": [
-    "分"
-   ],
-   "furigana": [
-    [
-     "分",
-     "わ"
-    ],
-    [
-     "かる"
-    ]
-   ]
-  },
-  {
    "id": "1442750",
    "word": "田舎",
    "reading": "いなか",
@@ -65584,7 +65565,7 @@
    "id": "1282260",
    "word": "講義",
    "reading": "こうぎ",
-   "meaning": "a lecture; to lecture",
+   "meaning": "lecture",
    "level": "N4",
    "kanji": [
     "講",
@@ -65647,7 +65628,7 @@
    "id": "1360320",
    "word": "寝坊",
    "reading": "ねぼう",
-   "meaning": "oversleeping; to oversleep",
+   "meaning": "oversleeping; late riser",
    "level": "N4",
    "kanji": [
     "寝",
@@ -65823,6 +65804,25 @@
     ],
     [
      "する"
+    ]
+   ]
+  },
+  {
+   "id": "1503000",
+   "word": "分ける",
+   "reading": "わける",
+   "meaning": "to divide (into); to split (into)",
+   "level": "N3",
+   "kanji": [
+    "分"
+   ],
+   "furigana": [
+    [
+     "分",
+     "わ"
+    ],
+    [
+     "ける"
     ]
    ]
   },
@@ -66187,7 +66187,7 @@
    "id": "1586520",
    "word": "宛名",
    "reading": "あてな",
-   "meaning": "name and address (on an envelope, etc.); (addressee's) name",
+   "meaning": "addressee's name and address",
    "level": "N2",
    "kanji": [
     "宛",
@@ -68626,7 +68626,7 @@
    "id": "1183050",
    "word": "卸す",
    "reading": "おろす",
-   "meaning": "to sell wholesale; to grate (e.g. vegetables)",
+   "meaning": "to sell wholesale; to grate",
    "level": "N2",
    "kanji": [
     "卸"
@@ -68643,9 +68643,9 @@
   },
   {
    "id": "1204520",
-   "word": "概論する",
-   "reading": "がいろんする",
-   "meaning": "to outline; to give an overview",
+   "word": "概論",
+   "reading": "がいろん",
+   "meaning": "introduction (to a subject); outline; overview",
    "level": "N2",
    "kanji": [
     "概",
@@ -68659,9 +68659,6 @@
     [
      "論",
      "ろん"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -68731,30 +68728,6 @@
     [
      "決",
      "けつ"
-    ],
-    [
-     "する"
-    ]
-   ]
-  },
-  {
-   "id": "1208240",
-   "word": "括弧する",
-   "reading": "かっこする",
-   "meaning": "to put in brackets",
-   "level": "N2",
-   "kanji": [
-    "括",
-    "弧"
-   ],
-   "furigana": [
-    [
-     "括",
-     "かっ"
-    ],
-    [
-     "弧",
-     "こ"
     ],
     [
      "する"
@@ -69942,9 +69915,9 @@
   },
   {
    "id": "1426190",
-   "word": "抽象する",
-   "reading": "ちゅうしょうする",
-   "meaning": "to abstract",
+   "word": "抽象",
+   "reading": "ちゅうしょう",
+   "meaning": "abstraction",
    "level": "N2",
    "kanji": [
     "抽",
@@ -69958,9 +69931,6 @@
     [
      "象",
      "しょう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -72355,8 +72325,12 @@
    ],
    "furigana": [
     [
-     "生真面目",
-     "きまじめ"
+     "生",
+     "き"
+    ],
+    [
+     "真面目",
+     "まじめ"
     ]
    ]
   },
@@ -74900,7 +74874,7 @@
    "id": "1153430",
    "word": "扱い",
    "reading": "あつかい",
-   "meaning": "treatment; service",
+   "meaning": "treatment; handling; dealing with",
    "level": "N1",
    "kanji": [
     "扱"
@@ -75092,7 +75066,7 @@
    "id": "1514330",
    "word": "歩み",
    "reading": "あゆみ",
-   "meaning": "walking; pace",
+   "meaning": "progress; course; walking",
    "level": "N1",
    "kanji": [
     "歩"
@@ -77932,22 +77906,6 @@
     [
      "日",
      "ぴ"
-    ]
-   ]
-  },
-  {
-   "id": "2868800",
-   "word": "門",
-   "reading": "かど",
-   "meaning": "gate; door",
-   "level": "N1",
-   "kanji": [
-    "門"
-   ],
-   "furigana": [
-    [
-     "門",
-     "かど"
     ]
    ]
   },
@@ -82019,7 +81977,7 @@
    "id": "1291370",
    "word": "差額",
    "reading": "さがく",
-   "meaning": "balance; difference (in price, cost)",
+   "meaning": "difference (in amount); margin",
    "level": "N1",
    "kanji": [
     "差",
@@ -82107,27 +82065,6 @@
     [
      "戦",
      "せん"
-    ]
-   ]
-  },
-  {
-   "id": "1297940",
-   "word": "作物",
-   "reading": "さくぶつ",
-   "meaning": "artistic work; literary work",
-   "level": "N1",
-   "kanji": [
-    "作",
-    "物"
-   ],
-   "furigana": [
-    [
-     "作",
-     "さく"
-    ],
-    [
-     "物",
-     "ぶつ"
     ]
    ]
   },
@@ -83562,7 +83499,7 @@
    "id": "1328810",
    "word": "種",
    "reading": "しゅ",
-   "meaning": "kind; sort",
+   "meaning": "species; kind; variety",
    "level": "N1",
    "kanji": [
     "種"
@@ -84117,6 +84054,22 @@
     [
      "様",
      "よう"
+    ]
+   ]
+  },
+  {
+   "id": "1355930",
+   "word": "嬢",
+   "reading": "じょう",
+   "meaning": "unmarried woman; Miss",
+   "level": "N1",
+   "kanji": [
+    "嬢"
+   ],
+   "furigana": [
+    [
+     "嬢",
+     "じょう"
     ]
    ]
   },
@@ -87032,27 +86985,6 @@
    ]
   },
   {
-   "id": "5746336",
-   "word": "長大",
-   "reading": "ちょうだい",
-   "meaning": "very long; large; massive",
-   "level": "N1",
-   "kanji": [
-    "長",
-    "大"
-   ],
-   "furigana": [
-    [
-     "長",
-     "ちょう"
-    ],
-    [
-     "大",
-     "だい"
-    ]
-   ]
-  },
-  {
    "id": "1430110",
    "word": "長編",
    "reading": "ちょうへん",
@@ -89050,7 +88982,7 @@
    "id": "1469320",
    "word": "念",
    "reading": "ねん",
-   "meaning": "sense; idea",
+   "meaning": "feeling; desire; attention; care",
    "level": "N1",
    "kanji": [
     "念"
@@ -94353,9 +94285,9 @@
   },
   {
    "id": "1157640",
-   "word": "異見する",
-   "reading": "いけんする",
-   "meaning": "to voice a differing opinion; to object",
+   "word": "異見",
+   "reading": "いけん",
+   "meaning": "differing opinion; objection",
    "level": "N1",
    "kanji": [
     "異",
@@ -94369,9 +94301,6 @@
     [
      "見",
      "けん"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -96743,9 +96672,9 @@
   },
   {
    "id": "1187210",
-   "word": "化石する",
-   "reading": "かせきする",
-   "meaning": "to fossilize; to petrify",
+   "word": "化石",
+   "reading": "かせき",
+   "meaning": "fossil",
    "level": "N1",
    "kanji": [
     "化",
@@ -96759,9 +96688,6 @@
     [
      "石",
      "せき"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -97880,9 +97806,9 @@
   },
   {
    "id": "1230250",
-   "word": "給食する",
-   "reading": "きゅうしょくする",
-   "meaning": "to provide meals (at a school, workplace, etc.)",
+   "word": "給食",
+   "reading": "きゅうしょく",
+   "meaning": "school lunch; provision of meals",
    "level": "N1",
    "kanji": [
     "給",
@@ -97896,9 +97822,6 @@
     [
      "食",
      "しょく"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -97952,9 +97875,9 @@
   },
   {
    "id": "1234350",
-   "word": "共学する",
-   "reading": "きょうがくする",
-   "meaning": "to study together (in a coed school)",
+   "word": "共学",
+   "reading": "きょうがく",
+   "meaning": "coeducation; coed schooling",
    "level": "N1",
    "kanji": [
     "共",
@@ -97968,9 +97891,6 @@
     [
      "学",
      "がく"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -98024,9 +97944,9 @@
   },
   {
    "id": "1237080",
-   "word": "教訓する",
-   "reading": "きょうくんする",
-   "meaning": "to teach a lesson; to instruct",
+   "word": "教訓",
+   "reading": "きょうくん",
+   "meaning": "lesson; teachings; moral",
    "level": "N1",
    "kanji": [
     "教",
@@ -98040,9 +97960,6 @@
     [
      "訓",
      "くん"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -98521,9 +98438,9 @@
   },
   {
    "id": "1241160",
-   "word": "勤労する",
-   "reading": "きんろうする",
-   "meaning": "to labor; to work",
+   "word": "勤労",
+   "reading": "きんろう",
+   "meaning": "labor; work; service",
    "level": "N1",
    "kanji": [
     "勤",
@@ -98537,9 +98454,6 @@
     [
      "労",
      "ろう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -98824,9 +98738,9 @@
   },
   {
    "id": "1252600",
-   "word": "軽快する",
-   "reading": "けいかいする",
-   "meaning": "to improve (of an illness); to ease (of symptoms)",
+   "word": "軽快",
+   "reading": "けいかい",
+   "meaning": "light; nimble; lighthearted",
    "level": "N1",
    "kanji": [
     "軽",
@@ -98840,9 +98754,6 @@
     [
      "快",
      "かい"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -99726,9 +99637,9 @@
   },
   {
    "id": "1238240",
-   "word": "興業する",
-   "reading": "こうぎょうする",
-   "meaning": "to start a new industry; to promote industry",
+   "word": "興業",
+   "reading": "こうぎょう",
+   "meaning": "industrial enterprise; promotion of industry",
    "level": "N1",
    "kanji": [
     "興",
@@ -99742,9 +99653,6 @@
     [
      "業",
      "ぎょう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -101713,30 +101621,6 @@
    ]
   },
   {
-   "id": "1565500",
-   "word": "嗜好する",
-   "reading": "しこうする",
-   "meaning": "to have a taste for; to like",
-   "level": "N1",
-   "kanji": [
-    "嗜",
-    "好"
-   ],
-   "furigana": [
-    [
-     "嗜",
-     "し"
-    ],
-    [
-     "好",
-     "こう"
-    ],
-    [
-     "する"
-    ]
-   ]
-  },
-  {
    "id": "1309110",
    "word": "志向する",
    "reading": "しこうする",
@@ -102112,9 +101996,9 @@
   },
   {
    "id": "1320680",
-   "word": "質疑する",
-   "reading": "しつぎする",
-   "meaning": "to ask questions; to question",
+   "word": "質疑",
+   "reading": "しつぎ",
+   "meaning": "questioning; questions (and answers)",
    "level": "N1",
    "kanji": [
     "質",
@@ -102128,9 +102012,6 @@
     [
      "疑",
      "ぎ"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -103288,9 +103169,9 @@
   },
   {
    "id": "1311410",
-   "word": "私用する",
-   "reading": "しようする",
-   "meaning": "to use for private purposes",
+   "word": "私用",
+   "reading": "しよう",
+   "meaning": "private use; personal business",
    "level": "N1",
    "kanji": [
     "私",
@@ -103304,9 +103185,6 @@
     [
      "用",
      "よう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -103945,9 +103823,9 @@
   },
   {
    "id": "1361820",
-   "word": "新婚する",
-   "reading": "しんこんする",
-   "meaning": "to be newly married",
+   "word": "新婚",
+   "reading": "しんこん",
+   "meaning": "newlyweds; newly married",
    "level": "N1",
    "kanji": [
     "新",
@@ -103961,9 +103839,6 @@
     [
      "婚",
      "こん"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -105315,9 +105190,9 @@
   },
   {
    "id": "1596240",
-   "word": "専用する",
-   "reading": "せんようする",
-   "meaning": "to use exclusively",
+   "word": "専用",
+   "reading": "せんよう",
+   "meaning": "exclusive use; private use; (for) ... only",
    "level": "N1",
    "kanji": [
     "専",
@@ -105331,9 +105206,6 @@
     [
      "用",
      "よう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -105670,9 +105542,9 @@
   },
   {
    "id": "1403080",
-   "word": "騒動する",
-   "reading": "そうどうする",
-   "meaning": "to riot; to cause a disturbance",
+   "word": "騒動",
+   "reading": "そうどう",
+   "meaning": "disturbance; commotion; riot",
    "level": "N1",
    "kanji": [
     "騒",
@@ -105686,9 +105558,6 @@
     [
      "動",
      "どう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -109470,9 +109339,9 @@
   },
   {
    "id": "1454920",
-   "word": "特産する",
-   "reading": "とくさんする",
-   "meaning": "to be a local specialty; to be produced locally",
+   "word": "特産",
+   "reading": "とくさん",
+   "meaning": "local specialty; special product",
    "level": "N1",
    "kanji": [
     "特",
@@ -109486,9 +109355,6 @@
     [
      "産",
      "さん"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -109542,9 +109408,9 @@
   },
   {
    "id": "1455920",
-   "word": "独創する",
-   "reading": "どくそうする",
-   "meaning": "to create something original; to originate",
+   "word": "独創",
+   "reading": "どくそう",
+   "meaning": "originality; creativity",
    "level": "N1",
    "kanji": [
     "独",
@@ -109558,9 +109424,6 @@
     [
      "創",
      "そう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -111655,9 +111518,9 @@
   },
   {
    "id": "1600910",
-   "word": "話し合いする",
-   "reading": "はなしあいする",
-   "meaning": "to discuss; to talk over",
+   "word": "話し合い",
+   "reading": "はなしあい",
+   "meaning": "discussion; talk; consultation",
    "level": "N1",
    "kanji": [
     "話",
@@ -111676,7 +111539,7 @@
      "あ"
     ],
     [
-     "いする"
+     "い"
     ]
    ]
   },
@@ -113061,30 +112924,6 @@
     [
      "出",
      "しゅつ"
-    ],
-    [
-     "する"
-    ]
-   ]
-  },
-  {
-   "id": "1505060",
-   "word": "紛争する",
-   "reading": "ふんそうする",
-   "meaning": "to be in dispute; to be in conflict",
-   "level": "N1",
-   "kanji": [
-    "紛",
-    "争"
-   ],
-   "furigana": [
-    [
-     "紛",
-     "ふん"
-    ],
-    [
-     "争",
-     "そう"
     ],
     [
      "する"
@@ -115045,7 +114884,7 @@
    "id": "1346450",
    "word": "召す",
    "reading": "めす",
-   "meaning": "(honorific) to wear; to eat; to call",
+   "meaning": "to wear; to eat; to call (honorific)",
    "level": "N1",
    "kanji": [
     "召"
@@ -115435,7 +115274,7 @@
    "id": "1490210",
    "word": "病む",
    "reading": "やむ",
-   "meaning": "to fall ill; to suffer from (e.g. a disease)",
+   "meaning": "to fall ill; to suffer from",
    "level": "N1",
    "kanji": [
     "病"
@@ -115447,33 +115286,6 @@
     ],
     [
      "む"
-    ]
-   ]
-  },
-  {
-   "id": "1260440",
-   "word": "遣り通す",
-   "reading": "やりとおす",
-   "meaning": "to carry through; to achieve",
-   "level": "N1",
-   "kanji": [
-    "遣",
-    "通"
-   ],
-   "furigana": [
-    [
-     "遣",
-     "や"
-    ],
-    [
-     "り"
-    ],
-    [
-     "通",
-     "とお"
-    ],
-    [
-     "す"
     ]
    ]
   },
@@ -116718,6 +116530,7 @@
   "1207490": "譜",
   "1207560": "顎",
   "1207730": "裂",
+  "1208240": "弧",
   "1208520": "渇",
   "1208560": "滑",
   "1208640": "滑",
@@ -116784,7 +116597,6 @@
   "1238680": "驚",
   "1238700": "驚",
   "1238780": "仰",
-  "1239060": "凝",
   "1240380": "端",
   "1240710": "桐",
   "1241450": "琴",
@@ -116959,7 +116771,6 @@
   "1352050": "障",
   "1353260": "司",
   "1354600": "丈",
-  "1355930": "嬢",
   "1356510": "条",
   "1356620": "杖",
   "1357210": "飾",
@@ -117198,8 +117009,8 @@
   "1501060": "祉",
   "1501490": "覆",
   "1502840": "分",
-  "1503000": "分",
   "1505010": "紛",
+  "1505060": "紛",
   "1505330": "献",
   "1506420": "士",
   "1507910": "凡",
@@ -117320,6 +117131,7 @@
   "1565170": "咄",
   "1565300": "唸",
   "1565480": "嗅",
+  "1565500": "嗜",
   "1565560": "嘴",
   "1565670": "囁",
   "1565710": "囀",
@@ -117434,6 +117246,7 @@
   "1605640": "鬱",
   "1606020": "蘇",
   "1606240": "屈",
+  "1606560": "分",
   "1606685": "湧",
   "1606790": "詫",
   "1607260": "履",
@@ -117484,7 +117297,7 @@
   "1151120": {
    "word": "挨拶",
    "reading": "あいさつ",
-   "meaning": "greeting; to greet"
+   "meaning": "greeting; salutation"
   },
   "1152720": {
    "word": "握る",
@@ -117831,6 +117644,11 @@
    "reading": "さく",
    "meaning": "to tear; to rip up"
   },
+  "1208240": {
+   "word": "括弧",
+   "reading": "かっこ",
+   "meaning": "parentheses; brackets"
+  },
   "1208520": {
    "word": "渇く",
    "reading": "かわく",
@@ -118160,11 +117978,6 @@
    "word": "仰ぐ",
    "reading": "あおぐ",
    "meaning": "to look up (at); to look up to"
-  },
-  "1239060": {
-   "word": "凝る",
-   "reading": "こごる",
-   "meaning": "to congeal; to gelatinize"
   },
   "1240380": {
    "word": "極端",
@@ -119035,11 +118848,6 @@
    "word": "丈",
    "reading": "たけ",
    "meaning": "height; stature"
-  },
-  "1355930": {
-   "word": "嬢",
-   "reading": "じょう",
-   "meaning": "unmarried woman; Miss"
   },
   "1356510": {
    "word": "条件",
@@ -120231,15 +120039,15 @@
    "reading": "ふん",
    "meaning": "minute (of time)"
   },
-  "1503000": {
-   "word": "分ける",
-   "reading": "わける",
-   "meaning": "to divide (into); to split (into)"
-  },
   "1505010": {
    "word": "紛れる",
    "reading": "まぎれる",
    "meaning": "to disappear into; to be lost in"
+  },
+  "1505060": {
+   "word": "紛争",
+   "reading": "ふんそう",
+   "meaning": "dispute; conflict"
   },
   "1505330": {
    "word": "文献",
@@ -120841,6 +120649,11 @@
    "reading": "かぐ",
    "meaning": "to sniff; to smell"
   },
+  "1565500": {
+   "word": "嗜好",
+   "reading": "しこう",
+   "meaning": "taste; liking; preference"
+  },
   "1565560": {
    "word": "嘴",
    "reading": "くちばし",
@@ -121410,6 +121223,11 @@
    "word": "理屈",
    "reading": "りくつ",
    "meaning": "theory; reason"
+  },
+  "1606560": {
+   "word": "分かる",
+   "reading": "わかる",
+   "meaning": "to understand; to comprehend"
   },
   "1606685": {
    "word": "湧く",

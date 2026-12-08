@@ -25940,7 +25940,7 @@
    "id": "1307090",
    "word": "四角",
    "reading": "しかく",
-   "meaning": "quadrilateral; square",
+   "meaning": "square; quadrilateral",
    "level": "N2",
    "kanji": [
     "四",
@@ -34269,7 +34269,7 @@
    "id": "1535280",
    "word": "目安",
    "reading": "めやす",
-   "meaning": "criterion; standard",
+   "meaning": "rough guide; benchmark; yardstick",
    "level": "N2",
    "kanji": [
     "目",
@@ -35269,9 +35269,9 @@
   },
   {
    "id": "1160630",
-   "word": "育児する",
-   "reading": "いくじする",
-   "meaning": "to raise children; to look after a child",
+   "word": "育児",
+   "reading": "いくじ",
+   "meaning": "childcare; child-rearing",
    "level": "N2",
    "kanji": [
     "育",
@@ -35285,9 +35285,6 @@
     [
      "児",
      "じ"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -35560,9 +35557,9 @@
   },
   {
    "id": "1178260",
-   "word": "遠足する",
-   "reading": "えんそくする",
-   "meaning": "to go on an outing; to go on a school trip",
+   "word": "遠足",
+   "reading": "えんそく",
+   "meaning": "school trip; excursion; outing",
    "level": "N2",
    "kanji": [
     "遠",
@@ -35576,9 +35573,6 @@
     [
      "足",
      "そく"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -35610,7 +35604,7 @@
    "id": "1432280",
    "word": "追い越す",
    "reading": "おいこす",
-   "meaning": "to pass (e.g. car); to overtake",
+   "meaning": "to overtake; to pass",
    "level": "N2",
    "kanji": [
     "追",
@@ -35768,9 +35762,9 @@
   },
   {
    "id": "1200840",
-   "word": "改札する",
-   "reading": "かいさつする",
-   "meaning": "to check tickets",
+   "word": "改札",
+   "reading": "かいさつ",
+   "meaning": "ticket gate; ticket inspection",
    "level": "N2",
    "kanji": [
     "改",
@@ -35784,9 +35778,6 @@
     [
      "札",
      "さつ"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -36525,9 +36516,9 @@
   },
   {
    "id": "1230350",
-   "word": "給与する",
-   "reading": "きゅうよする",
-   "meaning": "to pay (a salary); to grant (an allowance)",
+   "word": "給与",
+   "reading": "きゅうよ",
+   "meaning": "salary; wages; pay",
    "level": "N2",
    "kanji": [
     "給",
@@ -36541,9 +36532,6 @@
     [
      "与",
      "よ"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -37600,9 +37588,9 @@
   },
   {
    "id": "1333600",
-   "word": "集会する",
-   "reading": "しゅうかいする",
-   "meaning": "to meet; to assemble",
+   "word": "集会",
+   "reading": "しゅうかい",
+   "meaning": "meeting; assembly; gathering",
    "level": "N2",
    "kanji": [
     "集",
@@ -37616,17 +37604,14 @@
     [
      "会",
      "かい"
-    ],
-    [
-     "する"
     ]
    ]
   },
   {
    "id": "2841455",
-   "word": "住居する",
-   "reading": "じゅうきょする",
-   "meaning": "to reside; to dwell",
+   "word": "住居",
+   "reading": "じゅうきょ",
+   "meaning": "dwelling; residence",
    "level": "N2",
    "kanji": [
     "住",
@@ -37640,9 +37625,6 @@
     [
      "居",
      "きょ"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -38053,7 +38035,7 @@
    "id": "1379230",
    "word": "生存する",
    "reading": "せいぞんする",
-   "meaning": "to exist; to survive",
+   "meaning": "to survive; to be alive",
    "level": "N2",
    "kanji": [
     "生",
@@ -38216,7 +38198,7 @@
    "id": "1392910",
    "word": "前後する",
    "reading": "ぜんごする",
-   "meaning": "to get out of order; to go back and forth",
+   "meaning": "to be out of order; to happen around the same time",
    "level": "N2",
    "kanji": [
     "前",
@@ -38238,9 +38220,9 @@
   },
   {
    "id": "1389810",
-   "word": "専制する",
-   "reading": "せんせいする",
-   "meaning": "to rule despotically",
+   "word": "専制",
+   "reading": "せんせい",
+   "meaning": "despotism; autocracy",
    "level": "N2",
    "kanji": [
     "専",
@@ -38254,9 +38236,6 @@
     [
      "制",
      "せい"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -38358,9 +38337,9 @@
   },
   {
    "id": "1402850",
-   "word": "送別する",
-   "reading": "そうべつする",
-   "meaning": "to see off; to bid farewell",
+   "word": "送別",
+   "reading": "そうべつ",
+   "meaning": "farewell; send-off",
    "level": "N2",
    "kanji": [
     "送",
@@ -38374,17 +38353,14 @@
     [
      "別",
      "べつ"
-    ],
-    [
-     "する"
     ]
    ]
   },
   {
    "id": "1405030",
-   "word": "速達する",
-   "reading": "そくたつする",
-   "meaning": "to send by express delivery",
+   "word": "速達",
+   "reading": "そくたつ",
+   "meaning": "express delivery; special delivery",
    "level": "N2",
    "kanji": [
     "速",
@@ -38398,9 +38374,6 @@
     [
      "達",
      "たつ"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -38518,7 +38491,7 @@
    "id": "1344380",
    "word": "助かる",
    "reading": "たすかる",
-   "meaning": "to be saved; to be rescued",
+   "meaning": "to be saved; to be a help; to be relieved",
    "level": "N2",
    "kanji": [
     "助"
@@ -38583,7 +38556,7 @@
    "id": "2857436",
    "word": "発つ",
    "reading": "たつ",
-   "meaning": "to depart (on a journey, trip, etc.); to leave",
+   "meaning": "to depart; to leave (on a trip)",
    "level": "N2",
    "kanji": [
     "発"
@@ -40648,9 +40621,9 @@
   },
   {
    "id": "1603360",
-   "word": "包帯する",
-   "reading": "ほうたいする",
-   "meaning": "to bandage; to dress (a wound)",
+   "word": "包帯",
+   "reading": "ほうたい",
+   "meaning": "bandage; dressing",
    "level": "N2",
    "kanji": [
     "包",
@@ -40664,9 +40637,6 @@
     [
      "帯",
      "たい"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -41124,9 +41094,9 @@
   },
   {
    "id": "1584820",
-   "word": "夜行する",
-   "reading": "やこうする",
-   "meaning": "to travel by night",
+   "word": "夜行",
+   "reading": "やこう",
+   "meaning": "night travel; night train",
    "level": "N2",
    "kanji": [
     "夜",
@@ -41140,9 +41110,6 @@
     [
      "行",
      "こう"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -42568,7 +42535,7 @@
   "1399790": {
    "word": "掃除",
    "reading": "そうじ",
-   "meaning": "cleaning; to clean"
+   "meaning": "cleaning; sweeping"
   },
   "1403440": {
    "word": "憎む",
@@ -42583,7 +42550,7 @@
   "1405890": {
    "word": "卒業",
    "reading": "そつぎょう",
-   "meaning": "graduation; to graduate"
+   "meaning": "graduation"
   },
   "1406820": {
    "word": "村",
