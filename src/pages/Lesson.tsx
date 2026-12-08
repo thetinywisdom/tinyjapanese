@@ -19,7 +19,7 @@ import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
-import { counts, currentLevel } from '@/learn/counts'
+import { counts, currentLevel, practiceVerbs } from '@/learn/counts'
 import { describeItems, itemText } from '@/learn/describe'
 import { lessonQuestions, nextLesson, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
@@ -137,7 +137,7 @@ function LessonPage({ seed }: { seed?: number }) {
           <StepBack label="Back to the cards" onClick={() => setStep({ kind: 'teach', index: items.length - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
-            onClick={() => setStep({ kind: 'practice', questions: paused?.questions ?? lessonQuestions(items, course, seeded(base + round)) })}
+            onClick={() => setStep({ kind: 'practice', questions: paused?.questions ?? lessonQuestions(items, course, seeded(base + round), practiceVerbs(course, progress)) })}
           >
             {paused ? 'Back to practice' : 'Start practice'}
           </Button>

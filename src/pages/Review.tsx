@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/EmptyState'
 import { PracticeSheet } from './practice/PracticeSheet'
 import course from '@/content/course'
+import { practiceVerbs } from '@/learn/counts'
 import { courseItem, reviewQuestions, type LessonItem } from '@/learn/lesson'
 import type { Question } from '@/learn/questions'
 import { seeded } from '@/learn/random'
@@ -33,8 +34,9 @@ function makeRound(progress: Progress, seed: number): Round | null {
   const picked = pickRound(known, Date.now())
   if (!picked.length) return null
   const rng = seeded(seed)
+  const verbs = practiceVerbs(course, progress)
   const items = picked.map((p) => courseItem(course, p.id)!)
-  return { items, before: picked, questions: items.flatMap((item, i) => reviewQuestions(item, picked[i], course, rng, (id) => id in progress.items)) }
+  return { items, before: picked, questions: items.flatMap((item, i) => reviewQuestions(item, picked[i], course, rng, (id) => id in progress.items, verbs)) }
 }
 
 function ReviewPage({ seed }: { seed?: number }) {

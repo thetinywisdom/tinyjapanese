@@ -187,17 +187,17 @@ export interface VerbForm {
   ending: string
   /** What it says, shown with 食べる: "please eat; eat and…" */
   use: string
-  /** Six questions for a lesson: two ru-verbs, three u-verbs, one irregular. */
-  practice: (rng: Rng) => VerbFormQuestion[]
+  /** Six questions for a lesson: two ru-verbs, three u-verbs, one irregular, from `verbs` (the N5 ones by default). */
+  practice: (rng: Rng, verbs?: Verb[]) => VerbFormQuestion[]
 }
 
 const pick = <T>(xs: T[], n: number, rng: Rng) => shuffle(xs, rng).slice(0, n)
-const ofGroup = (g: VerbGroup) => VERBS.filter((v) => v.group === g)
+const ofGroup = (verbs: Verb[], g: VerbGroup) => verbs.filter((v) => v.group === g)
 
 function practice(form: FormKey) {
-  return (rng: Rng) =>
+  return (rng: Rng, verbs: Verb[] = VERBS) =>
     shuffle(
-      [...pick(ofGroup('ru'), 2, rng), ...pick(ofGroup('u'), 3, rng), ...pick(ofGroup('irregular'), 1, rng)].map((v) =>
+      [...pick(ofGroup(verbs, 'ru'), 2, rng), ...pick(ofGroup(verbs, 'u'), 3, rng), ...pick(ofGroup(verbs, 'irregular'), 1, rng)].map((v) =>
         formQuestion(form, v),
       ),
       rng,
@@ -279,6 +279,7 @@ const own = (word: string, reading: string, meaning: string, group: VerbGroup): 
   reading,
   meaning,
   group,
+  level: 'N5',
   furigana: verbFurigana(word, reading),
 })
 
@@ -310,8 +311,8 @@ export function metForms(e: VerbException, learned: (id: string) => boolean): Fo
 }
 
 /** A lesson’s practice with its exceptions in it: each once, unless the practice already asks that verb. */
-export function lessonPractice(form: VerbForm, rng: Rng): VerbFormQuestion[] {
-  const qs = form.practice(rng)
+export function lessonPractice(form: VerbForm, rng: Rng, verbs?: Verb[]): VerbFormQuestion[] {
+  const qs = form.practice(rng, verbs)
   const extra = exceptionsOf(form.key).map((e) => {
     const i = qs.findIndex((q) => q.verb.word === e.verb.word)
     if (i >= 0) {

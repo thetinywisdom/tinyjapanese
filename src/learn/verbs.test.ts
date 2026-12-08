@@ -1,4 +1,4 @@
-import { VERBS, verbByWord } from '@/content/verbs'
+import { ALL_VERBS, VERBS, verbByWord, verbsUpTo } from '@/content/verbs'
 import { byRule, conjugate, EXCEPTIONS, exceptionByKey, exceptionsOf, explain, formByKey, FORMS, formQuestion, lessonPractice, metForms, type FormKey } from './verbs'
 import { seeded } from './random'
 
@@ -56,6 +56,43 @@ test('every verb has its kanji read, and a short meaning', () => {
   }
   expect(verbByWord('帰る')!.group).toBe('u')
   expect(verbByWord('食べる')!.group).toBe('ru')
+})
+
+describe('higher-level verbs', () => {
+  test('N3, N2 and N1 each add twenty verbs, read and glossed like the core ones', () => {
+    for (const l of ['N3', 'N2', 'N1'] as const) expect(ALL_VERBS.filter((v) => v.level === l)).toHaveLength(20)
+    for (const v of ALL_VERBS) {
+      expect(v.furigana.map(([t]) => t).join('')).toBe(v.word)
+      expect(v.meaning).not.toContain(';')
+    }
+    expect(VERBS.every((v) => v.level === 'N5')).toBe(true)
+    expect(['断る', '頼る', '語る', '配る', '掘る', '操る', '遮る'].map((w) => verbByWord(w)!.group)).toEqual(['u', 'u', 'u', 'u', 'u', 'u', 'u'])
+  })
+
+  test('join practice only once the learner reaches their level', () => {
+    expect(verbsUpTo('N5')).toEqual(VERBS)
+    expect(verbsUpTo('N4')).toEqual(VERBS)
+    const n3 = verbsUpTo('N3')
+    expect(n3.map((v) => v.word)).toContain('信じる')
+    expect(n3.map((v) => v.word)).not.toContain('預ける')
+    expect(verbsUpTo('N1')).toEqual(ALL_VERBS)
+    const pool = verbsUpTo('N2')
+    const words = new Set(pool.map((v) => v.word))
+    for (let seed = 1; seed < 40; seed++) for (const q of formByKey('te').practice(seeded(seed), pool)) expect(words.has(q.verb.word)).toBe(true)
+  })
+
+  test('conjugate like any verb of their kind', () => {
+    expect(table('遮る')).toEqual([
+      '遮ります', '遮りません', '遮りました', '遮りませんでした', '遮らない', '遮って', '遮った', '遮らなかった',
+      '遮れる', '遮ろう', '遮ったら', '遮れば', '遮れ', '遮られる', '遮らせる', '遮らされる',
+    ])
+    expect(table('率いる')).toEqual([
+      '率います', '率いません', '率いました', '率いませんでした', '率いない', '率いて', '率いた', '率いなかった',
+      '率いられる', '率いよう', '率いたら', '率いれば', '率いろ', '率いられる', '率いさせる', '率いさせられる',
+    ])
+    expect(conjugate(verbByWord('担ぐ')!, 'te').written).toBe('担いで')
+    expect(conjugate(verbByWord('保つ')!, 'ta').written).toBe('保った')
+  })
 })
 
 test('a missed form explains the step for that verb', () => {

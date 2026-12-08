@@ -5,7 +5,7 @@ import type { ItemProgress, Progress } from '@/lib/progress/types'
 import { kanaId, kanaQuestions, kanjiId, meaningQuestion, readingQuestions, wordId, wordQuestions, type Question } from './questions'
 import { shuffle, type Rng } from './random'
 import { EXCEPTIONS, exceptionId, exceptionQuestion, FORMS, formId, formQuestion, metForms, type VerbException, type VerbForm } from './verbs'
-import { VERBS } from '@/content/verbs'
+import { VERBS, type Verb } from '@/content/verbs'
 import { grammarNow, type GrammarPattern } from '@/content/grammar'
 import { blankQuestion, grammarId, grammarMeaning, grammarQuestions } from './grammar'
 
@@ -77,7 +77,8 @@ function meaningOf(item: Extract<LessonItem, { kind: 'kanji' | 'word' }>, course
 }
 
 /** Practice straight after teaching: every reading and the meaning of each kanji; a word’s reading and meaning. */
-export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): Question[] {
+/** `verbs`: the verbs a form is practised on (see practiceVerbs). */
+export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng, verbs: Verb[] = VERBS): Question[] {
   return shuffle(
     items.flatMap((item) =>
       item.kind === 'kanji'
@@ -85,7 +86,7 @@ export function lessonQuestions(items: LessonItem[], course: Course, rng: Rng): 
         : item.kind === 'kana'
           ? kanaQuestions(item.kana, rng)
           : item.kind === 'form'
-            ? item.form.practice(rng)
+            ? item.form.practice(rng, verbs)
             : item.kind === 'exception'
               ? [exceptionQuestion(item.exception, item.exception.lesson)]
             : item.kind === 'grammar'
@@ -106,6 +107,7 @@ export function reviewQuestions(
   course: Course,
   rng: Rng,
   learned: (id: string) => boolean = () => false,
+  verbs: Verb[] = VERBS,
 ): Question[] {
   if (item.kind === 'word') return wordQuestions(item.word, meaningPool(course), rng)
   if (item.kind === 'kana') return [kanaQuestions(item.kana, rng)[0]]
@@ -114,7 +116,7 @@ export function reviewQuestions(
     const all = grammarNow() ?? [item.pattern]
     return [(progress.reviews ?? 0) % 2 === 0 ? blankQuestion(item.pattern, rng) : grammarMeaning(item.pattern, all, rng)]
   }
-  if (item.kind === 'form') return [formQuestion(item.form.key, VERBS[Math.floor(rng() * VERBS.length)])]
+  if (item.kind === 'form') return [formQuestion(item.form.key, verbs[Math.floor(rng() * verbs.length)])]
   if (item.kind === 'exception') {
     const forms = metForms(item.exception, learned)
     return [exceptionQuestion(item.exception, forms[Math.floor(rng() * forms.length)])]
