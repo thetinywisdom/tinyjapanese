@@ -561,11 +561,9 @@
 {"id":"n1-hodo-no-koto-dewa-nai","level":"N1","pattern":"〜ほどのことではない"},
 {"id":"n1-wo-motte","level":"N1","pattern":"〜をもって"},
 {"id":"n1-wo-ki-ni","level":"N1","pattern":"〜を機に・〜を契機に","furigana":[["〜を"],["機","き"],["に・〜を"],["契","けい"],["機","き"],["に"]]},
-{"id":"n1-wo-kanete","level":"N1","pattern":"〜を兼ねて","furigana":[["〜を"],["兼","か"],["ねて"]]},
 {"id":"n1-wo-yogi-naku-sareru","level":"N1","pattern":"〜を余儀なくされる","furigana":[["〜を"],["余","よ"],["儀","ぎ"],["なくされる"]]},
 {"id":"n1-wo-mono-tomo-sezu","level":"N1","pattern":"〜をものともせず(に)"},
 {"id":"n1-wo-ii-koto-ni","level":"N1","pattern":"〜をいいことに"},
-{"id":"n1-ikan","level":"N1","pattern":"〜いかんで・〜いかんによる"},
 {"id":"n1-ikan-ni-kakawarazu","level":"N1","pattern":"〜いかんにかかわらず・〜いかんを問わず","furigana":[["〜いかんにかかわらず・〜いかんを"],["問","と"],["わず"]]},
 {"id":"n1-gotoki","level":"N1","pattern":"〜ごとき・〜ごとく・〜ごとし"},
 {"id":"n1-te-shikarubeki-da","level":"N1","pattern":"〜てしかるべきだ"},
@@ -579,6 +577,5 @@
 {"id":"n1-no-yara","level":"N1","pattern":"〜のやら・〜ものやら"},
 {"id":"n1-mono-to-suru","level":"N1","pattern":"〜ものとする・〜ものとして"},
 {"id":"n1-n-bakari","level":"N1","pattern":"〜んばかりに・〜んばかりだ"},
-{"id":"n1-wo-kagiri-ni","level":"N1","pattern":"〜を限りに","furigana":[["〜を"],["限","かぎ"],["りに"]]},
 {"id":"n1-wo-kaerimizu","level":"N1","pattern":"〜を顧みず","furigana":[["〜を"],["顧","かえり"],["みず"]]}
 ]

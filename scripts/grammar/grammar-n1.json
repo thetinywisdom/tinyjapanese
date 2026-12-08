@@ -61,11 +61,11 @@
     "form": "あくまで"
    },
    {
-    "ja": "我々はあくまでも闘う。",
-    "en": "We will fight to the last.",
+    "ja": "君はあくまでも約束を守らなければならない。",
+    "en": "You must stick to your promise.",
     "source": "tatoeba",
-    "sourceId": "186157",
-    "enSourceId": "23292",
+    "sourceId": "177961",
+    "enSourceId": "16813",
     "form": "あくまでも"
    },
    {
@@ -365,7 +365,7 @@
   "pattern": "〜とは比べものにならない",
   "meaning": "incomparable to, nowhere near",
   "attach": "noun + とは比べものにならない",
-  "note": "The thing before とは is far greater, in quality or size, than the subject.",
+  "note": "Says the two are worlds apart; context shows which side is better, and either side can be.",
   "examples": [
    {
     "ja": "私の料理などお母さんのとは比べものにならない。",
@@ -634,7 +634,7 @@
   "level": "N1",
   "pattern": "〜はおろか",
   "meaning": "let alone, not to mention",
-  "attach": "noun / verb dictionary form + の・こと + はおろか",
+  "attach": "noun + はおろか; verb dictionary form + の / こと + はおろか",
   "note": "The sentence is usually negative, and the second, more basic thing takes も or さえ.",
   "examples": [
    {
@@ -847,7 +847,7 @@
    "answer": "も同然です",
    "choices": [
     "も同然です",
-    "ことがあります",
+    "もかまいません",
     "ほうがいいです",
     "ためです"
    ]
@@ -892,9 +892,9 @@
    "answer": "までもない",
    "choices": [
     "までもない",
-    "べきだ",
-    "ところだ",
-    "つもりだ"
+    "かねない",
+    "っこない",
+    "がたい"
    ]
   },
   "order": 20
@@ -994,7 +994,7 @@
   "level": "N1",
   "pattern": "〜か否か",
   "meaning": "whether or not",
-  "attach": "verb / い-adjective plain form, or noun + か否か",
+  "attach": "verb / い-adjective plain form, な-adjective stem or noun + か否か",
   "note": "A formal, written かどうか.",
   "examples": [
    {
@@ -1149,11 +1149,11 @@
     "form": "たところで"
    },
    {
-    "ja": "そうしたところで君には何もなるまい。",
-    "en": "You will gain nothing from doing that.",
+    "ja": "君がいくら話をしたところで私を納得させることはできないよ。",
+    "en": "You can talk until you're blue in the face, but you'll never convince me.",
     "source": "tatoeba",
-    "sourceId": "213894",
-    "enSourceId": "51182",
+    "sourceId": "179204",
+    "enSourceId": "18060",
     "form": "たところで"
    }
   ],
@@ -1219,8 +1219,8 @@
   "level": "N1",
   "pattern": "〜ても差し支えない",
   "meaning": "it's all right to, may (safely)",
-  "attach": "verb て form + も + 差し支えない",
-  "note": "A formal 〜てもいい; 〜と言っても差し支えない means \"it's safe to say\".",
+  "attach": "verb て form + (も) + 差し支えない; い-adjective くても, noun + でも",
+  "note": "A formal 〜てもいい; も is sometimes dropped. 〜と言っても差し支えない means \"it's safe to say\".",
   "examples": [
    {
     "ja": "彼は天才だと言っても差しつかえないだろう。",
@@ -1239,12 +1239,12 @@
     "form": "ても差し支えない"
    },
    {
-    "ja": "自分が利口だと思ってもさしつかえないが、それだからと言って私をあざ笑うことはできないよ。",
-    "en": "You may think you are clever, but you cannot laugh at me because of that.",
+    "ja": "彼は二十世紀最高のピアニストだと言って差し支えないでしょう。",
+    "en": "It may safely be said that he is the greatest pianist of the twentieth century.",
     "source": "tatoeba",
-    "sourceId": "149985",
-    "enSourceId": "264573",
-    "form": "てもさしつかえない"
+    "sourceId": "107125",
+    "enSourceId": "296561",
+    "form": "て差し支えない"
    }
   ],
   "blank": {
@@ -1366,12 +1366,12 @@
     "form": "ためしがない"
    },
    {
-    "ja": "良い戦争も悪い平和もあったためしはない。",
-    "en": "There never was a good war nor a bad peace.",
+    "ja": "あわてた結婚はあまり、うまくいったためしがない。",
+    "en": "Hasty marriage seldom succeeds.",
     "source": "tatoeba",
-    "sourceId": "77864",
-    "enSourceId": "30062",
-    "form": "ためしはない"
+    "sourceId": "229626",
+    "enSourceId": "66987",
+    "form": "ためしがない"
    },
    {
     "ja": "気の弱い男が美女を得たためしがない。",
@@ -1419,11 +1419,11 @@
     "form": "たりとも"
    },
    {
-    "ja": "私は１日たりともこの辞書なしでは済まされない。",
-    "en": "I cannot do without this dictionary even for a single day.",
+    "ja": "市民はなんぴとたりとも権利を奪われてはいけない。",
+    "en": "No citizen should be deprived of his rights.",
     "source": "tatoeba",
-    "sourceId": "162028",
-    "enSourceId": "252486",
+    "sourceId": "168305",
+    "enSourceId": "246188",
     "form": "たりとも"
    }
   ],
@@ -1464,11 +1464,11 @@
     "form": "ところを"
    },
    {
-    "ja": "彼は四年刑期のところを二年で釈放された。",
-    "en": "He was let out after serving just two years of his four-year prison sentence.",
+    "ja": "遠いところを、わざわざおいでくださってありがとうございます。",
+    "en": "Thank you very much for coming all the way to see me.",
     "source": "tatoeba",
-    "sourceId": "106584",
-    "enSourceId": "297102",
+    "sourceId": "188713",
+    "enSourceId": "25859",
     "form": "ところを"
    }
   ],
@@ -1509,11 +1509,11 @@
     "form": "ときたら"
    },
    {
-    "ja": "僕はスーザンに謝ろうと電話したのに、彼女ときたら一方的に電話を切っちゃったんだ。",
-    "en": "I called Susan to apologize to her, but she hung up on me.",
+    "ja": "彼の母親は可哀相だ。あいつときたら母親泣かせもいいところだ。",
+    "en": "I feel sorry for his mom; he really puts her through the wringer.",
     "source": "tatoeba",
-    "sourceId": "82081",
-    "enSourceId": "321634",
+    "sourceId": "116155",
+    "enSourceId": "287514",
     "form": "ときたら"
    }
   ],
@@ -1546,12 +1546,12 @@
     "form": "というところだ"
    },
    {
-    "ja": "新しいレストランの食事は特にどうということはない。よくて平均的といったところだ。",
-    "en": "The food at the new restaurant is nothing special - average at best.",
+    "ja": "それは可でもなく不可でもなしというところだ。",
+    "en": "It is neither good nor bad.",
     "source": "tatoeba",
-    "sourceId": "145458",
-    "enSourceId": "269105",
-    "form": "といったところだ"
+    "sourceId": "205312",
+    "enSourceId": "42555",
+    "form": "というところだ"
    },
    {
     "ja": "もう一息というところです。",
@@ -1569,7 +1569,7 @@
     "というところだ",
     "どころではない",
     "ようがない",
-    "ばかりだ"
+    "わけがない"
    ]
   },
   "order": 35
@@ -2086,11 +2086,11 @@
     "form": "羽目になった"
    },
    {
-    "ja": "彼女はしまいには入院するはめになった。",
-    "en": "She ended up in the hospital.",
+    "ja": "彼のおかげで彼の負債１００万円を払うはめになった。",
+    "en": "He stuck me with debts of 1,000,000 yen.",
     "source": "tatoeba",
-    "sourceId": "92798",
-    "enSourceId": "310911",
+    "sourceId": "118392",
+    "enSourceId": "285271",
     "form": "はめになった"
    },
    {
@@ -2311,11 +2311,11 @@
     "form": "ゆえに"
    },
    {
-    "ja": "若さゆえに彼に対する告訴は取り下げられた。",
-    "en": "The charges against him were dropped because of his youth.",
+    "ja": "みなさんはある種の特権を持つゆえに相応の責任もあります。",
+    "en": "You have certain privileges and therefore corresponding responsibilities.",
     "source": "tatoeba",
-    "sourceId": "148764",
-    "enSourceId": "265795",
+    "sourceId": "195073",
+    "enSourceId": "32248",
     "form": "ゆえに"
    },
    {
@@ -2328,7 +2328,7 @@
    }
   ],
   "blank": {
-   "example": 1,
+   "example": 0,
    "answer": "ゆえに",
    "choices": [
     "ゆえに",
@@ -2524,7 +2524,7 @@
   "level": "N1",
   "pattern": "〜やしない",
   "meaning": "not at all, can't possibly (emphatic)",
-  "attach": "verb ます-stem + やしない (formal: はしない)",
+  "attach": "verb ます-stem + やしない (standard form: はしない)",
   "note": "Casual and emphatic, often with a potential verb: 眠れやしない, \"I can't sleep at all.\"",
   "examples": [
    {
@@ -2589,12 +2589,12 @@
     "form": "ほどのことは無い"
    },
    {
-    "ja": "彼女の病状は心配するほどのものではありません。",
-    "en": "Her illness is not such as to cause anxiety.",
+    "ja": "彼の仕事は自慢するほどのものではない。",
+    "en": "His work shows nothing to brag about.",
     "source": "tatoeba",
-    "sourceId": "94021",
-    "enSourceId": "309685",
-    "form": "ほどのものではありません"
+    "sourceId": "117235",
+    "enSourceId": "286430",
+    "form": "ほどのものではない"
    }
   ],
   "blank": {
@@ -2700,51 +2700,6 @@
   "order": 60
  },
  {
-  "id": "n1-wo-kanete",
-  "level": "N1",
-  "pattern": "〜を兼ねて",
-  "meaning": "also serving as, combined with",
-  "attach": "noun + を兼ねて",
-  "note": "Adds a second purpose to the main one; the verb 兼ねる means \"combine, double as\".",
-  "examples": [
-   {
-    "ja": "私達は時々、ドライブを兼ねて大好きなラーメンを食べに行きます。",
-    "en": "We sometimes combine going for a drive with eating the ramen we love so.",
-    "source": "tatoeba",
-    "sourceId": "74420",
-    "enSourceId": "329300",
-    "form": "を兼ねて"
-   },
-   {
-    "ja": "今日は、ばーさんのお使いを兼ねて街で買い物。",
-    "en": "Today I'm shopping in town as well as running an errand for my grandmother.",
-    "source": "tatoeba",
-    "sourceId": "74948",
-    "enSourceId": "328771",
-    "form": "を兼ねて"
-   },
-   {
-    "ja": "私は勉強と遊びを兼ねている仕事につきたい。",
-    "en": "I want to get a job that mixes work and play.",
-    "source": "tatoeba",
-    "sourceId": "152889",
-    "enSourceId": "261657",
-    "form": "を兼ねて"
-   }
-  ],
-  "blank": {
-   "example": 0,
-   "answer": "を兼ねて",
-   "choices": [
-    "を兼ねて",
-    "について",
-    "に沿って",
-    "をめぐって"
-   ]
-  },
-  "order": 61
- },
- {
   "id": "n1-wo-yogi-naku-sareru",
   "level": "N1",
   "pattern": "〜を余儀なくされる",
@@ -2787,7 +2742,7 @@
     "ことにした"
    ]
   },
-  "order": 62
+  "order": 61
  },
  {
   "id": "n1-wo-mono-tomo-sezu",
@@ -2832,7 +2787,7 @@
     "をめぐって"
    ]
   },
-  "order": 63
+  "order": 62
  },
  {
   "id": "n1-wo-ii-koto-ni",
@@ -2877,52 +2832,7 @@
     "に沿って"
    ]
   },
-  "order": 64
- },
- {
-  "id": "n1-ikan",
-  "level": "N1",
-  "pattern": "〜いかんで・〜いかんによる",
-  "meaning": "depending on",
-  "attach": "noun (+ の) + いかんで / いかんによる / いかんにかかっている",
-  "note": "Formal; the outcome changes with the noun, as in 結果いかんでは (depending on the result).",
-  "examples": [
-   {
-    "ja": "彼の命は判決いかんにかかっている。",
-    "en": "His life hangs on the judge's decision.",
-    "source": "tatoeba",
-    "sourceId": "116001",
-    "enSourceId": "287668",
-    "form": "いかん"
-   },
-   {
-    "ja": "成功は努力いかんによる。",
-    "en": "Success depends on your efforts.",
-    "source": "tatoeba",
-    "sourceId": "143242",
-    "enSourceId": "271326",
-    "form": "いかん"
-   },
-   {
-    "ja": "万事はその結果いかんにかかっている。",
-    "en": "Much depends upon the result.",
-    "source": "tatoeba",
-    "sourceId": "81107",
-    "enSourceId": "322608",
-    "form": "いかん"
-   }
-  ],
-  "blank": {
-   "example": 1,
-   "answer": "いかん",
-   "choices": [
-    "いかん",
-    "っぽい",
-    "ごとに",
-    "だらけ"
-   ]
-  },
-  "order": 65
+  "order": 63
  },
  {
   "id": "n1-ikan-ni-kakawarazu",
@@ -2967,7 +2877,7 @@
     "最中に"
    ]
   },
-  "order": 66
+  "order": 64
  },
  {
   "id": "n1-gotoki",
@@ -3012,7 +2922,7 @@
     "ほど"
    ]
   },
-  "order": 67
+  "order": 65
  },
  {
   "id": "n1-te-shikarubeki-da",
@@ -3057,7 +2967,7 @@
     "てたまらない"
    ]
   },
-  "order": 68
+  "order": 66
  },
  {
   "id": "n1-taru",
@@ -3076,11 +2986,11 @@
     "form": "たる者"
    },
    {
-    "ja": "彼には教師たる才能がない。",
-    "en": "He has no capacity to be a teacher.",
+    "ja": "彼は指導者たるにふさわしくない人だ。",
+    "en": "He isn't worthy to take the lead.",
     "source": "tatoeba",
-    "sourceId": "118896",
-    "enSourceId": "284766",
+    "sourceId": "106485",
+    "enSourceId": "297201",
     "form": "たる"
    },
    {
@@ -3102,7 +3012,7 @@
     "ずくめの"
    ]
   },
-  "order": 69
+  "order": 67
  },
  {
   "id": "n1-tsu-tsu",
@@ -3147,7 +3057,7 @@
     "行くにしろもどるにしろ"
    ]
   },
-  "order": 70
+  "order": 68
  },
  {
   "id": "n1-to-iedomo",
@@ -3192,7 +3102,7 @@
     "せいで"
    ]
   },
-  "order": 71
+  "order": 69
  },
  {
   "id": "n1-nai-mono-ka",
@@ -3232,12 +3142,12 @@
    "answer": "ないものか",
    "choices": [
     "ないものか",
-    "ないそうだ",
+    "ないことに",
     "ないために",
     "ないくせに"
    ]
   },
-  "order": 72
+  "order": 70
  },
  {
   "id": "n1-ni-taru",
@@ -3282,7 +3192,7 @@
     "に限る"
    ]
   },
-  "order": 73
+  "order": 71
  },
  {
   "id": "n1-ni-taeru",
@@ -3322,12 +3232,12 @@
    "answer": "に堪えなかった",
    "choices": [
     "に堪えなかった",
-    "ばかりだった",
+    "ことができた",
     "ことになった",
     "ようになった"
    ]
   },
-  "order": 74
+  "order": 72
  },
  {
   "id": "n1-biru",
@@ -3372,14 +3282,14 @@
     "すぎて"
    ]
   },
-  "order": 75
+  "order": 73
  },
  {
   "id": "n1-no-yara",
   "level": "N1",
   "pattern": "〜のやら・〜ものやら",
   "meaning": "I wonder, who knows",
-  "attach": "verb / い-adjective plain form + のやら・ものやら, usually with a question word (何, どう, どんな)",
+  "attach": "plain form (な-adjective + な) or どんな + のやら・ものやら, usually with a question word (何, どう, どんな)",
   "note": "Often followed by わからない, or left hanging at the end of a sentence to show doubt.",
   "examples": [
    {
@@ -3417,23 +3327,23 @@
     "ように"
    ]
   },
-  "order": 76
+  "order": 74
  },
  {
   "id": "n1-mono-to-suru",
   "level": "N1",
   "pattern": "〜ものとする・〜ものとして",
   "meaning": "shall (be), be regarded as",
-  "attach": "verb plain form + ものとする; noun + の / な-adjective + な / verb plain form + ものとして",
+  "attach": "verb plain form + ものとする; verb plain form / な-adjective + な / そういう + ものとして",
   "note": "ものとする is the \"shall\" of contracts and rules; ものとして means \"treating it as\".",
   "examples": [
    {
-    "ja": "製品仕様にかかわる一切の工業所有権はＡＢＣ社に帰属するものとする。",
-    "en": "Any industrial property rights relating to the Product Specification shall belong to ABC Inc.",
+    "ja": "彼は高名な画家だから、そういうものとして扱うべきだ。",
+    "en": "He is a famous painter and should be treated as such.",
     "source": "tatoeba",
-    "sourceId": "142627",
-    "enSourceId": "271943",
-    "form": "ものとする"
+    "sourceId": "107275",
+    "enSourceId": "296411",
+    "form": "ものとして"
    },
    {
     "ja": "第６条議長は全会議を主宰するものとする。",
@@ -3453,16 +3363,16 @@
    }
   ],
   "blank": {
-   "example": 0,
+   "example": 1,
    "answer": "ものとする",
    "choices": [
     "ものとする",
     "はずがない",
-    "ばかりだ",
-    "ところだ"
+    "ことはない",
+    "ものだから"
    ]
   },
-  "order": 77
+  "order": 75
  },
  {
   "id": "n1-n-bakari",
@@ -3507,52 +3417,7 @@
     "ように"
    ]
   },
-  "order": 78
- },
- {
-  "id": "n1-wo-kagiri-ni",
-  "level": "N1",
-  "pattern": "〜を限りに",
-  "meaning": "as of, after (this time) no more",
-  "attach": "time noun (今日, 今週, 今月) + を限りに",
-  "note": "声を限りに is a set phrase with a different meaning: at the top of one's voice.",
-  "examples": [
-   {
-    "ja": "いよいよ今週を限りに、しばらくのお休みです。",
-    "en": "I've finally got some vacation coming as of the end of this week.",
-    "source": "tatoeba",
-    "sourceId": "74065",
-    "enSourceId": "329655",
-    "form": "を限りに"
-   },
-   {
-    "ja": "考えたんだけど、やっぱりこういうのはよくないから、今日を限りに別れよう。",
-    "en": "I've thought about it, and what we're doing is just not right, so let's break up after today.",
-    "source": "tatoeba",
-    "sourceId": "74066",
-    "enSourceId": "329654",
-    "form": "を限りに"
-   },
-   {
-    "ja": "同じ頃、事務員・有村夏恵は、今月を限りに退職する旨を五鬼上に申し入れた。",
-    "en": "At the same time, the clerk Natsue Arimura told Gokijo of her intent to resign after this month.",
-    "source": "tatoeba",
-    "sourceId": "74064",
-    "enSourceId": "329656",
-    "form": "を限りに"
-   }
-  ],
-  "blank": {
-   "example": 0,
-   "answer": "を限りに",
-   "choices": [
-    "を限りに",
-    "までに",
-    "について",
-    "として"
-   ]
-  },
-  "order": 79
+  "order": 76
  },
  {
   "id": "n1-wo-kaerimizu",
@@ -3597,6 +3462,6 @@
     "に沿って"
    ]
   },
-  "order": 80
+  "order": 77
  }
 ]
