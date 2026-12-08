@@ -30,4 +30,26 @@ module.exports = {
     { type: 'text', lines: [T('100', 'num'), T('practice verbs, each form with its rule', 't-l')] },
     { type: 'close', lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
   'x': { size: [1600, 900], slides: [{ name: 'lesson', type: 'x', w: 600 }] },
+  // Storyboard: Post 1 in three styles (copy from the Writer, 2026-12-08)
+  'storyboard-post-1/a-quiet-page': { slides: [
+    { type: 'text', lines: [T('I knew N3 kanji but could barely put a sentence together.')] },
+    { type: 'text', lines: [T('My Japanese was stuck for more than two years.')] },
+    { type: 'text', lines: [T('Then my tutor did something simple.', 't-m'), T("A question, my answer, then what's right, what's wrong, and why.", 't-m soft')] },
+    { type: 'text', lines: [T("I couldn't learn that way on my own.", 't-l soft'), T('So I made Komichi.', 't-l')] },
+    { type: 'shot', nolabel: true, img: 'hint', w: 888 },
+    { type: 'close', lines: [T('Kanji, verb forms and grammar together.', 't-m'), T('Your little path into Japanese.', 't-m soft')] } ] },
+  'storyboard-post-1/b-answer-note': { slides: [
+    { type: 'shot', label: 'How do you read this [[日]]?', big: true, img: 'question', w: 888 },
+    { type: 'text', lines: [T('Did you say [[ひ]]?', 't-xl')] },
+    { type: 'shot', nolabel: true, img: 'hint', w: 888 },
+    { type: 'text', lines: [T('For more than two years, nothing I used told me why.', 't-m soft'), T('My tutor did.', 't-m')] },
+    { type: 'text', lines: [T("A question, my answer, then what's right, what's wrong, and why.", 't-m'), T("I couldn't learn that way on my own.", 't-m soft')] },
+    { type: 'close', lines: [T('So I made Komichi.', 't-m'), T('Every answer tells you why.', 't-m soft')] } ] },
+  'storyboard-post-1/c-inside-the-answer': { slides: [
+    { type: 'text', top: true, lines: [T('{食|た}べてもいいですか。', 'jp jp-line'), T('I know this kanji.', 't-l')] },
+    { type: 'text', top: true, lines: [T('{食|た}<span class="dim">べてもいいですか。</span>', 'jp jp-line'), T('[[食]]. To eat. I learned that one.', 't-l')] },
+    { type: 'text', top: true, lines: [T('{食|た}べてもいいですか。', 'jp jp-line'), T("So why can't I read the sentence?", 't-l')] },
+    { type: 'text', top: true, lines: [T('<span class="dim">{食|た}</span>べてもいい<span class="dim">ですか。</span>', 'jp jp-line'), T("I'd never learned [[{食|た}べて]], or [[てもいい]].", 't-m'), T('I had the kanji and nothing to use it with.', 't-m soft')] },
+    { type: 'text', lines: [T('That was me for more than two years.', 't-m'), T('N3 kanji, and I could barely put a sentence together.', 't-m soft')] },
+    { type: 'close', lines: [T('So I made Komichi.', 't-m'), T('It teaches kanji, verb forms and grammar together.', 't-m soft')] } ] },
 }
