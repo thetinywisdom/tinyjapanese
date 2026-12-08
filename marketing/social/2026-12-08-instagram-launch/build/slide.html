@@ -1,0 +1,70 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:'Zen Maru Gothic';font-weight:500;src:url(../../../../public/fonts/zen-maru-gothic-500.woff2)}
+@font-face{font-family:'Zen Maru Gothic';font-weight:700;src:url(../../../../public/fonts/zen-maru-gothic-700.woff2)}
+@font-face{font-family:'Allo';font-weight:100 900;src:url(../../../../public/fonts/allo-variable-friendly.woff2)}
+/* Ai tokens, from src/index.css */
+:root{--bg:#f0f7ff;--fg:#131c32;--card:#fcfeff;--muted:#54607a;--border:#d0d9ed;--secondary:#dfe8fc;--mastered:#415cb2;--on-mastered:#f0f7ff;--learning-fill:#c6d4f6}
+:root.dark{--bg:#0a0f1b;--fg:#e4ebfb;--card:#121825;--muted:#a0abc2;--border:#293040;--secondary:#1d2433;--mastered:#85a6ff;--on-mastered:#0a0f1b;--learning-fill:#313e61}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%}
+body{background:var(--bg);color:var(--fg);font-family:'Allo','Zen Maru Gothic',sans-serif;font-weight:600;-webkit-font-smoothing:antialiased;overflow:hidden}
+.jp{font-family:'Zen Maru Gothic',sans-serif;font-weight:700}
+rt{font-family:'Zen Maru Gothic',sans-serif;font-weight:500;font-size:.36em;text-align:center}
+.slide{position:absolute;inset:0;padding:96px;display:flex;flex-direction:column}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px;min-height:0}
+.foot{height:80px;display:flex;align-items:flex-end;justify-content:space-between;flex:none}
+.url{font-size:36px;line-height:40px;color:var(--muted);font-weight:500}
+p{text-wrap:balance}
+.t-xl{font-size:112px;line-height:120px;letter-spacing:-.02em;font-weight:700}
+.t-l{font-size:92px;line-height:104px;letter-spacing:-.015em}
+.t-m{font-size:76px;line-height:88px;letter-spacing:-.01em}
+.t-s{font-size:60px;line-height:72px;font-weight:500}
+.soft{color:var(--muted)}
+.num{font-size:260px;line-height:240px;letter-spacing:-.03em;font-weight:700}
+.jp-hero{font-size:140px;line-height:184px;white-space:nowrap;text-wrap:nowrap}
+.jp-hero.ruby{line-height:236px}
+.tag{display:inline-block;vertical-align:middle;font-size:36px;line-height:40px;padding:12px 28px;border-radius:999px;background:var(--secondary);color:var(--fg);font-weight:600;margin-left:16px;position:relative;top:-6px}
+/* screenshot slide */
+.shot .body{justify-content:flex-start;align-items:center;gap:44px}
+.shot .label{align-self:flex-start;font-size:52px;line-height:84px;white-space:nowrap;min-height:84px}
+.shot .label .jp{font-size:60px;margin-left:8px}
+.shot .label rt{font-size:28px}
+.shot .frame{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;width:100%}
+.shot img{display:block}
+.shot .frame{padding-bottom:40px}
+.shot img.sheet{border-radius:41px;box-shadow:inset 0 0 0 2px var(--border);outline:2px solid var(--border);outline-offset:-2px}
+/* closing */
+.close .body{gap:64px}
+/* logo: same geometry as src/components/Logo.tsx */
+.logo{display:flex;align-items:flex-end}
+.mark{position:relative;flex:none}
+.stone{position:absolute;border-radius:28%;display:flex;align-items:center;justify-content:center;color:var(--fg)}
+.stone svg{width:60%;height:60%}
+.s0{border-style:dashed;border-color:var(--muted)}
+.s1{background:var(--learning-fill)}
+.s2{background:var(--mastered);color:var(--on-mastered)}
+.word{display:block;flex:none;color:var(--fg)}
+/* profile / x */
+.center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.x{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 136px}
+</style>
+<body><script src="logo-paths.js"></script><script>
+const q=JSON.parse(decodeURIComponent(location.hash.slice(1)))
+if(q.mode==='dark')document.documentElement.classList.add('dark')
+const ruby=s=>s.replace(/\{([^|}]+)\|([^}]+)\}/g,'<ruby>$1<rt>$2</rt></ruby>').replace(/\[\[(.+?)\]\]/g,'<span class="jp">$1</span>').replace(/'/g,'’')
+function logo(stone,{kana=true,word=true}={}){
+  const {WORDMARK,KANA}=window.LOGO,gap=Math.round(stone*.22),rise=gap*2,W=stone*3+gap*2,H=stone+rise*2,wh=Math.round(stone*1.1)
+  const st=[2,1,0].map((step,i)=>`<span class="stone s${i}" style="left:${i*(stone+gap)}px;top:${step*rise}px;width:${stone}px;height:${stone}px;${i==0?`border-width:${Math.max(1.5,stone*1.5/18)}px`:''}">${kana?`<svg viewBox="${KANA[i].viewBox}" fill="currentColor"><path d="${KANA[i].d}"/></svg>`:''}</span>`).join('')
+  return `<span class="logo" style="gap:${Math.round(stone*.5)}px"><span class="mark" style="width:${W}px;height:${H}px">${st}</span>${word?`<svg class="word" viewBox="${WORDMARK.viewBox}" style="height:${wh}px;width:${wh*WORDMARK.width/WORDMARK.height}px" fill="currentColor"><path d="${WORDMARK.d}"/></svg>`:''}</span>`
+}
+const foot=(u)=>`<div class="foot">${logo(40)}${u?`<span class="url">getkomichi.com</span>`:''}</div>`
+const lines=(a)=>a.map(l=>`<p class="${l.c}">${ruby(l.t)}</p>`).join('')
+let h=''
+if(q.type==='text') h=`<div class="slide"><div class="body">${lines(q.lines)}</div>${foot()}</div>`
+if(q.type==='shot') h=`<div class="slide shot"><div class="body">${q.nolabel?"":`<p class="label">${ruby(q.label)}</p>`}<div class="frame"><img class="${q.cls||''}" src="shots/${q.img}-${q.mode}.png" style="width:${q.w}px"></div></div>${foot()}</div>`
+if(q.type==='close') h=`<div class="slide close"><div class="body">${logo(q.stone||96)}${lines(q.lines)}</div>${q.url?`<div class="foot"><span class="url">getkomichi.com</span></div>`:'<div class="foot"></div>'}</div>`
+if(q.type==='profile') h=`<div class="center">${logo(q.stone,{kana:q.kana,word:false})}</div>`
+if(q.type==='x') h=`<div class="x">${logo(64)}<img src="shots/deskcard-${q.mode}.png" style="width:${q.w}px"></div>`
+document.body.innerHTML=h
+</script>
