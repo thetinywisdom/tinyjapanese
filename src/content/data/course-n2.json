@@ -591,10 +591,14 @@
      "kind": "kun",
      "kana": "わ",
      "example": {
-      "word": "羽",
-      "reading": "わ",
-      "meaning": "counter for birds",
+      "word": "一羽",
+      "reading": "いちわ",
+      "meaning": "one bird",
       "furigana": [
+       [
+        "一",
+        "いち"
+       ],
        [
         "羽",
         "わ"
@@ -641,8 +645,8 @@
      "sound": "はね"
     },
     {
-     "start": 0,
-     "end": 1,
+     "start": 1,
+     "end": 2,
      "sound": "わ"
     },
     {
@@ -36664,7 +36668,7 @@
    "id": "1282220",
    "word": "行列する",
    "reading": "ぎょうれつする",
-   "meaning": "to line up; to queue",
+   "meaning": "to queue; to form a line (of people waiting)",
    "level": "N2",
    "kanji": [
     "行",
@@ -40491,7 +40495,7 @@
    "id": "1602370",
    "word": "広げる",
    "reading": "ひろげる",
-   "meaning": "to spread; to extend",
+   "meaning": "to spread out; to widen; to unfold",
    "level": "N2",
    "kanji": [
     "広"
@@ -40533,7 +40537,7 @@
    "id": "1278460",
    "word": "広める",
    "reading": "ひろめる",
-   "meaning": "to spread; to propagate",
+   "meaning": "to spread (news, ideas); to popularize",
    "level": "N2",
    "kanji": [
     "広"
