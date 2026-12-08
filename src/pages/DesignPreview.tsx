@@ -88,7 +88,7 @@ export default function DesignPreview() {
           <Card>
             <CardHeader>
               <CardTitle>N5 kanji</CardTitle>
-              <CardDescription>24 of 79 learned</CardDescription>
+              <CardDescription>24 of 80 learned</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-3">
               <Progress value={30} aria-label="N5 kanji learned" />

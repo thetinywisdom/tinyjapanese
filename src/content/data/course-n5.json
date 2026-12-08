@@ -3800,6 +3800,94 @@
    ]
   },
   {
+   "char": "分",
+   "level": "N5",
+   "meaning": "part; divide; minute",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ぶん",
+     "example": {
+      "word": "自分",
+      "reading": "じぶん",
+      "meaning": "oneself; myself",
+      "furigana": [
+       [
+        "自",
+        "じ"
+       ],
+       [
+        "分",
+        "ぶん"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ふん",
+     "example": {
+      "word": "分",
+      "reading": "ふん",
+      "meaning": "minute (of time)",
+      "furigana": [
+       [
+        "分",
+        "ふん"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "わかる",
+     "example": {
+      "word": "分かる",
+      "reading": "わかる",
+      "meaning": "to understand; to know",
+      "furigana": [
+       [
+        "分",
+        "わ"
+       ],
+       [
+        "かる"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "刀",
+     "name": "sword"
+    },
+    {
+     "char": "ハ",
+     "name": "eight"
+    }
+   ],
+   "grade": 2,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ぶん"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ふん"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "わかる"
+    }
+   ]
+  },
+  {
    "char": "友",
    "level": "N5",
    "meaning": "friend",
@@ -5741,7 +5829,9 @@
   "1585315": "六",
   "1588880": "大",
   "1591110": "聞",
-  "1592250": "国"
+  "1592250": "国",
+  "1479890": "半",
+  "1606560": "分"
  },
  "coveredWords": {
   "1001820": {
@@ -6098,6 +6188,16 @@
    "word": "国",
    "reading": "くに",
    "meaning": "country; state"
+  },
+  "1479890": {
+   "word": "半分",
+   "reading": "はんぶん",
+   "meaning": "half"
+  },
+  "1606560": {
+   "word": "分かる",
+   "reading": "わかる",
+   "meaning": "to understand; to comprehend"
   }
  },
  "examples": {
@@ -9068,6 +9168,34 @@
      ],
      [
       "です。"
+     ]
+    ]
+   }
+  ],
+  "分": [
+   {
+    "ja": "分かってる。",
+    "en": "I know.",
+    "furigana": [
+     [
+      "分",
+      "わ"
+     ],
+     [
+      "かってる。"
+     ]
+    ]
+   },
+   {
+    "ja": "分かんない。",
+    "en": "Beats me.",
+    "furigana": [
+     [
+      "分",
+      "わ"
+     ],
+     [
+      "かんない。"
      ]
     ]
    }

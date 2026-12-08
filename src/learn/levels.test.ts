@@ -22,8 +22,8 @@ const n5 = () => course.kanji.filter((k) => k.level === 'N5').map((k) => kanjiId
 
 test('the loaded course runs N5, then N4, then N3, in order', () => {
   const levels = course.kanji.map((k) => k.level)
-  expect(levels.indexOf('N4')).toBe(79)
-  expect(levels.lastIndexOf('N5')).toBe(78)
+  expect(levels.indexOf('N4')).toBe(80)
+  expect(levels.lastIndexOf('N5')).toBe(79)
   expect(levels.filter((l) => l === 'N4')).toHaveLength(166)
   expect(levels.filter((l) => l === 'N3')).toHaveLength(367)
 })
@@ -48,8 +48,8 @@ test('starting at N4 skips N5: no N5 kanji or words are offered, but N5 kanji co
 })
 
 test('counts are per level', () => {
-  const p = at('N4', [kanjiId(course.kanji[79].char)])
+  const p = at('N4', [kanjiId(course.kanji[80].char)])
   expect(counts(course, p, 'N4')).toMatchObject({ kanjiLearned: 1, kanjiTotal: 166 })
   expect(counts(course, p, 'N3')).toMatchObject({ kanjiLearned: 0, kanjiTotal: 367 })
-  expect(counts(course, p, 'N5')).toMatchObject({ kanjiLearned: 0, kanjiTotal: 79 })
+  expect(counts(course, p, 'N5')).toMatchObject({ kanjiLearned: 0, kanjiTotal: 80 })
 })

@@ -36,7 +36,7 @@ test('one row per section, each with learned out of total', () => {
   renderAt('/progress')
   expect(screen.getByRole('button', { name: /All tiles/ })).toBeInTheDocument()
   const names = rows()
-  expect(names.slice(0, 4)).toEqual(['Hiragana, 0 of 104 learned', 'Katakana, 0 of 104 learned', 'N5 kanji, 23 of 79 learned', expect.stringMatching(/^N5 words, \d+ of 95 learned$/)])
+  expect(names.slice(0, 4)).toEqual(['Hiragana, 0 of 104 learned', 'Katakana, 0 of 104 learned', 'N5 kanji, 23 of 80 learned', expect.stringMatching(/^N5 words, \d+ of 97 learned$/)])
   expect(names).toContain('Verb forms, 0 of 16 learned')
   expect(names).toContain('N5 grammar, 0 of 94 learned')
   const legend = screen.getByRole('list', { name: 'What the tiles mean' })
@@ -51,8 +51,8 @@ test('a tile on the list opens its sheet; the row title and the stack open the s
   await user.click(within(row).getByRole('button', { name: /^一, .*, mastered$/ }))
   expect(await screen.findByRole('dialog')).toHaveTextContent('Mastered')
   await user.click(screen.getByRole('button', { name: 'Close' }))
-  expect(within(row).getByRole('link', { name: '73 more in N5 kanji' })).toHaveAttribute('href', '/progress/n5-kanji')
-  expect(screen.getByRole('link', { name: 'N5 kanji, 1 of 79 learned' })).toHaveAttribute('href', '/progress/n5-kanji')
+  expect(within(row).getByRole('link', { name: '74 more in N5 kanji' })).toHaveAttribute('href', '/progress/n5-kanji')
+  expect(screen.getByRole('link', { name: 'N5 kanji, 1 of 80 learned' })).toHaveAttribute('href', '/progress/n5-kanji')
 })
 
 test('a filter keeps the same rows, only the ones that match, until × brings all back', async () => {
@@ -65,7 +65,7 @@ test('a filter keeps the same rows, only the ones that match, until × brings al
   // Nothing changes until Show.
   expect(rows()).toContain('Hiragana, 0 of 104 learned')
   await user.click(within(sheet).getByRole('button', { name: /^Show \d+ tiles$/ }))
-  expect(rows()).toEqual(['N5 kanji, 1 of 79 learned', expect.stringMatching(/^N5 words, /)])
+  expect(rows()).toEqual(['N5 kanji, 1 of 80 learned', expect.stringMatching(/^N5 words, /)])
   expect(screen.getByRole('button', { name: /^Progress, showing N5\. Change what to show$/ })).toHaveTextContent('N5')
   await user.click(screen.getByRole('button', { name: 'Clear filter, show all tiles' }))
   expect(rows()).toContain('Hiragana, 0 of 104 learned')
@@ -75,7 +75,7 @@ test('several filters are counted, and a choice with nothing in it is greyed out
   const user = userEvent.setup()
   seedProgress([learnItem(kanjiId('一'), Date.now()), known(kanjiId('日'))])
   renderAt('/progress?progress=learning')
-  expect(rows()).toEqual(['N5 kanji, 2 of 79 learned', expect.stringMatching(/^N5 words, /)])
+  expect(rows()).toEqual(['N5 kanji, 2 of 80 learned', expect.stringMatching(/^N5 words, /)])
   await user.click(screen.getByRole('button', { name: /^Progress, showing Learning\. / }))
   const sheet = await screen.findByRole('dialog', { name: 'What to show' })
   const area = within(sheet).getByRole('group', { name: 'Area' })
@@ -93,7 +93,7 @@ test('a section page shows every tile in it, and a tile opens a sheet about it',
   renderAt('/progress/n5-kanji')
   expect(screen.getByRole('heading', { level: 1, name: 'N5 kanji' })).toBeInTheDocument()
   const grid = screen.getByRole('list', { name: 'N5 kanji' })
-  expect(within(grid).getAllByRole('button')).toHaveLength(79)
+  expect(within(grid).getAllByRole('button')).toHaveLength(80)
   expect(within(grid).getByRole('button', { name: /^一, .*, learning$/ })).toBeInTheDocument()
   await user.click(within(grid).getByRole('button', { name: /^日, .*, mastered$/ }))
   const sheet = await screen.findByRole('dialog', { name: new RegExp(`^${course.kanji.find((k) => k.char === '日')!.meaning.slice(0, 3)}`, 'i') })
@@ -135,22 +135,22 @@ test('the sheet steps through the section: ‹ and ›, the arrow keys and a swi
   const first = course.kanji.find((k) => k.level === 'N5')!
   await user.click(within(grid).getAllByRole('button')[0])
   let sheet = await screen.findByRole('dialog')
-  expect(within(sheet).getByText('1 / 79')).toBeInTheDocument()
+  expect(within(sheet).getByText('1 / 80')).toBeInTheDocument()
   expect(within(sheet).getByRole('button', { name: 'Previous' })).toBeDisabled()
   await user.click(within(sheet).getByRole('button', { name: 'Next' }))
-  expect(within(sheet).getByText('2 / 79')).toBeInTheDocument()
+  expect(within(sheet).getByText('2 / 80')).toBeInTheDocument()
   expect(within(sheet).queryByRole('heading', { name: new RegExp(first.meaning.slice(0, 4), 'i') })).toBeNull()
   await user.keyboard('{ArrowLeft}')
-  expect(within(sheet).getByText('1 / 79')).toBeInTheDocument()
+  expect(within(sheet).getByText('1 / 80')).toBeInTheDocument()
   await user.keyboard('{ArrowRight}{ArrowRight}')
-  expect(within(sheet).getByText('3 / 79')).toBeInTheDocument()
+  expect(within(sheet).getByText('3 / 80')).toBeInTheDocument()
   // A swipe to the left steps on; a short one doesn’t.
-  const body = within(sheet).getByText('3 / 79').closest('.touch-pan-y')!
+  const body = within(sheet).getByText('3 / 80').closest('.touch-pan-y')!
   fireEvent.pointerDown(body, { clientX: 300, clientY: 100, pointerType: 'touch' })
   fireEvent.pointerMove(body, { clientX: 200, clientY: 104, pointerType: 'touch' })
   fireEvent.pointerUp(body, { clientX: 180, clientY: 104, pointerType: 'touch' })
   sheet = screen.getByRole('dialog')
-  expect(within(sheet).getByText('4 / 79')).toBeInTheDocument()
+  expect(within(sheet).getByText('4 / 80')).toBeInTheDocument()
 })
 
 test('the sheet steps to the end of a row and no further', async () => {
