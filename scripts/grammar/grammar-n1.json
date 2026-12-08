@@ -744,11 +744,11 @@
     "form": "まくった"
    },
    {
-    "ja": "学生は一晩中さわぎまくった。",
-    "en": "Students bustled about all the night.",
+    "ja": "最近いろいろあって歌えなかったから、今日は歌いまくった！",
+    "en": "Recently, what with this and that, I haven't been able to sing so today I sang like there's no tomorrow!",
     "source": "tatoeba",
-    "sourceId": "184251",
-    "enSourceId": "21378",
+    "sourceId": "74565",
+    "enSourceId": "329154",
     "form": "まくった"
    }
   ],
@@ -1321,11 +1321,11 @@
     "form": "であれ"
    },
    {
-    "ja": "たとえ天候がどうであれ、私は行きます。",
-    "en": "I will go, be the weather what it may.",
+    "ja": "どこであれ道路を横切る時に右左を見るというのはいいことだ。",
+    "en": "It's a good rule to look both ways before you cross the street anywhere.",
     "source": "tatoeba",
-    "sourceId": "203469",
-    "enSourceId": "40707",
+    "sourceId": "200999",
+    "enSourceId": "38204",
     "form": "であれ"
    },
    {
@@ -1399,7 +1399,7 @@
   "level": "N1",
   "pattern": "〜たりとも(〜ない)",
   "meaning": "not even one, not even (a single)",
-  "attach": "一 + counter (一日, 一円) + たりとも + negative",
+  "attach": "一 + counter (一日, 一円) + たりとも + negative; also 何人 (なんぴと) たりとも",
   "note": "Formal; stresses the smallest amount, like 一日も but stronger.",
   "examples": [
    {
@@ -1668,7 +1668,7 @@
   "id": "n1-nagara-ni",
   "level": "N1",
   "pattern": "〜ながら(に)・〜ながらの",
-  "meaning": "as it is, since birth, (done) in tears",
+  "meaning": "unchanged since, from birth, in (tears)",
   "attach": "limited nouns / verb ます stem + ながら(に) / ながらの + noun (set words: 生まれながら, 涙ながら, 昔ながら)",
   "note": "Only with a few set words, and unrelated to ながら \"while doing\".",
   "examples": [
@@ -3023,11 +3023,11 @@
   "note": "Only in set phrases such as 行きつ戻りつ, 持ちつ持たれつ and 見えつ隠れつ.",
   "examples": [
    {
-    "ja": "世の中は持ちつ持たれつだ。",
-    "en": "Live and let live.",
+    "ja": "両者の関係は持ちつ持たれつで都合がいいものだ。",
+    "en": "The relationship is convenient and symbiotic.",
     "source": "tatoeba",
-    "sourceId": "143470",
-    "enSourceId": "239913",
+    "sourceId": "78087",
+    "enSourceId": "325631",
     "form": "持ちつ持たれつ"
    },
    {
