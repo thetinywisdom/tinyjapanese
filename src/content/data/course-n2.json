@@ -25310,7 +25310,7 @@
    "id": "1426910",
    "word": "駐車",
    "reading": "ちゅうしゃ",
-   "meaning": "parking; to park",
+   "meaning": "parking (a vehicle)",
    "level": "N3",
    "kanji": [
     "駐",
@@ -27133,7 +27133,7 @@
    "id": "1199520",
    "word": "回数券",
    "reading": "かいすうけん",
-   "meaning": "coupon tickets; discount tickets",
+   "meaning": "book of tickets; multi-ride ticket",
    "level": "N2",
    "kanji": [
     "回",
@@ -27456,7 +27456,7 @@
    "id": "1609530",
    "word": "貸間",
    "reading": "かしま",
-   "meaning": "room to let; room for rent",
+   "meaning": "room for rent",
    "level": "N2",
    "kanji": [
     "貸",
@@ -29794,7 +29794,7 @@
    "id": "1347880",
    "word": "小学生",
    "reading": "しょうがくせい",
-   "meaning": "elementary school student; primary school student",
+   "meaning": "elementary school student",
    "level": "N2",
    "kanji": [
     "小",
@@ -37166,7 +37166,7 @@
    "id": "1294850",
    "word": "採点する",
    "reading": "さいてんする",
-   "meaning": "to grade; to mark; to score",
+   "meaning": "to grade; to score",
    "level": "N2",
    "kanji": [
     "採",
@@ -39510,25 +39510,6 @@
     ],
     [
      "む"
-    ]
-   ]
-  },
-  {
-   "id": "2850084",
-   "word": "退ける",
-   "reading": "どける",
-   "meaning": "to move (something) out of the way",
-   "level": "N2",
-   "kanji": [
-    "退"
-   ],
-   "furigana": [
-    [
-     "退",
-     "ど"
-    ],
-    [
-     "ける"
     ]
    ]
   },
