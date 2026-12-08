@@ -66229,7 +66229,7 @@
    "id": "1164650",
    "word": "一旦",
    "reading": "いったん",
-   "meaning": "once; for a short time",
+   "meaning": "once; for the time being; temporarily",
    "level": "N2",
    "kanji": [
     "一",
@@ -67533,8 +67533,12 @@
    ],
    "furigana": [
     [
-     "天皇",
-     "てんのう"
+     "天",
+     "てん"
+    ],
+    [
+     "皇",
+     "のう"
     ]
    ]
   },
@@ -67584,7 +67588,7 @@
    "id": "1345420",
    "word": "女房",
    "reading": "にょうぼう",
-   "meaning": "wife (esp. one's own wife); court lady",
+   "meaning": "wife (esp. one's own)",
    "level": "N2",
    "kanji": [
     "女",
@@ -68109,7 +68113,7 @@
    "id": "1521820",
    "word": "牧畜",
    "reading": "ぼくちく",
-   "meaning": "stock-farming; livestock farming",
+   "meaning": "livestock farming; stock raising",
    "level": "N2",
    "kanji": [
     "牧",
@@ -68170,7 +68174,7 @@
    "id": "1523760",
    "word": "盆地",
    "reading": "ぼんち",
-   "meaning": "basin (e.g. between mountains)",
+   "meaning": "basin (low land surrounded by mountains)",
    "level": "N2",
    "kanji": [
     "盆",
@@ -70789,7 +70793,7 @@
    "id": "1515600",
    "word": "呆気ない",
    "reading": "あっけない",
-   "meaning": "unsatisfying; disappointing",
+   "meaning": "disappointingly brief; anticlimactic; unsatisfying",
    "level": "N1",
    "kanji": [
     "呆",
@@ -70797,12 +70801,8 @@
    ],
    "furigana": [
     [
-     "呆",
-     "あっ"
-    ],
-    [
-     "気",
-     "け"
+     "呆気",
+     "あっけ"
     ],
     [
      "ない"
@@ -71065,8 +71065,12 @@
    ],
    "furigana": [
     [
-     "図々",
-     "ずうずう"
+     "図",
+     "ずう"
+    ],
+    [
+     "々",
+     "ずう"
     ],
     [
      "しい"
@@ -71204,7 +71208,7 @@
    "id": "1211340",
    "word": "堪らない",
    "reading": "たまらない",
-   "meaning": "intolerable; unbearable",
+   "meaning": "unbearable; irresistible; can't help (doing)",
    "level": "N1",
    "kanji": [
     "堪"
@@ -72313,12 +72317,8 @@
    ],
    "furigana": [
     [
-     "気",
-     "き"
-    ],
-    [
-     "障",
-     "ざ"
+     "気障",
+     "きざ"
     ]
    ]
   },
@@ -72425,7 +72425,7 @@
    "id": "1570480",
    "word": "煌びやか",
    "reading": "きらびやか",
-   "meaning": "gorgeous; gaudy",
+   "meaning": "gorgeous; dazzling; resplendent",
    "level": "N1",
    "kanji": [
     "煌"
@@ -73528,16 +73528,8 @@
    ],
    "furigana": [
     [
-     "出",
-     "で"
-    ],
-    [
-     "鱈",
-     "たら"
-    ],
-    [
-     "目",
-     "め"
+     "出鱈目",
+     "でたらめ"
     ]
    ]
   },
@@ -73731,7 +73723,7 @@
    "id": "1475590",
    "word": "薄弱",
    "reading": "はくじゃく",
-   "meaning": "feebleness; weakness",
+   "meaning": "weak; feeble; flimsy",
    "level": "N1",
    "kanji": [
     "薄",
@@ -74229,7 +74221,7 @@
    "id": "1530630",
    "word": "無知",
    "reading": "むち",
-   "meaning": "ignorance; innocence",
+   "meaning": "ignorance",
    "level": "N1",
    "kanji": [
     "無",
@@ -74804,7 +74796,7 @@
    "id": "1315120",
    "word": "字",
    "reading": "あざ",
-   "meaning": "section of village",
+   "meaning": "section of a village (aza)",
    "level": "N1",
    "kanji": [
     "字"
@@ -75584,7 +75576,7 @@
    "id": "1161720",
    "word": "一気",
    "reading": "いっき",
-   "meaning": "in one go; at a stretch; chug!",
+   "meaning": "in one go; at a stretch; without stopping",
    "level": "N1",
    "kanji": [
     "一",
@@ -77229,7 +77221,7 @@
    "id": "1204240",
    "word": "外来",
    "reading": "がいらい",
-   "meaning": "foreign; imported",
+   "meaning": "outpatient (care); foreign; imported",
    "level": "N1",
    "kanji": [
     "外",
@@ -77797,7 +77789,7 @@
    "id": "1511640",
    "word": "片言",
    "reading": "かたこと",
-   "meaning": "prattle; broken language",
+   "meaning": "broken language; baby talk",
    "level": "N1",
    "kanji": [
     "片",
@@ -80066,7 +80058,7 @@
    "id": "1250180",
    "word": "契機",
    "reading": "けいき",
-   "meaning": "opportunity; chance",
+   "meaning": "trigger; occasion; turning point",
    "level": "N1",
    "kanji": [
     "契",
@@ -81010,7 +81002,7 @@
    "id": "1283490",
    "word": "高原",
    "reading": "こうげん",
-   "meaning": "tableland; plateau",
+   "meaning": "plateau; highlands",
    "level": "N1",
    "kanji": [
     "高",
@@ -81964,7 +81956,7 @@
    "id": "1294780",
    "word": "採算",
    "reading": "さいさん",
-   "meaning": "profit",
+   "meaning": "profitability; profit and loss",
    "level": "N1",
    "kanji": [
     "採",
@@ -82064,7 +82056,7 @@
    "id": "1297240",
    "word": "作",
    "reading": "さく",
-   "meaning": "work (e.g. of art); piece",
+   "meaning": "work (of art, etc.); production",
    "level": "N1",
    "kanji": [
     "作"
@@ -82162,7 +82154,7 @@
    "id": "1593790",
    "word": "些事",
    "reading": "さじ",
-   "meaning": "something small; something petty",
+   "meaning": "trifle; trivial matter",
    "level": "N1",
    "kanji": [
     "些",
@@ -82283,7 +82275,7 @@
    "id": "1302210",
    "word": "参議院",
    "reading": "さんぎいん",
-   "meaning": "House of Councillors (upper house of the National Diet of Japan)",
+   "meaning": "House of Councillors (upper house of the Diet)",
    "level": "N1",
    "kanji": [
     "参",
@@ -82740,7 +82732,7 @@
    "id": "1319090",
    "word": "式場",
    "reading": "しきじょう",
-   "meaning": "ceremonial hall (e.g. wedding, funeral); hall for ceremonies",
+   "meaning": "ceremony hall (for weddings, funerals, etc.)",
    "level": "N1",
    "kanji": [
     "式",
@@ -83511,7 +83503,7 @@
    "id": "1322860",
    "word": "社交",
    "reading": "しゃこう",
-   "meaning": "social life; social intercourse",
+   "meaning": "social life; socializing",
    "level": "N1",
    "kanji": [
     "社",
@@ -83660,7 +83652,7 @@
    "id": "1333260",
    "word": "衆議院",
    "reading": "しゅうぎいん",
-   "meaning": "House of Representatives (lower house of the National Diet of Japan)",
+   "meaning": "House of Representatives (Japan's lower house)",
    "level": "N1",
    "kanji": [
     "衆",
@@ -83969,7 +83961,7 @@
    "id": "1325840",
    "word": "主体",
    "reading": "しゅたい",
-   "meaning": "main constituent; core",
+   "meaning": "subject (acting agent); main body; core",
    "level": "N1",
    "kanji": [
     "主",
@@ -84713,7 +84705,7 @@
    "id": "1411560",
    "word": "代",
    "reading": "しろ",
-   "meaning": "substitution; material",
+   "meaning": "price; substitute; space set aside (e.g. a margin)",
    "level": "N1",
    "kanji": [
     "代"
@@ -85918,7 +85910,7 @@
    "id": "1403110",
    "word": "像",
    "reading": "ぞう",
-   "meaning": "image; figure",
+   "meaning": "statue; image; figure",
    "level": "N1",
    "kanji": [
     "像"
@@ -85976,7 +85968,7 @@
    "id": "1401070",
    "word": "相場",
    "reading": "そうば",
-   "meaning": "market price; speculation (e.g. on stocks)",
+   "meaning": "market price; going rate; speculation",
    "level": "N1",
    "kanji": [
     "相",
@@ -87169,7 +87161,7 @@
    "id": "1305900",
    "word": "使い道",
    "reading": "つかいみち",
-   "meaning": "purpose; utility",
+   "meaning": "use; way of using; purpose",
    "level": "N1",
    "kanji": [
     "使",
@@ -88095,7 +88087,7 @@
    "id": "1468660",
    "word": "年頃",
    "reading": "としごろ",
-   "meaning": "approximate age; apparent age",
+   "meaning": "approximate age; marriageable age; adolescence",
    "level": "N1",
    "kanji": [
     "年",
@@ -88814,7 +88806,7 @@
    "id": "1381010",
    "word": "西日",
    "reading": "にしび",
-   "meaning": "westering sun; setting sun",
+   "meaning": "afternoon sun; setting sun",
    "level": "N1",
    "kanji": [
     "西",
@@ -91250,7 +91242,7 @@
    "id": "1519520",
    "word": "暴動",
    "reading": "ぼうどう",
-   "meaning": "insurrection; riot",
+   "meaning": "riot; uprising",
    "level": "N1",
    "kanji": [
     "暴",
@@ -91292,7 +91284,7 @@
    "id": "1519590",
    "word": "暴力",
    "reading": "ぼうりょく",
-   "meaning": "violence; mayhem",
+   "meaning": "violence; force",
    "level": "N1",
    "kanji": [
     "暴",
@@ -91355,7 +91347,7 @@
    "id": "1210150",
    "word": "干し物",
    "reading": "ほしもの",
-   "meaning": "things dried in the sun (esp. clothes, dyed cloth, etc.)",
+   "meaning": "laundry hung out to dry; things dried in the sun",
    "level": "N1",
    "kanji": [
     "干",
@@ -91650,7 +91642,7 @@
    "id": "1211140",
    "word": "巻",
    "reading": "まき",
-   "meaning": "roll (e.g. of cloth); winding (e.g. watch)",
+   "meaning": "roll (of cloth, sushi, etc.); winding",
    "level": "N1",
    "kanji": [
     "巻"
@@ -92931,7 +92923,7 @@
    "id": "1546400",
    "word": "用品",
    "reading": "ようひん",
-   "meaning": "articles; supplies (e.g. office supplies)",
+   "meaning": "articles; supplies; equipment",
    "level": "N1",
    "kanji": [
     "用",
@@ -92973,7 +92965,7 @@
    "id": "1544040",
    "word": "余興",
    "reading": "よきょう",
-   "meaning": "performance (at a party or banquet, etc.); side show",
+   "meaning": "entertainment (at a party or banquet); side show",
    "level": "N1",
    "kanji": [
     "余",
@@ -93323,7 +93315,7 @@
    "id": "1553520",
    "word": "両極",
    "reading": "りょうきょく",
-   "meaning": "both extremities; North and South Poles",
+   "meaning": "both poles; both extremes",
    "level": "N1",
    "kanji": [
     "両",
@@ -94073,7 +94065,7 @@
    "id": "1514360",
    "word": "歩む",
    "reading": "あゆむ",
-   "meaning": "to walk; to go on foot",
+   "meaning": "to walk; to follow (a path in life)",
    "level": "N1",
    "kanji": [
     "歩"
@@ -95552,7 +95544,7 @@
    "id": "1330490",
    "word": "収まる",
    "reading": "おさまる",
-   "meaning": "to fit into (a box, frame, category, etc.); to be contained within",
+   "meaning": "to fit (into); to be settled; to calm down",
    "level": "N1",
    "kanji": [
     "収"
@@ -95736,33 +95728,6 @@
     ],
     [
      "む"
-    ]
-   ]
-  },
-  {
-   "id": "1585070",
-   "word": "落ち葉する",
-   "reading": "おちばする",
-   "meaning": "to shed leaves; (of leaves) to fall",
-   "level": "N1",
-   "kanji": [
-    "落",
-    "葉"
-   ],
-   "furigana": [
-    [
-     "落",
-     "お"
-    ],
-    [
-     "ち"
-    ],
-    [
-     "葉",
-     "ば"
-    ],
-    [
-     "する"
     ]
    ]
   },
@@ -96399,7 +96364,7 @@
    "id": "2836356",
    "word": "省みる",
    "reading": "かえりみる",
-   "meaning": "to reflect on (oneself, past conduct, etc.); to contemplate",
+   "meaning": "to reflect on (oneself); to look back on",
    "level": "N1",
    "kanji": [
     "省"
@@ -102444,28 +102409,6 @@
    ]
   },
   {
-   "id": "1005970",
-   "word": "じゃん拳する",
-   "reading": "じゃんけんする",
-   "meaning": "to play rock-paper-scissors",
-   "level": "N1",
-   "kanji": [
-    "拳"
-   ],
-   "furigana": [
-    [
-     "じゃん"
-    ],
-    [
-     "拳",
-     "けん"
-    ],
-    [
-     "する"
-    ]
-   ]
-  },
-  {
    "id": "1331950",
    "word": "修学する",
    "reading": "しゅうがくする",
@@ -104004,7 +103947,7 @@
    "id": "1361820",
    "word": "新婚する",
    "reading": "しんこんする",
-   "meaning": "(する) newly-wed; newly married",
+   "meaning": "to be newly married",
    "level": "N1",
    "kanji": [
     "新",
@@ -109649,7 +109592,7 @@
    "id": "1455230",
    "word": "特派する",
    "reading": "とくはする",
-   "meaning": "to dispatch specially (e.g. a correspondent)",
+   "meaning": "to dispatch specially; to send (a correspondent)",
    "level": "N1",
    "kanji": [
     "特",
@@ -113296,7 +113239,7 @@
    "id": "1508660",
    "word": "閉口する",
    "reading": "へいこうする",
-   "meaning": "to be stumped; to be at a loss",
+   "meaning": "to be fed up (with); to be at a loss",
    "level": "N1",
    "kanji": [
     "閉",
@@ -113799,30 +113742,6 @@
     [
      "棄",
      "き"
-    ],
-    [
-     "する"
-    ]
-   ]
-  },
-  {
-   "id": "1499620",
-   "word": "封建する",
-   "reading": "ほうけんする",
-   "meaning": "(する) feudalism",
-   "level": "N1",
-   "kanji": [
-    "封",
-    "建"
-   ],
-   "furigana": [
-    [
-     "封",
-     "ほう"
-    ],
-    [
-     "建",
-     "けん"
     ],
     [
      "する"
@@ -115217,7 +115136,7 @@
    "id": "1533400",
    "word": "面する",
    "reading": "めんする",
-   "meaning": "to face on; to look out on to",
+   "meaning": "to face; to look out onto",
    "level": "N1",
    "kanji": [
     "面"
@@ -115430,7 +115349,7 @@
    "id": "1560840",
    "word": "漏る",
    "reading": "もる",
-   "meaning": "to leak; to run out",
+   "meaning": "to leak; to drip",
    "level": "N1",
    "kanji": [
     "漏"
@@ -115833,7 +115752,7 @@
    "id": "1214430",
    "word": "緩む",
    "reading": "ゆるむ",
-   "meaning": "to become loose; to slacken (e.g. rope)",
+   "meaning": "to loosen; to slacken; to relax",
    "level": "N1",
    "kanji": [
     "緩"
@@ -117308,7 +117227,6 @@
   "1519860": "冒",
   "1519930": "紡",
   "1519990": "膨",
-  "1521390": "僕",
   "1521400": "僕",
   "1521510": "墨",
   "1522050": "殆",
@@ -117489,7 +117407,6 @@
   "1596860": "蓄",
   "1597530": "碗",
   "1598000": "慎",
-  "1598080": "摘",
   "1598330": "帳",
   "1598800": "整",
   "1599170": "蕩",
@@ -117732,7 +117649,7 @@
   "1178590": {
    "word": "鉛筆",
    "reading": "えんぴつ",
-   "meaning": "(wooden) pencil"
+   "meaning": "pencil"
   },
   "1179140": {
    "word": "甥",
@@ -117842,7 +117759,7 @@
   "1200490": {
    "word": "懐かしい",
    "reading": "なつかしい",
-   "meaning": "dear (old); fondly remembered"
+   "meaning": "nostalgic; fondly remembered; dear old"
   },
   "1201320": {
    "word": "海峡",
@@ -117922,7 +117839,7 @@
   "1208560": {
    "word": "滑らか",
    "reading": "なめらか",
-   "meaning": "smooth (of a surface); glassy"
+   "meaning": "smooth; fluent (of speech)"
   },
   "1208640": {
    "word": "滑る",
@@ -117962,7 +117879,7 @@
   "1209580": {
    "word": "瓦",
    "reading": "かわら",
-   "meaning": "tile (e.g. roof)"
+   "meaning": "roof tile; tile"
   },
   "1211310": {
    "word": "耐える",
@@ -118022,7 +117939,7 @@
   "1217070": {
    "word": "玩具",
    "reading": "おもちゃ",
-   "meaning": "toy; (person or thing treated as a) plaything"
+   "meaning": "toy; plaything"
   },
   "1217110": {
    "word": "癌",
@@ -118057,7 +117974,7 @@
   "1222700": {
    "word": "汽車",
    "reading": "きしゃ",
-   "meaning": "train; steam train"
+   "meaning": "steam train; train"
   },
   "1222840": {
    "word": "季節",
@@ -118202,7 +118119,7 @@
   "1238410": {
    "word": "興味",
    "reading": "きょうみ",
-   "meaning": "interest (in something); curiosity (about something)"
+   "meaning": "interest; curiosity"
   },
   "1238460": {
    "word": "蕎麦",
@@ -118317,7 +118234,7 @@
   "1250600": {
    "word": "掲げる",
    "reading": "かかげる",
-   "meaning": "to put up (a notice, sign, etc.); to hang out (e.g. a banner)"
+   "meaning": "to put up; to hoist; to display (a sign, banner)"
   },
   "1250660": {
    "word": "携わる",
@@ -118462,7 +118379,7 @@
   "1263360": {
    "word": "源",
    "reading": "みなもと",
-   "meaning": "source (of a river); fountainhead"
+   "meaning": "source; origin"
   },
   "1263400": {
    "word": "玄関",
@@ -118742,7 +118659,7 @@
   "1309050": {
    "word": "志",
    "reading": "こころざし",
-   "meaning": "will; resolution"
+   "meaning": "aspiration; ambition; resolve"
   },
   "1310370": {
    "word": "施す",
@@ -118757,7 +118674,7 @@
   "1311060": {
    "word": "氏名",
    "reading": "しめい",
-   "meaning": "(full) name; identity"
+   "meaning": "full name"
   },
   "1311600": {
    "word": "紙幣",
@@ -118897,7 +118814,7 @@
   "1323500": {
    "word": "邪魔",
    "reading": "じゃま",
-   "meaning": "hindrance; nuisance; to get in the way"
+   "meaning": "hindrance; nuisance; in the way"
   },
   "1324210": {
    "word": "酌む",
@@ -118997,7 +118914,7 @@
   "1341840": {
    "word": "盾",
    "reading": "たて",
-   "meaning": "shield; buckler"
+   "meaning": "shield"
   },
   "1341930": {
    "word": "純粋",
@@ -119032,7 +118949,7 @@
   "1347490": {
    "word": "唱える",
    "reading": "となえる",
-   "meaning": "to recite; to chant"
+   "meaning": "to recite; to chant; to advocate"
   },
   "1347640": {
    "word": "将棋",
@@ -119227,7 +119144,7 @@
   "1370090": {
    "word": "尽くす",
    "reading": "つくす",
-   "meaning": "to use up; to exhaust"
+   "meaning": "to exhaust; to use up; to devote oneself (to)"
   },
   "1370160": {
    "word": "迅速",
@@ -119347,7 +119264,7 @@
   "1380760": {
    "word": "製品",
    "reading": "せいひん",
-   "meaning": "manufactured goods; finished goods"
+   "meaning": "product; manufactured goods"
   },
   "1381140": {
    "word": "西暦",
@@ -119452,7 +119369,7 @@
   "1392290": {
    "word": "選択",
    "reading": "せんたく",
-   "meaning": "choice; to choose; to select"
+   "meaning": "choice; selection"
   },
   "1392500": {
    "word": "鮮やか",
@@ -119507,7 +119424,7 @@
   "1397830": {
    "word": "遡る",
    "reading": "さかのぼる",
-   "meaning": "to go upstream; to go up (a river)"
+   "meaning": "to go back (in time); to date back; to go upstream"
   },
   "1398030": {
    "word": "僧",
@@ -119682,7 +119599,7 @@
   "1418410": {
    "word": "旦那",
    "reading": "だんな",
-   "meaning": "master (of a house, shop, etc.); husband"
+   "meaning": "husband; master (of a house or shop)"
   },
   "1418990": {
    "word": "箪笥",
@@ -119697,7 +119614,7 @@
   "1419120": {
    "word": "鍛える",
    "reading": "きたえる",
-   "meaning": "to forge; to temper"
+   "meaning": "to train; to strengthen; to forge"
   },
   "1419320": {
    "word": "壇",
@@ -119812,7 +119729,7 @@
   "1430570": {
    "word": "捗る",
    "reading": "はかどる",
-   "meaning": "to make (good) progress; to move right ahead (with the work)"
+   "meaning": "to make good progress; to go smoothly"
   },
   "1432220": {
    "word": "津波",
@@ -119947,7 +119864,7 @@
   "1445550": {
    "word": "土俵",
    "reading": "どひょう",
-   "meaning": "(wrestling) ring; forum (e.g. for discussion)"
+   "meaning": "sumo ring; arena (for debate or negotiation)"
   },
   "1448340": {
    "word": "棟",
@@ -120207,7 +120124,7 @@
   "1486270": {
    "word": "眉",
    "reading": "まゆ",
-   "meaning": "eyebrow; eyebrows"
+   "meaning": "eyebrow"
   },
   "1487380": {
    "word": "肘",
@@ -120267,7 +120184,7 @@
   "1493150": {
    "word": "不振",
    "reading": "ふしん",
-   "meaning": "dullness; slump"
+   "meaning": "slump; poor performance; stagnation"
   },
   "1497020": {
    "word": "敷く",
@@ -120459,11 +120376,6 @@
    "reading": "ふくらむ",
    "meaning": "to expand; to swell (out)"
   },
-  "1521390": {
-   "word": "僕",
-   "reading": "しもべ",
-   "meaning": "servant; manservant"
-  },
   "1521400": {
    "word": "僕",
    "reading": "ぼく",
@@ -120547,7 +120459,7 @@
   "1530750": {
    "word": "無難",
    "reading": "ぶなん",
-   "meaning": "safe (e.g. choice); secure"
+   "meaning": "safe; acceptable; inoffensive"
   },
   "1531160": {
    "word": "婿",
@@ -120727,7 +120639,7 @@
   "1549350": {
    "word": "欄",
    "reading": "らん",
-   "meaning": "section (e.g. in a newspaper); column"
+   "meaning": "column; section (of a newspaper or form)"
   },
   "1549580": {
    "word": "利潤",
@@ -120762,12 +120674,12 @@
   "1554200": {
    "word": "凌ぐ",
    "reading": "しのぐ",
-   "meaning": "to endure; to keep out (e.g. rain)"
+   "meaning": "to endure; to get through; to surpass"
   },
   "1554230": {
    "word": "寮",
    "reading": "りょう",
-   "meaning": "hostel; dormitory"
+   "meaning": "dormitory; hostel"
   },
   "1555560": {
    "word": "臨む",
@@ -121107,7 +121019,7 @@
   "1573440": {
    "word": "軋む",
    "reading": "きしむ",
-   "meaning": "to jar; to creak"
+   "meaning": "to creak; to squeak; to grate"
   },
   "1573650": {
    "word": "逞しい",
@@ -121157,7 +121069,7 @@
   "1578070": {
    "word": "脅かす",
    "reading": "おどかす",
-   "meaning": "to threaten; to menace"
+   "meaning": "to scare; to startle; to threaten"
   },
   "1579080": {
    "word": "頃",
@@ -121363,11 +121275,6 @@
    "word": "慎む",
    "reading": "つつしむ",
    "meaning": "to be careful; to be discreet"
-  },
-  "1598080": {
-   "word": "摘む",
-   "reading": "つまむ",
-   "meaning": "to pinch; to hold (between one's fingers)"
   },
   "1598330": {
    "word": "手帳",
@@ -121587,7 +121494,7 @@
   "2649690": {
    "word": "載る",
    "reading": "のる",
-   "meaning": "to be placed on; to be set on"
+   "meaning": "to appear (in print); to be published; to be placed on"
   },
   "2847628": {
    "word": "雛",
