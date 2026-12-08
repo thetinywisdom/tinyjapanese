@@ -1,0 +1,66 @@
+import { fileURLToPath, URL } from 'node:url'
+import { cp, mkdir, rename, rm } from 'node:fs/promises'
+import react from '@vitejs/plugin-react'
+import { defineConfig, type Plugin } from 'vite'
+
+/**
+ * The landing page on its own, for the Komichi site at the root of its domain (see site/).
+ * The same page as /tinyjapanese/landing/ in the app's build; only its addresses differ.
+ */
+
+const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
+const OUT = here('./dist-site')
+/** The site's main address. getkomichi.app leads here (site/redirect). */
+const ORIGIN = 'https://getkomichi.com'
+
+/** The page's files name the app's base path; at the site's root that prefix goes. */
+function rootPaths(): Plugin {
+  const strip = (code: string) => code.replaceAll('/tinyjapanese/', '/')
+  // The footer's About link opens the app's About page, and the app isn't on this site.
+  const ABOUT = /<span><a href=\\"\/tinyjapanese\/about\\"[^>]*>About<\/a><\/span>/
+  return {
+    name: 'komichi-site-root-paths',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.includes('/src/landing/') || !code.includes('/tinyjapanese/')) return null
+      if (id.includes('template.html')) {
+        if (!ABOUT.test(code)) this.error('The About link in the landing template has changed; update vite.site.config.ts.')
+        code = code.replace(ABOUT, '')
+      }
+      return { code: strip(code), map: null }
+    },
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => strip(html).replace('</head>', `  <link rel="canonical" href="${ORIGIN}/" />\n  </head>`),
+    },
+  }
+}
+
+/** Puts the page at /, and brings only the public files it uses. */
+function finish(): Plugin {
+  return {
+    name: 'komichi-site-finish',
+    apply: 'build',
+    async closeBundle() {
+      await rename(`${OUT}/landing/index.html`, `${OUT}/index.html`)
+      await rm(`${OUT}/landing`, { recursive: true })
+      for (const dir of ['fonts', 'icons', 'landing/img']) {
+        await mkdir(`${OUT}/${dir}`, { recursive: true })
+        await cp(here(`./public/${dir}`), `${OUT}/${dir}`, { recursive: true })
+      }
+    },
+  }
+}
+
+export default defineConfig({
+  base: '/',
+  publicDir: false,
+  plugins: [rootPaths(), react(), finish()],
+  define: { 'import.meta.env.VITE_SIGNUP_URL': JSON.stringify('/api/subscribe') },
+  build: {
+    outDir: OUT,
+    emptyOutDir: true,
+    rollupOptions: { input: here('./landing/index.html') },
+  },
+  resolve: { alias: { '@': here('./src') } },
+})

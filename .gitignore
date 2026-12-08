@@ -29,3 +29,6 @@ fonts-src
 .superpowers
 test-results
 playwright-report
+dist-site
+.wrangler
+.dev.vars*
