@@ -25517,7 +25517,7 @@
    "id": "1260530",
    "word": "険しい",
    "reading": "けわしい",
-   "meaning": "precipitous; rugged",
+   "meaning": "steep; rugged; stern (look)",
    "level": "N2",
    "kanji": [
     "険"
@@ -25536,7 +25536,7 @@
    "id": "1558760",
    "word": "恋しい",
    "reading": "こいしい",
-   "meaning": "yearned for; longed for",
+   "meaning": "missed; longed for; dear",
    "level": "N2",
    "kanji": [
     "恋"
@@ -25860,7 +25860,7 @@
    "id": "1274120",
    "word": "公正",
    "reading": "こうせい",
-   "meaning": "justice; fairness",
+   "meaning": "fair; impartial; fairness",
    "level": "N2",
    "kanji": [
     "公",
@@ -25881,7 +25881,7 @@
    "id": "1283830",
    "word": "高度",
    "reading": "こうど",
-   "meaning": "altitude; height",
+   "meaning": "altitude; advanced; high degree",
    "level": "N2",
    "kanji": [
     "高",
@@ -27159,7 +27159,7 @@
    "id": "1204070",
    "word": "外部",
    "reading": "がいぶ",
-   "meaning": "outside (e.g. of a building); exterior",
+   "meaning": "outside; exterior",
    "level": "N2",
    "kanji": [
     "外",
@@ -27243,7 +27243,7 @@
    "id": "1206870",
    "word": "学術",
    "reading": "がくじゅつ",
-   "meaning": "science; learning",
+   "meaning": "scholarship; academic learning; science",
    "level": "N2",
    "kanji": [
     "学",
@@ -27739,7 +27739,7 @@
    "id": "1215520",
    "word": "間接",
    "reading": "かんせつ",
-   "meaning": "indirection; indirectness",
+   "meaning": "indirectness; indirect",
    "level": "N2",
    "kanji": [
     "間",
@@ -27933,7 +27933,7 @@
    "id": "1226760",
    "word": "客席",
    "reading": "きゃくせき",
-   "meaning": "guest seating (e.g. theater, stadium); passenger seat (e.g. taxi)",
+   "meaning": "audience seating; passenger seat",
    "level": "N2",
    "kanji": [
     "客",
@@ -29627,7 +29627,7 @@
    "id": "1332950",
    "word": "終点",
    "reading": "しゅうてん",
-   "meaning": "terminus; last stop (e.g. train)",
+   "meaning": "terminus; last stop",
    "level": "N2",
    "kanji": [
     "終",
@@ -30014,7 +30014,7 @@
    "id": "1377980",
    "word": "正味",
    "reading": "しょうみ",
-   "meaning": "net (amount); clear",
+   "meaning": "net (amount); actual; real",
    "level": "N2",
    "kanji": [
     "正",
@@ -31208,7 +31208,7 @@
    "id": "1409560",
    "word": "体積",
    "reading": "たいせき",
-   "meaning": "capacity; volume",
+   "meaning": "volume; capacity",
    "level": "N2",
    "kanji": [
     "体",
@@ -31490,7 +31490,7 @@
    "id": "1420620",
    "word": "知人",
    "reading": "ちじん",
-   "meaning": "friend; acquaintance",
+   "meaning": "acquaintance; friend",
    "level": "N2",
    "kanji": [
     "知",
@@ -32873,7 +32873,7 @@
    "id": "1352510",
    "word": "上り",
    "reading": "のぼり",
-   "meaning": "ascent; climbing",
+   "meaning": "ascent; uphill; inbound (train)",
    "level": "N2",
    "kanji": [
     "上"
@@ -33105,7 +33105,7 @@
    "id": "1164910",
    "word": "一通り",
    "reading": "ひととおり",
-   "meaning": "generally; in the main",
+   "meaning": "briefly; roughly (all the way through); a complete set",
    "level": "N2",
    "kanji": [
     "一",
@@ -33791,7 +33791,7 @@
    "id": "1523270",
    "word": "本来",
    "reading": "ほんらい",
-   "meaning": "originally; primarily",
+   "meaning": "originally; by nature; essentially",
    "level": "N2",
    "kanji": [
     "本",
@@ -37482,7 +37482,7 @@
    "id": "1320920",
    "word": "実感する",
    "reading": "じっかんする",
-   "meaning": "to actually feel; to have a real feeling (that ...)",
+   "meaning": "to really feel; to realize firsthand",
    "level": "N2",
    "kanji": [
     "実",
@@ -38822,7 +38822,7 @@
    "id": "1303460",
    "word": "散らす",
    "reading": "ちらす",
-   "meaning": "to scatter; to cause a shower of",
+   "meaning": "to scatter; to disperse",
    "level": "N2",
    "kanji": [
     "散"
@@ -39548,7 +39548,7 @@
    "id": "2850084",
    "word": "退ける",
    "reading": "どける",
-   "meaning": "to put something out of the way; to move (something, someone) aside",
+   "meaning": "to move (something) out of the way",
    "level": "N2",
    "kanji": [
     "退"
@@ -39594,7 +39594,7 @@
    "id": "1326880",
    "word": "取り入れる",
    "reading": "とりいれる",
-   "meaning": "to take in; to gather in",
+   "meaning": "to adopt; to take in; to harvest",
    "level": "N2",
    "kanji": [
     "取",
@@ -39675,7 +39675,7 @@
    "id": "1514140",
    "word": "捕る",
    "reading": "とる",
-   "meaning": "to catch (a wild animal, fish, insect, baseball, etc.); to capture",
+   "meaning": "to catch (an animal, fish, ball); to capture",
    "level": "N2",
    "kanji": [
     "捕"
@@ -40150,7 +40150,7 @@
    "id": "1601160",
    "word": "反映する",
    "reading": "はんえいする",
-   "meaning": "to reflect (e.g. opinions); to be reflected (in)",
+   "meaning": "to reflect; to be reflected (in)",
    "level": "N2",
    "kanji": [
     "反",
@@ -40867,7 +40867,7 @@
    "id": "1259830",
    "word": "見送る",
    "reading": "みおくる",
-   "meaning": "to see (someone) off; to escort",
+   "meaning": "to see (someone) off; to let pass; to put off",
    "level": "N2",
    "kanji": [
     "見",
@@ -41006,7 +41006,7 @@
    "id": "1535440",
    "word": "目指す",
    "reading": "めざす",
-   "meaning": "to aim at (for, to do, to become); to try for",
+   "meaning": "to aim for; to set one's sights on",
    "level": "N2",
    "kanji": [
     "目",
@@ -41303,7 +41303,7 @@
    "id": "1219560",
    "word": "寄せる",
    "reading": "よせる",
-   "meaning": "to bring near; to draw closer; to send (e.g. a message)",
+   "meaning": "to bring near; to draw closer; to send (a message)",
    "level": "N2",
    "kanji": [
     "寄"
@@ -41918,7 +41918,7 @@
   "1209630": {
    "word": "乾かす",
    "reading": "かわかす",
-   "meaning": "to dry (clothes, etc.); to desiccate"
+   "meaning": "to dry (something)"
   },
   "1209650": {
    "word": "乾く",
@@ -42043,7 +42043,7 @@
   "1234140": {
    "word": "競争",
    "reading": "きょうそう",
-   "meaning": "competition; to compete"
+   "meaning": "competition; contest"
   },
   "1234210": {
    "word": "競馬",
@@ -42393,7 +42393,7 @@
   "1341670": {
    "word": "準備",
    "reading": "じゅんび",
-   "meaning": "preparation; to prepare"
+   "meaning": "preparation; arrangements"
   },
   "1349410": {
    "word": "床屋",
@@ -42893,7 +42893,7 @@
   "1520120": {
    "word": "貿易",
    "reading": "ぼうえき",
-   "meaning": "trade; to trade goods"
+   "meaning": "trade; commerce"
   },
   "1523940": {
    "word": "磨く",
@@ -43008,7 +43008,7 @@
   "1555440": {
    "word": "林",
    "reading": "はやし",
-   "meaning": "wood; woods"
+   "meaning": "woods; grove"
   },
   "1557110": {
    "word": "冷蔵庫",
@@ -43118,7 +43118,7 @@
   "1600740": {
    "word": "挟む",
    "reading": "はさむ",
-   "meaning": "to hold between (e.g. one's fingers, chopsticks); to grip (from both sides)"
+   "meaning": "to hold between; to sandwich; to put between"
   },
   "1603510": {
    "word": "干す",
