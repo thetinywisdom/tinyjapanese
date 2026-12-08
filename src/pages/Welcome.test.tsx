@@ -75,16 +75,16 @@ test('Not yet on the first kana starts with kana, and Back undoes each step', as
   expect(screen.getByRole('button', { name: 'Choose where to start' })).toBeInTheDocument()
 })
 
-test('reading every stone starts with N3, the highest start for now', async () => {
+test('reading every stone starts with N1', async () => {
   const user = userEvent.setup()
   await climb(user)
   for (const a of ['a', 'ka', 'まいにち', 'うんどう', 'じょうほう', 'こうぞう', 'あいまい']) await user.click(screen.getByRole('button', { name: a }))
   expect(screen.getByRole('heading', { level: 1, name: 'You can read N1 words' })).toBeInTheDocument()
-  expect(screen.getByRole('heading', { level: 2, name: 'Your lessons start with N3' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 2, name: 'Your lessons start with N1' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Choose where to start' }))
-  expect(startLevel()).toBe('N3')
+  expect(startLevel()).toBe('N1')
   // The climb counts as the kana and kanji placement.
-  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ kana: 'N3' })
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.placement).toEqual({ kana: 'N1' })
   // Settings opens on Where lessons start, with the picked level focused.
   expect(await screen.findByRole('heading', { level: 1, name: 'Settings' })).toBeInTheDocument()
   expect(document.activeElement).toHaveAttribute('role', 'radio')

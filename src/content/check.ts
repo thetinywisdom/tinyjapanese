@@ -30,7 +30,7 @@ export function soundVariants(kana: string): string[] {
   return out
 }
 
-const TEACH_FIRST: ReadonlySet<JlptLevel> = new Set(['N5', 'N4', 'N3'])
+const TEACH_FIRST: ReadonlySet<JlptLevel> = new Set(['N5', 'N4', 'N3', 'N2', 'N1'])
 
 export function checkContent(kanji: Kanji[], words: Word[]): Problem[] {
   const problems: Problem[] = []
@@ -57,7 +57,8 @@ export function checkContent(kanji: Kanji[], words: Word[]): Problem[] {
         continue
       }
       const reading = toHiragana(r.example.reading)
-      if (!soundVariants(toHiragana(r.kana)).some((v) => reading.includes(v)))
+      const kana = toHiragana(r.kana)
+      if (![kana, ...verbStems(kana)].some((f) => soundVariants(f).some((v) => reading.includes(v))))
         add('error', 'example-reading-mismatch', k.char, `${r.kana} does not appear in ${r.example.word} (${r.example.reading})`)
     }
   }
@@ -72,4 +73,15 @@ export function checkContent(kanji: Kanji[], words: Word[]): Problem[] {
       add('warning', 'unknown-kanji-in-word', w.id, `${w.word} uses kanji with no entry: ${unknown.join(' ')}`)
   }
   return problems
+}
+
+const STEM: Record<string, string> = { う: 'い', く: 'き', ぐ: 'ぎ', す: 'し', つ: 'ち', ぬ: 'に', ぶ: 'び', む: 'み', る: 'り' }
+
+/** A kun verb's stem forms, as compounds use them (繰る → くり in 繰り返す, 受ける → うけ in 下請け). */
+export function verbStems(kana: string): string[] {
+  const last = kana.slice(-1)
+  const out: string[] = []
+  if (last in STEM && kana.length > 1) out.push(kana.slice(0, -1) + STEM[last])
+  if (last === 'る' && kana.length > 2) out.push(kana.slice(0, -1))
+  return out
 }

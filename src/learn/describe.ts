@@ -40,7 +40,7 @@ export function readingSummary(kanji: CourseKanji): string {
 }
 
 /** Shown once every lesson is learned. */
-export const allLearnedText = "You’ve learned every kanji and word up to N3. N2 is coming."
+export const allLearnedText = "You’ve learned every kanji and word. Review keeps them fresh."
 
 /** "Kana", "Kana and kanji", "Kana, kanji and words": a list read aloud, first word capitalized. */
 export function listOf(words: string[]): string {

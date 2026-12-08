@@ -3,11 +3,13 @@ import course from './course'
 import { JLPT_LEVELS, type Course, type JlptLevel, type Word } from './types'
 
 /** The levels with lessons, in teaching order. N5 ships in the main bundle; the rest load when needed. */
-export const COURSE_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3']
+export const COURSE_LEVELS: readonly JlptLevel[] = ['N5', 'N4', 'N3', 'N2', 'N1']
 
 const loaders: Partial<Record<JlptLevel, () => Promise<{ default: unknown }>>> = {
   N4: () => import('./data/course-n4.json'),
   N3: () => import('./data/course-n3.json'),
+  N2: () => import('./data/course-n2.json'),
+  N1: () => import('./data/course-n1.json'),
 }
 
 let loaded = false
@@ -23,7 +25,7 @@ function add(c: Course) {
   Object.assign(course.examples, c.examples)
 }
 
-/** Loads N4 and N3 into the course, once. A failed load can be tried again. */
+/** Loads N4 to N1 into the course, once. A failed load can be tried again. */
 export function loadAllLevels(): Promise<void> {
   pending ??= Promise.all(COURSE_LEVELS.slice(1).map((l) => loaders[l]!()))
     .then((mods) => {

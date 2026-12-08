@@ -7,9 +7,11 @@ import type { GrammarPattern } from './grammar'
 import n5 from './data/course-n5.json'
 import n4 from './data/course-n4.json'
 import n3 from './data/course-n3.json'
+import n2 from './data/course-n2.json'
+import n1 from './data/course-n1.json'
 import grammarJson from './data/grammar.json'
 
-const courses = [n5, n4, n3] as unknown as Course[]
+const courses = [n5, n4, n3, n2, n1] as unknown as Course[]
 const grammar = grammarJson as unknown as GrammarPattern[]
 const KANJI = /[㐀-鿿々]/u
 const show = (f: Furigana) => f.map(([t, r]) => (r ? `${t}[${r}]` : t)).join('')
@@ -24,9 +26,11 @@ function* allFurigana(): Generator<[string, Furigana]> {
 }
 
 /** Words read as a whole (jukujikun and other special readings), so one reading spans their kanji. */
-const WHOLE = new Set(
-  '大人 今日 今年 一人 二人 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
-)
+const WHOLE = new Set([
+  ...'大人 今日 今年 一人 二人 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
+  // N2 and N1 (JmdictFurigana reads these as a whole too).
+  ...'予言 祖父 伯母 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰'.split(' '),
+])
 
 test('one reading spans several kanji only for words read as a whole', () => {
   const spans = new Set<string>()

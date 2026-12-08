@@ -33,6 +33,20 @@ const CREDITS = [
     use: 'Grammar example sentences and their translations',
     licence: 'by-2-fr',
   },
+  {
+    name: 'JmdictFurigana',
+    href: 'https://github.com/Doublevil/JmdictFurigana',
+    by: 'Doublevil',
+    use: 'Which kana go over which kanji',
+    licence: 'by-sa-4',
+  },
+  {
+    name: 'JLPT word lists',
+    href: 'https://github.com/stephenmk/yomichan-jlpt-vocab',
+    by: 'Jonathan Waller, via Stephen Kraus’s yomichan-jlpt-vocab',
+    use: 'Word levels',
+    licence: 'by',
+  },
   { name: 'KanjiVG', href: 'https://kanjivg.tagaini.net/', by: 'Ulrich Apel', use: 'Stroke order', licence: 'by-sa-3' },
   {
     name: 'Zen Maru Gothic',
@@ -53,6 +67,7 @@ const CREDITS = [
 const LICENCES = {
   'by-sa-4': { name: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0/' },
   'by-2-fr': { name: 'CC BY 2.0 FR', href: 'https://creativecommons.org/licenses/by/2.0/fr/' },
+  by: { name: 'CC BY', href: 'https://creativecommons.org/licenses/by/4.0/' },
   'by-sa-3': { name: 'CC BY-SA 3.0', href: 'https://creativecommons.org/licenses/by-sa/3.0/' },
   ofl: { name: 'SIL OFL 1.1', href: 'https://openfontlicense.org/' },
 }
@@ -66,7 +81,7 @@ export default function About() {
         <BackLink to="/settings" label="Settings" />
         <h1 className="text-3xl font-bold tracking-[-0.01em]">About</h1>
         <p className="text-base text-muted-foreground">
-          Komichi is an app for learning Japanese at your own pace, from your first kana to N3, with N2 and N1 coming. There’s no account: your progress stays on
+          Komichi is an app for learning Japanese at your own pace, from your first kana to N1 kanji and words. Grammar goes up to N2 for now. There’s no account: your progress stays on
           this device.
         </p>
         <p className="text-base text-muted-foreground">
