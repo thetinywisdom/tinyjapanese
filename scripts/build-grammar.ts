@@ -38,7 +38,7 @@ interface SourcePattern {
 const root = resolve(import.meta.dirname, '..')
 const hasKanji = (s: string) => [...s].some((c) => KANJI_RE.test(c))
 const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8'))
-const SOURCES = ['grammar-n5n4.json', 'grammar-n3.json', 'grammar-n2.json']
+const SOURCES = ['grammar-n5n4.json', 'grammar-n3.json', 'grammar-n2.json', 'grammar-n1.json']
 const source = SOURCES.flatMap((f) => read<SourcePattern[]>(`scripts/grammar/${f}`))
 const kanji = read<Kanji[]>('src/content/data/kanji.json')
 const words = read<Word[]>('src/content/data/words.json')
@@ -133,7 +133,10 @@ const out = source.map((p) => {
   const examples = p.examples.map((e, i) => {
     const at = e.ja.indexOf(e.form)
     if (at < 0 || e.ja.indexOf(e.form, at + 1) >= 0) problems.push(`${p.id} example ${i + 1}: form must occur once`)
-    const furigana = override(e.ja, furiganaOf(e.ja, p.level), problems)
+    // ヶ (as in 一ヶ月) is read か; spell it out like the kanji around it.
+    const furigana = override(e.ja, furiganaOf(e.ja, p.level), problems).map((x, j, all) =>
+      x[0] === 'ヶ' && !x[1] && /^[\u3400-\u9fff]/u.test(all[j + 1]?.[0] ?? '') ? (['ヶ', 'か'] as typeof x) : x,
+    )
     if (furigana.map(([t]) => t).join('') !== e.ja) problems.push(`${p.id} example ${i + 1}: furigana text differs`)
     // The form must start and end on a piece boundary or inside plain kana, so it can be marked or blanked.
     let pos = 0
