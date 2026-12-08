@@ -2869,18 +2869,18 @@
     },
     {
      "kind": "kun",
-     "kana": "ぬく",
+     "kana": "あたためる",
      "example": {
-      "word": "温もり",
-      "reading": "ぬくもり",
-      "meaning": "warmth",
+      "word": "温める",
+      "reading": "あたためる",
+      "meaning": "to warm; to heat",
       "furigana": [
        [
         "温",
-        "ぬく"
+        "あたた"
        ],
        [
-        "もり"
+        "める"
        ]
       ]
      }
@@ -2915,8 +2915,8 @@
     },
     {
      "start": 0,
-     "end": 1,
-     "sound": "ぬく"
+     "end": 3,
+     "sound": "あたためる"
     }
    ]
   },
@@ -7654,7 +7654,7 @@
      "example": {
       "word": "量る",
       "reading": "はかる",
-      "meaning": "to measure; to weigh; to survey",
+      "meaning": "to weigh; to measure",
       "furigana": [
        [
         "量",
@@ -8707,7 +8707,7 @@
   {
    "char": "武",
    "level": "N2",
-   "meaning": "warrior; military; chivalry",
+   "meaning": "military; warrior; martial",
    "readings": [
     {
      "kind": "on",
@@ -9884,7 +9884,7 @@
      "example": {
       "word": "厚い",
       "reading": "あつい",
-      "meaning": "thick; deep",
+      "meaning": "thick; warm (hospitality); kind",
       "furigana": [
        [
         "厚",
@@ -17678,13 +17678,17 @@
      "kind": "kun",
      "kana": "とこ",
      "example": {
-      "word": "床",
-      "reading": "とこ",
-      "meaning": "bed; bedding",
+      "word": "床屋",
+      "reading": "とこや",
+      "meaning": "barbershop; barber",
       "furigana": [
        [
         "床",
         "とこ"
+       ],
+       [
+        "屋",
+        "や"
        ]
       ]
      }
@@ -22392,7 +22396,7 @@
      "example": {
       "word": "瓶",
       "reading": "びん",
-      "meaning": "bottle; jar; decanter",
+      "meaning": "bottle; jar",
       "furigana": [
        [
         "瓶",
@@ -32563,27 +32567,6 @@
    ]
   },
   {
-   "id": "1349410",
-   "word": "床屋",
-   "reading": "とこや",
-   "meaning": "barbershop; barber shop",
-   "level": "N2",
-   "kanji": [
-    "床",
-    "屋"
-   ],
-   "furigana": [
-    [
-     "床",
-     "とこ"
-    ],
-    [
-     "屋",
-     "や"
-    ]
-   ]
-  },
-  {
    "id": "1598730",
    "word": "所々",
    "reading": "ところどころ",
@@ -41700,6 +41683,7 @@
   "1337390": "祝",
   "1337500": "祝",
   "1341670": "準",
+  "1349410": "床",
   "1349440": "承",
   "1349480": "承",
   "1350600": "焼",
@@ -42437,6 +42421,11 @@
    "word": "準備",
    "reading": "じゅんび",
    "meaning": "preparation; to prepare"
+  },
+  "1349410": {
+   "word": "床屋",
+   "reading": "とこや",
+   "meaning": "barbershop; barber shop"
   },
   "1349440": {
    "word": "承る",
@@ -44225,43 +44214,6 @@
     ]
    }
   ],
-  "練": [
-   {
-    "ja": "練習は熟達の道。",
-    "en": "Practice makes perfect.",
-    "furigana": [
-     [
-      "練",
-      "れん"
-     ],
-     [
-      "習",
-      "しゅう"
-     ],
-     [
-      "は"
-     ],
-     [
-      "熟",
-      "じゅく"
-     ],
-     [
-      "達",
-      "たつ"
-     ],
-     [
-      "の"
-     ],
-     [
-      "道",
-      "みち"
-     ],
-     [
-      "。"
-     ]
-    ]
-   }
-  ],
   "包": [
    {
     "ja": "包帯をしなさい。",
@@ -44345,36 +44297,6 @@
      ],
      [
       "。"
-     ]
-    ]
-   },
-   {
-    "ja": "この風は嵐の印だ。",
-    "en": "This wind is a sign of a storm.",
-    "furigana": [
-     [
-      "この"
-     ],
-     [
-      "風",
-      "かぜ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "嵐",
-      "あらし"
-     ],
-     [
-      "の"
-     ],
-     [
-      "印",
-      "しるし"
-     ],
-     [
-      "だ。"
      ]
     ]
    }
@@ -47402,30 +47324,6 @@
   ],
   "略": [
    {
-    "ja": "何の略字ですか。",
-    "en": "What does this stand for?",
-    "furigana": [
-     [
-      "何",
-      "なん"
-     ],
-     [
-      "の"
-     ],
-     [
-      "略",
-      "りゃく"
-     ],
-     [
-      "字",
-      "じ"
-     ],
-     [
-      "ですか。"
-     ]
-    ]
-   },
-   {
     "ja": "彼の策略を見抜けた。",
     "en": "I saw through his little game.",
     "furigana": [
@@ -47737,7 +47635,7 @@
    },
    {
     "ja": "検事は誘導尋問をした。",
-    "en": "The prosecutor asked me a leading question.",
+    "en": "The prosecutor asked a leading question.",
     "furigana": [
      [
       "検",
@@ -50600,32 +50498,6 @@
     ]
    }
   ],
-  "床": [
-   {
-    "ja": "床が崩壊した。",
-    "en": "The floor gave way.",
-    "furigana": [
-     [
-      "床",
-      "ゆか"
-     ],
-     [
-      "が"
-     ],
-     [
-      "崩",
-      "ほう"
-     ],
-     [
-      "壊",
-      "かい"
-     ],
-     [
-      "した。"
-     ]
-    ]
-   }
-  ],
   "恋": [
    {
     "ja": "恋かな？",
@@ -51410,7 +51282,7 @@
    },
    {
     "ja": "彼は畳の上に大の字になった。",
-    "en": "He lay on the mat at full length.",
+    "en": "He lay spread-eagled on the tatami.",
     "furigana": [
      [
       "彼",
