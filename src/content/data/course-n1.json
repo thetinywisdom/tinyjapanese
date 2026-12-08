@@ -13325,7 +13325,7 @@
      "example": {
       "word": "痛恨",
       "reading": "つうこん",
-      "meaning": "regretful; sorrowful; bitter",
+      "meaning": "deep regret; bitter sorrow",
       "furigana": [
        [
         "痛",
@@ -25138,8 +25138,8 @@
      }
     },
     {
-     "kind": "on",
-     "kana": "とん",
+     "kind": "kun",
+     "kana": "どん",
      "example": {
       "word": "牛丼",
       "reading": "ぎゅうどん",
@@ -34132,25 +34132,6 @@
        ]
       ]
      }
-    },
-    {
-     "kind": "on",
-     "kana": "ねん",
-     "example": {
-      "word": "因縁",
-      "reading": "いんねん",
-      "meaning": "fate; destiny",
-      "furigana": [
-       [
-        "因",
-        "いん"
-       ],
-       [
-        "縁",
-        "ねん"
-       ]
-      ]
-     }
     }
    ],
    "parts": [
@@ -34187,11 +34168,6 @@
      "start": 0,
      "end": 1,
      "sound": "ふち"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "ねん"
     }
    ]
   },
@@ -36508,7 +36484,7 @@
     },
     {
      "kind": "kun",
-     "kana": "づかい",
+     "kana": "つかう",
      "example": {
       "word": "小遣い",
       "reading": "こづかい",
@@ -64556,7 +64532,7 @@
   {
    "char": "辟",
    "level": "N1",
-   "meaning": "shrink back; be fed up",
+   "meaning": "avoid; shrink back; be fed up",
    "readings": [
     {
      "kind": "on",
@@ -67882,25 +67858,6 @@
     [
      "健",
      "けん"
-    ]
-   ]
-  },
-  {
-   "id": "5741603",
-   "word": "坊っちゃん",
-   "reading": "ぼっちゃん",
-   "meaning": "(another's) son; young master; sheltered young man",
-   "level": "N2",
-   "kanji": [
-    "坊"
-   ],
-   "furigana": [
-    [
-     "坊",
-     "ぼ"
-    ],
-    [
-     "っちゃん"
     ]
    ]
   },
@@ -85082,27 +85039,6 @@
    ]
   },
   {
-   "id": "1374060",
-   "word": "世辞",
-   "reading": "せじ",
-   "meaning": "flattery; compliment",
-   "level": "N1",
-   "kanji": [
-    "世",
-    "辞"
-   ],
-   "furigana": [
-    [
-     "世",
-     "せ"
-    ],
-    [
-     "辞",
-     "じ"
-    ]
-   ]
-  },
-  {
    "id": "1374170",
    "word": "世帯",
    "reading": "せたい",
@@ -89236,7 +89172,7 @@
    "id": "1484710",
    "word": "非",
    "reading": "ひ",
-   "meaning": "fault; error",
+   "meaning": "wrong; fault (as in 非を認める, to admit one's fault)",
    "level": "N1",
    "kanji": [
     "非"
@@ -101652,25 +101588,6 @@
    ]
   },
   {
-   "id": "1304420",
-   "word": "暫くする",
-   "reading": "しばらくする",
-   "meaning": "to pass a while (しばらくして: after a while)",
-   "level": "N1",
-   "kanji": [
-    "暫"
-   ],
-   "furigana": [
-    [
-     "暫",
-     "しばら"
-    ],
-    [
-     "くする"
-    ]
-   ]
-  },
-  {
    "id": "1309140",
    "word": "志望する",
    "reading": "しぼうする",
@@ -104142,7 +104059,7 @@
    "id": "1376300",
    "word": "整列する",
    "reading": "せいれつする",
-   "meaning": "to line up; to stand in a row",
+   "meaning": "to line up in formation; to stand in neat rows",
    "level": "N1",
    "kanji": [
     "整",
@@ -108183,7 +108100,7 @@
    "id": "1449960",
    "word": "討議する",
    "reading": "とうぎする",
-   "meaning": "to debate; to discuss",
+   "meaning": "to deliberate; to discuss (to reach a decision)",
    "level": "N1",
    "kanji": [
     "討",
@@ -108687,7 +108604,7 @@
    "id": "1449980",
    "word": "討論する",
    "reading": "とうろんする",
-   "meaning": "to debate; to discuss",
+   "meaning": "to debate; to argue (for and against)",
    "level": "N1",
    "kanji": [
     "討",
@@ -115850,7 +115767,7 @@
    "id": "1561660",
    "word": "論議する",
    "reading": "ろんぎする",
-   "meaning": "to discuss; to debate",
+   "meaning": "to discuss; to argue (about)",
    "level": "N1",
    "kanji": [
     "論",
@@ -116161,6 +116078,7 @@
   "1303400": "撒",
   "1304260": "酸",
   "1304330": "酸",
+  "1304420": "暫",
   "1307740": "姿",
   "1309050": "志",
   "1310370": "施",
@@ -117929,6 +117847,11 @@
    "word": "酸性",
    "reading": "さんせい",
    "meaning": "acidity; acidic"
+  },
+  "1304420": {
+   "word": "暫く",
+   "reading": "しばらく",
+   "meaning": "for a while; for a moment"
   },
   "1307740": {
    "word": "姿勢",

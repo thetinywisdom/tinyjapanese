@@ -98,6 +98,13 @@ test('N2 and N1 fixes from the independent review stay fixed', () => {
   for (const [a, b] of [['固有', '特有'], ['見地', '視点'], ['容積', '体積'], ['原典', '原文'], ['森林', '森'], ['一部分', '一部'], ['野外', '屋外'], ['元首', '君主'], ['標準', '基準'], ['原点', '起点']])
     expect(gloss(a), a).not.toBe(gloss(b))
   expect(card('旦').meaning).not.toContain('New Year')
+  // Pass 3: dictionary kana, real example words, no sandhi-only readings.
+  expect(card('遣').readings[1].kana).toBe('つかう')
+  expect(card('丼').readings[1]).toMatchObject({ kind: 'kun', kana: 'どん' })
+  expect(card('羽').readings[1].example?.word).toBe('一羽')
+  expect(card('縁').readings.map((r) => r.kana)).not.toContain('ねん')
+  expect(reading('暫く')).toEqual(['しばらく'])
+  for (const [a, b] of [['討議する', '討論する'], ['討論する', '論議する'], ['非', '過ち'], ['行列する', '整列する'], ['広げる', '広める']]) expect(gloss(a), a).not.toBe(gloss(b))
   for (const w of ['大事', '音', '潜る']) expect(reading(w)).not.toContain({ 大事: 'おおごと', 音: 'ね', 潜る: 'くぐる' }[w])
   for (const [ja, f] of allFurigana()) if (ja.includes('日本')) expect(show(f), ja).toContain('日本[にほん]')
   const get = (ja: string) => show(upper.flatMap((c) => Object.values(c.examples).flat()).find((e) => e.ja === ja)!.furigana!)
