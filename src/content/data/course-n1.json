@@ -682,7 +682,7 @@
      "example": {
       "word": "羊",
       "reading": "ひつじ",
-      "meaning": "sheep (Ovis aries)",
+      "meaning": "sheep",
       "furigana": [
        [
         "羊",
@@ -1386,7 +1386,7 @@
   {
    "char": "芽",
    "level": "N1",
-   "meaning": "bud; sprout; spear",
+   "meaning": "bud; sprout",
    "readings": [
     {
      "kind": "kun",
@@ -1763,7 +1763,7 @@
      "example": {
       "word": "無難",
       "reading": "ぶなん",
-      "meaning": "safe (e.g. choice); secure",
+      "meaning": "safe; acceptable; passable",
       "furigana": [
        [
         "無",
@@ -5481,25 +5481,6 @@
    "readings": [
     {
      "kind": "on",
-     "kana": "こう",
-     "example": {
-      "word": "振興",
-      "reading": "しんこう",
-      "meaning": "promotion; encouragement",
-      "furigana": [
-       [
-        "振",
-        "しん"
-       ],
-       [
-        "興",
-        "こう"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
      "kana": "きょう",
      "example": {
       "word": "興味",
@@ -5513,6 +5494,25 @@
        [
         "味",
         "み"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "こう",
+     "example": {
+      "word": "復興",
+      "reading": "ふっこう",
+      "meaning": "reconstruction; revival; recovery",
+      "furigana": [
+       [
+        "復",
+        "ふっ"
+       ],
+       [
+        "興",
+        "こう"
        ]
       ]
      }
@@ -5562,14 +5562,14 @@
    "teachable": true,
    "highlights": [
     {
-     "start": 1,
-     "end": 2,
-     "sound": "こう"
-    },
-    {
      "start": 0,
      "end": 1,
      "sound": "きょう"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "こう"
     },
     {
      "start": 0,
@@ -7865,7 +7865,7 @@
   {
    "char": "舌",
    "level": "N1",
-   "meaning": "tongue; reed; clapper",
+   "meaning": "tongue",
    "readings": [
     {
      "kind": "kun",
@@ -10072,7 +10072,7 @@
   {
    "char": "就",
    "level": "N1",
-   "meaning": "concerning; settle; take position",
+   "meaning": "take up (a post); settle in; concerning",
    "readings": [
     {
      "kind": "on",
@@ -10213,7 +10213,7 @@
   {
    "char": "幕",
    "level": "N1",
-   "meaning": "curtain; bunting; act of play",
+   "meaning": "curtain; act (of a play); shogunate",
    "readings": [
     {
      "kind": "on",
@@ -10572,7 +10572,7 @@
   {
    "char": "模",
    "level": "N1",
-   "meaning": "imitation; copy; mock",
+   "meaning": "model; pattern; imitation",
    "readings": [
     {
      "kind": "on",
@@ -12132,7 +12132,7 @@
   {
    "char": "臨",
    "level": "N1",
-   "meaning": "look to; face; meet",
+   "meaning": "face; attend; confront",
    "readings": [
     {
      "kind": "on",
@@ -12536,7 +12536,7 @@
      "example": {
       "word": "充実",
       "reading": "じゅうじつ",
-      "meaning": "fullness; completion; perfection",
+      "meaning": "fullness; enrichment; being substantial",
       "furigana": [
        [
         "充",
@@ -14956,6 +14956,24 @@
    "meaning": "earn (money); earnings; work",
    "readings": [
     {
+     "kind": "kun",
+     "kana": "かせぐ",
+     "example": {
+      "word": "稼ぐ",
+      "reading": "かせぐ",
+      "meaning": "to earn (income); to make (money)",
+      "furigana": [
+       [
+        "稼",
+        "かせ"
+       ],
+       [
+        "ぐ"
+       ]
+      ]
+     }
+    },
+    {
      "kind": "on",
      "kana": "か",
      "example": {
@@ -14970,24 +14988,6 @@
        [
         "働",
         "どう"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "かせぐ",
-     "example": {
-      "word": "稼ぐ",
-      "reading": "かせぐ",
-      "meaning": "to earn (income); to make (money)",
-      "furigana": [
-       [
-        "稼",
-        "かせ"
-       ],
-       [
-        "ぐ"
        ]
       ]
      }
@@ -15012,13 +15012,13 @@
    "highlights": [
     {
      "start": 0,
-     "end": 1,
-     "sound": "か"
+     "end": 2,
+     "sound": "かせぐ"
     },
     {
      "start": 0,
-     "end": 2,
-     "sound": "かせぐ"
+     "end": 1,
+     "sound": "か"
     }
    ]
   },
@@ -15643,24 +15643,6 @@
    "meaning": "pour sake; serve drinks; take into account",
    "readings": [
     {
-     "kind": "kun",
-     "kana": "くむ",
-     "example": {
-      "word": "酌む",
-      "reading": "くむ",
-      "meaning": "to pour (sake); to take into account",
-      "furigana": [
-       [
-        "酌",
-        "く"
-       ],
-       [
-        "む"
-       ]
-      ]
-     }
-    },
-    {
      "kind": "on",
      "kana": "しゃく",
      "example": {
@@ -15675,6 +15657,24 @@
        [
         "酌",
         "しゃく"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "くむ",
+     "example": {
+      "word": "酌む",
+      "reading": "くむ",
+      "meaning": "to pour (sake); to take into account",
+      "furigana": [
+       [
+        "酌",
+        "く"
+       ],
+       [
+        "む"
        ]
       ]
      }
@@ -15698,14 +15698,14 @@
    "teachable": true,
    "highlights": [
     {
-     "start": 0,
-     "end": 2,
-     "sound": "くむ"
-    },
-    {
      "start": 1,
      "end": 2,
      "sound": "しゃく"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "くむ"
     }
    ]
   },
@@ -16191,7 +16191,7 @@
      "example": {
       "word": "伏せる",
       "reading": "ふせる",
-      "meaning": "to turn over (face down); to lay face down; to lay upside down",
+      "meaning": "to lay face down; to turn upside down",
       "furigana": [
        [
         "伏",
@@ -17579,7 +17579,7 @@
      "example": {
       "word": "嫁ぐ",
       "reading": "とつぐ",
-      "meaning": "to marry (of a woman); to become a bride; to marry into (a family)",
+      "meaning": "to marry (of a woman); to marry into a family",
       "furigana": [
        [
         "嫁",
@@ -19484,7 +19484,7 @@
   {
    "char": "挨",
    "level": "N1",
-   "meaning": "greeting; approach",
+   "meaning": "greeting",
    "readings": [
     {
      "kind": "on",
@@ -25482,7 +25482,7 @@
   {
    "char": "伴",
    "level": "N1",
-   "meaning": "consort; accompany; bring with",
+   "meaning": "accompany; companion; bring with",
    "readings": [
     {
      "kind": "on",
@@ -27743,6 +27743,24 @@
    "meaning": "rob; take by force; snatch away",
    "readings": [
     {
+     "kind": "kun",
+     "kana": "うばう",
+     "example": {
+      "word": "奪う",
+      "reading": "うばう",
+      "meaning": "to take (by force); to take away",
+      "furigana": [
+       [
+        "奪",
+        "うば"
+       ],
+       [
+        "う"
+       ]
+      ]
+     }
+    },
+    {
      "kind": "on",
      "kana": "だつ",
      "example": {
@@ -27757,24 +27775,6 @@
        [
         "回",
         "かい"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "うばう",
-     "example": {
-      "word": "奪う",
-      "reading": "うばう",
-      "meaning": "to take (by force); to take away",
-      "furigana": [
-       [
-        "奪",
-        "うば"
-       ],
-       [
-        "う"
        ]
       ]
      }
@@ -27799,13 +27799,13 @@
    "highlights": [
     {
      "start": 0,
-     "end": 1,
-     "sound": "だっ"
+     "end": 2,
+     "sound": "うばう"
     },
     {
      "start": 0,
-     "end": 2,
-     "sound": "うばう"
+     "end": 1,
+     "sound": "だっ"
     }
    ]
   },
@@ -27930,7 +27930,7 @@
   {
    "char": "妥",
    "level": "N1",
-   "meaning": "compromise; peaceful; reasonable",
+   "meaning": "compromise; appropriate",
    "readings": [
     {
      "kind": "on",
@@ -30162,7 +30162,7 @@
   {
    "char": "拓",
    "level": "N1",
-   "meaning": "clear (the land); open; break up (land)",
+   "meaning": "clear (land); open up; pioneer",
    "readings": [
     {
      "kind": "on",
@@ -30170,7 +30170,7 @@
      "example": {
       "word": "開拓",
       "reading": "かいたく",
-      "meaning": "reclamation (e.g. wasteland); cultivation; development",
+      "meaning": "pioneering; development; land reclamation",
       "furigana": [
        [
         "開",
@@ -31169,7 +31169,7 @@
      "example": {
       "word": "暫く",
       "reading": "しばらく",
-      "meaning": "for a moment; for a minute",
+      "meaning": "for a while; for a moment",
       "furigana": [
        [
         "暫",
@@ -33257,7 +33257,7 @@
      "example": {
       "word": "盾",
       "reading": "たて",
-      "meaning": "shield; buckler",
+      "meaning": "shield",
       "furigana": [
        [
         "盾",
@@ -34441,7 +34441,7 @@
   {
    "char": "肪",
    "level": "N1",
-   "meaning": "obese; fat",
+   "meaning": "fat; grease",
    "readings": [
     {
      "kind": "on",
@@ -37333,7 +37333,7 @@
      "example": {
       "word": "阻止",
       "reading": "そし",
-      "meaning": "obstruction; check; hindrance",
+      "meaning": "prevention; blocking; obstruction",
       "furigana": [
        [
         "阻",
@@ -39070,7 +39070,7 @@
      "example": {
       "word": "墨",
       "reading": "すみ",
-      "meaning": "sumi; India ink",
+      "meaning": "India ink; ink stick",
       "furigana": [
        [
         "墨",
@@ -40655,7 +40655,7 @@
   {
    "char": "扉",
    "level": "N1",
-   "meaning": "door; front door; title page",
+   "meaning": "door; title page",
    "readings": [
     {
      "kind": "kun",
@@ -42510,7 +42510,7 @@
   {
    "char": "琴",
    "level": "N1",
-   "meaning": "harp; koto",
+   "meaning": "koto; harp",
    "readings": [
     {
      "kind": "kun",
@@ -45009,6 +45009,24 @@
    "meaning": "praise; extol",
    "readings": [
     {
+     "kind": "kun",
+     "kana": "ほめる",
+     "example": {
+      "word": "褒める",
+      "reading": "ほめる",
+      "meaning": "to praise; to commend",
+      "furigana": [
+       [
+        "褒",
+        "ほ"
+       ],
+       [
+        "める"
+       ]
+      ]
+     }
+    },
+    {
      "kind": "on",
      "kana": "ほう",
      "example": {
@@ -45023,24 +45041,6 @@
        [
         "美",
         "び"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "ほめる",
-     "example": {
-      "word": "褒める",
-      "reading": "ほめる",
-      "meaning": "to praise; to commend",
-      "furigana": [
-       [
-        "褒",
-        "ほ"
-       ],
-       [
-        "める"
        ]
       ]
      }
@@ -45073,13 +45073,13 @@
    "highlights": [
     {
      "start": 0,
-     "end": 1,
-     "sound": "ほう"
+     "end": 3,
+     "sound": "ほめる"
     },
     {
      "start": 0,
-     "end": 3,
-     "sound": "ほめる"
+     "end": 1,
+     "sound": "ほう"
     }
    ]
   },
@@ -45824,25 +45824,6 @@
    "meaning": "grant; bestow; gift",
    "readings": [
     {
-     "kind": "on",
-     "kana": "し",
-     "example": {
-      "word": "賜杯",
-      "reading": "しはい",
-      "meaning": "Emperor's cup; trophy given by the Emperor",
-      "furigana": [
-       [
-        "賜",
-        "し"
-       ],
-       [
-        "杯",
-        "はい"
-       ]
-      ]
-     }
-    },
-    {
      "kind": "kun",
      "kana": "たまわる",
      "example": {
@@ -45886,11 +45867,6 @@
    "grade": 8,
    "teachable": true,
    "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "し"
-    },
     {
      "start": 0,
      "end": 2,
@@ -51472,7 +51448,7 @@
   {
    "char": "鎖",
    "level": "N1",
-   "meaning": "chain; irons; connection",
+   "meaning": "chain; close off; connection",
    "readings": [
     {
      "kind": "on",
@@ -53445,7 +53421,7 @@
   {
    "char": "縛",
    "level": "N1",
-   "meaning": "truss; arrest; bind",
+   "meaning": "bind; tie; restrain",
    "readings": [
     {
      "kind": "kun",
@@ -57042,12 +57018,8 @@
       "meaning": "soba; buckwheat noodles",
       "furigana": [
        [
-        "蕎",
-        "そ"
-       ],
-       [
-        "麦",
-        "ば"
+        "蕎麦",
+        "そば"
        ]
       ]
      }
@@ -59233,7 +59205,7 @@
   {
    "char": "煉",
    "level": "N1",
-   "meaning": "refine metals; kneading over fire",
+   "meaning": "refine (metal); knead",
    "readings": [
     {
      "kind": "on",
@@ -60332,12 +60304,8 @@
       "meaning": "joke; pun; stylishness",
       "furigana": [
        [
-        "洒",
-        "しゃ"
-       ],
-       [
-        "落",
-        "れ"
+        "洒落",
+        "しゃれ"
        ]
       ]
      }
@@ -66394,12 +66362,8 @@
    ],
    "furigana": [
     [
-     "伯",
-     "お"
-    ],
-    [
-     "父",
-     "じ"
+     "伯父",
+     "おじ"
     ],
     [
      "さん"
@@ -76204,11 +76168,11 @@
    "furigana": [
     [
      "上",
-     "じょう"
+     "うえ"
     ],
     [
      "下",
-     "げ"
+     "した"
     ]
    ]
   },
@@ -96645,12 +96609,8 @@
      "お"
     ],
     [
-     "洒",
-     "しゃ"
-    ],
-    [
-     "落",
-     "れ"
+     "洒落",
+     "しゃれ"
     ],
     [
      "する"
@@ -103694,12 +103654,8 @@
    ],
    "furigana": [
     [
-     "洒",
-     "しゃ"
-    ],
-    [
-     "落",
-     "れ"
+     "洒落",
+     "しゃれ"
     ],
     [
      "る"
@@ -123772,52 +123728,6 @@
   ],
   "賀": [
    {
-    "ja": "戦勝を祝う祝賀会が開かれた。",
-    "en": "Ceremonies were held to celebrate victories.",
-    "furigana": [
-     [
-      "戦",
-      "せん"
-     ],
-     [
-      "勝",
-      "しょう"
-     ],
-     [
-      "を"
-     ],
-     [
-      "祝",
-      "いわ"
-     ],
-     [
-      "う"
-     ],
-     [
-      "祝",
-      "しゅく"
-     ],
-     [
-      "賀",
-      "が"
-     ],
-     [
-      "会",
-      "かい"
-     ],
-     [
-      "が"
-     ],
-     [
-      "開",
-      "ひら"
-     ],
-     [
-      "かれた。"
-     ]
-    ]
-   },
-   {
     "ja": "友達に年賀状を出すのを忘れてた。",
     "en": "I forgot to send New Year's cards to my friends.",
     "furigana": [
@@ -123867,7 +123777,7 @@
   "仮": [
    {
     "ja": "仮のブリッジをいれます。",
-    "en": "We'll put in a temporary bridge.",
+    "en": "We'll put in a temporary (dental) bridge.",
     "furigana": [
      [
       "仮",
@@ -129590,35 +129500,6 @@
     ]
    }
   ],
-  "酌": [
-   {
-    "ja": "夜どおしシャンペンが酌み交わされた。",
-    "en": "Champagne flowed all night.",
-    "furigana": [
-     [
-      "夜",
-      "よ"
-     ],
-     [
-      "どおしシャンペンが"
-     ],
-     [
-      "酌",
-      "く"
-     ],
-     [
-      "み"
-     ],
-     [
-      "交",
-      "か"
-     ],
-     [
-      "わされた。"
-     ]
-    ]
-   }
-  ],
   "離": [
    {
     "ja": "手を離せ！",
@@ -132979,7 +132860,7 @@
    },
    {
     "ja": "別の機会に誘ってね。",
-    "en": "Give me a rain-check.",
+    "en": "Ask me again some other time.",
     "furigana": [
      [
       "別",
@@ -133779,7 +133660,7 @@
   "免": [
    {
     "ja": "ここは免税店ですか。",
-    "en": "Can I buy things here duty-free?",
+    "en": "Is this a duty-free shop?",
     "furigana": [
      [
       "ここは"
@@ -134385,7 +134266,7 @@
    },
    {
     "ja": "王は権力を奪われた。",
-    "en": "The king was shorn of his power.",
+    "en": "The king was stripped of his power.",
     "furigana": [
      [
       "王",
@@ -135823,7 +135704,7 @@
    },
    {
     "ja": "車はがたがた揺れた。",
-    "en": "The car gave a jolt.",
+    "en": "The car rattled and shook.",
     "furigana": [
      [
       "車",
@@ -140651,49 +140532,6 @@
       "きです。"
      ]
     ]
-   },
-   {
-    "ja": "私たちは多摩動物園に行った。",
-    "en": "We went to the Tama Zoo.",
-    "furigana": [
-     [
-      "私",
-      "わたし"
-     ],
-     [
-      "たちは"
-     ],
-     [
-      "多",
-      "た"
-     ],
-     [
-      "摩",
-      "ま"
-     ],
-     [
-      "動",
-      "どう"
-     ],
-     [
-      "物",
-      "ぶつ"
-     ],
-     [
-      "園",
-      "えん"
-     ],
-     [
-      "に"
-     ],
-     [
-      "行",
-      "い"
-     ],
-     [
-      "った。"
-     ]
-    ]
    }
   ],
   "擦": [
@@ -141295,34 +141133,6 @@
   ],
   "繁": [
    {
-    "ja": "長寿と繁栄を。",
-    "en": "Live long and prosper.",
-    "furigana": [
-     [
-      "長",
-      "ちょう"
-     ],
-     [
-      "寿",
-      "じゅ"
-     ],
-     [
-      "と"
-     ],
-     [
-      "繁",
-      "はん"
-     ],
-     [
-      "栄",
-      "えい"
-     ],
-     [
-      "を。"
-     ]
-    ]
-   },
-   {
     "ja": "うさぎは繁殖が早い。",
     "en": "Rabbits breed quickly.",
     "furigana": [
@@ -141607,7 +141417,7 @@
   "腫": [
    {
     "ja": "まるで腫れ物に触るように扱った。",
-    "en": "He treated it with utmost care.",
+    "en": "They handled it with kid gloves.",
     "furigana": [
      [
       "まるで"
@@ -141873,34 +141683,6 @@
    }
   ],
   "襲": [
-   {
-    "ja": "帝国の逆襲。",
-    "en": "The empire strikes back.",
-    "furigana": [
-     [
-      "帝",
-      "てい"
-     ],
-     [
-      "国",
-      "こく"
-     ],
-     [
-      "の"
-     ],
-     [
-      "逆",
-      "ぎゃく"
-     ],
-     [
-      "襲",
-      "しゅう"
-     ],
-     [
-      "。"
-     ]
-    ]
-   },
    {
     "ja": "悲劇が町を襲った。",
     "en": "Tragedy struck the town.",
@@ -145761,7 +145543,7 @@
    },
    {
     "ja": "彼女の言い方は私の神経を尖らせる。",
-    "en": "Her manner of speaking gets on my nerves.",
+    "en": "Her way of speaking puts me on edge.",
     "furigana": [
      [
       "彼",
@@ -147288,7 +147070,7 @@
   "掴": [
    {
     "ja": "彼の腕を掴んだ。",
-    "en": "She took him by the arm.",
+    "en": "I grabbed him by the arm.",
     "furigana": [
      [
       "彼",
@@ -147365,12 +147147,8 @@
       "にうまい"
      ],
      [
-      "洒",
-      "しゃ"
-     ],
-     [
-      "落",
-      "れ"
+      "洒落",
+      "しゃれ"
      ],
      [
       "だったので、"
@@ -147401,12 +147179,8 @@
     "en": "That's a stylish hat you are wearing.",
     "furigana": [
      [
-      "洒",
-      "しゃ"
-     ],
-     [
-      "落",
-      "れ"
+      "洒落",
+      "しゃれ"
      ],
      [
       "たお"
@@ -148290,54 +148064,6 @@
      ],
      [
       "んでるの？"
-     ]
-    ]
-   }
-  ],
-  "煽": [
-   {
-    "ja": "少年は帽子で自分を煽いだ。",
-    "en": "The boy fanned himself with his hat.",
-    "furigana": [
-     [
-      "少",
-      "しょう"
-     ],
-     [
-      "年",
-      "ねん"
-     ],
-     [
-      "は"
-     ],
-     [
-      "帽",
-      "ぼう"
-     ],
-     [
-      "子",
-      "し"
-     ],
-     [
-      "で"
-     ],
-     [
-      "自",
-      "じ"
-     ],
-     [
-      "分",
-      "ぶん"
-     ],
-     [
-      "を"
-     ],
-     [
-      "煽",
-      "あお"
-     ],
-     [
-      "いだ。"
      ]
     ]
    }
