@@ -20808,7 +20808,7 @@
   {
    "char": "汰",
    "level": "N1",
-   "meaning": "weed out; select; affair",
+   "meaning": "weed out; select; wash out",
    "readings": [
     {
      "kind": "on",
@@ -30940,7 +30940,7 @@
   {
    "char": "旦",
    "level": "N1",
-   "meaning": "dawn; daybreak; New Year's Day",
+   "meaning": "dawn; daybreak; morning",
    "readings": [
     {
      "kind": "on",
@@ -42846,7 +42846,7 @@
   {
    "char": "箇",
    "level": "N1",
-   "meaning": "counter for things; item; place",
+   "meaning": "counter for things; item",
    "readings": [
     {
      "kind": "on",
@@ -67462,22 +67462,6 @@
    ]
   },
   {
-   "id": "2085880",
-   "word": "斜",
-   "reading": "はす",
-   "meaning": "diagonal",
-   "level": "N2",
-   "kanji": [
-    "斜"
-   ],
-   "furigana": [
-    [
-     "斜",
-     "はす"
-    ]
-   ]
-  },
-  {
    "id": "1487500",
    "word": "必需品",
    "reading": "ひつじゅひん",
@@ -72349,7 +72333,7 @@
    "id": "1266730",
    "word": "固有",
    "reading": "こゆう",
-   "meaning": "characteristic (of); peculiar (to)",
+   "meaning": "inherent; intrinsic; native (to)",
    "level": "N1",
    "kanji": [
     "固",
@@ -73164,7 +73148,7 @@
    "id": "1453190",
    "word": "同等",
    "reading": "どうとう",
-   "meaning": "equality; equal",
+   "meaning": "equivalent; of the same rank or value",
    "level": "N1",
    "kanji": [
     "同",
@@ -74434,7 +74418,7 @@
    "id": "1581630",
    "word": "値",
    "reading": "あたい",
-   "meaning": "value; worth; price",
+   "meaning": "value; worth (esp. in maths)",
    "level": "N1",
    "kanji": [
     "値"
@@ -75061,7 +75045,7 @@
    "id": "1166200",
    "word": "一部分",
    "reading": "いちぶぶん",
-   "meaning": "one part; one portion",
+   "meaning": "a part; a fraction (of the whole)",
    "level": "N1",
    "kanji": [
     "一",
@@ -76181,8 +76165,8 @@
   {
    "id": "2647190",
    "word": "長",
-   "reading": "おさ",
-   "meaning": "head; chief",
+   "reading": "ちょう",
+   "meaning": "head; chief; leader",
    "level": "N1",
    "kanji": [
     "長"
@@ -76190,7 +76174,7 @@
    "furigana": [
     [
      "長",
-     "おさ"
+     "ちょう"
     ]
    ]
   },
@@ -78009,8 +77993,8 @@
   {
    "id": "1378440",
    "word": "生",
-   "reading": "き",
-   "meaning": "pure; undiluted",
+   "reading": "なま",
+   "meaning": "raw; uncooked; live (not recorded)",
    "level": "N1",
    "kanji": [
     "生"
@@ -78018,7 +78002,7 @@
    "furigana": [
     [
      "生",
-     "き"
+     "なま"
     ]
    ]
   },
@@ -79166,8 +79150,8 @@
   {
    "id": "1296290",
    "word": "際",
-   "reading": "きわ",
-   "meaning": "edge; brink",
+   "reading": "さい",
+   "meaning": "occasion; time; when",
    "level": "N1",
    "kanji": [
     "際"
@@ -79175,7 +79159,7 @@
    "furigana": [
     [
      "際",
-     "きわ"
+     "さい"
     ]
    ]
   },
@@ -80051,7 +80035,7 @@
    "id": "1260870",
    "word": "元首",
    "reading": "げんしゅ",
-   "meaning": "sovereign; ruler",
+   "meaning": "head of state",
    "level": "N1",
    "kanji": [
     "元",
@@ -80156,7 +80140,7 @@
    "id": "1259870",
    "word": "見地",
    "reading": "けんち",
-   "meaning": "point of view; viewpoint",
+   "meaning": "standpoint (from which one judges)",
    "level": "N1",
    "kanji": [
     "見",
@@ -80198,7 +80182,7 @@
    "id": "1262150",
    "word": "原典",
    "reading": "げんてん",
-   "meaning": "original (text)",
+   "meaning": "original source (not a translation)",
    "level": "N1",
    "kanji": [
     "原",
@@ -80261,7 +80245,7 @@
    "id": "1262340",
    "word": "原文",
    "reading": "げんぶん",
-   "meaning": "original text",
+   "meaning": "original text; the original wording",
    "level": "N1",
    "kanji": [
     "原",
@@ -84211,8 +84195,8 @@
   {
    "id": "1411560",
    "word": "代",
-   "reading": "しろ",
-   "meaning": "substitute; price; margin (space set aside)",
+   "reading": "だい",
+   "meaning": "generation; reign; charge (fee)",
    "level": "N1",
    "kanji": [
     "代"
@@ -84220,7 +84204,7 @@
    "furigana": [
     [
      "代",
-     "しろ"
+     "だい"
     ]
    ]
   },
@@ -88902,8 +88886,8 @@
   {
    "id": "1220760",
    "word": "機",
-   "reading": "はた",
-   "meaning": "loom",
+   "reading": "き",
+   "meaning": "opportunity; chance; the right time",
    "level": "N1",
    "kanji": [
     "機"
@@ -88911,7 +88895,7 @@
    "furigana": [
     [
      "機",
-     "はた"
+     "き"
     ]
    ]
   },
@@ -90171,8 +90155,8 @@
   {
    "id": "1505080",
    "word": "文",
-   "reading": "ふみ",
-   "meaning": "letter; note",
+   "reading": "ぶん",
+   "meaning": "sentence; writing; composition",
    "level": "N1",
    "kanji": [
     "文"
@@ -90180,7 +90164,7 @@
    "furigana": [
     [
      "文",
-     "ふみ"
+     "ぶん"
     ]
    ]
   },
@@ -91955,7 +91939,7 @@
    "id": "1537270",
    "word": "野外",
    "reading": "やがい",
-   "meaning": "outdoors; outside",
+   "meaning": "open air; in the field",
    "level": "N1",
    "kanji": [
     "野",

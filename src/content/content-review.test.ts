@@ -91,6 +91,13 @@ test('N2 and N1 fixes from the independent review stay fixed', () => {
   expect(reading('上下')).toEqual(['じょうげ'])
   expect(reading('一目')).toEqual(['ひとめ'])
   expect(reading('寒気')).toEqual(['さむけ'])
+  for (const [w, r] of [['文', 'ぶん'], ['生', 'なま'], ['機', 'き'], ['代', 'だい'], ['長', 'ちょう'], ['際', 'さい']]) expect(reading(w), w).toEqual([r])
+  expect(reading('斜')).toEqual([])
+  // Near-synonyms carry glosses a learner can tell apart.
+  const gloss = (w: string) => taught.find((x) => x.word === w)!.meaning
+  for (const [a, b] of [['固有', '特有'], ['見地', '視点'], ['容積', '体積'], ['原典', '原文'], ['森林', '森'], ['一部分', '一部'], ['野外', '屋外'], ['元首', '君主'], ['標準', '基準'], ['原点', '起点']])
+    expect(gloss(a), a).not.toBe(gloss(b))
+  expect(card('旦').meaning).not.toContain('New Year')
   for (const w of ['大事', '音', '潜る']) expect(reading(w)).not.toContain({ 大事: 'おおごと', 音: 'ね', 潜る: 'くぐる' }[w])
   for (const [ja, f] of allFurigana()) if (ja.includes('日本')) expect(show(f), ja).toContain('日本[にほん]')
   const get = (ja: string) => show(upper.flatMap((c) => Object.values(c.examples).flat()).find((e) => e.ja === ja)!.furigana!)
