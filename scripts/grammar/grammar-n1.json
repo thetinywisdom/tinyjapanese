@@ -2258,11 +2258,11 @@
   "note": "Written style; the second event follows at once, often unexpectedly, so it isn't used for your own plans or requests.",
   "examples": [
    {
-    "ja": "私は家に着くやいなや寝た。",
-    "en": "The moment I arrived home, I went to bed.",
+    "ja": "彼は私を見るやいなや逃げた。",
+    "en": "The moment he saw me he ran away.",
     "source": "tatoeba",
-    "sourceId": "158032",
-    "enSourceId": "256498",
+    "sourceId": "105565",
+    "enSourceId": "298123",
     "form": "やいなや"
    },
    {
@@ -2634,11 +2634,11 @@
     "form": "をもって"
    },
    {
-    "ja": "ケンは自信をもって試験を受けた。",
-    "en": "Ken took the examination with confidence.",
+    "ja": "毒をもって毒を制すだ！",
+    "en": "We've got to fight fire with fire!",
     "source": "tatoeba",
-    "sourceId": "225129",
-    "enSourceId": "62464",
+    "sourceId": "123436",
+    "enSourceId": "280561",
     "form": "をもって"
    }
   ],
