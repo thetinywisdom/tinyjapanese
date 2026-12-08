@@ -1,6 +1,8 @@
 /* eslint-disable */
 // @ts-nocheck
 // Generated from the landing page canvas (Round 11): the page's state and behaviour.
+// Hand-edited since: suDone sends the sign-up (sendSignup) before it says "You're on the list".
+import { sendSignup } from '../signup'
 export default function makeLogic(DCLogic) {
 var DK_AREAS = [["kanji", "kanji lesson", ["The Komichi lesson teaching the kanji 日: day; sun, its readings and an example sentence.", "The Komichi lesson teaching the kanji 月: month; moon, its readings and an example sentence.", "The Komichi lesson teaching the kanji 木: tree; wood, its readings and an example sentence."]], ["verb", "verb form lesson", ["The Komichi lesson teaching the polite form of ru-verbs: drop る, then add ます, as in 食べる to 食べます.", "The Komichi lesson teaching the polite form of u-verbs: change the last sound to the い row, then add ます.", "The Komichi lesson teaching the polite forms of する and 来る: します and 来ます."]], ["grammar", "grammar lesson", ["The Komichi lesson teaching 〜です, is, am, are (polite), with how it's built and example sentences.", "The Komichi lesson teaching 〜ではありません, is not (polite), with how it's built and example sentences.", "The Komichi lesson teaching 〜でした, was, were (polite), with how it's built and example sentences."]]];
 var LV_STAIR = [{"text": "あ", "level": "Hiragana", "options": ["o", "a", "me"], "answer": "a", "romaji": "a"}, {"text": "カ", "level": "Katakana", "options": ["ra", "ka", "wa"], "answer": "ka", "romaji": "ka"}, {"text": "毎日", "level": "N5", "options": ["まいあさ", "まいにち", "なんにち"], "answer": "まいにち", "meaning": "every day"}, {"text": "運動", "level": "N4", "options": ["うんてん", "うんどう", "うんよう"], "answer": "うんどう", "meaning": "exercise"}, {"text": "情報", "level": "N3", "options": ["じょうほう", "じょうぶ", "しょうほう"], "answer": "じょうほう", "meaning": "information"}, {"text": "構造", "level": "N2", "options": ["こうそう", "こうぞく", "こうぞう"], "answer": "こうぞう", "meaning": "structure"}, {"text": "曖昧", "level": "N1", "options": ["あいまい", "えいまい", "あいみ"], "answer": "あいまい", "meaning": "vague"}];
@@ -331,15 +333,25 @@ class Component extends DCLogic {
     if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
   }
   suBack(sc) {
-    this.setState({ su: 'email' }); var me = this;
+    this.setState({ su: 'email', suErr: false }); var me = this;
     setTimeout(function () { var el = me.suInput(sc); if (el) { el.focus({ preventScroll: true }); try { el.select(); } catch (x) {} } }, 60);
     if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
   }
   suDone(sc) {
     if (this.state.lv < 0) { this.focusSoon((sc === 'h' ? '#invite' : '#join') + ' .chip5'); return; }
-    this.setState({ su: 'done', joined: true });
-    this.focusSoon(sc === 'h' ? '#invite [data-done]' : '#joined5');
-    if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
+    if (this.state.suBusy) return;
+    this.setState({ suBusy: true, suErr: false }); var me = this;
+    sendSignup(this.state.suEmail, this.state.lv).then(function (ok) {
+      if (!ok) {
+        me.setState({ suBusy: false, suErr: true });
+        // The line sits under the button, which can be at the very bottom of the screen.
+        setTimeout(function () { var el = document.querySelector((sc === 'h' ? '#invite' : '#join') + ' .suerr11'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60);
+        return;
+      }
+      me.setState({ su: 'done', joined: true, suBusy: false });
+      me.focusSoon(sc === 'h' ? '#invite [data-done]' : '#joined5');
+      if (me.measureArrow) { setTimeout(me.measureArrow, 60); setTimeout(me.measureArrow, 360); }
+    });
   }
   lvKey(e) {
     var k = e.key, d = (k === 'ArrowDown' || k === 'ArrowRight') ? 1 : (k === 'ArrowUp' || k === 'ArrowLeft') ? -1 : 0; if (!d) return;
@@ -437,7 +449,7 @@ class Component extends DCLogic {
     G = s.wf ? GW : GN;
     var LVV = Object.assign(this.lvVals(), this.dkVals());
     return Object.assign(LVV, {
-      suE: s.su === 'email' ? '' : 'display:none', suLevel: s.su === 'level', suEmail: s.suEmail, suNo: s.lv < 0 ? 'true' : 'false', onLvKey: (e) => this.lvKey(e),
+      suE: s.su === 'email' ? '' : 'display:none', suLevel: s.su === 'level', suEmail: s.suEmail, suNo: (s.lv < 0 || s.suBusy) ? 'true' : 'false', suBusy: s.suBusy ? 'true' : 'false', suErr: !!s.suErr, onLvKey: (e) => this.lvKey(e),
       onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
       onSuNextf: () => this.suNext('f'), onSuBackf: () => this.suBack('f'), onSuDonef: () => this.suDone('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } },
 

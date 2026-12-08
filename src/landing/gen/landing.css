@@ -684,6 +684,7 @@ html.rvon [data-rv="1"]{opacity:0;transform:translateY(8px)}
 @keyframes sckIn11{from{opacity:0;translate:0 4px}}
 .sub11{width:100%;height:52px;border:0;border-radius:9999px;background:var(--lp-ink);color:var(--lp-page);font:700 16px/24px Allo,sans-serif;cursor:pointer;transition:opacity 150ms ease,transform 150ms cubic-bezier(0.23,1,0.32,1)}
 .sub11[aria-disabled="true"]{opacity:.4;cursor:default}
+.suerr11{margin:0;font-size:16px;line-height:24px;color:var(--lp-ink)}
 .sudone11{display:flex;flex-direction:column;gap:4px;animation:kIn 300ms cubic-bezier(0.23,1,0.32,1) both}
 .sudone11:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.su11,.sudone11{animation:kFade11 200ms ease both}}
