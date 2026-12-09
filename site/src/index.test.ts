@@ -147,3 +147,19 @@ describe('everything else', () => {
     expect(res.status).toBe(404)
   })
 })
+
+// The Privacy page says "We don't set cookies." Every answer the Worker gives keeps that true.
+// (A cookie Cloudflare's edge adds is caught after each deploy, in .github/workflows/site.yml.)
+describe('no cookies', () => {
+  it.each([
+    ['a sign-up', () => { kitReplies(201); return post({ email: 'a@b.co', level: 2 }) }],
+    ['a refused sign-up', () => post('nope')],
+    ['another site’s form', () => post({ email: 'a@b.co', level: 2 }, { origin: 'https://example.com' })],
+    ['a GET on the endpoint', () => new Request('https://getkomichi.com/api/subscribe')],
+    ['an unknown endpoint', () => new Request('https://getkomichi.com/api/nope')],
+    ['the page', () => new Request('https://getkomichi.com/')],
+  ])('sets none on %s', async (_, request) => {
+    const res = await worker.fetch(request(), env())
+    expect(res.headers.has('set-cookie')).toBe(false)
+  })
+})

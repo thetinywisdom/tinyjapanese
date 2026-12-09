@@ -47,19 +47,19 @@ const bigButton = 'h-13 w-full rounded-full text-base font-bold'
 /** What each area’s test says about itself, and how it names its stages. */
 const AREAS: Record<Area, { title: string; intro: string; stageName: (s: Stage) => string; known: (s: Stage) => string }> = {
   kanji: {
-    title: 'Kana and kanji test',
+    title: 'Find your kana and kanji level',
     intro: 'A few kana, then a few kanji. About 2 minutes.',
     stageName: (s) => (s === 'kana' ? 'Kana' : `${s} kanji`),
     known: (s) => (s === 'kana' ? 'kana' : `${s} kanji`),
   },
   verbs: {
-    title: 'Verb forms test',
+    title: 'Find your verb forms level',
     intro: 'Pick the form asked for, one verb at a time. About 2 minutes.',
     stageName: (s) => `${s} verb forms`,
     known: (s) => `${s} verb forms`,
   },
   grammar: {
-    title: 'Grammar test',
+    title: 'Find your grammar level',
     intro: 'Pick what fills the gap in each sentence. About 4 minutes.',
     stageName: (s) => `${s} grammar`,
     known: (s) => `${s} patterns`,
@@ -178,7 +178,7 @@ function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: numbe
         </div>
         <BottomBar>
           <Button className={bigButton} onClick={() => setStarted(true)}>
-            Start the test
+            Start the level check
           </Button>
           {/* On the first visit the test can be skipped, which moves on rather than back. */}
           {flow && (
@@ -187,7 +187,7 @@ function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: numbe
               className={cn(bigButton, 'text-muted-foreground')}
               onClick={() => (area === 'grammar' ? flow.finish(null) : flow.next(null))}
             >
-              Skip this test
+              Not now
             </Button>
           )}
         </BottomBar>
@@ -226,10 +226,10 @@ function PlacementPage({ area, seed, grammar, flow }: { area: Area; seed?: numbe
         pos={at.question}
         total={questions.length}
         value={(at.question / questions.length) * 100}
-        label="Test progress"
+        label="Level check progress"
         confirm="Your answers so far won’t be saved."
         leaveTo={exitTo}
-        leaveWhat={{ title: 'Leave this test?', stay: 'Keep going', leave: 'Leave test' }}
+        leaveWhat={{ title: 'Leave the level check?', stay: 'Keep going', leave: 'Leave' }}
       />
       <Card key={`${at.stage}-${at.question}`} className="animate-rise items-center gap-2 rounded-3xl px-5 py-5 text-center">
         <Question q={q} stage={stage} />
@@ -319,7 +319,7 @@ function Result({
       ) : (
         <>
           <Button className={bigButton} onClick={() => flow.next(results)}>
-            Continue to grammar test
+            Continue to grammar
           </Button>
           <Button variant="secondary" className={bigButton} onClick={() => flow.finish(results)}>
             Start first lesson
@@ -380,10 +380,10 @@ function Result({
       <SessionHeader
         title={info.title}
         value={100}
-        label="Test progress"
+        label="Level check progress"
         confirm="Your answers won’t be saved."
         leaveTo={exitTo}
-        leaveWhat={{ title: 'Leave this test?', stay: 'Keep going', leave: 'Leave test' }}
+        leaveWhat={{ title: 'Leave the level check?', stay: 'Keep going', leave: 'Leave' }}
       />
       <Card className="items-center gap-3 rounded-3xl px-5 py-5 text-center">
         <h1 ref={heading} tabIndex={-1} className="animate-rise text-2xl font-bold outline-none">
@@ -449,7 +449,7 @@ function Result({
           })}
         </div>
         {kanji ? (
-          passedAll && <p className="text-base text-muted-foreground">That’s every level in the test. Lessons skip anything you already know.</p>
+          passedAll && <p className="text-base text-muted-foreground">That’s every level here. Lessons skip anything you already know.</p>
         ) : (
           <p className="text-base text-muted-foreground">
             {counted.length > 0
@@ -501,7 +501,7 @@ function GrammarPlacement({ seed, flow }: { seed?: number; flow?: Flow }) {
     // While it loads, the test’s header is already there, with its way out.
     return (
       <main className={column}>
-        <SessionHeader heading title="Grammar test" leaveTo={exitTo} />
+        <SessionHeader heading title="Find your grammar level" leaveTo={exitTo} />
       </main>
     )
   }

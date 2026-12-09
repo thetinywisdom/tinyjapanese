@@ -31,7 +31,7 @@ test('an empty browser starts with empty progress', () => {
   const { progress, status } = loadProgress(new MemoryStorage())
   expect(status).toBe('empty')
   expect(progress).toEqual(emptyProgress())
-  expect(progress.settings).toEqual({ theme: 'dark', color: 'ai', startLevel: null, placement: {} })
+  expect(progress.settings).toEqual({ theme: 'light', color: 'ai', startLevel: null, placement: {} })
 })
 
 test('saved progress loads back the same', () => {

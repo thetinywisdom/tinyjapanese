@@ -13,13 +13,18 @@ function renderCredits() {
 
 test('credits every source, font and library, each with its licence linked', () => {
   renderCredits()
-  const sources = ['JMdict', 'KANJIDIC2', 'KRADFILE', 'JmdictFurigana', 'Tanaka Corpus', 'Tatoeba', 'KanjiVG', 'JLPT Resources', 'yomichan-jlpt-vocab', 'Zen Maru Gothic', 'Allo', 'Inter']
+  const sources = ['JMdict', 'KANJIDIC2', 'KRADFILE', 'JmdictFurigana', 'Tanaka Corpus', 'Tatoeba', 'KanjiVG', 'JLPT Resources', 'yomichan-jlpt-vocab', 'Allo', 'Inter']
   for (const name of sources) {
     const a = screen.getByRole('link', { name })
     expect(a).toHaveAttribute('href', expect.stringMatching(/^https?:\/\//))
     // Each row carries its licence.
     expect(within(a.closest('li')!).getByRole('link', { name: /^(CC BY|SIL OFL)/ })).toBeInTheDocument()
   }
+  // Zen Maru Gothic's only page is on Google Fonts, which we don't link to: the credit and its licence stay, as text.
+  const zen = screen.getByText('Zen Maru Gothic')
+  expect(zen.closest('a')).toBeNull()
+  expect(within(zen.closest('li')!).getByText('Yoshimichi Ohira')).toBeInTheDocument()
+  expect(within(zen.closest('li')!).getByRole('link', { name: /^SIL OFL/ })).toBeInTheDocument()
   for (const group of ['Dictionary and kanji data', 'Example sentences', 'Stroke order', 'JLPT levels', 'Fonts', 'Open-source software'])
     expect(screen.getByRole('heading', { name: group })).toBeInTheDocument()
 })
