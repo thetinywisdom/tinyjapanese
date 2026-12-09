@@ -14,11 +14,14 @@ import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
+import { Pieces } from '@/components/learn/Ruby'
+import { LEARN_FORMS, WaitLine } from '@/components/learn/WaitLine'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
 import { practiceVerbs } from '@/learn/counts'
 import { GRAMMAR_COMING, GRAMMAR_LAST, useGrammar, useGrammarFailed } from '@/content/grammar'
-import { grammarCounts, grammarId, nextGrammar } from '@/learn/grammar'
+import { grammarCounts, grammarId, grammarWait, nextGrammar } from '@/learn/grammar'
+
 import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
 import { fillLevel, learnAll } from '@/learn/schedule'
@@ -53,6 +56,26 @@ function GrammarPage({ seed }: { seed?: number }) {
   useEffect(() => {
     if (step.kind === 'done' || step.kind === 'ready') heading.current?.focus()
   }, [step.kind])
+
+  // The next pattern is built on a verb form not learned yet: no lesson, the way to that form instead.
+  const wait = grammarWait(progress)
+  if (!items.length && wait)
+    return (
+      <EmptyState
+        title={wait.pattern.furigana ? <Pieces text={wait.pattern.furigana} /> : wait.pattern.pattern}
+        titleLang="ja"
+        titleClassName="font-jp"
+        note={
+          <span className="mx-auto block max-w-[34ch]">
+            <WaitLine forms={wait.forms} />
+          </span>
+        }
+        actions={[
+          { to: '/verbs', label: LEARN_FORMS, primary: true },
+          { to: '/', label: 'Back to Today' },
+        ]}
+      />
+    )
 
   if (!items.length)
     return (
