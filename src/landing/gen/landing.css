@@ -837,8 +837,6 @@ html.rvon .fin5[data-rv]{opacity:1;transform:none}
  .pill12{height:44px!important;padding:0 16px!important;font-size:16px!important;line-height:24px!important;white-space:nowrap}
 }
 /* Phone: the mode switch is one button that offers the other mode; on the narrowest phones the stones stand for the name. */
-@media (max-width:767px){.md12{background:none;padding:0}.mdb12[aria-pressed=true]{display:none}.mdb12{color:var(--lp-ink);background:var(--lp-soft)}}
-@media (max-width:359px){.n12 [role=img] > div + *{display:none}.n12>[role=img]{zoom:1}}
 
 /* Design QA fixes (UI/UX Designer, 2026-12-09). Type sits on 12/16/20/24/32/40; the landing page adds one display size, 56/64.
    Widths: phone under 600, tablet 600–1023, desktop 1024 and up. */
@@ -858,7 +856,6 @@ html.rvon .fin5[data-rv]{opacity:1;transform:none}
 .sr12{line-height:24px}
 .form12 p,.fin5 p,.rf13 p{text-wrap:pretty}
 .foot5 a{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;box-sizing:border-box}
-@media (max-width:1023px){.foot5{flex-direction:row;justify-content:space-between;align-items:center;padding-top:8px;text-align:left}.foot5 a{font-size:16px;line-height:24px}}
 /* Errors under a field: ink, never red, with an icon. */
 .emerr14{display:flex;align-items:flex-start;gap:8px;margin:8px 0 0;padding:0 20px;font-size:16px;line-height:24px;color:var(--lp-ink);text-align:left}
 .emerr14 svg{flex:none;margin-top:4px}
@@ -880,3 +877,10 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 @media (max-width:1023px){.h12 .h1-12{order:1}.h12 .sub12{order:2}.h12 .play12{order:3;margin-top:24px}.price14{order:4;text-align:center}}
 .mdb12{width:44px;height:44px}
 .sup13{text-wrap:balance}
+/* Header option 1: below 768 the header is the logo and the invite; the color mode switch moves to the footer. */
+.fmd14{display:none}
+@media (max-width:767px){.n12 .md12{display:none}.fmd14{display:flex;margin-left:auto}}
+/* Footer: right under the closing band, one row; centred from 768, links left and the switch right below. */
+.foot5{margin-top:0!important;border-top:0!important;padding:32px 0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:16px;text-align:left!important}
+.foot5 a{font-size:16px;line-height:24px;padding:10px 4px!important}
+@media (max-width:767px){.foot5{justify-content:flex-start!important}}
