@@ -24,8 +24,9 @@ on the device. Design: `docs/superpowers/specs/2026-12-05-tinyjapanese-design.md
 
 ## Komichi App Team
 
-Five subagents in `.claude/agents/komichi-app-team/` (see `docs/komichi-app-team/README.md`). Hand work to the one whose role fits:
+Six agents in `.claude/agents/komichi-app-team/`, led by `product-manager` (run it as the main session: `claude --agent product-manager`) (see `docs/komichi-app-team/README.md`). Hand work to the one whose role fits:
 
+- `product-manager`: Brian's main partner; plans, leads the team, brings proposals
 - `language-expert`: study content (kanji, words, verb forms, grammar, furigana, JLPT levels, sources)
 - `graphic-designer`: brand, social posts and still marketing visuals
 - `motion-video-editor`: reels, videos and motion for marketing

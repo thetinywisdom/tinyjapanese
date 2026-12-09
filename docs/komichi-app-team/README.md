@@ -1,9 +1,10 @@
 # Komichi App Team
 
-Five Claude Code subagents, each one a role on the team. Their definitions live in `.claude/agents/komichi-app-team/`. Claude Code finds them there on its own (it scans `.claude/agents/` and its subfolders), and every description starts with "Komichi App Team" so you can spot them in `/agents`.
+Six Claude Code agents, each one a role on the team, led by the Product Manager. Their definitions live in `.claude/agents/komichi-app-team/`. Claude Code finds them there on its own (it scans `.claude/agents/` and its subfolders), and every description starts with "Komichi App Team" so you can spot them in `/agents`.
 
 | Agent | Name to call | What it owns |
 | --- | --- | --- |
+| Product Manager (lead) | `product-manager` | Brian's main partner: takes any ask, decides what to do and who does it, leads the team, brings proposals with pros, cons and a recommendation |
 | Language Expert | `language-expert` | Study content: kana, kanji, words, verb forms, grammar, example sentences, furigana, readings, meanings, JLPT levels, checking against sources |
 | Graphic Designer | `graphic-designer` | Brand and still visuals: social posts, carousels, profile and store images, ads, press kit |
 | Motion Video Editor | `motion-video-editor` | Video and motion for marketing: reels, app previews, demo and launch videos, animated logo and posts |
@@ -11,6 +12,8 @@ Five Claude Code subagents, each one a role on the team. Their definitions live 
 | Business Analyst & Strategist | `business-strategist` | Ways to make money, pricing research, partnerships and collaborations, launch and growth strategy |
 
 ## How to use them
+
+- Start your day with the lead: `claude --agent product-manager` in the repo folder. It hands work to the others itself.
 
 - Ask in plain words and Claude picks the right one, or name it: "Use the language-expert to check the N3 grammar examples."
 - Run several at once for work that splits cleanly, for example the Graphic Designer on a post while the Web Engineer builds the page.
