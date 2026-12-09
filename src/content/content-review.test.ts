@@ -198,6 +198,24 @@ test('near-synonym grammar meanings never show up together as two right answers'
     ['n1-wo-kaerimizu', 'n1-ikan-ni-kakawarazu'],
     ['n1-nari', 'n1-ya-ina-ya'],
     ['n2-nomi-narazu', 'n2-bakari-ka'],
+    ['n3-kuse-ni', 'n3-nagara-mo'],
+    ['n3-ni-tsurete', 'n3-to-tomo-ni'],
+    ['n3-moshimo-tara', 'n3-to-shitara'],
+    ['n3-mushiro', 'n3-to-iu-yori'],
+    ['n3-mushiro', 'n3-kaette'],
+    ['n3-amari', 'n3-hodo', 'n3-kurai'],
+    ['n3-you-to-suru', 'n3-te-goran'],
+    ['n3-saichuu-ni', 'n3-uchi-ni', 'n3-tsuide-ni'],
+    ['n5-te-and', 'n5-sorekara'],
+    ['n5-sorekara', 'n5-te-kara', 'n5-ato-de'],
+    ['n4-mitai', 'n4-you-da', 'n4-rashii', 'n4-sou-looks'],
+    ['n4-to-iu', 'n4-tte'],
+    ['n4-te-kudasaru', 'n4-te-kureru'],
+    ['n4-mama', 'n4-te-oku'],
+    ['n4-you-ni', 'n4-tame-ni'],
+    ['n4-yotei', 'n4-tsumori'],
+    ['n4-tsuzukeru', 'n4-te-iku'],
+    ['n4-dasu', 'n4-hajimeru'],
     ['n2-ni-tsuki', 'n2-goto-ni'],
     ['n2-ni-kakawarazu', 'n2-wo-towazu', 'n2-ni-seyo'],
     ['n2-you-ga-nai', 'n2-kko-nai', 'n2-kaneru', 'n2-uru-enai'],
@@ -222,6 +240,7 @@ test('grammar notes split words the JmdictFurigana way, and attach lines list th
   const p = (id: string) => grammar.find((g) => g.id === id)!
   expect(show(p('n3-ageru-agaru').noteFurigana!)).toContain('出[で]来[き]上[あ]がる')
   expect(show(p('n1-wo-motte').noteFurigana!)).toContain('本[ほん]日[じつ]')
+  expect(show(p('n3-kara-iu-to').noteFurigana!)).toContain('立[たち]場[ば]')
   // 甲斐 is one word under one reading, かい.
   expect(show(p('n2-kai-ga-aru').noteFurigana!)).toContain('甲斐[かい]')
   for (const e of p('n2-kai-ga-aru').examples) expect(show(e.furigana), e.ja).toContain('甲斐[かい]')

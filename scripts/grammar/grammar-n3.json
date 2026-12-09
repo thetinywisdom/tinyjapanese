@@ -1713,7 +1713,7 @@
   "id": "n3-moshimo-tara",
   "level": "N3",
   "pattern": "もしも〜たら",
-  "meaning": "if by any chance",
+  "meaning": "if, if by any chance",
   "attach": "もしも + verb たら form; noun / な-adjective + だったら (polite: でしたら)",
   "note": "A stronger もし that stresses the situation is unlikely.",
   "examples": [
@@ -1938,7 +1938,7 @@
   "id": "n3-you-to-suru",
   "level": "N3",
   "pattern": "〜ようとする",
-  "meaning": "try to, be about to",
+  "meaning": "try (to), be about to",
   "attach": "verb volitional form + とする",
   "note": "An effort that may not succeed, unlike てみる (try and see). With things nobody does on purpose, or in 〜ようとしたとき, it means \"about to\".",
   "examples": [
@@ -1983,7 +1983,7 @@
   "id": "n3-kuse-ni",
   "level": "N3",
   "pattern": "〜くせに",
-  "meaning": "even though (with blame)",
+  "meaning": "even though, although (with blame)",
   "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + くせに",
   "note": "Like のに but with blame or scorn; used about others, not yourself.",
   "examples": [
@@ -2433,7 +2433,7 @@
   "id": "n3-amari",
   "level": "N3",
   "pattern": "〜あまり(に)",
-  "meaning": "so much that, out of too much",
+  "meaning": "so ... that, out of too much",
   "attach": "noun + の / な-adjective + な / verb plain form + あまり(に)",
   "note": "Mostly with feelings (喜び, 心配); the result is something extreme.",
   "examples": [
@@ -2748,7 +2748,7 @@
   "id": "n3-saichuu-ni",
   "level": "N3",
   "pattern": "〜最中に",
-  "meaning": "in the middle of, right while",
+  "meaning": "in the middle of, (right) while",
   "attach": "noun + の / verb ている form + 最中に",
   "note": "Usually something happens to interrupt the ongoing action.",
   "examples": [
@@ -4458,7 +4458,7 @@
   "id": "n3-ni-tsurete",
   "level": "N3",
   "pattern": "〜につれて",
-  "meaning": "as ..., (so) ...",
+  "meaning": "as (one thing changes, so does another)",
   "attach": "verb dictionary form / noun + につれて",
   "note": "Both halves are gradual changes that move together.",
   "examples": [
@@ -4953,7 +4953,7 @@
   "id": "n3-mushiro",
   "level": "N3",
   "pattern": "むしろ",
-  "meaning": "rather, if anything",
+  "meaning": "rather, rather than, if anything",
   "attach": "A より(も) むしろ B; also 〜というより むしろ",
   "note": "Picks the second option as the better fit, often after より.",
   "examples": [
@@ -5088,7 +5088,7 @@
   "id": "n3-wake-da",
   "level": "N3",
   "pattern": "〜わけだ",
-  "meaning": "that's why, no wonder, so",
+  "meaning": "no wonder, that means, so",
   "attach": "verb / い-adjective plain form + わけだ; な-adjective + な; noun + な / である / という",
   "note": "Draws a conclusion that follows naturally; 道理で〜わけだ means \"no wonder\".",
   "examples": [
@@ -5403,7 +5403,7 @@
   "id": "n3-kara-iu-to",
   "level": "N3",
   "pattern": "〜から言うと",
-  "meaning": "in terms of, from the point of view of",
+  "meaning": "in terms of, judging from",
   "attach": "noun + から言うと (also から言えば, から言って)",
   "note": "Names the angle you judge from; common with 観点, 立場, 経験.",
   "examples": [
