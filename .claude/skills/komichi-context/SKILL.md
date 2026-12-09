@@ -73,10 +73,10 @@ Counted from the app's data on main, 2026-12-08. Use these numbers exactly; olde
 | Area | N5 | N4 | N3 | N2 | N1 | Total |
 | --- | --- | --- | --- | --- | --- | --- |
 | Kana (hiragana and katakana) | | | | | | 208 |
-| Kanji | 80 | 166 | 367 | 363 | 1,036 | 2,012 |
-| Words in the word list | 523 | 499 | 207 | 1,472 | 2,830 | 5,531 |
+| Kanji | 80 | 166 | 367 | 363 | 1,037 | 2,013 |
+| Words in the word list | 556 | 520 | 207 | 1,472 | 2,830 | 5,585 |
 
-**Public numbers (2026-12-09):** say 4,960 words, the word tiles a learner can count on the Progress screen; the word list itself has 5,531 entries. The others: 208 kana, 2,012 kanji, 579 grammar patterns, 100 practice verbs, N5 to N1. N2 and N1 grammar are labeled [beta] until they're finished; "beta" means work in progress.
+**Public numbers (2026-12-09):** say 5,017 words, the word tiles a learner can count on the Progress screen; the word list itself has 5,585 entries. The others: 208 kana, 2,013 kanji, 579 grammar patterns, 100 practice verbs, N5 to N1. N2 and N1 grammar are labeled [beta] until they're finished; "beta" means work in progress.
 | Grammar patterns | 94 | 121 | 131 | 156 | 77 | 579 |
 | Practice verbs | 40 | | 20 | 20 | 20 | 100 |
 

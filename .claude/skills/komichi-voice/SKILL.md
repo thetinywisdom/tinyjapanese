@@ -115,7 +115,7 @@ Same voice on the landing page, in emails and in posts, written in first person 
 
 - The story: the founder's Japanese was stuck for over two years. What finally worked was a tutor's loop: a question, an answer, then what's right, what's wrong, and why. Komichi gives you that loop on your own, for kanji, verb forms and grammar in one place.
 - The founder's point of view: "Learning kanji unlocks the basics of Japanese. Understanding grammar lets you use it."
-- Never claim what the app doesn't have: no audio, speaking or listening; no accounts or syncing. N2 and N1 grammar are marked [beta]. Every number must come from the app's data (208 kana; 2,012 kanji, N5 to N1; 4,960 words; 579 grammar patterns; 100 practice verbs).
+- Never claim what the app doesn't have: no audio, speaking or listening; no accounts or syncing. N2 and N1 grammar are marked [beta]. Every number must come from the app's data (208 kana; 2,013 kanji, N5 to N1; 5,017 words; 579 grammar patterns; 100 practice verbs).
 - Brand idea: "Know the kanji, then use them."
 - Promise lines: "Learn from every exercise" and "Learn first, then practice".
 - No pressure tactics: no countdowns to a deadline, fake scarcity, or invites traded for shares. A short 3, 2, 1 that gives a viewer time to think is fine.
