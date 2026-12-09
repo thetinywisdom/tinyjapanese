@@ -108,17 +108,24 @@ export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
   })
 }
 
-/** One gloss item as a learner reads it: no case, one kind of ellipsis, hyphens as spaces, one space between words, no leading "to", "be", "the" or "a", however many ("to be sold out" is "sold out"). */
+/**
+ * One gloss item as a learner reads it: no case, one kind of ellipsis, hyphens as spaces, one space between words,
+ * no leading "to", "be", "the" or "a", however many ("to be sold out" is "sold out"), and no plural "s":
+ * a final "s" goes from every word that doesn't end in "ss" ("the streets" is "street", "glass" stays).
+ * Japanese doesn't mark plural, so "brains" and "brain" mean the same. A word that comes out wrong ("news" is "new")
+ * only filters out one more choice.
+ */
 const plain = (x: string) =>
   x
     .replace(/\s+/g, ' ')
     .trim()
     .replace(/^(?:(?:to|be|the|an?) )+/, '')
+    .replace(/(?<!s)s\b/g, '')
 
 /**
  * The words of a meaning as a learner reads them, so two glosses that mean the same are never both choices.
  * "to leave" and "leave (a place)" are both "leave"; "correspond (to)" is both "correspond" and "correspond to";
- * "be luxuriant" is "luxuriant"; "pitch-black" is "pitch black". It only ever adds matches, so it can only filter out more.
+ * "be luxuriant" is "luxuriant"; "pitch-black" is "pitch black"; "brains" is "brain". It only ever adds matches, so it can only filter out more.
  */
 export const meaningWords = (m: string) =>
   m
