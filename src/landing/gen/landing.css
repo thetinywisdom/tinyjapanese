@@ -830,13 +830,15 @@ html.rvon .fin5[data-rv]{opacity:1;transform:none}
 .n12.stuck::before{opacity:1}
 #invite,#join{scroll-margin-top:96px}
 @media (max-width:767px){
- .nr12{gap:8px}
- .mdb12{width:36px;height:36px}
- .pill12{height:40px!important;padding:0 14px!important;font-size:14px!important;line-height:20px!important;white-space:nowrap}
+ .n12{padding:10px 0}
+ .n12>[role=img]{zoom:.72}
+ .nr12{gap:12px}
+ .mdb12{width:44px;height:44px}
+ .pill12{height:44px!important;padding:0 16px!important;font-size:16px!important;line-height:24px!important;white-space:nowrap}
 }
 /* Phone: the mode switch is one button that offers the other mode; on the narrowest phones the stones stand for the name. */
 @media (max-width:767px){.md12{background:none;padding:0}.mdb12[aria-pressed=true]{display:none}.mdb12{color:var(--lp-ink);background:var(--lp-soft)}}
-@media (max-width:379px){.n12 [role=img] > div + *{display:none}}
+@media (max-width:359px){.n12 [role=img] > div + *{display:none}.n12>[role=img]{zoom:1}}
 
 /* Design QA fixes (UI/UX Designer, 2026-12-09). Type sits on 12/16/20/24/32/40; the landing page adds one display size, 56/64.
    Widths: phone under 600, tablet 600–1023, desktop 1024 and up. */
@@ -853,8 +855,6 @@ html.rvon .fin5[data-rv]{opacity:1;transform:none}
 @media (max-width:820px){.tile13{font-size:40px;line-height:48px}}
 .tile13 .w13{line-height:inherit}
 .chk13{border-radius:24px!important}
-.mdb12{width:44px!important;height:44px!important}
-.pill12{height:44px!important;font-size:16px!important;line-height:24px!important}
 .sr12{line-height:24px}
 .form12 p,.fin5 p,.rf13 p{text-wrap:pretty}
 .foot5 a{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;box-sizing:border-box}
@@ -874,3 +874,9 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .form12.away14:not([style*="height:"]){display:none}
 .fin5 p > span[style*="padding-top"]{padding-top:20px!important}
 .fin5 p > span > span[style*="font-size:max"]{line-height:20px!important}
+/* Option A: the first screen is the level check. Its result card asks for the email; the nav pill goes to #join. */
+.h12 #invite{display:none!important}
+.price14{grid-area:f;margin:16px 0 0;font-size:12px;line-height:16px;color:var(--lp-muted);text-wrap:pretty;text-align:left}
+@media (max-width:1023px){.h12 .h1-12{order:1}.h12 .sub12{order:2}.price14{order:3;text-align:inherit}.h12 .play12{order:4}}
+@media (max-width:599px){.h12 .play12{order:3;margin-top:24px}.price14{order:4;text-align:center}}
+.mdb12{width:44px;height:44px}

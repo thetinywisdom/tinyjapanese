@@ -231,8 +231,8 @@ class Component extends DCLogic {
     window.addEventListener('scroll', on, { passive: true }); on();
     var pill = nav.querySelector(".pill12");
     if (pill) pill.addEventListener('click', function (e) {
-      var hid = document.querySelector('#invite.away14');
-      var to = (hid && (document.querySelector('#emc13') || document.querySelector('#chk13 .rdone13'))) || document.querySelector('#emh11') || document.querySelector('#invite [data-done]') || document.querySelector('#invite');
+      // The first screen asks for the email in the level check's result; the pill goes to the last form, #join.
+      var to = document.querySelector('#emf11') || document.querySelector('#join [tabindex]') || document.querySelector('#join');
       if (!to) return; e.preventDefault();
       var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       to.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' });
@@ -429,7 +429,7 @@ class Component extends DCLogic {
     var ERRI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>';
     if (this.state.joined) {
       // "You're on the list" shows once, in the form that was used.
-      f.innerHTML = this._chkJoined ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>' : '';
+      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>' : '';
       return;
     }
     f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Type your email, like you@example.com</span></p><button type="button" class="rbtn13 press">Get your invite</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
