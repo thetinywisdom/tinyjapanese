@@ -19,7 +19,7 @@
   ],
   // The daily totals of our own counter (site/migrations). Holds no person or device.
   "d1_databases": [
-    { "binding": "COUNTS", "database_name": "komichi-counts", "database_id": "TODO-create-before-merge", "migrations_dir": "migrations" }
+    { "binding": "COUNTS", "database_name": "komichi-counts", "database_id": "067ba354-f638-4d4f-b073-7eb72a269c5e", "migrations_dir": "migrations" }
   ],
   // Once a day, deletes the totals older than 12 months.
   "triggers": { "crons": ["17 3 * * *"] },
