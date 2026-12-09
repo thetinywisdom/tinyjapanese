@@ -85,6 +85,13 @@ test('N5 and N4 words filled from Waller stay taught, with JmdictFurigana readin
   expect(show(n1.words.find((w) => w.id === '1416840')?.furigana ?? [])).toBe('誰[だれ]か')
 })
 
+test('一日 in grammar sentences about "a day" reads いちにち, not ついたち (the 1st)', () => {
+  const ex = (id: string, ja: string) => grammar.find((g) => g.id === id)!.examples.find((e) => e.ja === ja)!
+  expect(show(ex('n2-semete', '一日にせめて二回は歯を磨くべきだ。').furigana)).toMatch(/^一\[いち\]日\[にち\]/)
+  expect(show(ex('n1-taritomo', '一日たりとも英語から離れるな。').furigana)).toMatch(/^一\[いち\]日\[にち\]/)
+  expect(show(ex('n1-ni-shite', 'ローマは一日にして成らず。').furigana)).toContain('一[いち]日[にち]')
+})
+
 test('grammar examples show their own pattern', () => {
   const p = (id: string) => grammar.find((g) => g.id === id)!
   expect(p('n5-doushite').examples.every((e) => e.form === 'どうして')).toBe(true)
