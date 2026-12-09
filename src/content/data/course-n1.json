@@ -18977,8 +18977,8 @@
    ],
    "parts": [
     {
-     "char": "一",
-     "name": "one"
+     "char": "大",
+     "name": "big"
     },
     {
      "char": "忄",
@@ -55630,6 +55630,55 @@
    ]
   },
   {
+   "char": "噂",
+   "level": "N1",
+   "meaning": "rumor; gossip; hearsay",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "うわさ",
+     "example": {
+      "word": "噂",
+      "reading": "うわさ",
+      "meaning": "rumor; report",
+      "furigana": [
+       [
+        "噂",
+        "うわさ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "寸",
+     "name": "inch"
+    },
+    {
+     "char": "酉",
+     "name": "wine"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    }
+   ],
+   "grade": 9,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "うわさ"
+    }
+   ]
+  },
+  {
    "char": "尖",
    "level": "N1",
    "meaning": "pointed; sharp; edgy",
@@ -57440,55 +57489,6 @@
      "start": 0,
      "end": 3,
      "sound": "やかましい"
-    }
-   ]
-  },
-  {
-   "char": "噂",
-   "level": "N1",
-   "meaning": "rumor; gossip; hearsay",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "うわさ",
-     "example": {
-      "word": "噂",
-      "reading": "うわさ",
-      "meaning": "rumor; report",
-      "furigana": [
-       [
-        "噂",
-        "うわさ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "寸",
-     "name": "inch"
-    },
-    {
-     "char": "西",
-     "name": "west"
-    },
-    {
-     "char": "丷",
-     "name": "eight (horns)"
-    }
-   ],
-   "grade": 9,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "うわさ"
     }
    ]
   },
@@ -150712,6 +150712,47 @@
     ]
    }
   ],
+  "噂": [
+   {
+    "ja": "人の噂も七十五日。",
+    "en": "A wonder lasts but nine days.",
+    "furigana": [
+     [
+      "人",
+      "ひと"
+     ],
+     [
+      "の"
+     ],
+     [
+      "噂",
+      "うわさ"
+     ],
+     [
+      "も"
+     ],
+     [
+      "七",
+      "しち"
+     ],
+     [
+      "十",
+      "じゅう"
+     ],
+     [
+      "五",
+      "ご"
+     ],
+     [
+      "日",
+      "にち"
+     ],
+     [
+      "。"
+     ]
+    ]
+   }
+  ],
   "尖": [
    {
     "ja": "遠くに教会の尖塔が見えた。",
@@ -151401,47 +151442,6 @@
      ],
      [
       "だ。"
-     ]
-    ]
-   }
-  ],
-  "噂": [
-   {
-    "ja": "人の噂も七十五日。",
-    "en": "A wonder lasts but nine days.",
-    "furigana": [
-     [
-      "人",
-      "ひと"
-     ],
-     [
-      "の"
-     ],
-     [
-      "噂",
-      "うわさ"
-     ],
-     [
-      "も"
-     ],
-     [
-      "七",
-      "しち"
-     ],
-     [
-      "十",
-      "じゅう"
-     ],
-     [
-      "五",
-      "ご"
-     ],
-     [
-      "日",
-      "にち"
-     ],
-     [
-      "。"
      ]
     ]
    }

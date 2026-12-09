@@ -1649,10 +1649,6 @@
     {
      "char": "攵",
      "name": "strike"
-    },
-    {
-     "char": "夂",
-     "name": "go"
     }
    ],
    "grade": 2,
@@ -10347,8 +10343,8 @@
    ],
    "parts": [
     {
-     "char": "一",
-     "name": "one"
+     "char": "大",
+     "name": "big"
     },
     {
      "char": "厶",
@@ -20280,10 +20276,6 @@
     {
      "char": "夂",
      "name": "go"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
     }
    ],
    "grade": 6,

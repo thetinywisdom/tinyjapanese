@@ -1332,10 +1332,6 @@
     {
      "char": "丶",
      "name": "dot"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
     }
    ],
    "grade": 2,
@@ -2658,8 +2654,8 @@
      "name": "sword"
     },
     {
-     "char": "匕",
-     "name": "spoon"
+     "char": "七",
+     "name": "seven"
     }
    ],
    "grade": 2,
