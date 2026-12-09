@@ -133,6 +133,12 @@ test('kanji and word meanings that mean the same never show up together as two r
     [kanjiMeaning('衛'), kanjiMeaning('護')],
     [kanjiMeaning('驚'), kanjiMeaning('呆')],
     [kanjiMeaning('椀'), kanjiMeaning('鉢')],
+    [kanjiMeaning('傷'), wordMeaning('負傷する')],
+    [kanjiMeaning('慨'), wordMeaning('憤慨する')],
+    [kanjiMeaning('憤'), wordMeaning('憤慨する')],
+    [kanjiMeaning('慨'), kanjiMeaning('憤')],
+    [kanjiMeaning('勧'), wordMeaning('勧め')],
+    [kanjiMeaning('薦'), wordMeaning('勧め')],
   ]
   for (const [a, b] of pairs) for (const [x, y] of [[a, b], [b, a]]) expect(meaningQuestion('q', 'q', x, [y], seeded(1)).choices, `${x} with ${y}`).toEqual([x])
 })

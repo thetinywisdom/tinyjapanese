@@ -13339,7 +13339,7 @@
   {
    "char": "慨",
    "level": "N1",
-   "meaning": "deep emotion; lament; indignation",
+   "meaning": "deep emotion; lament; indignant",
    "readings": [
     {
      "kind": "on",
@@ -15176,7 +15176,7 @@
   {
    "char": "薦",
    "level": "N1",
-   "meaning": "recommend; advise",
+   "meaning": "recommend; advise; recommendation",
    "readings": [
     {
      "kind": "on",
@@ -16984,7 +16984,7 @@
   {
    "char": "勧",
    "level": "N1",
-   "meaning": "persuade; recommend; advise",
+   "meaning": "recommend; persuade; recommendation",
    "readings": [
     {
      "kind": "on",
@@ -40287,7 +40287,7 @@
   {
    "char": "憤",
    "level": "N1",
-   "meaning": "indignation; resentment; anger",
+   "meaning": "indignant; resentment; anger",
    "readings": [
     {
      "kind": "on",
@@ -111957,7 +111957,7 @@
    "id": "1498100",
    "word": "負傷する",
    "reading": "ふしょうする",
-   "meaning": "to be injured; to be wounded",
+   "meaning": "to be injured; to be wounded; to be hurt",
    "level": "N1",
    "kanji": [
     "負",
