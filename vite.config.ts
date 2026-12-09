@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { thirdPartyLicences } from './licences.config.ts'
 
 const isPreview = process.env.VITE_PREVIEW === '1'
 
@@ -12,6 +13,7 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    thirdPartyLicences(fileURLToPath(new URL(isPreview ? './dist-preview' : './dist', import.meta.url))),
     VitePWA({
       disable: isPreview,
       registerType: 'prompt',

@@ -1,15 +1,52 @@
-The files in this folder (kanji.json, words.json, examples.json, charset.txt)
-are derived from:
+Komichi's lesson data
+=====================
 
-- JMdict, KANJIDIC2, KRADFILE and the Tanaka Corpus, by the Electronic
-  Dictionary Research and Development Group (EDRDG), licensed under the
-  Creative Commons Attribution-ShareAlike 4.0 International licence.
-  https://www.edrdg.org/edrdg/licence.html
-- Example words and edits made for Komichi by The Tiny Wisdom.
+Each file in this folder, where it comes from, and its licence. Links to every
+source are in CREDITS.md at the root of the repository, and on the app's
+Credits page (About > Sources and licences).
 
-These files are licensed under the Creative Commons Attribution-ShareAlike 4.0
-International licence: https://creativecommons.org/licenses/by-sa/4.0/
-
+Unless a file says otherwise below, the files are licensed under the Creative
+Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0):
+https://creativecommons.org/licenses/by-sa/4.0/
 You may share and adapt them, including commercially, as long as you give
-credit and share your changes under the same licence. See CREDITS.md at the
-root of the repository for links to each source.
+credit and share your changes under the same licence.
+
+kanji.json, words.json, examples.json, charset.txt, verbs.json, kana.json,
+course-n5.json, course-n4.json, course-n3.json, course-n2.json, course-n1.json
+  Derived from JMdict, KANJIDIC2, KRADFILE and the Tanaka Corpus, by the
+  Electronic Dictionary Research and Development Group (EDRDG), used under
+  CC BY-SA 4.0 (https://www.edrdg.org/edrdg/licence.html); from
+  JmdictFurigana by Doublevil (CC BY-SA 4.0, the same licence as JMdict);
+  and from Jonathan Waller's JLPT lists (CC BY), via yomichan-jlpt-vocab by
+  Stephen Kraus. Example words, choices and edits made for Komichi by The
+  Tiny Wisdom. Licence: CC BY-SA 4.0.
+  The JLPT levels are unofficial: there are no official JLPT word lists.
+
+grammar.json
+  The example sentences and their English translations are from Tatoeba
+  (https://tatoeba.org), licensed under CC BY 2.0 FR
+  (https://creativecommons.org/licenses/by/2.0/fr/). Each keeps its Tatoeba
+  number (sourceId, and enSourceId for the translation) and its author's
+  username (author, enAuthor; empty when Tatoeba records no author). An empty
+  enSourceId marks an English line rewritten for Komichi to match the Japanese
+  more closely; an empty sourceId marks a sentence written for Komichi.
+  The grammar explanations (meaning, how it attaches, notes), the furigana and
+  everything else in the file were written for Komichi: CC BY-SA 4.0.
+
+grammar-index.json
+  Written for Komichi. Licence: CC BY-SA 4.0.
+
+tatoeba-contributors.json
+  The Tatoeba usernames behind the sentences in grammar.json, for crediting
+  them, and the number of sentences with no recorded author. From Tatoeba's
+  sentence exports (CC BY 2.0 FR).
+
+strokes/
+  Stroke order from KanjiVG, copyright (C) 2009-2026 Ulrich Apel
+  (https://kanjivg.tagaini.net), licensed under the Creative Commons
+  Attribution-ShareAlike 3.0 licence (CC BY-SA 3.0):
+  https://creativecommons.org/licenses/by-sa/3.0/
+  These files stay under CC BY-SA 3.0.
+
+Komichi isn't endorsed by EDRDG, Tatoeba, KanjiVG or any source named here,
+and claims no copyright over their material.

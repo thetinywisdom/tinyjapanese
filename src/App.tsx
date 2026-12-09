@@ -41,6 +41,7 @@ const PracticePage = preloadable(() => import('./pages/practice/PracticePage'))
 const ProgressPage = preloadable(() => import('./pages/Progress'))
 const ProgressSection = preloadable(() => import('./pages/ProgressSection'))
 const About = preloadable(() => import('./pages/About'))
+const Credits = preloadable(() => import('./pages/Credits'))
 const Placement = preloadable(() => import('./pages/Placement'))
 const Write = preloadable(() => import('./pages/Write'))
 const Verbs = preloadable(() => import('./pages/Verbs'))
@@ -153,6 +154,7 @@ export function AppRoutes() {
             <Route path="/progress" element={<ProgressPage />} />
             <Route path="/progress/:section" element={<ProgressSection />} />
             <Route path="/about" element={<About />} />
+            <Route path="/credits" element={<Credits />} />
             <Route path="/placement" element={<Placement />} />
             <Route path="/placement/first" element={<Placement first />} />
             <Route path="/placement/verbs" element={<Placement area="verbs" />} />

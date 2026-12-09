@@ -5,6 +5,7 @@
  * - src/content/data/grammar-index.json: id, level and pattern (with furigana over any kanji in it,
  *   from scripts/grammar/pattern-furigana.json), for Home and Progress.
  * Checks the source as it goes and stops on anything wrong.
+ * - src/content/data/tatoeba-contributors.json: the Tatoeba usernames behind its sentences, for the Credits page.
  * Run: npx tsx scripts/build-grammar.ts
  */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -40,6 +41,13 @@ const hasKanji = (s: string) => [...s].some((c) => KANJI_RE.test(c))
 const read = <T>(p: string): T => JSON.parse(readFileSync(join(root, p), 'utf8'))
 const SOURCES = ['grammar-n5n4.json', 'grammar-n3.json', 'grammar-n2.json', 'grammar-n1.json']
 const source = SOURCES.flatMap((f) => read<SourcePattern[]>(`scripts/grammar/${f}`))
+// Tatoeba usernames by sentence id ('' for an orphan sentence), from scripts/build-tatoeba-authors.ts.
+const authors = read<Record<string, string>>('scripts/grammar/tatoeba-authors.json')
+const authorOf = (id: string) => {
+  if (!id) return ''
+  if (!(id in authors)) throw new Error(`No Tatoeba author recorded for sentence ${id}: run scripts/build-tatoeba-authors.ts`)
+  return authors[id]
+}
 const kanji = read<Kanji[]>('src/content/data/kanji.json')
 const words = read<Word[]>('src/content/data/words.json')
 
@@ -147,7 +155,7 @@ const out = source.map((p) => {
       pos = end
     }
     missingFurigana(furigana).forEach((k) => unread.add(k))
-    return { ja: e.ja, en: e.en, furigana, at, form: e.form, sourceId: e.sourceId, enSourceId: e.enSourceId }
+    return { ja: e.ja, en: e.en, furigana, at, form: e.form, sourceId: e.sourceId, enSourceId: e.enSourceId, author: authorOf(e.sourceId), enAuthor: authorOf(e.enSourceId) }
   })
   const attachFurigana = textReadings(p.attach, problems, `${p.id} attach`)
   const noteFurigana = textReadings(p.note, problems, `${p.id} note`)
@@ -184,4 +192,11 @@ const indexOf = (p: { id: string; level: string; pattern: string }) => {
 const lines = (xs: unknown[]) => `[\n${xs.map((x) => JSON.stringify(x)).join(',\n')}\n]\n`
 writeFileSync(join(root, 'src/content/data/grammar.json'), lines(out))
 writeFileSync(join(root, 'src/content/data/grammar-index.json'), lines(out.map(indexOf)))
+// Everyone whose sentences the course uses, for the Credits page; orphans counts sentences with no recorded author.
+{
+  const used = out.flatMap((p) => p.examples.flatMap((e) => [e.sourceId, e.enSourceId])).filter(Boolean)
+  const names = [...new Set(used.map((id) => authors[id]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))
+  const orphans = new Set(used.filter((id) => !authors[id])).size
+  writeFileSync(join(root, 'src/content/data/tatoeba-contributors.json'), JSON.stringify({ contributors: names, orphans }) + '\n')
+}
 console.log(`grammar: ${out.length} patterns, ${out.length * 3} examples`)
