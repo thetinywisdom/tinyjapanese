@@ -398,7 +398,7 @@ class Component extends DCLogic {
       var v = box.querySelector('.view13'); if (v) v.classList.add('leave');
       setTimeout(function () {
         fit(function () {
-          box.innerHTML = '<div class="res13"><div class="stairs13" aria-hidden="true">' + STEPS.map(function (s, i) { return '<div class="step13' + (i === at ? ' me' : '') + '" style="--s:' + i + '"><b></b><small>' + s + '</small></div>'; }).join('') + '<span class="hop13" lang="ja">こ</span></div><div class="tagrow"><p class="tag">Beta · 40% off, always</p></div><h2 class="rh13" tabindex="-1">' + line + '</h2><div class="rf13"></div><button type="button" class="out13 again13">Do it again</button></div>';
+          box.innerHTML = '<div class="res13"><div class="stairs13" aria-hidden="true">' + STEPS.map(function (s, i) { return '<div class="step13' + (i === at ? ' me' : '') + '" style="--s:' + i + '"><b></b><small>' + s + '</small></div>'; }).join('') + '<span class="hop13" lang="ja">こ</span></div><h2 class="rh13" tabindex="-1">' + line + '</h2><div class="rf13"></div><button type="button" class="out13 again13">Do it again</button></div>';
           var st = box.querySelector('.stairs13'), bar = all('.step13')[at].querySelector('b'), hop = box.querySelector('.hop13');
           var sr = st.getBoundingClientRect(), mr = bar.getBoundingClientRect();
           // The bar is still growing, so land on its final height.

@@ -873,8 +873,7 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .fin5 p > span > span[style*="font-size:max"]{line-height:20px!important}
 /* Option A: the first screen is the level check. Its result card asks for the email; the nav pill goes to #join. */
 .h12 #invite{display:none!important}
-.price14{grid-area:f;text-align:left}
-@media (max-width:1023px){.h12 .h1-12{order:1}.h12 .sub12{order:2}.h12 .play12{order:3;margin-top:24px}.price14{order:4;text-align:center}}
+@media (max-width:1023px){.h12 .h1-12{order:1}.h12 .sub12{order:2}.h12 .play12{order:3;margin-top:24px}.h12 .ofr{order:4}}
 .mdb12{width:44px;height:44px}
 .sup13{text-wrap:balance}
 /* Header option 1: below 768 the header is the logo and the invite; the color mode switch moves to the footer. */
@@ -884,26 +883,26 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .foot5{margin-top:0!important;border-top:0!important;padding:32px 0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:16px;text-align:left!important}
 .foot5 a{font-size:16px;line-height:24px;padding:10px 4px!important}
 @media (max-width:767px){.foot5{justify-content:flex-start!important}}
-/* Beta offer (option 2). Tokens only: the theme colour means progress, so the offer never uses it. */
-.dl{margin:16px 0 0;font:400 16px/24px Allo,sans-serif;color:var(--lp-muted);text-align:center;text-wrap:pretty}
-.dl b{font-weight:700;color:var(--lp-ink);white-space:nowrap}
-.dl .nw{white-space:nowrap}
-.dl s{color:var(--lp-muted);font-weight:400;text-decoration-thickness:1.5px}
-.fin5 .dl b{color:var(--lp-bandInk)}
-.tag{display:inline-flex;align-items:center;gap:6px;height:36px;margin:0;padding:0 16px;border-radius:9999px;font:700 16px/24px Allo,sans-serif;color:var(--lp-ink);background:color-mix(in srgb,currentColor 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 18%,transparent);white-space:nowrap;cursor:default}
-.fin5 .tag{color:var(--lp-bandInk)}
-.tagrow{display:flex;justify-content:center;margin:0 0 16px}
-.res13 .tagrow{margin-top:16px}
-@media (max-width:1023px){.h12>.tagrow{order:0}}
-@media (min-width:1024px){
- .h12>.tagrow{justify-content:flex-start;grid-area:t;margin:0 0 24px}
- .h12>.dl{text-align:left}
- .h12:has(>.tagrow){grid-template-rows:1fr auto auto auto auto 1fr;grid-template-areas:". p" "t p" "h p" "s p" "f p" ". p"}
-}
-/* At 1024 and up the hero tag is still in view beside the result card, so the card does not repeat it. */
-@media (min-width:1024px){.res13 .tagrow{display:none}}
 /* FAQ "Is it free?" as bullet points */
 .faqul5{margin:4px 0 0;padding:0 0 0 20px;font-size:16px;line-height:24px;color:var(--lp-muted)}
 .faqul5 li{margin:0}
-.faqul5 li+li{margin-top:4px}
+.faqul5 li+li{margin-top:8px}
 .faqul5 li::marker{color:var(--lp-muted)}
+/* Beta offer: option 1, a gold sticker on a price card (UI/UX Designer's spec). Gold is Kin from src/index.css. */
+:root{--gold:#edb333;--goldInk:#221c12}
+@media (prefers-color-scheme: dark){:root:not([data-mode=light]){--gold:#ecbd45}}
+:root[data-mode=dark]{--gold:#ecbd45}
+.ofr,.ofr .pcard{box-sizing:border-box}
+.ofr{position:relative;width:100%;max-width:400px;margin:40px auto 0}
+.ofr .stk{position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(-3deg);display:inline-flex;align-items:center;height:40px;padding:0 20px;margin:0;border-radius:9999px;background:var(--gold);color:var(--goldInk);font:700 16px/24px Allo,sans-serif;white-space:nowrap;cursor:default;box-shadow:0 2px 0 rgb(34 28 18/.22),0 8px 20px rgb(237 179 51/.35)}
+.ofr .pcard{background:var(--lp-card);border-radius:24px;box-shadow:0 0 0 1px var(--lp-line);padding:36px 8px 20px;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);text-align:center}
+.ofr .div{background:var(--lp-line)}
+.pc p{margin:0}
+.pc .l{font:700 16px/24px Allo,sans-serif;color:var(--lp-ink)}
+.pc .row>span[aria-hidden]{display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:4px}
+.pc s{font:400 20px/28px Allo,sans-serif;color:var(--lp-muted);text-decoration-thickness:2px}
+.pc b{font:700 40px/48px Allo,sans-serif;color:var(--lp-ink);letter-spacing:-.02em}
+.pc .u{font:400 16px/24px Allo,sans-serif;color:var(--lp-muted)}
+.pc .sv{margin-top:4px;font:700 16px/24px Allo,sans-serif;color:var(--lp-ink);text-wrap:balance}
+.ofr .ofn{margin:16px 0 0;font:400 16px/24px Allo,sans-serif;color:var(--lp-muted);text-align:center;text-wrap:pretty}
+@media (min-width:1024px){.h12 .ofr{grid-area:f;margin:32px 0 0}.h12 .ofr .ofn{text-align:left}}
