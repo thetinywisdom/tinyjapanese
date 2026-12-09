@@ -44,7 +44,7 @@ module.exports = {
     { type: 'shot', nolabel: true, img: 'hint', w: 888 },
     { type: 'text', lines: [T('For more than two years, no app told me why.', 't-m soft'), T('My tutor did.', 't-m')] },
     { type: 'text', lines: [T("She asks. I answer. She tells me what's right, what's wrong, and why.", 't-m'), T('I could not do that alone.', 't-m soft')] },
-    { type: 'close', brand: true, lines: [T('So I made Komichi.', 't-m'), T('Every answer tells you why.', 't-m soft')] } ] },
+    { type: 'close', brand: true, lines: [T('So I made Komichi.', 't-m'), T('Learn from every exercise.', 't-m soft')] } ] },
   'storyboard-post-1/c-inside-the-answer': { slides: [
     { type: 'text', top: true, lines: [T('{食|た}べてもいいですか。', 'jp jp-line'), T('I know this kanji.', 't-l')] },
     { type: 'text', top: true, lines: [T('{食|た}<span class="dim">べてもいいですか。</span>', 'jp jp-line'), T('[[食]]. To eat. I learned that one.', 't-l')] },
