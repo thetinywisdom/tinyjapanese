@@ -238,11 +238,15 @@ class Component extends DCLogic {
     var cards = Array.prototype.slice.call(st.querySelectorAll('.fanc12')), labs = Array.prototype.slice.call(st.querySelectorAll('.fanl12'));
     var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     var cl = function (x) { return Math.min(1, Math.max(0, x)); };
-    var geo = null, cur = null, raf = 0;
+    var geo = null, geo0 = null, cur = null, raf = 0;
+    // On a phone one card fills the width, so the group label rides pinned above it instead of in the row.
+    var cap = document.createElement('div'); cap.className = 'fancap12'; cap.setAttribute('aria-hidden', 'true');
+    cap.innerHTML = '<span class="fct12"></span><span class="fcd12"></span>'; pin.appendChild(cap);
+    var capT = cap.firstChild, capD = cap.lastChild, capKey = '';
     // Lay the headline and the three groups out in one row; scrolling down moves the row sideways.
     function measure() {
       var W = pin.clientWidth, H = pin.clientHeight, n = W < 760;
-      var w = Math.min(n ? Math.min(280, W * 0.74) : Math.min(280, H * 0.42), (H - 150) / 1.92);
+      var w = Math.min(n ? Math.min(360, W * 0.84) : Math.min(280, H * 0.42), (H - 150) / 1.92);
       var pad = Math.max(16, W * 0.05), gapC = n ? 16 : 24, gapG = n ? 40 : 72, x = pad, pos = [], mh = [0, 0, 0], lx = [];
       big.style.left = x + 'px'; x += big.offsetWidth + gapG;
       cards.forEach(function (c) {
@@ -253,6 +257,8 @@ class Component extends DCLogic {
         pos.push({ c: c, x: x, h: h }); x += w + gapC;
       });
       var max = Math.max(0, x - gapC + pad - W);
+      geo0 = { n: n, mh: mh };
+      cap.style.top = Math.max(64, H / 2 - Math.max(mh[0], mh[1], mh[2]) / 2 + 12 - 76) + 'px';
       labs.forEach(function (l) { var g = +l.dataset.g; l.style.transform = 'translate(' + lx[g] + 'px,' + (H / 2 - mh[g] / 2 + 12 - 36) + 'px)'; });
       geo = { W: W, H: H, w: w, pos: pos, max: max };
     }
@@ -264,6 +270,19 @@ class Component extends DCLogic {
         var mid = p.x + off + geo.w / 2 - geo.W / 2, s = 1 - Math.min(0.1, Math.abs(mid) / geo.W * 0.2);
         p.c.style.transform = 'translate(' + p.x + 'px,' + (geo.H / 2 - p.h / 2 + 12) + 'px) scale(' + s + ') rotate(' + (mid / geo.W * 3) + 'deg)';
       });
+      if (geo0 && geo0.n) {
+        // The card nearest the middle names the group; the caption shows once the headline has gone.
+        var best = null, bd = 1e9; geo.pos.forEach(function (p) { var d = Math.abs(p.x + off + geo.w / 2 - geo.W / 2); if (d < bd) { bd = d; best = p; } });
+        var on = best && bd < geo.w * 0.75, g = on ? +best.c.dataset.g : -1, i = on ? +best.c.dataset.i : -1, key = g + ':' + i;
+        cap.classList.toggle('on', on);
+        if (on && key !== capKey) {
+          var gk = capKey.split(':')[0]; capKey = key;
+          var lab = labs.filter(function (l) { return +l.dataset.g === g; })[0];
+          if (String(g) !== gk) { capT.textContent = lab ? lab.textContent : ''; cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); }
+          var k = cards.filter(function (c) { return +c.dataset.g === g; }).length;
+          var h = ''; for (var j = 0; j < k; j++) h += '<i' + (j === i ? ' class="now"' : '') + '></i>'; capD.innerHTML = h;
+        }
+      }
     }
     // The row follows the scroll with a little lag, so a fast flick glides instead of whipping past.
     function tick() {
