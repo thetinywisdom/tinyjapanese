@@ -3,6 +3,7 @@
 // Generated from the landing page canvas (Round 11): the page's state and behaviour.
 // Hand-edited since: suDone sends the sign-up (sendSignup) before it says "You're on the list".
 import { sendSignup } from '../signup'
+import { browserSaysNo, count, setTurnedOff, turnedOff } from '../count'
 export default function makeLogic(DCLogic) {
 var LV_STAIR = [{"text": "あ", "level": "Hiragana", "options": ["o", "a", "me"], "answer": "a", "romaji": "a"}, {"text": "カ", "level": "Katakana", "options": ["ra", "ka", "wa"], "answer": "ka", "romaji": "ka"}, {"text": "毎日", "level": "N5", "options": ["まいあさ", "まいにち", "なんにち"], "answer": "まいにち", "meaning": "every day"}, {"text": "運動", "level": "N4", "options": ["うんてん", "うんどう", "うんよう"], "answer": "うんどう", "meaning": "exercise"}, {"text": "情報", "level": "N3", "options": ["じょうほう", "じょうぶ", "しょうほう"], "answer": "じょうほう", "meaning": "information"}, {"text": "構造", "level": "N2", "options": ["こうそう", "こうぞく", "こうぞう"], "answer": "こうぞう", "meaning": "structure"}, {"text": "曖昧", "level": "N1", "options": ["あいまい", "えいまい", "あいみ"], "answer": "あいまい", "meaning": "vague"}];
 var LV_N = 7, LV_SIZE = 96, LV_DX = 115, LV_DY = 31, LV_T = 72, LV_K = 34 / 96, LV_START_MAX = 6;
@@ -441,6 +442,7 @@ class Component extends DCLogic {
       if (bad) { inp.setAttribute('aria-describedby', 'emec14'); inp.focus(); return; }
       inp.removeAttribute('aria-describedby');
       if (me.state.suBusy) return;
+      count('signup-start');
       btn.setAttribute('aria-busy', 'true'); err.hidden = true;
       me.setState({ suBusy: true, suErr: false, suEmail: inp.value, lv: me.chkLv });
       sendSignup(inp.value, me.chkLv).then(function (ok) {
@@ -462,6 +464,7 @@ class Component extends DCLogic {
     // A missing or mistyped email gets Komichi's own line under the field, not the browser's bubble.
     if (!el.value || !el.checkValidity()) { this.setState(sc === 'h' ? { emErrh: true } : { emErrf: true }); el.focus(); return; }
     this.setState(sc === 'h' ? { emErrh: false } : { emErrf: false });
+    count('signup-start');
     var other = this.suInput(sc === 'h' ? 'f' : 'h'); if (other) other.value = el.value;
     // The level check already answered "Where are you now?".
     if (this.chkLv != null) { this.setState({ suEmail: el.value, lv: this.chkLv }); this.suDone(sc); return; }
@@ -496,7 +499,16 @@ class Component extends DCLogic {
     e.preventDefault(); var g = e.currentTarget.parentElement, bs = Array.prototype.slice.call(g.querySelectorAll('.chip5'));
     var i = (bs.indexOf(e.currentTarget) + d + bs.length) % bs.length; this.setState({ lv: i, lvErr: false }); bs[i].focus();
   }
+  // The footer's "Don’t count my visits": 'on' (counting), 'off' (turned off here) or 'gpc' (the browser says no).
+  cntState() { return browserSaysNo() ? 'gpc' : turnedOff() ? 'off' : 'on'; }
+  cntSet(off) {
+    setTurnedOff(off);
+    this.setState({ cnt: this.cntState(), cntAnim: true });
+    // The row's text changes in place; keyboard focus moves to the row's new button.
+    setTimeout(function () { var b = document.getElementById(off ? 'cnton5' : 'cntoff5'); if (b) b.focus({ preventScroll: true }); }, 0);
+  }
   componentDidMount() {
+    this.setState({ cnt: this.cntState() });
     this.modeInit();
     this.navWatch();
     this.fanWatch();
@@ -593,6 +605,8 @@ class Component extends DCLogic {
       onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
       onSuNextf: () => this.suNext('f'), onSuBackf: () => this.suBack('f'), onSuDonef: () => this.suDone('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } },
 
+      cntOn: (s.cnt || 'on') === 'on', cntOff: s.cnt === 'off', cntGpc: s.cnt === 'gpc', cntAnim: s.cntAnim ? 'fcnt anim' : 'fcnt',
+      onCntOff: () => this.cntSet(true), onCntOn: () => this.cntSet(false),
       mdL: s.dm ? 'false' : 'true', mdD: s.dm ? 'true' : 'false', onMdL: () => this.modeSet('light'), onMdD: () => this.modeSet('dark'),
       notJoined: !s.joined, isJoined: !!s.joined, onJoin: () => this.join(), onJoinHero: () => this.join(true), onJoinKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.join(!e.target.closest('#join')); } }, onCopy: () => this.copy(), copyLabel: s.copied ? 'Link copied' : 'Copy link', copyNote: s.copied ? 'Link copied' : '',
       lv0: s.lv === 0 ? 'true' : 'false', lvT0: (s.lv === 0 || (s.lv < 0 && 0 === 0)) ? '0' : '-1', onLv0: () => this.setState({ lv: 0, lvErr: false }),

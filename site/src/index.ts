@@ -1,8 +1,10 @@
 /**
- * The Komichi site on Cloudflare: the landing page (static files) and its one endpoint,
- * POST /api/subscribe, which adds a sign-up to Kit. The Kit key lives here as a secret,
- * never in the page.
+ * The Komichi site on Cloudflare: the landing page (static files) and two endpoints.
+ * POST /api/subscribe adds a sign-up to Kit; the Kit key lives here as a secret, never in the page.
+ * POST /api/count adds one to a daily total (see count.ts).
  */
+
+import { addCount, asksNotToCount, cleanUp, parseCount, type CountsDB } from './count'
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
@@ -12,6 +14,10 @@ export interface Env {
   KIT_FORM_ID?: string
   /** Optional limiter; absent in tests and local runs. */
   SIGNUP_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> }
+  /** The daily totals (D1). Absent in tests and local runs. */
+  COUNTS?: CountsDB
+  /** Optional limiter for counts, so one caller can't run up the totals. Its key is never stored. */
+  COUNT_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> }
 }
 
 /** The "Where are you now?" choices, in the page's order. The page sends the index. */
@@ -109,14 +115,45 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
   }
 }
 
+/** Nothing to say back: a count either happened or didn't, and the page doesn't wait for it. */
+const done = (status = 204) => new Response(null, { status, headers: { 'cache-control': 'no-store' } })
+
+async function count(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return done(405)
+  const origin = request.headers.get('origin')
+  if (origin && origin !== new URL(request.url).origin) return done(403)
+  // The page doesn't send a count when the browser asks sites not to; this holds even if it did.
+  if (asksNotToCount(request)) return done()
+
+  const c = parseCount(await request.text())
+  if (!c) return done(400)
+  if (env.COUNT_LIMIT) {
+    const { success } = await env.COUNT_LIMIT.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' })
+    if (!success) return done(429)
+  }
+  if (!env.COUNTS) return done(503)
+  try {
+    await addCount(env.COUNTS, c.event, c.label)
+    return done()
+  } catch {
+    console.error('count failed')
+    return done(500)
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url)
     if (pathname === '/api/subscribe') return subscribe(request, env)
+    if (pathname === '/api/count') return count(request, env)
     if (pathname.startsWith('/api/')) return json({ ok: false }, 404)
     const page = await env.ASSETS.fetch(request)
     // The site is one page: an address it doesn't have leads back to it, never to a dead end.
     if (page.status === 404 && request.method === 'GET') return Response.redirect(new URL('/', request.url).href, 302)
     return page
+  },
+  /** Once a day: deletes the totals older than 12 months. */
+  async scheduled(_event: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<void> {
+    if (env.COUNTS) ctx.waitUntil(cleanUp(env.COUNTS))
   },
 }

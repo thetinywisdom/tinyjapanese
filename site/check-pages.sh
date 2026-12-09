@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Fails if a live page of the site loads anything from another host, or anything Cloudflare
-# adds at the edge (Web Analytics, Zaraz, other /cdn-cgi/ scripts). The Privacy page says
-# we use no analytics and no outside fonts or scripts, so this must hold on every deploy.
+# adds at the edge (Web Analytics, Zaraz, other /cdn-cgi/ scripts). Our own counter (/api/count)
+# is the only thing that counts visits, and the pages load no outside fonts or scripts; this must
+# hold on every deploy.
 # Cloudflare adds its scripts only for browsers, so the pages are fetched as a browser.
 # Usage: site/check-pages.sh [page URL ...]
 set -u

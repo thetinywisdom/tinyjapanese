@@ -42,8 +42,8 @@ function rootPaths(): Plugin {
 /**
  * Headers for the site's HTML pages (read by Cloudflare, not served as a file).
  * no-transform stops Cloudflare from changing the HTML on its way out, so a zone setting
- * such as Web Analytics' automatic setup can't add its script to the pages. The Privacy page
- * says we use no analytics and no outside scripts. Only the pages get it: JS, CSS and fonts
+ * such as Web Analytics' automatic setup can't add its script to the pages. Our own counter
+ * (/api/count) is the only thing that counts visits. Only the pages get it: JS, CSS and fonts
  * keep Cloudflare's compression. The deploy checks the live pages (site/check-pages.sh).
  */
 const HTML_CACHE = 'public, max-age=0, must-revalidate, no-transform'
@@ -70,7 +70,7 @@ export default defineConfig({
   base: '/',
   publicDir: false,
   plugins: [rootPaths(), react(), tailwindcss(), thirdPartyLicences(OUT), finish()],
-  define: { 'import.meta.env.VITE_SIGNUP_URL': JSON.stringify('/api/subscribe') },
+  define: { 'import.meta.env.VITE_SIGNUP_URL': JSON.stringify('/api/subscribe'), 'import.meta.env.VITE_COUNT_URL': JSON.stringify('/api/count') },
   build: {
     outDir: OUT,
     emptyOutDir: true,
