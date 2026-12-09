@@ -30,7 +30,7 @@ test('starting at N4, the lesson teaches N4', async () => {
   const first = nextLesson(course, JSON.parse(localStorage.getItem(STORAGE_KEY)!))[0]
   renderWithProgress(<Lesson seed={1} />, '/learn')
   const name = first.kind === 'kanji' ? `${first.kanji.char}, ${first.kanji.meaning}` : first.kind === 'word' ? `${first.word.word}, ${first.word.meaning}` : ''
-  expect(await screen.findByText(`Card 1 of 5: ${name}`)).toBeInTheDocument()
+  expect(await screen.findByText(`Step 1 of 5: ${name}`)).toBeInTheDocument()
 })
 
 test('an N4 kanji that is due comes up in a review', async () => {

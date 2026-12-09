@@ -25,7 +25,7 @@ test('a verb form lesson teaches the form for each kind of verb before asking it
   await user.click(screen.getByRole('button', { name: 'Practice it' }))
   // A pause before practice, with the way back to the lesson.
   expect(screen.getByRole('heading', { level: 1, name: 'Time to practice' })).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Back to the cards' }))
+  await user.click(screen.getByRole('button', { name: 'Read the steps again' }))
   expect(screen.getByRole('heading', { level: 2, name: /^する and 来/ })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Practice it' }))
   await user.click(screen.getByRole('button', { name: 'Start practice' }))

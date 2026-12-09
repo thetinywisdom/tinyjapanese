@@ -99,13 +99,13 @@ test('the theme is a colour: Ai, Midori or Kin, Ai first', async () => {
   expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.color).toBe('kin')
 })
 
-test('each level test shows its result, or Not taken', () => {
+test('each level test shows its result, or Not checked yet', () => {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...emptyProgress(), settings: { ...emptyProgress().settings, placement: { kana: 'N5' } } }))
   renderSettings()
   const group = screen.getByRole('region', { name: 'Find your level' })
   expect(within(group).getByRole('link', { name: /Kana and kanji\s*N5/ })).toHaveAttribute('href', '/placement')
-  expect(within(group).getByRole('link', { name: /Verb forms\s*Not taken/ })).toHaveAttribute('href', '/placement/verbs')
-  expect(within(group).getByRole('link', { name: /Grammar\s*Not taken/ })).toHaveAttribute('href', '/placement/grammar')
+  expect(within(group).getByRole('link', { name: /Verb forms\s*Not checked yet/ })).toHaveAttribute('href', '/placement/verbs')
+  expect(within(group).getByRole('link', { name: /Grammar\s*Not checked yet/ })).toHaveAttribute('href', '/placement/grammar')
 })
 
 test('the practice history switch is not there outside the preview', () => {

@@ -158,7 +158,7 @@ The full voice guide is the komichi-voice skill (`/mnt/project-files/writing/kom
   - Approved page line: "Free up to N5. Beta testers get a discount on the full price."
   - Approved FAQ answer to "Is it free?": "Up to N5, yes. To go further, subscribe or buy a lifetime license. Beta testers get a discount on either."
 - **No pressure tactics:** no countdowns, fake scarcity, "only 3 spots left", or invites traded for shares.
-- **Privacy:** no account and no analytics in the app; progress stays on the device. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
+- **Privacy:** no account; progress stays on the device. Analytics are allowed as long as people can opt out (Brian, 2026-12-09: "never said we need to do no analytics, but they can opt out"). What is measured, where, and how the opt-out works is being decided in a review. Until then: add no new analytics, remove none, and don't write "no analytics" or "no tracking" anywhere new. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
 
 Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $60 and a lifetime license at $120, with no monthly plan. Beta testers get 40% off, always: $36 a year or $72 one time.
 
@@ -171,7 +171,7 @@ Rules for every discount line (the Writer owns the words):
 
 Payment provider: Creem (decided 2026-12-09). It's the merchant of record and collects and pays sales tax and VAT. The ties check found no ties. Prices stay in USD for now.
 
-Refunds: none (decided 2026-12-09). Payments aren't refunded, except where the law requires it. Komichi is free up to N5 so people can try it before they pay. A yearly plan can be cancelled any time and runs to the end of the paid year. A payment that Creem or a bank reverses ends the plan.
+Refunds: none (decided 2026-12-09). No refunds once the key is sent, except for faults we can't fix (the key never arrives, or a paid part doesn't work) or where the law requires one. Komichi is free up to N5 so people can try it before they pay. A yearly plan can be cancelled any time and runs to the end of the paid year. A payment that Creem or a bank reverses ends the plan.
 
 Still open: how a paid plan unlocks without an account.
 

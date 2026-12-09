@@ -87,7 +87,7 @@ function LessonPage({ seed }: { seed?: number }) {
         <SessionHeader heading title={title} pos={step.index} total={items.length} label="Lesson progress" />
         {/* Next keeps focus on the button, so the new card is announced here. */}
         <p role="status" className="sr-only">
-          Card {step.index + 1} of {items.length}: {cardName(items[step.index])}
+          Step {step.index + 1} of {items.length}: {cardName(items[step.index])}
         </p>
         <Deck
           index={step.index}
@@ -105,7 +105,7 @@ function LessonPage({ seed }: { seed?: number }) {
           }}
         />
         <BottomBar row>
-          <StepBack label="Previous card" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
+          <StepBack label="Previous step" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
@@ -134,7 +134,7 @@ function LessonPage({ seed }: { seed?: number }) {
         </Card>
         {/* Back goes to the last card, for one more look before practicing. */}
         <BottomBar row>
-          <StepBack label="Back to the cards" onClick={() => setStep({ kind: 'teach', index: items.length - 1 })} />
+          <StepBack label="Read the steps again" onClick={() => setStep({ kind: 'teach', index: items.length - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep({ kind: 'practice', questions: paused?.questions ?? lessonQuestions(items, course, seeded(base + round), practiceVerbs(course, progress)) })}
