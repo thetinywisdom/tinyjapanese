@@ -131,3 +131,53 @@ test('the review card offers free practice, and Practice anyway once caught up',
   renderWithProgress(<Home />)
   expect(within(screen.getByRole('region', { name: 'Review' })).getByRole('button', { name: 'Practice anyway' })).toBeInTheDocument()
 })
+
+describe('a path behind the kanji goes first (bet 1)', () => {
+  const regions = () => screen.getAllByRole('region').map((r) => r.getAttribute('aria-labelledby') && within(r).getByRole('heading').textContent)
+  const forms = (keys: string[], at = Date.now()) => keys.map((k) => learnItem(`form:${k}`, at))
+  const patterns = (ids: string[], at = Date.now()) => ids.map((id) => learnItem(`grammar:${id}`, at))
+
+  test('verb forms behind: Verb forms first, Learn new last, and its button is the filled one', async () => {
+    await loadAllLevels()
+    startAt('N4')
+    renderWithProgress(<Home />)
+    expect(regions()).toEqual(['Verb forms', 'Review', 'Grammar', 'Learn new'])
+    expect(screen.getByRole('link', { name: 'Learn this form' })).toHaveAttribute('data-variant', 'default')
+    expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('data-variant', 'secondary')
+  })
+
+  test('grammar behind: Grammar first, Verb forms third', async () => {
+    await loadAllLevels()
+    startAt('N4', forms(['masu']))
+    renderWithProgress(<Home />)
+    expect(regions()).toEqual(['Grammar', 'Review', 'Verb forms', 'Learn new'])
+    expect(screen.getByRole('link', { name: 'Learn 3 patterns' })).toHaveAttribute('data-variant', 'default')
+  })
+
+  test('with a review due, Start review keeps the filled button', async () => {
+    await loadAllLevels()
+    startAt('N4', forms(['masu'], Date.now() - 2 * DAY))
+    renderWithProgress(<Home />)
+    expect(regions()[0]).toBe('Grammar')
+    expect(screen.getByRole('link', { name: 'Start review' })).toHaveAttribute('data-variant', 'default')
+    expect(screen.getByRole('link', { name: 'Learn 3 patterns' })).toHaveAttribute('data-variant', 'secondary')
+  })
+
+  test('nothing behind: Today as usual', () => {
+    startAt('N5')
+    renderWithProgress(<Home />)
+    expect(regions()).toEqual(['Learn new', 'Review', 'Verb forms', 'Grammar'])
+    expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('data-variant', 'default')
+  })
+
+  test('the next pattern waits for a form: no grammar lesson, the button leads to verb forms', async () => {
+    const { GRAMMAR_INDEX } = await import('@/content/grammar')
+    startAt('N5', patterns(GRAMMAR_INDEX.slice(0, 28).map((p) => p.id)))
+    renderWithProgress(<Home />)
+    const card = screen.getByRole('region', { name: 'Grammar' })
+    expect(within(card).queryByRole('link', { name: /Learn \d pattern/ })).not.toBeInTheDocument()
+    expect(card).toHaveTextContent('This pattern uses the polite negative (〜ません). It opens once you’ve learned that form.')
+    expect(within(card).getByRole('link', { name: 'Learn verb forms' })).toHaveAttribute('href', '/verbs')
+    expect(within(card).getByRole('link', { name: 'Learn verb forms' })).toHaveAttribute('data-variant', 'secondary')
+  })
+})

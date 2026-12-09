@@ -163,12 +163,9 @@ function AlertDialogAction({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Action> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
   return (
-    <Button variant={variant} size={size} asChild>
-      <AlertDialogPrimitive.Action
-        data-slot="alert-dialog-action"
-        className={cn("h-13 w-full rounded-full px-5 text-base font-bold", className)}
-        {...props}
-      />
+    // The classes go on Button, not the child: Button merges them with its own (its font-medium would otherwise win).
+    <Button variant={variant} size={size} className={cn("h-13 w-full rounded-full px-5 text-base font-bold", className)} asChild>
+      <AlertDialogPrimitive.Action data-slot="alert-dialog-action" {...props} />
     </Button>
   )
 }
@@ -181,12 +178,9 @@ function AlertDialogCancel({
 }: React.ComponentProps<typeof AlertDialogPrimitive.Cancel> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
   return (
-    <Button variant={variant} size={size} asChild>
-      <AlertDialogPrimitive.Cancel
-        data-slot="alert-dialog-cancel"
-        className={cn("h-13 w-full rounded-full px-5 text-base font-bold", className)}
-        {...props}
-      />
+    // The classes go on Button, not the child: Button merges them with its own (its font-medium would otherwise win).
+    <Button variant={variant} size={size} className={cn("h-13 w-full rounded-full px-5 text-base font-bold", className)} asChild>
+      <AlertDialogPrimitive.Cancel data-slot="alert-dialog-cancel" {...props} />
     </Button>
   )
 }

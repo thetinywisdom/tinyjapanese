@@ -15,13 +15,19 @@ export type EmptyAction = { label: string; primary?: boolean } & ({ to: string; 
 export function EmptyState({
   icon: Icon,
   title,
+  titleLang,
+  titleClassName,
   titleAs = 'h1',
   note,
   actions,
   children,
 }: {
-  icon: LucideIcon
-  title: string
+  /** Left out where the title is itself the picture, as a grammar pattern is. */
+  icon?: LucideIcon
+  title: ReactNode
+  /** The title's language, and classes added to it (a Japanese title takes the Japanese font). */
+  titleLang?: string
+  titleClassName?: string
   /** The page’s own heading by default; a page whose h1 is elsewhere passes 'p'. */
   titleAs?: 'h1' | 'p'
   note?: ReactNode
@@ -32,10 +38,14 @@ export function EmptyState({
   return (
     <main className="mx-auto flex min-h-[calc(100dvh-1rem)] w-full max-w-[480px] flex-col items-center justify-center gap-2 px-4 pb-6 text-center sm:px-6">
       {children}
-      <span aria-hidden="true" className="animate-rise mb-4 grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
-        <Icon className="size-7" strokeWidth={2} />
-      </span>
-      <Title className="animate-rise text-3xl font-bold tracking-[-0.01em] text-balance">{title}</Title>
+      {Icon && (
+        <span aria-hidden="true" className="animate-rise mb-4 grid size-16 place-items-center rounded-full bg-primary/10 text-primary">
+          <Icon className="size-7" strokeWidth={2} />
+        </span>
+      )}
+      <Title lang={titleLang} className={cn('animate-rise text-3xl font-bold tracking-[-0.01em] text-balance', titleClassName)}>
+        {title}
+      </Title>
       {note && <p className="animate-rise text-base text-pretty text-muted-foreground">{note}</p>}
       {/* The ways forward sit in the bottom bar, as on every other screen; the mark and title stay centred above. */}
       <BottomBar className="animate-rise [animation-delay:60ms]">

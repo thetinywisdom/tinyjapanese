@@ -158,7 +158,7 @@ The full voice guide is the komichi-voice skill (`/mnt/project-files/writing/kom
   - Approved page line: "Free up to N5. Beta testers get a discount on the full price."
   - Approved FAQ answer to "Is it free?": "Up to N5, yes. To go further, subscribe or buy a lifetime license. Beta testers get a discount on either."
 - **No pressure tactics:** no countdowns, fake scarcity, "only 3 spots left", or invites traded for shares.
-- **Privacy:** no account to learn; a free learner's progress stays on the device. Buying a plan will need an account, and paid plans will sync progress across devices (see Accounts and sync below). Analytics are allowed as long as people can opt out (Brian, 2026-12-09: "never said we need to do no analytics, but they can opt out"). What is measured, where, and how the opt-out works is being decided in a review. Until then: add no new analytics, remove none, and don't write "no analytics" or "no tracking" anywhere new. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
+- **Privacy:** no account to learn; a free learner's progress stays on the device. Buying a plan will need an account, and paid plans will sync progress across devices (see Accounts and sync below). Counting (Brian, 2026-12-10, pick B): Komichi counts with its own counter on our Worker, daily totals only, kept 12 months. Website: page views, the referring site name, sign-ups started and finished. App: opened that day, level check finished, lesson finished (area and level), came back after 2, 7 and 30 days (worked out on the device). Never answers, typed words, or anything that follows a person or a device; synced progress is never used to count. No cookies, no outside script, no ids, no IP or user agent. Turned off by Global Privacy Control, the site's "Don't count my visits" link, or the app's "Count my lesson steps" switch (on by default). Not built yet: until it ships, live copy keeps its current claims, and they change in the same release as the counter. Don't write "no analytics" or "no tracking" anywhere new; the true line is "You don't need an account to learn, and Komichi doesn't track you." The email is used only for the invite and a few beta updates, with one-click unsubscribe.
 
 Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $60 and a lifetime license at $120, with no monthly plan. Beta testers get 40% off, always: $36 a year or $72 one time.
 
@@ -169,13 +169,21 @@ Rules for every discount line (the Writer owns the words):
 4. Don't imply anyone can pay today: paid plans open later, and learning is free up to N5 now. The button stays "Get your invite".
 5. It's true for every sign-up: anyone who joins the beta gets it.
 
+Europe and the UK (Brian, 2026-12-10): no representative there. Komichi isn't aimed at Europe, though people there can sign up and buy. To keep that true: no marketing aimed at Europe (no EU or UK ad targeting, no lines like "loved by learners in Germany"), prices in USD only (no euro or pound prices), and no Terms or Privacy wording framed as "if you are in the EU/UK"; rights we give (access, deletion) are given to everyone. Look again if Komichi adds a European language or currency, or if sales from Europe become a real share.
+
+Japanese sales-law page (Brian, 2026-12-10): nothing bought (no virtual office, no 050 number). Creem is named as the seller; the maker's name, address and phone are sent by email on request, without delay.
+
 Payment provider: Creem (decided 2026-12-09). It's the merchant of record and collects and pays sales tax and VAT. The ties check found no ties. Prices stay in USD for now.
 
 Refunds: none (decided 2026-12-09). No refunds once the key is sent, except for faults we can't fix (the key never arrives, or a paid part doesn't work) or where the law requires one. Komichi is free up to N5 so people can try it before they pay. A yearly plan can be cancelled any time and runs to the end of the paid year. A payment that Creem or a bank reverses ends the plan.
 
-Accounts and sync (Brian, 2026-12-10): "no account, but you will need account to buy" and "lifetime & subscription gives you device sync". Learning needs no account; buying a plan needs one; both paid plans include syncing progress across devices. How sign-in, storage and sync work is being decided in a review ("How the account and sync work"). Nothing is built yet, so until it ships: don't claim accounts or sync in copy, and don't write a plain "no account" anywhere new; write "no account to learn" instead.
+**Paused (Brian, 2026-12-10): "leave out Creem for now. Launch day and beta test we don't need payments yet."** Nothing is sold during the launch or the beta. Payments, Creem, accounts, sync, the order screen, /terms/ and the 特商法 page wait; the decisions below stay as they are for when plans come back. Don't build or write copy for them until Brian lifts the pause.
+
+Accounts and sync (Brian, 2026-12-10): "no account, but you will need account to buy" and "lifetime & subscription gives you device sync". Learning needs no account; buying a plan needs one; both paid plans include syncing progress across devices. Sign-in (Brian, 2026-12-10, pick A): a 6-digit code sent by email, no password and no licence key. Codes last 10 minutes, 5 tries. The learner picks a plan, types their email, types the code (button "See your order"), sees the order screen (Plan, Price, Refunds, Renewal in that order, one short Japanese line under the price, and the full Japanese terms one tap away in an in-app sheet; the consent to send the email to Creem sits here), then pays on Creem with the email filled in, and comes back unlocked. Signing out keeps the progress on the device. Deleting an account: "We delete it right away. Copies in our backups are cleared within 30 days." The whole account is deleted 12 months after a plan ends, with one reminder mail about 30 days before. Sign-in logs are kept 30 days. Codes are sent with Cloudflare Email Sending; the fallback is SMTP2GO (no ties found). Nothing is built yet, so until it ships: don't claim accounts or sync in copy, and don't write a plain "no account" anywhere new; write "no account to learn" instead.
 
 ## Marketing and positioning
+
+**Vision** (Brian picked A, 2026-12-09): Komichi is where the kanji you know become sentences you can read and build.
 
 **Positioning:** For Japanese learners who know some kanji but can't make a sentence, Komichi is a calm study app that teaches kanji, verb forms and grammar together, the way a good tutor does: you try, then see what's right, what's wrong, and why. Most apps teach one of these and test before they teach.
 
@@ -286,7 +294,8 @@ These are undecided. Don't answer them in copy; ask the owner.
 
 - [x] Prices: $60 a year, $120 lifetime, no monthly plan. Beta testers 40% off, always. Decided 2026-12-09, public from 2026-12-09.
 - [x] Payment provider: Creem (2026-12-09).
-- [ ] How the account (needed to buy) and the paid plans' device sync work: being decided in a review. Decided 2026-12-10: learning needs no account, buying needs one, both paid plans include sync.
+- [ ] Web app, or iOS and Android apps (Brian, 2026-12-10: "I'm not 100% sure we will go website app. Thinking of making iOS and android app instead"). The Product Lead's review is coming; no tool is picked before the ties check and Brian's choice.
+- [ ] (Paused with payments) How the account and sync get built: the Product Lead's spec. Decided 2026-12-10: learning needs no account, buying needs one, both paid plans include sync, sign-in is a 6-digit code by email. Still open: getting a plan back by Creem customer id (waits on a Creem test-mode check).
 - [ ] Beta start date, batch sizes and how invites are paced.
 - [ ] Whether social posts may show the N2/N1 content as finished, given N2 and N1 grammar are partial.
 - [ ] A mobile app as a paid extra is not committed; confirm before mentioning it. (Syncing between devices is now part of both paid plans, decided 2026-12-10, but not built: don't claim it yet.)

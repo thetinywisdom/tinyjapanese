@@ -121,7 +121,7 @@ export function Leave({
                 {back.label}
               </AlertDialogAction>
             )}
-            <AlertDialogAction variant="ghost" onClick={() => navigate(to)}>
+            <AlertDialogAction variant="ghost" className="font-medium text-muted-foreground" onClick={() => navigate(to)}>
               {what.leave}
             </AlertDialogAction>
           </AlertDialogFooter>

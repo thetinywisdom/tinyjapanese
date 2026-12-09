@@ -1,6 +1,7 @@
 import { soundVariants } from '@/content/check'
 import { toHiragana } from '@/content/kana'
 import kanaCourse from '@/content/kana-course'
+import alsoAccepted from '@/content/data/also-accepted.json'
 import type { CourseKanji, Furigana, Highlight, Kana, Word } from '@/content/types'
 import { shuffle, type Rng } from './random'
 import type { GrammarBlankQuestion } from './grammar'
@@ -64,6 +65,13 @@ export type Question = ReadingQuestion | WordReadingQuestion | MeaningQuestion |
 /** The questions answered by typing. */
 export type TypedQuestion = ReadingQuestion | WordReadingQuestion | KanaSoundQuestion | VerbFormQuestion
 
+/**
+ * Second readings that are just as right for what the app shows (白髪 しらが or はくはつ, 斑 ぶち or まだら), from the
+ * Language Expert's list in src/content/data/also-accepted.json. They are only accepted as answers, never taught or shown.
+ * Words by id; kanji only when the question is the kanji on its own.
+ */
+const ALSO = alsoAccepted as { words: Record<string, string[]>; kanji: Record<string, string[]> }
+
 export const kanjiId = (char: string) => `kanji:${char}`
 export const kanaId = (char: string) => `kana:${char}`
 export const wordId = (id: string) => `word:${id}`
@@ -77,7 +85,8 @@ export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
     const accepted = new Set([h.sound, kana])
     // A kanji on its own takes each reading that stands on its own: not one that needs kana after
     // it (上 alone is never あがる), nor a voiced form heard only inside a word (日 alone is never び).
-    if (r.example.word === k.char)
+    if (r.example.word === k.char) {
+      for (const a of ALSO.kanji[k.char] ?? []) accepted.add(a)
       k.readings.forEach((other, j) => {
         const a = toHiragana(other.kana)
         const span = k.highlights[j]
@@ -89,6 +98,7 @@ export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
         const voiced = all.some((b) => b !== a && soundVariants(b).includes(a))
         if (!needsKana && !voiced) accepted.add(a)
       })
+    }
     const others = new Set(all.filter((a) => a !== kana).flatMap((a) => soundVariants(a)))
     for (const a of accepted) others.delete(a)
     return [
@@ -154,7 +164,7 @@ export function meaningQuestion(itemId: string, prompt: string, answer: string, 
 export function wordQuestions(w: Word, pool: string[], rng: Rng): Question[] {
   const id = wordId(w.id)
   return [
-    { type: 'word-reading', itemId: id, word: w.word, accepted: [toHiragana(w.reading)], meaning: w.meaning },
+    { type: 'word-reading', itemId: id, word: w.word, accepted: [...new Set([toHiragana(w.reading), ...(ALSO.words[w.id] ?? [])])], meaning: w.meaning },
     { ...meaningQuestion(id, w.word, w.meaning, pool, rng), furigana: w.furigana },
   ]
 }
