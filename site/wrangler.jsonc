@@ -13,5 +13,7 @@
   },
   "routes": [{ "pattern": "getkomichi.com", "custom_domain": true }],
   "ratelimits": [{ "name": "SIGNUP_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
-  "observability": { "enabled": true }
+  // Errors from our own code (console.error) are still logged. Cloudflare's per-request logs are off: they keep the
+  // request's headers, which can hold the visitor's IP, and we don't keep that.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
 }
