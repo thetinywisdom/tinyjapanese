@@ -13,14 +13,6 @@ var LV_START_OF = ['kana', 'kana', 'N5', 'N4', 'N3', 'N2', 'N1'];
 var LV_SAMPLES = { kana: 'あいうえお', N5: '一二三四五', N4: '習計研究試', N3: '政経議論際', N2: '竹虫林森玉', N1: '刀弓汽里分' };
 var LV_TITLES = ['You’ve learned your first kana', 'You can read hiragana', 'You can read kana', 'You can read N5 words', 'You can read N4 words', 'You can read N3 words', 'You can read N2 words', 'You can read N1 words'];
 
-function toKanaLite(s) {
-  var t = (s || '').trim().toLowerCase().replace(/[\s。、.,!?]+$/g, '');
-  var kata = 'ァ'.charCodeAt(0), kataEnd = 'ヶ'.charCodeAt(0);
-  var out = '';
-  for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); out += (c >= kata && c <= kataEnd) ? String.fromCharCode(c - 96) : t[i]; }
-  var map = { nichi: 'にち', niti: 'にち', hi: 'ひ', bi: 'び', ka: 'か', jitsu: 'じつ', jitu: 'じつ' };
-  return map[out] || out;
-}
 
 var MODE = 'gap';
 var GN = {"FW": 358, "S": 44, "SC": 0.82, "GAP": 4, "DS": 0.78, "COLS": 7, "ROWS": 3, "N": 20, "FS": 20, "R": 12, "DIM": [2, 50], "SY": 40, "CY": 112, "HY": 170, "FH": 168};
@@ -96,19 +88,9 @@ function hitBlank(x, y) {
 }
 
 class Component extends DCLogic {
-  constructor(a, b) { super(a, b); this.state = Object.assign({ su: 'email', suEmail: '',  dk: [0, 1, 2].map(function () { return { top: 0, tk: 0, slot: 0, oid: 0, outs: [null, null, null] }; }), lvx: { k: 'w' }, lvPicks: {}, lvBurst: null, lvTk: 0, lvOk: 0, lvSc: 1,demoPhase: 'teach', demoText: '', demoNote: '', demoTyped: '', demoBurst: 0, joined: false, lv: -1, copied: false, ls: 'teach',phase: 'scatter', round: 0, cyc: 0, entered: false, landed: false, placed: false, wrong: null, drag: -1, dx: 0, dy: 0, over: false, hop: 0, burst: 0, wig: 0, touched: false, busy: false, done: false, wf: (window.innerWidth >= 1024 || window.innerWidth >= 584), fsc: Math.min(1, ((window.innerWidth >= 1024 || window.innerWidth >= 584) ? 1 : (window.innerWidth - 32) / 358)), }, INIT); }
+  constructor(a, b) { super(a, b); this.state = Object.assign({ su: 'email', suEmail: '',  dk: [0, 1, 2].map(function () { return { top: 0, tk: 0, slot: 0, oid: 0, outs: [null, null, null] }; }), lvx: { k: 'w' }, lvPicks: {}, lvBurst: null, lvTk: 0, lvOk: 0, lvSc: 1,joined: false, lv: -1, copied: false, phase: 'scatter', round: 0, cyc: 0, entered: false, landed: false, placed: false, wrong: null, drag: -1, dx: 0, dy: 0, over: false, hop: 0, burst: 0, wig: 0, touched: false, busy: false, done: false, wf: (window.innerWidth >= 1024 || window.innerWidth >= 584), fsc: Math.min(1, ((window.innerWidth >= 1024 || window.innerWidth >= 584) ? 1 : (window.innerWidth - 32) / 358)), }, INIT); }
 
 
-  demoAsk() { this.setState({ demoPhase: 'ask' }); this.focusSoon('#demoIn'); }
-  demoType(e) { this.setState({ demoText: e.target.value }); }
-  demoCheck() {
-    var raw = this.state.demoText; var k = toKanaLite(raw);
-    if (!k) return;
-    if (k === 'にち') { this.setState({ demoPhase: 'done', demoNote: '', demoBurst: this.state.demoBurst + 1 }); this.focusSoon('#demoDone5'); return; }
-    if (k === 'ひ' || k === 'び' || k === 'じつ') { this.setState({ demoNote: 'other', demoTyped: raw, demoText: '' }); return; }
-    this.setState({ demoNote: 'miss', demoTyped: raw, demoText: '' });
-  }
-  demoAgain() { this.setState({ demoPhase: 'teach', demoText: '', demoNote: '', demoTyped: '' }); this.focusSoon('#demoStart5'); }
 
   join(first) { var all = document.querySelectorAll('input[type=email]'); var el = first ? all[0] : document.querySelector('#join input[type=email]'); if (el && !el.checkValidity()) { el.reportValidity(); return; } if (el && !el.value) { el.focus(); return; } this.setState({ joined: true }); this.focusSoon('#joined5'); }
   reveal() {
@@ -118,7 +100,6 @@ class Component extends DCLogic {
     document.querySelectorAll('[data-rv="1"]').forEach(function (el) { io.observe(el); });
   }
 
-  lsGo(step, sel) { this.setState({ ls: step }); this.focusSoon(sel || '#lesson .hot6'); }
   focusSoon(sel) { setTimeout(function () { var el = document.querySelector(sel); if (el) el.focus({ preventScroll: true }); }, 60); }
   copy() { var u = location.href.split('#')[0]; try { navigator.clipboard && navigator.clipboard.writeText(u); } catch (e) {} this.setState({ copied: true }); clearTimeout(this._ct); var me = this; this._ct = setTimeout(function () { me.setState({ copied: false }); }, 2000); }
 
@@ -140,9 +121,9 @@ class Component extends DCLogic {
     this.lvGo(i + 1 < LV_N ? { k: 's', i: i + 1 } : { k: 'done' }, { lvPicks: picks, lvBurst: { k: i + 1, id: this.state.lvBurst ? this.state.lvBurst.id + 1 : 1 } });
   }
   lvToForm() { var el = document.querySelectorAll('input[type=email]')[0]; if (!el) return; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { el.focus({ preventScroll: true }); }, 450); }
-  lvMeasure() { var col = document.querySelector('#level .lvcol10'); if (!col) return; var w = Math.min(390, (window.innerHeight - 48) * 0.46209, col.clientWidth); var sc = Math.max(0.5, w / 390); if (Math.abs(sc - this.state.lvSc) > 0.001) this.setState({ lvSc: sc }); }
+  lvMeasure() { var col = document.querySelector('#level .lvcol10'); if (!col) return; var w = Math.min(390, col.clientWidth); var sc = Math.max(0.5, w / 390); var m = col.querySelector('main'); var h = m ? m.offsetHeight : 0; if (Math.abs(sc - this.state.lvSc) > 0.001 || h !== this.state.lvH) this.setState({ lvSc: sc, lvH: h }); }
   lvWatch() {
-    var me = this; this.lvMeasure(); window.addEventListener('resize', function () { me.lvMeasure(); });
+    var me = this; this.lvMeasure(); window.addEventListener('resize', function () { me.lvMeasure(); }); if (window.ResizeObserver) { var lvm = document.querySelector('#level main'); if (lvm) { var lvRo = new ResizeObserver(function () { me.lvMeasure(); }); lvRo.observe(lvm); } }
     var el = document.querySelector('#level'); if (!el) return;
     var go = function () { if (me.state.lvx.k !== 'w' || me._lvWelcomed) return; me._lvWelcomed = true; setTimeout(function () { if (me.state.lvx.k === 'w') me.setState({ lvx: { k: 'f' } }); }, 900); };
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { this.setState({ lvx: { k: 'f' } }); return; }
@@ -227,7 +208,7 @@ class Component extends DCLogic {
     V.lvNotYet = function () { me.lvGo({ k: 't', i: me.state.lvx.i }); };
     V.lvNext = function () { me.lvGo({ k: 'r', i: me.state.lvx.i }); };
     V.lvToForm = function () { me.lvToForm(); };
-    var sc = this.state.lvSc; V.lvBoxStyle = 'width:' + (390 * sc) + 'px;height:' + (844 * sc) + 'px'; V.lvScrStyle = 'transform:scale(' + sc + ')';
+    var sc = this.state.lvSc; V.lvBoxStyle = 'width:' + (390 * sc) + 'px' + (this.state.lvH ? ';height:' + (this.state.lvH * sc) + 'px' : ''); V.lvScrStyle = 'transform:scale(' + sc + ')';
     return V;
   }
 
@@ -453,21 +434,7 @@ class Component extends DCLogic {
       onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
       onSuNextf: () => this.suNext('f'), onSuBackf: () => this.suBack('f'), onSuDonef: () => this.suDone('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } },
 
-      demoTeach: s.demoPhase === 'teach', demoAskOn: s.demoPhase === 'ask', demoDone: s.demoPhase === 'done',
-      demoText: s.demoText, demoTyped: s.demoTyped,
-      demoOther: s.demoNote === 'other', demoMiss: s.demoNote === 'miss',
-      onDemoAsk: () => this.demoAsk(), onDemoType: (e) => this.demoType(e), onDemoCheck: () => this.demoCheck(),
-      onDemoKey: (e) => { if (e.key === 'Enter') this.demoCheck(); }, onDemoAgain: () => this.demoAgain(),
-      demoHop: s.demoBurst % 2 ? 'kHopA 560ms cubic-bezier(0.34,1.56,0.64,1) both' : 'kHopB 560ms cubic-bezier(0.34,1.56,0.64,1) both',
       notJoined: !s.joined, isJoined: !!s.joined, onJoin: () => this.join(), onJoinHero: () => this.join(true), onJoinKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.join(!e.target.closest('#join')); } }, onCopy: () => this.copy(), copyLabel: s.copied ? 'Link copied' : 'Copy link', copyNote: s.copied ? 'Link copied' : '',
-      lsOn_day_teach: s.ls === 'teach' ? 'on' : 'off', lsOn_day_q: s.ls === 'q' ? 'on' : 'off', lsOn_day_right: s.ls === 'right' ? 'on' : 'off', lsOn_day_wrong: s.ls === 'wrong' ? 'on' : 'off', lsAh_day_teach: s.ls !== 'teach', lsAh_day_q: s.ls !== 'q', lsAh_day_right: s.ls !== 'right', lsAh_day_wrong: s.ls !== 'wrong',
-      ls_day_teach: s.ls === 'teach', ls_day_q: s.ls === 'q', ls_day_right: s.ls === 'right', ls_day_wrong: s.ls === 'wrong',
-      lsHint: ({ teach: 'Tap Next to practice.', q: 'Pick what 日 means.', wrong: 'Tap Continue to try again.', right: 'You learned 1 kanji.' })[s.ls] || '',
-      onLsNext: () => this.lsGo('q'), onLsBack: () => this.lsGo('q'), onLsDone: () => this.focusSoon('#lesson .done6 a'), onLsAgain: () => this.lsGo('teach'),
-      onLsPick0: () => this.lsGo('wrong', null),
-      onLsPick1: () => this.lsGo('wrong', null),
-      onLsPick2: () => this.lsGo('wrong', null),
-      onLsPick3: () => this.lsGo('right', "#lsHint8"),
       lv0: s.lv === 0 ? 'true' : 'false', lvT0: (s.lv === 0 || (s.lv < 0 && 0 === 0)) ? '0' : '-1', onLv0: () => this.setState({ lv: 0 }),
       lv1: s.lv === 1 ? 'true' : 'false', lvT1: (s.lv === 1 || (s.lv < 0 && 1 === 0)) ? '0' : '-1', onLv1: () => this.setState({ lv: 1 }),
       lv2: s.lv === 2 ? 'true' : 'false', lvT2: (s.lv === 2 || (s.lv < 0 && 2 === 0)) ? '0' : '-1', onLv2: () => this.setState({ lv: 2 }),
