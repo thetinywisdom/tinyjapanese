@@ -603,10 +603,12 @@ html.rvon [data-rv="1"]{opacity:0;transform:translateY(8px)}
 
 .dkc11{display:block;width:100%;border-radius:24px;background-size:100% 100%;background-repeat:no-repeat}
 .sr11{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.fan12{position:relative;height:360svh;width:100vw;margin:0 calc(50% - 50vw)}
+.fan12{position:relative;height:310svh;width:100vw;margin:0 calc(50% - 50vw)}
 .fanpin12{position:sticky;top:0;height:100svh;overflow:hidden}
 .fanh12{position:absolute;left:0;right:0;top:12svh;margin:0 auto;padding:0 16px;max-width:12ch;font-size:clamp(44px,7.6vw,116px);line-height:.95;letter-spacing:-.035em;font-weight:800;text-align:center}
 .fanc12{position:absolute;left:0;top:0;width:220px;will-change:transform}
+.fansnap12{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){html:has(#fan12){scroll-snap-type:y proximity}}
 .fanc12 .dkc11{box-shadow:0 0 0 1px var(--lp-line),0 14px 36px rgba(19,28,50,.12)}
 .fanl12{position:absolute;left:0;top:0;z-index:20;margin:0;opacity:0;font-size:16px;line-height:24px;font-weight:700;color:var(--lp-ink);white-space:nowrap}
 .prom12{margin-top:0}
@@ -614,6 +616,7 @@ html.rvon [data-rv="1"]{opacity:0;transform:translateY(8px)}
 @media (max-width:759px){.fanh12{font-size:44px;top:8svh}}
 @media (prefers-reduced-motion:reduce){
 .fan12{height:auto;width:auto;margin:0}
+.fansnap12{display:none}
 .fanpin12{position:static;height:auto;overflow:visible}
 .fanh12{position:static;font-size:40px;line-height:48px;max-width:none}
 .fanset12{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:24px;justify-content:center;margin-top:40px;align-items:start}
