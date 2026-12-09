@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { STORAGE_KEY } from '@/lib/progress/store'
 import { verbStage } from '@/learn/placement'
+import { STAIR } from '@/learn/stair'
 import { seeded } from '@/learn/random'
 import { renderWithProgress, storedItems } from '@/test/progress'
 import Placement from './Placement'
@@ -78,7 +79,7 @@ test('Not yet on the first kana starts with kana, and Back undoes each step', as
 test('reading every stone starts with N1', async () => {
   const user = userEvent.setup()
   await climb(user)
-  for (const a of ['a', 'ka', 'まいにち', 'うんどう', 'じょうほう', 'こうぞう', 'あいまい']) await user.click(screen.getByRole('button', { name: a }))
+  for (const { answer } of STAIR) await user.click(screen.getByRole('button', { name: answer }))
   expect(screen.getByRole('heading', { level: 1, name: 'You can read N1 words' })).toBeInTheDocument()
   expect(screen.getByRole('heading', { level: 2, name: 'Your lessons start with N1' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Choose where to start' }))
