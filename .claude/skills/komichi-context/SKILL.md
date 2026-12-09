@@ -177,7 +177,7 @@ Payment provider: Creem (decided 2026-12-09). It's the merchant of record and co
 
 Refunds: none (decided 2026-12-09). No refunds once the key is sent, except for faults we can't fix (the key never arrives, or a paid part doesn't work) or where the law requires one. Komichi is free up to N5 so people can try it before they pay. A yearly plan can be cancelled any time and runs to the end of the paid year. A payment that Creem or a bank reverses ends the plan.
 
-Accounts and sync (Brian, 2026-12-10): "no account, but you will need account to buy" and "lifetime & subscription gives you device sync". Learning needs no account; buying a plan needs one; both paid plans include syncing progress across devices. How sign-in, storage and sync work is being decided in a review ("How the account and sync work"). Nothing is built yet, so until it ships: don't claim accounts or sync in copy, and don't write a plain "no account" anywhere new; write "no account to learn" instead.
+Accounts and sync (Brian, 2026-12-10): "no account, but you will need account to buy" and "lifetime & subscription gives you device sync". Learning needs no account; buying a plan needs one; both paid plans include syncing progress across devices. Sign-in (Brian, 2026-12-10, pick A): a 6-digit code sent by email, no password and no licence key. Codes last 10 minutes, 5 tries. The learner picks a plan, types their email, types the code, agrees to send the email to Creem, then pays on Creem with the email filled in, and comes back unlocked. Signing out keeps the progress on the device. Deleting an account: "We delete it right away. Copies in our backups are cleared within 30 days." Progress is deleted 12 months after a plan ends, with one reminder mail about 30 days before. Sign-in logs are kept 30 days. Codes are sent with Cloudflare Email Sending. Nothing is built yet, so until it ships: don't claim accounts or sync in copy, and don't write a plain "no account" anywhere new; write "no account to learn" instead.
 
 ## Marketing and positioning
 
@@ -292,7 +292,7 @@ These are undecided. Don't answer them in copy; ask the owner.
 
 - [x] Prices: $60 a year, $120 lifetime, no monthly plan. Beta testers 40% off, always. Decided 2026-12-09, public from 2026-12-09.
 - [x] Payment provider: Creem (2026-12-09).
-- [ ] How the account (needed to buy) and the paid plans' device sync work: being decided in a review. Decided 2026-12-10: learning needs no account, buying needs one, both paid plans include sync.
+- [ ] How the account and sync get built: the Product Lead's spec. Decided 2026-12-10: learning needs no account, buying needs one, both paid plans include sync, sign-in is a 6-digit code by email. Still open: getting a plan back by Creem customer id (waits on a Creem test-mode check).
 - [ ] Beta start date, batch sizes and how invites are paced.
 - [ ] Whether social posts may show the N2/N1 content as finished, given N2 and N1 grammar are partial.
 - [ ] A mobile app as a paid extra is not committed; confirm before mentioning it. (Syncing between devices is now part of both paid plans, decided 2026-12-10, but not built: don't claim it yet.)
