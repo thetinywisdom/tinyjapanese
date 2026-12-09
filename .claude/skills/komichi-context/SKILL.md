@@ -280,7 +280,7 @@ The live web address still uses the old `tinyjapanese` name and isn't gated yet,
 
 These are undecided. Don't answer them in copy; ask the owner.
 
-- [x] Prices: $39 a year, $99 lifetime, no monthly plan. Beta testers 40% off for good. Decided 2026-12-09, public from 2026-12-09.
+- [x] Prices: $39 a year, $99 lifetime, no monthly plan. Beta testers 40% off, always. Decided 2026-12-09, public from 2026-12-09.
 - [ ] Payment provider.
 - [ ] How a paid plan unlocks without an account.
 - [ ] Beta start date, batch sizes and how invites are paced.
