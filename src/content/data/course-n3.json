@@ -2710,10 +2710,6 @@
     {
      "char": "日",
      "name": "sun"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 2,
@@ -9038,10 +9034,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 3,
@@ -12029,10 +12021,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 4,
@@ -13289,10 +13277,6 @@
     {
      "char": "大",
      "name": "big"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 4,
@@ -14527,10 +14511,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -14614,10 +14594,6 @@
     {
      "char": "亅",
      "name": "hook"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     },
     {
      "char": "勹",
@@ -19457,10 +19433,6 @@
     {
      "char": "忄",
      "name": "heart"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -19649,10 +19621,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -19828,10 +19796,6 @@
     {
      "char": "米",
      "name": "rice"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -19950,10 +19914,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -22756,10 +22716,6 @@
     {
      "char": "口",
      "name": "mouth"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     },
     {
      "char": "二",

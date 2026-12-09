@@ -4045,7 +4045,7 @@
   {
    "char": "授",
    "level": "N1",
-   "meaning": "teach; grant; confer",
+   "meaning": "teach(ing); grant; confer",
    "readings": [
     {
      "kind": "on",
@@ -4121,7 +4121,7 @@
   {
    "char": "提",
    "level": "N1",
-   "meaning": "propose; present; carry in hand",
+   "meaning": "propose; present; proposal",
    "readings": [
     {
      "kind": "on",
@@ -5659,7 +5659,7 @@
   {
    "char": "検",
    "level": "N1",
-   "meaning": "examine; investigate; inspection",
+   "meaning": "examine; investigate; inspect(ion)",
    "readings": [
     {
      "kind": "on",
@@ -6261,10 +6261,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -6416,10 +6412,6 @@
     {
      "char": "刀",
      "name": "sword"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     },
     {
      "char": "二",
@@ -10712,7 +10704,7 @@
   {
    "char": "異",
    "level": "N1",
-   "meaning": "different; difference; strange",
+   "meaning": "differ(ent); difference; strange",
    "readings": [
     {
      "kind": "on",
@@ -11485,10 +11477,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 6,
@@ -11553,10 +11541,6 @@
     {
      "char": "一",
      "name": "one"
-    },
-    {
-     "char": "禾",
-     "name": "grain"
     },
     {
      "char": "大",
@@ -13267,7 +13251,7 @@
   {
    "char": "恨",
    "level": "N1",
-   "meaning": "grudge; resentment; regret",
+   "meaning": "grudge; resent(ment); regret",
    "readings": [
     {
      "kind": "kun",
@@ -14178,7 +14162,7 @@
   {
    "char": "浸",
    "level": "N1",
-   "meaning": "immersed; soak; dip",
+   "meaning": "immersed; soak(ed); dip",
    "readings": [
     {
      "kind": "on",
@@ -15983,7 +15967,7 @@
   {
    "char": "乏",
    "level": "N1",
-   "meaning": "scarce; lacking; poor",
+   "meaning": "scarce; lack(ing); poor",
    "readings": [
     {
      "kind": "on",
@@ -16949,7 +16933,7 @@
   {
    "char": "励",
    "level": "N1",
-   "meaning": "encourage; be diligent; inspire",
+   "meaning": "encourage; be diligent; inspire(d)",
    "readings": [
     {
      "kind": "on",
@@ -20097,7 +20081,7 @@
   {
    "char": "斉",
    "level": "N1",
-   "meaning": "simultaneous; equal; alike",
+   "meaning": "simultaneous; equal(ity); alike",
    "readings": [
     {
      "kind": "on",
@@ -20679,7 +20663,7 @@
   {
    "char": "概",
    "level": "N1",
-   "meaning": "outline; general; approximately",
+   "meaning": "outline; general(ly); approximately",
    "readings": [
     {
      "kind": "on",
@@ -21535,7 +21519,7 @@
   {
    "char": "滅",
    "level": "N1",
-   "meaning": "destroy; ruin; perish",
+   "meaning": "destroy; ruin(ed); perish",
    "readings": [
     {
      "kind": "on",
@@ -21611,7 +21595,7 @@
   {
    "char": "滞",
    "level": "N1",
-   "meaning": "stagnate; be delayed; overdue",
+   "meaning": "stagnate; delay(ed); overdue",
    "readings": [
     {
      "kind": "on",
@@ -23835,7 +23819,7 @@
   {
    "char": "迫",
    "level": "N1",
-   "meaning": "press; urge; draw near",
+   "meaning": "press; urge; approach",
    "readings": [
     {
      "kind": "on",
@@ -25988,7 +25972,7 @@
   {
    "char": "傑",
    "level": "N1",
-   "meaning": "greatness; excellence; outstanding (person)",
+   "meaning": "greatness; excellent; outstanding (person)",
    "readings": [
     {
      "kind": "on",
@@ -29010,7 +28994,7 @@
   {
    "char": "彙",
    "level": "N1",
-   "meaning": "collection; category; vocabulary",
+   "meaning": "collect(ion); category; vocabulary",
    "readings": [
     {
      "kind": "on",
@@ -29262,59 +29246,6 @@
    ]
   },
   {
-   "char": "徐",
-   "level": "N1",
-   "meaning": "gradually; gently; deliberately",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "じょ",
-     "example": {
-      "word": "徐々",
-      "reading": "じょじょ",
-      "meaning": "gradually; little by little",
-      "furigana": [
-       [
-        "徐",
-        "じょ"
-       ],
-       [
-        "々",
-        "じょ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "禾",
-     "name": "grain"
-    },
-    {
-     "char": "人",
-     "name": "person (roof)"
-    },
-    {
-     "char": "彳",
-     "name": "step"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "じょ"
-    }
-   ]
-  },
-  {
    "char": "循",
    "level": "N1",
    "meaning": "circulate; follow",
@@ -29512,6 +29443,86 @@
      "start": 0,
      "end": 3,
      "sound": "なまける"
+    }
+   ]
+  },
+  {
+   "char": "悔",
+   "level": "N1",
+   "meaning": "regret; repent",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "くやしい",
+     "example": {
+      "word": "悔しい",
+      "reading": "くやしい",
+      "meaning": "frustrated; vexed; annoyed",
+      "furigana": [
+       [
+        "悔",
+        "くや"
+       ],
+       [
+        "しい"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "かい",
+     "example": {
+      "word": "後悔",
+      "reading": "こうかい",
+      "meaning": "regret; repentance; remorse",
+      "furigana": [
+       [
+        "後",
+        "こう"
+       ],
+       [
+        "悔",
+        "かい"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "母",
+     "name": "mother"
+    },
+    {
+     "char": "忄",
+     "name": "heart"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "くやしい"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "かい"
     }
    ]
   },
@@ -29715,7 +29726,7 @@
   {
    "char": "愚",
    "level": "N1",
-   "meaning": "foolish; folly; absurdity",
+   "meaning": "foolish; folly; absurd(ity)",
    "readings": [
     {
      "kind": "on",
@@ -29932,7 +29943,7 @@
   {
    "char": "憧",
    "level": "N1",
-   "meaning": "long for; aspire to; longing",
+   "meaning": "long for; aspire to; aspiration",
    "readings": [
     {
      "kind": "kun",
@@ -30825,82 +30836,6 @@
      "start": 0,
      "end": 1,
      "sound": "はん"
-    }
-   ]
-  },
-  {
-   "char": "斜",
-   "level": "N1",
-   "meaning": "diagonal; slanting",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "ななめ",
-     "example": {
-      "word": "斜め",
-      "reading": "ななめ",
-      "meaning": "diagonal; slanting",
-      "furigana": [
-       [
-        "斜",
-        "なな"
-       ],
-       [
-        "め"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "しゃ",
-     "example": {
-      "word": "斜面",
-      "reading": "しゃめん",
-      "meaning": "slope; slanting surface",
-      "furigana": [
-       [
-        "斜",
-        "しゃ"
-       ],
-       [
-        "面",
-        "めん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "禾",
-     "name": "grain"
-    },
-    {
-     "char": "斗",
-     "name": "dipper"
-    },
-    {
-     "char": "人",
-     "name": "person (roof)"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "ななめ"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "しゃ"
     }
    ]
   },
@@ -32633,10 +32568,6 @@
     {
      "char": "人",
      "name": "person"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -34180,7 +34111,7 @@
   {
    "char": "縁",
    "level": "N1",
-   "meaning": "connection; fate; edge",
+   "meaning": "connect(ion); fate; edge",
    "readings": [
     {
      "kind": "on",
@@ -34890,7 +34821,7 @@
   {
    "char": "苛",
    "level": "N1",
-   "meaning": "bully; torment; irritate",
+   "meaning": "bully; torment; (get) irritated",
    "readings": [
     {
      "kind": "kun",
@@ -38043,7 +37974,7 @@
   {
    "char": "騒",
    "level": "N1",
-   "meaning": "make noise; noisy; disturb",
+   "meaning": "make noise; noisy; disturb(ance)",
    "readings": [
     {
      "kind": "on",
@@ -38119,7 +38050,7 @@
   {
    "char": "驚",
    "level": "N1",
-   "meaning": "be surprised; be amazed; wonder",
+   "meaning": "surprise(d); be amazed; wonder",
    "readings": [
     {
      "kind": "kun",
@@ -38207,7 +38138,7 @@
   {
    "char": "鬱",
    "level": "N1",
-   "meaning": "gloom; depression; melancholy",
+   "meaning": "gloom(y); depression; melancholy",
    "readings": [
     {
      "kind": "on",
@@ -39801,6 +39732,59 @@
    ]
   },
   {
+   "char": "徐",
+   "level": "N1",
+   "meaning": "gradually; gently; deliberately",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "じょ",
+     "example": {
+      "word": "徐々",
+      "reading": "じょじょ",
+      "meaning": "gradually; little by little",
+      "furigana": [
+       [
+        "徐",
+        "じょ"
+       ],
+       [
+        "々",
+        "じょ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "木",
+     "name": "tree"
+    },
+    {
+     "char": "人",
+     "name": "person (roof)"
+    },
+    {
+     "char": "彳",
+     "name": "step"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "じょ"
+    }
+   ]
+  },
+  {
    "char": "恵",
    "level": "N1",
    "meaning": "blessing; bless; favor",
@@ -39893,90 +39877,6 @@
      "start": 0,
      "end": 2,
      "sound": "めぐみ"
-    }
-   ]
-  },
-  {
-   "char": "悔",
-   "level": "N1",
-   "meaning": "regret; repent",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "くやしい",
-     "example": {
-      "word": "悔しい",
-      "reading": "くやしい",
-      "meaning": "frustrated; vexed; annoyed",
-      "furigana": [
-       [
-        "悔",
-        "くや"
-       ],
-       [
-        "しい"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "かい",
-     "example": {
-      "word": "後悔",
-      "reading": "こうかい",
-      "meaning": "regret; repentance; remorse",
-      "furigana": [
-       [
-        "後",
-        "こう"
-       ],
-       [
-        "悔",
-        "かい"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "忄",
-     "name": "heart"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "くやしい"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "かい"
     }
    ]
   },
@@ -41459,6 +41359,82 @@
    ]
   },
   {
+   "char": "斜",
+   "level": "N1",
+   "meaning": "diagonal; slanting",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ななめ",
+     "example": {
+      "word": "斜め",
+      "reading": "ななめ",
+      "meaning": "diagonal; slanting",
+      "furigana": [
+       [
+        "斜",
+        "なな"
+       ],
+       [
+        "め"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しゃ",
+     "example": {
+      "word": "斜面",
+      "reading": "しゃめん",
+      "meaning": "slope; slanting surface",
+      "furigana": [
+       [
+        "斜",
+        "しゃ"
+       ],
+       [
+        "面",
+        "めん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "木",
+     "name": "tree"
+    },
+    {
+     "char": "斗",
+     "name": "dipper"
+    },
+    {
+     "char": "人",
+     "name": "person (roof)"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "ななめ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しゃ"
+    }
+   ]
+  },
+  {
    "char": "昧",
    "level": "N1",
    "meaning": "dark; obscure; foolish",
@@ -41503,10 +41479,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -41940,7 +41912,7 @@
   {
    "char": "濫",
    "level": "N1",
-   "meaning": "excessive; overflow; spread out",
+   "meaning": "excess(ive); overflow; spread out",
    "readings": [
     {
      "kind": "on",
@@ -42140,10 +42112,6 @@
     {
      "char": "丶",
      "name": "dot"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -46542,7 +46510,7 @@
   {
    "char": "錯",
    "level": "N1",
-   "meaning": "mixed up; confused; in disorder",
+   "meaning": "mix(ed) up; confused; in disorder",
    "readings": [
     {
      "kind": "on",
@@ -47405,10 +47373,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -48082,10 +48046,6 @@
      "name": "sword"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -48202,10 +48162,6 @@
     {
      "char": "丷",
      "name": "eight (horns)"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -49059,10 +49015,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -49158,10 +49110,6 @@
     {
      "char": "人",
      "name": "person"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -49447,7 +49395,7 @@
   {
    "char": "疎",
    "level": "N1",
-   "meaning": "sparse; distant; neglect",
+   "meaning": "sparse; distant; neglect(ful)",
    "readings": [
     {
      "kind": "on",
@@ -51216,7 +51164,7 @@
   {
    "char": "鎖",
    "level": "N1",
-   "meaning": "chain; close off; connection",
+   "meaning": "chain; close off; connect(ion)",
    "readings": [
     {
      "kind": "on",
@@ -52095,10 +52043,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     },
     {
      "char": "儿",
@@ -53901,10 +53845,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -55496,7 +55436,7 @@
   {
    "char": "儲",
    "level": "N1",
-   "meaning": "profit; make money; earn",
+   "meaning": "profit; make money; earn(ings)",
    "readings": [
     {
      "kind": "kun",
@@ -55805,7 +55745,7 @@
   {
    "char": "揃",
    "level": "N1",
-   "meaning": "be complete; gather; match",
+   "meaning": "be complete; gather; match(ing)",
    "readings": [
     {
      "kind": "kun",
@@ -59220,10 +59160,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 9,
@@ -64416,7 +64352,7 @@
   {
    "char": "躾",
    "level": "N1",
-   "meaning": "discipline; training; upbringing",
+   "meaning": "discipline; train(ing); upbringing",
    "readings": [
     {
      "kind": "kun",
@@ -68482,7 +68418,7 @@
    "id": "1210620",
    "word": "勘違いする",
    "reading": "かんちがいする",
-   "meaning": "to misunderstand; to be mistaken",
+   "meaning": "to misunderstand; to be mistaken; (a) misunderstanding",
    "level": "N2",
    "kanji": [
     "勘",
@@ -72623,7 +72559,7 @@
    "id": "1394560",
    "word": "善良",
    "reading": "ぜんりょう",
-   "meaning": "good (person, nature, etc.); good-natured",
+   "meaning": "goodness; good (person, nature, etc.); good-natured",
    "level": "N1",
    "kanji": [
     "善",
@@ -76236,7 +76172,7 @@
    "id": "1002080",
    "word": "お手上げ",
    "reading": "おてあげ",
-   "meaning": "being done for; giving up",
+   "meaning": "being done for; giving up; (to) give up",
    "level": "N1",
    "kanji": [
     "手",
@@ -77430,7 +77366,7 @@
    "id": "1323540",
    "word": "借り",
    "reading": "かり",
-   "meaning": "borrowing; debt",
+   "meaning": "borrowing; (to) borrow; debt",
    "level": "N1",
    "kanji": [
     "借"
@@ -78926,7 +78862,7 @@
    "id": "1921990",
    "word": "玉",
    "reading": "ぎょく",
-   "meaning": "precious stone (esp. jade); egg (esp. as a sushi topping)",
+   "meaning": "jewel (esp. jade); egg (esp. as a sushi topping)",
    "level": "N1",
    "kanji": [
     "玉"
@@ -79275,7 +79211,7 @@
    "id": "1592290",
    "word": "組み合わせ",
    "reading": "くみあわせ",
-   "meaning": "combination; assortment",
+   "meaning": "combination; assortment; (to) combine",
    "level": "N1",
    "kanji": [
     "組",
@@ -81233,7 +81169,7 @@
    "id": "1290110",
    "word": "根気",
    "reading": "こんき",
-   "meaning": "patience; perseverance",
+   "meaning": "patience; perseverance; (to) persevere",
    "level": "N1",
    "kanji": [
     "根",
@@ -82437,7 +82373,7 @@
    "id": "1184580",
    "word": "下火",
    "reading": "したび",
-   "meaning": "burning low; waning",
+   "meaning": "burning low; (to) wane; waning",
    "level": "N1",
    "kanji": [
     "下",
@@ -84549,7 +84485,7 @@
    "id": "1210900",
    "word": "勧め",
    "reading": "すすめ",
-   "meaning": "recommendation; advice",
+   "meaning": "recommendation; advice; (to) recommend",
    "level": "N1",
    "kanji": [
     "勧"
@@ -84568,7 +84504,7 @@
    "id": "1006410",
    "word": "ずぶ濡れ",
    "reading": "ずぶぬれ",
-   "meaning": "dripping wet; soaked",
+   "meaning": "dripping wet; soaked; (to) get wet",
    "level": "N1",
    "kanji": [
     "濡"
@@ -87750,7 +87686,7 @@
    "id": "1599070",
    "word": "取り締まり",
    "reading": "とりしまり",
-   "meaning": "crackdown; control; supervision",
+   "meaning": "crackdown; control; (to) supervise",
    "level": "N1",
    "kanji": [
     "取",
@@ -92552,7 +92488,7 @@
    "id": "1554720",
    "word": "領域",
    "reading": "りょういき",
-   "meaning": "territory; domain",
+   "meaning": "territory; domain; range",
    "level": "N1",
    "kanji": [
     "領",
@@ -93225,7 +93161,7 @@
    "id": "1153310",
    "word": "圧迫する",
    "reading": "あっぱくする",
-   "meaning": "to press; to oppress; to put pressure on",
+   "meaning": "to press; to oppress; (to put) pressure (on)",
    "level": "N1",
    "kanji": [
     "圧",
@@ -93344,7 +93280,7 @@
    "id": "1514360",
    "word": "歩む",
    "reading": "あゆむ",
-   "meaning": "to walk; to follow (a path in life)",
+   "meaning": "to walk; (to go) walking; to follow (a path in life)",
    "level": "N1",
    "kanji": [
     "歩"
@@ -93923,7 +93859,7 @@
    "id": "1156690",
    "word": "意図する",
    "reading": "いとする",
-   "meaning": "to intend; to aim",
+   "meaning": "to intend; to aim; (to have an) intention",
    "level": "N1",
    "kanji": [
     "意",
@@ -95005,7 +94941,7 @@
    "id": "1578070",
    "word": "脅かす",
    "reading": "おどかす",
-   "meaning": "to scare; to startle",
+   "meaning": "to scare; to startle; to frighten",
    "level": "N1",
    "kanji": [
     "脅"
@@ -95341,7 +95277,7 @@
    "id": "1204470",
    "word": "概説する",
    "reading": "がいせつする",
-   "meaning": "to give an outline; to summarize",
+   "meaning": "(to give an) outline; (to give a) summary",
    "level": "N1",
    "kanji": [
     "概",
@@ -96208,7 +96144,7 @@
    "id": "1279700",
    "word": "構える",
    "reading": "かまえる",
-   "meaning": "to set up (house, a shop); to take a stance; to brace",
+   "meaning": "to set up (house, a shop); (to take a) stance; to brace",
    "level": "N1",
    "kanji": [
     "構"
@@ -97255,7 +97191,7 @@
    "id": "1234370",
    "word": "共感する",
    "reading": "きょうかんする",
-   "meaning": "to sympathize; to empathize",
+   "meaning": "to sympathize; to empathize; (to feel) sympathy",
    "level": "N1",
    "kanji": [
     "共",
@@ -99041,7 +98977,7 @@
    "id": "1280970",
    "word": "耕作する",
    "reading": "こうさくする",
-   "meaning": "to cultivate; to farm",
+   "meaning": "to cultivate; to farm; (to engage in) farming",
    "level": "N1",
    "kanji": [
     "耕",
@@ -100301,7 +100237,7 @@
    "id": "1298110",
    "word": "削減する",
    "reading": "さくげんする",
-   "meaning": "to cut; to reduce",
+   "meaning": "to cut (down); to reduce",
    "level": "N1",
    "kanji": [
     "削",
@@ -100986,7 +100922,7 @@
    "id": "1309530",
    "word": "思考する",
    "reading": "しこうする",
-   "meaning": "to think; to consider",
+   "meaning": "to think; to consider; (to engage in) thought",
    "level": "N1",
    "kanji": [
     "思",
@@ -106597,7 +106533,7 @@
    "id": "1429330",
    "word": "調和する",
    "reading": "ちょうわする",
-   "meaning": "to harmonize; to be in harmony",
+   "meaning": "to harmonize; (to be in) harmony",
    "level": "N1",
    "kanji": [
     "調",
@@ -107960,7 +107896,7 @@
    "id": "1452020",
    "word": "同感",
    "reading": "どうかん",
-   "meaning": "agreement; same opinion; sympathy",
+   "meaning": "agreement; (to) agree; sympathy",
    "level": "N1",
    "kanji": [
     "同",
@@ -108125,7 +108061,7 @@
    "id": "1452720",
    "word": "同情する",
    "reading": "どうじょうする",
-   "meaning": "to sympathize (with); to feel compassion",
+   "meaning": "to sympathize (with); to feel compassion; (to feel) pity",
    "level": "N1",
    "kanji": [
     "同",
@@ -108413,7 +108349,7 @@
    "id": "1599290",
    "word": "同盟する",
    "reading": "どうめいする",
-   "meaning": "to ally; to form an alliance",
+   "meaning": "to ally; (to form an) alliance",
    "level": "N1",
    "kanji": [
     "同",
@@ -108547,7 +108483,7 @@
    "id": "1386420",
    "word": "説く",
    "reading": "とく",
-   "meaning": "to explain; to preach",
+   "meaning": "to explain; to preach; (to give an) explanation",
    "level": "N1",
    "kanji": [
     "説"
@@ -109498,7 +109434,7 @@
    "id": "1466820",
    "word": "入浴する",
    "reading": "にゅうよくする",
-   "meaning": "to bathe; to take a bath",
+   "meaning": "to bathe; (to take a) bath",
    "level": "N1",
    "kanji": [
     "入",
@@ -113025,7 +112961,7 @@
    "id": "1516510",
    "word": "放り出す",
    "reading": "ほうりだす",
-   "meaning": "to throw out; to drop",
+   "meaning": "to throw out; to drop; to abandon",
    "level": "N1",
    "kanji": [
     "放",
@@ -114602,7 +114538,7 @@
    "id": "1539120",
    "word": "優越する",
    "reading": "ゆうえつする",
-   "meaning": "to surpass; to be superior (to)",
+   "meaning": "to surpass; to be superior (to); (to have) superiority",
    "level": "N1",
    "kanji": [
     "優",
@@ -130294,19 +130230,37 @@
   ],
   "派": [
    {
-    "ja": "立派ですね。",
-    "en": "It's magnificent.",
+    "ja": "党派は二つに分裂した。",
+    "en": "The party was split up into two.",
     "furigana": [
      [
-      "立",
-      "りっ"
+      "党",
+      "とう"
      ],
      [
       "派",
-      "ぱ"
+      "は"
      ],
      [
-      "ですね。"
+      "は"
+     ],
+     [
+      "二",
+      "ふた"
+     ],
+     [
+      "つに"
+     ],
+     [
+      "分",
+      "ぶん"
+     ],
+     [
+      "裂",
+      "れつ"
+     ],
+     [
+      "した。"
      ]
     ]
    },
@@ -135375,19 +135329,33 @@
   ],
   "屈": [
    {
-    "ja": "退屈だなあ。",
-    "en": "I'm bored.",
+    "ja": "彼は圧力に屈した。",
+    "en": "He yielded to pressure.",
     "furigana": [
      [
-      "退",
-      "たい"
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "圧",
+      "あつ"
+     ],
+     [
+      "力",
+      "りょく"
+     ],
+     [
+      "に"
      ],
      [
       "屈",
-      "くつ"
+      "くっ"
      ],
      [
-      "だなあ。"
+      "した。"
      ]
     ]
    }
@@ -139802,81 +139770,6 @@
     ]
    }
   ],
-  "徐": [
-   {
-    "ja": "川は徐々に増水した。",
-    "en": "The river rose by degrees.",
-    "furigana": [
-     [
-      "川",
-      "かわ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "徐",
-      "じょ"
-     ],
-     [
-      "々",
-      "じょ"
-     ],
-     [
-      "に"
-     ],
-     [
-      "増",
-      "ぞう"
-     ],
-     [
-      "水",
-      "すい"
-     ],
-     [
-      "した。"
-     ]
-    ]
-   },
-   {
-    "ja": "船が徐々に見えて来た。",
-    "en": "The ship gradually came in sight.",
-    "furigana": [
-     [
-      "船",
-      "ふね"
-     ],
-     [
-      "が"
-     ],
-     [
-      "徐",
-      "じょ"
-     ],
-     [
-      "々",
-      "じょ"
-     ],
-     [
-      "に"
-     ],
-     [
-      "見",
-      "み"
-     ],
-     [
-      "えて"
-     ],
-     [
-      "来",
-      "き"
-     ],
-     [
-      "た。"
-     ]
-    ]
-   }
-  ],
   "循": [
    {
     "ja": "血液は体内を循環する。",
@@ -140042,6 +139935,49 @@
      ],
      [
       "だ。"
+     ]
+    ]
+   }
+  ],
+  "悔": [
+   {
+    "ja": "今に後悔するぞ。",
+    "en": "You will yet regret it.",
+    "furigana": [
+     [
+      "今",
+      "いま"
+     ],
+     [
+      "に"
+     ],
+     [
+      "後",
+      "こう"
+     ],
+     [
+      "悔",
+      "かい"
+     ],
+     [
+      "するぞ。"
+     ]
+    ]
+   },
+   {
+    "ja": "後悔したくない。",
+    "en": "I don't want to have any regrets.",
+    "furigana": [
+     [
+      "後",
+      "こう"
+     ],
+     [
+      "悔",
+      "かい"
+     ],
+     [
+      "したくない。"
      ]
     ]
    }
@@ -140717,67 +140653,6 @@
      ],
      [
       "りですか。"
-     ]
-    ]
-   }
-  ],
-  "斜": [
-   {
-    "ja": "彼女はご機嫌斜めだ。",
-    "en": "She is in a bad mood.",
-    "furigana": [
-     [
-      "彼",
-      "かの"
-     ],
-     [
-      "女",
-      "じょ"
-     ],
-     [
-      "はご"
-     ],
-     [
-      "機",
-      "き"
-     ],
-     [
-      "嫌",
-      "げん"
-     ],
-     [
-      "斜",
-      "なな"
-     ],
-     [
-      "めだ。"
-     ]
-    ]
-   },
-   {
-    "ja": "布を斜めに裁ちなさい。",
-    "en": "Cut the cloth in a diagonal direction.",
-    "furigana": [
-     [
-      "布",
-      "ぬの"
-     ],
-     [
-      "を"
-     ],
-     [
-      "斜",
-      "なな"
-     ],
-     [
-      "めに"
-     ],
-     [
-      "裁",
-      "た"
-     ],
-     [
-      "ちなさい。"
      ]
     ]
    }
@@ -144514,6 +144389,81 @@
     ]
    }
   ],
+  "徐": [
+   {
+    "ja": "川は徐々に増水した。",
+    "en": "The river rose by degrees.",
+    "furigana": [
+     [
+      "川",
+      "かわ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "徐",
+      "じょ"
+     ],
+     [
+      "々",
+      "じょ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "増",
+      "ぞう"
+     ],
+     [
+      "水",
+      "すい"
+     ],
+     [
+      "した。"
+     ]
+    ]
+   },
+   {
+    "ja": "船が徐々に見えて来た。",
+    "en": "The ship gradually came in sight.",
+    "furigana": [
+     [
+      "船",
+      "ふね"
+     ],
+     [
+      "が"
+     ],
+     [
+      "徐",
+      "じょ"
+     ],
+     [
+      "々",
+      "じょ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "見",
+      "み"
+     ],
+     [
+      "えて"
+     ],
+     [
+      "来",
+      "き"
+     ],
+     [
+      "た。"
+     ]
+    ]
+   }
+  ],
   "恵": [
    {
     "ja": "知恵は富に勝る。",
@@ -144543,49 +144493,6 @@
      ],
      [
       "る。"
-     ]
-    ]
-   }
-  ],
-  "悔": [
-   {
-    "ja": "今に後悔するぞ。",
-    "en": "You will yet regret it.",
-    "furigana": [
-     [
-      "今",
-      "いま"
-     ],
-     [
-      "に"
-     ],
-     [
-      "後",
-      "こう"
-     ],
-     [
-      "悔",
-      "かい"
-     ],
-     [
-      "するぞ。"
-     ]
-    ]
-   },
-   {
-    "ja": "後悔したくない。",
-    "en": "I don't want to have any regrets.",
-    "furigana": [
-     [
-      "後",
-      "こう"
-     ],
-     [
-      "悔",
-      "かい"
-     ],
-     [
-      "したくない。"
      ]
     ]
    }
@@ -145503,6 +145410,67 @@
      ],
      [
       "する。"
+     ]
+    ]
+   }
+  ],
+  "斜": [
+   {
+    "ja": "彼女はご機嫌斜めだ。",
+    "en": "She is in a bad mood.",
+    "furigana": [
+     [
+      "彼",
+      "かの"
+     ],
+     [
+      "女",
+      "じょ"
+     ],
+     [
+      "はご"
+     ],
+     [
+      "機",
+      "き"
+     ],
+     [
+      "嫌",
+      "げん"
+     ],
+     [
+      "斜",
+      "なな"
+     ],
+     [
+      "めだ。"
+     ]
+    ]
+   },
+   {
+    "ja": "布を斜めに裁ちなさい。",
+    "en": "Cut the cloth in a diagonal direction.",
+    "furigana": [
+     [
+      "布",
+      "ぬの"
+     ],
+     [
+      "を"
+     ],
+     [
+      "斜",
+      "なな"
+     ],
+     [
+      "めに"
+     ],
+     [
+      "裁",
+      "た"
+     ],
+     [
+      "ちなさい。"
      ]
     ]
    }

@@ -64,7 +64,14 @@ test('kanji parts are named for the shape a learner sees', () => {
   const notThere: Record<string, string> = { 衆: '糸', 勧: '矢', 歓: '矢', 盾: '斤', 循: '斤', 各: '攵', 励: '斤', 垢: '斤', 条: '攵' }
   for (const ch of [...'振唇娠辱賑']) notThere[ch] = '衣'
   for (const ch of [...'既慨概']) notThere[ch] = '牙'
-  for (const ch of [...'麦清毒績挟替喫籍']) notThere[ch] = '亠'
+  // 龶, 丰, 夹 and 未 tops have no dot, so no 亠 (lid).
+  for (const ch of [...'麦清毒績挟替喫籍債漬請錆狭峡潜契潔素俵爽青晴静情精積責表来妹味未昧魅夫賛難']) notThere[ch] = '亠'
+  // 奏's lower half is 夭, not 禾; 毎's top is ノ and 一, not 人; 余's lower part is drawn like 木.
+  Object.assign(notThere, { 奏: '禾', 悔: '人' })
+  for (const ch of ['徐', '斜']) {
+    expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('禾')
+    expect(card(ch).parts?.map((p) => p.char), ch).toContain('木')
+  }
   for (const [ch, no] of Object.entries(notThere)) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
 })
 
@@ -101,6 +108,12 @@ test('covered words show the same split as everywhere else', () => {
   expect(lamp.readings.map((r) => r.kana)).not.toContain('ひ')
   // 張's sentences show 張 in its own meaning, not only in the ateji 頑張る.
   expect((n1 as unknown as Course).examples['張'].map((e) => e.ja)).not.toContain('頑張れよ。')
+  // 屈 and 派 show the kanji in its own meaning, not only inside 退屈 or 立派.
+  expect((n1 as unknown as Course).examples['屈'].map((e) => e.ja)).toEqual(['彼は圧力に屈した。'])
+  expect((n1 as unknown as Course).examples['派'].map((e) => e.ja)).not.toContain('立派ですね。')
+  // 玉 (ぎょく) shares "jewel" with 珠 and 璧.
+  const gyoku = (n1 as unknown as Course).words.find((w) => w.id === '1921990')!
+  expect(gyoku.meaning).toContain('jewel')
 })
 
 test('words sit in the course of their level, not taught twice', () => {
@@ -194,6 +207,74 @@ test('kanji and word meanings that mean the same never show up together as two r
     [wordMeaning('寄せる'), wordMeaning('近寄る')],
     [wordMeaning('寄せる'), wordMeaning('接近する')],
     [wordMeaning('集会'), wordMeaning('集合する')],
+    // Round 7, N2.
+    [wordMeaning('上下'), wordMeaning('上下する')],
+    [wordMeaning('加速する'), wordMeaning('加速度')],
+    [wordMeaning('追加する'), wordMeaning('増やす')],
+    [wordMeaning('写る'), wordMeaning('映る')],
+    [wordMeaning('真っ青'), wordMeaning('青白い')],
+    [wordMeaning('努める'), wordMeaning('苦心する')],
+    [wordMeaning('上下する'), wordMeaning('増減する')],
+    // Round 7, N1 words.
+    [wordMeaning('入浴する'), wordMeaning('お風呂')],
+    [wordMeaning('歩む'), wordMeaning('徒歩')],
+    [wordMeaning('組み合わせ'), wordMeaning('組み合わせる')],
+    [wordMeaning('構える'), wordMeaning('構え')],
+    [wordMeaning('借り'), wordMeaning('拝借する')],
+    [wordMeaning('勧め'), wordMeaning('勧告する')],
+    [wordMeaning('同情する'), wordMeaning('情け')],
+    [wordMeaning('同盟する'), kanjiMeaning('盟')],
+    [wordMeaning('概説する'), wordMeaning('概略')],
+    [wordMeaning('調和する'), kanjiMeaning('和')],
+    [wordMeaning('思考する'), kanjiMeaning('慮')],
+    [wordMeaning('意図する'), wordMeaning('意向')],
+    [wordMeaning('耕作する'), wordMeaning('農耕')],
+    [wordMeaning('圧迫する'), wordMeaning('圧力')],
+    [wordMeaning('優越する'), wordMeaning('優位')],
+    [wordMeaning('説く'), kanjiMeaning('釈')],
+    [wordMeaning('同感'), wordMeaning('同意する')],
+    [wordMeaning('共感する'), wordMeaning('同感')],
+    [wordMeaning('勘違いする'), wordMeaning('行き違い')],
+    [wordMeaning('脅かす'), wordMeaning('驚かす')],
+    // Round 7, N1 kanji.
+    [kanjiMeaning('異'), wordMeaning('食い違う')],
+    [kanjiMeaning('驚'), wordMeaning('驚かす')],
+    [kanjiMeaning('乏'), wordMeaning('欠く')],
+    [kanjiMeaning('概'), wordMeaning('大概')],
+    [kanjiMeaning('騒'), wordMeaning('騒動')],
+    [kanjiMeaning('儲'), wordMeaning('収益')],
+    [kanjiMeaning('疎'), wordMeaning('疎か')],
+    [kanjiMeaning('揃'), wordMeaning('揃い')],
+    [kanjiMeaning('鬱'), wordMeaning('鬱陶しい')],
+    [kanjiMeaning('検'), wordMeaning('点検する')],
+    [kanjiMeaning('滞'), wordMeaning('遅れ')],
+    [kanjiMeaning('錯'), wordMeaning('混同する')],
+    [kanjiMeaning('授'), wordMeaning('教え')],
+    [kanjiMeaning('濫'), wordMeaning('過多')],
+    [kanjiMeaning('苛'), wordMeaning('苛々する')],
+    [kanjiMeaning('憧'), kanjiMeaning('志')],
+    [kanjiMeaning('愚'), wordMeaning('無茶')],
+    [wordMeaning('下火'), kanjiMeaning('衰')],
+    [wordMeaning('お手上げ'), kanjiMeaning('諦')],
+    [wordMeaning('根気'), kanjiMeaning('粘')],
+    [wordMeaning('削減する'), kanjiMeaning('削')],
+    [kanjiMeaning('浸'), wordMeaning('ずぶ濡れ')],
+    [wordMeaning('ずぶ濡れ'), kanjiMeaning('濡')],
+    [kanjiMeaning('彙'), wordMeaning('収集する')],
+    [kanjiMeaning('縁'), wordMeaning('繋がる')],
+    [kanjiMeaning('鎖'), wordMeaning('繋げる')],
+    [kanjiMeaning('恨'), wordMeaning('憤慨する')],
+    [kanjiMeaning('斉'), wordMeaning('対等')],
+    [kanjiMeaning('躾'), wordMeaning('養成する')],
+    [kanjiMeaning('滅'), wordMeaning('台無し')],
+    [kanjiMeaning('提'), kanjiMeaning('案')],
+    [wordMeaning('取り締まり'), kanjiMeaning('監')],
+    [kanjiMeaning('励'), kanjiMeaning('奮')],
+    [kanjiMeaning('傑'), kanjiMeaning('佳')],
+    [wordMeaning('善良'), kanjiMeaning('徳')],
+    [kanjiMeaning('迫'), wordMeaning('差し掛かる')],
+    [wordMeaning('放り出す'), kanjiMeaning('棄')],
+    [wordMeaning('領域'), kanjiMeaning('圏')],
     // Round 6, N1 words and kanji.
     [wordMeaning('扱い'), wordMeaning('取り扱う')],
     [wordMeaning('締め切り'), wordMeaning('締め切る')],
