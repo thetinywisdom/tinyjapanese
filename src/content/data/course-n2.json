@@ -3782,6 +3782,82 @@
    ]
   },
   {
+   "char": "祭",
+   "level": "N2",
+   "meaning": "festival; celebration; worship",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "まつり",
+     "example": {
+      "word": "祭り",
+      "reading": "まつり",
+      "meaning": "festival",
+      "furigana": [
+       [
+        "祭",
+        "まつ"
+       ],
+       [
+        "り"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "さい",
+     "example": {
+      "word": "祭日",
+      "reading": "さいじつ",
+      "meaning": "national holiday",
+      "furigana": [
+       [
+        "祭",
+        "さい"
+       ],
+       [
+        "日",
+        "じつ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "示",
+     "name": "altar"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    },
+    {
+     "char": "小",
+     "name": "small"
+    },
+    {
+     "char": "癶",
+     "name": "footsteps"
+    }
+   ],
+   "grade": 3,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "まつり"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "さい"
+    }
+   ]
+  },
+  {
    "char": "緑",
    "level": "N2",
    "meaning": "green",
@@ -3936,86 +4012,6 @@
      "start": 1,
      "end": 2,
      "sound": "び"
-    }
-   ]
-  },
-  {
-   "char": "祭",
-   "level": "N2",
-   "meaning": "festival; celebration; worship",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "まつり",
-     "example": {
-      "word": "祭り",
-      "reading": "まつり",
-      "meaning": "festival",
-      "furigana": [
-       [
-        "祭",
-        "まつ"
-       ],
-       [
-        "り"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "さい",
-     "example": {
-      "word": "祭日",
-      "reading": "さいじつ",
-      "meaning": "national holiday",
-      "furigana": [
-       [
-        "祭",
-        "さい"
-       ],
-       [
-        "日",
-        "じつ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "示",
-     "name": "altar"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    },
-    {
-     "char": "小",
-     "name": "small"
-    },
-    {
-     "char": "人",
-     "name": "person (roof)"
-    },
-    {
-     "char": "癶",
-     "name": "footsteps"
-    }
-   ],
-   "grade": 3,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "まつり"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "さい"
     }
    ]
   },
@@ -7718,6 +7714,83 @@
    ]
   },
   {
+   "char": "塩",
+   "level": "N2",
+   "meaning": "salt",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "しお",
+     "example": {
+      "word": "塩",
+      "reading": "しお",
+      "meaning": "salt; common salt",
+      "furigana": [
+       [
+        "塩",
+        "しお"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "えん",
+     "example": {
+      "word": "食塩",
+      "reading": "しょくえん",
+      "meaning": "table salt",
+      "furigana": [
+       [
+        "食",
+        "しょく"
+       ],
+       [
+        "塩",
+        "えん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "皿",
+     "name": "dish"
+    },
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 4,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しお"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "えん"
+    }
+   ]
+  },
+  {
    "char": "清",
    "level": "N2",
    "meaning": "pure; purify; clean",
@@ -7990,87 +8063,6 @@
      "start": 1,
      "end": 2,
      "sound": "わ"
-    }
-   ]
-  },
-  {
-   "char": "塩",
-   "level": "N2",
-   "meaning": "salt",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "しお",
-     "example": {
-      "word": "塩",
-      "reading": "しお",
-      "meaning": "salt; common salt",
-      "furigana": [
-       [
-        "塩",
-        "しお"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "えん",
-     "example": {
-      "word": "食塩",
-      "reading": "しょくえん",
-      "meaning": "table salt",
-      "furigana": [
-       [
-        "食",
-        "しょく"
-       ],
-       [
-        "塩",
-        "えん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "皿",
-     "name": "dish"
-    },
-    {
-     "char": "土",
-     "name": "earth"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    }
-   ],
-   "grade": 4,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "しお"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "えん"
     }
    ]
   },
@@ -10058,6 +10050,63 @@
    ]
   },
   {
+   "char": "復",
+   "level": "N2",
+   "meaning": "restore; return to; revert",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ふく",
+     "example": {
+      "word": "回復",
+      "reading": "かいふく",
+      "meaning": "restoration; rehabilitation; recovery",
+      "furigana": [
+       [
+        "回",
+        "かい"
+       ],
+       [
+        "復",
+        "ふく"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "夂",
+     "name": "go"
+    },
+    {
+     "char": "彳",
+     "name": "step"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 5,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ふく"
+    }
+   ]
+  },
+  {
    "char": "技",
    "level": "N2",
    "meaning": "skill; art; craft",
@@ -11241,67 +11290,6 @@
      "start": 0,
      "end": 2,
      "sound": "みちびく"
-    }
-   ]
-  },
-  {
-   "char": "復",
-   "level": "N2",
-   "meaning": "restore; return to; revert",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "ふく",
-     "example": {
-      "word": "回復",
-      "reading": "かいふく",
-      "meaning": "restoration; rehabilitation; recovery",
-      "furigana": [
-       [
-        "回",
-        "かい"
-       ],
-       [
-        "復",
-        "ふく"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "夂",
-     "name": "go"
-    },
-    {
-     "char": "彳",
-     "name": "step"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    }
-   ],
-   "grade": 5,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "ふく"
     }
    ]
   },
@@ -23036,6 +23024,113 @@
    ]
   },
   {
+   "char": "乾",
+   "level": "N2",
+   "meaning": "dry; drought",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "かわく",
+     "example": {
+      "word": "乾く",
+      "reading": "かわく",
+      "meaning": "to get dry",
+      "furigana": [
+       [
+        "乾",
+        "かわ"
+       ],
+       [
+        "く"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "かん",
+     "example": {
+      "word": "乾電池",
+      "reading": "かんでんち",
+      "meaning": "dry cell battery",
+      "furigana": [
+       [
+        "乾",
+        "かん"
+       ],
+       [
+        "電",
+        "でん"
+       ],
+       [
+        "池",
+        "ち"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "かわかす",
+     "example": {
+      "word": "乾かす",
+      "reading": "かわかす",
+      "meaning": "to dry (clothes, etc.)",
+      "furigana": [
+       [
+        "乾",
+        "かわ"
+       ],
+       [
+        "かす"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "乙",
+     "name": "second"
+    },
+    {
+     "char": "十",
+     "name": "ten"
+    },
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "かわく"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "かん"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "かわかす"
+    }
+   ]
+  },
+  {
    "char": "凍",
    "level": "N2",
    "meaning": "freeze; frozen",
@@ -24053,117 +24148,6 @@
    ]
   },
   {
-   "char": "乾",
-   "level": "N2",
-   "meaning": "dry; drought",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "かわく",
-     "example": {
-      "word": "乾く",
-      "reading": "かわく",
-      "meaning": "to get dry",
-      "furigana": [
-       [
-        "乾",
-        "かわ"
-       ],
-       [
-        "く"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "かん",
-     "example": {
-      "word": "乾電池",
-      "reading": "かんでんち",
-      "meaning": "dry cell battery",
-      "furigana": [
-       [
-        "乾",
-        "かん"
-       ],
-       [
-        "電",
-        "でん"
-       ],
-       [
-        "池",
-        "ち"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "かわかす",
-     "example": {
-      "word": "乾かす",
-      "reading": "かわかす",
-      "meaning": "to dry (clothes, etc.)",
-      "furigana": [
-       [
-        "乾",
-        "かわ"
-       ],
-       [
-        "かす"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "乙",
-     "name": "second"
-    },
-    {
-     "char": "十",
-     "name": "ten"
-    },
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "かわく"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "かん"
-    },
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "かわかす"
-    }
-   ]
-  },
-  {
    "char": "咲",
    "level": "N2",
    "meaning": "blossom; bloom",
@@ -25070,7 +25054,7 @@
    "id": "1511790",
    "word": "片付ける",
    "reading": "かたづける",
-   "meaning": "to put in order; to tidy up",
+   "meaning": "to put in order; to tidy up; to clean up",
    "level": "N4",
    "kanji": [
     "片",
@@ -37698,7 +37682,7 @@
    "id": "1333040",
    "word": "終了する",
    "reading": "しゅうりょうする",
-   "meaning": "to end; to finish",
+   "meaning": "to end; to finish; to be finished",
    "level": "N2",
    "kanji": [
     "終",
@@ -47322,6 +47306,41 @@
       "だ。"
      ]
     ]
+   },
+   {
+    "ja": "私の命令は絶対だ。",
+    "en": "My orders are absolute.",
+    "furigana": [
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "の"
+     ],
+     [
+      "命",
+      "めい"
+     ],
+     [
+      "令",
+      "れい"
+     ],
+     [
+      "は"
+     ],
+     [
+      "絶",
+      "ぜっ"
+     ],
+     [
+      "対",
+      "たい"
+     ],
+     [
+      "だ。"
+     ]
+    ]
    }
   ],
   "低": [
@@ -49712,6 +49731,36 @@
     ]
    }
   ],
+  "復": [
+   {
+    "ja": "天気が回復した。",
+    "en": "The weather has improved.",
+    "furigana": [
+     [
+      "天",
+      "てん"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "が"
+     ],
+     [
+      "回",
+      "かい"
+     ],
+     [
+      "復",
+      "ふく"
+     ],
+     [
+      "した。"
+     ]
+    ]
+   }
+  ],
   "技": [
    {
     "ja": "私の兄は技師です。",
@@ -50269,36 +50318,6 @@
      ],
      [
       "をした。"
-     ]
-    ]
-   }
-  ],
-  "復": [
-   {
-    "ja": "天気が回復した。",
-    "en": "The weather has improved.",
-    "furigana": [
-     [
-      "天",
-      "てん"
-     ],
-     [
-      "気",
-      "き"
-     ],
-     [
-      "が"
-     ],
-     [
-      "回",
-      "かい"
-     ],
-     [
-      "復",
-      "ふく"
-     ],
-     [
-      "した。"
      ]
     ]
    }
@@ -55041,6 +55060,48 @@
     ]
    }
   ],
+  "乾": [
+   {
+    "ja": "あなたに乾杯！",
+    "en": "Here's to you!",
+    "furigana": [
+     [
+      "あなたに"
+     ],
+     [
+      "乾",
+      "かん"
+     ],
+     [
+      "杯",
+      "ぱい"
+     ],
+     [
+      "！"
+     ]
+    ]
+   },
+   {
+    "ja": "乾いたタオルを持ってきて。",
+    "en": "Bring me a dry towel.",
+    "furigana": [
+     [
+      "乾",
+      "かわ"
+     ],
+     [
+      "いたタオルを"
+     ],
+     [
+      "持",
+      "も"
+     ],
+     [
+      "ってきて。"
+     ]
+    ]
+   }
+  ],
   "塗": [
    {
     "ja": "恥の上塗りはよせ。",
@@ -55478,48 +55539,6 @@
      ],
      [
       "りませんか。"
-     ]
-    ]
-   }
-  ],
-  "乾": [
-   {
-    "ja": "あなたに乾杯！",
-    "en": "Here's to you!",
-    "furigana": [
-     [
-      "あなたに"
-     ],
-     [
-      "乾",
-      "かん"
-     ],
-     [
-      "杯",
-      "ぱい"
-     ],
-     [
-      "！"
-     ]
-    ]
-   },
-   {
-    "ja": "乾いたタオルを持ってきて。",
-    "en": "Bring me a dry towel.",
-    "furigana": [
-     [
-      "乾",
-      "かわ"
-     ],
-     [
-      "いたタオルを"
-     ],
-     [
-      "持",
-      "も"
-     ],
-     [
-      "ってきて。"
      ]
     ]
    }

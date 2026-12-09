@@ -68,6 +68,8 @@ test('kanji parts are named for the shape a learner sees', () => {
   for (const ch of [...'麦清毒績挟替喫籍債漬請錆狭峡潜契潔素俵爽青晴静情精積責表来妹味未昧魅夫賛難']) notThere[ch] = '亠'
   // 奏's lower half is 夭, not 禾; 毎's top is ノ and 一, not 人; 余's lower part is drawn like 木.
   Object.assign(notThere, { 奏: '禾', 悔: '人' })
+  // 𠂉 is ノ and 一; the 人 KRADFILE adds isn't there to find.
+  for (const ch of [...'塩復乾祭傷腹']) notThere[ch] = '人'
   for (const ch of ['徐', '斜']) {
     expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('禾')
     expect(card(ch).parts?.map((p) => p.char), ch).toContain('木')
@@ -118,6 +120,7 @@ test('covered words show the same split as everywhere else', () => {
   expect(n2c.examples['乾'].map((e) => e.ja)).toContain('乾いたタオルを持ってきて。')
   expect(n1c.examples['遜'].map((e) => e.ja)).toContain('彼の謙遜さは賞賛に値する。')
   expect(n1c.examples['懐'].map((e) => e.ja)).toContain('彼は懐が暖かいらしい。')
+  expect(n2c.examples['令'].map((e) => e.ja)).toContain('私の命令は絶対だ。')
   // 好況 and 一別 dropped glosses that matched a different word's noun.
   expect(n1c.words.find((w) => w.id === '1277620')!.meaning).not.toContain('prosperity')
   expect(n1c.words.find((w) => w.id === '1166400')!.meaning).not.toContain('separation')
@@ -246,6 +249,50 @@ test('kanji and word meanings that mean the same never show up together as two r
     [wordMeaning('共感する'), wordMeaning('同感')],
     [wordMeaning('勘違いする'), wordMeaning('行き違い')],
     [wordMeaning('脅かす'), wordMeaning('驚かす')],
+    // Round 9.
+    [wordMeaning('終了する'), wordMeaning('仕上がる')],
+    [wordMeaning('片付ける'), wordMeaning('清掃する')],
+    [wordMeaning('功績'), wordMeaning('達成する')],
+    [wordMeaning('業績'), wordMeaning('果たす')],
+    [wordMeaning('富む'), wordMeaning('富')],
+    [wordMeaning('欠乏する'), wordMeaning('欠く')],
+    [wordMeaning('合致する'), wordMeaning('同意する')],
+    [wordMeaning('即する'), wordMeaning('合意する')],
+    [wordMeaning('共鳴する'), wordMeaning('共感する')],
+    [wordMeaning('志す'), wordMeaning('志向する')],
+    [wordMeaning('受け止める'), wordMeaning('反応する')],
+    [wordMeaning('大げさ'), wordMeaning('誇張する')],
+    [wordMeaning('美'), kanjiMeaning('佳')],
+    [wordMeaning('幼稚'), kanjiMeaning('稚')],
+    [kanjiMeaning('償'), wordMeaning('弁償する')],
+    [wordMeaning('縮める'), kanjiMeaning('縮')],
+    [wordMeaning('縮まる'), kanjiMeaning('縮')],
+    [wordMeaning('麻痺する'), kanjiMeaning('痺')],
+    [kanjiMeaning('捗'), wordMeaning('進度')],
+    [kanjiMeaning('衛'), wordMeaning('防衛する')],
+    [kanjiMeaning('諾'), wordMeaning('合意する')],
+    [wordMeaning('出くわす'), kanjiMeaning('遭')],
+    [wordMeaning('冷やかす'), kanjiMeaning('揶')],
+    [wordMeaning('頂'), kanjiMeaning('岳')],
+    [wordMeaning('坊さん'), kanjiMeaning('坊')],
+    [wordMeaning('下痢する'), kanjiMeaning('痢')],
+    [kanjiMeaning('撮'), wordMeaning('撮影する')],
+    [wordMeaning('器具'), kanjiMeaning('器')],
+    [wordMeaning('司る'), kanjiMeaning('司')],
+    [kanjiMeaning('丁'), wordMeaning('丁目')],
+    [wordMeaning('孝行する'), kanjiMeaning('孝')],
+    [wordMeaning('天皇'), kanjiMeaning('皇')],
+    [wordMeaning('官僚'), kanjiMeaning('吏')],
+    [wordMeaning('廃棄する'), kanjiMeaning('棄')],
+    [wordMeaning('略奪する'), kanjiMeaning('奪')],
+    [wordMeaning('就任する'), kanjiMeaning('就')],
+    [kanjiMeaning('妊'), wordMeaning('妊娠する')],
+    [wordMeaning('消耗する'), kanjiMeaning('耗')],
+    [wordMeaning('該当する'), kanjiMeaning('該')],
+    [kanjiMeaning('卸'), wordMeaning('卸す')],
+    [wordMeaning('訴え'), kanjiMeaning('訴')],
+    [kanjiMeaning('率'), wordMeaning('統率する')],
+    [kanjiMeaning('看'), wordMeaning('看病する')],
     // Round 8.
     [wordMeaning('全般'), kanjiMeaning('般')],
     [wordMeaning('住居'), wordMeaning('家屋')],
