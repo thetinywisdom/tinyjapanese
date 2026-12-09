@@ -14,11 +14,13 @@ import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
+import { Pieces } from '@/components/learn/Ruby'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
 import { practiceVerbs } from '@/learn/counts'
 import { GRAMMAR_COMING, GRAMMAR_LAST, useGrammar, useGrammarFailed } from '@/content/grammar'
-import { grammarCounts, grammarId, nextGrammar } from '@/learn/grammar'
+import { grammarCounts, grammarId, grammarWait, nextGrammar } from '@/learn/grammar'
+import { WAIT } from '@/learn/wait-words'
 import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
 import { fillLevel, learnAll } from '@/learn/schedule'
@@ -53,6 +55,28 @@ function GrammarPage({ seed }: { seed?: number }) {
   useEffect(() => {
     if (step.kind === 'done' || step.kind === 'ready') heading.current?.focus()
   }, [step.kind])
+
+  // The next pattern is built on a verb form not learned yet: no lesson, the way to that form instead.
+  const wait = grammarWait(progress)
+  if (!items.length && wait)
+    return (
+      <EmptyState
+        icon={Leaf}
+        title={WAIT.title}
+        note={
+          <>
+            <span lang="ja" className="mb-2 block font-jp text-xl text-foreground">
+              {wait.pattern.furigana ? <Pieces text={wait.pattern.furigana} /> : wait.pattern.pattern}
+            </span>
+            {WAIT.note(wait.forms)}
+          </>
+        }
+        actions={[
+          { to: '/verbs', label: WAIT.button(wait.forms), primary: true },
+          { to: '/', label: 'Back to Today' },
+        ]}
+      />
+    )
 
   if (!items.length)
     return (
@@ -159,6 +183,12 @@ function GrammarPage({ seed }: { seed?: number }) {
         <ProgressMeter done={learned} from={learned - items.length} total={total} text={`${level} grammar`} />
       </Card>
       <BottomBar>
+        {/* When the next pattern waits for a verb form, the way on is that form. */}
+        {!upcoming.length && wait && (
+          <Button asChild className={bigButton}>
+            <Link to="/verbs">{WAIT.button(wait.forms)}</Link>
+          </Button>
+        )}
         {upcoming.length > 0 && (
           <Button
             className={bigButton}

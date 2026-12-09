@@ -1,5 +1,5 @@
 import { Leaf } from 'lucide-react'
-import { useEffect, useId, useState } from 'react'
+import { Fragment, useEffect, useId, useState } from 'react'
 import { Link, Navigate } from 'react-router'
 import { PracticeSheet } from './practice/PracticeSheet'
 import { entranceDelay, fitRow, ItemRow } from '@/components/learn/ItemRow'
@@ -7,7 +7,9 @@ import { useWidth } from './progress/parts'
 import { ProgressMeter } from '@/components/learn/ProgressMeter'
 import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
 import { GRAMMAR_COMING, GRAMMAR_LAST } from '@/content/grammar'
-import { grammarCounts, nextGrammar } from '@/learn/grammar'
+import { furthestBehind } from '@/learn/behind'
+import { grammarCounts, grammarUpNext, grammarWait, nextGrammar } from '@/learn/grammar'
+import { WAIT } from '@/learn/wait-words'
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Pieces } from '@/components/learn/Ruby'
@@ -97,17 +99,160 @@ function HomePage() {
   const onKana = start === 'kana' && kanaLearned < kanaTotal
   const form = nextForm(progress)
   const grammarNext = nextGrammar(progress)
-  const grammarLevel = grammarNext[0]?.level ?? 'N4'
+  // While the next pattern waits for a verb form there is no grammar lesson: the card shows that pattern and its form.
+  const wait = grammarWait(progress)
+  const grammarLevel = grammarUpNext(progress)?.level ?? 'N4'
   const grammarCount = grammarCounts(progress, grammarLevel)
 
   // The first visit starts with the welcome and its level check.
   if (choosing) return <Navigate to="/welcome" replace />
+
+  // A path that has fallen behind the kanji swaps places with Learn new, worked out as Today opens (no motion for it).
+  // With no review due its button is the filled one; with a review due, Start review keeps that.
+  const lead = furthestBehind(course, progress)
+  const filled = (area: typeof lead) => (lead === area && !round.length ? 'default' : 'secondary')
 
   const pathMeter = onKana ? (
     <ProgressMeter done={kanaLearned} total={kanaTotal} text="Kana" />
   ) : (
     <ProgressMeter done={kanjiLearned} total={kanjiTotal} text={`${level} kanji`} />
   )
+  // Usual order: Learn new, Review, Verb forms, Grammar. A path that is behind goes first and Learn new last; Review
+  // stays second. The DOM order changes, so the keyboard and the stagger follow what the eye sees.
+  type Group = 'learn' | 'review' | 'verbs' | 'grammar'
+  const at: Group[] = !lead ? ['learn', 'review', 'verbs', 'grammar'] : [lead, 'review', lead === 'verbs' ? 'grammar' : 'verbs', 'learn']
+  // Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson.
+  const groups = {
+    learn: (
+      <HomeGroup label="Learn new" order={order(at.indexOf('learn'))}>
+        {upcoming.length ? (
+          <>
+            {/* One row, like Review's: when the lesson's tiles don't all fit, the last few become a +N stack. */}
+            <ItemRow
+              items={upcoming.slice(0, fitRow(upcoming, learnWidth))}
+              more={upcoming.length - fitRow(upcoming, learnWidth)}
+              rowRef={learnRow}
+              label={`Your next ${describeItems(upcoming)}`}
+              className="justify-start"
+            />
+            {pathMeter}
+            {/* With reviews due, Start review gets the filled button: reviews keep what you’ve learned. With none due, a path
+                  that is behind takes it. */}
+            <Button asChild variant={round.length || lead ? 'secondary' : 'default'} className={bigButton}>
+              <Link to="/learn">Start lesson</Link>
+            </Button>
+          </>
+        ) : (
+          <>
+            <p className="text-base">{allLearnedText}</p>
+            {pathMeter}
+          </>
+        )}
+      </HomeGroup>
+    ),
+    review: (
+      <HomeGroup label="Review" order={order(at.indexOf('review'))}>
+        {round.length ? (
+          <>
+            <ItemRow
+              items={dueTiles}
+              more={dueAll.length - dueTiles.length}
+              rowRef={reviewRow}
+              label={`${listOf(readyKinds)} to review`}
+              levelOf={(i) => fillLevel(progress.items[i.id])}
+              className="justify-start"
+            />
+            {/* No line here: an empty row keeps Start review level with Start lesson beside it. */}
+            <div aria-hidden="true" className="hidden sm:block" />
+            <div className="grid content-start gap-1">
+              <Button asChild className={bigButton}>
+                <Link to="/review">Start review</Link>
+              </Button>
+              <Button variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setPractice(true)}>
+                Practice freely
+              </Button>
+            </div>
+          </>
+        ) : (
+          // All caught up: a quiet mark, and practice as the one way forward.
+          <div className="my-auto flex flex-col items-center gap-3 py-2 text-center sm:row-span-3">
+            <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary/70">
+              <Leaf className="size-6" strokeWidth={2} />
+            </span>
+            <p className="text-base font-medium">You’re all caught up</p>
+            <Button variant="secondary" className={`${bigButton} mt-1`} onClick={() => setPractice(true)}>
+              Practice anyway
+            </Button>
+          </div>
+        )}
+      </HomeGroup>
+    ),
+    verbs: !onKana && (
+      <HomeGroup label="Verb forms" order={order(at.indexOf('verbs'))}>
+        {form ? (
+          <p className="flex flex-wrap items-baseline gap-x-2">
+            <span lang="ja" className="font-jp text-xl">
+              〜{form.ending}
+            </span>
+            <span className="text-base text-muted-foreground">{form.name}</span>
+          </p>
+        ) : (
+          <p className="text-base">You’ve learned every verb form.</p>
+        )}
+        <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="Verb forms" />
+        {form && (
+          <div className="grid content-start gap-1">
+            <Button asChild variant={filled('verbs')} className={bigButton}>
+              <Link to="/verbs">Learn this form</Link>
+            </Button>
+            {formsLearned(progress) === 0 && <TestLink to="/placement/verbs" />}
+          </div>
+        )}
+      </HomeGroup>
+    ),
+    grammar: !onKana && (
+      <HomeGroup label="Grammar" order={order(at.indexOf('grammar'))}>
+        {wait ? (
+          <>
+            <p lang="ja" className="font-jp text-xl">
+              {wait.pattern.furigana ? <Pieces text={wait.pattern.furigana} /> : wait.pattern.pattern}
+            </p>
+            <p className="-mt-2 text-base text-muted-foreground">{WAIT.line(wait.forms)}</p>
+          </>
+        ) : grammarNext.length ? (
+          <p lang="ja" className="flex flex-wrap gap-x-3 font-jp text-xl">
+            {grammarNext.map((p) => (
+              <span key={p.id}>{p.furigana ? <Pieces text={p.furigana} /> : p.pattern}</span>
+            ))}
+          </p>
+        ) : (
+          <p className="text-base">
+            You’ve learned every grammar pattern up to {GRAMMAR_LAST}.{GRAMMAR_COMING && ` ${GRAMMAR_COMING} is coming.`}
+          </p>
+        )}
+        <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar`} />
+        {wait ? (
+          <div className="grid content-start gap-1">
+            <Button asChild variant="secondary" className={bigButton}>
+              <Link to="/verbs">{WAIT.button(wait.forms)}</Link>
+            </Button>
+          </div>
+        ) : (
+          grammarNext.length > 0 && (
+            <div className="grid content-start gap-1">
+              <Button asChild variant={filled('grammar')} className={bigButton}>
+                <Link to="/grammar">
+                  Learn {grammarNext.length} {grammarNext.length === 1 ? 'pattern' : 'patterns'}
+                </Link>
+              </Button>
+              {grammarCount.learned === 0 && grammarLevel === 'N5' && <TestLink to="/placement/grammar" />}
+            </div>
+          )
+        )}
+      </HomeGroup>
+    ),
+  }
+
   return (
     <main className="mx-auto flex w-full max-w-[720px] flex-col gap-8 px-4 pt-[env(safe-area-inset-top)] pb-8 sm:px-6">
       <h1 className="sr-only">Komichi</h1>
@@ -116,115 +261,9 @@ function HomePage() {
         <Logo stone={18} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
-        <HomeGroup label="Learn new" order={order(0)}>
-          {upcoming.length ? (
-            <>
-              {/* One row, like Review's: when the lesson's tiles don't all fit, the last few become a +N stack. */}
-              <ItemRow
-                items={upcoming.slice(0, fitRow(upcoming, learnWidth))}
-                more={upcoming.length - fitRow(upcoming, learnWidth)}
-                rowRef={learnRow}
-                label={`Your next ${describeItems(upcoming)}`}
-                className="justify-start"
-              />
-              {pathMeter}
-              {/* With reviews due, Start review gets the filled button: reviews keep what you’ve learned. */}
-              <Button asChild variant={round.length ? 'secondary' : 'default'} className={bigButton}>
-                <Link to="/learn">Start lesson</Link>
-              </Button>
-            </>
-          ) : (
-            <>
-              <p className="text-base">{allLearnedText}</p>
-              {pathMeter}
-            </>
-          )}
-        </HomeGroup>
-        <HomeGroup label="Review" order={order(1)}>
-          {round.length ? (
-            <>
-              <ItemRow
-                items={dueTiles}
-                more={dueAll.length - dueTiles.length}
-                rowRef={reviewRow}
-                label={`${listOf(readyKinds)} to review`}
-                levelOf={(i) => fillLevel(progress.items[i.id])}
-                className="justify-start"
-              />
-              {/* No line here: an empty row keeps Start review level with Start lesson beside it. */}
-              <div aria-hidden="true" className="hidden sm:block" />
-              <div className="grid content-start gap-1">
-                <Button asChild className={bigButton}>
-                  <Link to="/review">Start review</Link>
-                </Button>
-                <Button variant="ghost" className="h-11 rounded-full text-base font-medium text-muted-foreground" onClick={() => setPractice(true)}>
-                  Practice freely
-                </Button>
-              </div>
-            </>
-          ) : (
-            // All caught up: a quiet mark, and practice as the one way forward.
-            <div className="my-auto flex flex-col items-center gap-3 py-2 text-center sm:row-span-3">
-              <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary/70">
-                <Leaf className="size-6" strokeWidth={2} />
-              </span>
-              <p className="text-base font-medium">You’re all caught up</p>
-              <Button variant="secondary" className={`${bigButton} mt-1`} onClick={() => setPractice(true)}>
-                Practice anyway
-              </Button>
-            </div>
-          )}
-        </HomeGroup>
-        {/* Two more paths, once kana can be read: verb forms, one a lesson, and grammar, three patterns a lesson. */}
-        {!onKana && (
-          <HomeGroup label="Verb forms" order={order(2)}>
-            {form ? (
-              <p className="flex flex-wrap items-baseline gap-x-2">
-                <span lang="ja" className="font-jp text-xl">
-                  〜{form.ending}
-                </span>
-                <span className="text-base text-muted-foreground">{form.name}</span>
-              </p>
-            ) : (
-              <p className="text-base">You’ve learned every verb form.</p>
-            )}
-            <ProgressMeter done={formsLearned(progress)} total={FORMS.length} text="Verb forms" />
-            {form && (
-              <div className="grid content-start gap-1">
-                <Button asChild variant="secondary" className={bigButton}>
-                  <Link to="/verbs">Learn this form</Link>
-                </Button>
-                {formsLearned(progress) === 0 && <TestLink to="/placement/verbs" />}
-              </div>
-            )}
-          </HomeGroup>
-        )}
-        {!onKana && (
-          <HomeGroup label="Grammar" order={order(3)}>
-            {grammarNext.length ? (
-              <p lang="ja" className="flex flex-wrap gap-x-3 font-jp text-xl">
-                {grammarNext.map((p) => (
-                  <span key={p.id}>{p.furigana ? <Pieces text={p.furigana} /> : p.pattern}</span>
-                ))}
-              </p>
-            ) : (
-              <p className="text-base">
-                You’ve learned every grammar pattern up to {GRAMMAR_LAST}.{GRAMMAR_COMING && ` ${GRAMMAR_COMING} is coming.`}
-              </p>
-            )}
-            <ProgressMeter done={grammarCount.learned} total={grammarCount.total} text={`${grammarLevel} grammar`} />
-            {grammarNext.length > 0 && (
-              <div className="grid content-start gap-1">
-                <Button asChild variant="secondary" className={bigButton}>
-                  <Link to="/grammar">
-                    Learn {grammarNext.length} {grammarNext.length === 1 ? 'pattern' : 'patterns'}
-                  </Link>
-                </Button>
-                {grammarCount.learned === 0 && grammarLevel === 'N5' && <TestLink to="/placement/grammar" />}
-              </div>
-            )}
-          </HomeGroup>
-        )}
+        {at.map((k) => (
+          <Fragment key={k}>{groups[k]}</Fragment>
+        ))}
       </div>
       <PracticeSheet open={practice} onOpenChange={setPractice} />
     </main>
