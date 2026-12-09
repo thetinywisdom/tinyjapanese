@@ -16,7 +16,7 @@ test('the content has no errors', () => {
 
 test('has every kanji and word', () => {
   expect(kanji).toHaveLength(2012)
-  expect(words).toHaveLength(5531)
+  expect(words).toHaveLength(5583)
 })
 
 test('every kanji, N5 to N1, can be taught', () => {

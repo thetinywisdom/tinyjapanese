@@ -36,7 +36,7 @@ test('one row per section, each with learned out of total', () => {
   renderAt('/progress')
   expect(screen.getByRole('button', { name: /All tiles/ })).toBeInTheDocument()
   const names = rows()
-  expect(names.slice(0, 4)).toEqual(['Hiragana, 0 of 104 learned', 'Katakana, 0 of 104 learned', 'N5 kanji, 23 of 80 learned', expect.stringMatching(/^N5 words, \d+ of 97 learned$/)])
+  expect(names.slice(0, 4)).toEqual(['Hiragana, 0 of 104 learned', 'Katakana, 0 of 104 learned', 'N5 kanji, 23 of 80 learned', expect.stringMatching(/^N5 words, \d+ of 113 learned$/)])
   expect(names).toContain('Verb forms, 0 of 16 learned')
   expect(names).toContain('N5 grammar, 0 of 94 learned')
   const legend = screen.getByRole('list', { name: 'What the tiles mean' })

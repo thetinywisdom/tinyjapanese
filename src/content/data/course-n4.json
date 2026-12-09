@@ -11804,6 +11804,27 @@
    ]
   },
   {
+   "id": "1582820",
+   "word": "入口",
+   "reading": "いりぐち",
+   "meaning": "entrance; entry",
+   "level": "N5",
+   "kanji": [
+    "入",
+    "口"
+   ],
+   "furigana": [
+    [
+     "入",
+     "いり"
+    ],
+    [
+     "口",
+     "ぐち"
+    ]
+   ]
+  },
+  {
    "id": "1287420",
    "word": "黒い",
    "reading": "くろい",
@@ -11819,6 +11840,70 @@
     ],
     [
      "い"
+    ]
+   ]
+  },
+  {
+   "id": "1318610",
+   "word": "自分",
+   "reading": "じぶん",
+   "meaning": "myself; yourself; oneself",
+   "level": "N5",
+   "kanji": [
+    "自",
+    "分"
+   ],
+   "furigana": [
+    [
+     "自",
+     "じ"
+    ],
+    [
+     "分",
+     "ぶん"
+    ]
+   ]
+  },
+  {
+   "id": "1253020",
+   "word": "とり肉",
+   "reading": "とりにく",
+   "meaning": "chicken (meat)",
+   "level": "N5",
+   "kanji": [
+    "肉"
+   ],
+   "furigana": [
+    [
+     "とり"
+    ],
+    [
+     "肉",
+     "にく"
+    ]
+   ]
+  },
+  {
+   "id": "2005860",
+   "word": "もう一度",
+   "reading": "もういちど",
+   "meaning": "once more; again",
+   "level": "N5",
+   "kanji": [
+    "一",
+    "度"
+   ],
+   "furigana": [
+    [
+     "もう"
+    ],
+    [
+     "一",
+     "いち"
+    ],
+    [
+     "度",
+     "ど"
     ]
    ]
   },
@@ -12557,6 +12642,91 @@
    ]
   },
   {
+   "id": "1155090",
+   "word": "以外",
+   "reading": "いがい",
+   "meaning": "except; other than",
+   "level": "N4",
+   "kanji": [
+    "以",
+    "外"
+   ],
+   "furigana": [
+    [
+     "以",
+     "い"
+    ],
+    [
+     "外",
+     "がい"
+    ]
+   ]
+  },
+  {
+   "id": "1242970",
+   "word": "金持ち",
+   "reading": "かねもち",
+   "meaning": "rich person",
+   "level": "N4",
+   "kanji": [
+    "金",
+    "持"
+   ],
+   "furigana": [
+    [
+     "金",
+     "かね"
+    ],
+    [
+     "持",
+     "も"
+    ],
+    [
+     "ち"
+    ]
+   ]
+  },
+  {
+   "id": "1335080",
+   "word": "十分",
+   "reading": "じゅうぶん",
+   "meaning": "enough; sufficient; plenty",
+   "level": "N4",
+   "kanji": [
+    "十",
+    "分"
+   ],
+   "furigana": [
+    [
+     "十",
+     "じゅう"
+    ],
+    [
+     "分",
+     "ぶん"
+    ]
+   ]
+  },
+  {
+   "id": "1454670",
+   "word": "特に",
+   "reading": "とくに",
+   "meaning": "particularly; especially",
+   "level": "N4",
+   "kanji": [
+    "特"
+   ],
+   "furigana": [
+    [
+     "特",
+     "とく"
+    ],
+    [
+     "に"
+    ]
+   ]
+  },
+  {
    "id": "1365250",
    "word": "親切",
    "reading": "しんせつ",
@@ -12858,6 +13028,27 @@
     [
      "気",
      "き"
+    ]
+   ]
+  },
+  {
+   "id": "1222590",
+   "word": "気分",
+   "reading": "きぶん",
+   "meaning": "feeling; mood",
+   "level": "N4",
+   "kanji": [
+    "気",
+    "分"
+   ],
+   "furigana": [
+    [
+     "気",
+     "き"
+    ],
+    [
+     "分",
+     "ぶん"
     ]
    ]
   },
@@ -14055,6 +14246,7 @@
   "1404700": "足",
   "1404975": "早",
   "1407460": "多",
+  "1407980": "多",
   "1409140": "体",
   "1410590": "待",
   "1411160": "貸",
@@ -14648,6 +14840,11 @@
    "word": "多い",
    "reading": "おおい",
    "meaning": "many; numerous"
+  },
+  "1407980": {
+   "word": "多分",
+   "reading": "たぶん",
+   "meaning": "probably; likely; perhaps"
   },
   "1409140": {
    "word": "体",
