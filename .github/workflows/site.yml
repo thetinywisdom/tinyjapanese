@@ -46,3 +46,14 @@ jobs:
           KIT_API_KEY: ${{ secrets.KIT_API_KEY }}
       - name: Deploy the redirect from the other addresses
         run: npx --yes wrangler@4 deploy -c site/redirect/wrangler.jsonc
+      - name: Check the live site sets no cookies (the Privacy page says "We don't set cookies")
+        run: |
+          sleep 20
+          fail=0
+          for req in "GET https://getkomichi.com/" "GET https://getkomichi.com/credits/" "POST https://getkomichi.com/api/subscribe" "GET https://getkomichi.app/"; do
+            set -- $req
+            # The POST sends an empty body, which the endpoint refuses before it reaches Kit: nobody is signed up.
+            if [ "$1" = POST ]; then h=$(curl -sS -o /dev/null -D - -X POST -H 'content-type: application/json' --data '{}' "$2"); else h=$(curl -sS -o /dev/null -D - "$2"); fi
+            if printf '%s' "$h" | grep -qi '^set-cookie:'; then echo "::error::$1 $2 sets a cookie:"; printf '%s' "$h" | grep -i '^set-cookie:'; fail=1; else echo "ok, no cookie: $1 $2"; fi
+          done
+          exit $fail

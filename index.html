@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Komichi</title>
     <meta name="description" content="Japanese in tiny lessons, at your own pace." />
-    <meta name="theme-color" content="#0a0f1b" />
+    <meta name="theme-color" content="#f0f7ff" />
     <link rel="preload" href="/fonts/zen-maru-gothic-500.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/zen-maru-gothic-700.woff2" as="font" type="font/woff2" crossorigin />
     <script>
-      // Set the saved appearance and colour theme before the first paint (default dark), so the page never flashes light.
+      // Set the saved appearance and colour theme before the first paint (default light), so the page never flashes the wrong one.
       try {
         var s = JSON.parse(localStorage.getItem('tj.progress') || '{}').settings || {}
-        var t = s.theme || 'dark'
+        var t = s.theme || 'light'
         var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
         document.documentElement.classList.toggle('dark', dark)
         if (s.color === 'midori' || s.color === 'kin') document.documentElement.dataset.theme = s.color

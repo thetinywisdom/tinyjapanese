@@ -531,7 +531,7 @@ export default function Welcome() {
               {prev && <StepBack label="Previous step" onClick={back} />}
               {result.start !== 'kana' ? (
                 <Button key="continue" className={cn(bigButton, 'tj-onb-in flex-1')} onClick={() => begin(result.start, '/placement/first', { miss: miss! })}>
-                  Continue to verb test
+                  Continue to verb forms
                 </Button>
               ) : (
                 <Button key="first" className={cn(bigButton, 'tj-onb-in flex-1')} onClick={() => begin(result.start, '/learn')}>

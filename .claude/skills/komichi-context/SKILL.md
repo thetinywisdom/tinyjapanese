@@ -160,16 +160,20 @@ The full voice guide is the komichi-voice skill (`/mnt/project-files/writing/kom
 - **No pressure tactics:** no countdowns, fake scarcity, "only 3 spots left", or invites traded for shares.
 - **Privacy:** no account and no analytics in the app; progress stays on the device. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
 
-Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $39 and a lifetime license at $99, with no monthly plan. Beta testers get 40% off, always: $23 a year or $59 one time.
+Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $60 and a lifetime license at $120, with no monthly plan. Beta testers get 40% off, always: $36 a year or $72 one time.
 
 Rules for every discount line (the Writer owns the words):
-1. Always show the full price beside the beta price ("$23 a year instead of $39", "$59 one time instead of $99"), or say "40% off the full price".
+1. Always show the full price beside the beta price ("$36 a year instead of $60", "$72 one time instead of $120"), or say "40% off the full price".
 2. "Always" means every renewal stays at the beta price, even after a break. Write "40% off, always", never the idiom "for good".
 3. Never "limited", "only N spots", "ends soon", a countdown or a deadline. Repeating the line around the page is fine.
 4. Don't imply anyone can pay today: paid plans open later, and learning is free up to N5 now. The button stays "Get your invite".
 5. It's true for every sign-up: anyone who joins the beta gets it.
 
-Still open: how a paid plan unlocks without an account, and the payment provider.
+Payment provider: Creem (decided 2026-12-09). It's the merchant of record and collects and pays sales tax and VAT. The ties check found no ties. Prices stay in USD for now.
+
+Refunds: none (decided 2026-12-09). Payments aren't refunded, except where the law requires it. Komichi is free up to N5 so people can try it before they pay. A yearly plan can be cancelled any time and runs to the end of the paid year. A payment that Creem or a bank reverses ends the plan.
+
+Still open: how a paid plan unlocks without an account.
 
 ## Marketing and positioning
 
@@ -237,7 +241,7 @@ Never attack or mock a competitor by name in public copy. Many learners use them
 - Furigana on every kanji; stroke-order writing practice.
 - Works offline, installs on a phone, no account, progress stays on the device, backup and restore.
 - Three colour themes, light and dark.
-- Free up to N5; invite-only closed beta; beta testers get 40% off, always ($23 a year instead of $39, $59 one time instead of $99).
+- Free up to N5; invite-only closed beta; beta testers get 40% off, always ($36 a year instead of $60, $72 one time instead of $120).
 
 **Never claim or show:**
 
@@ -280,8 +284,8 @@ The live web address still uses the old `tinyjapanese` name and isn't gated yet,
 
 These are undecided. Don't answer them in copy; ask the owner.
 
-- [x] Prices: $39 a year, $99 lifetime, no monthly plan. Beta testers 40% off, always. Decided 2026-12-09, public from 2026-12-09.
-- [ ] Payment provider.
+- [x] Prices: $60 a year, $120 lifetime, no monthly plan. Beta testers 40% off, always. Decided 2026-12-09, public from 2026-12-09.
+- [x] Payment provider: Creem (2026-12-09).
 - [ ] How a paid plan unlocks without an account.
 - [ ] Beta start date, batch sizes and how invites are paced.
 - [ ] Whether social posts may show the N2/N1 content as finished, given N2 and N1 grammar are partial.

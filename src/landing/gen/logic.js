@@ -223,6 +223,22 @@ class Component extends DCLogic {
     });
   }
   // Light is the default; dark only when the visitor picks it (the choice is remembered).
+  // The nav sticks to the top; its backing shows once the page has scrolled. Its invite link goes to the
+  // hero's email field (or the line saying you're on the list) and puts the cursor there.
+  navWatch() {
+    var nav = document.querySelector('.n12'); if (!nav) return;
+    var on = function () { nav.classList.toggle('stuck', window.scrollY > 8); };
+    window.addEventListener('scroll', on, { passive: true }); on();
+    var pill = nav.querySelector(".pill12");
+    if (pill) pill.addEventListener('click', function (e) {
+      // The first screen asks for the email in the level check's result; the pill goes to the last form, #join.
+      var to = document.querySelector('#emf11') || document.querySelector('#join [tabindex]') || document.querySelector('#join');
+      if (!to) return; e.preventDefault();
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      to.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(function () { to.focus({ preventScroll: true }); }, rm ? 0 : 450);
+    });
+  }
   modeInit() {
     var m = ''; try { m = localStorage.getItem('komichi-mode') || ''; } catch (e) {}
     if (m !== 'dark') m = 'light';
@@ -238,11 +254,15 @@ class Component extends DCLogic {
     var cards = Array.prototype.slice.call(st.querySelectorAll('.fanc12')), labs = Array.prototype.slice.call(st.querySelectorAll('.fanl12'));
     var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     var cl = function (x) { return Math.min(1, Math.max(0, x)); };
-    var geo = null, cur = null, raf = 0;
+    var geo = null, geo0 = null, cur = null, raf = 0;
+    // On a phone one card fills the width, so the group label rides pinned above it instead of in the row.
+    var cap = document.createElement('div'); cap.className = 'fancap12'; cap.setAttribute('aria-hidden', 'true');
+    cap.innerHTML = '<span class="fct12"></span><span class="fcd12"></span>'; pin.appendChild(cap);
+    var capT = cap.firstChild, capD = cap.lastChild, capKey = '';
     // Lay the headline and the three groups out in one row; scrolling down moves the row sideways.
     function measure() {
       var W = pin.clientWidth, H = pin.clientHeight, n = W < 760;
-      var w = Math.min(n ? Math.min(280, W * 0.74) : Math.min(280, H * 0.42), (H - 150) / 1.92);
+      var w = Math.min(n ? Math.min(360, W * 0.84) : Math.min(280, H * 0.42), (H - 150) / 1.92);
       var pad = Math.max(16, W * 0.05), gapC = n ? 16 : 24, gapG = n ? 40 : 72, x = pad, pos = [], mh = [0, 0, 0], lx = [];
       big.style.left = x + 'px'; x += big.offsetWidth + gapG;
       cards.forEach(function (c) {
@@ -253,6 +273,8 @@ class Component extends DCLogic {
         pos.push({ c: c, x: x, h: h }); x += w + gapC;
       });
       var max = Math.max(0, x - gapC + pad - W);
+      geo0 = { n: n, mh: mh };
+      cap.style.top = Math.max(88, H / 2 - Math.max(mh[0], mh[1], mh[2]) / 2 + 12 - 76) + 'px';
       labs.forEach(function (l) { var g = +l.dataset.g; l.style.transform = 'translate(' + lx[g] + 'px,' + (H / 2 - mh[g] / 2 + 12 - 36) + 'px)'; });
       geo = { W: W, H: H, w: w, pos: pos, max: max };
     }
@@ -264,6 +286,19 @@ class Component extends DCLogic {
         var mid = p.x + off + geo.w / 2 - geo.W / 2, s = 1 - Math.min(0.1, Math.abs(mid) / geo.W * 0.2);
         p.c.style.transform = 'translate(' + p.x + 'px,' + (geo.H / 2 - p.h / 2 + 12) + 'px) scale(' + s + ') rotate(' + (mid / geo.W * 3) + 'deg)';
       });
+      if (geo0 && geo0.n) {
+        // The card nearest the middle names the group; the caption shows once the headline has gone.
+        var best = null, bd = 1e9; geo.pos.forEach(function (p) { var d = Math.abs(p.x + off + geo.w / 2 - geo.W / 2); if (d < bd) { bd = d; best = p; } });
+        var on = best && bd < geo.w * 0.75, g = on ? +best.c.dataset.g : -1, i = on ? +best.c.dataset.i : -1, key = g + ':' + i;
+        cap.classList.toggle('on', on);
+        if (on && key !== capKey) {
+          var gk = capKey.split(':')[0]; capKey = key;
+          var lab = labs.filter(function (l) { return +l.dataset.g === g; })[0];
+          if (String(g) !== gk) { capT.textContent = lab ? lab.textContent : ''; cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); }
+          var k = cards.filter(function (c) { return +c.dataset.g === g; }).length;
+          var h = ''; for (var j = 0; j < k; j++) h += '<i' + (j === i ? ' class="now"' : '') + '></i>'; capD.innerHTML = h;
+        }
+      }
     }
     // The row follows the scroll with a little lag, so a fast flick glides instead of whipping past.
     function tick() {
@@ -314,7 +349,7 @@ class Component extends DCLogic {
       return t;
     };
     var start = function (focus) {
-      me.chkLv = null;
+      me.chkLv = null; if (me._chkStarted) me.heroForm(true); me._chkStarted = true;
       fit(function () {
         box.innerHTML = '<div class="view13"><p class="sup13">Read a few words. See where you’d start.</p><div class="deck13"></div><div class="opts13" role="group" aria-label="Choose the reading"></div><button type="button" class="out13">I can’t read kana yet</button><div class="path13" aria-hidden="true">' + Q.map(function () { return '<i></i>'; }).join('') + '</div></div>';
         deck = box.querySelector('.deck13'); opts = box.querySelector('.opts13'); path = all('.path13 i');
@@ -370,7 +405,7 @@ class Component extends DCLogic {
           var tx = mr.left - sr.left + mr.width / 2 - 15, ty = mr.bottom - sr.top - (14 + at * 15) - 37;
           hop.style.setProperty('--tx', tx + 'px'); hop.style.setProperty('--ty', ty + 'px');
           hop.style.setProperty('--fx', (sr.width / 2 - 15) + 'px'); hop.style.setProperty('--fy', '-40px');
-          me.chkForm();
+          me.chkForm(); me.heroForm(!!me.state.joined && !me._chkJoined);
           box.querySelector('.again13').onclick = function () { var r = box.querySelector('.res13'); r.classList.add('view13', 'leave'); setTimeout(function () { start(true); }, 160); };
         });
         var h = box.querySelector('.rh13'); if (h) h.focus({ preventScroll: true });
@@ -379,26 +414,39 @@ class Component extends DCLogic {
     this.chkRender = function () { if (box.querySelector('.rf13')) me.chkForm(); };
     start(false);
   }
+  // While the result offers its own sign-up, the hero form steps aside, so there's one email field, not two.
+  heroForm(show) {
+    var el = document.getElementById('invite'); if (!el || (!show) === el.classList.contains('away14')) return;
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rm) { el.classList.toggle('away14', !show); el.style.height = ''; return; }
+    var h0 = el.offsetHeight; el.classList.toggle('away14', !show); el.style.height = 'auto';
+    var h1 = show ? el.offsetHeight : 0; el.style.height = h0 + 'px'; void el.offsetHeight; el.style.height = h1 + 'px';
+    clearTimeout(this._hfT); this._hfT = setTimeout(function () { el.style.height = ''; }, 220);
+  }
   // The sign-up under the result: the email only, sent with the level the check found.
   chkForm() {
     var me = this, f = document.querySelector('#chk13 .rf13'); if (!f) return;
+    var ERRI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>';
     if (this.state.joined) {
-      f.innerHTML = '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>';
+      // "You're on the list" shows once, in the form that was used.
+      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>' : '';
       return;
     }
-    f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email"><button type="button" class="rbtn13 press">Get your invite</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
-    var inp = f.querySelector('input'), btn = f.querySelector('button'), err = f.querySelector('.rerr13');
+    f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email I can write to.</span></p><button type="button" class="rbtn13 press">Get your invite</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
+    var inp = f.querySelector('input'), btn = f.querySelector('button'), err = f.querySelector('.rerr13'), eml = f.querySelector('.emerr14');
     var other = document.querySelector('#emh11'); if (other && other.value) inp.value = other.value;
     var go = function () {
-      if (!inp.value) { inp.focus(); return; }
-      if (!inp.checkValidity()) { inp.reportValidity(); return; }
+      var bad = !inp.value || !inp.checkValidity();
+      eml.hidden = !bad; inp.setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) { inp.setAttribute('aria-describedby', 'emec14'); inp.focus(); return; }
+      inp.removeAttribute('aria-describedby');
       if (me.state.suBusy) return;
       btn.setAttribute('aria-busy', 'true'); err.hidden = true;
       me.setState({ suBusy: true, suErr: false, suEmail: inp.value, lv: me.chkLv });
       sendSignup(inp.value, me.chkLv).then(function (ok) {
         btn.removeAttribute('aria-busy');
         if (!ok) { me.setState({ suBusy: false }); err.hidden = false; return; }
-        me.setState({ su: 'done', joined: true, suBusy: false });
+        me._chkJoined = true; me.setState({ su: 'done', joined: true, suBusy: false });
         var box = document.getElementById('chk13'), h0 = box.offsetHeight;
         me.chkForm(); box.style.height = 'auto'; var h1 = box.offsetHeight; box.style.height = h0 + 'px'; void box.offsetHeight; box.style.height = h1 + 'px';
         setTimeout(function () { box.style.height = 'auto'; }, 380);
@@ -411,8 +459,9 @@ class Component extends DCLogic {
   suInput(sc) { return document.querySelector(sc === 'h' ? '#emh11' : '#emf11'); }
   suNext(sc) {
     var el = this.suInput(sc); if (!el) return;
-    if (!el.value) { el.focus(); return; }
-    if (!el.checkValidity()) { el.reportValidity(); return; }
+    // A missing or mistyped email gets Komichi's own line under the field, not the browser's bubble.
+    if (!el.value || !el.checkValidity()) { this.setState(sc === 'h' ? { emErrh: true } : { emErrf: true }); el.focus(); return; }
+    this.setState(sc === 'h' ? { emErrh: false } : { emErrf: false });
     var other = this.suInput(sc === 'h' ? 'f' : 'h'); if (other) other.value = el.value;
     // The level check already answered "Where are you now?".
     if (this.chkLv != null) { this.setState({ suEmail: el.value, lv: this.chkLv }); this.suDone(sc); return; }
@@ -421,12 +470,12 @@ class Component extends DCLogic {
     if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
   }
   suBack(sc) {
-    this.setState({ su: 'email', suErr: false }); var me = this;
+    this.setState({ su: 'email', suErr: false, lvErr: false }); var me = this;
     setTimeout(function () { var el = me.suInput(sc); if (el) { el.focus({ preventScroll: true }); try { el.select(); } catch (x) {} } }, 60);
     if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
   }
   suDone(sc) {
-    if (this.state.lv < 0) { this.focusSoon((sc === 'h' ? '#invite' : '#join') + ' .chip5'); return; }
+    if (this.state.lv < 0) { this.setState({ lvErr: true }); this.focusSoon((sc === 'h' ? '#invite' : '#join') + ' .chip5'); return; }
     if (this.state.suBusy) return;
     this.setState({ suBusy: true, suErr: false }); var me = this;
     sendSignup(this.state.suEmail, this.state.lv).then(function (ok) {
@@ -445,10 +494,11 @@ class Component extends DCLogic {
   lvKey(e) {
     var k = e.key, d = (k === 'ArrowDown' || k === 'ArrowRight') ? 1 : (k === 'ArrowUp' || k === 'ArrowLeft') ? -1 : 0; if (!d) return;
     e.preventDefault(); var g = e.currentTarget.parentElement, bs = Array.prototype.slice.call(g.querySelectorAll('.chip5'));
-    var i = (bs.indexOf(e.currentTarget) + d + bs.length) % bs.length; this.setState({ lv: i }); bs[i].focus();
+    var i = (bs.indexOf(e.currentTarget) + d + bs.length) % bs.length; this.setState({ lv: i, lvErr: false }); bs[i].focus();
   }
   componentDidMount() {
     this.modeInit();
+    this.navWatch();
     this.fanWatch();
     this.checkMount();
     this.reveal();
@@ -539,17 +589,17 @@ class Component extends DCLogic {
     G = s.wf ? GW : GN;
     var LVV = this.lvVals();
     return Object.assign(LVV, {
-      suE: s.su === 'email' ? '' : 'display:none', suLevel: s.su === 'level', suEmail: s.suEmail, suNo: (s.lv < 0 || s.suBusy) ? 'true' : 'false', suBusy: s.suBusy ? 'true' : 'false', suErr: !!s.suErr, onLvKey: (e) => this.lvKey(e),
+      suE: s.su === 'email' ? '' : 'display:none', suLevel: s.su === 'level', suEmail: s.suEmail, suNo: s.suBusy ? 'true' : 'false', emErrh: !!s.emErrh, emErrf: !!s.emErrf, emInvh: s.emErrh ? 'true' : 'false', emInvf: s.emErrf ? 'true' : 'false', emDbh: s.emErrh ? 'emeh14' : '', emDbf: s.emErrf ? 'emef14' : '', lvErr: !!s.lvErr, lvDbh: s.lvErr ? 'lveh14' : '', lvDbf: s.lvErr ? 'lvef14' : '', suBusy: s.suBusy ? 'true' : 'false', suErr: !!s.suErr, onLvKey: (e) => this.lvKey(e),
       onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
       onSuNextf: () => this.suNext('f'), onSuBackf: () => this.suBack('f'), onSuDonef: () => this.suDone('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } },
 
       mdL: s.dm ? 'false' : 'true', mdD: s.dm ? 'true' : 'false', onMdL: () => this.modeSet('light'), onMdD: () => this.modeSet('dark'),
       notJoined: !s.joined, isJoined: !!s.joined, onJoin: () => this.join(), onJoinHero: () => this.join(true), onJoinKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.join(!e.target.closest('#join')); } }, onCopy: () => this.copy(), copyLabel: s.copied ? 'Link copied' : 'Copy link', copyNote: s.copied ? 'Link copied' : '',
-      lv0: s.lv === 0 ? 'true' : 'false', lvT0: (s.lv === 0 || (s.lv < 0 && 0 === 0)) ? '0' : '-1', onLv0: () => this.setState({ lv: 0 }),
-      lv1: s.lv === 1 ? 'true' : 'false', lvT1: (s.lv === 1 || (s.lv < 0 && 1 === 0)) ? '0' : '-1', onLv1: () => this.setState({ lv: 1 }),
-      lv2: s.lv === 2 ? 'true' : 'false', lvT2: (s.lv === 2 || (s.lv < 0 && 2 === 0)) ? '0' : '-1', onLv2: () => this.setState({ lv: 2 }),
-      lv3: s.lv === 3 ? 'true' : 'false', lvT3: (s.lv === 3 || (s.lv < 0 && 3 === 0)) ? '0' : '-1', onLv3: () => this.setState({ lv: 3 }),
-      lv4: s.lv === 4 ? 'true' : 'false', lvT4: (s.lv === 4 || (s.lv < 0 && 4 === 0)) ? '0' : '-1', onLv4: () => this.setState({ lv: 4 }),
+      lv0: s.lv === 0 ? 'true' : 'false', lvT0: (s.lv === 0 || (s.lv < 0 && 0 === 0)) ? '0' : '-1', onLv0: () => this.setState({ lv: 0, lvErr: false }),
+      lv1: s.lv === 1 ? 'true' : 'false', lvT1: (s.lv === 1 || (s.lv < 0 && 1 === 0)) ? '0' : '-1', onLv1: () => this.setState({ lv: 1, lvErr: false }),
+      lv2: s.lv === 2 ? 'true' : 'false', lvT2: (s.lv === 2 || (s.lv < 0 && 2 === 0)) ? '0' : '-1', onLv2: () => this.setState({ lv: 2, lvErr: false }),
+      lv3: s.lv === 3 ? 'true' : 'false', lvT3: (s.lv === 3 || (s.lv < 0 && 3 === 0)) ? '0' : '-1', onLv3: () => this.setState({ lv: 3, lvErr: false }),
+      lv4: s.lv === 4 ? 'true' : 'false', lvT4: (s.lv === 4 || (s.lv < 0 && 4 === 0)) ? '0' : '-1', onLv4: () => this.setState({ lv: 4, lvErr: false }),
 
       ftiles: (() => {
         var L = layout(s);

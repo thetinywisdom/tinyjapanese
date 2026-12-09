@@ -7,7 +7,7 @@ const THEMES = ['dark', 'light', 'system']
 const START_LEVELS = ['kana', 'N5', 'N4', 'N3', 'N2', 'N1']
 
 export function emptyProgress(): Progress {
-  return { version: 1, items: {}, settings: { theme: 'dark', color: 'ai', startLevel: null, placement: {} }, updatedAt: 0 }
+  return { version: 1, items: {}, settings: { theme: 'light', color: 'ai', startLevel: null, placement: {} }, updatedAt: 0 }
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -38,7 +38,7 @@ function parsePlacement(raw: unknown): Settings['placement'] {
 function parseSettings(raw: unknown): Settings {
   const s = isRecord(raw) ? raw : {}
   return {
-    theme: THEMES.includes(s.theme as string) ? (s.theme as Settings['theme']) : 'dark',
+    theme: THEMES.includes(s.theme as string) ? (s.theme as Settings['theme']) : 'light',
     color: COLOR_THEMES.includes(s.color as Settings['color']) ? (s.color as Settings['color']) : 'ai',
     startLevel: START_LEVELS.includes(s.startLevel as string) ? (s.startLevel as Settings['startLevel']) : null,
     placement: parsePlacement(s.placement),
