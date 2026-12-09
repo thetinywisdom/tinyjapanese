@@ -26693,6 +26693,161 @@
  ],
  "words": [
   {
+   "id": "1378440",
+   "word": "生",
+   "reading": "なま",
+   "meaning": "raw; uncooked; live (not recorded)",
+   "level": "N3",
+   "kanji": [
+    "生"
+   ],
+   "furigana": [
+    [
+     "生",
+     "なま"
+    ]
+   ]
+  },
+  {
+   "id": "1505080",
+   "word": "文",
+   "reading": "ぶん",
+   "meaning": "sentence; writing; composition",
+   "level": "N3",
+   "kanji": [
+    "文"
+   ],
+   "furigana": [
+    [
+     "文",
+     "ぶん"
+    ]
+   ]
+  },
+  {
+   "id": "1308080",
+   "word": "市",
+   "reading": "いち",
+   "meaning": "market; fair",
+   "level": "N3",
+   "kanji": [
+    "市"
+   ],
+   "furigana": [
+    [
+     "市",
+     "いち"
+    ]
+   ]
+  },
+  {
+   "id": "1597120",
+   "word": "例え",
+   "reading": "たとえ",
+   "meaning": "example; simile",
+   "level": "N3",
+   "kanji": [
+    "例"
+   ],
+   "furigana": [
+    [
+     "例",
+     "たと"
+    ],
+    [
+     "え"
+    ]
+   ]
+  },
+  {
+   "id": "1598750",
+   "word": "年寄り",
+   "reading": "としより",
+   "meaning": "old person; elderly person",
+   "level": "N3",
+   "kanji": [
+    "年",
+    "寄"
+   ],
+   "furigana": [
+    [
+     "年",
+     "とし"
+    ],
+    [
+     "寄",
+     "よ"
+    ],
+    [
+     "り"
+    ]
+   ]
+  },
+  {
+   "id": "1296290",
+   "word": "際",
+   "reading": "さい",
+   "meaning": "occasion; time; when",
+   "level": "N3",
+   "kanji": [
+    "際"
+   ],
+   "furigana": [
+    [
+     "際",
+     "さい"
+    ]
+   ]
+  },
+  {
+   "id": "1304200",
+   "word": "賛成する",
+   "reading": "さんせいする",
+   "meaning": "to agree; to approve; to support",
+   "level": "N3",
+   "kanji": [
+    "賛",
+    "成"
+   ],
+   "furigana": [
+    [
+     "賛",
+     "さん"
+    ],
+    [
+     "成",
+     "せい"
+    ],
+    [
+     "する"
+    ]
+   ]
+  },
+  {
+   "id": "1305380",
+   "word": "仕舞う",
+   "reading": "しまう",
+   "meaning": "to put away; to finish; to close (a shop)",
+   "level": "N3",
+   "kanji": [
+    "仕",
+    "舞"
+   ],
+   "furigana": [
+    [
+     "仕",
+     "し"
+    ],
+    [
+     "舞",
+     "ま"
+    ],
+    [
+     "う"
+    ]
+   ]
+  },
+  {
    "id": "1586330",
    "word": "朝御飯",
    "reading": "あさごはん",
@@ -27388,7 +27543,7 @@
    "id": "1556370",
    "word": "例えば",
    "reading": "たとえば",
-   "meaning": "for example; for instance",
+   "meaning": "(for) example; for instance",
    "level": "N4",
    "kanji": [
     "例"
@@ -29163,7 +29318,7 @@
    "word": "落とす",
    "reading": "おとす",
    "meaning": "to drop; to lose",
-   "level": "N3",
+   "level": "N4",
    "kanji": [
     "落"
    ],
@@ -29326,25 +29481,6 @@
     ],
     [
      "る"
-    ]
-   ]
-  },
-  {
-   "id": "1586265",
-   "word": "空く",
-   "reading": "すく",
-   "meaning": "to become less crowded; to thin out",
-   "level": "N3",
-   "kanji": [
-    "空"
-   ],
-   "furigana": [
-    [
-     "空",
-     "す"
-    ],
-    [
-     "く"
     ]
    ]
   },
