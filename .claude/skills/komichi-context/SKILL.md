@@ -158,7 +158,7 @@ The full voice guide is the komichi-voice skill (`/mnt/project-files/writing/kom
   - Approved page line: "Free up to N5. Beta testers get a discount on the full price."
   - Approved FAQ answer to "Is it free?": "Up to N5, yes. To go further, subscribe or buy a lifetime license. Beta testers get a discount on either."
 - **No pressure tactics:** no countdowns, fake scarcity, "only 3 spots left", or invites traded for shares.
-- **Privacy:** no account and no analytics in the app; progress stays on the device. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
+- **Privacy:** no account; progress stays on the device. Analytics are allowed as long as people can opt out (Brian, 2026-12-09: "never said we need to do no analytics, but they can opt out"). What is measured, where, and how the opt-out works is being decided in a review. Until then: add no new analytics, remove none, and don't write "no analytics" or "no tracking" anywhere new. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
 
 Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $60 and a lifetime license at $120, with no monthly plan. Beta testers get 40% off, always: $36 a year or $72 one time.
 
