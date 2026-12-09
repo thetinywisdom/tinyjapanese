@@ -873,7 +873,7 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .fin5 p > span > span[style*="font-size:max"]{line-height:20px!important}
 /* Option A: the first screen is the level check. Its result card asks for the email; the nav pill goes to #join. */
 .h12 #invite{display:none!important}
-.price14{grid-area:f;margin:16px 0 0;font-size:12px;line-height:16px;color:var(--lp-muted);text-wrap:pretty;text-align:left}
+.price14{grid-area:f;text-align:left}
 @media (max-width:1023px){.h12 .h1-12{order:1}.h12 .sub12{order:2}.h12 .play12{order:3;margin-top:24px}.price14{order:4;text-align:center}}
 .mdb12{width:44px;height:44px}
 .sup13{text-wrap:balance}
@@ -884,3 +884,19 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .foot5{margin-top:0!important;border-top:0!important;padding:32px 0!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:16px;text-align:left!important}
 .foot5 a{font-size:16px;line-height:24px;padding:10px 4px!important}
 @media (max-width:767px){.foot5{justify-content:flex-start!important}}
+/* Beta offer (option 2). Tokens only: the theme colour means progress, so the offer never uses it. */
+.dl{margin:16px 0 0;font:400 16px/24px Allo,sans-serif;color:var(--lp-muted);text-align:center;text-wrap:pretty}
+.dl b{font-weight:700;color:var(--lp-ink);white-space:nowrap}
+.dl .nw{white-space:nowrap}
+.dl s{color:var(--lp-muted);font-weight:400;text-decoration-thickness:1.5px}
+.fin5 .dl b{color:var(--lp-bandInk)}
+.tag{display:inline-flex;align-items:center;gap:6px;height:36px;margin:0;padding:0 16px;border-radius:9999px;font:700 16px/24px Allo,sans-serif;color:var(--lp-ink);background:color-mix(in srgb,currentColor 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 18%,transparent);white-space:nowrap;cursor:default}
+.fin5 .tag{color:var(--lp-bandInk)}
+.tagrow{display:flex;justify-content:center;margin:0 0 16px}
+.res13 .tagrow{margin-top:16px}
+@media (max-width:1023px){.h12>.tagrow{order:0}}
+@media (min-width:1024px){
+ .h12>.tagrow{justify-content:flex-start;grid-area:t;margin:0 0 24px}
+ .h12>.dl{text-align:left}
+ .h12:has(>.tagrow){grid-template-rows:1fr auto auto auto auto 1fr;grid-template-areas:". p" "t p" "h p" "s p" "f p" ". p"}
+}
