@@ -22,7 +22,8 @@ const LICENCES = {
 type Licence = keyof typeof LICENCES
 interface Source {
   name: string
-  href: string
+  /** The source's own page. Left out where the only page is on a host we don't link to. */
+  href?: string
   by: string
   use: string
   licence: Licence
@@ -71,7 +72,7 @@ export const GROUPS: { label: string; id: string; sources: Source[] }[] = [
     label: 'Fonts',
     id: 'fonts',
     sources: [
-      { name: 'Zen Maru Gothic', href: 'https://fonts.google.com/specimen/Zen+Maru+Gothic', by: 'Yoshimichi Ohira', use: 'Japanese typeface', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL.txt` } },
+      { name: 'Zen Maru Gothic', by: 'Yoshimichi Ohira', use: 'Japanese typeface', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL.txt` } },
       { name: 'Allo', href: 'https://allo.joshpuckett.me/', by: 'Josh Puckett, based on Inter', use: 'Latin typeface', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL-Allo.txt` } },
       { name: 'Inter', href: 'https://github.com/rsms/inter', by: 'The Inter Project Authors', use: 'The typeface Allo is based on', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL-Allo.txt` } },
     ],
@@ -92,9 +93,13 @@ function SourceRow({ s }: { s: Source }) {
   const l = LICENCES[s.licence]
   return (
     <Row>
-      <a href={s.href} className={cn(link, 'font-medium')}>
-        {s.name}
-      </a>
+      {s.href ? (
+        <a href={s.href} className={cn(link, 'font-medium')}>
+          {s.name}
+        </a>
+      ) : (
+        <span className="font-medium">{s.name}</span>
+      )}
       <span className="text-sm text-muted-foreground">{s.by}</span>
       <span className="text-sm text-muted-foreground">{s.use}</span>
       <span className="text-sm">
