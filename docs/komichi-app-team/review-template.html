@@ -67,7 +67,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
     <textarea id="notes"></textarea>
   </section>
 </main>
-<div class="bar"><div class="in"><span id="status" aria-live="polite">No option picked yet</span><button type="button" class="main" id="save">Save and send</button></div></div>
+<div class="bar"><div class="in"><span id="status" aria-live="polite">No option picked yet</span><span class="row" style="margin:0"><button type="button" id="all" hidden>Approve all</button><button type="button" class="main" id="save">Save and send</button></span></div></div>
 
 <!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
 <script type="application/json" id="review">
@@ -76,6 +76,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
   "title": "Example review",
   "question": "Which option should we build?",
   "from": "Product Manager",
+  "mode": "choose",
   "recommendation": "Option B: one line on why.",
   "options": [
     {"id": "A", "name": "Option A", "learner": "What it means for the learner.", "pros": ["A pro"], "cons": ["A con"], "effort": "1–2 hours", "light": "a-light.png", "dark": "a-dark.png"},
@@ -89,17 +90,22 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
   const R = JSON.parse(document.getElementById('review').textContent);
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // mode "choose": pick one of at least 3 options. mode "confirm": a final check of finished
+  // pieces, each with Approve and Needs changes, plus an Approve all button.
+  const confirmMode = R.mode === 'confirm';
   let pick = null, db = null, comments = null;
+  const decisions = {};
 
   $('title').textContent = R.title;
   $('question').textContent = R.question;
-  $('meta').textContent = 'From the ' + R.from + ' · ' + R.options.length + ' options';
+  $('meta').textContent = 'From the ' + R.from + ' · ' + R.options.length + (confirmMode ? (R.options.length === 1 ? ' piece to check' : ' pieces to check') : ' options');
+  if (confirmMode) { $('all').hidden = false; if (R.options.length === 1) $('all').textContent = 'Approve'; }
   $('rec').innerHTML = '<strong>Recommended:</strong> ' + esc(R.recommendation);
   document.title = R.title;
 
   // A file ending in .mp4 plays as a video; it uses <name>-cover.png as its poster if that file exists.
   const media = (src, cap) => /\.mp4$/i.test(src)
-    ? '<video src="' + esc(src) + '" poster="' + esc(src.replace(/\.mp4$/i, '-cover.png')) + '" controls muted playsinline preload="metadata" aria-label="' + esc(cap) + '"></video>'
+    ? '<video src="' + esc(src) + '" poster="' + esc(src.replace(/\.mp4$/i, '-cover.png')) + '" controls playsinline preload="metadata" aria-label="' + esc(cap) + '"></video>'
     : '<img src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy">';
   const pic = (src, cap) => src ? '<figure>' + media(src, cap) + '<figcaption>' + esc(cap) + '</figcaption></figure>' : '';
   $('opts').innerHTML = R.options.map(o =>
@@ -112,10 +118,28 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
       '<dt>Effort</dt><dd>' + esc(o.effort) + '</dd></dl>' +
       '<label class="nl" for="note-' + esc(o.id) + '">Your notes on ' + esc(o.id) + '</label>' +
       '<textarea class="note" id="note-' + esc(o.id) + '" data-note="' + esc(o.id) + '" rows="3"></textarea>' +
-      '<div class="row"><button type="button" data-pick="' + esc(o.id) + '" aria-pressed="false">Choose ' + esc(o.id) + '</button></div>' +
+      (confirmMode
+        ? '<div class="row"><button type="button" data-decide="approve" data-id="' + esc(o.id) + '" aria-pressed="false">Approve</button><button type="button" data-decide="change" data-id="' + esc(o.id) + '" aria-pressed="false">Needs changes</button></div>'
+        : '<div class="row"><button type="button" data-pick="' + esc(o.id) + '" aria-pressed="false">Choose ' + esc(o.id) + '</button></div>') +
     '</article>').join('');
 
+  const summary = () => {
+    const ids = R.options.map(o => o.id), done = ids.filter(i => decisions[i]);
+    if (!done.length) return 'Nothing approved yet';
+    if (done.length === ids.length && done.every(i => decisions[i] === 'approve')) return ids.length === 1 ? 'Approved' : 'All approved';
+    return ids.map(i => i + ': ' + (decisions[i] === 'approve' ? 'approved' : decisions[i] === 'change' ? 'needs changes' : 'not decided')).join(', ');
+  };
   const show = () => {
+    if (confirmMode) {
+      for (const b of document.querySelectorAll('[data-decide]')) {
+        const on = decisions[b.dataset.id] === b.dataset.decide;
+        b.setAttribute('aria-pressed', on);
+        b.textContent = b.dataset.decide === 'approve' ? (on ? 'Approved' : 'Approve') : 'Needs changes';
+        if (b.dataset.decide === 'approve') document.getElementById('opt-' + b.dataset.id).setAttribute('aria-current', on);
+      }
+      $('status').textContent = summary() + (Object.keys(decisions).length ? ', not saved yet' : '');
+      return;
+    }
     for (const b of document.querySelectorAll('[data-pick]')) {
       const on = b.dataset.pick === pick;
       b.setAttribute('aria-pressed', on);
@@ -128,28 +152,37 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
   document.addEventListener('click', async e => {
     const p = e.target.closest('[data-pick]');
     if (p) { pick = pick === p.dataset.pick ? null : p.dataset.pick; show(); return; }
+    const d = e.target.closest('[data-decide]');
+    if (d) { decisions[d.dataset.id] = decisions[d.dataset.id] === d.dataset.decide ? undefined : d.dataset.decide; if (!decisions[d.dataset.id]) delete decisions[d.dataset.id]; show(); return; }
   });
 
+  $('all').addEventListener('click', () => { for (const o of R.options) decisions[o.id] = 'approve'; show(); $('save').click(); });
+
   $('save').addEventListener('click', async () => {
+    if (confirmMode) {
+      const ids = R.options.map(o => o.id);
+      pick = ids.every(i => decisions[i] === 'approve') ? 'approve-all' : null;
+    }
     const optionNotes = {};
     for (const t of document.querySelectorAll('[data-note]')) if (t.value.trim()) optionNotes[t.dataset.note] = t.value.trim();
-    if (!pick && !$('notes').value.trim() && !Object.keys(optionNotes).length) { $('status').textContent = 'Pick an option or write a note first'; return; }
+    if (!pick && !Object.keys(decisions).length && !$('notes').value.trim() && !Object.keys(optionNotes).length) { $('status').textContent = confirmMode ? 'Approve, mark a change or write a note first' : 'Pick an option or write a note first'; return; }
     if (!db) { $('status').textContent = 'Saving isn\'t available in this view. Open the page on claude.ai.'; return; }
     const btn = $('save'); btn.disabled = true; $('status').textContent = 'Saving…';
     try {
       const notes = $('notes').value.trim();
-      await db.doc('review/answer').set({ review: R.id, choice: pick, optionNotes, notes, savedAt: new Date().toString() });
+      await db.doc('review/answer').set({ review: R.id, mode: confirmMode ? 'confirm' : 'choose', choice: pick, decisions: { ...decisions }, optionNotes, notes, savedAt: new Date().toString() });
       let sent = false;
       try {
         if (comments && comments.sendToClaude && (await comments.canSendToClaude()) === 'available') {
-          const anchor = await comments.anchorFor(pick ? document.getElementById('opt-' + pick) : $('notes'));
+          const anchor = await comments.anchorFor(pick && !confirmMode ? document.getElementById('opt-' + pick) : $('notes'));
           const lines = Object.entries(optionNotes).map(([k, v]) => k + ': ' + v).join(' | ');
-          const r = await comments.sendToClaude({ anchor, text: 'Review "' + R.title + '" saved. ' + (pick ? 'Pick: ' + pick + '.' : 'No pick.') + (lines ? ' Notes: ' + lines + '.' : '') + (notes ? ' Overall: ' + notes : '') });
+          const head = confirmMode ? summary() + '.' : (pick ? 'Pick: ' + pick + '.' : 'No pick.');
+          const r = await comments.sendToClaude({ anchor, text: 'Review "' + R.title + '" saved. ' + head + (lines ? ' Notes: ' + lines + '.' : '') + (notes ? ' Overall: ' + notes : '') });
           sent = true;
           try { await comments.resolve(r.threadId, true); } catch {}
         }
       } catch {}
-      $('status').textContent = 'Saved' + (pick ? ': option ' + pick : '') + (sent ? ' and sent to the team.' : '. Tell the team "saved" and they\'ll read it.');
+      $('status').textContent = 'Saved' + (confirmMode ? ': ' + summary().toLowerCase() : pick ? ': option ' + pick : '') + (sent ? ' and sent to the team.' : '. Tell the team "saved" and they\'ll read it.');
     } catch { $('status').textContent = 'Not saved. Try again.'; }
     btn.disabled = false;
   });
@@ -160,7 +193,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
     db = d; if (!db) return;
     try {
       const s = await db.doc('review/answer').get();
-      if (s.exists) { const a = s.data(); if (a.review === R.id) { pick = a.choice || null; $('notes').value = a.notes || ''; for (const [k, v] of Object.entries(a.optionNotes || {})) { const t = document.getElementById('note-' + k); if (t) t.value = v; } show(); $('status').textContent = 'Saved earlier' + (pick ? ': option ' + pick : ''); } }
+      if (s.exists) { const a = s.data(); if (a.review === R.id) { pick = a.choice || null; Object.assign(decisions, a.decisions || {}); $('notes').value = a.notes || ''; for (const [k, v] of Object.entries(a.optionNotes || {})) { const t = document.getElementById('note-' + k); if (t) t.value = v; } show(); $('status').textContent = 'Saved earlier: ' + (confirmMode ? summary().toLowerCase() : pick ? 'option ' + pick : 'notes only'); } }
     } catch {}
   }).catch(() => {});
   show();

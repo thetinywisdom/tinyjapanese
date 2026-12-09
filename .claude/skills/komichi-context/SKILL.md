@@ -160,7 +160,16 @@ The full voice guide is the komichi-voice skill (`/mnt/project-files/writing/kom
 - **No pressure tactics:** no countdowns, fake scarcity, "only 3 spots left", or invites traded for shares.
 - **Privacy:** no account and no analytics in the app; progress stays on the device. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
 
-Decided (2026-12-09, not public yet): a yearly plan at $39 and a lifetime license at $99, with no monthly plan. Beta testers get 40% off for good ($23 a year, $59 lifetime). Don't show prices or the discount size in any copy until paid plans exist and the Writer has the pricing lines. Still open: how a paid plan unlocks without an account, and the payment provider.
+Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $39 and a lifetime license at $99, with no monthly plan. Beta testers get 40% off, always: $23 a year or $59 one time.
+
+Rules for every discount line (the Writer owns the words):
+1. Always show the full price beside the beta price ("$23 a year instead of $39", "$59 one time instead of $99"), or say "40% off the full price".
+2. "Always" means every renewal stays at the beta price, even after a break. Write "40% off, always", never the idiom "for good".
+3. Never "limited", "only N spots", "ends soon", a countdown or a deadline. Repeating the line around the page is fine.
+4. Don't imply anyone can pay today: paid plans open later, and learning is free up to N5 now. The button stays "Get your invite".
+5. It's true for every sign-up: anyone who joins the beta gets it.
+
+Still open: how a paid plan unlocks without an account, and the payment provider.
 
 ## Marketing and positioning
 
@@ -228,7 +237,7 @@ Never attack or mock a competitor by name in public copy. Many learners use them
 - Furigana on every kanji; stroke-order writing practice.
 - Works offline, installs on a phone, no account, progress stays on the device, backup and restore.
 - Three colour themes, light and dark.
-- Free up to N5; invite-only closed beta; beta testers get a discount.
+- Free up to N5; invite-only closed beta; beta testers get 40% off, always ($23 a year instead of $39, $59 one time instead of $99).
 
 **Never claim or show:**
 
@@ -237,7 +246,7 @@ Never attack or mock a competitor by name in public copy. Many learners use them
 - Streaks as pressure, leaderboards, XP or badges. (The app shows a quiet "N in a row" count, nothing more.)
 - Reading passages or a diary (the Diary is only "Coming").
 - User numbers, ratings, reviews, testimonials or results. There are none yet; don't invent any.
-- Prices, a launch date or a discount size (prices are decided but not public yet).
+- A launch date, or that paid plans can be bought today.
 - Complete N1 or N2 grammar coverage (see the content gaps above).
 - A native app in an app store. It's a web app.
 - Any AI or AI-tutor claim. The app has no AI features for learners.
@@ -271,7 +280,7 @@ The live web address still uses the old `tinyjapanese` name and isn't gated yet,
 
 These are undecided. Don't answer them in copy; ask the owner.
 
-- [x] Prices: $39 a year, $99 lifetime, no monthly plan. Beta testers 40% off for good. Decided 2026-12-09, not public yet.
+- [x] Prices: $39 a year, $99 lifetime, no monthly plan. Beta testers 40% off, always. Decided 2026-12-09, public from 2026-12-09.
 - [ ] Payment provider.
 - [ ] How a paid plan unlocks without an account.
 - [ ] Beta start date, batch sizes and how invites are paced.
