@@ -28,7 +28,7 @@ module.exports = {
     { type: 'text', lines: [T('4,960', 'num'), T('words', 't-l')] },
     { type: 'text', lines: [T('579', 'num'), T('grammar patterns.', 't-l'), T('N2 and N1 grammar <span class="tag">Beta</span>', 't-s soft')] },
     { type: 'text', lines: [T('100', 'num'), T('verbs to practice.', 't-l'), T('Every form has its rule.', 't-l soft')] },
-    { type: 'close', lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
+    { type: 'close', brand: true, lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
   'x': { size: [1600, 900], slides: [{ name: 'lesson', type: 'x', w: 600 }] },
   // Storyboard: Post 1 in three styles (copy from the Writer, 2026-12-08)
   'storyboard-post-1/a-quiet-page': { slides: [
@@ -71,4 +71,48 @@ module.exports = {
   'post-5-options/c-kyou-wa-koko-made': { slides: [
     { type: 'text', lines: [T('{今日|きょう}はここまで。', 'jp jp-hero ruby fit'), T("That's all for today.", 't-s soft'), T('You choose how much to learn each day.', 't-m')] },
     { type: 'shot', nolabel: true, img: 'lessonend-top', w: 720 } ] },
+  // Post 3, three layouts (copy: the Writer, 2026-12-09)
+  'post-3-options/a-label-and-element': { slides: [
+    { type: 'text', lines: [T('食べても<br>いいですか。', 'jp jp-hero'), T('Can you read this?', 't-m soft')] },
+    { type: 'shot', label: 'The kanji: [[食]]', img: 'sheet', cls: 'sheet', w: 600 },
+    { type: 'shot', label: 'The verb form: [[{食|た}べる → {食|た}べて]]', img: 'teform', w: 800 },
+    { type: 'shot', label: 'The grammar: [[てもいい]]', img: 'grammar', w: 650 },
+    { type: 'close', url: true, lines: [T('Know the kanji, then use them.', 't-l')] } ] },
+  'post-3-options/b-sentence-on-top': { slides: [
+    { type: 'text', lines: [T('食べても<br>いいですか。', 'jp jp-hero'), T('Can you read this?', 't-m soft')] },
+    { type: 'shot', above: '<span class="dim"></span>{食|た}<span class="dim">べてもいいですか。</span>', label: 'The kanji: [[食]]', img: 'sheet', cls: 'sheet', w: 440 },
+    { type: 'shot', above: '<span class="dim"></span>{食|た}べて<span class="dim">もいいですか。</span>', label: 'The verb form: [[{食|た}べる → {食|た}べて]]', img: 'teform', w: 700 },
+    { type: 'shot', above: '<span class="dim">{食|た}べ</span>てもいい<span class="dim">ですか。</span>', label: 'The grammar: [[てもいい]]', img: 'grammar', w: 480 },
+    { type: 'close', url: true, lines: [T('Know the kanji, then use them.', 't-l')] } ] },
+  'post-3-options/c-zoom-on-the-detail': { slides: [
+    { type: 'text', lines: [T('食べても<br>いいですか。', 'jp jp-hero'), T('Can you read this?', 't-m soft')] },
+    { type: 'shot', label: 'The kanji: [[食]]', img: 'sheet-zoom', cls: 'sheet fade', w: 888 },
+    { type: 'shot', label: 'The verb form: [[{食|た}べる → {食|た}べて]]', img: 'teform-zoom', cls: 'fade', w: 888 },
+    { type: 'shot', label: 'The grammar: [[てもいい]]', img: 'grammar-zoom', cls: 'fade', w: 760 },
+    { type: 'close', url: true, lines: [T('Know the kanji, then use them.', 't-l')] } ] },
+  // Post 6, three layouts (copy: the Writer, 2026-12-09)
+  'post-6-options/a-big-numbers': { slides: [
+    { type: 'text', lines: [T("What's inside Komichi today", 't-xl')] },
+    { type: 'text', lines: [T('208', 'num'), T('kana', 't-l')] },
+    { type: 'text', lines: [T('2,012', 'num'), T('kanji, N5 to N1', 't-l')] },
+    { type: 'text', lines: [T('4,960', 'num'), T('words', 't-l')] },
+    { type: 'text', lines: [T('579', 'num'), T('grammar patterns.', 't-l'), T('N2 and N1 grammar <span class="tag">Beta</span>', 't-s soft')] },
+    { type: 'text', lines: [T('100', 'num'), T('verbs to practice.', 't-l'), T('Every form has its rule.', 't-l soft')] },
+    { type: 'close', brand: true, lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
+  'post-6-options/b-numbers-and-real-tiles': { slides: [
+    { type: 'text', lines: [T("What's inside Komichi today", 't-xl')] },
+    { type: 'text', lines: [T('208', 'num'), T('kana', 't-l')], img: 'row-kana', imgw: 888 },
+    { type: 'text', lines: [T('2,012', 'num'), T('kanji, N5 to N1', 't-l')], img: 'row-kanji', imgw: 888 },
+    { type: 'text', lines: [T('4,960', 'num'), T('words', 't-l')], img: 'row-words', imgw: 888 },
+    { type: 'text', lines: [T('579', 'num'), T('grammar patterns.', 't-l'), T('N2 and N1 grammar <span class="tag">Beta</span>', 't-s soft')], img: 'row-grammar', imgw: 888 },
+    { type: 'text', lines: [T('100', 'num'), T('verbs to practice.', 't-l'), T('Every form has its rule.', 't-l soft')], img: 'row-verbs', imgw: 888 },
+    { type: 'close', brand: true, lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
+  'post-6-options/c-one-real-tile': { slides: [
+    { type: 'text', lines: [T("What's inside Komichi today", 't-xl')] },
+    { type: 'text', lines: [T('208', 'num'), T('kana', 't-l')], pre: true, img: 'tile-kana', imgh: 340 },
+    { type: 'text', lines: [T('2,012', 'num'), T('kanji, N5 to N1', 't-l')], pre: true, img: 'tile-kanji', imgh: 340 },
+    { type: 'text', lines: [T('4,960', 'num'), T('words', 't-l')], pre: true, img: 'tile-words', imgh: 300 },
+    { type: 'text', lines: [T('579', 'num'), T('grammar patterns.', 't-l'), T('N2 and N1 grammar <span class="tag">Beta</span>', 't-s soft')], pre: true, img: 'tile-grammar', imgh: 300 },
+    { type: 'text', lines: [T('100', 'num'), T('verbs to practice.', 't-l'), T('Every form has its rule.', 't-l soft')], pre: true, img: 'tile-verbs', imgh: 300 },
+    { type: 'close', brand: true, lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
 }
