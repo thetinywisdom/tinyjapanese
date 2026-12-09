@@ -15,12 +15,13 @@ import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Celebration, celebrationFor } from '@/components/learn/Celebration'
 import { Pieces } from '@/components/learn/Ruby'
+import { LEARN_FORMS, WaitLine } from '@/components/learn/WaitLine'
 import { SessionHeader } from '@/components/learn/SessionHeader'
 import course from '@/content/course'
 import { practiceVerbs } from '@/learn/counts'
 import { GRAMMAR_COMING, GRAMMAR_LAST, useGrammar, useGrammarFailed } from '@/content/grammar'
 import { grammarCounts, grammarId, grammarWait, nextGrammar } from '@/learn/grammar'
-import { WAIT } from '@/learn/wait-words'
+
 import { courseItem, lessonQuestions, type LessonItem } from '@/learn/lesson'
 import { seeded } from '@/learn/random'
 import { fillLevel, learnAll } from '@/learn/schedule'
@@ -61,18 +62,16 @@ function GrammarPage({ seed }: { seed?: number }) {
   if (!items.length && wait)
     return (
       <EmptyState
-        icon={Leaf}
-        title={WAIT.title}
+        title={wait.pattern.furigana ? <Pieces text={wait.pattern.furigana} /> : wait.pattern.pattern}
+        titleLang="ja"
+        titleClassName="font-jp"
         note={
-          <>
-            <span lang="ja" className="mb-2 block font-jp text-xl text-foreground">
-              {wait.pattern.furigana ? <Pieces text={wait.pattern.furigana} /> : wait.pattern.pattern}
-            </span>
-            {WAIT.note(wait.forms)}
-          </>
+          <span className="mx-auto block max-w-[34ch]">
+            <WaitLine forms={wait.forms} />
+          </span>
         }
         actions={[
-          { to: '/verbs', label: WAIT.button(wait.forms), primary: true },
+          { to: '/verbs', label: LEARN_FORMS, primary: true },
           { to: '/', label: 'Back to Today' },
         ]}
       />
@@ -186,7 +185,7 @@ function GrammarPage({ seed }: { seed?: number }) {
         {/* When the next pattern waits for a verb form, the way on is that form. */}
         {!upcoming.length && wait && (
           <Button asChild className={bigButton}>
-            <Link to="/verbs">{WAIT.button(wait.forms)}</Link>
+<Link to="/verbs">{LEARN_FORMS}</Link>
           </Button>
         )}
         {upcoming.length > 0 && (

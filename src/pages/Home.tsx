@@ -9,10 +9,11 @@ import { FORMS, formsLearned, nextForm } from '@/learn/verbs'
 import { GRAMMAR_COMING, GRAMMAR_LAST } from '@/content/grammar'
 import { furthestBehind } from '@/learn/behind'
 import { grammarCounts, grammarUpNext, grammarWait, nextGrammar } from '@/learn/grammar'
-import { WAIT } from '@/learn/wait-words'
+
 import { LevelGate } from '@/components/LevelGate'
 import { Button } from '@/components/ui/button'
 import { Pieces } from '@/components/learn/Ruby'
+import { LEARN_FORMS, WaitLine } from '@/components/learn/WaitLine'
 import course from '@/content/course'
 import { counts, currentLevel } from '@/learn/counts'
 import { allLearnedText, describeItems, listOf } from '@/learn/describe'
@@ -213,12 +214,15 @@ function HomePage() {
     grammar: !onKana && (
       <HomeGroup label="Grammar" order={order(at.indexOf('grammar'))}>
         {wait ? (
-          <>
+          // The pattern and why it waits share one row of the card, so its button still lines up with the card beside it.
+          <div className="flex flex-col gap-1">
             <p lang="ja" className="font-jp text-xl">
               {wait.pattern.furigana ? <Pieces text={wait.pattern.furigana} /> : wait.pattern.pattern}
             </p>
-            <p className="-mt-2 text-base text-muted-foreground">{WAIT.line(wait.forms)}</p>
-          </>
+            <p className="text-base text-muted-foreground">
+              <WaitLine forms={wait.forms} />
+            </p>
+          </div>
         ) : grammarNext.length ? (
           <p lang="ja" className="flex flex-wrap gap-x-3 font-jp text-xl">
             {grammarNext.map((p) => (
@@ -234,8 +238,9 @@ function HomePage() {
         {wait ? (
           <div className="grid content-start gap-1">
             <Button asChild variant="secondary" className={bigButton}>
-              <Link to="/verbs">{WAIT.button(wait.forms)}</Link>
+              <Link to="/verbs">{LEARN_FORMS}</Link>
             </Button>
+            {grammarCount.learned === 0 && grammarLevel === 'N5' && <TestLink to="/placement/grammar" />}
           </div>
         ) : (
           grammarNext.length > 0 && (
