@@ -58,6 +58,9 @@ test('each kanji card teaches a reading its example word really uses, and marks 
   const card = (c: string) => courses.flatMap((x) => x.kanji).find((k) => k.char === c)!
   expect(card('右').readings[1]).toMatchObject({ kind: 'on', kana: 'ゆう', example: { word: '左右' } })
   expect(card('何').readings.find((r) => r.kana === 'なん')?.kind).toBe('kun')
+  // 少し (N5, JMdict 1348870) was used in examples but never taught.
+  expect(card('少').readings.find((r) => r.kana === 'すこし')?.example).toMatchObject({ word: '少し', furigana: [['少', 'すこ'], ['し']] })
+  expect(courses.find((c) => c.covered['1348870'])?.covered['1348870']).toBe('少')
   for (const c of courses) for (const k of c.kanji) expect(k.highlights.every((h) => h !== null), k.char).toBe(true)
 })
 
