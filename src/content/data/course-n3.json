@@ -4422,16 +4422,20 @@
    ],
    "parts": [
     {
-     "char": "王",
-     "name": "king"
-    },
-    {
      "char": "广",
      "name": "dotted cliff"
     },
     {
      "char": "廴",
      "name": "long stride"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "士",
+     "name": "scholar"
     }
    ],
    "grade": 3,
@@ -8014,16 +8018,12 @@
      "name": "ten"
     },
     {
-     "char": "辛",
-     "name": "spicy"
+     "char": "土",
+     "name": "earth"
     },
     {
-     "char": "立",
-     "name": "stand"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
+     "char": "丷",
+     "name": "eight (horns)"
     }
    ],
    "grade": 3,
@@ -16175,10 +16175,6 @@
      "name": "slash"
     },
     {
-     "char": "王",
-     "name": "king"
-    },
-    {
      "char": "亻",
      "name": "person"
     },
@@ -18198,10 +18194,6 @@
      "name": "eight"
     },
     {
-     "char": "母",
-     "name": "mother"
-    },
-    {
      "char": "忄",
      "name": "heart"
     },
@@ -19271,10 +19263,6 @@
      "name": "ten"
     },
     {
-     "char": "辛",
-     "name": "spicy"
-    },
-    {
      "char": "土",
      "name": "earth"
     },
@@ -19283,16 +19271,12 @@
      "name": "again"
     },
     {
-     "char": "立",
-     "name": "stand"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "卩",
      "name": "seal"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
     }
    ],
    "grade": 5,

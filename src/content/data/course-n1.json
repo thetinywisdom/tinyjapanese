@@ -1557,6 +1557,47 @@
    ]
   },
   {
+   "char": "梅",
+   "level": "N1",
+   "meaning": "plum",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "うめ",
+     "example": {
+      "word": "梅",
+      "reading": "うめ",
+      "meaning": "Japanese apricot; ume plum",
+      "furigana": [
+       [
+        "梅",
+        "うめ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "木",
+     "name": "tree"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    }
+   ],
+   "grade": 4,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "うめ"
+    }
+   ]
+  },
+  {
    "char": "沖",
    "level": "N1",
    "meaning": "open sea; offing",
@@ -2582,51 +2623,6 @@
      "start": 0,
      "end": 1,
      "sound": "あん"
-    }
-   ]
-  },
-  {
-   "char": "梅",
-   "level": "N1",
-   "meaning": "plum",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "うめ",
-     "example": {
-      "word": "梅",
-      "reading": "うめ",
-      "meaning": "Japanese apricot; ume plum",
-      "furigana": [
-       [
-        "梅",
-        "うめ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "木",
-     "name": "tree"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    }
-   ],
-   "grade": 4,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "うめ"
     }
    ]
   },
@@ -3922,6 +3918,59 @@
    ]
   },
   {
+   "char": "序",
+   "level": "N1",
+   "meaning": "order; beginning; preface",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "じょ",
+     "example": {
+      "word": "順序",
+      "reading": "じゅんじょ",
+      "meaning": "order; sequence",
+      "furigana": [
+       [
+        "順",
+        "じゅん"
+       ],
+       [
+        "序",
+        "じょ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "广",
+     "name": "dotted cliff"
+    },
+    {
+     "char": "亅",
+     "name": "hook"
+    },
+    {
+     "char": "マ",
+     "name": "katakana ma"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 5,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "じょ"
+    }
+   ]
+  },
+  {
    "char": "往",
    "level": "N1",
    "meaning": "going; travel; past",
@@ -4765,63 +4814,6 @@
      "start": 0,
      "end": 1,
      "sound": "か"
-    }
-   ]
-  },
-  {
-   "char": "序",
-   "level": "N1",
-   "meaning": "order; beginning; preface",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "じょ",
-     "example": {
-      "word": "順序",
-      "reading": "じゅんじょ",
-      "meaning": "order; sequence",
-      "furigana": [
-       [
-        "順",
-        "じゅん"
-       ],
-       [
-        "序",
-        "じょ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "子",
-     "name": "child"
-    },
-    {
-     "char": "广",
-     "name": "dotted cliff"
-    },
-    {
-     "char": "亅",
-     "name": "hook"
-    },
-    {
-     "char": "マ",
-     "name": "katakana ma"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    }
-   ],
-   "grade": 5,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "じょ"
     }
    ]
   },
@@ -11375,10 +11367,6 @@
    ],
    "parts": [
     {
-     "char": "王",
-     "name": "king"
-    },
-    {
      "char": "亻",
      "name": "person"
     },
@@ -11393,6 +11381,14 @@
     {
      "char": "ハ",
      "name": "eight"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "士",
+     "name": "scholar"
     }
    ],
    "grade": 6,
@@ -12190,6 +12186,74 @@
      "start": 0,
      "end": 2,
      "sound": "おっしゃる"
+    }
+   ]
+  },
+  {
+   "char": "侮",
+   "level": "N1",
+   "meaning": "scorn; despise; make light of",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ぶ",
+     "example": {
+      "word": "侮辱",
+      "reading": "ぶじょく",
+      "meaning": "insult; affront; slight",
+      "furigana": [
+       [
+        "侮",
+        "ぶ"
+       ],
+       [
+        "辱",
+        "じょく"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "あなどる",
+     "example": {
+      "word": "侮る",
+      "reading": "あなどる",
+      "meaning": "to disdain; to look down on; to make light of",
+      "furigana": [
+       [
+        "侮",
+        "あなど"
+       ],
+       [
+        "る"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "亻",
+     "name": "person"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ぶ"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "あなどる"
     }
    ]
   },
@@ -13876,6 +13940,51 @@
      "start": 0,
      "end": 3,
      "sound": "たずさわる"
+    }
+   ]
+  },
+  {
+   "char": "敏",
+   "level": "N1",
+   "meaning": "agile; alert; quick",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "びん",
+     "example": {
+      "word": "敏感",
+      "reading": "びんかん",
+      "meaning": "sensitive; alert",
+      "furigana": [
+       [
+        "敏",
+        "びん"
+       ],
+       [
+        "感",
+        "かん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "攵",
+     "name": "strike"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "びん"
     }
    ]
   },
@@ -16236,78 +16345,6 @@
    ]
   },
   {
-   "char": "侮",
-   "level": "N1",
-   "meaning": "scorn; despise; make light of",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "ぶ",
-     "example": {
-      "word": "侮辱",
-      "reading": "ぶじょく",
-      "meaning": "insult; affront; slight",
-      "furigana": [
-       [
-        "侮",
-        "ぶ"
-       ],
-       [
-        "辱",
-        "じょく"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "あなどる",
-     "example": {
-      "word": "侮る",
-      "reading": "あなどる",
-      "meaning": "to disdain; to look down on; to make light of",
-      "furigana": [
-       [
-        "侮",
-        "あなど"
-       ],
-       [
-        "る"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "亻",
-     "name": "person"
-    },
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "ぶ"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "あなどる"
-    }
-   ]
-  },
-  {
    "char": "倣",
    "level": "N1",
    "meaning": "emulate; imitate",
@@ -18471,6 +18508,55 @@
    ]
   },
   {
+   "char": "廷",
+   "level": "N1",
+   "meaning": "courts; imperial court; government office",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "てい",
+     "example": {
+      "word": "法廷",
+      "reading": "ほうてい",
+      "meaning": "court (of law); courtroom",
+      "furigana": [
+       [
+        "法",
+        "ほう"
+       ],
+       [
+        "廷",
+        "てい"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "廴",
+     "name": "long stride"
+    },
+    {
+     "char": "士",
+     "name": "scholar"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "てい"
+    }
+   ]
+  },
+  {
    "char": "弄",
    "level": "N1",
    "meaning": "play with; tamper with; trifle with",
@@ -18805,6 +18891,82 @@
      "start": 0,
      "end": 1,
      "sound": "け"
+    }
+   ]
+  },
+  {
+   "char": "悔",
+   "level": "N1",
+   "meaning": "regret; repent",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "くやしい",
+     "example": {
+      "word": "悔しい",
+      "reading": "くやしい",
+      "meaning": "frustrated; vexed; annoyed",
+      "furigana": [
+       [
+        "悔",
+        "くや"
+       ],
+       [
+        "しい"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "かい",
+     "example": {
+      "word": "後悔",
+      "reading": "こうかい",
+      "meaning": "regret; repentance; remorse",
+      "furigana": [
+       [
+        "後",
+        "こう"
+       ],
+       [
+        "悔",
+        "かい"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "忄",
+     "name": "heart"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "くやしい"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "かい"
     }
    ]
   },
@@ -19946,55 +20108,6 @@
      "start": 0,
      "end": 3,
      "sound": "せめる"
-    }
-   ]
-  },
-  {
-   "char": "敏",
-   "level": "N1",
-   "meaning": "agile; alert; quick",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "びん",
-     "example": {
-      "word": "敏感",
-      "reading": "びんかん",
-      "meaning": "sensitive; alert",
-      "furigana": [
-       [
-        "敏",
-        "びん"
-       ],
-       [
-        "感",
-        "かん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "びん"
     }
    ]
   },
@@ -27887,6 +28000,55 @@
    ]
   },
   {
+   "char": "妊",
+   "level": "N1",
+   "meaning": "pregnancy; conceive",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "にん",
+     "example": {
+      "word": "妊娠",
+      "reading": "にんしん",
+      "meaning": "conception; pregnancy",
+      "furigana": [
+       [
+        "妊",
+        "にん"
+       ],
+       [
+        "娠",
+        "しん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "士",
+     "name": "scholar"
+    },
+    {
+     "char": "女",
+     "name": "woman"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "にん"
+    }
+   ]
+  },
+  {
    "char": "妙",
    "level": "N1",
    "meaning": "strange; exquisite; subtle",
@@ -28931,55 +29093,6 @@
    ]
   },
   {
-   "char": "廷",
-   "level": "N1",
-   "meaning": "courts; imperial court; government office",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "てい",
-     "example": {
-      "word": "法廷",
-      "reading": "ほうてい",
-      "meaning": "court (of law); courtroom",
-      "furigana": [
-       [
-        "法",
-        "ほう"
-       ],
-       [
-        "廷",
-        "てい"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "王",
-     "name": "king"
-    },
-    {
-     "char": "廴",
-     "name": "long stride"
-    },
-    {
-     "char": "士",
-     "name": "scholar"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "てい"
-    }
-   ]
-  },
-  {
    "char": "彙",
    "level": "N1",
    "meaning": "collect(ion); category; vocabulary",
@@ -29431,86 +29544,6 @@
      "start": 0,
      "end": 3,
      "sound": "なまける"
-    }
-   ]
-  },
-  {
-   "char": "悔",
-   "level": "N1",
-   "meaning": "regret; repent",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "くやしい",
-     "example": {
-      "word": "悔しい",
-      "reading": "くやしい",
-      "meaning": "frustrated; vexed; annoyed",
-      "furigana": [
-       [
-        "悔",
-        "くや"
-       ],
-       [
-        "しい"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "かい",
-     "example": {
-      "word": "後悔",
-      "reading": "こうかい",
-      "meaning": "regret; repentance; remorse",
-      "furigana": [
-       [
-        "後",
-        "こう"
-       ],
-       [
-        "悔",
-        "かい"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "忄",
-     "name": "heart"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "くやしい"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "かい"
     }
    ]
   },
@@ -34170,6 +34203,63 @@
    ]
   },
   {
+   "char": "繁",
+   "level": "N1",
+   "meaning": "prosper; frequent; luxuriant",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "はん",
+     "example": {
+      "word": "繁栄",
+      "reading": "はんえい",
+      "meaning": "prosperity; thriving",
+      "furigana": [
+       [
+        "繁",
+        "はん"
+       ],
+       [
+        "栄",
+        "えい"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "糸",
+     "name": "thread"
+    },
+    {
+     "char": "幺",
+     "name": "thread"
+    },
+    {
+     "char": "小",
+     "name": "small"
+    },
+    {
+     "char": "攵",
+     "name": "strike"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "はん"
+    }
+   ]
+  },
+  {
    "char": "肘",
    "level": "N1",
    "meaning": "elbow",
@@ -38743,6 +38833,114 @@
    ]
   },
   {
+   "char": "執",
+   "level": "N1",
+   "meaning": "grasp; carry out; tenacious",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "しつ",
+     "example": {
+      "word": "執行",
+      "reading": "しっこう",
+      "meaning": "carrying out; enforcement",
+      "furigana": [
+       [
+        "執",
+        "しっ"
+       ],
+       [
+        "行",
+        "こう"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しゅう",
+     "example": {
+      "word": "執念",
+      "reading": "しゅうねん",
+      "meaning": "tenacity; persistence; obsession",
+      "furigana": [
+       [
+        "執",
+        "しゅう"
+       ],
+       [
+        "念",
+        "ねん"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "とる",
+     "example": {
+      "word": "執る",
+      "reading": "とる",
+      "meaning": "to take up (a pen, command); to conduct (business)",
+      "furigana": [
+       [
+        "執",
+        "と"
+       ],
+       [
+        "る"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "九",
+     "name": "nine"
+    },
+    {
+     "char": "十",
+     "name": "ten"
+    },
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "丶",
+     "name": "dot"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しっ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しゅう"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "とる"
+    }
+   ]
+  },
+  {
    "char": "培",
    "level": "N1",
    "meaning": "cultivate; foster; nurture",
@@ -38857,8 +39055,8 @@
      "name": "two"
     },
     {
-     "char": "ハ",
-     "name": "eight"
+     "char": "丷",
+     "name": "eight (horns)"
     },
     {
      "char": "尸",
@@ -39215,59 +39413,6 @@
      "start": 0,
      "end": 1,
      "sound": "しょう"
-    }
-   ]
-  },
-  {
-   "char": "妊",
-   "level": "N1",
-   "meaning": "pregnancy; conceive",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "にん",
-     "example": {
-      "word": "妊娠",
-      "reading": "にんしん",
-      "meaning": "conception; pregnancy",
-      "furigana": [
-       [
-        "妊",
-        "にん"
-       ],
-       [
-        "娠",
-        "しん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "王",
-     "name": "king"
-    },
-    {
-     "char": "士",
-     "name": "scholar"
-    },
-    {
-     "char": "女",
-     "name": "woman"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "にん"
     }
    ]
   },
@@ -43847,67 +43992,6 @@
    ]
   },
   {
-   "char": "繁",
-   "level": "N1",
-   "meaning": "prosper; frequent; luxuriant",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "はん",
-     "example": {
-      "word": "繁栄",
-      "reading": "はんえい",
-      "meaning": "prosperity; thriving",
-      "furigana": [
-       [
-        "繁",
-        "はん"
-       ],
-       [
-        "栄",
-        "えい"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "糸",
-     "name": "thread"
-    },
-    {
-     "char": "幺",
-     "name": "thread"
-    },
-    {
-     "char": "小",
-     "name": "small"
-    },
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "はん"
-    }
-   ]
-  },
-  {
    "char": "繊",
    "level": "N1",
    "meaning": "fiber; slender; fine",
@@ -47862,114 +47946,6 @@
      "start": 0,
      "end": 2,
      "sound": "ふき"
-    }
-   ]
-  },
-  {
-   "char": "執",
-   "level": "N1",
-   "meaning": "grasp; carry out; tenacious",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "しつ",
-     "example": {
-      "word": "執行",
-      "reading": "しっこう",
-      "meaning": "carrying out; enforcement",
-      "furigana": [
-       [
-        "執",
-        "しっ"
-       ],
-       [
-        "行",
-        "こう"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "しゅう",
-     "example": {
-      "word": "執念",
-      "reading": "しゅうねん",
-      "meaning": "tenacity; persistence; obsession",
-      "furigana": [
-       [
-        "執",
-        "しゅう"
-       ],
-       [
-        "念",
-        "ねん"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "とる",
-     "example": {
-      "word": "執る",
-      "reading": "とる",
-      "meaning": "to take up (a pen, command); to conduct (business)",
-      "furigana": [
-       [
-        "執",
-        "と"
-       ],
-       [
-        "る"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "九",
-     "name": "nine"
-    },
-    {
-     "char": "十",
-     "name": "ten"
-    },
-    {
-     "char": "辛",
-     "name": "spicy"
-    },
-    {
-     "char": "土",
-     "name": "earth"
-    },
-    {
-     "char": "丶",
-     "name": "dot"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "しっ"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "しゅう"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "とる"
     }
    ]
   },
@@ -54865,6 +54841,58 @@
    ]
   },
   {
+   "char": "溢",
+   "level": "N1",
+   "meaning": "overflow; inundate; spill",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "あふれる",
+     "example": {
+      "word": "溢れる",
+      "reading": "あふれる",
+      "meaning": "to overflow; to brim over",
+      "furigana": [
+       [
+        "溢",
+        "あふ"
+       ],
+       [
+        "れる"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "皿",
+     "name": "dish"
+    },
+    {
+     "char": "氵",
+     "name": "water"
+    },
+    {
+     "char": "ハ",
+     "name": "eight"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    }
+   ],
+   "grade": 9,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "あふれる"
+    }
+   ]
+  },
+  {
    "char": "濡",
    "level": "N1",
    "meaning": "get wet; get damp",
@@ -56226,62 +56254,6 @@
    ]
   },
   {
-   "char": "溢",
-   "level": "N1",
-   "meaning": "overflow; inundate; spill",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "あふれる",
-     "example": {
-      "word": "溢れる",
-      "reading": "あふれる",
-      "meaning": "to overflow; to brim over",
-      "furigana": [
-       [
-        "溢",
-        "あふ"
-       ],
-       [
-        "れる"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "皿",
-     "name": "dish"
-    },
-    {
-     "char": "氵",
-     "name": "water"
-    },
-    {
-     "char": "小",
-     "name": "small (top)"
-    },
-    {
-     "char": "ハ",
-     "name": "eight"
-    },
-    {
-     "char": "丷",
-     "name": "eight (horns)"
-    }
-   ],
-   "grade": 9,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "あふれる"
-    }
-   ]
-  },
-  {
    "char": "漕",
    "level": "N1",
    "meaning": "row; paddle",
@@ -57051,8 +57023,8 @@
      "name": "stand"
     },
     {
-     "char": "亅",
-     "name": "hook"
+     "char": "厂",
+     "name": "cliff"
     },
     {
      "char": "亠",
@@ -59526,50 +59498,6 @@
    ]
   },
   {
-   "char": "叱",
-   "level": "N1",
-   "meaning": "scold; reprove; reprimand",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "しかる",
-     "example": {
-      "word": "叱る",
-      "reading": "しかる",
-      "meaning": "to scold; to chide",
-      "furigana": [
-       [
-        "叱",
-        "しか"
-       ],
-       [
-        "る"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "匕",
-     "name": "spoon"
-    }
-   ],
-   "grade": null,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "しかる"
-    }
-   ]
-  },
-  {
    "char": "嘘",
    "level": "N1",
    "meaning": "lie; falsehood",
@@ -60561,6 +60489,50 @@
      "start": 0,
      "end": 3,
      "sound": "もたれる"
+    }
+   ]
+  },
+  {
+   "char": "叱",
+   "level": "N1",
+   "meaning": "scold; reprove; reprimand",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "しかる",
+     "example": {
+      "word": "叱る",
+      "reading": "しかる",
+      "meaning": "to scold; to chide",
+      "furigana": [
+       [
+        "叱",
+        "しか"
+       ],
+       [
+        "る"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "七",
+     "name": "seven"
+    }
+   ],
+   "grade": null,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "しかる"
     }
    ]
   },
@@ -62246,10 +62218,6 @@
     {
      "char": "耳",
      "name": "ear"
-    },
-    {
-     "char": "丷",
-     "name": "eight (horns)"
     },
     {
      "char": "疋",
@@ -132372,6 +132340,70 @@
     ]
    }
   ],
+  "侮": [
+   {
+    "ja": "彼の忠告を侮るな。",
+    "en": "Don't make light of his advice.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "忠",
+      "ちゅう"
+     ],
+     [
+      "告",
+      "こく"
+     ],
+     [
+      "を"
+     ],
+     [
+      "侮",
+      "あなど"
+     ],
+     [
+      "るな。"
+     ]
+    ]
+   },
+   {
+    "ja": "彼は侮辱を受けた。",
+    "en": "He was insulted.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "侮",
+      "ぶ"
+     ],
+     [
+      "辱",
+      "じょく"
+     ],
+     [
+      "を"
+     ],
+     [
+      "受",
+      "う"
+     ],
+     [
+      "けた。"
+     ]
+    ]
+   }
+  ],
   "侵": [
    {
     "ja": "酸は金属を侵す。",
@@ -134524,70 +134556,6 @@
     ]
    }
   ],
-  "侮": [
-   {
-    "ja": "彼の忠告を侮るな。",
-    "en": "Don't make light of his advice.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "の"
-     ],
-     [
-      "忠",
-      "ちゅう"
-     ],
-     [
-      "告",
-      "こく"
-     ],
-     [
-      "を"
-     ],
-     [
-      "侮",
-      "あなど"
-     ],
-     [
-      "るな。"
-     ]
-    ]
-   },
-   {
-    "ja": "彼は侮辱を受けた。",
-    "en": "He was insulted.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "侮",
-      "ぶ"
-     ],
-     [
-      "辱",
-      "じょく"
-     ],
-     [
-      "を"
-     ],
-     [
-      "受",
-      "う"
-     ],
-     [
-      "けた。"
-     ]
-    ]
-   }
-  ],
   "倣": [
    {
     "ja": "全ての子供には、尊敬し模倣する人が必要だ。",
@@ -135674,6 +135642,49 @@
      ],
      [
       "しい。"
+     ]
+    ]
+   }
+  ],
+  "悔": [
+   {
+    "ja": "今に後悔するぞ。",
+    "en": "You will yet regret it.",
+    "furigana": [
+     [
+      "今",
+      "いま"
+     ],
+     [
+      "に"
+     ],
+     [
+      "後",
+      "こう"
+     ],
+     [
+      "悔",
+      "かい"
+     ],
+     [
+      "するぞ。"
+     ]
+    ]
+   },
+   {
+    "ja": "後悔したくない。",
+    "en": "I don't want to have any regrets.",
+    "furigana": [
+     [
+      "後",
+      "こう"
+     ],
+     [
+      "悔",
+      "かい"
+     ],
+     [
+      "したくない。"
      ]
     ]
    }
@@ -139426,6 +139437,29 @@
     ]
    }
   ],
+  "妊": [
+   {
+    "ja": "妊娠中ですか。",
+    "en": "Are you pregnant?",
+    "furigana": [
+     [
+      "妊",
+      "にん"
+     ],
+     [
+      "娠",
+      "しん"
+     ],
+     [
+      "中",
+      "ちゅう"
+     ],
+     [
+      "ですか。"
+     ]
+    ]
+   }
+  ],
   "妥": [
    {
     "ja": "ついに父は妥協した。",
@@ -140106,49 +140140,6 @@
      ],
      [
       "だ。"
-     ]
-    ]
-   }
-  ],
-  "悔": [
-   {
-    "ja": "今に後悔するぞ。",
-    "en": "You will yet regret it.",
-    "furigana": [
-     [
-      "今",
-      "いま"
-     ],
-     [
-      "に"
-     ],
-     [
-      "後",
-      "こう"
-     ],
-     [
-      "悔",
-      "かい"
-     ],
-     [
-      "するぞ。"
-     ]
-    ]
-   },
-   {
-    "ja": "後悔したくない。",
-    "en": "I don't want to have any regrets.",
-    "furigana": [
-     [
-      "後",
-      "こう"
-     ],
-     [
-      "悔",
-      "かい"
-     ],
-     [
-      "したくない。"
      ]
     ]
    }
@@ -142301,6 +142292,66 @@
     ]
    }
   ],
+  "繁": [
+   {
+    "ja": "昔、この港は繁栄していた。",
+    "en": "Formerly this harbor was prosperous.",
+    "furigana": [
+     [
+      "昔",
+      "むかし"
+     ],
+     [
+      "、この"
+     ],
+     [
+      "港",
+      "みなと"
+     ],
+     [
+      "は"
+     ],
+     [
+      "繁",
+      "はん"
+     ],
+     [
+      "栄",
+      "えい"
+     ],
+     [
+      "していた。"
+     ]
+    ]
+   },
+   {
+    "ja": "うさぎは繁殖が早い。",
+    "en": "Rabbits breed quickly.",
+    "furigana": [
+     [
+      "うさぎは"
+     ],
+     [
+      "繁",
+      "はん"
+     ],
+     [
+      "殖",
+      "しょく"
+     ],
+     [
+      "が"
+     ],
+     [
+      "早",
+      "はや"
+     ],
+     [
+      "い。"
+     ]
+    ]
+   }
+  ],
   "脅": [
    {
     "ja": "脅かさないでよ。",
@@ -144367,6 +144418,43 @@
     ]
    }
   ],
+  "執": [
+   {
+    "ja": "彼は原案に固執した。",
+    "en": "He adhered to the original plan.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "原",
+      "げん"
+     ],
+     [
+      "案",
+      "あん"
+     ],
+     [
+      "に"
+     ],
+     [
+      "固",
+      "こ"
+     ],
+     [
+      "執",
+      "しつ"
+     ],
+     [
+      "した。"
+     ]
+    ]
+   }
+  ],
   "培": [
    {
     "ja": "彼女は薔薇を栽培した。",
@@ -144553,29 +144641,6 @@
      ],
      [
       "えた。"
-     ]
-    ]
-   }
-  ],
-  "妊": [
-   {
-    "ja": "妊娠中ですか。",
-    "en": "Are you pregnant?",
-    "furigana": [
-     [
-      "妊",
-      "にん"
-     ],
-     [
-      "娠",
-      "しん"
-     ],
-     [
-      "中",
-      "ちゅう"
-     ],
-     [
-      "ですか。"
      ]
     ]
    }
@@ -146299,66 +146364,6 @@
     ]
    }
   ],
-  "繁": [
-   {
-    "ja": "昔、この港は繁栄していた。",
-    "en": "Formerly this harbor was prosperous.",
-    "furigana": [
-     [
-      "昔",
-      "むかし"
-     ],
-     [
-      "、この"
-     ],
-     [
-      "港",
-      "みなと"
-     ],
-     [
-      "は"
-     ],
-     [
-      "繁",
-      "はん"
-     ],
-     [
-      "栄",
-      "えい"
-     ],
-     [
-      "していた。"
-     ]
-    ]
-   },
-   {
-    "ja": "うさぎは繁殖が早い。",
-    "en": "Rabbits breed quickly.",
-    "furigana": [
-     [
-      "うさぎは"
-     ],
-     [
-      "繁",
-      "はん"
-     ],
-     [
-      "殖",
-      "しょく"
-     ],
-     [
-      "が"
-     ],
-     [
-      "早",
-      "はや"
-     ],
-     [
-      "い。"
-     ]
-    ]
-   }
-  ],
   "羨": [
    {
     "ja": "あなたがとても羨ましい。",
@@ -147922,43 +147927,6 @@
      [
       "火",
       "か"
-     ],
-     [
-      "した。"
-     ]
-    ]
-   }
-  ],
-  "執": [
-   {
-    "ja": "彼は原案に固執した。",
-    "en": "He adhered to the original plan.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "原",
-      "げん"
-     ],
-     [
-      "案",
-      "あん"
-     ],
-     [
-      "に"
-     ],
-     [
-      "固",
-      "こ"
-     ],
-     [
-      "執",
-      "しつ"
      ],
      [
       "した。"
@@ -150282,6 +150250,77 @@
     ]
    }
   ],
+  "溢": [
+   {
+    "ja": "通りは活気に溢れている。",
+    "en": "The street is full of activity.",
+    "furigana": [
+     [
+      "通",
+      "とお"
+     ],
+     [
+      "りは"
+     ],
+     [
+      "活",
+      "かっ"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "に"
+     ],
+     [
+      "溢",
+      "あふ"
+     ],
+     [
+      "れている。"
+     ]
+    ]
+   },
+   {
+    "ja": "彼は希望に満ち溢れていた。",
+    "en": "He was brimming over with hope.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "希",
+      "き"
+     ],
+     [
+      "望",
+      "ぼう"
+     ],
+     [
+      "に"
+     ],
+     [
+      "満",
+      "み"
+     ],
+     [
+      "ち"
+     ],
+     [
+      "溢",
+      "あふ"
+     ],
+     [
+      "れていた。"
+     ]
+    ]
+   }
+  ],
   "濡": [
    {
     "ja": "濡れてもかまわない。",
@@ -150970,77 +151009,6 @@
      ],
      [
       "めていた。"
-     ]
-    ]
-   }
-  ],
-  "溢": [
-   {
-    "ja": "通りは活気に溢れている。",
-    "en": "The street is full of activity.",
-    "furigana": [
-     [
-      "通",
-      "とお"
-     ],
-     [
-      "りは"
-     ],
-     [
-      "活",
-      "かっ"
-     ],
-     [
-      "気",
-      "き"
-     ],
-     [
-      "に"
-     ],
-     [
-      "溢",
-      "あふ"
-     ],
-     [
-      "れている。"
-     ]
-    ]
-   },
-   {
-    "ja": "彼は希望に満ち溢れていた。",
-    "en": "He was brimming over with hope.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "希",
-      "き"
-     ],
-     [
-      "望",
-      "ぼう"
-     ],
-     [
-      "に"
-     ],
-     [
-      "満",
-      "み"
-     ],
-     [
-      "ち"
-     ],
-     [
-      "溢",
-      "あふ"
-     ],
-     [
-      "れていた。"
      ]
     ]
    }
@@ -152048,55 +152016,6 @@
     ]
    }
   ],
-  "叱": [
-   {
-    "ja": "ママに叱られますよ。",
-    "en": "Mom will scold you.",
-    "furigana": [
-     [
-      "ママに"
-     ],
-     [
-      "叱",
-      "しか"
-     ],
-     [
-      "られますよ。"
-     ]
-    ]
-   },
-   {
-    "ja": "彼は母親に叱られた。",
-    "en": "He was scolded by his mother.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "母",
-      "はは"
-     ],
-     [
-      "親",
-      "おや"
-     ],
-     [
-      "に"
-     ],
-     [
-      "叱",
-      "しか"
-     ],
-     [
-      "られた。"
-     ]
-    ]
-   }
-  ],
   "怯": [
    {
     "ja": "彼は卑怯者だと非難された。",
@@ -152444,6 +152363,55 @@
      ],
      [
       "っていた。"
+     ]
+    ]
+   }
+  ],
+  "叱": [
+   {
+    "ja": "ママに叱られますよ。",
+    "en": "Mom will scold you.",
+    "furigana": [
+     [
+      "ママに"
+     ],
+     [
+      "叱",
+      "しか"
+     ],
+     [
+      "られますよ。"
+     ]
+    ]
+   },
+   {
+    "ja": "彼は母親に叱られた。",
+    "en": "He was scolded by his mother.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "母",
+      "はは"
+     ],
+     [
+      "親",
+      "おや"
+     ],
+     [
+      "に"
+     ],
+     [
+      "叱",
+      "しか"
+     ],
+     [
+      "られた。"
      ]
     ]
    }

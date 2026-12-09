@@ -10346,6 +10346,51 @@
    ]
   },
   {
+   "char": "毒",
+   "level": "N2",
+   "meaning": "poison; harm",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "どく",
+     "example": {
+      "word": "毒",
+      "reading": "どく",
+      "meaning": "poison; toxicant",
+      "furigana": [
+       [
+        "毒",
+        "どく"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    }
+   ],
+   "grade": 5,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "どく"
+    }
+   ]
+  },
+  {
    "char": "河",
    "level": "N2",
    "meaning": "river",
@@ -11544,55 +11589,6 @@
      "start": 1,
      "end": 2,
      "sound": "さ"
-    }
-   ]
-  },
-  {
-   "char": "毒",
-   "level": "N2",
-   "meaning": "poison; harm",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "どく",
-     "example": {
-      "word": "毒",
-      "reading": "どく",
-      "meaning": "poison; toxicant",
-      "furigana": [
-       [
-        "毒",
-        "どく"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "土",
-     "name": "earth"
-    },
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    }
-   ],
-   "grade": 5,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "どく"
     }
    ]
   },
@@ -49875,6 +49871,62 @@
     ]
    }
   ],
+  "毒": [
+   {
+    "ja": "お気の毒様。",
+    "en": "I am sorry for you.",
+    "furigana": [
+     [
+      "お"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "の"
+     ],
+     [
+      "毒",
+      "どく"
+     ],
+     [
+      "様",
+      "さま"
+     ],
+     [
+      "。"
+     ]
+    ]
+   },
+   {
+    "ja": "全く気の毒だ。",
+    "en": "What a pity!",
+    "furigana": [
+     [
+      "全",
+      "まった"
+     ],
+     [
+      "く"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "の"
+     ],
+     [
+      "毒",
+      "どく"
+     ],
+     [
+      "だ。"
+     ]
+    ]
+   }
+  ],
   "混": [
    {
     "ja": "そこは混んでた？",
@@ -50472,62 +50524,6 @@
      ],
      [
       "けた。"
-     ]
-    ]
-   }
-  ],
-  "毒": [
-   {
-    "ja": "お気の毒様。",
-    "en": "I am sorry for you.",
-    "furigana": [
-     [
-      "お"
-     ],
-     [
-      "気",
-      "き"
-     ],
-     [
-      "の"
-     ],
-     [
-      "毒",
-      "どく"
-     ],
-     [
-      "様",
-      "さま"
-     ],
-     [
-      "。"
-     ]
-    ]
-   },
-   {
-    "ja": "全く気の毒だ。",
-    "en": "What a pity!",
-    "furigana": [
-     [
-      "全",
-      "まった"
-     ],
-     [
-      "く"
-     ],
-     [
-      "気",
-      "き"
-     ],
-     [
-      "の"
-     ],
-     [
-      "毒",
-      "どく"
-     ],
-     [
-      "だ。"
      ]
     ]
    }

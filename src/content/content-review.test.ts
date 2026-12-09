@@ -74,6 +74,12 @@ test('kanji parts are named for the shape a learner sees', () => {
   // 跡 and 繊 hold 亦 and 韱, not 赤; 敬 and 散 show 攵 only; 貫's top is 毌.
   Object.assign(notThere, { 跡: '赤', 繊: '赤', 驚: '夂', 撒: '夂', 警: '夂', 貫: '母' })
   Object.assign(notThere, { 鉄: '矢', 観: '矢', 権: '矢', 懐: '亠', 壊: '亠', 縄: '勹', 裁: '厶' })
+  // 毎, 毒 and 貫 hold 毋 (one stroke through), not 母; 幸 is 土 over 丷 and 干, not 辛; 壬 is ノ over 士, not 王.
+  for (const ch of [...'毎海慣毒梅侮敏悔繁']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('母')
+  for (const ch of [...'執幸報']) for (const no of ['辛', '立', '亠']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
+  for (const ch of [...'妊任廷庭賃']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('王')
+  // 叱 holds 七; 益 has no 小; 彦 has 厂, not a hook; 并 opens with 丷; 從 has two 人; 予 is not 子 or 矛.
+  Object.assign(notThere, { 叱: '匕', 溢: '小', 諺: '亅', 塀: 'ハ', 聳: '丷', 序: '子', 野: '矛' })
   for (const [ch, no] of [['執', '亠'], ['執', '立'], ['繍', '水'], ['繍', '隶'], ['轢', '冫']]) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
   // ユ in 夬, 侯 and 為 is the katakana shape, not the snout radical 彐.
   for (const c of courses) for (const k of c.kanji) for (const p of k.parts ?? []) if (p.char === 'ユ') expect(p.name, k.char).toBe('katakana yu')

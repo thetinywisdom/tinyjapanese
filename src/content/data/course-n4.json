@@ -3597,10 +3597,6 @@
      "name": "water"
     },
     {
-     "char": "母",
-     "name": "mother"
-    },
-    {
      "char": "毋",
      "name": "do not"
     }
@@ -5632,8 +5628,8 @@
    ],
    "parts": [
     {
-     "char": "矛",
-     "name": "halberd"
+     "char": "マ",
+     "name": "katakana ma"
     },
     {
      "char": "里",
