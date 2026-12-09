@@ -19,7 +19,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import course from '@/content/course'
 import type { Furigana } from '@/content/types'
-import { previewHistory } from '@/learn/preview'
+import { PREVIEW_STATES, previewHistory, previewState } from '@/learn/preview'
 import { FILL_LEVELS as M } from '@/learn/schedule'
 import { exportBackup, importBackup, type ImportResult } from '@/lib/progress/backup'
 import type { Progress, Settings as SettingsData, StartLevel } from '@/lib/progress/types'
@@ -215,6 +215,12 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
     setDone('Practice history filled in. Open Review to see a kanji become mastered.')
   }
 
+  function showState(state: keyof typeof PREVIEW_STATES) {
+    const { startLevel, items } = previewState(state, Date.now())
+    update((p) => ({ ...p, items, settings: { ...p.settings, startLevel } }))
+    navigate('/')
+  }
+
   function replace() {
     if (!pending) return
     const restored = pending.progress
@@ -338,6 +344,11 @@ export default function Settings({ preview = import.meta.env.VITE_PREVIEW === '1
           {preview && <ActionRow label="Fill in practice history" icon={<span />} onClick={fillHistory} />}
           {/* Preview only: the first visit’s welcome again, to try onboarding without clearing progress. */}
           {preview && <ActionRow label="Show the welcome again" icon={<span />} onClick={() => navigate('/welcome')} />}
+          {/* Preview only: Today's states for the bet 1 check. Each replaces the progress. */}
+          {preview &&
+            (Object.keys(PREVIEW_STATES) as (keyof typeof PREVIEW_STATES)[]).map((s) => (
+              <ActionRow key={s} label={`Today: ${s}`} icon={<span />} onClick={() => showState(s)} />
+            ))}
         </RowCard>
         <p role="status" className="px-1 text-base empty:hidden">
           {/* A new message rises in, so it’s seen to arrive rather than being there all along. */}

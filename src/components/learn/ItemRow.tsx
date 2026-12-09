@@ -3,6 +3,7 @@ import { itemFurigana, itemText } from '@/learn/describe'
 import type { LessonItem } from '@/learn/lesson'
 import { cn } from '@/lib/utils'
 import { ItemTile } from './ItemTile'
+import { rubyWidth } from './Ruby'
 import { StackTile } from '@/pages/progress/parts'
 
 /** About how wide an item's tile is, in px, for fitting a row: square for one character, else a pill. Rows with
@@ -10,8 +11,10 @@ import { StackTile } from '@/pages/progress/parts'
 export function tileWidth(item: LessonItem, tall: boolean): number {
   const n = [...itemText(item)].length
   if (n === 1) return tall ? 56 : 44
-  // 20px a character, 24px of padding and 2px of border.
-  return 26 + 20 * n
+  // 20px a character, 24px of padding and 2px of border. A reading wider than its word (十分, じゅうぶん) widens the
+  // tile: readings are 12px a character.
+  const f = itemFurigana(item)
+  return 26 + Math.max(20 * n, f ? rubyWidth(f, 20, 12) : 0)
 }
 
 /**
