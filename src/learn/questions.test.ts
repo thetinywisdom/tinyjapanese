@@ -89,3 +89,28 @@ test('two look-alike glosses are never both choices', () => {
     expect(q.choices).not.toContain('luxuriant')
   }
 })
+
+test('a second reading that is just as right is accepted, never taught (the Language Expert’s list)', async () => {
+  const { loadAllLevels } = await import('@/content/levels')
+  const { wordQuestions } = await import('./questions')
+  const also = (await import('@/content/data/also-accepted.json')).default as { words: Record<string, string[]>; kanji: Record<string, string[]> }
+  await loadAllLevels()
+  // Every word and kanji on the list is in the course.
+  // (A word a kanji card covers today is asked once it's taught: 脅かす moves to taught in the content work.)
+  for (const id of Object.keys(also.words)) expect(course.words.some((w) => w.id === id) || id in course.coveredWords, id).toBe(true)
+  for (const k of Object.keys(also.kanji))
+    expect(
+      course.kanji.some((c) => c.char === k),
+      k,
+    ).toBe(true)
+  // 白髪: しらが as taught, はくはつ also right.
+  const shiraga = course.words.find((w) => w.id === '1583050')!
+  const [q] = wordQuestions(shiraga, [], seeded(1))
+  expect(q.type === 'word-reading' && q.accepted).toEqual(expect.arrayContaining(['しらが', 'はくはつ']))
+  // 中 on its own takes うち too; inside a word it doesn't.
+  const naka = course.kanji.find((k) => k.char === '中')!
+  const qs = readingQuestions(naka)
+  const alone = qs.filter((x) => x.word === '中')
+  for (const x of alone) expect(x.accepted).toContain('うち')
+  for (const x of qs.filter((x) => x.word !== '中')) expect(x.accepted).not.toContain('うち')
+})
