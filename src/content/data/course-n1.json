@@ -5794,7 +5794,7 @@
   {
    "char": "製",
    "level": "N1",
-   "meaning": "manufacture; made in ...",
+   "meaning": "manufacture; made in …",
    "readings": [
     {
      "kind": "on",
@@ -38672,7 +38672,7 @@
      "example": {
       "word": "拝啓",
       "reading": "はいけい",
-      "meaning": "Dear ... (letter opening)",
+      "meaning": "Dear … (letter opening)",
       "furigana": [
        [
         "拝",
@@ -60329,7 +60329,7 @@
   {
    "char": "飩",
    "level": "N1",
-   "meaning": "Japanese noodles; udon noodles",
+   "meaning": "Japanese noodles; udon",
    "readings": [
     {
      "kind": "on",
@@ -63545,7 +63545,7 @@
   {
    "char": "饂",
    "level": "N1",
-   "meaning": "udon noodles",
+   "meaning": "udon",
    "readings": [
     {
      "kind": "kun",
@@ -103870,7 +103870,7 @@
    "id": "1596240",
    "word": "専用",
    "reading": "せんよう",
-   "meaning": "exclusive use; private use; (for) ... only",
+   "meaning": "exclusive use; private use; (for) … only",
    "level": "N1",
    "kanji": [
     "専",
@@ -112687,7 +112687,7 @@
    "id": "1198900",
    "word": "解く",
    "reading": "ほどく",
-   "meaning": "to unravel; to unlace; to loosen (a knot)",
+   "meaning": "to untie; to unravel; to loosen (a knot)",
    "level": "N1",
    "kanji": [
     "解"
@@ -127310,7 +127310,7 @@
   "牧": [
    {
     "ja": "牛が牧場で草を食べている。",
-    "en": "Cows are eating grass in the meadow.",
+    "en": "Cows are eating grass in the pasture.",
     "furigana": [
      [
       "牛",
@@ -129597,7 +129597,7 @@
   "派": [
    {
     "ja": "党派は二つに分裂した。",
-    "en": "The party was split up into two.",
+    "en": "The party split in two.",
     "furigana": [
      [
       "党",
@@ -136421,7 +136421,7 @@
    },
    {
     "ja": "彼は妻の無駄遣いに渋い顔をする。",
-    "en": "He frowns on his wife's wasting money.",
+    "en": "He makes a sour face when his wife wastes money.",
     "furigana": [
      [
       "彼",
@@ -138424,7 +138424,7 @@
   "勘": [
    {
     "ja": "その新聞記者はニュースを嗅ぎつける鋭い勘を持っている。",
-    "en": "The newsman has a nose for news.",
+    "en": "The reporter has a sharp sense for news.",
     "furigana": [
      [
       "その"
@@ -139755,7 +139755,7 @@
    },
    {
     "ja": "彼は懐が暖かいらしい。",
-    "en": "He seems to have a fat purse.",
+    "en": "He seems to have plenty of money.",
     "furigana": [
      [
       "彼",
@@ -141625,7 +141625,7 @@
   "繁": [
    {
     "ja": "昔、この港は繁栄していた。",
-    "en": "Formerly this harbor was prosperous.",
+    "en": "This port was once prosperous.",
     "furigana": [
      [
       "昔",
