@@ -4,7 +4,7 @@ import { wordFurigana } from '@/content/furigana'
 import { GRAMMAR_INDEX, GRAMMAR_LEVELS } from '@/content/grammar'
 import kana from '@/content/kana-course'
 import { COURSE_LEVELS, courseLevelOfWord } from '@/content/levels'
-import type { CourseKanji, Furigana, JlptLevel, Kana } from '@/content/types'
+import { JLPT_LEVELS, type CourseKanji, type Furigana, type JlptLevel, type Kana } from '@/content/types'
 import { grammarId } from '@/learn/grammar'
 import { kanaId, kanjiId, wordId } from '@/learn/questions'
 import { itemState } from '@/learn/schedule'
@@ -33,6 +33,8 @@ export interface Tile {
   about: About
   /** Readings over the kanji in a word or pattern. Single kanji tiles have none: their sheet lists the readings. */
   furigana?: Furigana
+  /** Below where lessons start: never taught, and counted as known, as the lessons count it. */
+  skipped?: true
 }
 
 export interface Section {
@@ -60,15 +62,26 @@ export const STATES: { value: State; label: string }[] = [
   { value: 'new', label: 'Not started' },
 ]
 
-const tile = (key: string, text: string, item: ItemProgress | undefined, about: About, label?: string, furigana?: Furigana): Tile => ({
+const tile = (key: string, text: string, item: ItemProgress | undefined, about: About, label?: string, furigana?: Furigana, skipped = false): Tile => ({
   key,
   text,
   label,
   item,
-  state: itemState(item),
+  state: !item && skipped ? 'known' : itemState(item),
   about,
   ...(furigana && furigana.some(([, r]) => r) ? { furigana } : {}),
+  ...(!item && skipped ? { skipped: true as const } : {}),
 })
+
+/**
+ * What the start level skips, the same way the lessons skip it (nextLesson in src/learn/lesson.ts):
+ * starting past kana skips the kana; starting at a later level skips the levels below it.
+ */
+function skips(p: Progress) {
+  const start = p.settings.startLevel
+  const from = start && start !== 'kana' ? JLPT_LEVELS.indexOf(start) : 0
+  return { kana: start !== null && start !== 'kana', level: (l: JlptLevel) => JLPT_LEVELS.indexOf(l) < from }
+}
 
 const readings = new Map<string, string[]>()
 /** The readings a course kanji can take in a word, for splitting a word’s reading over its kanji. */
@@ -95,14 +108,16 @@ function kanaSection(script: 'hiragana' | 'katakana', p: Progress): Section {
     shape: 'square',
     tiles: own.map((k, i) => {
       const t = other[i]
-      const twin = t && tile(t.char, t.char, p.items[kanaId(t.char)], { kind: 'kana', kana: t, twin: undefined })
-      return tile(k.char, k.char, p.items[kanaId(k.char)], { kind: 'kana', kana: k, twin }, k.romaji)
+      const skip = skips(p).kana
+      const twin = t && tile(t.char, t.char, p.items[kanaId(t.char)], { kind: 'kana', kana: t, twin: undefined }, undefined, undefined, skip)
+      return tile(k.char, k.char, p.items[kanaId(k.char)], { kind: 'kana', kana: k, twin }, k.romaji, undefined, skip)
     }),
   }
 }
 
 /** Every word a level teaches: its own word lessons, then the words learned on its kanji’s cards. */
 function wordTiles(level: JlptLevel, p: Progress): Tile[] {
+  const skip = skips(p).level(level)
   const isKanji = (c: string) => course.kanji.some((k) => k.char === c)
   const own = course.words
     .filter((w) => courseLevelOfWord(w) === level)
@@ -114,6 +129,7 @@ function wordTiles(level: JlptLevel, p: Progress): Tile[] {
         { kind: 'word', reading: w.reading, meaning: w.meaning, level, chars: w.kanji },
         `${w.reading}, ${w.meaning}`,
         w.furigana ?? furiganaOf(w.word, w.reading),
+        skip,
       ),
     )
   const levelKanji = new Set(course.kanji.filter((k) => k.level === level).map((k) => k.char))
@@ -129,6 +145,7 @@ function wordTiles(level: JlptLevel, p: Progress): Tile[] {
         { kind: 'word', reading: w?.reading ?? '', meaning: w?.meaning ?? '', level, chars: [...text].filter(isKanji) },
         w && `${w.reading}, ${w.meaning}`,
         w && furiganaOf(w.word, w.reading),
+        skip,
       )
     })
   return [...own, ...onCards]
@@ -149,7 +166,7 @@ export function sections(p: Progress): Section[] {
         help: 'kanji',
         tiles: course.kanji
           .filter((k) => k.level === level)
-          .map((k) => tile(k.char, k.char, p.items[kanjiId(k.char)], { kind: 'kanji', kanji: k }, k.meaning)),
+          .map((k) => tile(k.char, k.char, p.items[kanjiId(k.char)], { kind: 'kanji', kanji: k }, k.meaning, undefined, skips(p).level(level))),
       },
       { id: `${level.toLowerCase()}-words`, title: `${level} words`, area: level, shape: 'pill', help: 'words', tiles: wordTiles(level, p) },
     ]),
