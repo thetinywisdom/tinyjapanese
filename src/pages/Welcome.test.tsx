@@ -78,7 +78,7 @@ test('Not yet on the first kana starts with kana, and Back undoes each step', as
 test('reading every stone starts with N1', async () => {
   const user = userEvent.setup()
   await climb(user)
-  for (const a of ['a', 'ka', 'まいにち', 'うんどう', 'じょうほう', 'こうぞう', 'あいまい']) await user.click(screen.getByRole('button', { name: a }))
+  for (const a of ['a', 'ka', 'まいにち', 'うんどう', 'じょうほう', 'こうぞう', 'ひんぱん']) await user.click(screen.getByRole('button', { name: a }))
   expect(screen.getByRole('heading', { level: 1, name: 'You can read N1 words' })).toBeInTheDocument()
   expect(screen.getByRole('heading', { level: 2, name: 'Your lessons start with N1' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Choose where to start' }))
