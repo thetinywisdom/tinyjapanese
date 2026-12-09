@@ -769,3 +769,42 @@ html.rvon [data-rv="1"]{opacity:0;transform:translateY(8px)}
  .hop13{transform:translate(var(--tx),var(--ty))}
  @keyframes fade13{from{opacity:0}}
 }
+
+/* Page rhythm, direction C "Stage and bookends" (Graphic Design): two full-width navy bands, the tutor
+   cards and the sign-up, with a calm page between them and Questions in one large card. */
+.fan12,.fin5,section.split:not(.story7){position:relative;isolation:isolate}
+.fan12::before,.fin5::before,section.split:not(.story7)::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;pointer-events:none}
+.fin5{--lp-card:rgb(255 255 255/.06);--lp-m:#85a6ff;--lp-lf:#313e61;--lp-onm:#0a0f1b}
+.fan12,.fin5{--lp-ink:var(--lp-bandInk);--lp-muted:var(--lp-bandMuted);--lp-page:var(--lp-band);--lp-line:var(--lp-bandLine);color:var(--lp-bandInk)}
+.fan12::before,.fin5::before{background:var(--lp-band)}
+.fan12 .fanh12,.fan12 .fanl12,.fin5 h2{color:var(--lp-bandInk)}
+.fin5 input[type=email]{background:rgb(255 255 255/.06)!important;color:var(--lp-bandInk)!important;border-color:rgb(240 247 255/.32)!important}
+.fin5 input[type=email]::placeholder{color:var(--lp-bandMuted)}
+/* In dark mode the navy is nearly the page color, so a band is a soft panel with an edge. */
+@media (prefers-color-scheme:dark){:root:not([data-mode=light]) :is(.fan12,.fin5)::before{background:var(--lp-soft);outline:1px solid var(--lp-line);outline-offset:-1px}}
+:root[data-mode=dark] :is(.fan12,.fin5)::before{background:var(--lp-soft);outline:1px solid var(--lp-line);outline-offset:-1px}
+.fan12,.fin5{padding-top:112px;padding-bottom:112px}
+.prom12{padding-top:112px}
+section.split:not(.story7){padding:48px}
+section.split:not(.story7)::before{background:var(--lp-card);left:calc(50% - 50vw + max(24px,(100vw - 1120px)/2));width:min(1120px,calc(100vw - 48px));border-radius:40px;box-shadow:inset 0 0 0 1px var(--lp-line)}
+section.story7 .story5 p{font-size:20px;line-height:32px}
+@media (max-width:767px){
+ .fin5{padding-left:16px;padding-right:16px}
+ section.split:not(.story7){padding:40px 24px}
+ section.split:not(.story7)::before{left:calc(50% - 50vw + 8px);width:calc(100vw - 16px);border-radius:32px}
+ section.story7 .story5 p{font-size:18px;line-height:28px}
+}
+/* Each band starts as an inset rounded card and opens to full bleed as it scrolls in. */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+ .fan12,.fin5{view-timeline:--band block}
+ .fan12::before,.fin5::before{animation:bleed14 linear both;animation-timeline:--band;animation-range:entry 0% entry 50%}
+ .fan12::before{animation-range:entry 0% entry 20%}
+}}
+@keyframes bleed14{from{clip-path:inset(0 24px round 48px)}to{clip-path:inset(0 0 round 0)}}
+/* The sign-up's parts rise in turn, once. */
+html.rvon .fin5[data-rv]{opacity:1;transform:none}
+@media (prefers-reduced-motion:no-preference){
+ html.rvon .fin5[data-rv="1"]>*{opacity:0;transform:translateY(16px)}
+ html.rvon .fin5[data-rv=on]>*{transition:opacity 400ms cubic-bezier(0.23,1,0.32,1),transform 400ms cubic-bezier(0.23,1,0.32,1)}
+ html.rvon .fin5[data-rv=on]>:nth-child(2){transition-delay:40ms}html.rvon .fin5[data-rv=on]>:nth-child(3){transition-delay:80ms}html.rvon .fin5[data-rv=on]>:nth-child(4){transition-delay:120ms}html.rvon .fin5[data-rv=on]>:nth-child(n+5){transition-delay:160ms}
+}
