@@ -432,7 +432,7 @@ class Component extends DCLogic {
       f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>' : '';
       return;
     }
-    f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email we can write to.</span></p><button type="button" class="rbtn13 press">Get your invite</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
+    f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email I can write to.</span></p><button type="button" class="rbtn13 press">Get your invite</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
     var inp = f.querySelector('input'), btn = f.querySelector('button'), err = f.querySelector('.rerr13'), eml = f.querySelector('.emerr14');
     var other = document.querySelector('#emh11'); if (other && other.value) inp.value = other.value;
     var go = function () {
