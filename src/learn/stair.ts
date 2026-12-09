@@ -26,7 +26,7 @@ export const STAIR: StairStep[] = [
   { text: '運動', level: 'N4', options: ['うんてん', 'うんどう', 'うんよう'], answer: 'うんどう', meaning: 'exercise' },
   { text: '情報', level: 'N3', options: ['じょうほう', 'じょうぶ', 'しょうほう'], answer: 'じょうほう', meaning: 'information' },
   { text: '構造', level: 'N2', options: ['こうそう', 'こうぞく', 'こうぞう'], answer: 'こうぞう', meaning: 'structure' },
-  { text: '頻繁', level: 'N1', options: ['ひんばん', 'ひんぱん', 'びんぱん'], answer: 'ひんぱん', meaning: 'frequent' },
+  { text: '頻繁', level: 'N1', options: ['ひんぱん', 'ひんばん', 'びんぱん'], answer: 'ひんぱん', meaning: 'frequent' },
 ]
 
 /** The highest start is N1, the last stone. */
