@@ -169,7 +169,9 @@ Rules for every discount line (the Writer owns the words):
 4. Don't imply anyone can pay today: paid plans open later, and learning is free up to N5 now. The button stays "Get your invite".
 5. It's true for every sign-up: anyone who joins the beta gets it.
 
-Still open: how a paid plan unlocks without an account, and the payment provider.
+Payment provider: Creem (decided 2026-12-09). It's the merchant of record and collects and pays sales tax and VAT. The ties check found no ties. Prices stay in USD for now.
+
+Still open: how a paid plan unlocks without an account.
 
 ## Marketing and positioning
 
@@ -281,7 +283,7 @@ The live web address still uses the old `tinyjapanese` name and isn't gated yet,
 These are undecided. Don't answer them in copy; ask the owner.
 
 - [x] Prices: $60 a year, $120 lifetime, no monthly plan. Beta testers 40% off, always. Decided 2026-12-09, public from 2026-12-09.
-- [ ] Payment provider.
+- [x] Payment provider: Creem (2026-12-09).
 - [ ] How a paid plan unlocks without an account.
 - [ ] Beta start date, batch sizes and how invites are paced.
 - [ ] Whether social posts may show the N2/N1 content as finished, given N2 and N1 grammar are partial.
