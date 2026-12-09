@@ -900,3 +900,5 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
  .h12>.dl{text-align:left}
  .h12:has(>.tagrow){grid-template-rows:1fr auto auto auto auto 1fr;grid-template-areas:". p" "t p" "h p" "s p" "f p" ". p"}
 }
+/* At 1024 and up the hero tag is still in view beside the result card, so the card does not repeat it. */
+@media (min-width:1024px){.res13 .tagrow{display:none}}
