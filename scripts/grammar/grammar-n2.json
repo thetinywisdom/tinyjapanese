@@ -2793,7 +2793,7 @@
   "id": "n2-ageku",
   "level": "N2",
   "pattern": "〜あげく",
-  "meaning": "after (a long process), in the end",
+  "meaning": "after (a long process), in the end, finally",
   "attach": "verb た form / noun + の + あげく",
   "note": "Usually a long, troublesome process with a bad end. 考えた挙げ句 (after much thought) can be neutral. 挙げ句の果てに is stronger.",
   "examples": [
@@ -4053,7 +4053,7 @@
   "id": "n2-te-demo",
   "level": "N2",
   "pattern": "〜てでも",
-  "meaning": "even if it means (doing), at any cost",
+  "meaning": "even if (it means doing), at any cost",
   "attach": "verb て form + でも",
   "note": "Shows strong will: you would go as far as that step to get what you want.",
   "examples": [
@@ -4143,7 +4143,7 @@
   "id": "n2-te-ite-wa",
   "level": "N2",
   "pattern": "〜ていては",
-  "meaning": "if you keep (doing)",
+  "meaning": "if (you keep doing)",
   "attach": "verb て form + いては",
   "note": "Warns that carrying on like this leads to a bad result.",
   "examples": [
@@ -5538,7 +5538,7 @@
   "id": "n2-hatashite",
   "level": "N2",
   "pattern": "果たして",
-  "meaning": "really (doubtful), sure enough",
+  "meaning": "really (doubtful), sure enough, as expected",
   "attach": "果たして + question (〜だろうか, 〜のか) / statement of what was expected",
   "note": "With a question it doubts whether something is true; in a statement it means things turned out as expected.",
   "examples": [

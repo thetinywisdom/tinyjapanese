@@ -3,7 +3,7 @@
   "id": "n3-okage-de",
   "level": "N3",
   "pattern": "〜おかげで",
-  "meaning": "thanks to, because of (good result)",
+  "meaning": "thanks to (a good result), because (of)",
   "attach": "noun + の / plain form (な-adjective + な) + おかげで",
   "note": "For a bad result use 〜せいで; おかげで with a bad result sounds sarcastic.",
   "examples": [
@@ -319,7 +319,7 @@
   "level": "N3",
   "pattern": "いくら〜ても",
   "meaning": "no matter how (much)",
-  "attach": "いくら + verb て form + も; い-adjective + くても; noun / な-adjective + でも",
+  "attach": "いくら + verb て form / い-adjective くて + も; noun / な-adjective + でも",
   "note": "Same meaning as どんなに〜ても; いくら on its own asks \"how much\".",
   "examples": [
    {
@@ -363,7 +363,7 @@
   "id": "n3-amari-ni-mo",
   "level": "N3",
   "pattern": "あまりに(も)",
-  "meaning": "too, excessively",
+  "meaning": "too, excessively, so ... that",
   "attach": "あまりに(も) + adjective / verb",
   "note": "Unlike あまり〜ない (not very), it means \"too much\"; often paired with 〜すぎる.",
   "examples": [
@@ -633,7 +633,7 @@
   "id": "n3-sei-de",
   "level": "N3",
   "pattern": "〜せいで・〜せいだ",
-  "meaning": "because of, due to (a bad result)",
+  "meaning": "because (of), due to (a bad result)",
   "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + せいで・せいだ",
   "note": "Used to blame something for a bad result; for a good one, use おかげで.",
   "examples": [
@@ -2163,7 +2163,7 @@
   "id": "n3-gimi",
   "level": "N3",
   "pattern": "〜気味",
-  "meaning": "a touch of, slightly, a bit",
+  "meaning": "a touch of, slightly, -ish",
   "attach": "noun / verb ます stem + 気味",
   "note": "Usually for something unwelcome, like 風邪気味 (a slight cold).",
   "examples": [
@@ -3963,7 +3963,7 @@
   "id": "n3-to-tomo-ni",
   "level": "N3",
   "pattern": "〜と共に",
-  "meaning": "together with, along with, as",
+  "meaning": "together (with), along with, as",
   "attach": "noun + と共に; verb dictionary form + と共に",
   "note": "A more formal と一緒に; with time or change it means \"as\": 年とともに.",
   "examples": [
@@ -5808,7 +5808,7 @@
   "id": "n3-ni-shite-mo",
   "level": "N3",
   "pattern": "〜にしても",
-  "meaning": "even if, whatever",
+  "meaning": "even if, no matter what",
   "attach": "verb plain form / noun + にしても",
   "note": "With a question word it means \"whatever\": 何をするにしても.",
   "examples": [

@@ -240,6 +240,17 @@ test('near-synonym grammar meanings never show up together as two right answers'
     ['n1-wo-kaerimizu', 'n1-ikan-ni-kakawarazu'],
     ['n1-nari', 'n1-ya-ina-ya'],
     ['n2-nomi-narazu', 'n2-bakari-ka'],
+    ['n2-te-ite-wa', 'n2-te-wa'],
+    ['n2-hatashite', 'n2-sasuga', 'n2-dake-atte'],
+    ['n2-ageku', 'n2-iyoiyo'],
+    ['n2-te-demo', 'n2-to-shite-mo', 'n2-tatte', 'n2-tomo', 'n2-ni-seyo'],
+    ['n3-amari-ni-mo', 'n3-amari'],
+    ['n3-ni-shite-mo', 'n3-doushitemo'],
+    ['n3-to-tomo-ni', 'n3-au'],
+    ['n4-sou-hearsay', 'n4-rashii'],
+    ['n3-okage-de', 'n3-sei-de', 'n3-nazenara', 'n3-mono'],
+    ['n4-koto-ni-suru', 'n4-ni-suru'],
+    ['n3-gimi', 'n3-ppoi'],
     ['n1-tokoro-o', 'n1-to-iedomo'],
     ['n1-taritomo', 'n1-sura', 'n1-to-iedomo'],
     ['n1-ikan-ni-kakawarazu', 'n1-you-ga-you-to', 'n1-de-are'],
@@ -292,4 +303,5 @@ test('grammar notes split words the JmdictFurigana way, and attach lines list th
   expect(show(p('n2-kai-ga-aru').noteFurigana!)).toContain('甲斐[かい]')
   for (const e of p('n2-kai-ga-aru').examples) expect(show(e.furigana), e.ja).toContain('甲斐[かい]')
   expect(p('n1-kiri-ga-nai').attach).toContain('たら')
+  expect(p('n3-ikura-temo').attach).not.toContain('い-adjective + くても')
 })

@@ -6138,7 +6138,7 @@
   "id": "n4-sou-hearsay",
   "level": "N4",
   "pattern": "〜そうだ (hearsay)",
-  "meaning": "I hear that",
+  "meaning": "I hear that, apparently",
   "attach": "plain form + そうだ",
   "note": "Comes after a full plain form (降るそうだ), unlike the \"looks\" そう (降りそうだ).",
   "examples": [
@@ -7250,7 +7250,7 @@
   "id": "n4-koto-ni-suru",
   "level": "N4",
   "pattern": "〜ことにする",
-  "meaning": "decide to",
+  "meaning": "decide (to)",
   "attach": "verb dictionary form / ない form + ことにする",
   "note": "The speaker makes the decision.",
   "examples": [
@@ -7340,7 +7340,7 @@
   "id": "n4-ni-suru",
   "level": "N4",
   "pattern": "〜にする",
-  "meaning": "decide on, choose",
+  "meaning": "decide (on), choose",
   "attach": "noun + にする",
   "note": "Typical when ordering: コーヒーにします.",
   "examples": [
