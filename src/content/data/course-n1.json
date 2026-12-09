@@ -12023,8 +12023,8 @@
      "name": "inch"
     },
     {
-     "char": "土",
-     "name": "earth"
+     "char": "士",
+     "name": "scholar"
     },
     {
      "char": "豆",
@@ -40909,10 +40909,6 @@
    ],
    "parts": [
     {
-     "char": "｜",
-     "name": "line"
-    },
-    {
      "char": "一",
      "name": "one"
     },
@@ -46070,86 +46066,6 @@
    ]
   },
   {
-   "char": "躍",
-   "level": "N1",
-   "meaning": "leap; dance; skip",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "やく",
-     "example": {
-      "word": "活躍",
-      "reading": "かつやく",
-      "meaning": "active role; great efforts",
-      "furigana": [
-       [
-        "活",
-        "かつ"
-       ],
-       [
-        "躍",
-        "やく"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "おどる",
-     "example": {
-      "word": "躍る",
-      "reading": "おどる",
-      "meaning": "to jump up; to spring up; to leap",
-      "furigana": [
-       [
-        "躍",
-        "おど"
-       ],
-       [
-        "る"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ヨ",
-     "name": "snout"
-    },
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "足",
-     "name": "foot"
-    },
-    {
-     "char": "隹",
-     "name": "small bird"
-    },
-    {
-     "char": "止",
-     "name": "stop"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "やく"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "おどる"
-    }
-   ]
-  },
-  {
    "char": "軸",
    "level": "N1",
    "meaning": "axis; pivot; stem",
@@ -51118,6 +51034,90 @@
    ]
   },
   {
+   "char": "躍",
+   "level": "N1",
+   "meaning": "leap; dance; skip",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "やく",
+     "example": {
+      "word": "活躍",
+      "reading": "かつやく",
+      "meaning": "active role; great efforts",
+      "furigana": [
+       [
+        "活",
+        "かつ"
+       ],
+       [
+        "躍",
+        "やく"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "おどる",
+     "example": {
+      "word": "躍る",
+      "reading": "おどる",
+      "meaning": "to jump up; to spring up; to leap",
+      "furigana": [
+       [
+        "躍",
+        "おど"
+       ],
+       [
+        "る"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "羽",
+     "name": "feather"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "足",
+     "name": "foot"
+    },
+    {
+     "char": "隹",
+     "name": "small bird"
+    },
+    {
+     "char": "止",
+     "name": "stop"
+    },
+    {
+     "char": "冫",
+     "name": "ice"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "やく"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "おどる"
+    }
+   ]
+  },
+  {
    "char": "避",
    "level": "N1",
    "meaning": "evade; avoid; avert",
@@ -53530,8 +53530,8 @@
      "name": "ten"
     },
     {
-     "char": "土",
-     "name": "earth"
+     "char": "士",
+     "name": "scholar"
     },
     {
      "char": "豆",
@@ -147316,36 +147316,6 @@
     ]
    }
   ],
-  "躍": [
-   {
-    "ja": "仕事でご活躍ですね。",
-    "en": "I see you're doing very well in your business.",
-    "furigana": [
-     [
-      "仕",
-      "し"
-     ],
-     [
-      "事",
-      "ごと"
-     ],
-     [
-      "でご"
-     ],
-     [
-      "活",
-      "かつ"
-     ],
-     [
-      "躍",
-      "やく"
-     ],
-     [
-      "ですね。"
-     ]
-    ]
-   }
-  ],
   "輝": [
    {
     "ja": "月は夜に輝く。",
@@ -148892,6 +148862,36 @@
      ],
      [
       "らない。"
+     ]
+    ]
+   }
+  ],
+  "躍": [
+   {
+    "ja": "仕事でご活躍ですね。",
+    "en": "I see you're doing very well in your business.",
+    "furigana": [
+     [
+      "仕",
+      "し"
+     ],
+     [
+      "事",
+      "ごと"
+     ],
+     [
+      "でご"
+     ],
+     [
+      "活",
+      "かつ"
+     ],
+     [
+      "躍",
+      "やく"
+     ],
+     [
+      "ですね。"
      ]
     ]
    }

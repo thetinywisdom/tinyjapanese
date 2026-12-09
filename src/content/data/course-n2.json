@@ -17130,55 +17130,6 @@
    ]
   },
   {
-   "char": "濯",
-   "level": "N2",
-   "meaning": "wash; rinse; laundry",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "たく",
-     "example": {
-      "word": "洗濯",
-      "reading": "せんたく",
-      "meaning": "laundry; to do laundry",
-      "furigana": [
-       [
-        "洗",
-        "せん"
-       ],
-       [
-        "濯",
-        "たく"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ヨ",
-     "name": "snout"
-    },
-    {
-     "char": "氵",
-     "name": "water"
-    },
-    {
-     "char": "隹",
-     "name": "small bird"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "たく"
-    }
-   ]
-  },
-  {
    "char": "甘",
    "level": "N2",
    "meaning": "sweet; indulge; lenient",
@@ -18476,6 +18427,59 @@
      "start": 0,
      "end": 2,
      "sound": "しめる"
+    }
+   ]
+  },
+  {
+   "char": "濯",
+   "level": "N2",
+   "meaning": "wash; rinse; laundry",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "たく",
+     "example": {
+      "word": "洗濯",
+      "reading": "せんたく",
+      "meaning": "laundry; to do laundry",
+      "furigana": [
+       [
+        "洗",
+        "せん"
+       ],
+       [
+        "濯",
+        "たく"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "羽",
+     "name": "feather"
+    },
+    {
+     "char": "氵",
+     "name": "water"
+    },
+    {
+     "char": "隹",
+     "name": "small bird"
+    },
+    {
+     "char": "冫",
+     "name": "ice"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "たく"
     }
    ]
   },
@@ -52761,75 +52765,6 @@
     ]
    }
   ],
-  "濯": [
-   {
-    "ja": "鬼の留守に洗濯。",
-    "en": "When the cat is away, the mice will play.",
-    "furigana": [
-     [
-      "鬼",
-      "おに"
-     ],
-     [
-      "の"
-     ],
-     [
-      "留",
-      "る"
-     ],
-     [
-      "守",
-      "す"
-     ],
-     [
-      "に"
-     ],
-     [
-      "洗",
-      "せん"
-     ],
-     [
-      "濯",
-      "たく"
-     ],
-     [
-      "。"
-     ]
-    ]
-   },
-   {
-    "ja": "母は毎日洗濯する。",
-    "en": "Mother does the laundry every day.",
-    "furigana": [
-     [
-      "母",
-      "はは"
-     ],
-     [
-      "は"
-     ],
-     [
-      "毎",
-      "まい"
-     ],
-     [
-      "日",
-      "にち"
-     ],
-     [
-      "洗",
-      "せん"
-     ],
-     [
-      "濯",
-      "たく"
-     ],
-     [
-      "する。"
-     ]
-    ]
-   }
-  ],
   "甘": [
    {
     "ja": "桃は甘い。",
@@ -53370,6 +53305,75 @@
      ],
      [
       "です。"
+     ]
+    ]
+   }
+  ],
+  "濯": [
+   {
+    "ja": "鬼の留守に洗濯。",
+    "en": "When the cat is away, the mice will play.",
+    "furigana": [
+     [
+      "鬼",
+      "おに"
+     ],
+     [
+      "の"
+     ],
+     [
+      "留",
+      "る"
+     ],
+     [
+      "守",
+      "す"
+     ],
+     [
+      "に"
+     ],
+     [
+      "洗",
+      "せん"
+     ],
+     [
+      "濯",
+      "たく"
+     ],
+     [
+      "。"
+     ]
+    ]
+   },
+   {
+    "ja": "母は毎日洗濯する。",
+    "en": "Mother does the laundry every day.",
+    "furigana": [
+     [
+      "母",
+      "はは"
+     ],
+     [
+      "は"
+     ],
+     [
+      "毎",
+      "まい"
+     ],
+     [
+      "日",
+      "にち"
+     ],
+     [
+      "洗",
+      "せん"
+     ],
+     [
+      "濯",
+      "たく"
+     ],
+     [
+      "する。"
      ]
     ]
    }

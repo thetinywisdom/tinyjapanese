@@ -84,6 +84,9 @@ test('kanji parts are named for the shape a learner sees', () => {
   for (const ch of [...'包泡胞飽砲皰抱']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('巳')
   // 咸, 后, 开, 井 and 耒 have no hooked vertical.
   for (const ch of [...'減垢研耕']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('亅')
+  // 念 has no straight vertical; the 壴 top is 士; 翟 is 羽 over 隹.
+  Object.assign(notThere, { 念: '｜', 捻: '｜', 樹: '土', 膨: '土' })
+  for (const ch of [...'曜濯躍']) expect(card(ch).parts, ch).toContainEqual({ char: '羽', name: 'feather' })
   Object.assign(notThere, { 鋭: '人', 臨: '人', 襖: '釆', 饂: '日', 派: '斤', 脈: '斤' })
   Object.assign(notThere, { 叱: '匕', 溢: '小', 諺: '亅', 塀: 'ハ', 聳: '丷', 序: '子', 野: '矛' })
   for (const [ch, no] of [['執', '亠'], ['執', '立'], ['繍', '水'], ['繍', '隶'], ['轢', '冫']]) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)

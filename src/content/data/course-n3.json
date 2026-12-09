@@ -13665,10 +13665,6 @@
    ],
    "parts": [
     {
-     "char": "｜",
-     "name": "line"
-    },
-    {
      "char": "一",
      "name": "one"
     },

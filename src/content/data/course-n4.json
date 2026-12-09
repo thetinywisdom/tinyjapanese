@@ -3529,8 +3529,8 @@
    ],
    "parts": [
     {
-     "char": "ヨ",
-     "name": "snout"
+     "char": "羽",
+     "name": "feather"
     },
     {
      "char": "日",
@@ -3539,6 +3539,10 @@
     {
      "char": "隹",
      "name": "small bird"
+    },
+    {
+     "char": "冫",
+     "name": "ice"
     }
    ],
    "grade": 2,
