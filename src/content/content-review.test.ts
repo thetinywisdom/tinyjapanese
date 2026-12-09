@@ -31,7 +31,7 @@ function* allFurigana(): Generator<[string, Furigana]> {
 const WHOLE = new Set([
   ...'大人 今日 今年 一人 二人 一日 二十日 二十歳 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
   // N2 and N1 (JmdictFurigana reads these as a whole too).
-  ...'予言 祖父 可哀相 真面目 呆気 気障 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇 甲斐 玩具'.split(' '),
+  ...'予言 祖父 可哀相 真面目 呆気 気障 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇 甲斐 玩具 目論'.split(' '),
 ])
 
 test('every kanji part has a name (a blank label taught nothing)', () => {
@@ -111,6 +111,16 @@ test('covered words show the same split as everywhere else', () => {
   // 屈 and 派 show the kanji in its own meaning, not only inside 退屈 or 立派.
   expect((n1 as unknown as Course).examples['屈'].map((e) => e.ja)).toEqual(['彼は圧力に屈した。'])
   expect((n1 as unknown as Course).examples['派'].map((e) => e.ja)).not.toContain('立派ですね。')
+  // Round 8: each card shows its kanji in the card's own meaning.
+  const n2c = n2 as unknown as Course, n1c = n1 as unknown as Course
+  expect(n2c.examples['区'].map((e) => e.ja)).toContain('この地区には書店が少ない。')
+  expect(n2c.examples['片'].map((e) => e.ja)).toContain('往復ですか、片道ですか。')
+  expect(n2c.examples['乾'].map((e) => e.ja)).toContain('乾いたタオルを持ってきて。')
+  expect(n1c.examples['遜'].map((e) => e.ja)).toContain('彼の謙遜さは賞賛に値する。')
+  expect(n1c.examples['懐'].map((e) => e.ja)).toContain('彼は懐が暖かいらしい。')
+  // 好況 and 一別 dropped glosses that matched a different word's noun.
+  expect(n1c.words.find((w) => w.id === '1277620')!.meaning).not.toContain('prosperity')
+  expect(n1c.words.find((w) => w.id === '1166400')!.meaning).not.toContain('separation')
   // 玉 (ぎょく) shares "jewel" with 珠 and 璧.
   const gyoku = (n1 as unknown as Course).words.find((w) => w.id === '1921990')!
   expect(gyoku.meaning).toContain('jewel')
@@ -236,6 +246,26 @@ test('kanji and word meanings that mean the same never show up together as two r
     [wordMeaning('共感する'), wordMeaning('同感')],
     [wordMeaning('勘違いする'), wordMeaning('行き違い')],
     [wordMeaning('脅かす'), wordMeaning('驚かす')],
+    // Round 8.
+    [wordMeaning('全般'), kanjiMeaning('般')],
+    [wordMeaning('住居'), wordMeaning('家屋')],
+    [kanjiMeaning('籍'), wordMeaning('戸籍')],
+    [wordMeaning('頑固'), wordMeaning('意地')],
+    [wordMeaning('比例する'), wordMeaning('比率')],
+    [wordMeaning('多忙'), wordMeaning('慌ただしい')],
+    [wordMeaning('慣行'), wordMeaning('慣例')],
+    [wordMeaning('人体'), wordMeaning('肉体')],
+    [wordMeaning('意気込む'), wordMeaning('意欲')],
+    [kanjiMeaning('諮'), wordMeaning('協議する')],
+    [kanjiMeaning('射'), kanjiMeaning('輝')],
+    [kanjiMeaning('妬'), wordMeaning('羨ましい')],
+    [kanjiMeaning('紛'), wordMeaning('混同する')],
+    [kanjiMeaning('距'), wordMeaning('隔たる')],
+    [kanjiMeaning('陵'), kanjiMeaning('丘')],
+    [kanjiMeaning('恵'), wordMeaning('恵まれる')],
+    [kanjiMeaning('熟'), wordMeaning('腕前')],
+    [kanjiMeaning('遇'), wordMeaning('扱い')],
+    [kanjiMeaning('康'), wordMeaning('健全')],
     // Round 7, N1 kanji.
     [kanjiMeaning('異'), wordMeaning('食い違う')],
     [kanjiMeaning('驚'), wordMeaning('驚かす')],

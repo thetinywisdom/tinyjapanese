@@ -24501,7 +24501,7 @@
   {
    "char": "籍",
    "level": "N2",
-   "meaning": "register; enrollment; membership",
+   "meaning": "register; family register; membership",
    "readings": [
     {
      "kind": "on",
@@ -30914,7 +30914,7 @@
    "id": "1396020",
    "word": "全般",
    "reading": "ぜんぱん",
-   "meaning": "(the) whole; as a whole",
+   "meaning": "(the) whole; as a whole; general",
    "level": "N2",
    "kanji": [
     "全",
@@ -37629,7 +37629,7 @@
    "id": "2841455",
    "word": "住居",
    "reading": "じゅうきょ",
-   "meaning": "dwelling; residence",
+   "meaning": "dwelling; residence; house",
    "level": "N2",
    "kanji": [
     "住",
@@ -46079,37 +46079,40 @@
   ],
   "区": [
    {
-    "ja": "彼は善悪の区別がない。",
-    "en": "He cannot tell right from wrong.",
+    "ja": "この地区には書店が少ない。",
+    "en": "There are few bookstores in this area.",
     "furigana": [
      [
-      "彼",
-      "かれ"
+      "この"
      ],
      [
-      "は"
-     ],
-     [
-      "善",
-      "ぜん"
-     ],
-     [
-      "悪",
-      "あく"
-     ],
-     [
-      "の"
+      "地",
+      "ち"
      ],
      [
       "区",
       "く"
      ],
      [
-      "別",
-      "べつ"
+      "には"
      ],
      [
-      "がない。"
+      "書",
+      "しょ"
+     ],
+     [
+      "店",
+      "てん"
+     ],
+     [
+      "が"
+     ],
+     [
+      "少",
+      "すく"
+     ],
+     [
+      "ない。"
      ]
     ]
    }
@@ -51257,18 +51260,30 @@
   ],
   "片": [
    {
-    "ja": "それ片づけて。",
-    "en": "Put that away.",
+    "ja": "往復ですか、片道ですか。",
+    "en": "Round trip or one-way?",
     "furigana": [
      [
-      "それ"
+      "往",
+      "おう"
+     ],
+     [
+      "復",
+      "ふく"
+     ],
+     [
+      "ですか、"
      ],
      [
       "片",
       "かた"
      ],
      [
-      "づけて。"
+      "道",
+      "みち"
+     ],
+     [
+      "ですか。"
      ]
     ]
    },
@@ -55489,29 +55504,22 @@
     ]
    },
    {
-    "ja": "あなた方に、乾杯。",
-    "en": "Here's to you! Cheers!",
+    "ja": "乾いたタオルを持ってきて。",
+    "en": "Bring me a dry towel.",
     "furigana": [
      [
-      "あなた"
-     ],
-     [
-      "方",
-      "がた"
-     ],
-     [
-      "に、"
-     ],
-     [
       "乾",
-      "かん"
+      "かわ"
      ],
      [
-      "杯",
-      "ぱい"
+      "いたタオルを"
      ],
      [
-      "。"
+      "持",
+      "も"
+     ],
+     [
+      "ってきて。"
      ]
     ]
    }

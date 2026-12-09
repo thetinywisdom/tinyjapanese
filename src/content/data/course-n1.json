@@ -1412,7 +1412,7 @@
   {
    "char": "康",
    "level": "N1",
-   "meaning": "health; peace; ease",
+   "meaning": "health(y); peace; ease",
    "readings": [
     {
      "kind": "on",
@@ -8390,7 +8390,7 @@
   {
    "char": "射",
    "level": "N1",
-   "meaning": "shoot; shine on; radiate",
+   "meaning": "shoot; shine (on); radiate",
    "readings": [
     {
      "kind": "on",
@@ -10643,7 +10643,7 @@
   {
    "char": "熟",
    "level": "N1",
-   "meaning": "ripen; mature; skilled",
+   "meaning": "ripen; mature; skill(ed)",
    "readings": [
     {
      "kind": "on",
@@ -24043,7 +24043,7 @@
   {
    "char": "遇",
    "level": "N1",
-   "meaning": "treat; meet; encounter",
+   "meaning": "treat(ment); meet; encounter",
    "readings": [
     {
      "kind": "on",
@@ -24791,7 +24791,7 @@
   {
    "char": "陵",
    "level": "N1",
-   "meaning": "mausoleum; (imperial) tomb; mound",
+   "meaning": "mausoleum; (imperial) tomb; hill",
    "readings": [
     {
      "kind": "on",
@@ -39222,7 +39222,7 @@
   {
    "char": "妬",
    "level": "N1",
-   "meaning": "jealousy; envy",
+   "meaning": "jealous(y); envy",
    "readings": [
     {
      "kind": "on",
@@ -39787,7 +39787,7 @@
   {
    "char": "恵",
    "level": "N1",
-   "meaning": "blessing; bless; favor",
+   "meaning": "blessing; bless(ed); favor",
    "readings": [
     {
      "kind": "on",
@@ -43031,7 +43031,7 @@
   {
    "char": "紛",
    "level": "N1",
-   "meaning": "be confused; be mixed up; go missing",
+   "meaning": "be confused; mix(ed) up; go missing",
    "readings": [
     {
      "kind": "on",
@@ -45307,7 +45307,7 @@
   {
    "char": "諮",
    "level": "N1",
-   "meaning": "consult with",
+   "meaning": "consult (with)",
    "readings": [
     {
      "kind": "on",
@@ -50966,7 +50966,7 @@
   {
    "char": "距",
    "level": "N1",
-   "meaning": "distance",
+   "meaning": "distance; (be) distant",
    "readings": [
     {
      "kind": "on",
@@ -70099,7 +70099,7 @@
    "id": "1611980",
    "word": "恵まれる",
    "reading": "めぐまれる",
-   "meaning": "to be blessed with; to be rich in",
+   "meaning": "to be blessed (with); to be rich in",
    "level": "N2",
    "kanji": [
     "恵"
@@ -71614,7 +71614,7 @@
    "id": "1217680",
    "word": "頑固",
    "reading": "がんこ",
-   "meaning": "stubborn; obstinate",
+   "meaning": "stubborn(ness); obstinate",
    "level": "N1",
    "kanji": [
     "頑",
@@ -72646,7 +72646,7 @@
    "id": "1408040",
    "word": "多忙",
    "reading": "たぼう",
-   "meaning": "being very busy; busyness",
+   "meaning": "busy; very busy; busyness",
    "level": "N1",
    "kanji": [
     "多",
@@ -77517,7 +77517,7 @@
    "id": "1212680",
    "word": "慣行",
    "reading": "かんこう",
-   "meaning": "customary practice; habit",
+   "meaning": "customary practice; custom; habit",
    "level": "N1",
    "kanji": [
     "慣",
@@ -80294,7 +80294,7 @@
    "id": "1277620",
    "word": "好況",
    "reading": "こうきょう",
-   "meaning": "economic boom; prosperity; good business conditions",
+   "meaning": "economic boom; healthy economy; good business conditions",
    "level": "N1",
    "kanji": [
     "好",
@@ -84213,7 +84213,7 @@
    "id": "1368670",
    "word": "人体",
    "reading": "じんたい",
-   "meaning": "human body",
+   "meaning": "human body; (the) body",
    "level": "N1",
    "kanji": [
     "人",
@@ -85879,7 +85879,7 @@
    "id": "1552620",
    "word": "溜まり",
    "reading": "たまり",
-   "meaning": "pool; accumulation; gathering place",
+   "meaning": "pool; pile; gathering place",
    "level": "N1",
    "kanji": [
     "溜"
@@ -91659,12 +91659,8 @@
    ],
    "furigana": [
     [
-     "目",
-     "もく"
-    ],
-    [
-     "論",
-     "ろ"
+     "目論",
+     "もくろ"
     ],
     [
      "見",
@@ -93517,7 +93513,7 @@
    "id": "1156450",
    "word": "意気込む",
    "reading": "いきごむ",
-   "meaning": "to be enthusiastic (about); to be eager (to do)",
+   "meaning": "to be enthusiastic (about); to be eager (to do); (to show) eagerness",
    "level": "N1",
    "kanji": [
     "意",
@@ -93721,7 +93717,7 @@
    "id": "1166400",
    "word": "一別",
    "reading": "いちべつ",
-   "meaning": "parting; separation",
+   "meaning": "parting; farewell",
    "level": "N1",
    "kanji": [
     "一",
@@ -111512,7 +111508,7 @@
    "id": "1483700",
    "word": "比例する",
    "reading": "ひれいする",
-   "meaning": "to be proportional (to)",
+   "meaning": "to be proportional (to); (to be in) proportion",
    "level": "N1",
    "kanji": [
     "比",
@@ -140260,6 +140256,33 @@
       "だ。"
      ]
     ]
+   },
+   {
+    "ja": "彼は懐が暖かいらしい。",
+    "en": "He seems to have a fat purse.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "懐",
+      "ふところ"
+     ],
+     [
+      "が"
+     ],
+     [
+      "暖",
+      "あたた"
+     ],
+     [
+      "かいらしい。"
+     ]
+    ]
    }
   ],
   "抽": [
@@ -147121,6 +147144,48 @@
      ],
      [
       "はありません。"
+     ]
+    ]
+   },
+   {
+    "ja": "彼の謙遜さは賞賛に値する。",
+    "en": "His modesty is worth respecting.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "謙",
+      "けん"
+     ],
+     [
+      "遜",
+      "そん"
+     ],
+     [
+      "さは"
+     ],
+     [
+      "賞",
+      "しょう"
+     ],
+     [
+      "賛",
+      "さん"
+     ],
+     [
+      "に"
+     ],
+     [
+      "値",
+      "あたい"
+     ],
+     [
+      "する。"
      ]
     ]
    }
