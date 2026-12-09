@@ -59,3 +59,8 @@ Learning rules under these: **taught before tested** and **every answer teaches*
 - **Roadmap:** the "Tiny Japanese — Roadmap & Backlog" doc (https://claude.ai/artifact/RLkSzU7AQKmD4afiWVZj1X) must always show the current state. When work starts, is built or merges, update its Status column if you can reach Claude Docs; if you can't, end your report with the exact rows to change.
 - **Credits:** every data source is credited in `CREDITS.md` and in the app.
 - **Browser tests:** Playwright is preinstalled; never run `playwright install`; pass `--trace off`.
+
+## The team
+
+- The Product Manager (`product-manager`) leads the Komichi App Team and is Brian's main partner. When it briefs you, its brief is the scope: do that, report back to it in the shape it asks, and flag anything that belongs to another member instead of doing it.
+- The members: Product Manager, Language Expert, Web Engineer, Graphic Designer, Motion Video Editor, Business Analyst & Strategist, and the Writer (all final copy).

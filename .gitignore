@@ -32,3 +32,6 @@ playwright-report
 dist-site
 .wrangler
 .dev.vars*
+
+# Agents' private working notes (memory: local)
+.claude/agent-memory-local
