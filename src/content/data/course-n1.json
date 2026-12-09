@@ -4621,10 +4621,6 @@
    ],
    "parts": [
     {
-     "char": "斤",
-     "name": "axe"
-    },
-    {
      "char": "月",
      "name": "moon"
     },
@@ -6854,10 +6850,6 @@
     }
    ],
    "parts": [
-    {
-     "char": "斤",
-     "name": "axe"
-    },
     {
      "char": "氵",
      "name": "water"
@@ -11688,6 +11680,86 @@
    ]
   },
   {
+   "char": "臨",
+   "level": "N1",
+   "meaning": "face; attend; confront",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "りん",
+     "example": {
+      "word": "臨時",
+      "reading": "りんじ",
+      "meaning": "temporary; provisional",
+      "furigana": [
+       [
+        "臨",
+        "りん"
+       ],
+       [
+        "時",
+        "じ"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "のぞむ",
+     "example": {
+      "word": "臨む",
+      "reading": "のぞむ",
+      "meaning": "to face; to attend; to look out on",
+      "furigana": [
+       [
+        "臨",
+        "のぞ"
+       ],
+       [
+        "む"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "臣",
+     "name": "minister"
+    },
+    {
+     "char": "品",
+     "name": "goods"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 6,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "りん"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "のぞむ"
+    }
+   ]
+  },
+  {
    "char": "貴",
    "level": "N1",
    "meaning": "precious; noble; valuable",
@@ -11974,90 +12046,6 @@
      "start": 0,
      "end": 1,
      "sound": "じゅ"
-    }
-   ]
-  },
-  {
-   "char": "臨",
-   "level": "N1",
-   "meaning": "face; attend; confront",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "りん",
-     "example": {
-      "word": "臨時",
-      "reading": "りんじ",
-      "meaning": "temporary; provisional",
-      "furigana": [
-       [
-        "臨",
-        "りん"
-       ],
-       [
-        "時",
-        "じ"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "のぞむ",
-     "example": {
-      "word": "臨む",
-      "reading": "のぞむ",
-      "meaning": "to face; to attend; to look out on",
-      "furigana": [
-       [
-        "臨",
-        "のぞ"
-       ],
-       [
-        "む"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "臣",
-     "name": "minister"
-    },
-    {
-     "char": "品",
-     "name": "goods"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    }
-   ],
-   "grade": 6,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "りん"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "のぞむ"
     }
    ]
   },
@@ -14118,51 +14106,6 @@
      "start": 0,
      "end": 1,
      "sound": "さわ"
-    }
-   ]
-  },
-  {
-   "char": "泡",
-   "level": "N1",
-   "meaning": "bubbles; foam; suds",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "あわ",
-     "example": {
-      "word": "泡",
-      "reading": "あわ",
-      "meaning": "bubble; foam; froth",
-      "furigana": [
-       [
-        "泡",
-        "あわ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "氵",
-     "name": "water"
-    },
-    {
-     "char": "勹",
-     "name": "wrap"
-    },
-    {
-     "char": "巳",
-     "name": "snake"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "あわ"
     }
    ]
   },
@@ -21208,6 +21151,51 @@
    ]
   },
   {
+   "char": "泡",
+   "level": "N1",
+   "meaning": "bubbles; foam; suds",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "あわ",
+     "example": {
+      "word": "泡",
+      "reading": "あわ",
+      "meaning": "bubble; foam; froth",
+      "furigana": [
+       [
+        "泡",
+        "あわ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "氵",
+     "name": "water"
+    },
+    {
+     "char": "勹",
+     "name": "wrap"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "あわ"
+    }
+   ]
+  },
+  {
    "char": "浜",
    "level": "N1",
    "meaning": "seacoast; beach; seashore",
@@ -22619,55 +22607,6 @@
      "start": 0,
      "end": 3,
      "sound": "たえる"
-    }
-   ]
-  },
-  {
-   "char": "胞",
-   "level": "N1",
-   "meaning": "cell; sac; womb",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "ほう",
-     "example": {
-      "word": "細胞",
-      "reading": "さいぼう",
-      "meaning": "cell (biology)",
-      "furigana": [
-       [
-        "細",
-        "さい"
-       ],
-       [
-        "胞",
-        "ぼう"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "月",
-     "name": "moon"
-    },
-    {
-     "char": "勹",
-     "name": "wrap"
-    },
-    {
-     "char": "巳",
-     "name": "snake"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "ぼう"
     }
    ]
   },
@@ -25151,78 +25090,6 @@
      "start": 0,
      "end": 1,
      "sound": "じゅ"
-    }
-   ]
-  },
-  {
-   "char": "飽",
-   "level": "N1",
-   "meaning": "sated; tired of; bored",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "ほう",
-     "example": {
-      "word": "飽和",
-      "reading": "ほうわ",
-      "meaning": "saturation; satiation",
-      "furigana": [
-       [
-        "飽",
-        "ほう"
-       ],
-       [
-        "和",
-        "わ"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "あきる",
-     "example": {
-      "word": "飽きる",
-      "reading": "あきる",
-      "meaning": "to get tired of; to tire of",
-      "furigana": [
-       [
-        "飽",
-        "あ"
-       ],
-       [
-        "きる"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "食",
-     "name": "eat"
-    },
-    {
-     "char": "勹",
-     "name": "wrap"
-    },
-    {
-     "char": "巳",
-     "name": "snake"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "ほう"
-    },
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "あきる"
     }
    ]
   },
@@ -33369,59 +33236,6 @@
    ]
   },
   {
-   "char": "砲",
-   "level": "N1",
-   "meaning": "cannon; gun",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "ほう",
-     "example": {
-      "word": "鉄砲",
-      "reading": "てっぽう",
-      "meaning": "gun; firearm",
-      "furigana": [
-       [
-        "鉄",
-        "てっ"
-       ],
-       [
-        "砲",
-        "ぽう"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "石",
-     "name": "stone"
-    },
-    {
-     "char": "勹",
-     "name": "wrap"
-    },
-    {
-     "char": "巳",
-     "name": "snake"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "ぽう"
-    }
-   ]
-  },
-  {
    "char": "称",
    "level": "N1",
    "meaning": "name; title; praise",
@@ -34447,6 +34261,55 @@
     {
      "char": "方",
      "name": "direction"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ぼう"
+    }
+   ]
+  },
+  {
+   "char": "胞",
+   "level": "N1",
+   "meaning": "cell; sac; womb",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ほう",
+     "example": {
+      "word": "細胞",
+      "reading": "さいぼう",
+      "meaning": "cell (biology)",
+      "furigana": [
+       [
+        "細",
+        "さい"
+       ],
+       [
+        "胞",
+        "ぼう"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "月",
+     "name": "moon"
+    },
+    {
+     "char": "勹",
+     "name": "wrap"
+    },
+    {
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 8,
@@ -37996,6 +37859,78 @@
      "start": 0,
      "end": 3,
      "sound": "うえる"
+    }
+   ]
+  },
+  {
+   "char": "飽",
+   "level": "N1",
+   "meaning": "sated; tired of; bored",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ほう",
+     "example": {
+      "word": "飽和",
+      "reading": "ほうわ",
+      "meaning": "saturation; satiation",
+      "furigana": [
+       [
+        "飽",
+        "ほう"
+       ],
+       [
+        "和",
+        "わ"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "あきる",
+     "example": {
+      "word": "飽きる",
+      "reading": "あきる",
+      "meaning": "to get tired of; to tire of",
+      "furigana": [
+       [
+        "飽",
+        "あ"
+       ],
+       [
+        "きる"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "食",
+     "name": "eat"
+    },
+    {
+     "char": "勹",
+     "name": "wrap"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ほう"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "あきる"
     }
    ]
   },
@@ -42645,6 +42580,59 @@
      "start": 0,
      "end": 1,
      "sound": "ひとみ"
+    }
+   ]
+  },
+  {
+   "char": "砲",
+   "level": "N1",
+   "meaning": "cannon; gun",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ほう",
+     "example": {
+      "word": "鉄砲",
+      "reading": "てっぽう",
+      "meaning": "gun; firearm",
+      "furigana": [
+       [
+        "鉄",
+        "てっ"
+       ],
+       [
+        "砲",
+        "ぽう"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "石",
+     "name": "stone"
+    },
+    {
+     "char": "勹",
+     "name": "wrap"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ぽう"
     }
    ]
   },
@@ -56920,10 +56908,6 @@
     {
      "char": "冂",
      "name": "open box"
-    },
-    {
-     "char": "釆",
-     "name": "distinguish"
     }
    ],
    "grade": 9,
@@ -60081,55 +60065,6 @@
    ]
   },
   {
-   "char": "皰",
-   "level": "N1",
-   "meaning": "pimple",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "にきび",
-     "example": {
-      "word": "面皰",
-      "reading": "にきび",
-      "meaning": "pimple; acne",
-      "furigana": [
-       [
-        "面皰",
-        "にきび"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "皮",
-     "name": "skin"
-    },
-    {
-     "char": "又",
-     "name": "again"
-    },
-    {
-     "char": "勹",
-     "name": "wrap"
-    },
-    {
-     "char": "巳",
-     "name": "snake"
-    }
-   ],
-   "grade": null,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "にきび"
-    }
-   ]
-  },
-  {
    "char": "皺",
    "level": "N1",
    "meaning": "wrinkles; creases; folds",
@@ -61949,6 +61884,55 @@
    ]
   },
   {
+   "char": "皰",
+   "level": "N1",
+   "meaning": "pimple",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "にきび",
+     "example": {
+      "word": "面皰",
+      "reading": "にきび",
+      "meaning": "pimple; acne",
+      "furigana": [
+       [
+        "面皰",
+        "にきび"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "皮",
+     "name": "skin"
+    },
+    {
+     "char": "又",
+     "name": "again"
+    },
+    {
+     "char": "勹",
+     "name": "wrap"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": null,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "にきび"
+    }
+   ]
+  },
+  {
    "char": "眩",
    "level": "N1",
    "meaning": "dazzling; dizzy",
@@ -63605,8 +63589,12 @@
      "name": "eat"
     },
     {
-     "char": "日",
-     "name": "sun"
+     "char": "囗",
+     "name": "enclosure"
+    },
+    {
+     "char": "人",
+     "name": "person"
     }
    ],
    "grade": null,
@@ -132128,6 +132116,47 @@
     ]
    }
   ],
+  "臨": [
+   {
+    "ja": "彼は臨時雇いを採用した。",
+    "en": "He took on extra workers.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "臨",
+      "りん"
+     ],
+     [
+      "時",
+      "じ"
+     ],
+     [
+      "雇",
+      "やと"
+     ],
+     [
+      "いを"
+     ],
+     [
+      "採",
+      "さい"
+     ],
+     [
+      "用",
+      "よう"
+     ],
+     [
+      "した。"
+     ]
+    ]
+   }
+  ],
   "障": [
    {
     "ja": "実に目障りだな。",
@@ -132246,47 +132275,6 @@
      [
       "立",
       "りつ"
-     ],
-     [
-      "した。"
-     ]
-    ]
-   }
-  ],
-  "臨": [
-   {
-    "ja": "彼は臨時雇いを採用した。",
-    "en": "He took on extra workers.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "臨",
-      "りん"
-     ],
-     [
-      "時",
-      "じ"
-     ],
-     [
-      "雇",
-      "やと"
-     ],
-     [
-      "いを"
-     ],
-     [
-      "採",
-      "さい"
-     ],
-     [
-      "用",
-      "よう"
      ],
      [
       "した。"
@@ -138398,55 +138386,6 @@
     ]
    }
   ],
-  "飽": [
-   {
-    "ja": "学食には飽きた。",
-    "en": "I am tired of eating at the school cafeteria.",
-    "furigana": [
-     [
-      "学",
-      "がく"
-     ],
-     [
-      "食",
-      "しょく"
-     ],
-     [
-      "には"
-     ],
-     [
-      "飽",
-      "あ"
-     ],
-     [
-      "きた。"
-     ]
-    ]
-   },
-   {
-    "ja": "それは聞き飽きた。",
-    "en": "I am tired of hearing it.",
-    "furigana": [
-     [
-      "それは"
-     ],
-     [
-      "聞",
-      "き"
-     ],
-     [
-      "き"
-     ],
-     [
-      "飽",
-      "あ"
-     ],
-     [
-      "きた。"
-     ]
-    ]
-   }
-  ],
   "駆": [
    {
     "ja": "彼は衝動に駆られた。",
@@ -143932,6 +143871,55 @@
      ],
      [
       "えていた。"
+     ]
+    ]
+   }
+  ],
+  "飽": [
+   {
+    "ja": "学食には飽きた。",
+    "en": "I am tired of eating at the school cafeteria.",
+    "furigana": [
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "食",
+      "しょく"
+     ],
+     [
+      "には"
+     ],
+     [
+      "飽",
+      "あ"
+     ],
+     [
+      "きた。"
+     ]
+    ]
+   },
+   {
+    "ja": "それは聞き飽きた。",
+    "en": "I am tired of hearing it.",
+    "furigana": [
+     [
+      "それは"
+     ],
+     [
+      "聞",
+      "き"
+     ],
+     [
+      "き"
+     ],
+     [
+      "飽",
+      "あ"
+     ],
+     [
+      "きた。"
      ]
     ]
    }

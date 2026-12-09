@@ -55,7 +55,8 @@ test('kanji parts are named for the shape a learner sees', () => {
   // The radical list folds 己, 已 and 巳 into one; "already" was the wrong name for all of them here.
   for (const c of courses) for (const k of c.kanji) expect(k.parts?.map((p) => p.char) ?? [], k.char).not.toContain('已')
   for (const ch of ['己', '起', '記', '改', '紀', '巻']) expect(card(ch).parts, ch).toContainEqual({ char: '己', name: 'self' })
-  for (const ch of ['包', '港', '選', '飽']) expect(card(ch).parts, ch).toContainEqual({ char: '巳', name: 'snake' })
+  for (const ch of ['港', '選']) expect(card(ch).parts, ch).toContainEqual({ char: '巳', name: 'snake' })
+  for (const ch of ['包', '飽']) expect(card(ch).parts, ch).toContainEqual({ char: '己', name: 'self' })
   for (const ch of ['斉', '剤', '斎', '済']) expect(card(ch).parts, ch).toContainEqual({ char: '斉', name: 'equal' })
   // 录 is drawn 彑 over 氺 here, not 隶; 歴 and 暦 hold 厂 and two 禾, not 麻 or 广.
   for (const ch of ['緑', '録', '禄']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('隶')
@@ -79,6 +80,9 @@ test('kanji parts are named for the shape a learner sees', () => {
   for (const ch of [...'執幸報']) for (const no of ['辛', '立', '亠']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
   for (const ch of [...'妊任廷庭賃']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('王')
   // 叱 holds 七; 益 has no 小; 彦 has 厂, not a hook; 并 opens with 丷; 從 has two 人; 予 is not 子 or 矛.
+  // Japanese 包 is 勹 over 己; 兑 and 𠂉 hold no 人; 襖 uses 奥, 饂 keeps 囚 over 皿, and 𠂢 (派, 脈) is not 斤.
+  for (const ch of [...'包泡胞飽砲皰抱']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('巳')
+  Object.assign(notThere, { 鋭: '人', 臨: '人', 襖: '釆', 饂: '日', 派: '斤', 脈: '斤' })
   Object.assign(notThere, { 叱: '匕', 溢: '小', 諺: '亅', 塀: 'ハ', 聳: '丷', 序: '子', 野: '矛' })
   for (const [ch, no] of [['執', '亠'], ['執', '立'], ['繍', '水'], ['繍', '隶'], ['轢', '冫']]) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
   // ユ in 夬, 侯 and 為 is the katakana shape, not the snout radical 彐.

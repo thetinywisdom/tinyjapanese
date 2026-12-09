@@ -4286,74 +4286,6 @@
    ]
   },
   {
-   "char": "包",
-   "level": "N2",
-   "meaning": "wrap; pack; cover",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "つつむ",
-     "example": {
-      "word": "包む",
-      "reading": "つつむ",
-      "meaning": "to wrap up; to pack",
-      "furigana": [
-       [
-        "包",
-        "つつ"
-       ],
-       [
-        "む"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "ほう",
-     "example": {
-      "word": "包装",
-      "reading": "ほうそう",
-      "meaning": "packing; wrapping",
-      "furigana": [
-       [
-        "包",
-        "ほう"
-       ],
-       [
-        "装",
-        "そう"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "勹",
-     "name": "wrap"
-    },
-    {
-     "char": "巳",
-     "name": "snake"
-    }
-   ],
-   "grade": 4,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "つつむ"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "ほう"
-    }
-   ]
-  },
-  {
    "char": "印",
    "level": "N2",
    "meaning": "stamp; seal; mark",
@@ -4820,6 +4752,74 @@
      "start": 0,
      "end": 2,
      "sound": "する"
+    }
+   ]
+  },
+  {
+   "char": "包",
+   "level": "N2",
+   "meaning": "wrap; pack; cover",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "つつむ",
+     "example": {
+      "word": "包む",
+      "reading": "つつむ",
+      "meaning": "to wrap up; to pack",
+      "furigana": [
+       [
+        "包",
+        "つつ"
+       ],
+       [
+        "む"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ほう",
+     "example": {
+      "word": "包装",
+      "reading": "ほうそう",
+      "meaning": "packing; wrapping",
+      "furigana": [
+       [
+        "包",
+        "ほう"
+       ],
+       [
+        "装",
+        "そう"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "勹",
+     "name": "wrap"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 4,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "つつむ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ほう"
     }
    ]
   },
@@ -21405,6 +21405,82 @@
    ]
   },
   {
+   "char": "鋭",
+   "level": "N2",
+   "meaning": "sharp; keen; pointed",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "するどい",
+     "example": {
+      "word": "鋭い",
+      "reading": "するどい",
+      "meaning": "sharp; keen",
+      "furigana": [
+       [
+        "鋭",
+        "するど"
+       ],
+       [
+        "い"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "えい",
+     "example": {
+      "word": "新鋭",
+      "reading": "しんえい",
+      "meaning": "up-and-coming; new and excellent",
+      "furigana": [
+       [
+        "新",
+        "しん"
+       ],
+       [
+        "鋭",
+        "えい"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "金",
+     "name": "metal"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    },
+    {
+     "char": "儿",
+     "name": "legs"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "するどい"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "えい"
+    }
+   ]
+  },
+  {
    "char": "隅",
    "level": "N2",
    "meaning": "corner; nook",
@@ -22956,86 +23032,6 @@
      "start": 1,
      "end": 2,
      "sound": "あと"
-    }
-   ]
-  },
-  {
-   "char": "鋭",
-   "level": "N2",
-   "meaning": "sharp; keen; pointed",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "するどい",
-     "example": {
-      "word": "鋭い",
-      "reading": "するどい",
-      "meaning": "sharp; keen",
-      "furigana": [
-       [
-        "鋭",
-        "するど"
-       ],
-       [
-        "い"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "えい",
-     "example": {
-      "word": "新鋭",
-      "reading": "しんえい",
-      "meaning": "up-and-coming; new and excellent",
-      "furigana": [
-       [
-        "新",
-        "しん"
-       ],
-       [
-        "鋭",
-        "えい"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "金",
-     "name": "metal"
-    },
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "丷",
-     "name": "eight (horns)"
-    },
-    {
-     "char": "人",
-     "name": "person (roof)"
-    },
-    {
-     "char": "儿",
-     "name": "legs"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "するどい"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "えい"
     }
    ]
   },
@@ -46803,56 +46799,6 @@
     ]
    }
   ],
-  "包": [
-   {
-    "ja": "包帯をしなさい。",
-    "en": "Apply a bandage.",
-    "furigana": [
-     [
-      "包",
-      "ほう"
-     ],
-     [
-      "帯",
-      "たい"
-     ],
-     [
-      "をしなさい。"
-     ]
-    ]
-   },
-   {
-    "ja": "彼に小包を送った。",
-    "en": "I mailed a parcel to him.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "に"
-     ],
-     [
-      "小",
-      "こ"
-     ],
-     [
-      "包",
-      "づつみ"
-     ],
-     [
-      "を"
-     ],
-     [
-      "送",
-      "おく"
-     ],
-     [
-      "った。"
-     ]
-    ]
-   }
-  ],
   "印": [
    {
     "ja": "沈黙は承諾の印。",
@@ -47045,6 +46991,56 @@
      ],
      [
       "している。"
+     ]
+    ]
+   }
+  ],
+  "包": [
+   {
+    "ja": "包帯をしなさい。",
+    "en": "Apply a bandage.",
+    "furigana": [
+     [
+      "包",
+      "ほう"
+     ],
+     [
+      "帯",
+      "たい"
+     ],
+     [
+      "をしなさい。"
+     ]
+    ]
+   },
+   {
+    "ja": "彼に小包を送った。",
+    "en": "I mailed a parcel to him.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "小",
+      "こ"
+     ],
+     [
+      "包",
+      "づつみ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "送",
+      "おく"
+     ],
+     [
+      "った。"
      ]
     ]
    }
