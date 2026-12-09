@@ -9,6 +9,21 @@ Komichi (小道, こみち, a little path) is a calm app for learning Japanese. 
 
 These rules come from the Komichi design system and from Brian's decisions. Never break or undo one without his explicit say.
 
+## Hard writing rules
+
+Brian set these. They win over everything below, and over any other skill.
+
+1. **The learner is the smart one.** Komichi provides the stage, and the learner gets to feel smart. Don't show off, use clever wordplay or explain what they already know. People hate a smart-ass.
+2. **Simple English.** Readers have English as a second or third language. Use short common words and short sentences. No jargon, idioms, slang or phrasal verbs where a plain verb works. Write "could not" where a contraction is harder to read.
+3. **Every piece tells a story.** This covers posts, threads, videos, emails and page sections. It doesn't cover UI labels, buttons or legal text.
+    - Act 1, the problem: a real moment the reader knows.
+    - Act 2, the build-up: why it happens and what was tried. Stay here long enough for the reader to feel it. It can include a plot twist that changes how the reader sees the problem.
+    - Act 3, the resolution: always the answer, with the climax at the end. Komichi comes in only here, never at the start, and never as a hard sell.
+4. **Supportive, never like an exam.** Learning is exercise and practice, with no consequence and no punishment. Never use test, tested, quiz, exam, score, pass or fail. Say "Learn from every exercise" and "Learn first, then practice", never "Every answer teaches" or "Taught before tested".
+5. **At your own pace.** Never talk about being away, coming back, catching up or falling behind.
+6. **Only true things.** Use facts about the founder only from the approved story, and add nothing new without Brian's yes. Never suggest Komichi has speaking or conversation practice.
+7. **No name.** Never mention Brian's name anywhere. The founder story stays in first person ("I"), unsigned.
+
 ## Voice
 
 Komichi sounds like the teacher you loved learning with: really excited about your progress, and never keeping score of your mistakes. Warm, plain and specific. We talk to *you*, in contractions, like a person.
@@ -20,7 +35,7 @@ Komichi sounds like the teacher you loved learning with: really excited about yo
 - Point out progress they might miss: the first kanji they can read in a word, a level getting close.
 - Excitement grows with the achievement: a quiet nod for a right answer, real joy for a finished level.
 - Mistakes are plain facts, never judgments: "You typed みず. It's にち." Not "Wrong".
-- No guilt and no catch-up talk after a break.
+- No guilt and no catch-up talk.
 - Check: *Would this make a beginner want to keep going?*
 
 ### W2. Always the next step
@@ -47,7 +62,6 @@ Komichi sounds like the teacher you loved learning with: really excited about yo
 | Any other answer | Matter-of-fact, then teach | "You typed みず. It's にち." |
 | End of a lesson | Warm, specific, earned | "You learned 3 kanji and 2 words" |
 | A milestone | Openly excited, and what it unlocks | "That's every hiragana! You can read any word written in it now." |
-| Back after a break | Welcoming, no catch-up talk | "Nice to see you." |
 | Nothing left to do | Settled, plus one way forward | "You're all caught up" · Learn 5 more |
 | Errors and data loss | Calm, plain, the fix | "This file isn't a Komichi backup." |
 
@@ -84,7 +98,7 @@ Never use: *wrong, incorrect, failed, overdue, behind, streak lost, oops, succes
 - Japanese first and largest; English supports it.
 - Readings in kana. Romaji only while learning kana.
 - Meanings: sentence case, up to three, comma separated.
-- Furigana on every kanji, always, everywhere, except the kanji a test question asks you to read. Single kanji tiles in a grid carry none (their sheet lists the readings).
+- Furigana on every kanji, always, everywhere, except the kanji an exercise asks you to read. Single kanji tiles in a grid carry none (their sheet lists the readings).
 
 ## Patterns
 
@@ -97,10 +111,12 @@ Never use: *wrong, incorrect, failed, overdue, behind, streak lost, oops, succes
 
 ## Marketing and outside writing
 
-Same voice on the landing page, in emails and in posts, written as Brian, a learner who built the tool he needed.
+Same voice on the landing page, in emails and in posts, written in first person by the founder, a learner who built the tool they needed. No name (hard rule 7).
 
-- The story: Brian's Japanese was stuck for over two years. What finally worked was his tutor's loop: a question, his answer, then what's right, what's wrong, and why. Komichi gives you that loop on your own, for kanji, verb forms and grammar in one place.
-- His point of view: "Learning kanji unlocks the basics of Japanese. Understanding grammar lets you use it."
-- Never claim what the app doesn't have: no audio, speaking or listening; no accounts or syncing; never claim complete N2 or N1 grammar. Every number must come from the app's data, as counted in the komichi-context skill (2026-12-08: 208 kana; 2,012 kanji; 5,531 words; 579 grammar patterns, N5–N1; 100 practice verbs).
-- No pressure tactics: no countdowns, fake scarcity, or invites traded for shares.
+- The story: the founder's Japanese was stuck for over two years. What finally worked was a tutor's loop: a question, an answer, then what's right, what's wrong, and why. Komichi gives you that loop on your own, for kanji, verb forms and grammar in one place.
+- The founder's point of view: "Learning kanji unlocks the basics of Japanese. Understanding grammar lets you use it."
+- Never claim what the app doesn't have: no audio, speaking or listening; no accounts or syncing. N2 and N1 grammar are marked [beta]. Every number must come from the app's data (208 kana; 2,012 kanji, N5 to N1; 4,960 words; 579 grammar patterns; 100 practice verbs).
+- Brand idea: "Know the kanji, then use them."
+- Promise lines: "Learn from every exercise" and "Learn first, then practice".
+- No pressure tactics: no countdowns to a deadline, fake scarcity, or invites traded for shares. A short 3, 2, 1 that gives a viewer time to think is fine.
 - Last pass on any longer text: remove AI tells (not-X-but-Y contrasts, forced triads, one-line closers, dashes everywhere, inflated words). The stop-slop skill does this.
