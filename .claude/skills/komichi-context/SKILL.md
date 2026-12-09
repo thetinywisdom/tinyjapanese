@@ -7,7 +7,7 @@ description: The Komichi context brief - what the app is, who it is for, what is
 
 As of 2026-12-08 · Doc: https://claude.ai/artifact/11C6RjvBXtaDp7pvj762YT
 
-Komichi (小道, こみち, a little path) is a calm web app for learning Japanese from zero to JLPT N1: kana, kanji with furigana, words, verb forms and grammar, with a level test to start where you are. This brief is the shared context for any agent working on Komichi, whether on marketing, social, support, copy, design or code.
+Komichi (小道, こみち, a little path) is a calm web app for learning Japanese from zero to JLPT N1: kana, kanji with furigana, words, verb forms and grammar, with a level check to start where you are. This brief is the shared context for any agent working on Komichi, whether on marketing, social, support, copy, design or code.
 
 ## How to use this brief
 
@@ -31,7 +31,7 @@ Komichi (小道, こみち, a little path) is a calm web app for learning Japane
 
 ## How it works
 
-1. **Find your level.** A first-run level test (a short "stair" of words that gets harder: N4 運動, N3 情報, N2 構造, N1 曖昧) places you. Separate level tests exist for verb forms and grammar. You can also pick your level yourself.
+1. **Find your level.** A first-run level check (a short "stair" of words that gets harder: N4 運動, N3 情報, N2 構造, N1 曖昧) places you. Separate level checks exist for verb forms and grammar. You can also pick your level yourself.
 2. **Learn.** A lesson teaches a few new things first (a kanji with its meaning, readings and a word; a verb form with its rule; a grammar pattern with its meaning, how it attaches and 3 real example sentences). Then it asks about them.
 3. **Answer and get taught.** A right answer gets a check and a small rise, no words. Any other answer shows what you gave, the answer, and a line of why. The question comes back later in the lesson.
 4. **Review.** Short rounds bring back what you've learned, starting with what you're closest to forgetting. A break never builds a backlog.
@@ -142,7 +142,7 @@ Komichi sounds like the teacher you loved learning with: really excited about yo
 | Round | One sitting of Review or Practice | Session |
 | Mastered · Learning · Not started | The three progress states | Known, done, new, locked |
 | Kana · Kanji · Words · Verb forms · Grammar | The five areas | Characters, vocabulary, conjugations |
-| Level test | The placement test | Placement test, quiz, exam |
+| Level check | Finding where you start | Level test, placement test, quiz, exam |
 | Today | The home screen | Home, dashboard |
 | Get your invite | The beta sign-up button | Ask for an invite, Join the waitlist |
 
@@ -186,7 +186,7 @@ Prices, the subscription period, the size of the beta discount, and how a paid p
 - Learn first, then practice: nothing is asked before it's shown.
 - Learn from every exercise: what you gave, the answer, and why. No red crosses.
 - Your pace: learn 5, then 5 more, or stop. No daily cap, and reviews never pile up.
-- Start where you are: a level test, or pick your level.
+- Start where you are: a level check, or pick your level.
 - Furigana on every kanji, so you're never blocked by a word you can't read yet.
 - No account, works offline, progress stays on your device.
 
@@ -215,7 +215,7 @@ Never attack or mock a competitor by name in public copy. Many learners use them
 | Does it work on my phone? | Yes. It runs in the browser, installs on the home screen like an app, and works offline. |
 | Where's my progress kept? | On your device. Save a backup file and restore it on another device. |
 
-**Social media:** same voice, written as the founder, a learner who built the tool they needed. Good material: real app screens, a single kanji with its readings and a word, a verb form with its rule, the wrong-answer note, the level test, build-in-public updates. No engagement bait, countdowns, fake urgency or generic motivational quotes.
+**Social media:** same voice, written as the founder, a learner who built the tool they needed. Good material: real app screens, a single kanji with its readings and a word, a verb form with its rule, the wrong-answer note, the level check, build-in-public updates. No engagement bait, countdowns, fake urgency or generic motivational quotes.
 
 ## What you can and can't say
 
@@ -223,7 +223,7 @@ Never attack or mock a competitor by name in public copy. Many learners use them
 
 - Kana, kanji, words, verb forms and grammar, N5 to N1, with the counts in "What's inside today".
 - Learn first, then practice; every exercise shows what's right, what's wrong, and why.
-- A level test to start where you are, or pick your level.
+- A level check to start where you are, or pick your level.
 - Learn at your own pace; reviews come in short rounds and don't pile up.
 - Furigana on every kanji; stroke-order writing practice.
 - Works offline, installs on a phone, no account, progress stays on the device, backup and restore.
@@ -249,7 +249,7 @@ The app is built and live as a web app; the beta's invite system and payments ar
 | Part | State |
 | --- | --- |
 | Learning loop (teach, answer, review, practice) | Live |
-| Kana course and level tests (first-run, verb forms, grammar) | Live |
+| Kana course and level checks (first-run, verb forms, grammar) | Live |
 | Kanji and words N5–N1 | Live (N2/N1 added 2026-12-08) |
 | Verb forms with rules and exceptions | Live |
 | Grammar N5–N1 | Live (N3–N1 added 2026-12-08, N2 and N1 partial) |
