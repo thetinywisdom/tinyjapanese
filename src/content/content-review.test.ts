@@ -88,7 +88,7 @@ test('kanji parts are named for the shape a learner sees', () => {
   Object.assign(notThere, { 念: '｜', 捻: '｜', 樹: '土', 膨: '土' })
   for (const ch of [...'曜濯躍']) expect(card(ch).parts, ch).toContainEqual({ char: '羽', name: 'feather' })
   // 尊 holds 酉; 参 has 大 in the middle; the left of 切 is 七; 冬 and 処 hold 夂 only; 数 has no 夂.
-  Object.assign(notThere, { 嗅: '犬' }) // the font draws 嗅 like 臭, with 大
+  Object.assign(notThere, { 嗅: '犬', 揄: '刂' }) // the font draws 嗅 like 臭, with 大, and 揄 with 巜, not 刂
   Object.assign(notThere, { 噂: '西', 切: '匕', 冬: '攵', 処: '攵', 数: '夂' })
   for (const ch of ['参', '惨', '滲']) expect(card(ch).parts, ch).toContainEqual({ char: '大', name: 'big' })
   Object.assign(notThere, { 鋭: '人', 臨: '人', 襖: '釆', 饂: '日', 派: '斤', 脈: '斤' })
