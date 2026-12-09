@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Komichi review</title>
-<meta name="claude:search" content="A Komichi review page. It shows a few design or content options side by side, each with pictures in light and dark, pros and cons. The reviewer picks one, leaves feedback or comments, and saves the choice for the team.">
+<meta name="claude:search" content="A Komichi review page. It shows a few design or content options side by side, each with pictures in light and dark, pros and cons. The reviewer picks one, writes notes in a box under each option, and saves the choice for the team.">
 <!--
   Komichi App Team review template. Every review Brian sees uses this page.
   How to use it: copy this file, edit only the JSON in <script id="review">,
   put the option pictures next to it (light and dark), publish with
   publish_files, then declare capabilities (see docs/komichi-app-team/README.md).
-  Read Brian's answer with db_get(slug, "review/answer") and his comments
-  with read_comments(slug).
+  Read Brian's answer with db_get(slug, "review/answer"): choice, optionNotes
+  (a note per option), notes (overall) and savedAt. Save and send also wakes the
+  publishing session with one comment that it resolves straight away.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
@@ -45,7 +46,8 @@ button[aria-pressed=true]{background:var(--pick);color:#fff}
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--pick);outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}
 .fb{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;margin-top:24px;display:grid;gap:12px}
-textarea{width:100%;min-height:120px;font-family:inherit;font-size:16px;line-height:24px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-size:16px;line-height:24px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.nl{font-size:14px;line-height:20px;color:var(--muted);margin-bottom:-8px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px max(4vw,16px)}
 .bar .in{max-width:1240px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 #status{color:var(--muted)}
@@ -60,71 +62,15 @@ textarea{width:100%;min-height:120px;font-family:inherit;font-size:16px;line-hei
   <div class="rec" id="rec"></div>
   <div class="grid" id="opts"></div>
   <section class="fb" aria-labelledby="fbh">
-    <h2 id="fbh" style="margin:0;font-size:20px;line-height:28px">Feedback</h2>
-    <label for="notes" style="color:var(--muted)">What should change? This is saved with your pick.</label>
+    <h2 id="fbh" style="margin:0;font-size:20px;line-height:28px">Anything else</h2>
+    <label for="notes" style="color:var(--muted)">Notes on the whole review. Saved with your pick.</label>
     <textarea id="notes"></textarea>
-    <div class="row"><button type="button" id="commentAll">Comment on the page</button></div>
   </section>
 </main>
 <div class="bar"><div class="in"><span id="status" aria-live="polite">No option picked yet</span><button type="button" class="main" id="save">Save and send</button></div></div>
 
 <!-- EDIT ONLY THIS: the review's content. Pictures are files published next to this page. -->
-<script type="application/json" id="review">
-{
- "id": "post-6-2026-12-09",
- "title": "Post 6 · What is inside",
- "question": "Which version of Post 6 should we post? The words are the same in all 3; only the pictures change. Scroll down each card to see every slide.",
- "from": "Graphic Designer",
- "recommendation": "A. The story stays short, and the numbers come together at the end as the reward.",
- "options": [
-  {
-   "id": "A",
-   "name": "A. Story, then numbers together",
-   "learner": "7 slides. 4 slides of story, then 2 slides with all the numbers and real tiles, then the sign-up.",
-   "pros": [
-    "Short: 7 slides",
-    "The numbers feel like one reward at the end"
-   ],
-   "cons": [
-    "The tiles on the numbers slides are smaller"
-   ],
-   "effort": "Done",
-   "light": "a-light.jpg",
-   "dark": "a-dark.jpg",
-   "recommended": true
-  },
-  {
-   "id": "B",
-   "name": "B. Story, then numbers one by one",
-   "learner": "10 slides. The same story, then each number gets its own slide with a big row of real tiles.",
-   "pros": [
-    "Big numbers and big tiles, easy to read on a phone"
-   ],
-   "cons": [
-    "10 slides is long; people may stop before the end"
-   ],
-   "effort": "Done",
-   "light": "b-light.jpg",
-   "dark": "b-dark.jpg"
-  },
-  {
-   "id": "C",
-   "name": "C. The tiles tell the story",
-   "learner": "7 slides. Like A, but slide 1 shows a real row of kanji, and slide 3 shows a faded row of grammar: what I did not know yet.",
-   "pros": [
-    "The app is in the story from the start",
-    "The faded row shows the problem without words"
-   ],
-   "cons": [
-    "Slide 1 shows the N5 kanji row, while the words say N3"
-   ],
-   "effort": "Done",
-   "light": "c-light.jpg",
-   "dark": "c-dark.jpg"
-  }
- ]
-}
-</script>
+<script type="application/json" id="review">{"id": "post-6-2026-12-09c", "title": "Post 6 · What is inside", "question": "You chose C. I fixed its problem: every row now matches the story (N3). Is this ready to post? Scroll down each card to see every slide. Write in the box under any option.", "from": "Graphic Designer", "recommendation": "C, now fixed. Slide 1 shows my real N3 kanji row. Slide 3 shows N3 grammar not started (0 of 131). Slide 6 shows it later: 24 of 131 learned.", "options": [{"id": "A", "name": "A. Story, then numbers together", "learner": "7 slides. 4 slides of story, then 2 slides with all the numbers and real tiles, then the sign-up.", "pros": ["Short: 7 slides", "The numbers feel like one reward at the end"], "cons": ["The tiles on the numbers slides are smaller"], "effort": "Done", "light": "a-light.jpg", "dark": "a-dark.jpg"}, {"id": "B", "name": "B. Story, then numbers one by one", "learner": "10 slides. The same story, then each number gets its own slide with a big row of real tiles.", "pros": ["Big numbers and big tiles, easy to read on a phone"], "cons": ["10 slides is long; people may stop before the end"], "effort": "Done", "light": "b-light.jpg", "dark": "b-dark.jpg"}, {"id": "C", "name": "C. The tiles tell the story (fixed)", "learner": "7 slides. Slide 1 shows a real row of N3 kanji. Slide 3 shows N3 grammar, not started yet. The numbers slides use the same N3 rows, so the story and the pictures match.", "pros": ["The app is in the story from the start", "Every row is N3, the same level as the words", "Slide 3 to slide 6 shows real progress: 0 to 24 of 131"], "cons": ["None left. Fixed: the N5 rows are now N3 rows"], "effort": "Done", "light": "c-light.jpg", "dark": "c-dark.jpg", "recommended": true}]}</script>
 <script>
 {
   const R = JSON.parse(document.getElementById('review').textContent);
@@ -147,8 +93,9 @@ textarea{width:100%;min-height:120px;font-family:inherit;font-size:16px;line-hei
       '<dl><dt>Pros</dt><dd>' + (o.pros || []).map(esc).join('<br>') + '</dd>' +
       '<dt>Cons</dt><dd>' + (o.cons || []).map(esc).join('<br>') + '</dd>' +
       '<dt>Effort</dt><dd>' + esc(o.effort) + '</dd></dl>' +
-      '<div class="row"><button type="button" data-pick="' + esc(o.id) + '" aria-pressed="false">Choose ' + esc(o.id) + '</button>' +
-      '<button type="button" data-comment="' + esc(o.id) + '">Comment</button></div>' +
+      '<label class="nl" for="note-' + esc(o.id) + '">Your notes on ' + esc(o.id) + '</label>' +
+      '<textarea class="note" id="note-' + esc(o.id) + '" data-note="' + esc(o.id) + '" rows="3"></textarea>' +
+      '<div class="row"><button type="button" data-pick="' + esc(o.id) + '" aria-pressed="false">Choose ' + esc(o.id) + '</button></div>' +
     '</article>').join('');
 
   const show = () => {
@@ -164,27 +111,25 @@ textarea{width:100%;min-height:120px;font-family:inherit;font-size:16px;line-hei
   document.addEventListener('click', async e => {
     const p = e.target.closest('[data-pick]');
     if (p) { pick = pick === p.dataset.pick ? null : p.dataset.pick; show(); return; }
-    const c = e.target.closest('[data-comment]');
-    if (c || e.target.id === 'commentAll') {
-      const el = c ? document.getElementById('opt-' + c.dataset.comment) : $('notes');
-      if (!comments) { $('status').textContent = 'Use Comment at the top of the page to comment here.'; return; }
-      try { await comments.openComposer({ element: el }); } catch { $('status').textContent = 'Use Comment at the top of the page to comment here.'; }
-    }
   });
 
   $('save').addEventListener('click', async () => {
-    if (!pick && !$('notes').value.trim()) { $('status').textContent = 'Pick an option or write feedback first'; return; }
+    const optionNotes = {};
+    for (const t of document.querySelectorAll('[data-note]')) if (t.value.trim()) optionNotes[t.dataset.note] = t.value.trim();
+    if (!pick && !$('notes').value.trim() && !Object.keys(optionNotes).length) { $('status').textContent = 'Pick an option or write a note first'; return; }
     if (!db) { $('status').textContent = 'Saving isn\'t available in this view. Open the page on claude.ai.'; return; }
     const btn = $('save'); btn.disabled = true; $('status').textContent = 'Saving…';
     try {
       const notes = $('notes').value.trim();
-      await db.doc('review/answer').set({ review: R.id, choice: pick, notes, savedAt: new Date().toString() });
+      await db.doc('review/answer').set({ review: R.id, choice: pick, optionNotes, notes, savedAt: new Date().toString() });
       let sent = false;
       try {
         if (comments && comments.sendToClaude && (await comments.canSendToClaude()) === 'available') {
           const anchor = await comments.anchorFor(pick ? document.getElementById('opt-' + pick) : $('notes'));
-          await comments.sendToClaude({ anchor, text: 'Review "' + R.title + '": ' + (pick ? 'I pick option ' + pick + '.' : 'No pick yet.') + (notes ? ' Feedback: ' + notes : '') });
+          const lines = Object.entries(optionNotes).map(([k, v]) => k + ': ' + v).join(' | ');
+          const r = await comments.sendToClaude({ anchor, text: 'Review "' + R.title + '" saved. ' + (pick ? 'Pick: ' + pick + '.' : 'No pick.') + (lines ? ' Notes: ' + lines + '.' : '') + (notes ? ' Overall: ' + notes : '') });
           sent = true;
+          try { await comments.resolve(r.threadId, true); } catch {}
         }
       } catch {}
       $('status').textContent = 'Saved' + (pick ? ': option ' + pick : '') + (sent ? ' and sent to the team.' : '. Tell the team "saved" and they\'ll read it.');
@@ -198,7 +143,7 @@ textarea{width:100%;min-height:120px;font-family:inherit;font-size:16px;line-hei
     db = d; if (!db) return;
     try {
       const s = await db.doc('review/answer').get();
-      if (s.exists) { const a = s.data(); if (a.review === R.id) { pick = a.choice || null; $('notes').value = a.notes || ''; show(); $('status').textContent = 'Saved earlier' + (pick ? ': option ' + pick : ''); } }
+      if (s.exists) { const a = s.data(); if (a.review === R.id) { pick = a.choice || null; $('notes').value = a.notes || ''; for (const [k, v] of Object.entries(a.optionNotes || {})) { const t = document.getElementById('note-' + k); if (t) t.value = v; } show(); $('status').textContent = 'Saved earlier' + (pick ? ': option ' + pick : ''); } }
     } catch {}
   }).catch(() => {});
   show();
