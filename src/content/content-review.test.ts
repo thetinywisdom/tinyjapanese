@@ -205,6 +205,7 @@ test('noun meanings read as nouns and verb meanings as verbs (N2 and N1), with n
   for (const c of [n2, n1] as unknown as Course[])
     for (const w of c.words) {
       if (w.word.endsWith('する')) for (const x of items(w.meaning)) expect(x, w.word).toMatch(/\bto\b/)
+      // A word ending in う-row kana or い is a verb or an い-adjective, so only the rest are checked as nouns.
       else if (!/[うくぐすつぬぶむるい]$/u.test(w.word) && !BOTH.has(w.word))
         for (const x of items(w.meaning)) expect(x, w.word).not.toMatch(/^\(?to\b/)
     }

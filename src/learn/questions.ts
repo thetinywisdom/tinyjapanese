@@ -154,7 +154,7 @@ const glossItems = (m: string) =>
  */
 const HIDDEN: Record<string, string[]> = meaningShares
 
-export const meaningWords = (m: string) => [...new Set([...glossItems(m), ...(HIDDEN[m] ?? []).flatMap(glossItems)])]
+export const meaningWords = (m: string) => [...new Set([...glossItems(m), ...(Object.hasOwn(HIDDEN, m) ? HIDDEN[m] : []).flatMap(glossItems)])]
 
 /** The right meaning plus three others, never two that share a word. */
 export function meaningQuestion(itemId: string, prompt: string, answer: string, pool: string[], rng: Rng): MeaningQuestion {
