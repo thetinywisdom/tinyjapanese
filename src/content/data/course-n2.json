@@ -3310,6 +3310,63 @@
    ]
   },
   {
+   "char": "農",
+   "level": "N2",
+   "meaning": "agriculture; farmers",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "のう",
+     "example": {
+      "word": "農業",
+      "reading": "のうぎょう",
+      "meaning": "agriculture",
+      "furigana": [
+       [
+        "農",
+        "のう"
+       ],
+       [
+        "業",
+        "ぎょう"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 3,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "のう"
+    }
+   ]
+  },
+  {
    "char": "階",
    "level": "N2",
    "meaning": "floor; story; stairs",
@@ -3430,7 +3487,7 @@
   {
    "char": "拾",
    "level": "N2",
-   "meaning": "pick up; gather",
+   "meaning": "pick (up); gather",
    "readings": [
     {
      "kind": "kun",
@@ -3802,67 +3859,6 @@
    ]
   },
   {
-   "char": "農",
-   "level": "N2",
-   "meaning": "agriculture; farmers",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "のう",
-     "example": {
-      "word": "農業",
-      "reading": "のうぎょう",
-      "meaning": "agriculture",
-      "furigana": [
-       [
-        "農",
-        "のう"
-       ],
-       [
-        "業",
-        "ぎょう"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "｜",
-     "name": "line"
-    },
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    }
-   ],
-   "grade": 3,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "のう"
-    }
-   ]
-  },
-  {
    "char": "鼻",
    "level": "N2",
    "meaning": "nose; snout",
@@ -3946,7 +3942,7 @@
   {
    "char": "祭",
    "level": "N2",
-   "meaning": "festival; celebrate; worship",
+   "meaning": "festival; celebration; worship",
    "readings": [
     {
      "kind": "kun",
@@ -4502,7 +4498,7 @@
   {
    "char": "衣",
    "level": "N2",
-   "meaning": "clothes; garment",
+   "meaning": "clothes; garment; attire",
    "readings": [
     {
      "kind": "on",
@@ -6070,7 +6066,7 @@
   {
    "char": "希",
    "level": "N2",
-   "meaning": "hope; rare",
+   "meaning": "hope; wish; rare",
    "readings": [
     {
      "kind": "on",
@@ -7047,7 +7043,7 @@
   {
    "char": "貨",
    "level": "N2",
-   "meaning": "goods; freight; currency",
+   "meaning": "goods; cargo; currency",
    "readings": [
     {
      "kind": "on",
@@ -7391,7 +7387,7 @@
   {
    "char": "浴",
    "level": "N2",
-   "meaning": "bathe; bask in",
+   "meaning": "bathe; bath; bask in",
    "readings": [
     {
      "kind": "on",
@@ -7619,7 +7615,7 @@
   {
    "char": "量",
    "level": "N2",
-   "meaning": "quantity; measure; weight",
+   "meaning": "quantity; amount; measure",
    "readings": [
     {
      "kind": "on",
@@ -7748,7 +7744,7 @@
   {
    "char": "清",
    "level": "N2",
-   "meaning": "pure; purify; cleanse",
+   "meaning": "pure; purify; clean",
    "readings": [
     {
      "kind": "on",
@@ -8845,10 +8841,6 @@
      "name": "lid"
     },
     {
-     "char": "攵",
-     "name": "strike"
-    },
-    {
      "char": "夕",
      "name": "evening"
     }
@@ -8866,7 +8858,7 @@
   {
    "char": "減",
    "level": "N2",
-   "meaning": "dwindle; decrease; reduce",
+   "meaning": "decrease; reduce; decline",
    "readings": [
     {
      "kind": "on",
@@ -13577,7 +13569,7 @@
   {
    "char": "幼",
    "level": "N2",
-   "meaning": "infancy; childhood",
+   "meaning": "infancy; childhood; (young) child",
    "readings": [
     {
      "kind": "on",
@@ -14010,7 +14002,7 @@
   {
    "char": "著",
    "level": "N2",
-   "meaning": "author; write; remarkable",
+   "meaning": "author; writing; remarkable",
    "readings": [
     {
      "kind": "on",
@@ -15499,7 +15491,7 @@
   {
    "char": "装",
    "level": "N2",
-   "meaning": "attire; dress up; pretend",
+   "meaning": "attire; dress (up); pretend",
    "readings": [
     {
      "kind": "on",
@@ -15931,7 +15923,7 @@
   {
    "char": "乱",
    "level": "N2",
-   "meaning": "disorder; riot; disturb",
+   "meaning": "(in) disorder; riot; disturb",
    "readings": [
     {
      "kind": "on",
@@ -16731,10 +16723,6 @@
      "name": "eight"
     },
     {
-     "char": "欠",
-     "name": "lack"
-    },
-    {
      "char": "マ",
      "name": "katakana ma"
     },
@@ -17421,7 +17409,7 @@
   {
    "char": "介",
    "level": "N2",
-   "meaning": "mediate; intervene; between",
+   "meaning": "mediate; intervene; go-between",
    "readings": [
     {
      "kind": "on",
@@ -17695,7 +17683,7 @@
   {
    "char": "恋",
    "level": "N2",
-   "meaning": "love; romance; yearn for",
+   "meaning": "love; romance; longing",
    "readings": [
     {
      "kind": "kun",
@@ -18884,6 +18872,78 @@
    ]
   },
   {
+   "char": "震",
+   "level": "N2",
+   "meaning": "quake; shake; tremble",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "しん",
+     "example": {
+      "word": "地震",
+      "reading": "じしん",
+      "meaning": "earthquake",
+      "furigana": [
+       [
+        "地",
+        "じ"
+       ],
+       [
+        "震",
+        "しん"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "ふるえる",
+     "example": {
+      "word": "震える",
+      "reading": "ふるえる",
+      "meaning": "to shiver; to shake; to quake",
+      "furigana": [
+       [
+        "震",
+        "ふる"
+       ],
+       [
+        "える"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "雨",
+     "name": "rain"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "しん"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "ふるえる"
+    }
+   ]
+  },
+  {
    "char": "伸",
    "level": "N2",
    "meaning": "stretch; extend; grow",
@@ -19589,7 +19649,7 @@
   {
    "char": "患",
    "level": "N2",
-   "meaning": "suffer from; illness; affliction",
+   "meaning": "suffer (from); illness; affliction",
    "readings": [
     {
      "kind": "on",
@@ -19840,7 +19900,7 @@
   {
    "char": "昇",
    "level": "N2",
-   "meaning": "rise; ascend",
+   "meaning": "rise; ascend; ascent",
    "readings": [
     {
      "kind": "on",
@@ -19988,7 +20048,7 @@
   {
    "char": "汚",
    "level": "N2",
-   "meaning": "dirty; pollute; disgrace",
+   "meaning": "dirty; pollute; pollution",
    "readings": [
     {
      "kind": "kun",
@@ -20157,6 +20217,90 @@
      "start": 1,
      "end": 2,
      "sound": "りょう"
+    }
+   ]
+  },
+  {
+   "char": "濃",
+   "level": "N2",
+   "meaning": "concentrated; thick; dark",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "のう",
+     "example": {
+      "word": "濃度",
+      "reading": "のうど",
+      "meaning": "concentration; density",
+      "furigana": [
+       [
+        "濃",
+        "のう"
+       ],
+       [
+        "度",
+        "ど"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "こい",
+     "example": {
+      "word": "濃い",
+      "reading": "こい",
+      "meaning": "dark; deep (color); thick",
+      "furigana": [
+       [
+        "濃",
+        "こ"
+       ],
+       [
+        "い"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "氵",
+     "name": "water"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "のう"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "こい"
     }
    ]
   },
@@ -20653,7 +20797,7 @@
   {
    "char": "腕",
    "level": "N2",
-   "meaning": "arm; ability; talent",
+   "meaning": "arm; ability; skill",
    "readings": [
     {
      "kind": "kun",
@@ -21438,82 +21582,6 @@
    ]
   },
   {
-   "char": "震",
-   "level": "N2",
-   "meaning": "quake; shake; tremble",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "しん",
-     "example": {
-      "word": "地震",
-      "reading": "じしん",
-      "meaning": "earthquake",
-      "furigana": [
-       [
-        "地",
-        "じ"
-       ],
-       [
-        "震",
-        "しん"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "ふるえる",
-     "example": {
-      "word": "震える",
-      "reading": "ふるえる",
-      "meaning": "to shiver; to shake; to quake",
-      "furigana": [
-       [
-        "震",
-        "ふる"
-       ],
-       [
-        "える"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "雨",
-     "name": "rain"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "しん"
-    },
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "ふるえる"
-    }
-   ]
-  },
-  {
    "char": "駐",
    "level": "N2",
    "meaning": "stay; be stationed; parking",
@@ -21962,7 +22030,7 @@
   {
    "char": "枯",
    "level": "N2",
-   "meaning": "wither; die; dry up",
+   "meaning": "wither; die; dry",
    "readings": [
     {
      "kind": "kun",
@@ -22239,94 +22307,6 @@
      "start": 0,
      "end": 1,
      "sound": "しずく"
-    }
-   ]
-  },
-  {
-   "char": "濃",
-   "level": "N2",
-   "meaning": "concentrated; thick; dark",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "のう",
-     "example": {
-      "word": "濃度",
-      "reading": "のうど",
-      "meaning": "concentration; density",
-      "furigana": [
-       [
-        "濃",
-        "のう"
-       ],
-       [
-        "度",
-        "ど"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "こい",
-     "example": {
-      "word": "濃い",
-      "reading": "こい",
-      "meaning": "dark; deep (color); thick",
-      "furigana": [
-       [
-        "濃",
-        "こ"
-       ],
-       [
-        "い"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "｜",
-     "name": "line"
-    },
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "氵",
-     "name": "water"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "のう"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "こい"
     }
    ]
   },
@@ -24942,7 +24922,7 @@
    "id": "1282340",
    "word": "講堂",
    "reading": "こうどう",
-   "meaning": "auditorium; lecture hall",
+   "meaning": "auditorium; lecture hall; assembly hall",
    "level": "N4",
    "kanji": [
     "講",
@@ -25469,7 +25449,7 @@
    "id": "1558760",
    "word": "恋しい",
    "reading": "こいしい",
-   "meaning": "missed; longed for; dear",
+   "meaning": "missed; longing (for); dear",
    "level": "N2",
    "kanji": [
     "恋"
@@ -25512,7 +25492,7 @@
    "id": "1307100",
    "word": "四角い",
    "reading": "しかくい",
-   "meaning": "square; rectangular",
+   "meaning": "square; quadrilateral",
    "level": "N2",
    "kanji": [
     "四",
@@ -27499,7 +27479,7 @@
    "id": "1206590",
    "word": "学科",
    "reading": "がっか",
-   "meaning": "subject (of study); course of study",
+   "meaning": "subject (of study); course (of study)",
    "level": "N2",
    "kanji": [
     "学",
@@ -28469,7 +28449,7 @@
    "id": "1262490",
    "word": "原料",
    "reading": "げんりょう",
-   "meaning": "raw materials; ingredient",
+   "meaning": "(raw) materials; ingredient",
    "level": "N2",
    "kanji": [
     "原",
@@ -29157,7 +29137,7 @@
    "id": "1303230",
    "word": "山林",
    "reading": "さんりん",
-   "meaning": "mountain forest; forest on a mountain",
+   "meaning": "mountain forest; forest (on a mountain)",
    "level": "N2",
    "kanji": [
     "山",
@@ -29178,7 +29158,7 @@
    "id": "1315960",
    "word": "時間割",
    "reading": "じかんわり",
-   "meaning": "timetable; class schedule",
+   "meaning": "timetable; (class) schedule",
    "level": "N2",
    "kanji": [
     "時",
@@ -34693,7 +34673,7 @@
    "id": "1542750",
    "word": "夕日",
    "reading": "ゆうひ",
-   "meaning": "evening sun; setting sun",
+   "meaning": "evening sun; setting sun; sunset",
    "level": "N2",
    "kanji": [
     "夕",
@@ -37790,7 +37770,7 @@
    "id": "1338600",
    "word": "出勤する",
    "reading": "しゅっきんする",
-   "meaning": "to go to work; to report for work",
+   "meaning": "to report for work; to turn up for work",
    "level": "N2",
    "kanji": [
     "出",
@@ -38169,7 +38149,7 @@
    "id": "1472860",
    "word": "背負う",
    "reading": "せおう",
-   "meaning": "to carry on one's back; to be burdened with",
+   "meaning": "to carry on one's back; to bear (a burden)",
    "level": "N2",
    "kanji": [
     "背",
@@ -39332,7 +39312,7 @@
    "id": "1338720",
    "word": "出迎える",
    "reading": "でむかえる",
-   "meaning": "to meet; to greet",
+   "meaning": "to go out to meet; to greet",
    "level": "N2",
    "kanji": [
     "出",
@@ -39580,7 +39560,7 @@
    "id": "1546090",
    "word": "溶け込む",
    "reading": "とけこむ",
-   "meaning": "to melt into; to dissolve into",
+   "meaning": "to melt (into); to dissolve (into)",
    "level": "N2",
    "kanji": [
     "溶",
@@ -40001,7 +39981,7 @@
    "id": "1477660",
    "word": "発想する",
    "reading": "はっそうする",
-   "meaning": "to conceive (an idea); to think up",
+   "meaning": "to conceive (an idea); to think up; to come up with",
    "level": "N2",
    "kanji": [
     "発",
@@ -41479,7 +41459,7 @@
    "id": "1549100",
    "word": "乱暴する",
    "reading": "らんぼうする",
-   "meaning": "to use violence; to assault",
+   "meaning": "to use violence; to assault; to be rough (with)",
    "level": "N2",
    "kanji": [
     "乱",
@@ -41659,6 +41639,49 @@
     ],
     [
      "かれる"
+    ]
+   ]
+  },
+  {
+   "id": "1557650",
+   "word": "零れる",
+   "reading": "こぼれる",
+   "meaning": "to spill; to fall out of",
+   "level": "N2",
+   "kanji": [
+    "零"
+   ],
+   "furigana": [
+    [
+     "零",
+     "こぼ"
+    ],
+    [
+     "れる"
+    ]
+   ]
+  },
+  {
+   "id": "1410290",
+   "word": "対立する",
+   "reading": "たいりつする",
+   "meaning": "to be opposed (to); to clash",
+   "level": "N2",
+   "kanji": [
+    "対",
+    "立"
+   ],
+   "furigana": [
+    [
+     "対",
+     "たい"
+    ],
+    [
+     "立",
+     "りつ"
+    ],
+    [
+     "する"
     ]
    ]
   }
@@ -52711,8 +52734,8 @@
   ],
   "泥": [
    {
-    "ja": "彼は泥棒だ。",
-    "en": "He is a thief.",
+    "ja": "彼は泥だらけだった。",
+    "en": "He was covered with mud.",
     "furigana": [
      [
       "彼",
@@ -52726,11 +52749,7 @@
       "どろ"
      ],
      [
-      "棒",
-      "ぼう"
-     ],
-     [
-      "だ。"
+      "だらけだった。"
      ]
     ]
    }
@@ -52906,26 +52925,41 @@
   ],
   "介": [
    {
-    "ja": "厄介な事だ。",
-    "en": "It's a difficult matter.",
+    "ja": "警察が騒動に介入した。",
+    "en": "The police intervened in the disturbance.",
     "furigana": [
      [
-      "厄",
-      "やっ"
+      "警",
+      "けい"
+     ],
+     [
+      "察",
+      "さつ"
+     ],
+     [
+      "が"
+     ],
+     [
+      "騒",
+      "そう"
+     ],
+     [
+      "動",
+      "どう"
+     ],
+     [
+      "に"
      ],
      [
       "介",
       "かい"
      ],
      [
-      "な"
+      "入",
+      "にゅう"
      ],
      [
-      "事",
-      "こと"
-     ],
-     [
-      "だ。"
+      "した。"
      ]
     ]
    },
@@ -53359,6 +53393,60 @@
      ],
      [
       "になった。"
+     ]
+    ]
+   }
+  ],
+  "震": [
+   {
+    "ja": "私は地震が怖い。",
+    "en": "I'm afraid of earthquakes.",
+    "furigana": [
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "は"
+     ],
+     [
+      "地",
+      "じ"
+     ],
+     [
+      "震",
+      "しん"
+     ],
+     [
+      "が"
+     ],
+     [
+      "怖",
+      "こわ"
+     ],
+     [
+      "い。"
+     ]
+    ]
+   },
+   {
+    "ja": "今朝地震があった。",
+    "en": "There was an earthquake this morning.",
+    "furigana": [
+     [
+      "今朝",
+      "けさ"
+     ],
+     [
+      "地",
+      "じ"
+     ],
+     [
+      "震",
+      "しん"
+     ],
+     [
+      "があった。"
      ]
     ]
    }
@@ -54208,60 +54296,6 @@
      ],
      [
       "おう。"
-     ]
-    ]
-   }
-  ],
-  "震": [
-   {
-    "ja": "私は地震が怖い。",
-    "en": "I'm afraid of earthquakes.",
-    "furigana": [
-     [
-      "私",
-      "わたし"
-     ],
-     [
-      "は"
-     ],
-     [
-      "地",
-      "じ"
-     ],
-     [
-      "震",
-      "しん"
-     ],
-     [
-      "が"
-     ],
-     [
-      "怖",
-      "こわ"
-     ],
-     [
-      "い。"
-     ]
-    ]
-   },
-   {
-    "ja": "今朝地震があった。",
-    "en": "There was an earthquake this morning.",
-    "furigana": [
-     [
-      "今朝",
-      "けさ"
-     ],
-     [
-      "地",
-      "じ"
-     ],
-     [
-      "震",
-      "しん"
-     ],
-     [
-      "があった。"
      ]
     ]
    }

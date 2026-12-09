@@ -86,6 +86,16 @@ test('covered words show the same split as everywhere else', () => {
   expect(show(word('草履').furigana!)).toBe('草履[ぞうり]')
   expect(show(word('清々しい').furigana!)).toBe('清[すが]々[すが]しい')
   expect(word('玩具').reading).toBe('おもちゃ')
+  // 呆気 is ateji: one ruby, in words and in sentences.
+  expect((n1 as unknown as Course).examples['呆'].map((e) => show(e.furigana!)).join('')).toContain('呆気[あっけ]')
+  // A reading question's gloss points to one reading: "etc." is など, not とう.
+  expect(word('等').meaning).not.toContain('etc')
+})
+
+test('words sit in the course of their level, not taught twice', () => {
+  const taught = (c: unknown, w: string) => (c as Course).words.some((x) => x.word === w)
+  for (const w of ['零れる', '対立する']) expect(taught(n2, w), w).toBe(true)
+  for (const w of ['零れる', '対立する', '真ん中']) expect(taught(n1, w), w).toBe(false)
 })
 
 test('N2 and N1 meanings are in English only', () => {
@@ -139,6 +149,18 @@ test('kanji and word meanings that mean the same never show up together as two r
     [kanjiMeaning('慨'), kanjiMeaning('憤')],
     [kanjiMeaning('勧'), wordMeaning('勧め')],
     [kanjiMeaning('薦'), wordMeaning('勧め')],
+    [kanjiMeaning('剰'), kanjiMeaning('冗')],
+    [kanjiMeaning('著'), kanjiMeaning('筆')],
+    [kanjiMeaning('浴'), kanjiMeaning('湯')],
+    [kanjiMeaning('量'), kanjiMeaning('額')],
+    [kanjiMeaning('衣'), kanjiMeaning('装')],
+    [kanjiMeaning('装'), wordMeaning('着せる')],
+    [kanjiMeaning('恋'), wordMeaning('恋しい')],
+    [wordMeaning('夕日'), wordMeaning('日の入り')],
+    [wordMeaning('初旬'), wordMeaning('上旬')],
+    [wordMeaning('繋がる'), wordMeaning('繋がり')],
+    [kanjiMeaning('統'), wordMeaning('統一する')],
+    [kanjiMeaning('馴'), wordMeaning('慣れ')],
   ]
   for (const [a, b] of pairs) for (const [x, y] of [[a, b], [b, a]]) expect(meaningQuestion('q', 'q', x, [y], seeded(1)).choices, `${x} with ${y}`).toEqual([x])
 })
@@ -201,6 +223,11 @@ test('一日 in grammar sentences about "a day" reads いちにち, not つい�
   expect(show(ex('n2-semete', '一日にせめて二回は歯を磨くべきだ。').furigana)).toMatch(/^一\[いち\]日\[にち\]/)
   expect(show(ex('n1-taritomo', '一日たりとも英語から離れるな。').furigana)).toMatch(/^一\[いち\]日\[にち\]/)
   expect(show(ex('n1-ni-shite', 'ローマは一日にして成らず。').furigana)).toContain('一[いち]日[にち]')
+})
+
+test('a door that opens by itself reads 開[あ]く, not 開[ひら]く', () => {
+  const ex = grammar.find((g) => g.id === 'n3-koto-ni')!.examples.find((e) => e.ja === '不思議なことに、ドアはひとりでに開いた。')!
+  expect(show(ex.furigana)).toContain('開[あ]いた')
 })
 
 test('grammar examples show their own pattern', () => {
@@ -351,6 +378,8 @@ test('near-synonym grammar meanings never show up together as two right answers'
     ['n3-sono-tame-ni', 'n3-okage-de', 'n3-sei-de', 'n3-nazenara', 'n3-mono'],
     ['n3-to-iu-yori', 'n3-kaette'],
     ['n3-to-iu-yori', 'n3-mushiro'],
+    ['n3-ni-tsurete', 'n3-ba-hodo'],
+    ['n1-hame-ni-naru', 'n1-wo-yogi-naku-sareru'],
   ]
   for (const group of groups)
     for (const a of group)

@@ -16836,7 +16836,7 @@
   {
    "char": "剰",
    "level": "N1",
-   "meaning": "surplus; excess",
+   "meaning": "surplus; excess; superfluous",
    "readings": [
     {
      "kind": "on",
@@ -45315,7 +45315,7 @@
   {
    "char": "諦",
    "level": "N1",
-   "meaning": "give up; abandon",
+   "meaning": "give up; abandon; resignation",
    "readings": [
     {
      "kind": "kun",
@@ -57406,7 +57406,7 @@
   {
    "char": "馴",
    "level": "N1",
-   "meaning": "get used to; tame",
+   "meaning": "get used to; tame; familiarity",
    "readings": [
     {
      "kind": "kun",
@@ -66834,7 +66834,7 @@
    "id": "1342820",
    "word": "初旬",
    "reading": "しょじゅん",
-   "meaning": "first 10 days of the month",
+   "meaning": "first ten days of a month",
    "level": "N2",
    "kanji": [
     "初",
@@ -68275,7 +68275,7 @@
    "id": "1180060",
    "word": "応用する",
    "reading": "おうようする",
-   "meaning": "to apply; to put to practical use",
+   "meaning": "to apply; to put to practical use; to put into practice",
    "level": "N2",
    "kanji": [
     "応",
@@ -69702,7 +69702,7 @@
    "id": "1251880",
    "word": "繋がる",
    "reading": "つながる",
-   "meaning": "to connect; to be linked; to lead to",
+   "meaning": "to connect; to link (up); to lead to",
    "level": "N2",
    "kanji": [
     "繋"
@@ -69839,7 +69839,7 @@
    "id": "1449670",
    "word": "統一する",
    "reading": "とういつする",
-   "meaning": "to unify; to standardize",
+   "meaning": "to unify; to unite; to standardize",
    "level": "N2",
    "kanji": [
     "統",
@@ -71376,7 +71376,7 @@
    "id": "2845606",
    "word": "如何",
    "reading": "いかが",
-   "meaning": "how; how about (polite)",
+   "meaning": "how about (polite); how is it (polite)",
    "level": "N1",
    "kanji": [
     "如",
@@ -74312,7 +74312,7 @@
    "id": "1453800",
    "word": "憧れ",
    "reading": "あこがれ",
-   "meaning": "yearning; longing",
+   "meaning": "yearning; longing; (to) long for",
    "level": "N1",
    "kanji": [
     "憧"
@@ -74726,7 +74726,7 @@
    "id": "1284470",
    "word": "合わせ",
    "reading": "あわせ",
-   "meaning": "joining; combining; matching",
+   "meaning": "(to) join (together); combining; matching",
    "level": "N1",
    "kanji": [
     "合"
@@ -75372,7 +75372,7 @@
    "id": "1352700",
    "word": "上下",
    "reading": "じょうげ",
-   "meaning": "top and bottom; up and down; high and low",
+   "meaning": "going up and down; rising and falling; upper and lower classes",
    "level": "N1",
    "kanji": [
     "上",
@@ -75393,7 +75393,7 @@
    "id": "1329660",
    "word": "受け入れ",
    "reading": "うけいれ",
-   "meaning": "receiving; acceptance",
+   "meaning": "receiving; acceptance; (to) accept",
    "level": "N1",
    "kanji": [
     "受",
@@ -75693,7 +75693,7 @@
    "id": "1588530",
    "word": "売り出し",
    "reading": "うりだし",
-   "meaning": "bargain sale; putting on the market",
+   "meaning": "bargain sale; (to put) on the market",
    "level": "N1",
    "kanji": [
     "売",
@@ -79437,7 +79437,7 @@
    "id": "1247490",
    "word": "群",
    "reading": "ぐん",
-   "meaning": "group; bunch",
+   "meaning": "group; bunch; crowd",
    "level": "N1",
    "kanji": [
     "群"
@@ -82618,7 +82618,7 @@
    "id": "1595260",
    "word": "実情",
    "reading": "じつじょう",
-   "meaning": "real condition; actual circumstances",
+   "meaning": "actual condition; actual circumstances",
    "level": "N1",
    "kanji": [
     "実",
@@ -87237,7 +87237,7 @@
    "id": "1582305",
    "word": "等",
    "reading": "とう",
-   "meaning": "grade; class; etc.",
+   "meaning": "grade; class; rank",
    "level": "N1",
    "kanji": [
     "等"
@@ -87788,7 +87788,7 @@
    "id": "1598990",
    "word": "取り扱い",
    "reading": "とりあつかい",
-   "meaning": "handling; treatment; operation",
+   "meaning": "handling; treatment; (to) handle",
    "level": "N1",
    "kanji": [
     "取",
@@ -90674,7 +90674,7 @@
    "id": "1519520",
    "word": "暴動",
    "reading": "ぼうどう",
-   "meaning": "riot; uprising",
+   "meaning": "riot; uprising; insurrection",
    "level": "N1",
    "kanji": [
     "暴",
@@ -91259,30 +91259,6 @@
     [
      "場",
      "じょう"
-    ]
-   ]
-  },
-  {
-   "id": "1604350",
-   "word": "真ん中",
-   "reading": "まんなか",
-   "meaning": "middle; center",
-   "level": "N1",
-   "kanji": [
-    "真",
-    "中"
-   ],
-   "furigana": [
-    [
-     "真",
-     "ま"
-    ],
-    [
-     "ん"
-    ],
-    [
-     "中",
-     "なか"
     ]
    ]
   },
@@ -92096,7 +92072,7 @@
    "id": "1540940",
    "word": "有",
    "reading": "ゆう",
-   "meaning": "existence; possession",
+   "meaning": "existence; possession; (to) possess",
    "level": "N1",
    "kanji": [
     "有"
@@ -93462,7 +93438,7 @@
    "id": "1271300",
    "word": "誤る",
    "reading": "あやまる",
-   "meaning": "to make a mistake (in); to commit an error",
+   "meaning": "to make a mistake (in); (to commit an) error",
    "level": "N1",
    "kanji": [
     "誤"
@@ -93865,7 +93841,7 @@
    "word": "悪戯する",
    "reading": "いたずらする",
    "meaning": "to play a prank; to make mischief",
-   "level": "N1",
+   "level": "N3",
    "kanji": [
     "悪",
     "戯"
@@ -93964,7 +93940,7 @@
    "id": "1161470",
    "word": "一括する",
    "reading": "いっかつする",
-   "meaning": "to lump together; to bundle",
+   "meaning": "to lump together; to bundle (together)",
    "level": "N1",
    "kanji": [
     "一",
@@ -95459,7 +95435,7 @@
    "id": "1609490",
    "word": "害する",
    "reading": "がいする",
-   "meaning": "to injure; to damage",
+   "meaning": "to injure; to damage; to harm",
    "level": "N1",
    "kanji": [
     "害"
@@ -95790,7 +95766,7 @@
    "id": "2836356",
    "word": "省みる",
    "reading": "かえりみる",
-   "meaning": "to reflect on (oneself); to look back on",
+   "meaning": "to reflect on (oneself); to examine oneself; to look back on",
    "level": "N1",
    "kanji": [
     "省"
@@ -95828,7 +95804,7 @@
    "id": "1343780",
    "word": "書き取る",
    "reading": "かきとる",
-   "meaning": "to write down; to take dictation",
+   "meaning": "to write down; (to take) dictation",
    "level": "N1",
    "kanji": [
     "書",
@@ -99935,25 +99911,6 @@
     ],
     [
      "す"
-    ]
-   ]
-  },
-  {
-   "id": "1557650",
-   "word": "零れる",
-   "reading": "こぼれる",
-   "meaning": "to spill; to fall out of",
-   "level": "N1",
-   "kanji": [
-    "零"
-   ],
-   "furigana": [
-    [
-     "零",
-     "こぼ"
-    ],
-    [
-     "れる"
     ]
    ]
   },
@@ -105759,30 +105716,6 @@
    ]
   },
   {
-   "id": "1410290",
-   "word": "対立する",
-   "reading": "たいりつする",
-   "meaning": "to be opposed (to); to clash",
-   "level": "N1",
-   "kanji": [
-    "対",
-    "立"
-   ],
-   "furigana": [
-    [
-     "対",
-     "たい"
-    ],
-    [
-     "立",
-     "りつ"
-    ],
-    [
-     "する"
-    ]
-   ]
-  },
-  {
    "id": "1410300",
    "word": "対話する",
    "reading": "たいわする",
@@ -108233,7 +108166,7 @@
    "id": "1449760",
    "word": "統合する",
    "reading": "とうごうする",
-   "meaning": "to integrate; to unify",
+   "meaning": "to integrate; to unify; to unite",
    "level": "N1",
    "kanji": [
     "統",
@@ -110408,7 +110341,7 @@
    "id": "1473210",
    "word": "配慮する",
    "reading": "はいりょする",
-   "meaning": "to take into consideration; to show concern for",
+   "meaning": "to take into consideration; to show concern for; (to show) consideration",
    "level": "N1",
    "kanji": [
     "配",
@@ -110968,7 +110901,7 @@
    "id": "1600910",
    "word": "話し合い",
    "reading": "はなしあい",
-   "meaning": "discussion; talk; consultation",
+   "meaning": "discussion; talk; (to) discuss",
    "level": "N1",
    "kanji": [
     "話",
@@ -112334,7 +112267,7 @@
    "id": "1505050",
    "word": "紛失する",
    "reading": "ふんしつする",
-   "meaning": "to lose; to go missing",
+   "meaning": "to lose; to go missing; to be lost",
    "level": "N1",
    "kanji": [
     "紛",
@@ -112823,7 +112756,7 @@
    "id": "1511260",
    "word": "変遷する",
    "reading": "へんせんする",
-   "meaning": "to change over time; to undergo transition",
+   "meaning": "to change over time; (to undergo) transition",
    "level": "N1",
    "kanji": [
     "変",
@@ -113616,7 +113549,7 @@
    "id": "1198900",
    "word": "解く",
    "reading": "ほどく",
-   "meaning": "to undo; to untie",
+   "meaning": "to unravel; to unlace; to loosen (a knot)",
    "level": "N1",
    "kanji": [
     "解"
@@ -152341,12 +152274,8 @@
       "は"
      ],
      [
-      "呆",
-      "あっ"
-     ],
-     [
-      "気",
-      "け"
+      "呆気",
+      "あっけ"
      ],
      [
       "にとられた。"
