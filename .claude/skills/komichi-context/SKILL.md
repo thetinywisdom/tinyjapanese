@@ -160,7 +160,7 @@ The full voice guide is the komichi-voice skill (`/mnt/project-files/writing/kom
 - **No pressure tactics:** no countdowns, fake scarcity, "only 3 spots left", or invites traded for shares.
 - **Privacy:** no account and no analytics in the app; progress stays on the device. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
 
-Prices, the subscription period, the size of the beta discount, and how a paid plan is unlocked without an account are not decided yet (see Open questions).
+Decided (2026-12-09, not public yet): a yearly plan at $39 and a lifetime license at $99, with no monthly plan. Beta testers get 40% off for good ($23 a year, $59 lifetime). Don't show prices or the discount size in any copy until paid plans exist and the Writer has the pricing lines. Still open: how a paid plan unlocks without an account, and the payment provider.
 
 ## Marketing and positioning
 
@@ -237,7 +237,7 @@ Never attack or mock a competitor by name in public copy. Many learners use them
 - Streaks as pressure, leaderboards, XP or badges. (The app shows a quiet "N in a row" count, nothing more.)
 - Reading passages or a diary (the Diary is only "Coming").
 - User numbers, ratings, reviews, testimonials or results. There are none yet; don't invent any.
-- Prices, a launch date or a discount size (not decided).
+- Prices, a launch date or a discount size (prices are decided but not public yet).
 - Complete N1 or N2 grammar coverage (see the content gaps above).
 - A native app in an app store. It's a web app.
 - Any AI or AI-tutor claim. The app has no AI features for learners.
@@ -271,8 +271,8 @@ The live web address still uses the old `tinyjapanese` name and isn't gated yet,
 
 These are undecided. Don't answer them in copy; ask the owner.
 
-- [ ] Prices for the subscription and the lifetime license, and the subscription period.
-- [ ] Size of the beta testers' discount, and how long it lasts.
+- [x] Prices: $39 a year, $99 lifetime, no monthly plan. Beta testers 40% off for good. Decided 2026-12-09, not public yet.
+- [ ] Payment provider.
 - [ ] How a paid plan unlocks without an account.
 - [ ] Beta start date, batch sizes and how invites are paced.
 - [ ] Whether social posts may show the N2/N1 content as finished, given N2 and N1 grammar are partial.
