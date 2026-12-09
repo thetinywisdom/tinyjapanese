@@ -28,6 +28,7 @@ Eight agents in `.claude/agents/komichi-app-team/`, led by `product-manager` (ru
 
 - `product-manager`: Brian's main partner; plans, leads the team, brings proposals
 - `product-lead`: vision, roadmap, priorities, what to build next and why (the thinking; the Product Manager does the tracking)
+- `browser-operator`: hands-on tasks in a web browser on Brian's own computer (accounts, dashboards, forms), given by the Product Manager; never types passwords, ID or payment details
 - `language-expert`: study content (kanji, words, verb forms, grammar, furigana, JLPT levels, sources)
 - `ui-ux-designer`: designing the app and website (flows, screens, states), design reviews and design QA of builds
 - `graphic-designer`: brand, social posts and still marketing visuals
