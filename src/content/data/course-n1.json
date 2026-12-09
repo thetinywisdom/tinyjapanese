@@ -7582,7 +7582,7 @@
   {
    "char": "盛",
    "level": "N1",
-   "meaning": "prosper; heap up; flourishing",
+   "meaning": "prosper; heap up; flourish",
    "readings": [
     {
      "kind": "on",
@@ -12708,7 +12708,7 @@
   {
    "char": "即",
    "level": "N1",
-   "meaning": "instant; immediate; namely",
+   "meaning": "instant; immediately; namely",
    "readings": [
     {
      "kind": "on",
@@ -18827,7 +18827,7 @@
   {
    "char": "扱",
    "level": "N1",
-   "meaning": "handle; treat; deal with",
+   "meaning": "handle; handling; deal with",
    "readings": [
     {
      "kind": "kun",
@@ -29013,7 +29013,7 @@
   {
    "char": "彩",
    "level": "N1",
-   "meaning": "coloring; paint; makeup",
+   "meaning": "color; paint; makeup",
    "readings": [
     {
      "kind": "on",
@@ -29210,7 +29210,7 @@
   {
    "char": "徐",
    "level": "N1",
-   "meaning": "gradually; slowly; deliberately",
+   "meaning": "gradually; gently; deliberately",
    "readings": [
     {
      "kind": "on",
@@ -31069,6 +31069,75 @@
    ]
   },
   {
+   "char": "暦",
+   "level": "N1",
+   "meaning": "calendar; almanac",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "れき",
+     "example": {
+      "word": "西暦",
+      "reading": "せいれき",
+      "meaning": "Common Era; CE",
+      "furigana": [
+       [
+        "西",
+        "せい"
+       ],
+       [
+        "暦",
+        "れき"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "こよみ",
+     "example": {
+      "word": "暦",
+      "reading": "こよみ",
+      "meaning": "calendar; almanac",
+      "furigana": [
+       [
+        "暦",
+        "こよみ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "木",
+     "name": "tree"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "れき"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "こよみ"
+    }
+   ]
+  },
+  {
    "char": "暫",
    "level": "N1",
    "meaning": "a while; temporarily",
@@ -32587,7 +32656,7 @@
   {
    "char": "牲",
    "level": "N1",
-   "meaning": "sacrifice; offering",
+   "meaning": "sacrifice; animal sacrifice",
    "readings": [
     {
      "kind": "on",
@@ -33536,7 +33605,7 @@
   {
    "char": "稽",
    "level": "N1",
-   "meaning": "practice; training; consider",
+   "meaning": "practice; train; consider",
    "readings": [
     {
      "kind": "on",
@@ -36683,7 +36752,7 @@
   {
    "char": "那",
    "level": "N1",
-   "meaning": "used for sound (as in 旦那); what (archaic)",
+   "meaning": "used for its sound; what (archaic)",
    "readings": [
     {
      "kind": "on",
@@ -41507,83 +41576,6 @@
    ]
   },
   {
-   "char": "暦",
-   "level": "N1",
-   "meaning": "calendar; almanac",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "れき",
-     "example": {
-      "word": "西暦",
-      "reading": "せいれき",
-      "meaning": "Common Era; CE",
-      "furigana": [
-       [
-        "西",
-        "せい"
-       ],
-       [
-        "暦",
-        "れき"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "こよみ",
-     "example": {
-      "word": "暦",
-      "reading": "こよみ",
-      "meaning": "calendar; almanac",
-      "furigana": [
-       [
-        "暦",
-        "こよみ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "麻",
-     "name": "hemp"
-    },
-    {
-     "char": "木",
-     "name": "tree"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    },
-    {
-     "char": "广",
-     "name": "dotted cliff"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "れき"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "こよみ"
-    }
-   ]
-  },
-  {
    "char": "曖",
    "level": "N1",
    "meaning": "unclear; obscure; dim",
@@ -42061,7 +42053,7 @@
   {
    "char": "煩",
    "level": "N1",
-   "meaning": "trouble; annoy; worry",
+   "meaning": "trouble; worry; annoying",
    "readings": [
     {
      "kind": "on",
@@ -42228,7 +42220,7 @@
   {
    "char": "献",
    "level": "N1",
-   "meaning": "offering; contribution; present",
+   "meaning": "offer; contribution; present",
    "readings": [
     {
      "kind": "on",
@@ -44329,7 +44321,7 @@
   {
    "char": "腫",
    "level": "N1",
-   "meaning": "swelling; tumor",
+   "meaning": "swelling; swell; tumor",
    "readings": [
     {
      "kind": "kun",
@@ -46606,7 +46598,7 @@
   {
    "char": "錯",
    "level": "N1",
-   "meaning": "mix up; confused; in disorder",
+   "meaning": "mixed up; confused; in disorder",
    "readings": [
     {
      "kind": "on",
@@ -54728,7 +54720,7 @@
   {
    "char": "弛",
    "level": "N1",
-   "meaning": "slacken; relax",
+   "meaning": "slacken; slack; relax",
    "readings": [
     {
      "kind": "kun",
@@ -55136,10 +55128,6 @@
     {
      "char": "礻",
      "name": "altar"
-    },
-    {
-     "char": "隶",
-     "name": "slave"
     }
    ],
    "grade": 9,
@@ -59921,7 +59909,7 @@
   {
    "char": "拗",
    "level": "N1",
-   "meaning": "crooked; twisted; distorted",
+   "meaning": "crooked; distorted; perverse",
    "readings": [
     {
      "kind": "kun",
@@ -65531,7 +65519,7 @@
    "id": "1360320",
    "word": "寝坊",
    "reading": "ねぼう",
-   "meaning": "oversleeping; late riser",
+   "meaning": "oversleeping; to oversleep; late riser",
    "level": "N4",
    "kanji": [
     "寝",
@@ -65942,7 +65930,7 @@
    "id": "1492160",
    "word": "不潔",
    "reading": "ふけつ",
-   "meaning": "unclean; dirty",
+   "meaning": "unclean; dirty; filthy",
    "level": "N2",
    "kanji": [
     "不",
@@ -66171,7 +66159,7 @@
    "id": "1415050",
    "word": "大凡",
    "reading": "おおよそ",
-   "meaning": "about; roughly",
+   "meaning": "about; roughly; approximately",
    "level": "N2",
    "kanji": [
     "大",
@@ -72339,7 +72327,7 @@
    "id": "1266730",
    "word": "固有",
    "reading": "こゆう",
-   "meaning": "inherent; intrinsic; native (to)",
+   "meaning": "inherent; characteristic; peculiar (to)",
    "level": "N1",
    "kanji": [
     "固",
@@ -72781,7 +72769,7 @@
    "id": "1416240",
    "word": "達者",
    "reading": "たっしゃ",
-   "meaning": "skillful; proficient; in good health",
+   "meaning": "skillful; proficient; healthy",
    "level": "N1",
    "kanji": [
     "達",
@@ -73120,7 +73108,7 @@
    "id": "1327490",
    "word": "手近",
    "reading": "てぢか",
-   "meaning": "near; close by",
+   "meaning": "near; close by; familiar",
    "level": "N1",
    "kanji": [
     "手",
@@ -73162,7 +73150,7 @@
    "id": "1453190",
    "word": "同等",
    "reading": "どうとう",
-   "meaning": "equivalent; of the same rank or value",
+   "meaning": "equality; equivalent; of the same rank or value",
    "level": "N1",
    "kanji": [
     "同",
@@ -73289,7 +73277,7 @@
    "id": "1429840",
    "word": "長閑",
    "reading": "のどか",
-   "meaning": "tranquil; calm",
+   "meaning": "tranquil; calm; peaceful",
    "level": "N1",
    "kanji": [
     "長",
@@ -73458,7 +73446,7 @@
    "id": "1492120",
    "word": "不景気",
    "reading": "ふけいき",
-   "meaning": "economic slump; hard times",
+   "meaning": "recession; economic slump; hard times",
    "level": "N1",
    "kanji": [
     "不",
@@ -75059,7 +75047,7 @@
    "id": "1166200",
    "word": "一部分",
    "reading": "いちぶぶん",
-   "meaning": "a part; a fraction (of the whole)",
+   "meaning": "one part; a fraction (of the whole)",
    "level": "N1",
    "kanji": [
     "一",
@@ -76196,7 +76184,7 @@
    "id": "1001960",
    "word": "お産",
    "reading": "おさん",
-   "meaning": "(giving) birth; childbirth",
+   "meaning": "(to give) birth; childbirth",
    "level": "N1",
    "kanji": [
     "産"
@@ -76376,7 +76364,7 @@
    "id": "1238660",
    "word": "驚き",
    "reading": "おどろき",
-   "meaning": "surprise; astonishment",
+   "meaning": "surprise; astonishment; wonder",
    "level": "N1",
    "kanji": [
     "驚"
@@ -77582,7 +77570,7 @@
    "id": "1214770",
    "word": "観",
    "reading": "かん",
-   "meaning": "outlook; view (e.g. 人生観); appearance",
+   "meaning": "outlook; view; appearance",
    "level": "N1",
    "kanji": [
     "観"
@@ -77719,7 +77707,7 @@
    "id": "1218050",
    "word": "願書",
    "reading": "がんしょ",
-   "meaning": "written application; application form",
+   "meaning": "(written) application; application form",
    "level": "N1",
    "kanji": [
     "願",
@@ -79552,7 +79540,7 @@
    "id": "1250180",
    "word": "契機",
    "reading": "けいき",
-   "meaning": "trigger; occasion; turning point",
+   "meaning": "opportunity; trigger; turning point",
    "level": "N1",
    "kanji": [
     "契",
@@ -80154,7 +80142,7 @@
    "id": "1259870",
    "word": "見地",
    "reading": "けんち",
-   "meaning": "standpoint (from which one judges)",
+   "meaning": "standpoint; point of view",
    "level": "N1",
    "kanji": [
     "見",
@@ -80196,7 +80184,7 @@
    "id": "1262150",
    "word": "原典",
    "reading": "げんてん",
-   "meaning": "original source (not a translation)",
+   "meaning": "original text; original source",
    "level": "N1",
    "kanji": [
     "原",
@@ -81350,7 +81338,7 @@
    "id": "1290260",
    "word": "根底",
    "reading": "こんてい",
-   "meaning": "root; basis",
+   "meaning": "root; basis; foundation",
    "level": "N1",
    "kanji": [
     "根",
@@ -81608,7 +81596,7 @@
    "id": "1235890",
    "word": "叫び",
    "reading": "さけび",
-   "meaning": "shout; cry",
+   "meaning": "shout; cry; scream",
    "level": "N1",
    "kanji": [
     "叫"
@@ -83766,7 +83754,7 @@
    "id": "1356320",
    "word": "情勢",
    "reading": "じょうせい",
-   "meaning": "state of things; state of affairs",
+   "meaning": "situation; condition; state of affairs",
    "level": "N1",
    "kanji": [
     "情",
@@ -85470,22 +85458,6 @@
    ]
   },
   {
-   "id": "2264220",
-   "word": "即",
-   "reading": "そく",
-   "meaning": "instantly; immediately",
-   "level": "N1",
-   "kanji": [
-    "即"
-   ],
-   "furigana": [
-    [
-     "即",
-     "そく"
-    ]
-   ]
-  },
-  {
    "id": "1404040",
    "word": "側面",
    "reading": "そくめん",
@@ -85628,7 +85600,7 @@
    "id": "1406940",
    "word": "他意",
    "reading": "たい",
-   "meaning": "other intention; hidden purpose",
+   "meaning": "other intention; hidden purpose; ulterior motive",
    "level": "N1",
    "kanji": [
     "他",
@@ -86587,7 +86559,7 @@
    "id": "1433280",
    "word": "通常",
    "reading": "つうじょう",
-   "meaning": "usual; ordinary",
+   "meaning": "usual; ordinary; normal",
    "level": "N1",
    "kanji": [
     "通",
@@ -87147,7 +87119,7 @@
    "id": "1439110",
    "word": "天災",
    "reading": "てんさい",
-   "meaning": "natural disaster; natural calamity",
+   "meaning": "natural disaster; calamity",
    "level": "N1",
    "kanji": [
     "天",
@@ -89208,7 +89180,7 @@
    "id": "1482410",
    "word": "番目",
    "reading": "ばんめ",
-   "meaning": "-th (ordinal suffix, e.g. 2番目 = second)",
+   "meaning": "-th (ordinal suffix)",
    "level": "N1",
    "kanji": [
     "番",
@@ -89229,7 +89201,7 @@
    "id": "1484710",
    "word": "非",
    "reading": "ひ",
-   "meaning": "wrong; fault (as in 非を認める, to admit one's fault)",
+   "meaning": "wrong; fault",
    "level": "N1",
    "kanji": [
     "非"
@@ -90186,7 +90158,7 @@
    "id": "1361130",
    "word": "振り",
    "reading": "ふり",
-   "meaning": "pretense (as in ふりをする); swing; manner",
+   "meaning": "pretense; swing; manner",
    "level": "N1",
    "kanji": [
     "振"
@@ -91479,7 +91451,7 @@
    "id": "1365570",
    "word": "身なり",
    "reading": "みなり",
-   "meaning": "dress; attire",
+   "meaning": "dress; attire; clothing",
    "level": "N1",
    "kanji": [
     "身"
@@ -91821,7 +91793,7 @@
    "id": "1363030",
    "word": "申し分",
    "reading": "もうしぶん",
-   "meaning": "objection; fault to find (申し分ない: perfect)",
+   "meaning": "objection; fault to find",
    "level": "N1",
    "kanji": [
     "申",
@@ -95103,7 +95075,7 @@
    "id": "1236680",
    "word": "恐れ入る",
    "reading": "おそれいる",
-   "meaning": "to be very grateful; to be sorry to trouble someone",
+   "meaning": "to be grateful; to be sorry to trouble someone",
    "level": "N1",
    "kanji": [
     "恐",
@@ -97839,7 +97811,7 @@
    "id": "1241270",
    "word": "均衡する",
    "reading": "きんこうする",
-   "meaning": "to be balanced; to be in equilibrium",
+   "meaning": "to balance; to be in equilibrium",
    "level": "N1",
    "kanji": [
     "均",
@@ -100504,7 +100476,7 @@
    "id": "1309850",
    "word": "指図する",
    "reading": "さしずする",
-   "meaning": "to instruct; to direct",
+   "meaning": "to instruct; to direct; to order",
    "level": "N1",
    "kanji": [
     "指",
@@ -101114,7 +101086,7 @@
    "id": "1309110",
    "word": "志向する",
    "reading": "しこうする",
-   "meaning": "to aim at; to be oriented toward",
+   "meaning": "to aim (at); to be oriented toward",
    "level": "N1",
    "kanji": [
     "志",
@@ -101533,7 +101505,7 @@
    "id": "1321260",
    "word": "実践する",
    "reading": "じっせんする",
-   "meaning": "to put into practice",
+   "meaning": "to put into practice; to practice",
    "level": "N1",
    "kanji": [
     "実",
@@ -102711,7 +102683,7 @@
    "id": "1357050",
    "word": "譲歩する",
    "reading": "じょうほする",
-   "meaning": "to concede; to make a concession",
+   "meaning": "to concede; to compromise; to make a concession",
    "level": "N1",
    "kanji": [
     "譲",
@@ -103071,7 +103043,7 @@
    "id": "1595084",
    "word": "退く",
    "reading": "しりぞく",
-   "meaning": "to step back; to move back",
+   "meaning": "to step back; to move back; to retreat",
    "level": "N1",
    "kanji": [
     "退"
@@ -105175,7 +105147,7 @@
    "id": "1596510",
    "word": "損なう",
    "reading": "そこなう",
-   "meaning": "to harm; to hurt",
+   "meaning": "to harm; to hurt; to damage",
    "level": "N1",
    "kanji": [
     "損"
@@ -105242,7 +105214,7 @@
    "id": "1485650",
    "word": "備え付ける",
    "reading": "そなえつける",
-   "meaning": "to provide; to furnish",
+   "meaning": "to furnish; to install; to equip",
    "level": "N1",
    "kanji": [
     "備",
@@ -105590,7 +105562,7 @@
    "id": "1410230",
    "word": "対談する",
    "reading": "たいだんする",
-   "meaning": "to have a talk; to hold a dialogue",
+   "meaning": "to have a talk; to have a dialogue",
    "level": "N1",
    "kanji": [
     "対",
@@ -108445,7 +108417,7 @@
    "id": "1453120",
    "word": "同調する",
    "reading": "どうちょうする",
-   "meaning": "to conform; to go along with; to align with",
+   "meaning": "to conform (to); to go along with; to align with",
    "level": "N1",
    "kanji": [
     "同",
@@ -111411,7 +111383,7 @@
    "id": "1601520",
    "word": "引き受ける",
    "reading": "ひきうける",
-   "meaning": "to take on; to undertake",
+   "meaning": "to take on; to undertake; to accept",
    "level": "N1",
    "kanji": [
     "引",
@@ -112097,7 +112069,7 @@
    "id": "1500750",
    "word": "復興する",
    "reading": "ふっこうする",
-   "meaning": "to be revived; to be rebuilt; to recover",
+   "meaning": "to be revived; to rebuild; to recover",
    "level": "N1",
    "kanji": [
     "復",
@@ -112282,7 +112254,7 @@
    "id": "1503390",
    "word": "分業する",
    "reading": "ぶんぎょうする",
-   "meaning": "to divide labor",
+   "meaning": "to divide labor; to divide the work",
    "level": "N1",
    "kanji": [
     "分",
@@ -114759,7 +114731,7 @@
    "id": "1561960",
    "word": "和らげる",
    "reading": "やわらげる",
-   "meaning": "to soften; to moderate",
+   "meaning": "to soften; to moderate; to relieve",
    "level": "N1",
    "kanji": [
     "和"
@@ -115704,7 +115676,7 @@
    "id": "1558800",
    "word": "恋愛する",
    "reading": "れんあいする",
-   "meaning": "to be in love; to have a romance",
+   "meaning": "to love; to be in love; to have a romance",
    "level": "N1",
    "kanji": [
     "恋",
@@ -116703,6 +116675,7 @@
   "1956550": "栓",
   "2179210": "属",
   "2219600": "基",
+  "2264220": "即",
   "2397580": "甲",
   "2611890": "蒔",
   "2646460": "吐",
@@ -120746,6 +120719,11 @@
    "word": "基",
    "reading": "もと",
    "meaning": "basis; foundation; origin"
+  },
+  "2264220": {
+   "word": "即",
+   "reading": "そく",
+   "meaning": "instantly; immediately"
   },
   "2397580": {
    "word": "甲",

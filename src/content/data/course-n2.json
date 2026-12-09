@@ -3788,10 +3788,6 @@
     {
      "char": "水",
      "name": "water"
-    },
-    {
-     "char": "隶",
-     "name": "slave"
     }
    ],
    "grade": 3,
@@ -7146,10 +7142,6 @@
     {
      "char": "水",
      "name": "water"
-    },
-    {
-     "char": "隶",
-     "name": "slave"
     }
    ],
    "grade": 4,
@@ -10300,6 +10292,55 @@
    ]
   },
   {
+   "char": "歴",
+   "level": "N2",
+   "meaning": "history; career; record",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "れき",
+     "example": {
+      "word": "歴史",
+      "reading": "れきし",
+      "meaning": "history",
+      "furigana": [
+       [
+        "歴",
+        "れき"
+       ],
+       [
+        "史",
+        "し"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "止",
+     "name": "stop"
+    },
+    {
+     "char": "木",
+     "name": "tree"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 5,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "れき"
+    }
+   ]
+  },
+  {
    "char": "河",
    "level": "N2",
    "meaning": "river",
@@ -11559,63 +11600,6 @@
      "start": 1,
      "end": 2,
      "sound": "さ"
-    }
-   ]
-  },
-  {
-   "char": "歴",
-   "level": "N2",
-   "meaning": "history; career; record",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "れき",
-     "example": {
-      "word": "歴史",
-      "reading": "れきし",
-      "meaning": "history",
-      "furigana": [
-       [
-        "歴",
-        "れき"
-       ],
-       [
-        "史",
-        "し"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "止",
-     "name": "stop"
-    },
-    {
-     "char": "麻",
-     "name": "hemp"
-    },
-    {
-     "char": "木",
-     "name": "tree"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    },
-    {
-     "char": "广",
-     "name": "dotted cliff"
-    }
-   ],
-   "grade": 5,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "れき"
     }
    ]
   },
@@ -21548,7 +21532,7 @@
   {
    "char": "駐",
    "level": "N2",
-   "meaning": "stay; be stationed; park",
+   "meaning": "stay; be stationed; parking",
    "readings": [
     {
      "kind": "on",
@@ -34100,7 +34084,7 @@
    "id": "1259710",
    "word": "見出し",
    "reading": "みだし",
-   "meaning": "heading; headline",
+   "meaning": "heading; headline; title",
    "level": "N2",
    "kanji": [
     "見",
@@ -40140,7 +40124,7 @@
    "id": "1601040",
    "word": "歯磨きする",
    "reading": "はみがきする",
-   "meaning": "to brush one's teeth",
+   "meaning": "to brush (one's) teeth",
    "level": "N2",
    "kanji": [
     "歯",
@@ -40409,7 +40393,7 @@
    "id": "1161830",
    "word": "一休みする",
    "reading": "ひとやすみする",
-   "meaning": "to take a short rest; to take a breather",
+   "meaning": "to take a break; to take a breather",
    "level": "N2",
    "kanji": [
     "一",
@@ -40893,7 +40877,7 @@
    "id": "1603920",
    "word": "混ざる",
    "reading": "まざる",
-   "meaning": "to be mixed; to be blended with",
+   "meaning": "to mix; to be mixed; to be blended with",
    "level": "N2",
    "kanji": [
     "混"
@@ -40912,7 +40896,7 @@
    "id": "1603930",
    "word": "混じる",
    "reading": "まじる",
-   "meaning": "to be mixed; to be blended with",
+   "meaning": "to mix; to be mixed; to be blended with",
    "level": "N2",
    "kanji": [
     "混"

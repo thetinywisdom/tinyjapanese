@@ -57,6 +57,17 @@ test('kanji parts are named for the shape a learner sees', () => {
   for (const ch of ['己', '起', '記', '改', '紀', '巻']) expect(card(ch).parts, ch).toContainEqual({ char: '己', name: 'self' })
   for (const ch of ['包', '港', '選', '飽']) expect(card(ch).parts, ch).toContainEqual({ char: '巳', name: 'snake' })
   for (const ch of ['斉', '剤', '斎', '済']) expect(card(ch).parts, ch).toContainEqual({ char: '斉', name: 'equal' })
+  // 录 is drawn 彑 over 氺 here, not 隶; 歴 and 暦 hold 厂 and two 禾, not 麻 or 广.
+  for (const ch of ['緑', '録', '禄']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('隶')
+  for (const ch of ['歴', '暦']) for (const no of ['麻', '广']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
+})
+
+test('N2 and N1 meanings are in English only', () => {
+  const JAPANESE = /[ぁ-ヿ㐀-鿿]/u
+  for (const c of [n2, n1] as unknown as Course[]) {
+    for (const k of c.kanji) expect(k.meaning, k.char).not.toMatch(JAPANESE)
+    for (const w of [...c.words, ...Object.values(c.coveredWords)]) expect(w.meaning, w.word).not.toMatch(JAPANESE)
+  }
 })
 
 test('meanings stay at 3 or fewer', () => {
@@ -77,6 +88,9 @@ test('kanji and word meanings that mean the same never show up together as two r
     [kanjiMeaning('斑'), wordMeaning('斑')],
     [wordMeaning('言い訳する'), wordMeaning('弁解する')],
     [wordMeaning('自衛する'), wordMeaning('防衛する')],
+    [wordMeaning('情勢'), wordMeaning('状態')],
+    [wordMeaning('不景気'), wordMeaning('不況')],
+    [kanjiMeaning('扱'), wordMeaning('扱い')],
   ]
   for (const [a, b] of pairs) for (const [x, y] of [[a, b], [b, a]]) expect(meaningQuestion('q', 'q', x, [y], seeded(1)).choices, `${x} with ${y}`).toEqual([x])
 })
