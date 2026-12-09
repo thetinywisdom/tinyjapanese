@@ -17,7 +17,7 @@ beforeEach(() => {
 test('a kana lesson teaches each kana with its sound and a word, then practices them', async () => {
   const user = userEvent.setup()
   renderWithProgress(<Lesson seed={1} />, '/learn')
-  expect(screen.getByText('Card 1 of 5: あ, a')).toBeInTheDocument()
+  expect(screen.getByText('Step 1 of 5: あ, a')).toBeInTheDocument()
   expect(screen.getByLabelText('Sounds like')).toHaveTextContent('a')
   expect(screen.getByText('“candy”')).toBeInTheDocument()
   for (let i = 0; i < 4; i++) await user.click(screen.getByRole('button', { name: 'Next' }))
@@ -48,7 +48,7 @@ test('a katakana card shows the hiragana with the same sound', () => {
   )
   localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...fromKana(), items: learned }))
   renderWithProgress(<Lesson seed={1} />, '/learn')
-  expect(screen.getByText('Card 1 of 5: ア, a')).toBeInTheDocument()
+  expect(screen.getByText('Step 1 of 5: ア, a')).toBeInTheDocument()
   expect(screen.getByText(/Same sound as/)).toHaveTextContent('Same sound as あ')
 })
 

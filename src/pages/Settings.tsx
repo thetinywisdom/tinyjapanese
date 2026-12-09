@@ -158,7 +158,7 @@ function InfoSheet({ label, title, children }: { label: string; title: string; c
 
 /** A placement result as it reads on its row. */
 function placementValue(settings: SettingsData, area: keyof SettingsData['placement']): string {
-  return settings.placement[area] ?? 'Not taken'
+  return settings.placement[area] ?? 'Not checked yet'
 }
 
 /** `preview`: the preview build, which can fill in made-up practice history to show what a review looks like. */

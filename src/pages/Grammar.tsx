@@ -72,7 +72,7 @@ function GrammarPage({ seed }: { seed?: number }) {
       <main className={wide}>
         <SessionHeader heading title={title} pos={step.index} total={items.length} label="Lesson progress" />
         <p role="status" className="sr-only">
-          Card {step.index + 1} of {items.length}: {current.pattern}, {current.meaning}
+          Step {step.index + 1} of {items.length}: {current.pattern}, {current.meaning}
         </p>
         <Deck
           index={step.index}
@@ -81,7 +81,7 @@ function GrammarPage({ seed }: { seed?: number }) {
           render={(i) => <GrammarCard pattern={items[i].pattern} />}
         />
         <BottomBar row>
-          <StepBack label="Previous card" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
+          <StepBack label="Previous step" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
@@ -106,7 +106,7 @@ function GrammarPage({ seed }: { seed?: number }) {
           <p className="max-w-[34ch] animate-rise text-base text-muted-foreground [animation-delay:300ms]">Fill each gap and pick each meaning.</p>
         </Card>
         <BottomBar row>
-          <StepBack label="Back to the cards" onClick={() => setStep({ kind: 'teach', index: items.length - 1 })} />
+          <StepBack label="Read the steps again" onClick={() => setStep({ kind: 'teach', index: items.length - 1 })} />
           <Button className={cn(bigButton, 'flex-1')} onClick={() => setStep({ kind: 'practice' })}>
             {paused ? 'Back to practice' : 'Start practice'}
           </Button>

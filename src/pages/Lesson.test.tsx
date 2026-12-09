@@ -21,7 +21,7 @@ async function throughCards(user: ReturnType<typeof userEvent.setup>) {
 test('a whole lesson: teach, practice, then the learner chooses', async () => {
   const user = userEvent.setup()
   renderWithProgress(<Lesson seed={1} />, '/learn')
-  expect(screen.getByText('Card 1 of 5: 一, one')).toBeInTheDocument()
+  expect(screen.getByText('Step 1 of 5: 一, one')).toBeInTheDocument()
   await throughCards(user)
   for (const q of lessonQuestions(nextLesson(course, emptyProgress()), course, seeded(1))) {
     if (q.type === 'meaning') await user.click(screen.getByRole('button', { name: q.answer }))
@@ -57,7 +57,7 @@ test('practice can step back to look at the lesson again, then carry on where it
   expect(screen.getByText(/^2 of \d+$/)).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Leave and go to Today' }))
   await user.click(await screen.findByRole('button', { name: 'Look at them again' }))
-  expect(screen.getByText('Card 5 of 5: 五, five')).toBeInTheDocument()
+  expect(screen.getByText('Step 5 of 5: 五, five')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Practice these 5' }))
   await user.click(screen.getByRole('button', { name: 'Back to practice' }))
   expect(screen.getByText(/^2 of \d+$/)).toBeInTheDocument()
@@ -70,7 +70,7 @@ test('leaving halfway keeps nothing, and the same lesson is offered again', asyn
   first.unmount()
   expect(Object.keys(storedItems())).toHaveLength(0)
   renderWithProgress(<Lesson seed={1} />, '/learn')
-  expect(screen.getByText('Card 1 of 5: 一, one')).toBeInTheDocument()
+  expect(screen.getByText('Step 1 of 5: 一, one')).toBeInTheDocument()
   expect(screen.getByText('1 of 5')).toBeInTheDocument()
 })
 
@@ -119,7 +119,7 @@ test('the cards underneath move up one place on Next, rather than being swapped'
 test('a new kanji unlocks on its card the first time only; Previous goes back without replaying it', async () => {
   const user = userEvent.setup()
   const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
-  const prev = () => screen.getByRole('button', { name: 'Previous card' })
+  const prev = () => screen.getByRole('button', { name: 'Previous step' })
   const top = () => container.querySelector('[data-top]') as HTMLElement
   expect(prev()).toBeDisabled()
   expect(top().querySelector('[data-effect="unlock"]')).not.toBeNull()
@@ -137,7 +137,7 @@ test('going back brings the card back on top, and the current one sinks under it
   const { container } = renderWithProgress(<Lesson seed={1} />, '/learn')
   await user.click(screen.getByRole('button', { name: 'Next' }))
   await waitFor(() => expect(container.querySelector('[data-leaving]')).toBeNull())
-  await user.click(screen.getByRole('button', { name: 'Previous card' }))
+  await user.click(screen.getByRole('button', { name: 'Previous step' }))
   const sinking = container.querySelector('[data-leaving="back"]') as HTMLElement
   const top = container.querySelector('[data-top]') as HTMLElement
   expect(sinking).toHaveClass('animate-deck-sink')
@@ -174,7 +174,7 @@ test('Next tells a screen reader which card is now on top', async () => {
       : second.kind === 'word'
         ? [second.word.word, second.word.meaning]
         : ['', '']
-  expect(screen.getByText(`Card 2 of 5: ${text}, ${meaning}`).closest('[role="status"]')).not.toBeNull()
+  expect(screen.getByText(`Step 2 of 5: ${text}, ${meaning}`).closest('[role="status"]')).not.toBeNull()
 })
 
 test('a teach card has furigana over its example sentence and example words', () => {
