@@ -71,9 +71,8 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
   )
 }
 
-/** Who wrote a Tatoeba example and its translation. Copy is a placeholder until the Writer’s comes back. */
+/** Who wrote a Tatoeba example and its translation. */
 export function exampleCredit(e: Pick<GrammarExample, 'author' | 'enAuthor'>): string {
   const names = [...new Set([e.author, e.enAuthor].filter(Boolean))]
-  // [LABEL: example sentence author credit, e.g. "by {username}", max 24 chars]
-  return names.length ? `by ${names.join(' and ')}` : 'no recorded author'
+  return names.length ? `by ${names.join(' and ')}` : 'Author unknown'
 }

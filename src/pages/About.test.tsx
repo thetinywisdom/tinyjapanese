@@ -8,5 +8,5 @@ test('links to the Credits page, where every source is credited', () => {
       <About />
     </MemoryRouter>,
   )
-  expect(screen.getByRole('link', { name: 'Sources and licences' })).toHaveAttribute('href', '/credits')
+  expect(screen.getByRole('link', { name: 'Credits' })).toHaveAttribute('href', '/credits')
 })

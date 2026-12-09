@@ -211,35 +211,77 @@ class Component extends DCLogic {
     return V;
   }
 
+  // Light or dark: the device's setting until the sun or moon is tapped; the choice is kept on this device only.
+  modeApply(m) {
+    var root = document.documentElement;
+    if (m) root.dataset.mode = m; else delete root.dataset.mode;
+    root.style.colorScheme = m || '';
+    Array.prototype.forEach.call(document.querySelectorAll('source[media]'), function (el) {
+      if (el.dataset.media == null) el.dataset.media = el.getAttribute('media');
+      el.setAttribute('media', m === 'dark' ? 'all' : m === 'light' ? 'not all' : el.dataset.media);
+    });
+  }
+  modeInit() {
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+    var m = ''; try { m = localStorage.getItem('komichi-mode') || ''; } catch (e) {}
+    if (m !== 'light' && m !== 'dark') m = '';
+    this.mode = m; this.modeApply(m); this.setState({ dm: m ? m === 'dark' : mq.matches });
+    var self = this;
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (!self.mode) self.setState({ dm: mq.matches }); });
+  }
+  modeSet(m) {
+    this.mode = m; try { localStorage.setItem('komichi-mode', m); } catch (e) {}
+    this.modeApply(m); this.setState({ dm: m === 'dark' });
+  }
   fanWatch() {
     var st = document.getElementById('fan12'); if (!st) return;
-    var pin = st.querySelector('.fanpin12'), cards = Array.prototype.slice.call(st.querySelectorAll('.fanc12')), labs = Array.prototype.slice.call(st.querySelectorAll('.fanl12'));
+    var pin = st.querySelector('.fanpin12'), track = st.querySelector('.fanset12'), big = st.querySelector('.fanh12');
+    var cards = Array.prototype.slice.call(st.querySelectorAll('.fanc12')), labs = Array.prototype.slice.call(st.querySelectorAll('.fanl12'));
     var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-    var cl = function (x) { return Math.min(1, Math.max(0, x)); }, ease = function (x) { return 1 - Math.pow(1 - x, 3); };
-    var seg = function (p, a, b) { return ease(cl((p - a) / (b - a))); };
-    var queued = false;
-    function frame() {
-      queued = false;
-      if (rm.matches) { cards.concat(labs).forEach(function (e) { e.style.transform = ''; e.style.opacity = ''; e.style.width = ''; }); return; }
-      var r = st.getBoundingClientRect(); if (r.bottom < -50 || r.top > window.innerHeight + 50) return;
-      var p = cl(-r.top / (r.height - window.innerHeight)), W = pin.clientWidth, H = pin.clientHeight, n = W < 760;
-      var w = n ? Math.min(220, W * 0.52, H * 0.26) : Math.min(230, W * 0.18, H * 0.26), gap = n ? 0 : Math.min(W / 3, w * 2.1), cy = H * (n ? 0.6 : 0.62);
-      var mh = [0, 0, 0];
+    var cl = function (x) { return Math.min(1, Math.max(0, x)); };
+    var geo = null, cur = null, raf = 0;
+    // Lay the headline and the three groups out in one row; scrolling down moves the row sideways.
+    function measure() {
+      var W = pin.clientWidth, H = pin.clientHeight, n = W < 760;
+      var w = Math.min(n ? Math.min(280, W * 0.74) : Math.min(280, H * 0.42), (H - 150) / 1.92);
+      var pad = Math.max(16, W * 0.05), gapC = n ? 16 : 24, gapG = n ? 40 : 72, x = pad, pos = [], mh = [0, 0, 0], lx = [];
+      big.style.left = x + 'px'; x += big.offsetWidth + gapG;
       cards.forEach(function (c) {
-        var g = +c.dataset.g, i = +c.dataset.i; c.style.width = w + 'px'; var h = c.offsetHeight; if (h > mh[g]) mh[g] = h;
-        var t = seg(p, 0.03 + g * 0.3 + i * 0.04, 0.15 + g * 0.3 + i * 0.04), out = n && g < 2 ? seg(p, 0.31 + g * 0.3, 0.41 + g * 0.3) : 0;
-        var x = W / 2 - w / 2 + (g - 1) * gap + (i - 1) * w * 0.32, y = cy - h / 2 + Math.abs(i - 1) * 10 + (1 - t) * (H * 0.55 + h) - out * H * 0.9;
-        c.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + ((i - 1) * 7 + (1 - t) * (i - 1) * 10) + 'deg)'; c.style.zIndex = g * 3 + i + 1;
+        var g = +c.dataset.g, i = +c.dataset.i; c.style.width = w + 'px';
+        if (i === 0 && g > 0) x += gapG - gapC;
+        if (i === 0) lx[g] = x;
+        var h = c.offsetHeight; if (h > mh[g]) mh[g] = h;
+        pos.push({ c: c, x: x, h: h }); x += w + gapC;
       });
-      labs.forEach(function (l) {
-        var g = +l.dataset.g, t = seg(p, 0.21 + g * 0.3, 0.27 + g * 0.3), out = n && g < 2 ? seg(p, 0.31 + g * 0.3, 0.36 + g * 0.3) : 0;
-        l.style.opacity = t * (1 - out); l.style.transform = 'translate(' + (W / 2 + (g - 1) * gap - l.offsetWidth / 2) + 'px,' + (cy + mh[g] / 2 + 22 + (1 - t) * 16) + 'px)';
+      var max = Math.max(0, x - gapC + pad - W);
+      labs.forEach(function (l) { var g = +l.dataset.g; l.style.transform = 'translate(' + lx[g] + 'px,' + (H / 2 - mh[g] / 2 + 12 - 36) + 'px)'; });
+      geo = { W: W, H: H, w: w, pos: pos, max: max };
+    }
+    function target() { var r = st.getBoundingClientRect(); var p = cl(-r.top / (r.height - window.innerHeight)); return -geo.max * cl((p - 0.03) / 0.94); }
+    function paint(off) {
+      track.style.transform = 'translateX(' + off + 'px)';
+      // The card nearest the middle is full size; the others step back a little.
+      geo.pos.forEach(function (p) {
+        var mid = p.x + off + geo.w / 2 - geo.W / 2, s = 1 - Math.min(0.1, Math.abs(mid) / geo.W * 0.2);
+        p.c.style.transform = 'translate(' + p.x + 'px,' + (geo.H / 2 - p.h / 2 + 12) + 'px) scale(' + s + ') rotate(' + (mid / geo.W * 3) + 'deg)';
       });
     }
-    function req() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req);
-    if (rm.addEventListener) rm.addEventListener('change', req);
-    frame();
+    // The row follows the scroll with a little lag, so a fast flick glides instead of whipping past.
+    function tick() {
+      raf = 0; if (rm.matches) return;
+      var r = st.getBoundingClientRect(); if (r.bottom < -50 || r.top > window.innerHeight + 50) { cur = null; return; }
+      var t = target(); cur = cur === null ? t : cur + (t - cur) * 0.14;
+      paint(cur);
+      if (Math.abs(t - cur) > 0.3) raf = requestAnimationFrame(tick);
+    }
+    function go() { if (!raf) raf = requestAnimationFrame(tick); }
+    function reset() {
+      if (rm.matches) { [track, big].concat(cards, labs).forEach(function (e) { e.style.transform = ''; e.style.width = ''; e.style.left = ''; }); return; }
+      measure(); cur = null; go();
+    }
+    window.addEventListener('scroll', go, { passive: true }); window.addEventListener('resize', reset);
+    if (rm.addEventListener) rm.addEventListener('change', reset);
+    reset();
   }
 
   suInput(sc) { return document.querySelector(sc === 'h' ? '#emh11' : '#emf11'); }
@@ -279,6 +321,7 @@ class Component extends DCLogic {
     var i = (bs.indexOf(e.currentTarget) + d + bs.length) % bs.length; this.setState({ lv: i }); bs[i].focus();
   }
   componentDidMount() {
+    this.modeInit();
     this.fanWatch();
     this.lvWatch();
     this.reveal();
@@ -373,11 +416,13 @@ class Component extends DCLogic {
       onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
       onSuNextf: () => this.suNext('f'), onSuBackf: () => this.suBack('f'), onSuDonef: () => this.suDone('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } },
 
+      mdL: s.dm ? 'false' : 'true', mdD: s.dm ? 'true' : 'false', onMdL: () => this.modeSet('light'), onMdD: () => this.modeSet('dark'),
       notJoined: !s.joined, isJoined: !!s.joined, onJoin: () => this.join(), onJoinHero: () => this.join(true), onJoinKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.join(!e.target.closest('#join')); } }, onCopy: () => this.copy(), copyLabel: s.copied ? 'Link copied' : 'Copy link', copyNote: s.copied ? 'Link copied' : '',
       lv0: s.lv === 0 ? 'true' : 'false', lvT0: (s.lv === 0 || (s.lv < 0 && 0 === 0)) ? '0' : '-1', onLv0: () => this.setState({ lv: 0 }),
       lv1: s.lv === 1 ? 'true' : 'false', lvT1: (s.lv === 1 || (s.lv < 0 && 1 === 0)) ? '0' : '-1', onLv1: () => this.setState({ lv: 1 }),
       lv2: s.lv === 2 ? 'true' : 'false', lvT2: (s.lv === 2 || (s.lv < 0 && 2 === 0)) ? '0' : '-1', onLv2: () => this.setState({ lv: 2 }),
       lv3: s.lv === 3 ? 'true' : 'false', lvT3: (s.lv === 3 || (s.lv < 0 && 3 === 0)) ? '0' : '-1', onLv3: () => this.setState({ lv: 3 }),
+      lv4: s.lv === 4 ? 'true' : 'false', lvT4: (s.lv === 4 || (s.lv < 0 && 4 === 0)) ? '0' : '-1', onLv4: () => this.setState({ lv: 4 }),
 
       ftiles: (() => {
         var L = layout(s);

@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
  * Every source, typeface and library Komichi uses, credited the way each licence asks.
  * EDRDG asks for a separate screen reached from a menu (About), linking its licence and each project page;
  * Tatoeba asks us to name each sentence's author; CC BY-SA and OFL ask for the licence beside the credit.
- * Words marked [..] are placeholders until the Writer's copy comes back; "used for" lines reuse CREDITS.md.
+ * Copy is the Writer's; the "used for" lines reuse CREDITS.md until the Writer checks them.
  */
 
 const LICENCES = {
@@ -40,10 +40,10 @@ export const GROUPS: { label: string; id: string; sources: Source[] }[] = [
     label: 'Dictionary and kanji data',
     id: 'dictionary',
     sources: [
-      { name: 'JMdict', href: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project', by: EDRDG, use: 'Word meanings and readings, and the words on the kana cards', licence: 'by-sa-4' },
-      { name: 'KANJIDIC2', href: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', by: EDRDG, use: 'Kanji meanings, readings, grades, JLPT levels', licence: 'by-sa-4' },
+      { name: 'JMdict', href: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project', by: EDRDG, use: 'Word meanings and readings, and the example words for kana', licence: 'by-sa-4' },
+      { name: 'KANJIDIC2', href: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', by: EDRDG, use: 'Kanji meanings, readings, school grades and JLPT levels', licence: 'by-sa-4' },
       { name: 'KRADFILE', href: 'https://www.edrdg.org/krad/kradinf.html', by: EDRDG, use: 'Kanji parts', licence: 'by-sa-4' },
-      { name: 'JmdictFurigana', href: 'https://github.com/Doublevil/JmdictFurigana', by: 'Doublevil', use: 'Which kana go over which kanji in N2 and N1 words', licence: 'by-sa-4' },
+      { name: 'JmdictFurigana', href: 'https://github.com/Doublevil/JmdictFurigana', by: 'Doublevil', use: 'Furigana for N2 and N1 words', licence: 'by-sa-4' },
     ],
   },
   {
@@ -51,7 +51,7 @@ export const GROUPS: { label: string; id: string; sources: Source[] }[] = [
     id: 'sentences',
     sources: [
       { name: 'Tanaka Corpus', href: 'https://www.edrdg.org/wiki/index.php/Tanaka_Corpus', by: EDRDG, use: 'Example sentences', licence: 'by-sa-4' },
-      { name: 'Tatoeba', href: 'https://tatoeba.org/', by: 'Tatoeba contributors, listed below', use: 'Grammar example sentences and their English translations; each sentence links to its page', licence: 'by-2-fr' },
+      { name: 'Tatoeba', href: 'https://tatoeba.org/', by: 'Tatoeba contributors, listed below', use: 'Grammar example sentences and their English translations. Each sentence links to its page.', licence: 'by-2-fr' },
     ],
   },
   {
@@ -71,9 +71,9 @@ export const GROUPS: { label: string; id: string; sources: Source[] }[] = [
     label: 'Fonts',
     id: 'fonts',
     sources: [
-      { name: 'Zen Maru Gothic', href: 'https://fonts.google.com/specimen/Zen+Maru+Gothic', by: 'Yoshimichi Ohira', use: 'Japanese typeface', licence: 'ofl', licenceFile: { label: 'Licence file', href: `${base}fonts/OFL.txt` } },
-      { name: 'Allo', href: 'https://allo.joshpuckett.me/', by: 'Josh Puckett, adapted from Inter', use: 'Latin typeface', licence: 'ofl', licenceFile: { label: 'Licence file', href: `${base}fonts/OFL-Allo.txt` } },
-      { name: 'Inter', href: 'https://github.com/rsms/inter', by: 'The Inter Project Authors', use: 'The typeface Allo is adapted from', licence: 'ofl', licenceFile: { label: 'Licence file', href: `${base}fonts/OFL-Allo.txt` } },
+      { name: 'Zen Maru Gothic', href: 'https://fonts.google.com/specimen/Zen+Maru+Gothic', by: 'Yoshimichi Ohira', use: 'Japanese typeface', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL.txt` } },
+      { name: 'Allo', href: 'https://allo.joshpuckett.me/', by: 'Josh Puckett, based on Inter', use: 'Latin typeface', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL-Allo.txt` } },
+      { name: 'Inter', href: 'https://github.com/rsms/inter', by: 'The Inter Project Authors', use: 'The typeface Allo is based on', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL-Allo.txt` } },
     ],
   },
 ]
@@ -122,10 +122,8 @@ export function CreditsPage({ back }: { back?: ReactNode }) {
     <main className="mx-auto flex w-full max-w-[560px] flex-col gap-8 px-4 pt-1 pb-12 sm:px-6">
       <div className="grid gap-2">
         {back}
-        {/* [TITLE: page title, max 20 chars] */}
         <h1 className="text-3xl font-bold tracking-[-0.01em]">Credits</h1>
-        {/* [INTRO: one line thanking the people who made the open data, max 90 chars] */}
-        <p className="text-base text-muted-foreground">Komichi is built on open data. Thank you to everyone who made and maintains it.</p>
+        <p className="text-base text-muted-foreground">Komichi is built on open data. Thank you to all the people who make and share it.</p>
       </div>
 
       {GROUPS.map((g) => (
@@ -139,7 +137,7 @@ export function CreditsPage({ back }: { back?: ReactNode }) {
             <p className={note}>
               These files are used under the{' '}
               <a href={EDRDG_LICENCE} className={link}>
-                EDRDG licence
+                EDRDG license
               </a>
               .
             </p>
@@ -154,12 +152,11 @@ export function CreditsPage({ back }: { back?: ReactNode }) {
               </summary>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tatoeba.contributors.join(', ')}</p>
               <p className="mt-2 text-sm text-muted-foreground">
-                {tatoeba.orphans.toLocaleString('en')} sentences have no recorded author on Tatoeba.
+                {tatoeba.orphans.toLocaleString('en')} sentences have no known author on Tatoeba.
               </p>
             </details>
           )}
-          {/* [LINE: JLPT levels are unofficial, based on Jonathan Waller's lists, max 70 chars] */}
-          {g.id === 'jlpt' && <p className={note}>There are no official JLPT word lists; these levels are a guide.</p>}
+          {g.id === 'jlpt' && <p className={note}>JLPT levels are unofficial. They follow Jonathan Waller’s lists.</p>}
         </Group>
       ))}
 
@@ -167,28 +164,25 @@ export function CreditsPage({ back }: { back?: ReactNode }) {
         <RowCard>
           <Row>
             <a href={`${base}third-party-licences.txt`} className={cn(link, 'font-medium')}>
-              Third-party licences
+              Third-party licenses
             </a>
-            <span className="text-sm text-muted-foreground">The libraries Komichi is built with, and each one’s licence and copyright notice</span>
+            <span className="text-sm text-muted-foreground">The software libraries Komichi uses, with their licenses and copyright notices</span>
           </Row>
         </RowCard>
       </Group>
 
       <div className="grid gap-2">
-        {/* [LINE: our derived data is shared under CC BY-SA 4.0, with a link, max 80 chars] */}
         <p className="text-sm text-muted-foreground">
-          Komichi’s lessons made from this data are shared under{' '}
+          Lessons made from this data are shared under{' '}
           <a href={LICENCES['by-sa-4'].href} className={link}>
             CC BY-SA 4.0
           </a>
-          :{' '}
+          .{' '}
           <a href={DATA_FOLDER} className={link}>
-            see the data
+            See the data
           </a>
-          .
         </p>
-        {/* [LINE: not endorsed by EDRDG or any source listed here, max 80 chars] */}
-        <p className="text-sm text-muted-foreground">Komichi isn’t endorsed by EDRDG or any source listed here.</p>
+        <p className="text-sm text-muted-foreground">Komichi is not endorsed by EDRDG or any other source listed here.</p>
       </div>
     </main>
   )
