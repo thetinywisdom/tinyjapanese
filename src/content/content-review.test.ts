@@ -31,7 +31,7 @@ function* allFurigana(): Generator<[string, Furigana]> {
 const WHOLE = new Set([
   ...'大人 今日 今年 一人 二人 一日 二十日 二十歳 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
   // N2 and N1 (JmdictFurigana reads these as a whole too).
-  ...'予言 祖父 可哀相 真面目 呆気 気障 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇 甲斐'.split(' '),
+  ...'予言 祖父 可哀相 真面目 呆気 気障 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇 甲斐 玩具'.split(' '),
 ])
 
 test('every kanji part has a name (a blank label taught nothing)', () => {
@@ -60,6 +60,32 @@ test('kanji parts are named for the shape a learner sees', () => {
   // 录 is drawn 彑 over 氺 here, not 隶; 歴 and 暦 hold 厂 and two 禾, not 麻 or 广.
   for (const ch of ['緑', '録', '禄']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('隶')
   for (const ch of ['歴', '暦']) for (const no of ['麻', '广']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
+  // Shapes the decomposition data lists but a learner can't find in the kanji.
+  const notThere: Record<string, string> = { 衆: '糸', 勧: '矢', 歓: '矢', 盾: '斤', 循: '斤' }
+  for (const ch of [...'麦清毒績挟替喫籍']) notThere[ch] = '亠'
+  for (const [ch, no] of Object.entries(notThere)) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
+})
+
+test('a kanji card covers a word only in the reading the card teaches', () => {
+  for (const c of [n2, n1] as unknown as Course[]) {
+    for (const [id, ch] of Object.entries(c.covered)) {
+      const w = c.coveredWords[id]
+      const k = c.kanji.find((x) => x.char === ch)!
+      const taught = k.readings.some((r) => (r.example?.word === w.word && r.example.reading === w.reading) || (w.word === ch && r.kana.replace(/[.-]/g, '') === w.reading))
+      expect(taught, `${w.word} ${w.reading} on ${ch}`).toBe(true)
+    }
+  }
+})
+
+test('covered words show the same split as everywhere else', () => {
+  const covered = Object.fromEntries(Object.values((n1 as unknown as Course).coveredWords).map((w) => [w.word, w.furigana]))
+  expect(show(covered['椅子']!)).toBe('椅[い]子[す]')
+  expect(show(covered['小遣い']!)).toBe('小[こ]遣[づか]い')
+  expect(show(covered['一生懸命']!)).toBe('一[いっ]生[しょう]懸[けん]命[めい]')
+  const word = (w: string) => (n1 as unknown as Course).words.find((x) => x.word === w)!
+  expect(show(word('草履').furigana!)).toBe('草履[ぞうり]')
+  expect(show(word('清々しい').furigana!)).toBe('清[すが]々[すが]しい')
+  expect(word('玩具').reading).toBe('おもちゃ')
 })
 
 test('N2 and N1 meanings are in English only', () => {
@@ -91,6 +117,22 @@ test('kanji and word meanings that mean the same never show up together as two r
     [wordMeaning('情勢'), wordMeaning('状態')],
     [wordMeaning('不景気'), wordMeaning('不況')],
     [kanjiMeaning('扱'), wordMeaning('扱い')],
+    [kanjiMeaning('捜'), wordMeaning('探る')],
+    [kanjiMeaning('憎'), wordMeaning('憎い')],
+    [kanjiMeaning('了'), wordMeaning('仕上がる')],
+    [wordMeaning('以後'), wordMeaning('以降')],
+    [wordMeaning('涼む'), wordMeaning('冷める')],
+    [wordMeaning('手洗い'), wordMeaning('便所')],
+    [kanjiMeaning('属'), wordMeaning('属する')],
+    [kanjiMeaning('罰'), wordMeaning('罰する')],
+    [kanjiMeaning('繁'), wordMeaning('繁栄する')],
+    [wordMeaning('可愛い'), wordMeaning('可愛らしい')],
+    [kanjiMeaning('飩'), kanjiMeaning('饂')],
+    [kanjiMeaning('掬'), kanjiMeaning('汲')],
+    [kanjiMeaning('礎'), kanjiMeaning('基')],
+    [kanjiMeaning('衛'), kanjiMeaning('護')],
+    [kanjiMeaning('驚'), kanjiMeaning('呆')],
+    [kanjiMeaning('椀'), kanjiMeaning('鉢')],
   ]
   for (const [a, b] of pairs) for (const [x, y] of [[a, b], [b, a]]) expect(meaningQuestion('q', 'q', x, [y], seeded(1)).choices, `${x} with ${y}`).toEqual([x])
 })
