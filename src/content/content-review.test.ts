@@ -144,6 +144,8 @@ test('covered words show the same split as everywhere else', () => {
 })
 
 test('words sit in the course of their level, not taught twice', () => {
+  // 真ん中 moved to N4 in round 5; the N4 course is hand-edited, so it is added there by hand.
+  expect((n4 as unknown as Course).words.map((w) => w.id)).toContain('1604350')
   const taught = (c: unknown, w: string) => (c as Course).words.some((x) => x.word === w)
   for (const w of ['零れる', '対立する']) expect(taught(n2, w), w).toBe(true)
   for (const w of ['零れる', '対立する', '上下']) expect(taught(n2, w), w).toBe(true)
@@ -263,6 +265,11 @@ test('kanji and word meanings that mean the same never show up together as two r
     [wordMeaning('共感する'), wordMeaning('同感')],
     [wordMeaning('勘違いする'), wordMeaning('行き違い')],
     [wordMeaning('脅かす'), wordMeaning('驚かす')],
+    // Round 12.
+    [wordMeaning('同情する'), wordMeaning('人情')],
+    [wordMeaning('張り切る'), wordMeaning('熱意')],
+    [wordMeaning('成果'), wordMeaning('達成する')],
+    [wordMeaning('鬱陶しい'), wordMeaning('悩ましい')],
     // Round 11.
     [wordMeaning('人情'), wordMeaning('共感する')],
     [wordMeaning('危ぶむ'), wordMeaning('案じる')],
