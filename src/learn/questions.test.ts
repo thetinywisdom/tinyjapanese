@@ -49,6 +49,8 @@ test('the same seed gives the same choices', () => {
 test.each([
   ['be luxuriant', 'luxuriant'],
   ['be sold out', 'sold out'],
+  ['to be sold out', 'sold out'],
+  ['to be worth', 'worth'],
   ['the masses', 'masses'],
   ['pitch-black', 'pitch black'],
   ['correspond (to)', 'correspond to'],
