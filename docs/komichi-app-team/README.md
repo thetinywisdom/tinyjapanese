@@ -1,11 +1,12 @@
 # Komichi App Team
 
-Seven Claude Code agents, each one a role on the team, led by the Product Manager. Their definitions live in `.claude/agents/komichi-app-team/`. Claude Code finds them there on its own (it scans `.claude/agents/` and its subfolders), and every description starts with "Komichi App Team" so you can spot them in `/agents`.
+Eight Claude Code agents, each one a role on the team, led by the Product Manager. Their definitions live in `.claude/agents/komichi-app-team/`. Claude Code finds them there on its own (it scans `.claude/agents/` and its subfolders), and every description starts with "Komichi App Team" so you can spot them in `/agents`.
 
 | Agent | Name to call | What it owns |
 | --- | --- | --- |
 | Product Manager (lead) | `product-manager` | Brian's main partner: takes any ask, decides what to do and who does it, leads the team, brings proposals with pros, cons and a recommendation |
 | Language Expert | `language-expert` | Study content: kana, kanji, words, verb forms, grammar, example sentences, furigana, readings, meanings, JLPT levels, checking against sources |
+| UI/UX Designer | `ui-ux-designer` | Designing the app and the website: flows, screens, states and interaction, mockups of the real UI, design reviews, and design QA of what's built |
 | Graphic Designer | `graphic-designer` | Brand and still visuals: social posts, carousels, profile and store images, ads, press kit |
 | Motion Video Editor | `motion-video-editor` | Video and motion for marketing: reels, app previews, demo and launch videos, animated logo and posts |
 | Web Engineer | `web-engineer` | Building and shipping: app code, landing page, beta sign-up and invites, Kit and other services, deploys, app store submission |
