@@ -1,0 +1,18 @@
+section.lv10{display:none!important}
+.bg{position:relative;isolation:isolate}
+.bg::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:var(--bgc);border-radius:var(--bgr,0)}
+.band{--lp-ink:var(--lp-bandInk);--lp-muted:var(--lp-bandMuted);color:var(--lp-bandInk)}
+.band :is(h2,h3,p):not(:is([class*=card],[class*=note],[class*=phone]) *){color:inherit}
+.band > p, .band p[class*=sub], .band p{color:var(--lp-bandMuted)}
+.band h2{color:var(--lp-bandInk)!important}
+.band{--lp-page:var(--lp-band);--lp-line:var(--lp-bandLine)}
+.inset::before{left:calc(50% - 50vw + var(--ins,24px));width:calc(100vw - 2*var(--ins,24px))}
+.st{width:48px;height:48px;border-radius:28%;display:grid;place-items:center;margin:0 auto 20px;font:500 26px/1 "Zen Maru Gothic",sans-serif;box-sizing:border-box}
+.st.d{border:2px dashed var(--lp-muted);color:var(--lp-muted)}
+.st.l{background:var(--lp-lf);color:var(--lp-ink)}
+.st.m{background:var(--lp-m);color:var(--lp-onm)}
+.st.left{margin:0 0 20px}
+.stn::after{content:attr(data-k);position:absolute;top:-28px;left:calc(50% - 28px);width:56px;height:56px;border-radius:28%;display:grid;place-items:center;font:500 30px/1 "Zen Maru Gothic",sans-serif;box-sizing:border-box;background:var(--lp-page)}
+.s-d::after{border:2px dashed var(--lp-muted);color:var(--lp-muted)}
+.s-l::after{background:var(--lp-lf);color:var(--lp-ink)}
+.s-m::after{background:var(--lp-m);color:var(--lp-onm)}

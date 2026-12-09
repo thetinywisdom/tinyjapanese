@@ -1,0 +1,1 @@
+window.__tag=(spec)=>{for(const [sel,cls,vars,stone] of spec){for(const e of document.querySelectorAll(sel)){e.classList.add('bg',...cls);for(const k in vars)e.style.setProperty(k,vars[k]);if(stone){e.dataset.k=stone[0];e.classList.add('stn','s-'+stone[1])}}}};

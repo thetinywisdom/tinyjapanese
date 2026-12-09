@@ -1,0 +1,5 @@
+.fan12,.prom12,section.story7,section.fin5{padding-top:96px;padding-bottom:96px}
+.fan12::before,.prom12::before,section.story7::before,section.fin5::before{border-radius:48px}
+.fan12::before{background:none;border:2px dashed var(--lp-line)}
+.prom12{margin-top:48px}
+section.split:not(.story7){padding-top:96px;padding-bottom:48px}

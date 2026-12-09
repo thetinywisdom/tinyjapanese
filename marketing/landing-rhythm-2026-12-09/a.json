@@ -1,0 +1,5 @@
+[["section.mid",[],{"--bgc":"var(--lp-card)"}],
+ [".prom12",["band"],{"--bgc":"var(--lp-band)"}],
+ ["section.split:not(.story7)",[],{"--bgc":"var(--lp-page)"}],
+ ["section.story7",[],{"--bgc":"var(--lp-soft)"}],
+ ["section.fin5",["band"],{"--bgc":"var(--lp-band)"}]]

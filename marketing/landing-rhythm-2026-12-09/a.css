@@ -1,0 +1,6 @@
+/* A. Sheets: each section is a sheet that slides over the last */
+.s5>section,.prom12{padding-top:112px;padding-bottom:112px}
+.s5>section{margin-top:0!important}
+.prom12{margin-top:0!important}
+section.mid{padding-bottom:0}
+.s5>section::before,.prom12::before{border-radius:40px 40px 0 0;box-shadow:0 -1px 0 var(--lp-line),0 -32px 48px -40px rgb(19 28 50/.35)}
