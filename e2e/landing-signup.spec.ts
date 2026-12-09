@@ -66,7 +66,7 @@ test('the level check’s result signs you up with the level it found', async ({
   expect(sent).toEqual({ email: 'learner@example.com', level: 1 })
 })
 
-test('after the level check, the hero form skips “Where are you now?”', async ({ page }) => {
+test('after the level check, the hero form steps aside and the last form skips “Where are you now?”', async ({ page }) => {
   let sent: unknown
   await page.route('**/api/subscribe', async (route) => {
     sent = route.request().postDataJSON()
@@ -75,9 +75,20 @@ test('after the level check, the hero form skips “Where are you now?”', asyn
   await page.goto(SITE)
   await page.locator('#chk13').getByRole('button', { name: 'I can’t read kana yet' }).click()
   await expect(page.getByRole('heading', { name: 'You’d start with hiragana, the first kana.' })).toBeVisible()
+  await expect(page.locator('#emh11')).toBeHidden()
+  await page.locator('#emf11').fill('learner@example.com')
+  await page.locator('#join').getByRole('button', { name: 'Get your invite' }).click()
+  await expect(page.locator('#join').getByText(/You.re on the list/)).toBeVisible()
+  expect(sent).toEqual({ email: 'learner@example.com', level: 0 })
+})
+
+test('errors show under the field in words, not red', async ({ page }) => {
+  await page.goto(SITE)
+  await page.locator('#invite').getByRole('button', { name: 'Get your invite' }).click()
+  await expect(page.locator('#invite').getByText('Type your email, like you@example.com')).toBeVisible()
+  await expect(page.locator('#emh11')).toHaveAttribute('aria-invalid', 'true')
   await page.locator('#emh11').fill('learner@example.com')
   await page.locator('#invite').getByRole('button', { name: 'Get your invite' }).click()
-  await expect(page.locator('#invite').getByText(/You.re on the list/)).toBeVisible()
-  expect(sent).toEqual({ email: 'learner@example.com', level: 0 })
-  await expect(page.locator('#chk13').getByText(/You.re on the list/)).toBeVisible()
+  await page.locator('#invite').getByRole('button', { name: 'Finish sign-up' }).click()
+  await expect(page.locator('#invite').getByText('Choose where you are now')).toBeVisible()
 })

@@ -85,8 +85,8 @@ test('says when progress cannot be saved in this browser', () => {
 test('changing the appearance saves it', async () => {
   renderSettings()
   const group = screen.getByRole('radiogroup', { name: 'Appearance' })
-  await userEvent.click(within(group).getByRole('radio', { name: 'Light' }))
-  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.theme).toBe('light')
+  await userEvent.click(within(group).getByRole('radio', { name: 'Dark' }))
+  expect(JSON.parse(localStorage.getItem(STORAGE_KEY)!).settings.theme).toBe('dark')
 })
 
 test('the theme is a colour: Ai, Midori or Kin, Ai first', async () => {

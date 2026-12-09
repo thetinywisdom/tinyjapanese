@@ -786,13 +786,11 @@ html.rvon [data-rv="1"]{opacity:0;transform:translateY(8px)}
 .fan12,.fin5{padding-top:112px;padding-bottom:112px}
 .prom12{padding-top:112px}
 section.split:not(.story7){padding:48px}
-section.split:not(.story7)::before{background:var(--lp-card);left:calc(50% - 50vw + max(24px,(100vw - 1120px)/2));width:min(1120px,calc(100vw - 48px));border-radius:40px;box-shadow:inset 0 0 0 1px var(--lp-line)}
-section.story7 .story5 p{font-size:20px;line-height:32px}
+section.split:not(.story7)::before{background:var(--lp-card);left:calc(50% - 50vw + max(24px,(100vw - 1120px)/2));width:min(1120px,calc(100vw - 48px));border-radius:24px;box-shadow:inset 0 0 0 1px var(--lp-line)}
 @media (max-width:767px){
  .fin5{padding-left:16px;padding-right:16px}
  section.split:not(.story7){padding:40px 24px}
- section.split:not(.story7)::before{left:calc(50% - 50vw + 8px);width:calc(100vw - 16px);border-radius:32px}
- section.story7 .story5 p{font-size:18px;line-height:28px}
+ section.split:not(.story7)::before{left:calc(50% - 50vw + 8px);width:calc(100vw - 16px);border-radius:24px}
 }
 /* Each band starts as an inset rounded card and opens to full bleed as it scrolls in. */
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
@@ -839,3 +837,36 @@ html.rvon .fin5[data-rv]{opacity:1;transform:none}
 /* Phone: the mode switch is one button that offers the other mode; on the narrowest phones the stones stand for the name. */
 @media (max-width:767px){.md12{background:none;padding:0}.mdb12[aria-pressed=true]{display:none}.mdb12{color:var(--lp-ink);background:var(--lp-soft)}}
 @media (max-width:379px){.n12 [role=img] > div + *{display:none}}
+
+/* Design QA fixes (UI/UX Designer, 2026-12-09). Type sits on 12/16/20/24/32/40; the landing page adds one display size, 56/64. */
+.num6{font-size:56px;line-height:64px}
+.fanh12{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.02em}
+.prom12 h2.sh{font-size:40px;line-height:48px;letter-spacing:-0.02em}
+@media (max-width:1023px){.prom12 h2.sh{font-size:32px;line-height:40px}}
+@media (max-width:759px){.fanh12{font-size:32px;line-height:40px}}
+@media (max-width:359px){.sh{font-size:32px;line-height:40px}}
+.fanl12{font-size:20px;line-height:28px}
+.fct12{font-size:20px!important;line-height:28px!important}
+.rd13{font-size:16px!important;line-height:24px!important}
+.out13{font-size:16px;line-height:24px;padding:10px 0;margin-top:6px}
+.opt13{font-size:16px;line-height:24px}
+.tile13{font-size:56px}
+@media (max-width:820px){.tile13{font-size:40px}.chk13{border-radius:24px}}
+.chk13{border-radius:24px}
+.mdb12{width:44px;height:44px}
+.foot5 a{min-width:44px;text-align:center;box-sizing:border-box}
+/* Errors under a field: ink, never red, with an icon. */
+.emerr14{display:flex;align-items:flex-start;gap:8px;margin:8px 0 0;padding:0 20px;font-size:16px;line-height:24px;color:var(--lp-ink);text-align:left}
+.emerr14 svg{flex:none;margin-top:4px}
+.emerr14[hidden]{display:none}
+input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
+.suq11+.emerr14,.chg8+.emerr14{padding:0}
+/* "Finish sign-up" is always full ink; a tap with no level says what to do. */
+.sub11[aria-disabled="true"]{opacity:1;cursor:pointer}
+.sub11[aria-busy="true"]{opacity:.6;cursor:progress}
+/* One email field at a time: the hero form steps aside while the level check result offers its own. */
+.form12{transition:height 200ms cubic-bezier(0.23,1,0.32,1),opacity 200ms cubic-bezier(0.23,1,0.32,1)}
+.form12.away14{opacity:0;overflow:hidden;pointer-events:none}
+.form12.away14:not([style*="height:"]){display:none}
+.fin5 p > span[style*="padding-top"]{padding-top:20px!important}
+.fin5 p > span > span[style*="font-size:max"]{line-height:20px!important}
