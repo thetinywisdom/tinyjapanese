@@ -1,0 +1,478 @@
+{
+ "n5-qword-mo": [
+  "masen"
+ ],
+ "n5-masu": [
+  "masu"
+ ],
+ "n5-masen": [
+  "masen"
+ ],
+ "n5-mashita": [
+  "mashita"
+ ],
+ "n5-masen-deshita": [
+  "masendeshita"
+ ],
+ "n5-mashou": [
+  "masu"
+ ],
+ "n5-masenka": [
+  "masen"
+ ],
+ "n5-mashouka": [
+  "masu"
+ ],
+ "n5-nai": [
+  "nai"
+ ],
+ "n5-nakatta": [
+  "nakatta"
+ ],
+ "n5-ta": [
+  "ta"
+ ],
+ "n5-te-and": [
+  "te"
+ ],
+ "n5-te-kudasai": [
+  "te"
+ ],
+ "n5-naide-kudasai": [
+  "nai"
+ ],
+ "n5-te-iru": [
+  "te",
+  "masu"
+ ],
+ "n5-te-iru-state": [
+  "te",
+  "masu"
+ ],
+ "n5-te-mo-ii": [
+  "te"
+ ],
+ "n5-te-wa-ikenai": [
+  "te",
+  "masen"
+ ],
+ "n5-te-kara": [
+  "te"
+ ],
+ "n5-ato-de": [
+  "ta"
+ ],
+ "n5-nakereba": [
+  "nai",
+  "masen"
+ ],
+ "n5-nakute-mo-ii": [
+  "nai"
+ ],
+ "n5-kara-reason": [
+  "nai",
+  "ta"
+ ],
+ "n5-kedo": [
+  "nai",
+  "ta"
+ ],
+ "n5-mou": [
+  "mashita"
+ ],
+ "n5-mada": [
+  "te"
+ ],
+ "n5-ni-iku": [
+  "masu"
+ ],
+ "n5-deshou": [
+  "nai",
+  "ta"
+ ],
+ "n5-naru": [
+  "ta"
+ ],
+ "n5-tai": [
+  "masu"
+ ],
+ "n5-aru": [
+  "masu"
+ ],
+ "n5-toki": [
+  "nai",
+  "ta"
+ ],
+ "n5-no-nominal": [
+  "nai",
+  "ta"
+ ],
+ "n5-dake": [
+  "nai",
+  "ta"
+ ],
+ "n5-amari": [
+  "masen"
+ ],
+ "n5-no-one": [
+  "nai",
+  "ta"
+ ],
+ "n4-volitional": [
+  "volitional"
+ ],
+ "n4-ou-to-omou": [
+  "volitional"
+ ],
+ "n4-tsumori": [
+  "nai"
+ ],
+ "n4-potential": [
+  "potential"
+ ],
+ "n4-koto-ga-dekiru": [
+  "masu"
+ ],
+ "n4-passive": [
+  "passive",
+  "ta"
+ ],
+ "n4-causative": [
+  "causative",
+  "ta"
+ ],
+ "n4-causative-passive": [
+  "causative",
+  "passive",
+  "causative-passive",
+  "ta"
+ ],
+ "n4-sasete-kudasai": [
+  "causative",
+  "te"
+ ],
+ "n4-te-shimau": [
+  "te",
+  "ta"
+ ],
+ "n4-chau": [
+  "te",
+  "ta"
+ ],
+ "n4-te-oku": [
+  "te",
+  "masu"
+ ],
+ "n4-te-miru": [
+  "te",
+  "ta"
+ ],
+ "n4-ageru": [
+  "ta"
+ ],
+ "n4-kureru": [
+  "ta"
+ ],
+ "n4-morau": [
+  "mashita"
+ ],
+ "n4-te-ageru": [
+  "te"
+ ],
+ "n4-te-kureru": [
+  "te"
+ ],
+ "n4-te-kuremasenka": [
+  "te"
+ ],
+ "n4-te-morau": [
+  "te",
+  "ta"
+ ],
+ "n4-te-itadaku": [
+  "te"
+ ],
+ "n4-te-kudasaru": [
+  "te"
+ ],
+ "n4-te-aru": [
+  "te",
+  "masu"
+ ],
+ "n4-te-iku": [
+  "te",
+  "ta"
+ ],
+ "n4-te-kuru": [
+  "te",
+  "ta"
+ ],
+ "n4-tari": [
+  "ta",
+  "masu"
+ ],
+ "n4-nagara": [
+  "masu"
+ ],
+ "n4-node": [
+  "nai",
+  "ta"
+ ],
+ "n4-noni": [
+  "nai",
+  "ta"
+ ],
+ "n4-tara": [
+  "tara"
+ ],
+ "n4-ba": [
+  "ba"
+ ],
+ "n4-to-cond": [
+  "nai"
+ ],
+ "n4-nara": [
+  "nai",
+  "ta"
+ ],
+ "n4-temo": [
+  "te"
+ ],
+ "n4-tara-dou": [
+  "tara"
+ ],
+ "n4-ba-yokatta": [
+  "ba",
+  "ta"
+ ],
+ "n4-ba-ii": [
+  "ba",
+  "tara"
+ ],
+ "n4-you-ni-suru": [
+  "nai",
+  "masu"
+ ],
+ "n4-you-ni-naru": [
+  "nai",
+  "potential",
+  "masu"
+ ],
+ "n4-you-ni": [
+  "nai",
+  "potential"
+ ],
+ "n4-you-ni-iu": [
+  "nai"
+ ],
+ "n4-sou-looks": [
+  "masu"
+ ],
+ "n4-sou-hearsay": [
+  "nai",
+  "ta"
+ ],
+ "n4-rashii": [
+  "nai",
+  "ta"
+ ],
+ "n4-mitai": [
+  "nai",
+  "ta"
+ ],
+ "n4-you-da": [
+  "nai",
+  "ta"
+ ],
+ "n4-hazu": [
+  "nai",
+  "ta"
+ ],
+ "n4-hazu-ga-nai": [
+  "nai",
+  "ta"
+ ],
+ "n4-kamoshirenai": [
+  "nai",
+  "ta"
+ ],
+ "n4-darou": [
+  "nai",
+  "ta"
+ ],
+ "n4-to-omou": [
+  "nai",
+  "ta"
+ ],
+ "n4-to-iu": [
+  "ta"
+ ],
+ "n4-ka-dou-ka": [
+  "nai",
+  "ta"
+ ],
+ "n4-embedded-q": [
+  "nai",
+  "ta"
+ ],
+ "n4-sugiru": [
+  "masu"
+ ],
+ "n4-yasui": [
+  "masu"
+ ],
+ "n4-nikui": [
+  "masu"
+ ],
+ "n4-kata": [
+  "masu"
+ ],
+ "n4-hajimeru": [
+  "masu",
+  "ta"
+ ],
+ "n4-owaru": [
+  "masu",
+  "ta"
+ ],
+ "n4-tsuzukeru": [
+  "masu",
+  "ta"
+ ],
+ "n4-dasu": [
+  "masu",
+  "ta"
+ ],
+ "n4-n-desu": [
+  "nai",
+  "ta"
+ ],
+ "n4-koto": [
+  "nai",
+  "ta"
+ ],
+ "n4-koto-ni-suru": [
+  "nai",
+  "ta"
+ ],
+ "n4-koto-ni-naru": [
+  "nai",
+  "masu"
+ ],
+ "n4-ni-suru": [
+  "masu"
+ ],
+ "n4-ku-suru": [
+  "te"
+ ],
+ "n4-shi": [
+  "nai",
+  "ta"
+ ],
+ "n4-shika": [
+  "masen"
+ ],
+ "n4-bakari": [
+  "te"
+ ],
+ "n4-ta-bakari": [
+  "ta"
+ ],
+ "n4-te-iru-tokoro": [
+  "te"
+ ],
+ "n4-ta-tokoro": [
+  "ta"
+ ],
+ "n4-mama": [
+  "ta",
+  "nai"
+ ],
+ "n4-naide": [
+  "nai"
+ ],
+ "n4-zu-ni": [
+  "nai"
+ ],
+ "n4-nakute": [
+  "nai"
+ ],
+ "n4-te-reason": [
+  "te"
+ ],
+ "n4-nakucha": [
+  "nai"
+ ],
+ "n4-nai-to": [
+  "nai"
+ ],
+ "n4-nakute-wa": [
+  "nai"
+ ],
+ "n4-te-mo-kamawanai": [
+  "te"
+ ],
+ "n4-nasai": [
+  "masu"
+ ],
+ "n4-imperative": [
+  "imperative"
+ ],
+ "n4-o-ni-naru": [
+  "masu"
+ ],
+ "n4-o-suru": [
+  "masu"
+ ],
+ "n4-o-kudasai": [
+  "masu"
+ ],
+ "n4-aida": [
+  "te"
+ ],
+ "n4-kana": [
+  "nai",
+  "ta"
+ ],
+ "n4-ga-suru": [
+  "ta"
+ ],
+ "n4-garu": [
+  "masu"
+ ],
+ "n4-tagaru": [
+  "masu",
+  "te"
+ ],
+ "n4-te-hoshii": [
+  "te"
+ ],
+ "n4-te-yokatta": [
+  "te",
+  "ta"
+ ],
+ "n4-hodo": [
+  "nai",
+  "ta"
+ ],
+ "n4-ru-koto-ga-aru": [
+  "nai"
+ ],
+ "n4-ta-koto-ga-aru": [
+  "ta"
+ ],
+ "n4-hou-ga-ii": [
+  "ta",
+  "nai"
+ ],
+ "n4-to-ka": [
+  "nai",
+  "ta"
+ ],
+ "n4-nakanaka": [
+  "masen"
+ ],
+ "n4-chittomo": [
+  "masen"
+ ]
+}
