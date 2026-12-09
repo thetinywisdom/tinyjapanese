@@ -1,6 +1,6 @@
 # Komichi App Team
 
-Six Claude Code agents, each one a role on the team, led by the Product Manager. Their definitions live in `.claude/agents/komichi-app-team/`. Claude Code finds them there on its own (it scans `.claude/agents/` and its subfolders), and every description starts with "Komichi App Team" so you can spot them in `/agents`.
+Seven Claude Code agents, each one a role on the team, led by the Product Manager. Their definitions live in `.claude/agents/komichi-app-team/`. Claude Code finds them there on its own (it scans `.claude/agents/` and its subfolders), and every description starts with "Komichi App Team" so you can spot them in `/agents`.
 
 | Agent | Name to call | What it owns |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Six Claude Code agents, each one a role on the team, led by the Product Manager.
 | Motion Video Editor | `motion-video-editor` | Video and motion for marketing: reels, app previews, demo and launch videos, animated logo and posts |
 | Web Engineer | `web-engineer` | Building and shipping: app code, landing page, beta sign-up and invites, Kit and other services, deploys, app store submission |
 | Business Analyst & Strategist | `business-strategist` | Ways to make money, pricing research, partnerships and collaborations, launch and growth strategy |
+| Writer | `writer` | Every word Komichi shows or sends, and anything written as Brian: app copy, landing page, emails, posts, store listing, press, outreach. Fills the placeholders the others leave |
 
 ## How to use them
 

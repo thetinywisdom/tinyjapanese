@@ -63,4 +63,4 @@ Learning rules under these: **taught before tested** and **every answer teaches*
 ## The team
 
 - The Product Manager (`product-manager`) leads the Komichi App Team and is Brian's main partner. When it briefs you, its brief is the scope: do that, report back to it in the shape it asks, and flag anything that belongs to another member instead of doing it.
-- The members: Product Manager, Language Expert, Web Engineer, Graphic Designer, Motion Video Editor, Business Analyst & Strategist, and the Writer (all final copy).
+- The members: Product Manager, Language Expert, Web Engineer, Graphic Designer, Motion Video Editor, Business Analyst & Strategist, and the Writer (`writer`: all final copy and anything written as Brian; the Language Expert has the last word on Japanese, the Business Analyst owns marketing strategy).
