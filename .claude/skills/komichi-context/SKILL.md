@@ -158,7 +158,7 @@ The full voice guide is the komichi-voice skill (`/mnt/project-files/writing/kom
   - Approved page line: "Free up to N5. Beta testers get a discount on the full price."
   - Approved FAQ answer to "Is it free?": "Up to N5, yes. To go further, subscribe or buy a lifetime license. Beta testers get a discount on either."
 - **No pressure tactics:** no countdowns, fake scarcity, "only 3 spots left", or invites traded for shares.
-- **Privacy:** no account to learn; a free learner's progress stays on the device. Buying a plan will need an account, and paid plans will sync progress across devices (see Accounts and sync below). Analytics are allowed as long as people can opt out (Brian, 2026-12-09: "never said we need to do no analytics, but they can opt out"). What is measured, where, and how the opt-out works is being decided in a review. Until then: add no new analytics, remove none, and don't write "no analytics" or "no tracking" anywhere new. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
+- **Privacy:** no account to learn; a free learner's progress stays on the device. Buying a plan will need an account, and paid plans will sync progress across devices (see Accounts and sync below). Counting (Brian, 2026-12-10, pick B): Komichi counts with its own counter on our Worker, daily totals only, kept 12 months. Website: page views, the referring site name, sign-ups started and finished. App: opened that day, level check finished, lesson finished (area and level), came back after 2, 7 and 30 days (worked out on the device). Never answers, typed words, or anything that follows a person or a device; synced progress is never used to count. No cookies, no outside script, no ids, no IP or user agent. Turned off by Global Privacy Control, the site's "Don't count my visits" link, or the app's "Count my lesson steps" switch (on by default). Not built yet: until it ships, live copy keeps its current claims, and they change in the same release as the counter. Don't write "no analytics" or "no tracking" anywhere new; the true line is "You don't need an account to learn, and Komichi doesn't track you." The email is used only for the invite and a few beta updates, with one-click unsubscribe.
 
 Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $60 and a lifetime license at $120, with no monthly plan. Beta testers get 40% off, always: $36 a year or $72 one time.
 
@@ -176,6 +176,8 @@ Refunds: none (decided 2026-12-09). No refunds once the key is sent, except for 
 Accounts and sync (Brian, 2026-12-10): "no account, but you will need account to buy" and "lifetime & subscription gives you device sync". Learning needs no account; buying a plan needs one; both paid plans include syncing progress across devices. How sign-in, storage and sync work is being decided in a review ("How the account and sync work"). Nothing is built yet, so until it ships: don't claim accounts or sync in copy, and don't write a plain "no account" anywhere new; write "no account to learn" instead.
 
 ## Marketing and positioning
+
+**Vision** (Brian picked A, 2026-12-09): Komichi is where the kanji you know become sentences you can read and build.
 
 **Positioning:** For Japanese learners who know some kanji but can't make a sentence, Komichi is a calm study app that teaches kanji, verb forms and grammar together, the way a good tutor does: you try, then see what's right, what's wrong, and why. Most apps teach one of these and test before they teach.
 
