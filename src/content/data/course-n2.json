@@ -3935,6 +3935,63 @@
    ]
   },
   {
+   "char": "鉄",
+   "level": "N2",
+   "meaning": "iron",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "てつ",
+     "example": {
+      "word": "地下鉄",
+      "reading": "ちかてつ",
+      "meaning": "subway; metro",
+      "furigana": [
+       [
+        "地",
+        "ち"
+       ],
+       [
+        "下",
+        "か"
+       ],
+       [
+        "鉄",
+        "てつ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "金",
+     "name": "metal"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    },
+    {
+     "char": "大",
+     "name": "big"
+    }
+   ],
+   "grade": 3,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 2,
+     "end": 3,
+     "sound": "てつ"
+    }
+   ]
+  },
+  {
    "char": "鼻",
    "level": "N2",
    "meaning": "nose; snout",
@@ -4065,67 +4122,6 @@
      "start": 1,
      "end": 2,
      "sound": "しょう"
-    }
-   ]
-  },
-  {
-   "char": "鉄",
-   "level": "N2",
-   "meaning": "iron",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "てつ",
-     "example": {
-      "word": "地下鉄",
-      "reading": "ちかてつ",
-      "meaning": "subway; metro",
-      "furigana": [
-       [
-        "地",
-        "ち"
-       ],
-       [
-        "下",
-        "か"
-       ],
-       [
-        "鉄",
-        "てつ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "金",
-     "name": "metal"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    },
-    {
-     "char": "矢",
-     "name": "arrow"
-    },
-    {
-     "char": "大",
-     "name": "big"
-    }
-   ],
-   "grade": 3,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 2,
-     "end": 3,
-     "sound": "てつ"
     }
    ]
   },
@@ -11355,7 +11351,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     }
    ],
    "grade": 5,
@@ -36894,7 +36890,7 @@
    "id": "1285140",
    "word": "合同する",
    "reading": "ごうどうする",
-   "meaning": "to combine; to unite",
+   "meaning": "to combine; to unite; to merge",
    "level": "N2",
    "kanji": [
     "合",
@@ -39123,7 +39119,7 @@
    "id": "1434920",
    "word": "停止する",
    "reading": "ていしする",
-   "meaning": "to stop; to suspend",
+   "meaning": "to stop; to suspend; suspension",
    "level": "N2",
    "kanji": [
     "停",

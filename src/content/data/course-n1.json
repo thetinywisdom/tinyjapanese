@@ -3255,10 +3255,6 @@
     {
      "char": "乙",
      "name": "second"
-    },
-    {
-     "char": "勹",
-     "name": "wrap"
     }
    ],
    "grade": 4,
@@ -9480,10 +9476,6 @@
      "name": "lid"
     },
     {
-     "char": "厶",
-     "name": "private"
-    },
-    {
      "char": "戈",
      "name": "halberd"
     },
@@ -12350,7 +12342,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     },
     {
      "char": "ノ",
@@ -12892,7 +12884,7 @@
   {
    "char": "尽",
    "level": "N1",
-   "meaning": "exhaust; use up; run out of",
+   "meaning": "exhaust; use up; run out (of)",
    "readings": [
     {
      "kind": "kun",
@@ -13428,7 +13420,7 @@
   {
    "char": "戯",
    "level": "N1",
-   "meaning": "frolic; play; sport",
+   "meaning": "frolic; play (with); sport",
    "readings": [
     {
      "kind": "on",
@@ -14305,7 +14297,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     },
     {
      "char": "丶",
@@ -30066,10 +30058,6 @@
     {
      "char": "忄",
      "name": "heart"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -39026,10 +39014,6 @@
     {
      "char": "罒",
      "name": "net"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -47833,6 +47817,114 @@
    ]
   },
   {
+   "char": "執",
+   "level": "N1",
+   "meaning": "grasp; carry out; tenacious",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "しつ",
+     "example": {
+      "word": "執行",
+      "reading": "しっこう",
+      "meaning": "carrying out; enforcement",
+      "furigana": [
+       [
+        "執",
+        "しっ"
+       ],
+       [
+        "行",
+        "こう"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しゅう",
+     "example": {
+      "word": "執念",
+      "reading": "しゅうねん",
+      "meaning": "tenacity; persistence; obsession",
+      "furigana": [
+       [
+        "執",
+        "しゅう"
+       ],
+       [
+        "念",
+        "ねん"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "とる",
+     "example": {
+      "word": "執る",
+      "reading": "とる",
+      "meaning": "to take up (a pen, command); to conduct (business)",
+      "furigana": [
+       [
+        "執",
+        "と"
+       ],
+       [
+        "る"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "九",
+     "name": "nine"
+    },
+    {
+     "char": "十",
+     "name": "ten"
+    },
+    {
+     "char": "辛",
+     "name": "spicy"
+    },
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "丶",
+     "name": "dot"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しっ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しゅう"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "とる"
+    }
+   ]
+  },
+  {
    "char": "塾",
    "level": "N1",
    "meaning": "cram school; private school",
@@ -52419,122 +52511,6 @@
      "start": 2,
      "end": 3,
      "sound": "けん"
-    }
-   ]
-  },
-  {
-   "char": "執",
-   "level": "N1",
-   "meaning": "grasp; carry out; tenacious",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "しつ",
-     "example": {
-      "word": "執行",
-      "reading": "しっこう",
-      "meaning": "carrying out; enforcement",
-      "furigana": [
-       [
-        "執",
-        "しっ"
-       ],
-       [
-        "行",
-        "こう"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "しゅう",
-     "example": {
-      "word": "執念",
-      "reading": "しゅうねん",
-      "meaning": "tenacity; persistence; obsession",
-      "furigana": [
-       [
-        "執",
-        "しゅう"
-       ],
-       [
-        "念",
-        "ねん"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "とる",
-     "example": {
-      "word": "執る",
-      "reading": "とる",
-      "meaning": "to take up (a pen, command); to conduct (business)",
-      "furigana": [
-       [
-        "執",
-        "と"
-       ],
-       [
-        "る"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "九",
-     "name": "nine"
-    },
-    {
-     "char": "十",
-     "name": "ten"
-    },
-    {
-     "char": "辛",
-     "name": "spicy"
-    },
-    {
-     "char": "土",
-     "name": "earth"
-    },
-    {
-     "char": "立",
-     "name": "stand"
-    },
-    {
-     "char": "丶",
-     "name": "dot"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "しっ"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "しゅう"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "とる"
     }
    ]
   },
@@ -62198,6 +62174,67 @@
    ]
   },
   {
+   "char": "繍",
+   "level": "N1",
+   "meaning": "embroidery; embroider",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "しゅう",
+     "example": {
+      "word": "刺繍",
+      "reading": "ししゅう",
+      "meaning": "embroidery",
+      "furigana": [
+       [
+        "刺",
+        "し"
+       ],
+       [
+        "繍",
+        "しゅう"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "ヨ",
+     "name": "snout"
+    },
+    {
+     "char": "糸",
+     "name": "thread"
+    },
+    {
+     "char": "幺",
+     "name": "thread"
+    },
+    {
+     "char": "小",
+     "name": "small"
+    }
+   ],
+   "grade": null,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "しゅう"
+    }
+   ]
+  },
+  {
    "char": "聳",
    "level": "N1",
    "meaning": "rise; tower",
@@ -63320,75 +63357,6 @@
    ]
   },
   {
-   "char": "繍",
-   "level": "N1",
-   "meaning": "embroidery; embroider",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "しゅう",
-     "example": {
-      "word": "刺繍",
-      "reading": "ししゅう",
-      "meaning": "embroidery",
-      "furigana": [
-       [
-        "刺",
-        "し"
-       ],
-       [
-        "繍",
-        "しゅう"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "｜",
-     "name": "line"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "ヨ",
-     "name": "snout"
-    },
-    {
-     "char": "糸",
-     "name": "thread"
-    },
-    {
-     "char": "幺",
-     "name": "thread"
-    },
-    {
-     "char": "小",
-     "name": "small"
-    },
-    {
-     "char": "水",
-     "name": "water"
-    },
-    {
-     "char": "隶",
-     "name": "slave"
-    }
-   ],
-   "grade": null,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "しゅう"
-    }
-   ]
-  },
-  {
    "char": "臍",
    "level": "N1",
    "meaning": "navel",
@@ -63591,8 +63559,8 @@
      "name": "tree"
     },
     {
-     "char": "冫",
-     "name": "ice"
+     "char": "幺",
+     "name": "thread"
     }
    ],
    "grade": null,
@@ -65262,7 +65230,7 @@
    "id": "1529530",
    "word": "無くす",
    "reading": "なくす",
-   "meaning": "to lose (something); to get rid of",
+   "meaning": "to lose (something); to get rid of; to remove",
    "level": "N5",
    "kanji": [
     "無"
@@ -67179,7 +67147,7 @@
    "id": "1251870",
    "word": "繋がり",
    "reading": "つながり",
-   "meaning": "connection; link",
+   "meaning": "connection; link; relationship",
    "level": "N2",
    "kanji": [
     "繋"
@@ -70776,7 +70744,7 @@
    "id": "1469830",
    "word": "悩ましい",
    "reading": "なやましい",
-   "meaning": "troubling; vexing; seductive",
+   "meaning": "trouble(some); vexing; seductive",
    "level": "N1",
    "kanji": [
     "悩"
@@ -74598,7 +74566,7 @@
    "id": "1284470",
    "word": "合わせ",
    "reading": "あわせ",
-   "meaning": "(to) join (together); combining; matching",
+   "meaning": "(to) join (together); (to) combine; matching",
    "level": "N1",
    "kanji": [
     "合"
@@ -77172,7 +77140,7 @@
    "id": "1511780",
    "word": "片付け",
    "reading": "かたづけ",
-   "meaning": "tidying up; finishing",
+   "meaning": "tidying up; (to) finish",
    "level": "N1",
    "kanji": [
     "片",
@@ -77576,7 +77544,7 @@
    "id": "1212440",
    "word": "感触",
    "reading": "かんしょく",
-   "meaning": "feel (of something); touch",
+   "meaning": "feel (of something); touch; sensation",
    "level": "N1",
    "kanji": [
     "感",
@@ -78313,7 +78281,7 @@
    "id": "1222670",
    "word": "気立て",
    "reading": "きだて",
-   "meaning": "disposition; nature",
+   "meaning": "disposition; nature; character",
    "level": "N1",
    "kanji": [
     "気",
@@ -79577,7 +79545,7 @@
    "id": "1251700",
    "word": "経路",
    "reading": "けいろ",
-   "meaning": "course; route",
+   "meaning": "course; route; path",
    "level": "N1",
    "kanji": [
     "経",
@@ -84125,7 +84093,7 @@
    "id": "1360720",
    "word": "心情",
    "reading": "しんじょう",
-   "meaning": "sentiment; emotions",
+   "meaning": "sentiment; emotions; feelings",
    "level": "N1",
    "kanji": [
     "心",
@@ -85658,7 +85626,7 @@
    "id": "1408870",
    "word": "打撃",
    "reading": "だげき",
-   "meaning": "blow; shock",
+   "meaning": "blow; hit; shock",
    "level": "N1",
    "kanji": [
     "打",
@@ -89033,7 +89001,7 @@
    "id": "1484710",
    "word": "非",
    "reading": "ひ",
-   "meaning": "wrong; fault",
+   "meaning": "wrong; fault; error",
    "level": "N1",
    "kanji": [
     "非"
@@ -93329,7 +93297,7 @@
    "id": "1284460",
    "word": "合わす",
    "reading": "あわす",
-   "meaning": "to match (rhythm, speed, etc.); to join (together)",
+   "meaning": "to match (rhythm, speed, etc.); to join (together); to combine",
    "level": "N1",
    "kanji": [
     "合"
@@ -94761,7 +94729,7 @@
    "id": "1316820",
    "word": "治まる",
    "reading": "おさまる",
-   "meaning": "to die down (storm, anger, conflict, etc.); to calm down",
+   "meaning": "to die down (storm, anger, conflict, etc.); to calm down; to abate",
    "level": "N1",
    "kanji": [
     "治"
@@ -97276,7 +97244,7 @@
    "id": "1237170",
    "word": "教習する",
    "reading": "きょうしゅうする",
-   "meaning": "to train; to instruct",
+   "meaning": "to train; to instruct; (to give) instruction",
    "level": "N1",
    "kanji": [
     "教",
@@ -98876,7 +98844,7 @@
    "id": "1278860",
    "word": "抗議する",
    "reading": "こうぎする",
-   "meaning": "to protest",
+   "meaning": "to protest; (to make an) objection",
    "level": "N1",
    "kanji": [
     "抗",
@@ -100404,7 +100372,7 @@
    "id": "1435380",
    "word": "定める",
    "reading": "さだめる",
-   "meaning": "to decide; to determine",
+   "meaning": "to decide; to determine; to settle (on)",
    "level": "N1",
    "kanji": [
     "定"
@@ -101149,7 +101117,7 @@
    "id": "1365070",
    "word": "親しむ",
    "reading": "したしむ",
-   "meaning": "to become familiar with; to be close to",
+   "meaning": "to become familiar with; to be close to; (to feel) familiarity",
    "level": "N1",
    "kanji": [
     "親"
@@ -105198,7 +105166,7 @@
    "id": "1410610",
    "word": "待遇する",
    "reading": "たいぐうする",
-   "meaning": "to treat; to receive (a guest)",
+   "meaning": "to treat; (to give) treatment; to receive (a guest)",
    "level": "N1",
    "kanji": [
     "待",
@@ -105366,7 +105334,7 @@
    "id": "1410230",
    "word": "対談する",
    "reading": "たいだんする",
-   "meaning": "to have a talk; to have a dialogue",
+   "meaning": "(to have a) talk; (to have a) dialogue",
    "level": "N1",
    "kanji": [
     "対",
@@ -108833,7 +108801,7 @@
    "id": "1326540",
    "word": "取り扱う",
    "reading": "とりあつかう",
-   "meaning": "to handle; to operate (a machine, etc.)",
+   "meaning": "to handle; to operate (a machine, etc.); to deal with",
    "level": "N1",
    "kanji": [
     "取",
@@ -109308,7 +109276,7 @@
    "id": "1450390",
    "word": "逃げ出す",
    "reading": "にげだす",
-   "meaning": "to run away; to flee",
+   "meaning": "to run away; to flee; to escape",
    "level": "N1",
    "kanji": [
     "逃",
@@ -110405,7 +110373,7 @@
    "id": "1186710",
    "word": "化ける",
    "reading": "ばける",
-   "meaning": "to transform (into); to disguise oneself as",
+   "meaning": "to transform (into); to turn (into); to disguise oneself as",
    "level": "N1",
    "kanji": [
     "化"
@@ -112010,7 +111978,7 @@
    "id": "1504650",
    "word": "憤慨する",
    "reading": "ふんがいする",
-   "meaning": "to be indignant; to resent",
+   "meaning": "to be indignant; to resent; (to feel) resentment",
    "level": "N1",
    "kanji": [
     "憤",
@@ -112322,7 +112290,7 @@
    "id": "1508530",
    "word": "並列する",
    "reading": "へいれつする",
-   "meaning": "to stand in a row; to run in parallel",
+   "meaning": "to stand in a row; to run parallel (to)",
    "level": "N1",
    "kanji": [
     "並",
@@ -128050,6 +128018,37 @@
       "。"
      ]
     ]
+   },
+   {
+    "ja": "春は楽しい季節だ。",
+    "en": "Spring is a delightful season.",
+    "furigana": [
+     [
+      "春",
+      "はる"
+     ],
+     [
+      "は"
+     ],
+     [
+      "楽",
+      "たの"
+     ],
+     [
+      "しい"
+     ],
+     [
+      "季",
+      "き"
+     ],
+     [
+      "節",
+      "せつ"
+     ],
+     [
+      "だ。"
+     ]
+    ]
    }
   ],
   "功": [
@@ -129538,34 +129537,37 @@
     ]
    },
    {
-    "ja": "彼は大変興奮した。",
-    "en": "He was very excited.",
+    "ja": "私は歴史に興味がある。",
+    "en": "I'm interested in history.",
     "furigana": [
      [
-      "彼",
-      "かれ"
+      "私",
+      "わたし"
      ],
      [
       "は"
      ],
      [
-      "大",
-      "たい"
+      "歴",
+      "れき"
      ],
      [
-      "変",
-      "へん"
+      "史",
+      "し"
+     ],
+     [
+      "に"
      ],
      [
       "興",
-      "こう"
+      "きょう"
      ],
      [
-      "奮",
-      "ふん"
+      "味",
+      "み"
      ],
      [
-      "した。"
+      "がある。"
      ]
     ]
    }
@@ -130058,37 +130060,40 @@
     ]
    },
    {
-    "ja": "彼らは政党を組織した。",
-    "en": "They organized a political party.",
+    "ja": "私の祖母ははたを織るのが好きだ。",
+    "en": "My grandmother likes to weave things.",
     "furigana": [
      [
-      "彼",
-      "かれ"
+      "私",
+      "わたし"
      ],
      [
-      "らは"
+      "の"
      ],
      [
-      "政",
-      "せい"
-     ],
-     [
-      "党",
-      "とう"
-     ],
-     [
-      "を"
-     ],
-     [
-      "組",
+      "祖",
       "そ"
      ],
      [
-      "織",
-      "しき"
+      "母",
+      "ぼ"
      ],
      [
-      "した。"
+      "ははたを"
+     ],
+     [
+      "織",
+      "お"
+     ],
+     [
+      "るのが"
+     ],
+     [
+      "好",
+      "す"
+     ],
+     [
+      "きだ。"
      ]
     ]
    }
@@ -134278,26 +134283,41 @@
     ]
    },
    {
-    "ja": "私の邪魔をするな。",
-    "en": "Don't stand in my way.",
+    "ja": "殺人は邪悪な犯罪である。",
+    "en": "Murder is a wicked crime.",
     "furigana": [
      [
-      "私",
-      "わたし"
+      "殺",
+      "さつ"
      ],
      [
-      "の"
+      "人",
+      "じん"
+     ],
+     [
+      "は"
      ],
      [
       "邪",
       "じゃ"
      ],
      [
-      "魔",
-      "ま"
+      "悪",
+      "あく"
      ],
      [
-      "をするな。"
+      "な"
+     ],
+     [
+      "犯",
+      "はん"
+     ],
+     [
+      "罪",
+      "ざい"
+     ],
+     [
+      "である。"
      ]
     ]
    }
@@ -135617,19 +135637,33 @@
     ]
    },
    {
-    "ja": "我慢できない。",
-    "en": "I can't put up with it.",
+    "ja": "彼は弟が自慢だった。",
+    "en": "He was proud of his brother.",
     "furigana": [
      [
-      "我",
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "弟",
+      "おとうと"
+     ],
+     [
       "が"
+     ],
+     [
+      "自",
+      "じ"
      ],
      [
       "慢",
       "まん"
      ],
      [
-      "できない。"
+      "だった。"
      ]
     ]
    }
@@ -135722,33 +135756,30 @@
   ],
   "抵": [
    {
-    "ja": "家を抵当に入れました。",
-    "en": "I mortgaged my house.",
+    "ja": "無駄な抵抗はやめなさい。",
+    "en": "It's useless to try and resist.",
     "furigana": [
      [
-      "家",
-      "いえ"
+      "無",
+      "む"
      ],
      [
-      "を"
+      "駄",
+      "だ"
+     ],
+     [
+      "な"
      ],
      [
       "抵",
       "てい"
      ],
      [
-      "当",
-      "とう"
+      "抗",
+      "こう"
      ],
      [
-      "に"
-     ],
-     [
-      "入",
-      "い"
-     ],
-     [
-      "れました。"
+      "はやめなさい。"
      ]
     ]
    },
@@ -136903,42 +136934,51 @@
     ]
    },
    {
-    "ja": "交通渋滞は１時間続いた。",
-    "en": "The traffic jam lasted one hour.",
+    "ja": "彼は妻の無駄遣いに渋い顔をする。",
+    "en": "He frowns on his wife's wasting money.",
     "furigana": [
      [
-      "交",
-      "こう"
+      "彼",
+      "かれ"
      ],
      [
-      "通",
-      "つう"
+      "は"
+     ],
+     [
+      "妻",
+      "つま"
+     ],
+     [
+      "の"
+     ],
+     [
+      "無",
+      "む"
+     ],
+     [
+      "駄",
+      "だ"
+     ],
+     [
+      "遣",
+      "づか"
+     ],
+     [
+      "いに"
      ],
      [
       "渋",
-      "じゅう"
+      "しぶ"
      ],
      [
-      "滞",
-      "たい"
+      "い"
      ],
      [
-      "は１"
+      "顔",
+      "かお"
      ],
      [
-      "時",
-      "じ"
-     ],
-     [
-      "間",
-      "かん"
-     ],
-     [
-      "続",
-      "つづ"
-     ],
-     [
-      "いた。"
+      "をする。"
      ]
     ]
    }
@@ -142530,6 +142570,86 @@
       "をした。"
      ]
     ]
+   },
+   {
+    "ja": "その物理学者は核融合の潜在的な危険性に気づいていた。",
+    "en": "The physicist was aware of the potential danger of nuclear fusion.",
+    "furigana": [
+     [
+      "その"
+     ],
+     [
+      "物",
+      "ぶつ"
+     ],
+     [
+      "理",
+      "り"
+     ],
+     [
+      "学",
+      "がく"
+     ],
+     [
+      "者",
+      "しゃ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "核",
+      "かく"
+     ],
+     [
+      "融",
+      "ゆう"
+     ],
+     [
+      "合",
+      "ごう"
+     ],
+     [
+      "の"
+     ],
+     [
+      "潜",
+      "せん"
+     ],
+     [
+      "在",
+      "ざい"
+     ],
+     [
+      "的",
+      "てき"
+     ],
+     [
+      "な"
+     ],
+     [
+      "危",
+      "き"
+     ],
+     [
+      "険",
+      "けん"
+     ],
+     [
+      "性",
+      "せい"
+     ],
+     [
+      "に"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "づいていた。"
+     ]
+    ]
    }
   ],
   "衰": [
@@ -144512,6 +144632,37 @@
      ],
      [
       "る。"
+     ]
+    ]
+   },
+   {
+    "ja": "私は健康に恵まれている。",
+    "en": "I am blessed with good health.",
+    "furigana": [
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "は"
+     ],
+     [
+      "健",
+      "けん"
+     ],
+     [
+      "康",
+      "こう"
+     ],
+     [
+      "に"
+     ],
+     [
+      "恵",
+      "めぐ"
+     ],
+     [
+      "まれている。"
      ]
     ]
    }
@@ -147608,6 +147759,43 @@
     ]
    }
   ],
+  "執": [
+   {
+    "ja": "彼は原案に固執した。",
+    "en": "He adhered to the original plan.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "原",
+      "げん"
+     ],
+     [
+      "案",
+      "あん"
+     ],
+     [
+      "に"
+     ],
+     [
+      "固",
+      "こ"
+     ],
+     [
+      "執",
+      "しつ"
+     ],
+     [
+      "した。"
+     ]
+    ]
+   }
+  ],
   "奉": [
    {
     "ja": "彼女はフロイトの信奉者だ。",
@@ -148967,43 +149155,6 @@
      ],
      [
       "いだ。"
-     ]
-    ]
-   }
-  ],
-  "執": [
-   {
-    "ja": "彼は原案に固執した。",
-    "en": "He adhered to the original plan.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "原",
-      "げん"
-     ],
-     [
-      "案",
-      "あん"
-     ],
-     [
-      "に"
-     ],
-     [
-      "固",
-      "こ"
-     ],
-     [
-      "執",
-      "しつ"
-     ],
-     [
-      "した。"
      ]
     ]
    }
@@ -152574,62 +152725,6 @@
     ]
    }
   ],
-  "茹": [
-   {
-    "ja": "卵を硬く茹でた。",
-    "en": "I hard-boiled an egg.",
-    "furigana": [
-     [
-      "卵",
-      "たまご"
-     ],
-     [
-      "を"
-     ],
-     [
-      "硬",
-      "かた"
-     ],
-     [
-      "く"
-     ],
-     [
-      "茹",
-      "ゆ"
-     ],
-     [
-      "でた。"
-     ]
-    ]
-   },
-   {
-    "ja": "卵を一つ茹でてよ。",
-    "en": "Boil one egg.",
-    "furigana": [
-     [
-      "卵",
-      "たまご"
-     ],
-     [
-      "を"
-     ],
-     [
-      "一",
-      "ひと"
-     ],
-     [
-      "つ"
-     ],
-     [
-      "茹",
-      "ゆ"
-     ],
-     [
-      "でてよ。"
-     ]
-    ]
-   }
-  ],
   "繍": [
    {
     "ja": "アイルランドは刺繍で有名である。",
@@ -152691,6 +152786,62 @@
      ],
      [
       "をもらった。"
+     ]
+    ]
+   }
+  ],
+  "茹": [
+   {
+    "ja": "卵を硬く茹でた。",
+    "en": "I hard-boiled an egg.",
+    "furigana": [
+     [
+      "卵",
+      "たまご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "硬",
+      "かた"
+     ],
+     [
+      "く"
+     ],
+     [
+      "茹",
+      "ゆ"
+     ],
+     [
+      "でた。"
+     ]
+    ]
+   },
+   {
+    "ja": "卵を一つ茹でてよ。",
+    "en": "Boil one egg.",
+    "furigana": [
+     [
+      "卵",
+      "たまご"
+     ],
+     [
+      "を"
+     ],
+     [
+      "一",
+      "ひと"
+     ],
+     [
+      "つ"
+     ],
+     [
+      "茹",
+      "ゆ"
+     ],
+     [
+      "でてよ。"
      ]
     ]
    }

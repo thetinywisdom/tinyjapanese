@@ -70,6 +70,11 @@ test('kanji parts are named for the shape a learner sees', () => {
   Object.assign(notThere, { 奏: '禾', 悔: '人' })
   // 𠂉 is ノ and 一; the 人 KRADFILE adds isn't there to find.
   for (const ch of [...'塩復乾祭傷腹']) notThere[ch] = '人'
+  // 失 and 雚 hold no 矢; 褱 and 幸 have no dotted lid; 粛 shows only its ヨ; 縄 has no 勹, 裁 no 厶.
+  Object.assign(notThere, { 鉄: '矢', 観: '矢', 権: '矢', 懐: '亠', 壊: '亠', 縄: '勹', 裁: '厶' })
+  for (const [ch, no] of [['執', '亠'], ['執', '立'], ['繍', '水'], ['繍', '隶'], ['轢', '冫']]) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
+  // ユ in 夬, 侯 and 為 is the katakana shape, not the snout radical 彐.
+  for (const c of courses) for (const k of c.kanji) for (const p of k.parts ?? []) if (p.char === 'ユ') expect(p.name, k.char).toBe('katakana yu')
   for (const ch of ['徐', '斜']) {
     expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('禾')
     expect(card(ch).parts?.map((p) => p.char), ch).toContain('木')
@@ -121,6 +126,9 @@ test('covered words show the same split as everywhere else', () => {
   expect(n1c.examples['遜'].map((e) => e.ja)).toContain('彼の謙遜さは賞賛に値する。')
   expect(n1c.examples['懐'].map((e) => e.ja)).toContain('彼は懐が暖かいらしい。')
   expect(n2c.examples['令'].map((e) => e.ja)).toContain('私の命令は絶対だ。')
+  // Round 10: sentences that show the card's own meaning, not only one fixed word.
+  for (const [ch, ja] of [['恵', '私は健康に恵まれている。'], ['慢', '彼は弟が自慢だった。'], ['抵', '無駄な抵抗はやめなさい。'], ['興', '私は歴史に興味がある。'], ['織', '私の祖母ははたを織るのが好きだ。'], ['邪', '殺人は邪悪な犯罪である。'], ['渋', '彼は妻の無駄遣いに渋い顔をする。'], ['節', '春は楽しい季節だ。']])
+    expect(n1c.examples[ch].map((e) => e.ja), ch).toContain(ja)
   // 好況 and 一別 dropped glosses that matched a different word's noun.
   expect(n1c.words.find((w) => w.id === '1277620')!.meaning).not.toContain('prosperity')
   expect(n1c.words.find((w) => w.id === '1166400')!.meaning).not.toContain('separation')
@@ -249,6 +257,35 @@ test('kanji and word meanings that mean the same never show up together as two r
     [wordMeaning('共感する'), wordMeaning('同感')],
     [wordMeaning('勘違いする'), wordMeaning('行き違い')],
     [wordMeaning('脅かす'), wordMeaning('驚かす')],
+    // Round 10.
+    [kanjiMeaning('尽'), wordMeaning('無くなる')],
+    [kanjiMeaning('戯'), kanjiMeaning('弄')],
+    [wordMeaning('悩ましい'), kanjiMeaning('煩')],
+    [wordMeaning('親しむ'), kanjiMeaning('馴')],
+    [wordMeaning('憤慨する'), wordMeaning('恨み')],
+    [wordMeaning('待遇する'), wordMeaning('扱い')],
+    [wordMeaning('感触'), wordMeaning('心地')],
+    [wordMeaning('合わせ'), wordMeaning('組み合わせ')],
+    [wordMeaning('対談する'), wordMeaning('話し合い')],
+    [wordMeaning('並列する'), wordMeaning('平行する')],
+    [wordMeaning('教習する'), wordMeaning('教え')],
+    [wordMeaning('定める'), wordMeaning('確定する')],
+    [wordMeaning('片付け'), wordMeaning('済ます')],
+    [wordMeaning('合同する'), wordMeaning('合流する')],
+    [wordMeaning('停止する'), wordMeaning('不通')],
+    [wordMeaning('抗議する'), wordMeaning('異議')],
+    [wordMeaning('逃げ出す'), wordMeaning('逃れる')],
+    [wordMeaning('気立て'), wordMeaning('人格')],
+    [wordMeaning('心情'), wordMeaning('心地')],
+    [wordMeaning('繋がり'), wordMeaning('間柄')],
+    [wordMeaning('打撃'), kanjiMeaning('撲')],
+    [wordMeaning('経路'), kanjiMeaning('径')],
+    [wordMeaning('化ける'), wordMeaning('化する')],
+    [wordMeaning('合わす'), wordMeaning('組み合わせる')],
+    [wordMeaning('治まる'), wordMeaning('弱まる')],
+    [wordMeaning('非'), wordMeaning('錯誤')],
+    [wordMeaning('無くす'), wordMeaning('取り除く')],
+    [wordMeaning('取り扱う'), wordMeaning('対処する')],
     // Round 9.
     [wordMeaning('終了する'), wordMeaning('仕上がる')],
     [wordMeaning('片付ける'), wordMeaning('清掃する')],

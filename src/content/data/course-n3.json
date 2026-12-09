@@ -8389,7 +8389,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     }
    ],
    "grade": 3,
@@ -10180,7 +10180,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     }
    ],
    "grade": 4,
@@ -12915,10 +12915,6 @@
     {
      "char": "隹",
      "name": "small bird"
-    },
-    {
-     "char": "矢",
-     "name": "arrow"
     }
    ],
    "grade": 4,
@@ -21658,10 +21654,6 @@
     }
    ],
    "parts": [
-    {
-     "char": "矢",
-     "name": "arrow"
-    },
     {
      "char": "木",
      "name": "tree"
