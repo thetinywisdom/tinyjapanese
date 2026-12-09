@@ -108,12 +108,12 @@ export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
   })
 }
 
-/** One gloss item as a learner reads it: no case, one kind of ellipsis, hyphens as spaces, one space between words, no leading "to", "be", "the" or "a". */
+/** One gloss item as a learner reads it: no case, one kind of ellipsis, hyphens as spaces, one space between words, no leading "to", "be", "the" or "a", however many ("to be sold out" is "sold out"). */
 const plain = (x: string) =>
   x
     .replace(/\s+/g, ' ')
     .trim()
-    .replace(/^(?:to|be|the|an?) /, '')
+    .replace(/^(?:(?:to|be|the|an?) )+/, '')
 
 /**
  * The words of a meaning as a learner reads them, so two glosses that mean the same are never both choices.
