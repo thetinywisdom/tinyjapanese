@@ -29,6 +29,31 @@ module.exports = {
     { type: 'text', lines: [T('579', 'num'), T('grammar patterns.', 't-l'), T('N2 and N1 grammar <span class="tag">Beta</span>', 't-s soft')] },
     { type: 'text', lines: [T('100', 'num'), T('verbs to practice.', 't-l'), T('Every form has its rule.', 't-l soft')] },
     { type: 'close', brand: true, lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
+  // Post 1 "My story", final copy from the Writer (2026-12-09). Same words in all 3; only the look changes.
+  'post-1-review/a-quiet-pages': { slides: [
+    { type: 'text', lines: [T('{漢|かん}{字|じ}は{分|わ}かる。でも…', 'jp jp-line'), T('I knew N3 kanji.', 't-l'), T('But I could barely put a sentence together.', 't-l soft')] },
+    { type: 'text', lines: [T('For more than two years, my Japanese was stuck.', 't-l')] },
+    { type: 'text', lines: [T('I tried apps, online courses and lessons.', 't-l'), T('I still felt like I was not going anywhere.', 't-l soft')] },
+    { type: 'text', lines: [T('Then I found what works for me.', 't-l'), T('My tutor asks a question.', 't-l soft'), T('I answer.', 't-l soft')] },
+    { type: 'text', lines: [T("She tells me what's right, what's wrong, and why.", 't-l'), T('The "why" was the part I was missing.', 't-l soft')] },
+    { type: 'text', lines: [T('But I could not learn that way on my own.', 't-l soft'), T('So I made Komichi.', 't-l')] },
+    { type: 'shot', label: 'Learn from every exercise.', big: true, img: 'hint', w: 840 } ] },
+  'post-1-review/b-japanese-first': { slides: [
+    { type: 'text', lines: [T('{漢|かん}{字|じ}は{分|わ}かる。<br>でも…', 'jp jp-hero ruby fit'), T('I knew N3 kanji. But I could barely put a sentence together.', 't-m soft')] },
+    { type: 'text', lines: [T('For more than two years, my Japanese was stuck.', 't-xl')] },
+    { type: 'text', lines: [T('I tried apps, online courses and lessons.', 't-l'), T('I still felt like I was not going anywhere.', 't-l soft')] },
+    { type: 'text', lines: [T('Then I found what works for me.', 't-l'), T('My tutor asks a question.', 't-l soft'), T('I answer.', 't-l soft')] },
+    { type: 'text', lines: [T("She tells me what's right, what's wrong, and <b>why</b>.", 't-l'), T('The "why" was the part I was missing.', 't-l soft')] },
+    { type: 'text', lines: [T('But I could not learn that way on my own.', 't-l soft'), T('So I made Komichi.', 't-l')] },
+    { type: 'shot', label: 'Learn from every exercise.', big: true, img: 'hint', w: 840 } ] },
+  'post-1-review/c-logo-reveal': { slides: [
+    { type: 'text', lines: [T('{漢|かん}{字|じ}は{分|わ}かる。<br>でも…', 'jp jp-hero ruby fit'), T('I knew N3 kanji. But I could barely put a sentence together.', 't-m soft')] },
+    { type: 'text', lines: [T('For more than two years, my Japanese was stuck.', 't-xl')] },
+    { type: 'text', lines: [T('I tried apps, online courses and lessons.', 't-l'), T('I still felt like I was not going anywhere.', 't-l soft')] },
+    { type: 'text', lines: [T('Then I found what works for me.', 't-l'), T('My tutor asks a question.', 't-l soft'), T('I answer.', 't-l soft')] },
+    { type: 'text', lines: [T("She tells me what's right, what's wrong, and <b>why</b>.", 't-l'), T('The "why" was the part I was missing.', 't-l soft')] },
+    { type: 'close', lines: [T('But I could not learn that way on my own.', 't-m soft'), T('So I made Komichi.', 't-m')] },
+    { type: 'shot', label: 'Learn from every exercise.', big: true, img: 'hint', w: 840 } ] },
   'x': { size: [1600, 900], slides: [{ name: 'lesson', type: 'x', w: 600 }] },
   // Storyboard: Post 1 in three styles (copy from the Writer, 2026-12-08)
   'storyboard-post-1/a-quiet-page': { slides: [
@@ -54,16 +79,16 @@ module.exports = {
     { type: 'close', lines: [T('So I made Komichi.', 't-m'), T('It teaches kanji, verb forms and grammar together.', 't-m soft')] } ] },
   // Storyboard: Post 5 "A week away", three layouts
   'storyboard-post-5/a-two-slides-card': { slides: [
-    { type: 'text', lines: [T('{久|ひさ}しぶり。', 'jp jp-hero ruby'), T("It's been a while.", 't-s soft'), T('I took a week off.<br>This is what was waiting.', 't-m')] },
+    { type: 'text', lines: [T('{久|ひさ}しぶり。', 'jp jp-hero ruby fit'), T("It's been a while.", 't-s soft'), T('I took a week off.<br>This is what was waiting.', 't-m')] },
     { type: 'shot', nolabel: true, img: 'week-review', w: 888 } ] },
   'storyboard-post-5/b-one-image': { slides: [
     { type: 'shot', label: '<span class="jp" style="font-size:120px;line-height:190px;margin:0">{久|ひさ}しぶり。</span><br><span class="soft" style="font-size:52px;line-height:64px;display:block">It\'s been a while.</span><span style="font-size:64px;line-height:76px;display:block;margin-top:24px">I took a week off.<br>This is what was waiting.</span>', big: true, img: 'week-review', w: 760 } ] },
   'storyboard-post-5/c-two-slides-today': { slides: [
-    { type: 'text', lines: [T('{久|ひさ}しぶり。', 'jp jp-hero ruby'), T("It's been a while.", 't-s soft'), T('I took a week off.<br>This is what was waiting.', 't-m')] },
+    { type: 'text', lines: [T('{久|ひさ}しぶり。', 'jp jp-hero ruby fit'), T("It's been a while.", 't-s soft'), T('I took a week off.<br>This is what was waiting.', 't-m')] },
     { type: 'shot', nolabel: true, img: 'week-today', cls: 'screen', w: 500 } ] },
   // Post 5, "at your own pace": three options from the Writer (2026-12-09)
   'post-5-options/a-sukoshizutsu': { slides: [
-    { type: 'text', lines: [T('{少|すこ}しずつ。', 'jp jp-hero ruby'), T('Little by little.', 't-s soft'), T('Learn 5.<br>Then 5 more, or stop.', 't-m')] },
+    { type: 'text', lines: [T('{少|すこ}しずつ。', 'jp jp-hero ruby fit'), T('Little by little.', 't-s soft'), T('Learn 5.<br>Then 5 more, or stop.', 't-m')] },
     { type: 'shot', nolabel: true, img: 'lessonend', w: 540 } ] },
   'post-5-options/b-yukkuri': { slides: [
     { type: 'text', lines: [T('ゆっくり。', 'jp jp-hero'), T('Slowly is fine.', 't-s soft'), T('Reviews come in short rounds. Start one when you want.', 't-m')] },
@@ -109,7 +134,7 @@ module.exports = {
     { type: 'close', brand: true, lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
   // Post 6, story version (copy from the content strategist, 2026-12-09): problem, twist, then the numbers
   'post-6-story': { slides: [
-    { type: 'text', lines: [T('{漢字|かんじ}', 'jp jp-hero ruby'), T('I knew N3 kanji.', 't-m'), T('I still could not make a sentence.', 't-m soft')] },
+    { type: 'text', lines: [T('{漢字|かんじ}', 'jp jp-hero ruby fit'), T('I knew N3 kanji.', 't-m'), T('I still could not make a sentence.', 't-m soft')] },
     { type: 'text', lines: [T('I tried apps, courses and lessons.', 't-l'), T('Each one taught me only one thing.', 't-l soft')] },
     { type: 'text', lines: [T('Then I saw the real problem.', 't-m'), T('It was not kanji.', 't-m'), T('I did not know the grammar or the verb forms.', 't-m soft')] },
     { type: 'text', lines: [T('So I put all of it in one place.', 't-l'), T('That is Komichi.', 't-l soft')] },
@@ -117,7 +142,7 @@ module.exports = {
     { type: 'stats', stats: [{ n: '579', l: 'grammar patterns', sub: 'N2 and N1 grammar <span class="tag">Beta</span>', img: 'row-grammar', w: 860 }, { n: '100', l: 'verbs to practice', sub: 'Every form with its rule.', img: 'row-verbs', w: 860 }] },
     { type: 'close', brand: true, lines: [T('Learn it all at your own pace.', 't-m'), T('Free up to N5.', 't-m soft'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
   'post-6-review/b-one-by-one': { slides: [
-    { type: 'text', lines: [T('{漢字|かんじ}', 'jp jp-hero ruby'), T('I knew N3 kanji.', 't-m'), T('I still could not make a sentence.', 't-m soft')] },
+    { type: 'text', lines: [T('{漢字|かんじ}', 'jp jp-hero ruby fit'), T('I knew N3 kanji.', 't-m'), T('I still could not make a sentence.', 't-m soft')] },
     { type: 'text', lines: [T('I tried apps, courses and lessons.', 't-l'), T('Each one taught me only one thing.', 't-l soft')] },
     { type: 'text', lines: [T('Then I saw the real problem.', 't-m'), T('It was not kanji.', 't-m'), T('I did not know the grammar or the verb forms.', 't-m soft')] },
     { type: 'text', lines: [T('So I put all of it in one place.', 't-l'), T('That is Komichi.', 't-l soft')] },
@@ -128,7 +153,7 @@ module.exports = {
     { type: 'text', lines: [T('100', 'num'), T('verbs to practice', 't-l'), T('Every form with its rule.', 't-l soft')], img: 'row-verbs', imgw: 888 },
     { type: 'close', brand: true, lines: [T('Learn it all at your own pace.', 't-m'), T('Free up to N5.', 't-m soft'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
   'post-6-review/c-rows-tell-the-story': { slides: [
-    { type: 'text', lines: [T('{漢字|かんじ}', 'jp jp-hero ruby'), T('I knew N3 kanji.', 't-m'), T('I still could not make a sentence.', 't-m soft')], img: 'row-kanji-n3', imgw: 888 },
+    { type: 'text', lines: [T('{漢字|かんじ}', 'jp jp-hero ruby fit'), T('I knew N3 kanji.', 't-m'), T('I still could not make a sentence.', 't-m soft')], img: 'row-kanji-n3', imgw: 888 },
     { type: 'text', lines: [T('I tried apps, courses and lessons.', 't-l'), T('Each one taught me only one thing.', 't-l soft')] },
     { type: 'text', lines: [T('Then I saw the real problem.', 't-m'), T('It was not kanji.', 't-m'), T('I did not know the grammar or the verb forms.', 't-m soft')], img: 'row-grammar-n3', imgw: 888 },
     { type: 'text', lines: [T('So I put all of it in one place.', 't-l'), T('That is Komichi.', 't-l soft')] },
