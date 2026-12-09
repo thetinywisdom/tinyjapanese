@@ -47,7 +47,7 @@ test('each item is saved as soon as its questions are done', async () => {
 test('a direct link with nothing ready says so and points to learning', () => {
   seedProgress(course.kanji.slice(0, 3).map((k) => learnItem(kanjiId(k.char), Date.now())))
   renderWithProgress(<Review />, '/review')
-  expect(screen.getByText("You’re all caught up")).toBeInTheDocument()
+  expect(screen.getByText("You’ve reviewed everything for now.")).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('href', '/learn')
   expect(screen.getByRole('link', { name: 'Back to Today' })).toHaveAttribute('href', '/')
   expect(screen.getByRole('button', { name: 'Practice anyway' })).toBeInTheDocument()
