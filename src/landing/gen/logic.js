@@ -4,7 +4,6 @@
 // Hand-edited since: suDone sends the sign-up (sendSignup) before it says "You're on the list".
 import { sendSignup } from '../signup'
 export default function makeLogic(DCLogic) {
-var DK_AREAS = [["kanji", "kanji lesson", ["The Komichi lesson teaching the kanji 日: day; sun, its readings and an example sentence.", "The Komichi lesson teaching the kanji 月: month; moon, its readings and an example sentence.", "The Komichi lesson teaching the kanji 木: tree; wood, its readings and an example sentence."]], ["verb", "verb form lesson", ["The Komichi lesson teaching the polite form of ru-verbs: drop る, then add ます, as in 食べる to 食べます.", "The Komichi lesson teaching the polite form of u-verbs: change the last sound to the い row, then add ます.", "The Komichi lesson teaching the polite forms of する and 来る: します and 来ます."]], ["grammar", "grammar lesson", ["The Komichi lesson teaching 〜です, is, am, are (polite), with how it's built and example sentences.", "The Komichi lesson teaching 〜ではありません, is not (polite), with how it's built and example sentences.", "The Komichi lesson teaching 〜でした, was, were (polite), with how it's built and example sentences."]]];
 var LV_STAIR = [{"text": "あ", "level": "Hiragana", "options": ["o", "a", "me"], "answer": "a", "romaji": "a"}, {"text": "カ", "level": "Katakana", "options": ["ra", "ka", "wa"], "answer": "ka", "romaji": "ka"}, {"text": "毎日", "level": "N5", "options": ["まいあさ", "まいにち", "なんにち"], "answer": "まいにち", "meaning": "every day"}, {"text": "運動", "level": "N4", "options": ["うんてん", "うんどう", "うんよう"], "answer": "うんどう", "meaning": "exercise"}, {"text": "情報", "level": "N3", "options": ["じょうほう", "じょうぶ", "しょうほう"], "answer": "じょうほう", "meaning": "information"}, {"text": "構造", "level": "N2", "options": ["こうそう", "こうぞく", "こうぞう"], "answer": "こうぞう", "meaning": "structure"}, {"text": "曖昧", "level": "N1", "options": ["あいまい", "えいまい", "あいみ"], "answer": "あいまい", "meaning": "vague"}];
 var LV_N = 7, LV_SIZE = 96, LV_DX = 115, LV_DY = 31, LV_T = 72, LV_K = 34 / 96, LV_START_MAX = 6;
 var LV_WM = { left: -149.25, top: 114, nameLeft: -22.75, nameWidth: 172 }, LV_NAME_H = (172 * 1563) / 6903;
@@ -88,7 +87,7 @@ function hitBlank(x, y) {
 }
 
 class Component extends DCLogic {
-  constructor(a, b) { super(a, b); this.state = Object.assign({ su: 'email', suEmail: '',  dk: [0, 1, 2].map(function () { return { top: 0, tk: 0, slot: 0, oid: 0, outs: [null, null, null] }; }), lvx: { k: 'w' }, lvPicks: {}, lvBurst: null, lvTk: 0, lvOk: 0, lvSc: 1,joined: false, lv: -1, copied: false, phase: 'scatter', round: 0, cyc: 0, entered: false, landed: false, placed: false, wrong: null, drag: -1, dx: 0, dy: 0, over: false, hop: 0, burst: 0, wig: 0, touched: false, busy: false, done: false, wf: (window.innerWidth >= 1024 || window.innerWidth >= 584), fsc: Math.min(1, ((window.innerWidth >= 1024 || window.innerWidth >= 584) ? 1 : (window.innerWidth - 32) / 358)), }, INIT); }
+  constructor(a, b) { super(a, b); this.state = Object.assign({ su: 'email', suEmail: '',  lvx: { k: 'w' }, lvPicks: {}, lvBurst: null, lvTk: 0, lvOk: 0, lvSc: 1,joined: false, lv: -1, copied: false, phase: 'scatter', round: 0, cyc: 0, entered: false, landed: false, placed: false, wrong: null, drag: -1, dx: 0, dy: 0, over: false, hop: 0, burst: 0, wig: 0, touched: false, busy: false, done: false, wf: (window.innerWidth >= 1024 || window.innerWidth >= 584), fsc: Math.min(1, ((window.innerWidth >= 1024 || window.innerWidth >= 584) ? 1 : (window.innerWidth - 32) / 358)), }, INIT); }
 
 
 
@@ -212,95 +211,35 @@ class Component extends DCLogic {
     return V;
   }
 
-  dkToss(d, dir, fx, fr, fromKey) {
-    var all = this.state.dk.slice(); var o = Object.assign({}, all[d]); var outs = o.outs.slice();
-    var sl = o.slot, id = o.oid + 1;
-    outs[sl] = { card: o.top, dir: dir, fx: fx || 0, fr: fr || 0, id: id };
-    o.oid = id; o.slot = (sl + 1) % 3; o.top = (o.top + 1) % 3; o.tk = o.tk + 1; o.outs = outs; all[d] = o;
-    this._dkNud = this._dkNud || {}; this._dkNud[d] = true;
-    this.setState({ dk: all });
-    var me = this;
-    setTimeout(function () { var a2 = me.state.dk.slice(); var o2 = Object.assign({}, a2[d]); var ou = o2.outs.slice(); if (ou[sl] && ou[sl].id === id) { ou[sl] = null; o2.outs = ou; a2[d] = o2; me.setState({ dk: a2 }); } }, 420);
-    if (fromKey) setTimeout(function () { var el = document.querySelector('#dk' + d + ' .dkt11'); if (el) el.focus({ preventScroll: true }); }, 40);
-  }
-  dkDown(d, e) {
-    if (e.button > 0) return;
-    var el = e.currentTarget; el.classList.remove('dknud11');
-    this._dkNud = this._dkNud || {}; this._dkNud[d] = true;
-    this._dk = { d: d, el: el, id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, rot: 0, drag: false, moved: 0, pts: [[e.clientX, performance.now()]], w: el.offsetWidth || 347 };
-    el.style.transition = '';
-  }
-  dkMove(d, e) {
-    var g = this._dk; if (!g || g.d !== d || g.id !== e.pointerId) return;
-    var dx = e.clientX - g.x0, dy = e.clientY - g.y0;
-    g.moved = Math.max(g.moved, Math.abs(dx) + Math.abs(dy));
-    if (!g.drag) {
-      if (Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(dy)) { g.drag = true; try { g.el.setPointerCapture(g.id); } catch (x) {} }
-      else if (Math.abs(dy) > 10) { this._dk = null; return; }
-      else return;
-    }
-    g.el.style.zIndex = '6'; g.dx = dx; g.rot = Math.max(-12, Math.min(12, dx / (0.7 * g.w) * 8));
-    g.pts.push([e.clientX, performance.now()]); if (g.pts.length > 5) g.pts.shift();
-    g.el.style.translate = dx + 'px 0'; g.el.style.rotate = g.rot + 'deg';
-  }
-  dkBack(g) {
-    var el = g.el; el.style.transition = 'translate 200ms cubic-bezier(0.23,1,0.32,1), rotate 200ms cubic-bezier(0.23,1,0.32,1)';
-    el.style.translate = '0px 0'; el.style.rotate = '0deg';
-    setTimeout(function () { el.style.transition = ''; el.style.translate = ''; el.style.rotate = ''; el.style.zIndex = ''; }, 220);
-  }
-  dkUp(d, e) {
-    var g = this._dk; if (!g || g.d !== d || g.id !== e.pointerId) return; this._dk = null;
-    if (!g.drag) { if (g.moved < 10) this.dkToss(d, -1, 0, 0); return; }
-    var p0 = g.pts[0], p1 = g.pts[g.pts.length - 1], v = (p1[1] - p0[1]) > 0 ? (p1[0] - p0[0]) / (p1[1] - p0[1]) : 0;
-    var dir = g.dx < 0 ? -1 : 1;
-    if (Math.abs(g.dx) > g.w * 0.25 || (Math.abs(v) > 0.11 && (v < 0 ? -1 : 1) === dir && Math.abs(g.dx) > 16)) {
-      g.el.style.translate = ''; g.el.style.rotate = ''; this.dkToss(d, dir, g.dx, g.rot);
-    } else this.dkBack(g);
-  }
-  dkCancel(d, e) { var g = this._dk; if (!g || g.d !== d) return; this._dk = null; if (g.drag) this.dkBack(g); }
-  dkKey(d, e) {
-    var k = e.key;
-    if (k === 'Enter' || k === ' ' || k === 'ArrowLeft') { e.preventDefault(); this.dkToss(d, -1, 0, 0, true); }
-    else if (k === 'ArrowRight') { e.preventDefault(); this.dkToss(d, 1, 0, 0, true); }
-  }
-  dkWatch() {
-    if (!window.IntersectionObserver) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var me = this; this._dkNud = this._dkNud || {};
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (!en.isIntersecting) return; io.unobserve(en.target);
-        var d = Number(en.target.id.slice(2));
-        setTimeout(function () {
-          if (me._dkNud[d]) return; me._dkNud[d] = true;
-          var el = en.target.querySelector('.dkt11'); if (!el) return;
-          el.classList.add('dknud11'); el.addEventListener('animationend', function f() { el.classList.remove('dknud11'); el.removeEventListener('animationend', f); });
-        }, 500 + d * 140);
+  fanWatch() {
+    var st = document.getElementById('fan12'); if (!st) return;
+    var pin = st.querySelector('.fanpin12'), cards = Array.prototype.slice.call(st.querySelectorAll('.fanc12')), labs = Array.prototype.slice.call(st.querySelectorAll('.fanl12'));
+    var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+    var cl = function (x) { return Math.min(1, Math.max(0, x)); }, ease = function (x) { return 1 - Math.pow(1 - x, 3); };
+    var seg = function (p, a, b) { return ease(cl((p - a) / (b - a))); };
+    var queued = false;
+    function frame() {
+      queued = false;
+      if (rm.matches) { cards.concat(labs).forEach(function (e) { e.style.transform = ''; e.style.opacity = ''; e.style.width = ''; }); return; }
+      var r = st.getBoundingClientRect(); if (r.bottom < -50 || r.top > window.innerHeight + 50) return;
+      var p = cl(-r.top / (r.height - window.innerHeight)), W = pin.clientWidth, H = pin.clientHeight, n = W < 760;
+      var w = n ? Math.min(220, W * 0.52, H * 0.26) : Math.min(230, W * 0.18, H * 0.26), gap = n ? 0 : Math.min(W / 3, w * 2.1), cy = H * (n ? 0.6 : 0.62);
+      var mh = [0, 0, 0];
+      cards.forEach(function (c) {
+        var g = +c.dataset.g, i = +c.dataset.i; c.style.width = w + 'px'; var h = c.offsetHeight; if (h > mh[g]) mh[g] = h;
+        var t = seg(p, 0.03 + g * 0.3 + i * 0.04, 0.15 + g * 0.3 + i * 0.04), out = n && g < 2 ? seg(p, 0.31 + g * 0.3, 0.41 + g * 0.3) : 0;
+        var x = W / 2 - w / 2 + (g - 1) * gap + (i - 1) * w * 0.32, y = cy - h / 2 + Math.abs(i - 1) * 10 + (1 - t) * (H * 0.55 + h) - out * H * 0.9;
+        c.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + ((i - 1) * 7 + (1 - t) * (i - 1) * 10) + 'deg)'; c.style.zIndex = g * 3 + i + 1;
       });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.dk11').forEach(function (el) { io.observe(el); });
-  }
-  dkVals() {
-    var V = {}, me = this;
-    this.state.dk.forEach(function (o, d) {
-      var a = DK_AREAS[d][0], kind = DK_AREAS[d][1], moving = o.tk > 0;
-      V['dk' + d + 'a'] = o.tk % 2 === 0; V['dk' + d + 'b'] = o.tk % 2 === 1;
-      V['dk' + d + 'tc'] = moving ? 'dkin11' : ''; V['dk' + d + 'p1'] = moving ? 'dkup11' : ''; V['dk' + d + 'p2'] = moving ? 'dknew11' : '';
-      V['dk' + d + 'c'] = 'ci11-' + a + '-' + o.top;
-      V['dk' + d + 'lbl'] = DK_AREAS[d][2][o.top] + ' Next ' + kind + ': tap, swipe, or press Enter.';
-      V['dk' + d + 'alt'] = moving ? DK_AREAS[d][2][o.top] : '';
-      for (var k = 0; k < 3; k++) {
-        var x = o.outs[k];
-        V['dk' + d + 'o' + k] = !!x;
-        V['dk' + d + 'o' + k + 'cls'] = x ? (x.dir < 0 ? 'dkoutL11' : 'dkoutR11') : '';
-        V['dk' + d + 'o' + k + 'st'] = x ? ('--fx:' + x.fx + 'px;--fr:' + x.fr + 'deg') : '';
-        V['dk' + d + 'o' + k + 'c'] = x ? ('ci11-' + a + '-' + x.card) : '';
-      }
-      V['dkDown' + d] = function (e) { me.dkDown(d, e); }; V['dkMove' + d] = function (e) { me.dkMove(d, e); };
-      V['dkUp' + d] = function (e) { me.dkUp(d, e); }; V['dkCancel' + d] = function (e) { me.dkCancel(d, e); };
-      V['dkKey' + d] = function (e) { me.dkKey(d, e); };
-    });
-    return V;
+      labs.forEach(function (l) {
+        var g = +l.dataset.g, t = seg(p, 0.21 + g * 0.3, 0.27 + g * 0.3), out = n && g < 2 ? seg(p, 0.31 + g * 0.3, 0.36 + g * 0.3) : 0;
+        l.style.opacity = t * (1 - out); l.style.transform = 'translate(' + (W / 2 + (g - 1) * gap - l.offsetWidth / 2) + 'px,' + (cy + mh[g] / 2 + 22 + (1 - t) * 16) + 'px)';
+      });
+    }
+    function req() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
+    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req);
+    if (rm.addEventListener) rm.addEventListener('change', req);
+    frame();
   }
 
   suInput(sc) { return document.querySelector(sc === 'h' ? '#emh11' : '#emf11'); }
@@ -340,7 +279,7 @@ class Component extends DCLogic {
     var i = (bs.indexOf(e.currentTarget) + d + bs.length) % bs.length; this.setState({ lv: i }); bs[i].focus();
   }
   componentDidMount() {
-    this.dkWatch();
+    this.fanWatch();
     this.lvWatch();
     this.reveal();
     this.rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -428,7 +367,7 @@ class Component extends DCLogic {
   renderVals() {
     var s = this.state;
     G = s.wf ? GW : GN;
-    var LVV = Object.assign(this.lvVals(), this.dkVals());
+    var LVV = this.lvVals();
     return Object.assign(LVV, {
       suE: s.su === 'email' ? '' : 'display:none', suLevel: s.su === 'level', suEmail: s.suEmail, suNo: (s.lv < 0 || s.suBusy) ? 'true' : 'false', suBusy: s.suBusy ? 'true' : 'false', suErr: !!s.suErr, onLvKey: (e) => this.lvKey(e),
       onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
