@@ -47,6 +47,14 @@ p{text-wrap:balance}
 p .jp{white-space:nowrap}
 .shot img.screen{border-radius:40px;outline:2px solid var(--border);outline-offset:-1px}
 .shot img.fade{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+/* several numbers on one slide, each with its real row of tiles */
+.stats .body{gap:40px}
+.stat{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.stat .head{display:flex;align-items:baseline;gap:24px;flex-wrap:wrap}
+.stat .n{font-size:120px;line-height:120px;letter-spacing:-.03em;font-weight:700}
+.stat .l{font-size:56px;line-height:64px}
+.stat .sub{font-size:44px;line-height:52px;font-weight:500;color:var(--muted)}
+.stat img{display:block}
 /* closing */
 .close .body{gap:64px}
 /* logo: same geometry as src/components/Logo.tsx */
@@ -76,6 +84,7 @@ const lines=(a)=>a.map(l=>`<p class="${l.c}">${ruby(l.t)}</p>`).join('')
 let h=''
 const pic=()=>q.img?`<img class="${q.imgcls||''}" src="shots/${q.img}-${q.mode}.png" style="${q.imgw?`width:${q.imgw}px`:''};${q.imgh?`height:${q.imgh}px`:''};align-self:flex-start;display:block">`:''
 if(q.type==='text') h=`<div class="slide ${q.top?'top':''}"><div class="body">${q.pre?pic():''}${lines(q.lines)}${q.pre?'':pic()}</div>${foot()}</div>`
+if(q.type==='stats') h=`<div class="slide stats"><div class="body">${q.stats.map(x=>`<div class="stat"><div class="head"><span class="n">${x.n}</span><span class="l">${ruby(x.l)}</span></div>${x.sub?`<p class="sub">${ruby(x.sub)}</p>`:''}<img src="shots/${x.img}-${q.mode}.png" style="width:${x.w||560}px"></div>`).join('')}</div>${foot()}</div>`
 if(q.type==='shot') h=`<div class="slide shot"><div class="body">${q.above?`<p class="jp jp-line" style="align-self:flex-start;margin-bottom:-24px">${ruby(q.above)}</p>`:''}${q.nolabel?"":`<p class="label ${q.big?"big":""}">${ruby(q.label)}</p>`}<div class="frame"><img class="${q.cls||''}" src="shots/${q.img}-${q.mode}.png" style="width:${q.w}px"></div></div>${foot()}</div>`
 if(q.type==='close') h=`<div class="slide close"><div class="body">${logo(q.stone||96)}${q.brand?'<p class="url" style="margin-top:-24px;font-size:48px;line-height:56px">Know the kanji, then use them.</p>':''}${lines(q.lines)}</div>${q.url?`<div class="foot"><span class="url">getkomichi.com</span></div>`:'<div class="foot"></div>'}</div>`
 if(q.type==='profile') h=`<div class="center">${logo(q.stone,{kana:q.kana,word:false})}</div>`

@@ -107,6 +107,15 @@ module.exports = {
     { type: 'text', lines: [T('579', 'num'), T('grammar patterns.', 't-l'), T('N2 and N1 grammar <span class="tag">Beta</span>', 't-s soft')], img: 'row-grammar', imgw: 888 },
     { type: 'text', lines: [T('100', 'num'), T('verbs to practice.', 't-l'), T('Every form has its rule.', 't-l soft')], img: 'row-verbs', imgw: 888 },
     { type: 'close', brand: true, lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
+  // Post 6, story version (copy from the content strategist, 2026-12-09): problem, twist, then the numbers
+  'post-6-story': { slides: [
+    { type: 'text', lines: [T('{漢字|かんじ}', 'jp jp-hero ruby'), T('I knew N3 kanji.', 't-m'), T('I still could not make a sentence.', 't-m soft')] },
+    { type: 'text', lines: [T('I tried apps, courses and lessons.', 't-l'), T('Each one taught me only one thing.', 't-l soft')] },
+    { type: 'text', lines: [T('Then I saw the real problem.', 't-m'), T('It was not kanji.', 't-m'), T('I did not know the grammar or the verb forms.', 't-m soft')] },
+    { type: 'text', lines: [T('So I put all of it in one place.', 't-l'), T('That is Komichi.', 't-l soft')] },
+    { type: 'stats', stats: [{ n: '208', l: 'kana', img: 'row-kana', w: 600 }, { n: '2,012', l: 'kanji, N5 to N1', img: 'row-kanji', w: 600 }, { n: '4,960', l: 'words', img: 'row-words', w: 600 }] },
+    { type: 'stats', stats: [{ n: '579', l: 'grammar patterns', sub: 'N2 and N1 grammar <span class="tag">Beta</span>', img: 'row-grammar', w: 860 }, { n: '100', l: 'verbs to practice', sub: 'Every form with its rule.', img: 'row-verbs', w: 860 }] },
+    { type: 'close', brand: true, lines: [T('Learn it all at your own pace.', 't-m'), T('Free up to N5.', 't-m soft'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
   'post-6-options/c-one-real-tile': { slides: [
     { type: 'text', lines: [T("What's inside Komichi today", 't-xl')] },
     { type: 'text', lines: [T('208', 'num'), T('kana', 't-l')], pre: true, img: 'tile-kana', imgh: 340 },
