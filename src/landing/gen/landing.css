@@ -58,7 +58,7 @@ picture{display:contents}
 .only-w{display:none}.only-n{display:block}
 }
 @media (min-width:1024px) and (max-width:1279px){.h12{grid-template-columns:minmax(0,1fr) 460px;column-gap:48px}.h1-12{font-size:48px;line-height:56px}}
-@media (max-width:767px){.n12{justify-content:center;padding:16px 0 0}.pill12{display:none!important}}
+@media (max-width:767px){.n12{padding:12px 0}}
 @media (max-width:480px){.p12{padding:0 16px 40px}}
 @media (max-width:400px){.h1-12{font-size:32px;line-height:40px}}
 .under12{min-height:100px}
@@ -825,3 +825,17 @@ html.rvon .fin5[data-rv]{opacity:1;transform:none}
  .fcd12 i.now{width:20px;background:var(--lp-bandInk)}
 }
 @keyframes capIn12{from{opacity:0;transform:translateY(6px);filter:blur(4px)}}
+
+/* The nav stays at the top with the invite link. Once the page scrolls, it gets a frosted backing and a hairline. */
+.n12{position:sticky;top:0;z-index:50;isolation:isolate}
+.n12::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:color-mix(in srgb,var(--lp-page) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--lp-line);opacity:0;transition:opacity 200ms ease-out;pointer-events:none}
+.n12.stuck::before{opacity:1}
+#invite,#join{scroll-margin-top:96px}
+@media (max-width:767px){
+ .nr12{gap:8px}
+ .mdb12{width:36px;height:36px}
+ .pill12{height:40px!important;padding:0 14px!important;font-size:14px!important;line-height:20px!important;white-space:nowrap}
+}
+/* Phone: the mode switch is one button that offers the other mode; on the narrowest phones the stones stand for the name. */
+@media (max-width:767px){.md12{background:none;padding:0}.mdb12[aria-pressed=true]{display:none}.mdb12{color:var(--lp-ink);background:var(--lp-soft)}}
+@media (max-width:379px){.n12 [role=img] > div + *{display:none}}

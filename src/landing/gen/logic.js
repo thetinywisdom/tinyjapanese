@@ -223,6 +223,21 @@ class Component extends DCLogic {
     });
   }
   // Light is the default; dark only when the visitor picks it (the choice is remembered).
+  // The nav sticks to the top; its backing shows once the page has scrolled. Its invite link goes to the
+  // hero's email field (or the line saying you're on the list) and puts the cursor there.
+  navWatch() {
+    var nav = document.querySelector('.n12'); if (!nav) return;
+    var on = function () { nav.classList.toggle('stuck', window.scrollY > 8); };
+    window.addEventListener('scroll', on, { passive: true }); on();
+    var pill = nav.querySelector(".pill12");
+    if (pill) pill.addEventListener('click', function (e) {
+      var to = document.querySelector('#emh11') || document.querySelector('#invite [data-done]') || document.querySelector('#invite');
+      if (!to) return; e.preventDefault();
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      to.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'center' });
+      setTimeout(function () { to.focus({ preventScroll: true }); }, rm ? 0 : 450);
+    });
+  }
   modeInit() {
     var m = ''; try { m = localStorage.getItem('komichi-mode') || ''; } catch (e) {}
     if (m !== 'dark') m = 'light';
@@ -258,7 +273,7 @@ class Component extends DCLogic {
       });
       var max = Math.max(0, x - gapC + pad - W);
       geo0 = { n: n, mh: mh };
-      cap.style.top = Math.max(64, H / 2 - Math.max(mh[0], mh[1], mh[2]) / 2 + 12 - 76) + 'px';
+      cap.style.top = Math.max(88, H / 2 - Math.max(mh[0], mh[1], mh[2]) / 2 + 12 - 76) + 'px';
       labs.forEach(function (l) { var g = +l.dataset.g; l.style.transform = 'translate(' + lx[g] + 'px,' + (H / 2 - mh[g] / 2 + 12 - 36) + 'px)'; });
       geo = { W: W, H: H, w: w, pos: pos, max: max };
     }
@@ -468,6 +483,7 @@ class Component extends DCLogic {
   }
   componentDidMount() {
     this.modeInit();
+    this.navWatch();
     this.fanWatch();
     this.checkMount();
     this.reveal();
