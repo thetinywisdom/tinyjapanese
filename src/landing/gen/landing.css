@@ -860,8 +860,8 @@ html.rvon .fin5[data-rv]{opacity:1;transform:none}
 .foot5 a{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;box-sizing:border-box}
 @media (max-width:1023px){.foot5{flex-direction:row;justify-content:space-between;align-items:center;padding-top:8px;text-align:left}.foot5 a{font-size:16px;line-height:24px}}
 /* Errors under a field: ink, never red, with an icon. */
-.emerr14{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:0 20px;font-size:16px;line-height:24px;color:var(--lp-ink);text-align:left}
-.emerr14 svg{flex:none}
+.emerr14{display:flex;align-items:flex-start;gap:8px;margin:8px 0 0;padding:0 20px;font-size:16px;line-height:24px;color:var(--lp-ink);text-align:left}
+.emerr14 svg{flex:none;margin-top:4px}
 .emerr14[hidden]{display:none}
 input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .suq11+.emerr14,.chg8+.emerr14{padding:0}
@@ -877,6 +877,6 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 /* Option A: the first screen is the level check. Its result card asks for the email; the nav pill goes to #join. */
 .h12 #invite{display:none!important}
 .price14{grid-area:f;margin:16px 0 0;font-size:12px;line-height:16px;color:var(--lp-muted);text-wrap:pretty;text-align:left}
-@media (max-width:1023px){.h12 .h1-12{order:1}.h12 .sub12{order:2}.price14{order:3;text-align:inherit}.h12 .play12{order:4}}
-@media (max-width:599px){.h12 .play12{order:3;margin-top:24px}.price14{order:4;text-align:center}}
+@media (max-width:1023px){.h12 .h1-12{order:1}.h12 .sub12{order:2}.h12 .play12{order:3;margin-top:24px}.price14{order:4;text-align:center}}
 .mdb12{width:44px;height:44px}
+.sup13{text-wrap:balance}
