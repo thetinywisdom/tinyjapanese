@@ -908,3 +908,7 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 @media (min-width:1024px){.h12 .ofr{grid-area:f;margin:32px 0 0}.h12 .ofr .ofn{text-align:left}}
 .ofr .pc{padding:0 12px}
 @media (max-width:359px){.ofr .pc .row>span[aria-hidden]{flex-direction:column;align-items:center;gap:0}.ofr .pcard{padding-left:4px;padding-right:4px}.ofr .pc{padding:0 4px}}
+/* Footer: a column of rows, each at least 44px tall (links; later the support line and the opt-out). Under 768 the light/dark switch is the last row. */
+.foot5{flex-direction:column!important;align-items:stretch!important;row-gap:0!important}
+.foot5 .frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;min-height:44px;column-gap:16px}
+@media (max-width:767px){.foot5 .frow{justify-content:flex-start}.foot5 .fmd14{align-self:flex-start;margin:8px 0 0}}
