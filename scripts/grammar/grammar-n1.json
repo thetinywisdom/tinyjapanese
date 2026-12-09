@@ -948,7 +948,7 @@
   "id": "n1-ikanaru",
   "level": "N1",
   "pattern": "いかなる",
-  "meaning": "any, whatever kind of",
+  "meaning": "any, whatever (kind of)",
   "attach": "いかなる + noun (often + も / でも)",
   "note": "A formal どんな; with a negative it means \"no ... at all\".",
   "examples": [
@@ -1758,7 +1758,7 @@
   "id": "n1-dou-nimo-nai",
   "level": "N1",
   "pattern": "どうにも〜ない",
-  "meaning": "cannot (do) at all, no matter what",
+  "meaning": "cannot in any way, not at all, hopelessly",
   "attach": "どうにも + verb negative form",
   "note": "どうにもならない is a set phrase: \"nothing can be done about it\".",
   "examples": [
@@ -2748,7 +2748,7 @@
   "id": "n1-wo-mono-tomo-sezu",
   "level": "N1",
   "pattern": "〜をものともせず(に)",
-  "meaning": "in defiance of, undaunted by",
+  "meaning": "undaunted by, in defiance of, heedless of",
   "attach": "noun + をものともせず(に)",
   "note": "Praises someone else for pushing past a hardship; not used about yourself.",
   "examples": [
@@ -2793,7 +2793,7 @@
   "id": "n1-wo-ii-koto-ni",
   "level": "N1",
   "pattern": "〜をいいことに",
-  "meaning": "taking advantage of",
+  "meaning": "taking unfair advantage of, using … as an excuse",
   "attach": "noun + をいいことに; verb / い-adjective plain form + の + をいいことに; な-adjective + な + の + をいいことに",
   "note": "Disapproving: someone selfishly exploits a situation.",
   "examples": [
@@ -3063,7 +3063,7 @@
   "id": "n1-to-iedomo",
   "level": "N1",
   "pattern": "〜といえども",
-  "meaning": "even, though",
+  "meaning": "even, even if, though",
   "attach": "noun / plain form + といえども",
   "note": "Formal and written; often 〜といえども + something that still applies even to them.",
   "examples": [

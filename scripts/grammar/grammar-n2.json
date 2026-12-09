@@ -1623,7 +1623,7 @@
   "id": "n2-ni-sugi-nai",
   "level": "N2",
   "pattern": "〜にすぎない",
-  "meaning": "merely, nothing more than",
+  "meaning": "merely, only, nothing more than",
   "attach": "noun / verb plain form + にすぎない",
   "note": "Also written に過ぎない. It plays something down: \"only that, nothing more.\"",
   "examples": [
@@ -3333,7 +3333,7 @@
   "id": "n2-ge",
   "level": "N2",
   "pattern": "〜げ",
-  "meaning": "looking, seeming",
+  "meaning": "looking, with an air of",
   "attach": "い-adjective stem (いい → よさげ) / な-adjective stem / verb ます or たい stem (言いたげ, ありげ) + げ (げな + noun, げに + verb)",
   "note": "A little literary; 楽しげ is close to 楽しそう.",
   "examples": [
@@ -3963,7 +3963,7 @@
   "id": "n2-kko-nai",
   "level": "N2",
   "pattern": "〜っこない",
-  "meaning": "no way (that), can't possibly",
+  "meaning": "no way (that), cannot (possibly)",
   "attach": "verb ます-stem + っこない",
   "note": "Casual and emphatic; a spoken cousin of わけがない.",
   "examples": [
@@ -4458,7 +4458,7 @@
   "id": "n2-de-shika-nai",
   "level": "N2",
   "pattern": "〜でしかない",
-  "meaning": "nothing but, merely",
+  "meaning": "nothing but, merely, only",
   "attach": "noun + でしかない",
   "note": "Stresses that something is no more than this, often with a slightly dismissive tone.",
   "examples": [
@@ -4593,7 +4593,7 @@
   "id": "n2-ni-kakawarazu",
   "level": "N2",
   "pattern": "〜にかかわらず",
-  "meaning": "regardless of, whether or not",
+  "meaning": "regardless of, whether (or not)",
   "attach": "noun + にかかわらず; verb plain form + verb ない form + にかかわらず (いるいないにかかわらず)",
   "note": "Often follows a pair of opposites (晴雨, rain or shine) or a word with a range, like 年齢 or 天候.",
   "examples": [
@@ -4953,7 +4953,7 @@
   "id": "n2-ni-tsuki",
   "level": "N2",
   "pattern": "〜につき",
-  "meaning": "per, for each; due to",
+  "meaning": "per, each; due to",
   "attach": "number or noun + につき",
   "note": "On signs and notices it also means \"due to\": 工事中につき, \"due to construction.\"",
   "examples": [
@@ -5403,7 +5403,7 @@
   "id": "n2-nomi-narazu",
   "level": "N2",
   "pattern": "〜のみならず",
-  "meaning": "not only ... but also",
+  "meaning": "not only … but also",
   "attach": "verb / い-adjective plain form + のみならず; noun / な-adjective (+ である) + のみならず (... も)",
   "note": "A formal ばかりでなく or だけでなく. The second part usually has も.",
   "examples": [
@@ -5898,7 +5898,7 @@
   "id": "n2-you-ga-nai",
   "level": "N2",
   "pattern": "〜ようがない・〜ようもない",
-  "meaning": "no way to, cannot (do) at all",
+  "meaning": "no way to, cannot (at all)",
   "attach": "verb ます stem + ようがない / ようもない; する verb: noun + の + しようがない",
   "note": "There is no means or method to do it at all, not just that you don't want to.",
   "examples": [
@@ -6123,7 +6123,7 @@
   "id": "n2-wo-towazu",
   "level": "N2",
   "pattern": "〜を問わず",
-  "meaning": "regardless of, whether … or not",
+  "meaning": "regardless of, whether (… or not)",
   "attach": "noun + を問わず",
   "note": "Often with pairs of opposites or range words: 男女を問わず, 年齢を問わず, 晴雨を問わず.",
   "examples": [

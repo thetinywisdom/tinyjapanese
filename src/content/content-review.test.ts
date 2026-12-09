@@ -31,7 +31,7 @@ function* allFurigana(): Generator<[string, Furigana]> {
 const WHOLE = new Set([
   ...'大人 今日 今年 一人 二人 一日 二十日 二十歳 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
   // N2 and N1 (JmdictFurigana reads these as a whole too).
-  ...'予言 祖父 可哀相 余所 真面目 呆気 気障 出鱈目 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇'.split(' '),
+  ...'予言 祖父 可哀相 余所 真面目 呆気 気障 出鱈目 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇 甲斐'.split(' '),
 ])
 
 test('every kanji part has a name (a blank label taught nothing)', () => {
@@ -197,6 +197,15 @@ test('near-synonym grammar meanings never show up together as two right answers'
     ['n1-biru', 'n1-meku'],
     ['n1-wo-kaerimizu', 'n1-ikan-ni-kakawarazu'],
     ['n1-nari', 'n1-ya-ina-ya'],
+    ['n2-nomi-narazu', 'n2-bakari-ka'],
+    ['n2-ni-tsuki', 'n2-goto-ni'],
+    ['n2-ni-kakawarazu', 'n2-wo-towazu', 'n2-ni-seyo'],
+    ['n2-you-ga-nai', 'n2-kko-nai', 'n2-kaneru', 'n2-uru-enai'],
+    ['n2-ni-sugi-nai', 'n2-de-shika-nai', 'n2-nomi'],
+    ['n1-dou-nimo-nai', 'n1-yashinai'],
+    ['n1-ikanaru', 'n1-de-are'],
+    ['n1-wo-mono-tomo-sezu', 'n1-wo-kaerimizu'],
+    ['n1-to-iedomo', 'n1-de-are', 'n1-ta-tokoro-de'],
   ]
   for (const group of groups)
     for (const a of group)
@@ -205,10 +214,16 @@ test('near-synonym grammar meanings never show up together as two right answers'
         const q = meaningQuestion(a, a, meaning(a), [meaning(b)], seeded(1))
         expect(q.choices, `${a} with ${b}`).toEqual([meaning(a)])
       }
+  // をいいことに is the selfish one: its gloss says so, so it can't pass for を機に.
+  expect(meaning('n1-wo-ii-koto-ni')).toContain('unfair')
 })
 
 test('grammar notes split words the JmdictFurigana way, and attach lines list the common forms', () => {
   const p = (id: string) => grammar.find((g) => g.id === id)!
   expect(show(p('n3-ageru-agaru').noteFurigana!)).toContain('出[で]来[き]上[あ]がる')
+  expect(show(p('n1-wo-motte').noteFurigana!)).toContain('本[ほん]日[じつ]')
+  // 甲斐 is one word under one reading, かい.
+  expect(show(p('n2-kai-ga-aru').noteFurigana!)).toContain('甲斐[かい]')
+  for (const e of p('n2-kai-ga-aru').examples) expect(show(e.furigana), e.ja).toContain('甲斐[かい]')
   expect(p('n1-kiri-ga-nai').attach).toContain('たら')
 })
