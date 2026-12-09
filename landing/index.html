@@ -3,15 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f7ff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0f1b" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f0f7ff" />
     <title>Komichi: kanji, verb forms and grammar together</title>
     <meta name="description" content="Know the kanji, but can't make a sentence? Komichi teaches kanji, verb forms and grammar together. Every answer shows you what's right, what's wrong, and why." />
     <link rel="icon" href="/tinyjapanese/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/tinyjapanese/icons/apple-touch-icon.png" />
     <link rel="preload" href="/tinyjapanese/fonts/allo-variable-friendly.woff2" as="font" type="font/woff2" crossorigin />
-    <script>try{var m=localStorage.getItem('komichi-mode');if(m==='light'||m==='dark'){document.documentElement.dataset.mode=m;document.documentElement.style.colorScheme=m}}catch(e){}</script>
+    <script>var m='light';try{if(localStorage.getItem('komichi-mode')==='dark')m='dark'}catch(e){}document.documentElement.dataset.mode=m;document.documentElement.style.colorScheme=m;if(m==='dark')document.querySelector('meta[name=theme-color]').content='#0a0f1b'</script>
   </head>
   <body>
     <div id="landing"></div>

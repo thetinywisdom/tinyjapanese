@@ -216,18 +216,17 @@ class Component extends DCLogic {
     var root = document.documentElement;
     if (m) root.dataset.mode = m; else delete root.dataset.mode;
     root.style.colorScheme = m || '';
+    var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = m === 'dark' ? '#0a0f1b' : '#f0f7ff';
     Array.prototype.forEach.call(document.querySelectorAll('source[media]'), function (el) {
       if (el.dataset.media == null) el.dataset.media = el.getAttribute('media');
       el.setAttribute('media', m === 'dark' ? 'all' : m === 'light' ? 'not all' : el.dataset.media);
     });
   }
+  // Light is the default; dark only when the visitor picks it (the choice is remembered).
   modeInit() {
-    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
     var m = ''; try { m = localStorage.getItem('komichi-mode') || ''; } catch (e) {}
-    if (m !== 'light' && m !== 'dark') m = '';
-    this.mode = m; this.modeApply(m); this.setState({ dm: m ? m === 'dark' : mq.matches });
-    var self = this;
-    if (mq.addEventListener) mq.addEventListener('change', function () { if (!self.mode) self.setState({ dm: mq.matches }); });
+    if (m !== 'dark') m = 'light';
+    this.mode = m; this.modeApply(m); this.setState({ dm: m === 'dark' });
   }
   modeSet(m) {
     this.mode = m; try { localStorage.setItem('komichi-mode', m); } catch (e) {}
@@ -284,12 +283,139 @@ class Component extends DCLogic {
     reset();
   }
 
+  // The level check in the hero: one word at a time, then where you'd start and the invite again.
+  // Plain DOM inside #chk13 (the template leaves that box empty, so the renderer never touches it).
+  checkMount() {
+    var box = document.getElementById('chk13'); if (!box) return;
+    var me = this;
+    var Q = [
+      { t: 'あ', o: ['o', 'a', 'me'], a: 'a', m: 'Hiragana' },
+      { t: 'カ', o: ['ra', 'ka', 'wa'], a: 'ka', m: 'Katakana' },
+      { t: '毎日', o: ['まいあさ', 'まいにち', 'なんにち'], a: 'まいにち', m: 'N5' },
+      { t: '運動', o: ['うんてん', 'うんどう', 'うんよう'], a: 'うんどう', m: 'N4' },
+      { t: '情報', o: ['じょうほう', 'じょうぶ', 'しょうほう'], a: 'じょうほう', m: 'N3' },
+      { t: '構造', o: ['こうそう', 'こうぞく', 'こうぞう'], a: 'こうぞう', m: 'N2' },
+      { t: '曖昧', o: ['あいまい', 'えいまい', 'あいみ'], a: 'あいまい', m: 'N1' }
+    ];
+    var STEPS = ['Kana', 'N5', 'N4', 'N3', 'N2', 'N1'];
+    var CK = '<svg class="ck13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var deck = null, opts = null, path = null, timer = 0;
+    var all = function (sel) { return Array.prototype.slice.call(box.querySelectorAll(sel)); };
+    // Keep the card's height moving smoothly when its contents change.
+    var fit = function (fn) {
+      var h0 = box.offsetHeight; fn(); box.style.height = 'auto'; var h1 = box.offsetHeight;
+      box.style.height = h0 + 'px'; void box.offsetHeight; box.style.height = h1 + 'px';
+      clearTimeout(me._chkFit); me._chkFit = setTimeout(function () { box.style.height = 'auto'; }, 380);
+    };
+    var tileFor = function (k, d) {
+      var t = document.createElement('div'); t.className = 'tile13'; t.dataset.d = d; t.style.setProperty('--d', d); t.setAttribute('lang', 'ja');
+      t.innerHTML = '<span class="rd13" aria-hidden="true">' + Q[k].a + '</span><span class="w13">' + Q[k].t + '</span>';
+      if (d > 0) t.setAttribute('aria-hidden', 'true');
+      return t;
+    };
+    var start = function (focus) {
+      me.chkLv = null;
+      fit(function () {
+        box.innerHTML = '<div class="view13"><p class="sup13">Read a few words. See where you’d start.</p><div class="deck13"></div><div class="opts13" role="group" aria-label="Choose the reading"></div><button type="button" class="out13">I can’t read kana yet</button><div class="path13" aria-hidden="true">' + Q.map(function () { return '<i></i>'; }).join('') + '</div></div>';
+        deck = box.querySelector('.deck13'); opts = box.querySelector('.opts13'); path = all('.path13 i');
+        for (var d = 2; d >= 0; d--) deck.appendChild(tileFor(d, d));
+        box.querySelector('.out13').onclick = function () { result(0); };
+      });
+      ask(0, focus);
+    };
+    var ask = function (k, focus) {
+      path.forEach(function (p, i) { p.className = i < k ? 'done' : i === k ? 'now' : ''; });
+      opts.innerHTML = Q[k].o.map(function (o, i) { return '<button type="button" class="opt13" style="--i:' + i + '" lang="' + (/^[a-z]+$/.test(o) ? 'en' : 'ja') + '"><span>' + o + CK + '</span><i class="st13" aria-hidden="true"></i></button>'; }).join('');
+      var bs = all('.opt13');
+      if (focus) bs[0].focus({ preventScroll: true });
+      bs.forEach(function (b, bi) {
+        b.onclick = function (e) {
+          var r = b.getBoundingClientRect(), ok = Q[k].o[bi] === Q[k].a;
+          if (e.clientX) { b.style.setProperty('--x', (e.clientX - r.left) + 'px'); b.style.setProperty('--y', (e.clientY - r.top) + 'px'); }
+          bs.forEach(function (x, xi) {
+            x.disabled = true;
+            if (Q[k].o[xi] === Q[k].a) x.classList.add('right'); else if (x !== b) x.classList.add('dim');
+          });
+          if (!ok) b.classList.add('wrong');
+          var top = deck.querySelector('.tile13[data-d="0"]');
+          top.querySelector('.rd13').classList.add('on'); if (ok) top.classList.add('nod');
+          clearTimeout(timer); timer = setTimeout(function () { ok ? next(k, focus || document.activeElement === b) : result(k); }, ok ? 700 : 1300);
+        };
+      });
+    };
+    // The answered tile lifts off; the ones behind step forward, and a new one joins the back.
+    var next = function (k, focus) {
+      if (k + 1 >= Q.length) return result(7);
+      var tiles = all('.tile13');
+      var top = deck.querySelector('.tile13[data-d="0"]'); top.classList.add('out'); top.dataset.d = 'x';
+      var gone = function () { if (top.parentNode) top.remove(); };
+      top.addEventListener('transitionend', function (e) { if (e.propertyName === 'transform') gone(); }); setTimeout(gone, 2600);
+      tiles.forEach(function (t) { if (t === top) return; var d = +t.dataset.d - 1; t.dataset.d = d; t.style.setProperty('--d', d); if (d === 0) t.removeAttribute('aria-hidden'); });
+      if (k + 3 < Q.length) { var n = tileFor(k + 3, 3); n.style.opacity = 0; deck.insertBefore(n, deck.firstChild); requestAnimationFrame(function () { requestAnimationFrame(function () { n.style.opacity = ''; n.dataset.d = 2; n.style.setProperty('--d', 2); }); }); }
+      ask(k + 1, focus);
+    };
+    // Only where you'd start, never a score. The stairs show the path; the tile hops onto your step.
+    // The result also answers "Where are you now?", so the sign-up skips that step.
+    var result = function (k) {
+      var line = k === 0 ? 'You’d start with hiragana, the first kana.' : k <= 2 ? 'You’d start with N5 kanji.' : 'You’d start at ' + Q[Math.min(k, 6)].m + '.';
+      var at = k <= 1 ? 0 : k === 2 ? 1 : Math.min(k, 6) - 1;
+      me.chkLv = k === 0 ? 0 : k <= 2 ? 1 : k === 3 ? 2 : k === 4 ? 3 : 4;
+      var v = box.querySelector('.view13'); if (v) v.classList.add('leave');
+      setTimeout(function () {
+        fit(function () {
+          box.innerHTML = '<div class="res13"><div class="stairs13" aria-hidden="true">' + STEPS.map(function (s, i) { return '<div class="step13' + (i === at ? ' me' : '') + '" style="--s:' + i + '"><b></b><small>' + s + '</small></div>'; }).join('') + '<span class="hop13" lang="ja">こ</span></div><h2 class="rh13" tabindex="-1">' + line + '</h2><div class="rf13"></div><button type="button" class="out13 again13">Do it again</button></div>';
+          var st = box.querySelector('.stairs13'), bar = all('.step13')[at].querySelector('b'), hop = box.querySelector('.hop13');
+          var sr = st.getBoundingClientRect(), mr = bar.getBoundingClientRect();
+          // The bar is still growing, so land on its final height.
+          var tx = mr.left - sr.left + mr.width / 2 - 15, ty = mr.bottom - sr.top - (14 + at * 15) - 37;
+          hop.style.setProperty('--tx', tx + 'px'); hop.style.setProperty('--ty', ty + 'px');
+          hop.style.setProperty('--fx', (sr.width / 2 - 15) + 'px'); hop.style.setProperty('--fy', '-40px');
+          me.chkForm();
+          box.querySelector('.again13').onclick = function () { var r = box.querySelector('.res13'); r.classList.add('view13', 'leave'); setTimeout(function () { start(true); }, 160); };
+        });
+        var h = box.querySelector('.rh13'); if (h) h.focus({ preventScroll: true });
+      }, v ? 160 : 0);
+    };
+    this.chkRender = function () { if (box.querySelector('.rf13')) me.chkForm(); };
+    start(false);
+  }
+  // The sign-up under the result: the email only, sent with the level the check found.
+  chkForm() {
+    var me = this, f = document.querySelector('#chk13 .rf13'); if (!f) return;
+    if (this.state.joined) {
+      f.innerHTML = '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>';
+      return;
+    }
+    f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email"><button type="button" class="rbtn13 press">Get your invite</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
+    var inp = f.querySelector('input'), btn = f.querySelector('button'), err = f.querySelector('.rerr13');
+    var other = document.querySelector('#emh11'); if (other && other.value) inp.value = other.value;
+    var go = function () {
+      if (!inp.value) { inp.focus(); return; }
+      if (!inp.checkValidity()) { inp.reportValidity(); return; }
+      if (me.state.suBusy) return;
+      btn.setAttribute('aria-busy', 'true'); err.hidden = true;
+      me.setState({ suBusy: true, suErr: false, suEmail: inp.value, lv: me.chkLv });
+      sendSignup(inp.value, me.chkLv).then(function (ok) {
+        btn.removeAttribute('aria-busy');
+        if (!ok) { me.setState({ suBusy: false }); err.hidden = false; return; }
+        me.setState({ su: 'done', joined: true, suBusy: false });
+        var box = document.getElementById('chk13'), h0 = box.offsetHeight;
+        me.chkForm(); box.style.height = 'auto'; var h1 = box.offsetHeight; box.style.height = h0 + 'px'; void box.offsetHeight; box.style.height = h1 + 'px';
+        setTimeout(function () { box.style.height = 'auto'; }, 380);
+        var d = box.querySelector('.rdone13'); if (d) d.focus({ preventScroll: true });
+      });
+    };
+    btn.onclick = go;
+    inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+  }
   suInput(sc) { return document.querySelector(sc === 'h' ? '#emh11' : '#emf11'); }
   suNext(sc) {
     var el = this.suInput(sc); if (!el) return;
     if (!el.value) { el.focus(); return; }
     if (!el.checkValidity()) { el.reportValidity(); return; }
     var other = this.suInput(sc === 'h' ? 'f' : 'h'); if (other) other.value = el.value;
+    // The level check already answered "Where are you now?".
+    if (this.chkLv != null) { this.setState({ suEmail: el.value, lv: this.chkLv }); this.suDone(sc); return; }
     this.setState({ su: 'level', suEmail: el.value });
     this.focusSoon((sc === 'h' ? '#invite' : '#join') + ' .chip5');
     if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
@@ -311,6 +437,7 @@ class Component extends DCLogic {
         return;
       }
       me.setState({ su: 'done', joined: true, suBusy: false });
+      if (me.chkRender) me.chkRender();
       me.focusSoon(sc === 'h' ? '#invite [data-done]' : '#joined5');
       if (me.measureArrow) { setTimeout(me.measureArrow, 60); setTimeout(me.measureArrow, 360); }
     });
@@ -323,7 +450,7 @@ class Component extends DCLogic {
   componentDidMount() {
     this.modeInit();
     this.fanWatch();
-    this.lvWatch();
+    this.checkMount();
     this.reveal();
     this.rm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.measure = () => {
