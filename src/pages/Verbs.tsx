@@ -64,11 +64,11 @@ export default function Verbs({ seed }: { seed?: number }) {
       <main className={wide}>
         <SessionHeader heading title={<>Learn the {form.name}</>} pos={step.index} total={cards.length} label="Lesson progress" />
         <p role="status" className="sr-only">
-          Card {step.index + 1} of {cards.length}: {CARD_NAMES[cards[step.index]]}
+          Step {step.index + 1} of {cards.length}: {CARD_NAMES[cards[step.index]]}
         </p>
         <Deck index={step.index} total={cards.length} render={(i) => <VerbFormCard form={form} kind={cards[i]} />} />
         <BottomBar row>
-          <StepBack label="Previous card" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
+          <StepBack label="Previous step" disabled={step.index === 0} onClick={() => setStep({ kind: 'teach', index: step.index - 1 })} />
           <Button
             className={cn(bigButton, 'flex-1')}
             onClick={() => setStep(last ? { kind: 'ready' } : { kind: 'teach', index: step.index + 1 })}
@@ -96,7 +96,7 @@ export default function Verbs({ seed }: { seed?: number }) {
           <p className="max-w-[34ch] animate-rise text-base text-muted-foreground [animation-delay:300ms]">Type each verb in the {form.name}.</p>
         </Card>
         <BottomBar row>
-          <StepBack label="Back to the cards" onClick={() => setStep({ kind: 'teach', index: cards.length - 1 })} />
+          <StepBack label="Read the steps again" onClick={() => setStep({ kind: 'teach', index: cards.length - 1 })} />
           <Button className={cn(bigButton, 'flex-1')} onClick={() => setStep({ kind: 'practice' })}>
             {paused ? 'Back to practice' : 'Start practice'}
           </Button>
