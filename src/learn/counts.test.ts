@@ -3,12 +3,12 @@ import { emptyProgress } from '@/lib/progress/store'
 import { counts } from './counts'
 import { learnItem } from './schedule'
 
-test('a fresh learner has learned nothing of 80 kanji and 97 words', () => {
+test('a fresh learner has learned nothing of 80 kanji and 113 words', () => {
   expect(counts(course, emptyProgress())).toEqual({
     kanjiLearned: 0,
     kanjiTotal: 80,
     wordsKnown: 0,
-    wordsTotal: 97,
+    wordsTotal: 113,
     kanaLearned: 0,
     kanaTotal: 208,
   })

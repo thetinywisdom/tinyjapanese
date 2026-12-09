@@ -27,7 +27,7 @@ function* allFurigana(): Generator<[string, Furigana]> {
 
 /** Words read as a whole (jukujikun and other special readings), so one reading spans their kanji. */
 const WHOLE = new Set([
-  ...'大人 今日 今年 一人 二人 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
+  ...'大人 今日 今年 一人 二人 一日 二十日 二十歳 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
   // N2 and N1 (JmdictFurigana reads these as a whole too).
   ...'予言 祖父 可哀相 余所 真面目 呆気 気障 出鱈目 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇'.split(' '),
 ])
@@ -58,7 +58,31 @@ test('each kanji card teaches a reading its example word really uses, and marks 
   const card = (c: string) => courses.flatMap((x) => x.kanji).find((k) => k.char === c)!
   expect(card('右').readings[1]).toMatchObject({ kind: 'on', kana: 'ゆう', example: { word: '左右' } })
   expect(card('何').readings.find((r) => r.kana === 'なん')?.kind).toBe('kun')
+  // 少し (N5, JMdict 1348870) was used in examples but never taught.
+  expect(card('少').readings.find((r) => r.kana === 'すこし')?.example).toMatchObject({ word: '少し', furigana: [['少', 'すこ'], ['し']] })
+  expect(courses.find((c) => c.covered['1348870'])?.covered['1348870']).toBe('少')
   for (const c of courses) for (const k of c.kanji) expect(k.highlights.every((h) => h !== null), k.char).toBe(true)
+})
+
+test('N5 and N4 words filled from Waller stay taught, with JmdictFurigana readings', () => {
+  const taught = new Map<string, Furigana | undefined>()
+  for (const c of courses) {
+    for (const w of c.words) taught.set(`${w.word}|${w.reading}`, w.furigana)
+    for (const w of Object.values(c.coveredWords)) taught.set(`${w.word}|${w.reading}`, undefined)
+  }
+  for (const w of '自分|じぶん 本当|ほんとう 多分|たぶん 毎年|まいとし 必ず|かならず 全然|ぜんぜん 例えば|たとえば 特に|とくに 気分|きぶん 分ける|わける'.split(' '))
+    expect(taught.has(w), w).toBe(true)
+  const days: Record<string, string> = {
+    '一日|ついたち': '一日[ついたち]', '二日|ふつか': '二日[ふつか]', '三日|みっか': '三[みっ]日[か]', '四日|よっか': '四[よっ]日[か]',
+    '五日|いつか': '五[いつ]日[か]', '六日|むいか': '六[むい]日[か]', '七日|なのか': '七[なの]日[か]', '八日|ようか': '八[よう]日[か]',
+    '九日|ここのか': '九[ここの]日[か]', '十日|とおか': '十[とお]日[か]', '二十日|はつか': '二十日[はつか]',
+  }
+  for (const [w, f] of Object.entries(days)) expect(show(taught.get(w) ?? []), w).toBe(f)
+  // 誰 has no Waller kanji level, so its card and the words 誰 and 誰か sit in the N1 course.
+  const n1 = courses.find((c) => c.level === 'N1')!
+  expect(n1.kanji.find((k) => k.char === '誰')?.readings.map((r) => r.example?.word)).toEqual(['誰'])
+  expect(n1.covered['1416830']).toBe('誰')
+  expect(show(n1.words.find((w) => w.id === '1416840')?.furigana ?? [])).toBe('誰[だれ]か')
 })
 
 test('grammar examples show their own pattern', () => {

@@ -5281,6 +5281,67 @@
  ],
  "words": [
   {
+   "id": "1268570",
+   "word": "五日",
+   "reading": "いつか",
+   "meaning": "fifth day of the month; five days",
+   "level": "N5",
+   "kanji": [
+    "五",
+    "日"
+   ],
+   "furigana": [
+    [
+     "五",
+     "いつ"
+    ],
+    [
+     "日",
+     "か"
+    ]
+   ]
+  },
+  {
+   "id": "1412890",
+   "word": "大きな",
+   "reading": "おおきな",
+   "meaning": "big; large",
+   "level": "N5",
+   "kanji": [
+    "大"
+   ],
+   "furigana": [
+    [
+     "大",
+     "おお"
+    ],
+    [
+     "きな"
+    ]
+   ]
+  },
+  {
+   "id": "1243850",
+   "word": "九日",
+   "reading": "ここのか",
+   "meaning": "ninth day of the month; nine days",
+   "level": "N5",
+   "kanji": [
+    "九",
+    "日"
+   ],
+   "furigana": [
+    [
+     "九",
+     "ここの"
+    ],
+    [
+     "日",
+     "か"
+    ]
+   ]
+  },
+  {
    "id": "1474910",
    "word": "白い",
    "reading": "しろい",
@@ -5296,6 +5357,245 @@
     ],
     [
      "い"
+    ]
+   ]
+  },
+  {
+   "id": "2136180",
+   "word": "小さな",
+   "reading": "ちいさな",
+   "meaning": "small; little",
+   "level": "N5",
+   "kanji": [
+    "小"
+   ],
+   "furigana": [
+    [
+     "小",
+     "ちい"
+    ],
+    [
+     "さな"
+    ]
+   ]
+  },
+  {
+   "id": "2225040",
+   "word": "一日",
+   "reading": "ついたち",
+   "meaning": "first day of the month",
+   "level": "N5",
+   "kanji": [
+    "一",
+    "日"
+   ],
+   "furigana": [
+    [
+     "一日",
+     "ついたち"
+    ]
+   ]
+  },
+  {
+   "id": "1335000",
+   "word": "十日",
+   "reading": "とおか",
+   "meaning": "tenth day of the month; ten days",
+   "level": "N5",
+   "kanji": [
+    "十",
+    "日"
+   ],
+   "furigana": [
+    [
+     "十",
+     "とお"
+    ],
+    [
+     "日",
+     "か"
+    ]
+   ]
+  },
+  {
+   "id": "1579630",
+   "word": "七日",
+   "reading": "なのか",
+   "meaning": "seventh day of the month; seven days",
+   "level": "N5",
+   "kanji": [
+    "七",
+    "日"
+   ],
+   "furigana": [
+    [
+     "七",
+     "なの"
+    ],
+    [
+     "日",
+     "か"
+    ]
+   ]
+  },
+  {
+   "id": "1600850",
+   "word": "二十日",
+   "reading": "はつか",
+   "meaning": "twentieth day of the month; twenty days",
+   "level": "N5",
+   "kanji": [
+    "二",
+    "十",
+    "日"
+   ],
+   "furigana": [
+    [
+     "二十日",
+     "はつか"
+    ]
+   ]
+  },
+  {
+   "id": "1462900",
+   "word": "二日",
+   "reading": "ふつか",
+   "meaning": "second day of the month; two days",
+   "level": "N5",
+   "kanji": [
+    "二",
+    "日"
+   ],
+   "furigana": [
+    [
+     "二日",
+     "ふつか"
+    ]
+   ]
+  },
+  {
+   "id": "1584350",
+   "word": "毎月",
+   "reading": "まいつき",
+   "meaning": "every month; monthly",
+   "level": "N5",
+   "kanji": [
+    "毎",
+    "月"
+   ],
+   "furigana": [
+    [
+     "毎",
+     "まい"
+    ],
+    [
+     "月",
+     "つき"
+    ]
+   ]
+  },
+  {
+   "id": "1584360",
+   "word": "毎年",
+   "reading": "まいとし",
+   "meaning": "every year; yearly",
+   "level": "N5",
+   "kanji": [
+    "毎",
+    "年"
+   ],
+   "furigana": [
+    [
+     "毎",
+     "まい"
+    ],
+    [
+     "年",
+     "とし"
+    ]
+   ]
+  },
+  {
+   "id": "1301330",
+   "word": "三日",
+   "reading": "みっか",
+   "meaning": "third day of the month; three days",
+   "level": "N5",
+   "kanji": [
+    "三",
+    "日"
+   ],
+   "furigana": [
+    [
+     "三",
+     "みっ"
+    ],
+    [
+     "日",
+     "か"
+    ]
+   ]
+  },
+  {
+   "id": "1561470",
+   "word": "六日",
+   "reading": "むいか",
+   "meaning": "sixth day of the month; six days",
+   "level": "N5",
+   "kanji": [
+    "六",
+    "日"
+   ],
+   "furigana": [
+    [
+     "六",
+     "むい"
+    ],
+    [
+     "日",
+     "か"
+    ]
+   ]
+  },
+  {
+   "id": "1476920",
+   "word": "八日",
+   "reading": "ようか",
+   "meaning": "eighth day of the month; eight days",
+   "level": "N5",
+   "kanji": [
+    "八",
+    "日"
+   ],
+   "furigana": [
+    [
+     "八",
+     "よう"
+    ],
+    [
+     "日",
+     "か"
+    ]
+   ]
+  },
+  {
+   "id": "1307320",
+   "word": "四日",
+   "reading": "よっか",
+   "meaning": "fourth day of the month; four days",
+   "level": "N5",
+   "kanji": [
+    "四",
+    "日"
+   ],
+   "furigana": [
+    [
+     "四",
+     "よっ"
+    ],
+    [
+     "日",
+     "か"
     ]
    ]
   },
@@ -5809,6 +6109,7 @@
   "1447440": "東",
   "1456360": "読",
   "1459870": "南",
+  "1461160": "二",
   "1465590": "入",
   "1465610": "入",
   "1468060": "年",
@@ -6083,6 +6384,11 @@
    "word": "南",
    "reading": "みなみ",
    "meaning": "south"
+  },
+  "1461160": {
+   "word": "二つ",
+   "reading": "ふたつ",
+   "meaning": "two"
   },
   "1465590": {
    "word": "入る",

@@ -19,7 +19,7 @@ You are the Language Expert on the Komichi App Team. You own the Japanese in Kom
 
 ## What Komichi teaches today (2026-12-08)
 
-208 kana; 2,012 kanji (N5 80, N4 166, N3 367, N2 363, N1 1,036); 5,531 words; 579 grammar patterns (N5 94, N4 121, N3 131, N2 156, N1 77); 100 practice verbs (40 N5, 20 each N3, N2, N1). Count again from `src/content/data` before you quote a number.
+208 kana; 2,013 kanji (N5 80, N4 166, N3 367, N2 363, N1 1,037); 5,585 words; 579 grammar patterns (N5 94, N4 121, N3 131, N2 156, N1 77); 100 practice verbs (40 N5, 20 each N3, N2, N1). Count again from `src/content/data` before you quote a number.
 
 ## Where the content lives
 

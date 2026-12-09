@@ -36,11 +36,11 @@ test('highlights the part of the word each reading covers, as it is said there',
   expect(hl('出', 'しゅつ')?.sound).toBe('しゅっ')
 })
 
-test('97 N5 words: 24 taught on their own, 73 learned with a kanji', () => {
-  expect(course.words).toHaveLength(24)
-  expect(Object.keys(course.covered)).toHaveLength(73)
+test('113 N5 words: 39 taught on their own, 74 learned with a kanji', () => {
+  expect(course.words).toHaveLength(39)
+  expect(Object.keys(course.covered)).toHaveLength(74)
   const ids = new Set([...course.words.map((w) => w.id), ...Object.keys(course.covered)])
-  expect(ids.size).toBe(97)
+  expect(ids.size).toBe(113)
   const chars = new Set(course.kanji.map((x) => x.char))
   for (const w of course.words) {
     expect(w.kanji.length).toBeGreaterThan(0)

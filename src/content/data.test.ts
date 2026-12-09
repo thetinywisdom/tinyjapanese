@@ -15,12 +15,12 @@ test('the content has no errors', () => {
 })
 
 test('has every kanji and word', () => {
-  expect(kanji).toHaveLength(2012)
-  expect(words).toHaveLength(5531)
+  expect(kanji).toHaveLength(2013)
+  expect(words).toHaveLength(5585)
 })
 
 test('every kanji, N5 to N1, can be taught', () => {
-  expect(kanji).toHaveLength(2012)
+  expect(kanji).toHaveLength(2013)
   expect(kanji.every((k) => k.teachable)).toBe(true)
 })
 
