@@ -56,3 +56,16 @@ I chose Resonance because it is monthly, has no joining fee now, and its terms e
 | Kit | no ties found | sacra.com/research/convertkit (reports/ties-audit, 2026-12-09) |
 | Resonance (株式会社ゼニス) | no ties found | virtualoffice-resonance.jp/profile (reports/sales-law/04-virtual-office.md, Part 3, 2026-12-09) |
 | NAWABARI (株式会社Lucci), Virtual Office 1 (ナレッジソサエティ), METS (オリンピア興業) | no ties found | same report, Part 3 |
+
+## Update 2026-12-10: round 2 of the review
+
+The PM asked for two changes: drop the Dec 12 date, since the first invite now waits on other reviews, and add an option to decide after the beta review. The review keeps at most 3 options, so:
+
+- **A**: a virtual office (still my pick, if invite mails are chosen). The timing claim is now "the address is ready within 2 business days, so it won't hold up the first invite".
+- **B**: a company sends the invites (was C).
+- **C**: decide after the beta review (new). Nothing is rented or sent now.
+- Kit's free Seattle address (was B) is out, with the reason in the recommendation: it's a mailbox address, and Japan's rule doesn't accept one.
+
+**Kit's sign-up confirmation mail is covered too.** The MIC/CAA guideline (2011-08), section 2(6), p.7: 「『ダブルオプトイン』の場合を含め、広告・宣伝メールを送信するための同意の取得・確認のために送信される電子メールは…特定電子メールに該当する」 ("mails sent to get or confirm consent for ad mail, double opt-in included, are themselves specified email"). https://www.soumu.go.jp/main_content/000127185.pdf (read 2026-12-10). The MIC pamphlet lists 同意の確認をするための電子メール under mails that may be sent to someone who gave their address, so sending it is allowed. Being specified email, though, it carries the same display duties: legal name, opt-out and address (the address may be on a linked page). So option C defers the address question; it doesn't remove it. Unless Kit's confirmation mail is switched off, every new sign-up gets a mail that needs the founder's legal name and an address. Any later mail to the list (for example, "paid plans are open") needs them too.
+
+**Open point for the PM:** Kit won't send any mail without an address in Settings, so the confirmation mails already sent to the 2 people on the list carried some address. Someone with Kit access should check which one is in Settings → Email, without posting it in chat. If it's a home address, it should be changed now, whichever option the founder picks.
