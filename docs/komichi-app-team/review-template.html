@@ -35,7 +35,7 @@ h1{font-size:32px;line-height:40px;margin:0 0 8px;text-wrap:balance}
 .opt h2{font-size:20px;line-height:28px;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tag{font-size:12px;line-height:16px;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
 .pics{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pics figure{margin:0}.pics img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:var(--soft)}
+.pics figure{margin:0}.pics img,.pics video{width:100%;border-radius:12px;border:1px solid var(--line);display:block;background:var(--soft)}
 .pics figcaption{font-size:12px;line-height:16px;color:var(--muted);margin-top:4px}
 .opt p{margin:0}.opt ul{margin:0;padding-left:20px}
 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}dt{color:var(--muted)}dd{margin:0}
@@ -97,7 +97,11 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
   $('rec').innerHTML = '<strong>Recommended:</strong> ' + esc(R.recommendation);
   document.title = R.title;
 
-  const pic = (src, cap) => src ? '<figure><img src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy"><figcaption>' + esc(cap) + '</figcaption></figure>' : '';
+  // A file ending in .mp4 plays as a video; it uses <name>-cover.png as its poster if that file exists.
+  const media = (src, cap) => /\.mp4$/i.test(src)
+    ? '<video src="' + esc(src) + '" poster="' + esc(src.replace(/\.mp4$/i, '-cover.png')) + '" controls muted playsinline preload="metadata" aria-label="' + esc(cap) + '"></video>'
+    : '<img src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy">';
+  const pic = (src, cap) => src ? '<figure>' + media(src, cap) + '<figcaption>' + esc(cap) + '</figcaption></figure>' : '';
   $('opts').innerHTML = R.options.map(o =>
     '<article class="opt" id="opt-' + esc(o.id) + '" aria-current="false">' +
       '<h2>' + esc(o.name) + (o.recommended ? ' <span class="tag">Recommended</span>' : '') + '</h2>' +
