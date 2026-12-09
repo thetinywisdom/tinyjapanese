@@ -5,7 +5,7 @@ import { Kana } from './Kana'
 /*
  * The Privacy Policy's words. The Writer owns them: change them here, nowhere else.
  *
- * The Writer's counter release v2 (artifact JNctrvEFcqL3qGNPrM6gb9, version 1796837343-27c3):
+ * The Writer's counter release v3 (artifact JNctrvEFcqL3qGNPrM6gb9, version 1796837931-e6db):
  * no accounts and no payments. {legal name} and the date wait for Brian's check.
  */
 
@@ -17,9 +17,9 @@ const a = 'text-primary underline underline-offset-2 outline-none focus-visible:
 
 export const SHORT: ReactNode = (
   <>
-    The short version: Komichi has no account, and it doesn’t track you. Your progress stays on your device. We only get your email if you give it to
-    us, and we use it for your invite and a few beta updates. We count website visits and a few steps in the app as daily totals, and you can turn
-    this off.
+    The short version: You don’t need an account to learn, and Komichi doesn’t track you. Your progress stays on your device. We only get your email
+    if you give it to us, and we use it for your invite and a few beta updates. We count website visits and a few steps in the app as daily totals,
+    and you can turn this off.
   </>
 )
 
@@ -42,7 +42,7 @@ export const SECTIONS: Section[] = [
         <li>Your progress is saved in your browser, on your device. It never reaches us.</li>
         <li>A backup is a file you save and restore yourself. We never see it.</li>
         <li>
-          There’s no account and there are no ads in the app. The app counts a few steps as daily totals. See{' '}
+          You don’t need an account to learn, and there are no ads in the app. The app counts a few steps as daily totals. See{' '}
           <a className={a} href="#counting">
             About counting
           </a>
