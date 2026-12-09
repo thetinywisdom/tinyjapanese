@@ -37,3 +37,17 @@ Consumer Affairs Agency, 不当な価格表示についての景品表示法上�
 | C. Take prices and the discount off until payments resume | Remove the price cards and the FAQ price lines | Nothing now; the question returns when prices go back on |
 
 The "Why invite-only?" answer has a related problem (see 02-first-testers.md). If everyone who signs up gets an invite, "invite-only" overstates it. It can be reworded in the same change.
+
+## Update 2026-12-10: the review's question line
+
+The Product Lead asked whether this question line is fair: "Japan's price-display guideline expects the page to say who gets the lower price and when newcomers pay the full one."
+
+**Verdict: half right, and slightly too strong.**
+
+- **"Who gets the lower price": fair.** Part 5(1) of the CAA guideline covers prices that differ by the customer's condition, 「顧客の購入時期を含む」 ("including when the customer buys"). It says that showing those conditions falsely or vaguely 「あいまいな表示を行うとき」 may mislead (不当表示に該当するおそれ). A beta price that depends on joining before paid plans open is exactly that kind of condition.
+- **"When newcomers pay the full one": overstated.** No part asks for a date. What Part 4-2(1)イ asks is that a future price used for comparison have a sound basis: it must be a price that will really be charged, and for more than a very short time. Part 5(2)ア adds that a comparison price is misleading if anyone can easily qualify for the lower one and almost nobody pays the higher one. So the page needs a full price that newcomers will really pay, not a date for it.
+- **"Expects": a little strong.** The guideline describes what "may be misleading" (おそれがある). It's the CAA's reading of the law, not a rule with its own list of required items.
+
+**Suggested rewording (the Writer has the last word):** "Japan's price-display guideline says a two-price display may mislead if it's vague about who gets the lower price, or if the full price isn't one newcomers will really pay."
+
+Source: 消費者庁「不当な価格表示についての景品表示法上の考え方」 (revised 2016-04-01), Part 4-2(1)イ, Part 4-2(2)イ (example: a "trial price" that stays the same after the date), Part 5(1) and Part 5(2)ア: https://www.caa.go.jp/policies/policy/representation/fair_labeling/guideline/pdf/100121premiums_35.pdf (read 2026-12-10).
