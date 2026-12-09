@@ -1253,8 +1253,8 @@
      "name": "say"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 2,
@@ -1649,10 +1649,6 @@
     {
      "char": "攵",
      "name": "strike"
-    },
-    {
-     "char": "夂",
-     "name": "go"
     }
    ],
    "grade": 2,
@@ -2710,10 +2706,6 @@
     {
      "char": "日",
      "name": "sun"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 2,
@@ -3373,8 +3365,8 @@
      "name": "wine"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 3,
@@ -4426,16 +4418,20 @@
    ],
    "parts": [
     {
-     "char": "王",
-     "name": "king"
-    },
-    {
      "char": "广",
      "name": "dotted cliff"
     },
     {
      "char": "廴",
      "name": "long stride"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "士",
+     "name": "scholar"
     }
    ],
    "grade": 3,
@@ -5265,8 +5261,8 @@
      "name": "eight"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     },
     {
      "char": "井",
@@ -8018,16 +8014,12 @@
      "name": "ten"
     },
     {
-     "char": "辛",
-     "name": "spicy"
+     "char": "土",
+     "name": "earth"
     },
     {
-     "char": "立",
-     "name": "stand"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
+     "char": "丷",
+     "name": "eight (horns)"
     }
    ],
    "grade": 3,
@@ -8393,7 +8385,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     }
    ],
    "grade": 3,
@@ -9038,10 +9030,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 3,
@@ -10188,7 +10176,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     }
    ],
    "grade": 4,
@@ -10355,8 +10343,8 @@
    ],
    "parts": [
     {
-     "char": "一",
-     "name": "one"
+     "char": "大",
+     "name": "big"
     },
     {
      "char": "厶",
@@ -11101,8 +11089,8 @@
      "name": "eight"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": 4,
@@ -12029,10 +12017,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 4,
@@ -12927,10 +12911,6 @@
     {
      "char": "隹",
      "name": "small bird"
-    },
-    {
-     "char": "矢",
-     "name": "arrow"
     }
    ],
    "grade": 4,
@@ -13289,10 +13269,6 @@
     {
      "char": "大",
      "name": "big"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 4,
@@ -13684,10 +13660,6 @@
     }
    ],
    "parts": [
-    {
-     "char": "｜",
-     "name": "line"
-    },
     {
      "char": "一",
      "name": "one"
@@ -14527,10 +14499,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -14614,10 +14582,6 @@
     {
      "char": "亅",
      "name": "hook"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     },
     {
      "char": "勹",
@@ -16201,10 +16165,6 @@
     {
      "char": "ノ",
      "name": "slash"
-    },
-    {
-     "char": "王",
-     "name": "king"
     },
     {
      "char": "亻",
@@ -18226,10 +18186,6 @@
      "name": "eight"
     },
     {
-     "char": "母",
-     "name": "mother"
-    },
-    {
      "char": "忄",
      "name": "heart"
     },
@@ -19194,7 +19150,7 @@
     },
     {
      "char": "啇",
-     "name": null
+     "name": "stem"
     }
    ],
    "grade": 5,
@@ -19299,10 +19255,6 @@
      "name": "ten"
     },
     {
-     "char": "辛",
-     "name": "spicy"
-    },
-    {
      "char": "土",
      "name": "earth"
     },
@@ -19311,16 +19263,12 @@
      "name": "again"
     },
     {
-     "char": "立",
-     "name": "stand"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "卩",
      "name": "seal"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
     }
    ],
    "grade": 5,
@@ -19457,10 +19405,6 @@
     {
      "char": "忄",
      "name": "heart"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -19649,10 +19593,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -19828,10 +19768,6 @@
     {
      "char": "米",
      "name": "rice"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -19950,10 +19886,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -20344,10 +20276,6 @@
     {
      "char": "夂",
      "name": "go"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
     }
    ],
    "grade": 6,
@@ -21699,10 +21627,6 @@
    ],
    "parts": [
     {
-     "char": "矢",
-     "name": "arrow"
-    },
-    {
      "char": "木",
      "name": "tree"
     },
@@ -21866,7 +21790,7 @@
     },
     {
      "char": "斉",
-     "name": "purify"
+     "name": "equal"
     }
    ],
    "grade": 6,
@@ -22194,10 +22118,6 @@
     {
      "char": "勹",
      "name": "wrap"
-    },
-    {
-     "char": "夂",
-     "name": "go"
     },
     {
      "char": "艹",
@@ -22758,10 +22678,6 @@
      "name": "mouth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -23136,10 +23052,6 @@
     {
      "char": "一",
      "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
     }
    ],
    "grade": 6,
@@ -23624,8 +23536,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     },
     {
      "char": "扌",

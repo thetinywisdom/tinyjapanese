@@ -144,7 +144,7 @@ function wordTiles(level: JlptLevel, p: Progress): Tile[] {
         p.items[kanjiId(char)],
         { kind: 'word', reading: w?.reading ?? '', meaning: w?.meaning ?? '', level, chars: [...text].filter(isKanji) },
         w && `${w.reading}, ${w.meaning}`,
-        w && furiganaOf(w.word, w.reading),
+        w && (w.furigana ?? furiganaOf(w.word, w.reading)),
         skip,
       )
     })

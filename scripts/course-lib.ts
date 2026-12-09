@@ -168,7 +168,8 @@ export async function courseBuilder({ root, kanji, words, examples, courseLevels
       const alone = levelK.find(
         (k) => k.char === w.word && shareWord(k.meaning, w.meaning) && k.readings.some((r) => toHiragana(r.kana) === toHiragana(w.reading)),
       )
-      const onCard = levelK.find((k) => k.readings.some((r) => r.example?.word === w.word))
+      // A card covers a word only in the reading it teaches (玩具 がんぐ is on 玩's card; 玩具 おもちゃ is not).
+      const onCard = levelK.find((k) => k.readings.some((r) => r.example?.word === w.word && toHiragana(r.example.reading) === toHiragana(w.reading)))
       const by = alone ?? onCard
       if (by) covered[w.id] = by.char
       else taught.push(w)
@@ -250,7 +251,7 @@ export async function courseBuilder({ root, kanji, words, examples, courseLevels
     const coveredWords = Object.fromEntries(
       Object.keys(covered).map((id) => {
         const w = words.find((x) => x.id === id)!
-        return [id, { word: w.word, reading: w.reading, meaning: w.meaning }]
+        return [id, { word: w.word, reading: w.reading, meaning: w.meaning, furigana: furiganaOfWord(w.word, w.reading) }]
       }),
     )
     return { level, kanji: courseKanji, words: taughtWithFurigana, covered, coveredWords, examples: courseExamples }

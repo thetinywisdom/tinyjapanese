@@ -1222,10 +1222,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 1,
@@ -1336,10 +1332,6 @@
     {
      "char": "丶",
      "name": "dot"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
     }
    ],
    "grade": 2,
@@ -2662,8 +2654,8 @@
      "name": "sword"
     },
     {
-     "char": "匕",
-     "name": "spoon"
+     "char": "七",
+     "name": "seven"
     }
    ],
    "grade": 2,
@@ -3533,8 +3525,8 @@
    ],
    "parts": [
     {
-     "char": "ヨ",
-     "name": "snout"
+     "char": "羽",
+     "name": "feather"
     },
     {
      "char": "日",
@@ -3543,6 +3535,10 @@
     {
      "char": "隹",
      "name": "small bird"
+    },
+    {
+     "char": "冫",
+     "name": "ice"
     }
    ],
    "grade": 2,
@@ -3599,10 +3595,6 @@
     {
      "char": "氵",
      "name": "water"
-    },
-    {
-     "char": "母",
-     "name": "mother"
     },
     {
      "char": "毋",
@@ -5636,8 +5628,8 @@
    ],
    "parts": [
     {
-     "char": "矛",
-     "name": "halberd"
+     "char": "マ",
+     "name": "katakana ma"
     },
     {
      "char": "里",
@@ -5944,10 +5936,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 2,
@@ -9304,8 +9292,8 @@
      "name": "earth"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 3,
@@ -9645,10 +9633,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 3,
@@ -10704,10 +10688,6 @@
     {
      "char": "石",
      "name": "stone"
-    },
-    {
-     "char": "亅",
-     "name": "hook"
     },
     {
      "char": "廾",
@@ -14137,6 +14117,30 @@
     ],
     [
      "む"
+    ]
+   ]
+  },
+  {
+   "id": "1604350",
+   "word": "真ん中",
+   "reading": "まんなか",
+   "meaning": "middle; center",
+   "level": "N4",
+   "kanji": [
+    "真",
+    "中"
+   ],
+   "furigana": [
+    [
+     "真",
+     "ま"
+    ],
+    [
+     "ん"
+    ],
+    [
+     "中",
+     "なか"
     ]
    ]
   }
