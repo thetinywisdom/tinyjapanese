@@ -1533,7 +1533,7 @@
   "id": "n3-wa-mochiron",
   "level": "N3",
   "pattern": "〜はもちろん",
-  "meaning": "not to mention, of course",
+  "meaning": "not to mention, not only ... but also, of course",
   "attach": "noun + はもちろん, (another noun) + も",
   "note": "Names the obvious case first, then adds a further one with も.",
   "examples": [
@@ -3063,7 +3063,7 @@
   "id": "n3-sono-tame-ni",
   "level": "N3",
   "pattern": "そのため(に)",
-  "meaning": "for that reason, because of that, as a result",
+  "meaning": "for that reason, as a result, because (of that)",
   "attach": "at the start of a sentence or clause: [cause]、そのため(に) [result]",
   "note": "Sounds formal and written; in conversation だから is more common.",
   "examples": [
@@ -3918,7 +3918,7 @@
   "id": "n3-to-iu-yori",
   "level": "N3",
   "pattern": "〜というより",
-  "meaning": "rather than, more ... than",
+  "meaning": "rather (than), more ... than",
   "attach": "noun / な-adjective stem / plain form + というより",
   "note": "Often followed by むしろ: A というよりむしろ B, \"not so much A as B.\"",
   "examples": [
@@ -4008,7 +4008,7 @@
   "id": "n3-to-itte-mo",
   "level": "N3",
   "pattern": "〜といっても",
-  "meaning": "although, even if one says",
+  "meaning": "although, though one may say",
   "attach": "noun / plain form + といっても",
   "note": "Says the word does not tell the whole story: it is less than you might think, or covers many kinds.",
   "examples": [

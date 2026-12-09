@@ -3423,7 +3423,7 @@
   "id": "n2-zaru-o-enai",
   "level": "N2",
   "pattern": "〜ざるを得ない",
-  "meaning": "have no choice but to, be forced to",
+  "meaning": "have no choice but to, be forced to, must",
   "attach": "verb ない-stem + ざるを得ない (する → せざるを得ない)",
   "note": "Formal; outside circumstances leave no other option.",
   "examples": [
@@ -5988,7 +5988,7 @@
   "id": "n2-yori-shikata-ga-nai",
   "level": "N2",
   "pattern": "〜よりしかたがない",
-  "meaning": "have no choice but to",
+  "meaning": "have no choice but to, must",
   "attach": "verb dictionary form + より仕方(が)ない",
   "note": "Same meaning as よりほかない and しかない: it's the only option left.",
   "examples": [
@@ -6033,7 +6033,7 @@
   "id": "n2-yori-hoka-nai",
   "level": "N2",
   "pattern": "〜よりほかない・〜ほかない",
-  "meaning": "have no choice but to, can only",
+  "meaning": "have no choice but to, can only, must",
   "attach": "verb dictionary form + (より)ほか(は)ない",
   "note": "A more formal way to say しかない.",
   "examples": [

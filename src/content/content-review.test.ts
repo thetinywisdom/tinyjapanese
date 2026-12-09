@@ -227,7 +227,7 @@ test('near-synonym grammar meanings never show up together as two right answers'
   const meaning = (id: string) => grammar.find((g) => g.id === id)!.meaning
   const groups = [
     ['n2-omake-ni', 'n2-shikamo', 'n2-sono-ue', 'n2-ue-ni', 'n2-ni-kuwaete', 'n2-nao'],
-    ['n2-zaru-o-enai', 'n2-yori-shikata-ga-nai', 'n2-yori-hoka-nai', 'n2-nai-wake-ni-wa-ikanai'],
+    ['n2-neba-naranai', 'n2-zaru-o-enai', 'n2-yori-shikata-ga-nai', 'n2-yori-hoka-nai', 'n2-nai-wake-ni-wa-ikanai'],
     ['n2-te-tamaranai', 'n2-te-shikata-ga-nai', 'n2-te-naranai'],
     ['n2-te-touzen-da', 'n2-no-mo-touzen-da', 'n2-no-mo-mottomo-da', 'n2-mono-da'],
     ['n2-koto-ka', 'n2-mono-da'],
@@ -296,6 +296,13 @@ test('near-synonym grammar meanings never show up together as two right answers'
     ['n1-ikanaru', 'n1-de-are'],
     ['n1-wo-mono-tomo-sezu', 'n1-wo-kaerimizu'],
     ['n1-to-iedomo', 'n1-de-are', 'n1-ta-tokoro-de'],
+    ['n4-ou-to-omou', 'n4-tsumori'],
+    ['n4-to-ka', 'n4-you-na'],
+    ['n4-tari', 'n4-to-ka'],
+    ['n3-wa-mochiron', 'n3-dake-de-naku', 'n3-bakari-de-naku'],
+    ['n3-sono-tame-ni', 'n3-okage-de', 'n3-sei-de', 'n3-nazenara', 'n3-mono'],
+    ['n3-to-iu-yori', 'n3-kaette'],
+    ['n3-to-iu-yori', 'n3-mushiro'],
   ]
   for (const group of groups)
     for (const a of group)
@@ -306,6 +313,9 @@ test('near-synonym grammar meanings never show up together as two right answers'
       }
   // をいいことに is the selfish one: its gloss says so, so it can't pass for を機に.
   expect(meaning('n1-wo-ii-koto-ni')).toContain('unfair')
+  // ごとく is "like"; "as if" stays with とばかりに and んばかりに, and "even if" with たとえ〜ても.
+  expect(meaning('n1-gotoki')).not.toContain('as if')
+  expect(meaning('n3-to-itte-mo')).not.toContain('even if')
 })
 
 test('grammar notes split words the JmdictFurigana way, and attach lines list the common forms', () => {

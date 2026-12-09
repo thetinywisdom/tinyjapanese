@@ -4258,7 +4258,7 @@
   "id": "n4-ou-to-omou",
   "level": "N4",
   "pattern": "〜ようと思う",
-  "meaning": "I'm thinking of (doing)",
+  "meaning": "I'm thinking of (doing); intend to",
   "attach": "verb volitional form + と思う",
   "examples": [
    {
@@ -5377,7 +5377,7 @@
   "id": "n4-tari",
   "level": "N4",
   "pattern": "〜たり〜たりする",
-  "meaning": "do things like A and B",
+  "meaning": "things like (doing A and B)",
   "attach": "verb た form + り, ... + する",
   "note": "Gives examples of activities; the last one is followed by する.",
   "examples": [
@@ -9389,7 +9389,7 @@
   "id": "n4-to-ka",
   "level": "N4",
   "pattern": "〜とか",
-  "meaning": "things like (casual)",
+  "meaning": "things like, such as (casual)",
   "attach": "noun / plain form + とか",
   "examples": [
    {
