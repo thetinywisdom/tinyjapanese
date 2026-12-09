@@ -5,9 +5,8 @@ import { Kana } from './Kana'
 /*
  * The Privacy Policy's words. The Writer owns them: change them here, nowhere else.
  *
- * STAND-IN until the Writer's counter-only version lands: the text is draft v9 with the
- * account and plan parts left out. "About counting" (#counting) and 外部送信について
- * (#gaibu-soshin) are v9's own words. {legal name} and the date wait for Brian's check.
+ * The Writer's counter release v2 (artifact JNctrvEFcqL3qGNPrM6gb9, version 1796837343-27c3):
+ * no accounts and no payments. {legal name} and the date wait for Brian's check.
  */
 
 export const TITLE = 'Privacy Policy'
@@ -18,8 +17,8 @@ const a = 'text-primary underline underline-offset-2 outline-none focus-visible:
 
 export const SHORT: ReactNode = (
   <>
-    The short version: You don’t need an account to learn, and Komichi doesn’t track you. Your progress stays on your device. We only get your email
-    if you give it to us, for your invite and a few beta updates. We count website visits and a few steps in the app as daily totals, and you can turn
+    The short version: Komichi has no account, and it doesn’t track you. Your progress stays on your device. We only get your email if you give it to
+    us, and we use it for your invite and a few beta updates. We count website visits and a few steps in the app as daily totals, and you can turn
     this off.
   </>
 )
@@ -43,7 +42,7 @@ export const SECTIONS: Section[] = [
         <li>Your progress is saved in your browser, on your device. It never reaches us.</li>
         <li>A backup is a file you save and restore yourself. We never see it.</li>
         <li>
-          You don’t need an account to learn, and there are no ads in the app. The app counts a few steps as daily totals. See{' '}
+          There’s no account and there are no ads in the app. The app counts a few steps as daily totals. See{' '}
           <a className={a} href="#counting">
             About counting
           </a>
@@ -58,8 +57,8 @@ export const SECTIONS: Section[] = [
       <>
         <p>
           When you ask for an invite, you give us your email and your level (one of 5 choices). We send them to Kit (United States), the service that
-          sends our beta emails. We use them to send your invite and a few beta updates, nothing else. Your email passes through our server on its way
-          to Kit, but we don’t store it there.
+          sends our emails. We use them to send your invite and a few beta updates, nothing else. Your email passes through our server on its way to
+          Kit, but we don’t store it there.
         </p>
         <p>Every email has a one-click unsubscribe link. We keep your email until you unsubscribe or ask us to delete it.</p>
       </>
@@ -137,7 +136,7 @@ export const SECTIONS: Section[] = [
         </p>
         <p>
           <strong>Why.</strong> To see which pages people read, and what helps people learn and what to improve. We look only at totals. We never link
-          counts to your email.
+          counts to your email or your progress.
         </p>
         <p>
           <strong>What we never count.</strong> Your answers, what you type, which items you know, or anything that points to you or your device.
