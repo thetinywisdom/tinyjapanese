@@ -15,7 +15,7 @@ export interface Env {
 }
 
 /** The "Where are you now?" choices, in the page's order. The page sends the index. */
-export const LEVELS = ['Starting from zero', 'Can read kana', 'Beginner, about N5–N4', 'Intermediate, about N3', 'Advanced, N2–N1'] as const
+export const LEVELS = ['Starting from zero', 'I can read kana', 'Beginner, about N5–N4', 'Intermediate, about N3', 'Advanced, about N2–N1'] as const
 
 /** The key of the Kit custom field that holds the choice. */
 export const LEVEL_FIELD = 'level'

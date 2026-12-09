@@ -18,9 +18,9 @@ export default function About() {
       </div>
       <Group label="Credits" labelId="credits">
         <RowCard>
-          <LinkRow to="/credits" label="Sources and licences" />
+          <LinkRow to="/credits" label="Credits" />
         </RowCard>
-        <p className="px-1 pt-1 text-xs text-muted-foreground">The open data, fonts and software Komichi is built on, with their licences.</p>
+        <p className="px-1 pt-1 text-xs text-muted-foreground">The open data, fonts and software Komichi uses, with their licenses.</p>
       </Group>
     </main>
   )
