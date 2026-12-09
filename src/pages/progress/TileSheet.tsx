@@ -39,8 +39,12 @@ function when(dueAt: number, now: number): string {
 /** Whether it was passed in a placement test and not reviewed since. */
 const placed = (i: ItemProgress) => !i.reviews && !i.lapses && i.streak >= PLACED_STREAK
 
+// Below where lessons start: never taught, never reviewed (the Writer's line).
+const SKIPPED_LINE = 'You already know this, so your lessons start after it.'
+
 function statusLine(t: Tile, now: number): string {
   const i = t.item
+  if (!i && t.skipped) return SKIPPED_LINE
   if (!i) {
     const a = t.about
     const lessons =

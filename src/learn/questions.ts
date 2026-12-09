@@ -108,14 +108,27 @@ export function readingQuestions(k: CourseKanji): ReadingQuestion[] {
   })
 }
 
-/** The words of a meaning as a learner reads them: "to leave" and "leave (a place)" are both "leave". */
-const meaningWords = (m: string) =>
+/** One gloss item as a learner reads it: no case, one kind of ellipsis, hyphens as spaces, one space between words, no leading "to", "be", "the" or "a". */
+const plain = (x: string) =>
+  x
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^(?:to|be|the|an?) /, '')
+
+/**
+ * The words of a meaning as a learner reads them, so two glosses that mean the same are never both choices.
+ * "to leave" and "leave (a place)" are both "leave"; "correspond (to)" is both "correspond" and "correspond to";
+ * "be luxuriant" is "luxuriant"; "pitch-black" is "pitch black". It only ever adds matches, so it can only filter out more.
+ */
+export const meaningWords = (m: string) =>
   m
     .toLowerCase()
-    .replace(/\([^)]*\)/g, '')
-    .split(/[;,]/)
-    .map((x) => x.trim().replace(/^to /, ''))
-    .filter(Boolean)
+    .replaceAll('...', '…')
+    .replaceAll('-', ' ')
+    // Split on ; and , but not inside parentheses.
+    .split(/[;,](?![^(]*\))/)
+    .flatMap((x) => [plain(x.replace(/\([^)]*\)/g, ' ')), plain(x.replace(/[()]/g, ''))])
+    .filter((w, i, all) => w && all.indexOf(w) === i)
 
 /** The right meaning plus three others, never two that share a word. */
 export function meaningQuestion(itemId: string, prompt: string, answer: string, pool: string[], rng: Rng): MeaningQuestion {
