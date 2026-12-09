@@ -5,7 +5,7 @@ const SITE = 'http://localhost:4174/'
 async function toStepTwo(page: Page) {
   await page.getByRole('textbox', { name: 'Your email' }).first().fill('learner@example.com')
   await page.getByRole('button', { name: 'Get your invite' }).first().click()
-  await page.getByRole('radio', { name: 'Know some kanji' }).first().click()
+  await page.getByRole('radio', { name: 'Beginner, about N5–N4' }).first().click()
 }
 
 test('a sign-up is sent, then the page says you’re on the list', async ({ page }) => {

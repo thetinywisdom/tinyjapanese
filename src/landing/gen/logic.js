@@ -378,6 +378,7 @@ class Component extends DCLogic {
       lv1: s.lv === 1 ? 'true' : 'false', lvT1: (s.lv === 1 || (s.lv < 0 && 1 === 0)) ? '0' : '-1', onLv1: () => this.setState({ lv: 1 }),
       lv2: s.lv === 2 ? 'true' : 'false', lvT2: (s.lv === 2 || (s.lv < 0 && 2 === 0)) ? '0' : '-1', onLv2: () => this.setState({ lv: 2 }),
       lv3: s.lv === 3 ? 'true' : 'false', lvT3: (s.lv === 3 || (s.lv < 0 && 3 === 0)) ? '0' : '-1', onLv3: () => this.setState({ lv: 3 }),
+      lv4: s.lv === 4 ? 'true' : 'false', lvT4: (s.lv === 4 || (s.lv < 0 && 4 === 0)) ? '0' : '-1', onLv4: () => this.setState({ lv: 4 }),
 
       ftiles: (() => {
         var L = layout(s);

@@ -59,7 +59,7 @@ describe('POST /api/subscribe', () => {
     expect(calls).toHaveLength(1)
     expect(calls[0].url).toBe('https://api.kit.com/v4/subscribers')
     expect(calls[0].headers.get('X-Kit-Api-Key')).toBe('test-key')
-    expect(calls[0].body).toEqual({ email_address: 'a@b.co', fields: { level: 'Know some kanji' } })
+    expect(calls[0].body).toEqual({ email_address: 'a@b.co', fields: { level: 'Beginner, about N5–N4' } })
   })
 
   it('also adds them to the form when one is set', async () => {
