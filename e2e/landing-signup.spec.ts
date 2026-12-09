@@ -42,3 +42,42 @@ test('the copy of the page inside the app’s build has no endpoint, and never c
   await expect(page.getByRole('alert').first()).toBeVisible()
   await expect(page.getByText(/You.re on the list/)).toHaveCount(0)
 })
+
+async function checkToN5(page: Page) {
+  const check = page.locator('#chk13')
+  await check.getByRole('button', { name: /^a$/ }).click()
+  await check.getByRole('button', { name: /^ka$/ }).click()
+  await check.getByRole('button', { name: /^まいあさ/ }).click()
+  await expect(check.getByRole('heading', { name: 'You’d start with N5 kanji.' })).toBeVisible()
+}
+
+test('the level check’s result signs you up with the level it found', async ({ page }) => {
+  let sent: unknown
+  await page.route('**/api/subscribe', async (route) => {
+    sent = route.request().postDataJSON()
+    await route.fulfill({ json: { ok: true } })
+  })
+  await page.goto(SITE)
+  await checkToN5(page)
+  const check = page.locator('#chk13')
+  await check.getByRole('textbox', { name: 'Your email' }).fill('learner@example.com')
+  await check.getByRole('button', { name: 'Get your invite' }).click()
+  await expect(check.getByText(/You.re on the list/)).toBeVisible()
+  expect(sent).toEqual({ email: 'learner@example.com', level: 1 })
+})
+
+test('after the level check, the hero form skips “Where are you now?”', async ({ page }) => {
+  let sent: unknown
+  await page.route('**/api/subscribe', async (route) => {
+    sent = route.request().postDataJSON()
+    await route.fulfill({ json: { ok: true } })
+  })
+  await page.goto(SITE)
+  await page.locator('#chk13').getByRole('button', { name: 'I can’t read kana yet' }).click()
+  await expect(page.getByRole('heading', { name: 'You’d start with hiragana, the first kana.' })).toBeVisible()
+  await page.locator('#emh11').fill('learner@example.com')
+  await page.locator('#invite').getByRole('button', { name: 'Get your invite' }).click()
+  await expect(page.locator('#invite').getByText(/You.re on the list/)).toBeVisible()
+  expect(sent).toEqual({ email: 'learner@example.com', level: 0 })
+  await expect(page.locator('#chk13').getByText(/You.re on the list/)).toBeVisible()
+})
