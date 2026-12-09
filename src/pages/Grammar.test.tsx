@@ -20,13 +20,15 @@ test('a grammar lesson teaches three patterns, each with examples, then practice
   const card = screen.getByRole('article', { name: '〜です' })
   expect(within(card).getByText('is, am, are (polite)')).toBeInTheDocument()
   expect(within(card).getByText('noun / adjective + です')).toBeInTheDocument()
-  expect(within(card).getAllByRole('listitem')).toHaveLength(3)
+  expect(within(within(card).getAllByRole('list')[0]).getAllByRole('listitem')).toHaveLength(3)
   expect(within(card).getByText('I am a student.')).toBeInTheDocument()
   // Each example links to its sentence on Tatoeba, where it comes from.
   expect(within(card).getByRole('link', { name: 'Example 1 on Tatoeba' })).toHaveAttribute(
     'href',
     'https://tatoeba.org/en/sentences/show/157843',
   )
+  // …and names who wrote the sentence and its translation, as Tatoeba’s CC BY licence asks.
+  expect(within(card).getByText('by arnab and CK')).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Next' }))
   await user.click(screen.getByRole('button', { name: 'Next' }))
   await user.click(screen.getByRole('button', { name: 'Practice these 3' }))

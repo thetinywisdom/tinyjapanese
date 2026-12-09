@@ -1,11 +1,14 @@
 import { fileURLToPath, URL } from 'node:url'
 import { cp, mkdir, rename, rm } from 'node:fs/promises'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
+import { thirdPartyLicences } from './licences.config.ts'
 
 /**
  * The landing page on its own, for the Komichi site at the root of its domain (see site/).
  * The same page as /tinyjapanese/landing/ in the app's build; only its addresses differ.
+ * It also builds the Credits page at /credits/, the same page the app shows at /tinyjapanese/credits.
  */
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
@@ -55,12 +58,13 @@ function finish(): Plugin {
 export default defineConfig({
   base: '/',
   publicDir: false,
-  plugins: [rootPaths(), react(), finish()],
+  plugins: [rootPaths(), react(), tailwindcss(), thirdPartyLicences(OUT), finish()],
   define: { 'import.meta.env.VITE_SIGNUP_URL': JSON.stringify('/api/subscribe') },
   build: {
     outDir: OUT,
     emptyOutDir: true,
-    rollupOptions: { input: here('./landing/index.html') },
+    // The landing page, and the Credits page its footer links to (/credits/).
+    rollupOptions: { input: { landing: here('./landing/index.html'), credits: here('./credits/index.html') } },
   },
   resolve: { alias: { '@': here('./src') } },
 })

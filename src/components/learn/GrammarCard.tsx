@@ -1,7 +1,7 @@
 import { useId } from 'react'
 import { Card } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
-import { patternFurigana, type GrammarPattern } from '@/content/grammar'
+import { patternFurigana, type GrammarExample, type GrammarPattern } from '@/content/grammar'
 import { splitFurigana } from '@/learn/grammar'
 import { Pieces } from './Ruby'
 
@@ -41,27 +41,39 @@ export function GrammarCard({ pattern: p }: { pattern: GrammarPattern }) {
           )
         })}
       </ul>
-      {/* Most sentences are Tatoeba’s (CC BY 2.0 FR); each number opens its page there. Sentences written for Komichi have no source id. */}
+      {/* Most sentences are Tatoeba’s (CC BY 2.0 FR), which asks us to name each sentence’s author: each number opens the sentence’s page there,
+          followed by who wrote it and its translation. Sentences written for Komichi have no source id. */}
       {p.examples.some((e) => e.sourceId) && (
-        <p className="text-xs text-muted-foreground">
-          Examples from Tatoeba:{' '}
-          {p.examples.map(
-            (e, i) =>
-              e.sourceId && (
-                <a
-                  key={e.sourceId}
-                  href={`https://tatoeba.org/en/sentences/show/${e.sourceId}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Example ${i + 1} on Tatoeba`}
-                  className="relative mx-0.5 inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2 after:absolute after:-inset-x-1 after:-inset-y-2.5"
-                >
-                  {i + 1}
-                </a>
-              ),
-          )}
-        </p>
+        <div className="grid gap-0.5 text-xs text-muted-foreground">
+          <p>Examples from Tatoeba</p>
+          <ul className="grid">
+            {p.examples.map(
+              (e, i) =>
+                e.sourceId && (
+                  <li key={e.sourceId} className="flex flex-wrap items-baseline gap-x-1.5">
+                    <a
+                      href={`https://tatoeba.org/en/sentences/show/${e.sourceId}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Example ${i + 1} on Tatoeba`}
+                      className="relative inline-flex min-h-6 min-w-6 items-center justify-center font-semibold underline underline-offset-2 after:absolute after:-inset-x-1 after:-inset-y-2.5"
+                    >
+                      {i + 1}
+                    </a>
+                    <span>{exampleCredit(e)}</span>
+                  </li>
+                ),
+            )}
+          </ul>
+        </div>
       )}
     </Card>
   )
+}
+
+/** Who wrote a Tatoeba example and its translation. Copy is a placeholder until the Writer’s comes back. */
+export function exampleCredit(e: Pick<GrammarExample, 'author' | 'enAuthor'>): string {
+  const names = [...new Set([e.author, e.enAuthor].filter(Boolean))]
+  // [LABEL: example sentence author credit, e.g. "by {username}", max 24 chars]
+  return names.length ? `by ${names.join(' and ')}` : 'no recorded author'
 }

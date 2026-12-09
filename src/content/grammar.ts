@@ -12,6 +12,9 @@ export interface GrammarExample {
   /** Tatoeba sentence numbers: the Japanese sentence and its English translation. */
   sourceId: string
   enSourceId: string
+  /** Tatoeba usernames of the two sentences’ authors; empty for an orphan sentence or one written for Komichi. */
+  author: string
+  enAuthor: string
 }
 
 export interface GrammarPattern {
