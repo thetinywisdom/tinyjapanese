@@ -6,7 +6,7 @@ const link =
 /** The footer's links to the Privacy Policy's counting notice, in English and in Japanese. On every site page. */
 export function PrivacyLinks() {
   return (
-    <div className="flex flex-wrap items-center gap-x-3">
+    <div className="flex flex-wrap items-baseline gap-x-3">
       <a href="/privacy/#counting" className={link}>
         About counting
       </a>

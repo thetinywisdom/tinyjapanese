@@ -82,11 +82,14 @@ function fit(root: HTMLElement) {
     const t = r.querySelector('rt')!.getBoundingClientRect()
     // The kanji's own width, from the font (the browser reports the kanji as wide as the whole ruby).
     const kanji = textWidth(r.firstChild!.textContent ?? '', style)
-    const inset = (box.width - kanji) / 2
-    // How far the reading reaches past its kanji on each side, and how far past the ruby box (already over a neighbour).
-    const s = box.left + inset - t.left
-    const e = t.right - (box.right - inset)
-    return { r, em, s: s - inset, e: e - inset, sMax: Math.max(0, s), eMax: Math.max(0, e) }
+    // The reading is centred over its kanji. Chrome can let it hang over one side only, so the kanji
+    // isn't always centred in the ruby box: find it from the reading's centre.
+    const mid = (t.left + t.right) / 2
+    // How far the reading reaches past its kanji on each side (the most it may reach), and how far
+    // past the ruby box (already over a neighbour).
+    const s = mid - kanji / 2 - t.left
+    const e = t.right - (mid + kanji / 2)
+    return { r, em, s: box.left - t.left, e: t.right - box.right, sMax: Math.max(0, s), eMax: Math.max(0, e) }
   })
   const set = (allowStart: (r: HTMLElement) => boolean, allowEnd: (r: HTMLElement) => boolean) => {
     for (const { r, em, s, e, sMax, eMax } of hang) {
