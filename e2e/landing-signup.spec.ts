@@ -86,7 +86,7 @@ test('the first screen is the level check, with no email form above it; the last
 test('errors show under the field in words, not red', async ({ page }) => {
   await page.goto(SITE)
   await page.locator('#join').getByRole('button', { name: 'Get your invite' }).click()
-  await expect(page.locator('#join').getByText('Type your email, like you@example.com')).toBeVisible()
+  await expect(page.locator('#join').getByText('Add an email we can write to.')).toBeVisible()
   await expect(page.locator('#emf11')).toHaveAttribute('aria-invalid', 'true')
   await page.locator('#emf11').fill('learner@example.com')
   await page.locator('#join').getByRole('button', { name: 'Get your invite' }).click()
