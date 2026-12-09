@@ -22,6 +22,7 @@ p{text-wrap:balance}
 .t-s{font-size:60px;line-height:72px;font-weight:500}
 .soft{color:var(--muted)}
 .num{font-size:260px;line-height:240px;letter-spacing:-.03em;font-weight:700}
+.jp-hero.fit{font-size:112px}
 .jp-hero{font-size:140px;line-height:184px;white-space:nowrap;text-wrap:nowrap}
 .jp-hero.ruby{line-height:236px;margin-bottom:-32px}
 .jp-hero rt{font-size:44px}
@@ -74,7 +75,7 @@ const lines=(a)=>a.map(l=>`<p class="${l.c}">${ruby(l.t)}</p>`).join('')
 let h=''
 if(q.type==='text') h=`<div class="slide ${q.top?'top':''}"><div class="body">${lines(q.lines)}</div>${foot()}</div>`
 if(q.type==='shot') h=`<div class="slide shot"><div class="body">${q.nolabel?"":`<p class="label ${q.big?"big":""}">${ruby(q.label)}</p>`}<div class="frame"><img class="${q.cls||''}" src="shots/${q.img}-${q.mode}.png" style="width:${q.w}px"></div></div>${foot()}</div>`
-if(q.type==='close') h=`<div class="slide close"><div class="body">${logo(q.stone||96)}${lines(q.lines)}</div>${q.url?`<div class="foot"><span class="url">getkomichi.com</span></div>`:'<div class="foot"></div>'}</div>`
+if(q.type==='close') h=`<div class="slide close"><div class="body">${logo(q.stone||96)}${q.brand?'<p class="url" style="margin-top:-24px;font-size:48px;line-height:56px">Know the kanji, then use them.</p>':''}${lines(q.lines)}</div>${q.url?`<div class="foot"><span class="url">getkomichi.com</span></div>`:'<div class="foot"></div>'}</div>`
 if(q.type==='profile') h=`<div class="center">${logo(q.stone,{kana:q.kana,word:false})}</div>`
 if(q.type==='x') h=`<div class="x">${logo(64)}<img src="shots/deskcard-${q.mode}.png" style="width:${q.w}px"></div>`
 document.body.innerHTML=h

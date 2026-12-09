@@ -20,14 +20,14 @@ module.exports = {
     { type: 'shot', label: 'The kanji: [[食]]', img: 'sheet', cls: 'sheet', w: 600 },
     { type: 'shot', label: 'The verb form: [[{食|た}べる → {食|た}べて]]', img: 'teform', w: 800 },
     { type: 'shot', label: 'The grammar: [[てもいい]]', img: 'grammar', w: 650 },
-    { type: 'close', url: true, lines: [T('Learning kanji unlocks the basics of Japanese.', 't-m soft'), T('Understanding grammar lets you use it.', 't-m')] } ] },
+    { type: 'close', url: true, lines: [T('Know the kanji, then use them.', 't-l')] } ] },
   'post-6-whats-inside': { slides: [
     { type: 'text', lines: [T("What's inside Komichi today", 't-xl')] },
     { type: 'text', lines: [T('208', 'num'), T('kana', 't-l')] },
     { type: 'text', lines: [T('2,012', 'num'), T('kanji, N5 to N1', 't-l')] },
-    { type: 'text', lines: [T('5,531', 'num'), T('words', 't-l')] },
+    { type: 'text', lines: [T('4,960', 'num'), T('words', 't-l')] },
     { type: 'text', lines: [T('579', 'num'), T('grammar patterns.', 't-l'), T('N2 and N1 grammar <span class="tag">Beta</span>', 't-s soft')] },
-    { type: 'text', lines: [T('100', 'num'), T('practice verbs, each form with its rule', 't-l')] },
+    { type: 'text', lines: [T('100', 'num'), T('verbs to practice.', 't-l'), T('Every form has its rule.', 't-l soft')] },
     { type: 'close', lines: [T('Free up to N5.', 't-m'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
   'x': { size: [1600, 900], slides: [{ name: 'lesson', type: 'x', w: 600 }] },
   // Storyboard: Post 1 in three styles (copy from the Writer, 2026-12-08)
@@ -42,9 +42,9 @@ module.exports = {
     { type: 'shot', label: 'How do you read this [[日]]?', big: true, img: 'question', w: 888 },
     { type: 'text', lines: [T('Did you say [[ひ]]?', 't-xl')] },
     { type: 'shot', nolabel: true, img: 'hint', w: 888 },
-    { type: 'text', lines: [T('For more than two years, nothing I used told me why.', 't-m soft'), T('My tutor did.', 't-m')] },
-    { type: 'text', lines: [T("A question, my answer, then what's right, what's wrong, and why.", 't-m'), T("I couldn't learn that way on my own.", 't-m soft')] },
-    { type: 'close', lines: [T('So I made Komichi.', 't-m'), T('Every answer tells you why.', 't-m soft')] } ] },
+    { type: 'text', lines: [T('For more than two years, no app told me why.', 't-m soft'), T('My tutor did.', 't-m')] },
+    { type: 'text', lines: [T("She asks. I answer. She tells me what's right, what's wrong, and why.", 't-m'), T('I could not do that alone.', 't-m soft')] },
+    { type: 'close', brand: true, lines: [T('So I made Komichi.', 't-m'), T('Every answer tells you why.', 't-m soft')] } ] },
   'storyboard-post-1/c-inside-the-answer': { slides: [
     { type: 'text', top: true, lines: [T('{食|た}べてもいいですか。', 'jp jp-line'), T('I know this kanji.', 't-l')] },
     { type: 'text', top: true, lines: [T('{食|た}<span class="dim">べてもいいですか。</span>', 'jp jp-line'), T('[[食]]. To eat. I learned that one.', 't-l')] },
@@ -61,4 +61,14 @@ module.exports = {
   'storyboard-post-5/c-two-slides-today': { slides: [
     { type: 'text', lines: [T('{久|ひさ}しぶり。', 'jp jp-hero ruby'), T("It's been a while.", 't-s soft'), T('I took a week off.<br>This is what was waiting.', 't-m')] },
     { type: 'shot', nolabel: true, img: 'week-today', cls: 'screen', w: 500 } ] },
+  // Post 5, "at your own pace": three options from the Writer (2026-12-09)
+  'post-5-options/a-sukoshizutsu': { slides: [
+    { type: 'text', lines: [T('{少|すこ}しずつ。', 'jp jp-hero ruby'), T('Little by little.', 't-s soft'), T('Learn 5.<br>Then 5 more, or stop.', 't-m')] },
+    { type: 'shot', nolabel: true, img: 'lessonend', w: 540 } ] },
+  'post-5-options/b-yukkuri': { slides: [
+    { type: 'text', lines: [T('ゆっくり。', 'jp jp-hero'), T('Slowly is fine.', 't-s soft'), T('Reviews come in short rounds. Start one when you want.', 't-m')] },
+    { type: 'shot', nolabel: true, img: 'week-review', w: 888 } ] },
+  'post-5-options/c-kyou-wa-koko-made': { slides: [
+    { type: 'text', lines: [T('{今日|きょう}はここまで。', 'jp jp-hero ruby fit'), T("That's all for today.", 't-s soft'), T('You choose how much to learn each day.', 't-m')] },
+    { type: 'shot', nolabel: true, img: 'lessonend-top', w: 720 } ] },
 }
