@@ -34,7 +34,9 @@ function rootPaths(): Plugin {
     },
     transformIndexHtml: {
       order: 'pre',
-      handler: (html) => strip(html).replace('</head>', `  <link rel="canonical" href="${ORIGIN}/" />\n  </head>`),
+      // The landing page's canonical address. The other pages name their own in their HTML.
+      handler: (html, { path }) =>
+        path.endsWith('/landing/index.html') ? strip(html).replace('</head>', `  <link rel="canonical" href="${ORIGIN}/" />\n  </head>`) : strip(html),
     },
   }
 }
@@ -63,8 +65,14 @@ export default defineConfig({
   build: {
     outDir: OUT,
     emptyOutDir: true,
-    // The landing page, and the Credits page its footer links to (/credits/).
-    rollupOptions: { input: { landing: here('./landing/index.html'), credits: here('./credits/index.html') } },
+    // The landing page, and the Credits and Terms pages its footer links to.
+    rollupOptions: {
+      input: {
+        landing: here('./landing/index.html'),
+        credits: here('./credits/index.html'),
+        terms: here('./terms/index.html'),
+      },
+    },
   },
   resolve: { alias: { '@': here('./src') } },
 })
