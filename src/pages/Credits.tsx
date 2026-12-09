@@ -121,8 +121,8 @@ function SourceRow({ s }: { s: Source }) {
 
 const note = 'px-1 pt-1 text-xs text-muted-foreground'
 
-/** The Credits page. `back` is the way back: the app's back link, or the site's link home. */
-export function CreditsPage({ back }: { back?: ReactNode }) {
+/** The Credits page. `back` is the way back: the app's back link, or the site's link home. `end` closes the page (the site repeats its link home there). */
+export function CreditsPage({ back, end }: { back?: ReactNode; end?: ReactNode }) {
   return (
     <main className="mx-auto flex w-full max-w-[560px] flex-col gap-8 px-4 pt-1 pb-12 sm:px-6">
       <div className="grid gap-2">
@@ -189,6 +189,7 @@ export function CreditsPage({ back }: { back?: ReactNode }) {
         </p>
         <p className="text-sm text-muted-foreground">Komichi is not endorsed by EDRDG or any other source listed here.</p>
       </div>
+      {end}
     </main>
   )
 }
