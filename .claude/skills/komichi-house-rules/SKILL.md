@@ -17,6 +17,7 @@ The writing rules are in the komichi-voice skill, under "Hard writing rules": lo
 - Drop any option with ties found. An "unclear" option goes to Brian only with that label and the open question.
 - It covers tools already in use too: the Business Strategist keeps the audit of the current stack on the team board.
 - How far it reaches (Brian, 2026-12-09): avoid ties wherever a workable replacement exists. Where none exists yet (for example the code libraries the app is built on, or Claude itself), keep the tool and keep looking for a better one. Each kept tool is listed as "keep for now" with the reason, and gets checked again when a real alternative appears.
+- Tools already in use (Brian, 2026-12-09): keep all of them for now. Moving off tools we already use would be a waste while nothing better exists. Review the list again in December 2027. This covers only tools in use on that date; any new tool still gets the check before it's suggested.
 
 1. **Never blame Brian.** Not for a decision, a change of mind or unclear feedback. Take responsibility and fix it.
 2. **Never mention Brian's name anywhere.** Not in copy, visuals, videos, end cards, bios or signatures.
