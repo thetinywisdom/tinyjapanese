@@ -105,6 +105,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "frontend-visual-qa": {
+      "commit": "ab708392cae2d9e95da0dcd7a173b827ff1524cb",
+      "computedHash": "fdb4b0fcae69a39f420ef6081599d5421e76b41ecabb56df7c3e48d778816ac8",
+      "skillPath": "frontend-visual-qa/SKILL.md",
+      "source": "daymade/claude-code-skills",
+      "sourceType": "github"
+    },
     "improve-animations": {
       "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
       "computedHash": "5c33add82a79754bec0d7ee3376525e24e77b34575d5ae29d0c204f730356eab",
