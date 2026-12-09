@@ -906,3 +906,5 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .pc .sv{margin-top:4px;font:700 16px/24px Allo,sans-serif;color:var(--lp-ink);text-wrap:balance}
 .ofr .ofn{margin:16px 0 0;font:400 16px/24px Allo,sans-serif;color:var(--lp-muted);text-align:center;text-wrap:pretty}
 @media (min-width:1024px){.h12 .ofr{grid-area:f;margin:32px 0 0}.h12 .ofr .ofn{text-align:left}}
+.ofr .pc{padding:0 12px}
+@media (max-width:359px){.ofr .pc .row>span[aria-hidden]{flex-direction:column;align-items:center;gap:0}.ofr .pcard{padding-left:4px;padding-right:4px}.ofr .pc{padding:0 4px}}
