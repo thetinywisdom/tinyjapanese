@@ -69,3 +69,35 @@ The PM asked for two changes: drop the Dec 12 date, since the first invite now w
 **Kit's sign-up confirmation mail is covered too.** The MIC/CAA guideline (2011-08), section 2(6), p.7: 「『ダブルオプトイン』の場合を含め、広告・宣伝メールを送信するための同意の取得・確認のために送信される電子メールは…特定電子メールに該当する」 ("mails sent to get or confirm consent for ad mail, double opt-in included, are themselves specified email"). https://www.soumu.go.jp/main_content/000127185.pdf (read 2026-12-10). The MIC pamphlet lists 同意の確認をするための電子メール under mails that may be sent to someone who gave their address, so sending it is allowed. Being specified email, though, it carries the same display duties: legal name, opt-out and address (the address may be on a linked page). So option C defers the address question; it doesn't remove it. Unless Kit's confirmation mail is switched off, every new sign-up gets a mail that needs the founder's legal name and an address. Any later mail to the list (for example, "paid plans are open") needs them too.
 
 **Open point for the PM:** Kit won't send any mail without an address in Settings, so the confirmation mails already sent to the 2 people on the list carried some address. Someone with Kit access should check which one is in Settings → Email, without posting it in chat. If it's a home address, it should be changed now, whichever option the founder picks.
+
+## Update 2026-12-10: when Kit's confirmation mail is the beta invite
+
+The PM asked three questions for beta option A, where Kit's sign-up confirmation mail is the invite. The Writer's draft footer reads "{sender name} · {postal address}", then a support@ address, then "Didn't ask for an invite? Ignore this email, and we won't write to you again." Research, not legal advice.
+
+**1. Is "ignore this email" enough without an unsubscribe link? No.**
+- Law Art. 4(2) requires, in the mail itself, an email address or URL where the reader can send an opt-out notice.
+- 施行規則 Art. 9(1) also requires a line saying the reader can opt out. Under 施行規則 Art. 7(2), that line goes right before or after the address or URL. If replying to the sending address works as an opt-out, the line may go anywhere easy to see.
+- "Ignore this email" isn't an opt-out notice. It tells the reader they don't need to act.
+- The fix is small: one line next to the support@ address, for example "To stop emails from us, write to support@getkomichi.com." Or Kit's unsubscribe link, if Kit shows it in confirmation mails (to check in Kit). The Writer's "ignore" line can stay as well.
+- Confirmation mails aren't among the opt-out exceptions, which cover only incidental ads in billing or service notices, in free-mail services, and in replies to customer questions (施行規則 Art. 6; guideline 4-4).
+- Source: guideline (2011-08) section 5, pp. 24–27 (Art. 4, 施行規則 Art. 7, 9); section 4(4), p. 19.
+
+**2. Does using the confirmation mail as an invite change anything?**
+- Not for the display duties. The confirmation mail is already a covered mail (guideline 2(6), p. 7). An invite that brings people into the product is also an ad in its own right, the same as any mail that points to the business's website. So it needs the same items either way.
+- It does change two other things:
+  - **Consent.** Sending the confirmation-invite is fine: the person asked for it on the sign-up form. But any later mail, such as updates or "paid plans are open", needs consent that covers it. The sign-up form should say plainly what mail people will get. Kit's record of when and how each person signed up is the consent record the law asks you to keep (law Art. 3(2); MIC pamphlet ❸).
+  - **Timing.** Under beta option A, the invite *is* the confirmation mail. So the address question in this review has to be settled before the first invite. Option C ("decide later") then isn't a way to start invites; it only delays them.
+
+**3. What the footer must carry** (施行規則 Art. 7, 9; guideline pp. 25–27):
+
+| Item | Where |
+|---|---|
+| The sender's **legal name** (a trade name like "Komichi" alone doesn't count) | In the mail, easy to see |
+| An **email address or URL for opt-out notices** (support@ works) | In the mail, easy to see |
+| A line saying the reader **can opt out** | Right before or after that address or URL |
+| The sender's **postal address** (a real location; not a PO box or a mailbox address) | In the mail, or on a page the mail links to |
+| A **contact** for complaints and questions: phone, email or URL (support@ works) | In the mail, or on a linked page |
+
+Kit's own rule puts the postal address in the mail itself in any case.
+
+**Effect on the address review:** none to its facts or options. It already says the legal name appears in each invite under A, and C's cons say the confirmation mail is covered. If beta option A is picked, the review's C only delays the invites.
