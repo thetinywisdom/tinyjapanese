@@ -165,6 +165,16 @@ test('covered words show the same split as everywhere else', () => {
 test('words sit in the course of their level, not taught twice', () => {
   // 真ん中 moved to N4 in round 5; the N4 course is hand-edited, so it is added there by hand.
   expect((n4 as unknown as Course).words.map((w) => w.id)).toContain('1604350')
+  // Words move to the course of their Waller level, after their kanji (ids unchanged).
+  const ids = (c: unknown) => (c as Course).words.map((w) => w.id)
+  const moves: [unknown, string[]][] = [
+    [n4, ['1586265', '1449530', '1342540']],
+    [n3, ['1308080', '1597120', '1598750', '1304200', '1305380', '1378440', '1296290', '1505080']],
+    [n2, ['1577650', '1329770', '1588590', '1589970', '1592290', '1595070', '1598540', '1169120', '1497430', '1588140', '1589080', '1597790', '1600460', '1600910', '1601520', '1606880']],
+  ]
+  for (const [c, list] of moves) for (const id of list) expect(courses.filter((x) => ids(x).includes(id)), id).toEqual([c])
+  // 管 くだ (N3 word, N2 kanji) is the first N2 word, so it comes straight after the 管 card; かん is also accepted.
+  expect((n2 as unknown as Course).words[0]).toMatchObject({ id: '1577650', word: '管', reading: 'くだ', level: 'N3' })
   const taught = (c: unknown, w: string) => (c as Course).words.some((x) => x.word === w)
   for (const w of ['零れる', '対立する']) expect(taught(n2, w), w).toBe(true)
   for (const w of ['零れる', '対立する', '上下']) expect(taught(n2, w), w).toBe(true)
@@ -207,6 +217,7 @@ test('kanji and word meanings that mean the same never show up together as two r
     [kanjiMeaning('裾'), kanjiMeaning('麓')],
     [kanjiMeaning('斑'), wordMeaning('斑')],
     [wordMeaning('言い訳する'), wordMeaning('弁解する')],
+    [wordMeaning('例え'), wordMeaning('例えば')],
     [wordMeaning('自衛する'), wordMeaning('防衛する')],
     [wordMeaning('情勢'), wordMeaning('状態')],
     [wordMeaning('不景気'), wordMeaning('不況')],
@@ -597,7 +608,10 @@ test('N2 and N1 fixes from the independent review stay fixed', () => {
   expect(reading('上下')).toEqual(['じょうげ'])
   expect(reading('一目')).toEqual(['ひとめ'])
   expect(reading('寒気')).toEqual(['さむけ'])
-  for (const [w, r] of [['文', 'ぶん'], ['生', 'なま'], ['機', 'き'], ['代', 'だい'], ['長', 'ちょう'], ['際', 'さい']]) expect(reading(w), w).toEqual([r])
+  for (const [w, r] of [['機', 'き'], ['代', 'だい'], ['長', 'ちょう']]) expect(reading(w), w).toEqual([r])
+  // 文 ぶん, 生 なま and 際 さい are N3 words (Waller) and are taught in the N3 course.
+  const n3words = (n3 as unknown as Course).words
+  for (const [w, r] of [['文', 'ぶん'], ['生', 'なま'], ['際', 'さい']]) expect(n3words.filter((x) => x.word === w).map((x) => x.reading), w).toEqual([r])
   expect(reading('斜')).toEqual([])
   // Near-synonyms carry glosses a learner can tell apart.
   const gloss = (w: string) => taught.find((x) => x.word === w)!.meaning

@@ -11746,6 +11746,63 @@
  ],
  "words": [
   {
+   "id": "1586265",
+   "word": "空く",
+   "reading": "すく",
+   "meaning": "to become less crowded; to thin out",
+   "level": "N4",
+   "kanji": [
+    "空"
+   ],
+   "furigana": [
+    [
+     "空",
+     "す"
+    ],
+    [
+     "く"
+    ]
+   ]
+  },
+  {
+   "id": "1449530",
+   "word": "答え",
+   "reading": "こたえ",
+   "meaning": "answer; reply",
+   "level": "N4",
+   "kanji": [
+    "答"
+   ],
+   "furigana": [
+    [
+     "答",
+     "こた"
+    ],
+    [
+     "え"
+    ]
+   ]
+  },
+  {
+   "id": "1342540",
+   "word": "始め",
+   "reading": "はじめ",
+   "meaning": "beginning; start",
+   "level": "N5",
+   "kanji": [
+    "始"
+   ],
+   "furigana": [
+    [
+     "始",
+     "はじ"
+    ],
+    [
+     "め"
+    ]
+   ]
+  },
+  {
    "id": "1381390",
    "word": "青い",
    "reading": "あおい",
@@ -12877,7 +12934,7 @@
    "word": "お茶",
    "reading": "おちゃ",
    "meaning": "tea",
-   "level": "N4",
+   "level": "N5",
    "kanji": [
     "茶"
    ],

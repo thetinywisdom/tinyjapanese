@@ -24542,6 +24542,22 @@
  ],
  "words": [
   {
+   "id": "1577650",
+   "word": "管",
+   "reading": "くだ",
+   "meaning": "pipe; tube",
+   "level": "N3",
+   "kanji": [
+    "管"
+   ],
+   "furigana": [
+    [
+     "管",
+     "くだ"
+    ]
+   ]
+  },
+  {
    "id": "1182030",
    "word": "黄色い",
    "reading": "きいろい",
@@ -41604,6 +41620,262 @@
    ]
   },
   {
+   "id": "1329770",
+   "word": "受け取り",
+   "reading": "うけとり",
+   "meaning": "receiving; receipt",
+   "level": "N2",
+   "kanji": [
+    "受",
+    "取"
+   ],
+   "furigana": [
+    [
+     "受",
+     "う"
+    ],
+    [
+     "け"
+    ],
+    [
+     "取",
+     "と"
+    ],
+    [
+     "り"
+    ]
+   ]
+  },
+  {
+   "id": "1588590",
+   "word": "売れ行き",
+   "reading": "うれゆき",
+   "meaning": "sales; demand",
+   "level": "N2",
+   "kanji": [
+    "売",
+    "行"
+   ],
+   "furigana": [
+    [
+     "売",
+     "う"
+    ],
+    [
+     "れ"
+    ],
+    [
+     "行",
+     "ゆ"
+    ],
+    [
+     "き"
+    ]
+   ]
+  },
+  {
+   "id": "1589970",
+   "word": "書き取り",
+   "reading": "かきとり",
+   "meaning": "dictation; (to) write down",
+   "level": "N2",
+   "kanji": [
+    "書",
+    "取"
+   ],
+   "furigana": [
+    [
+     "書",
+     "か"
+    ],
+    [
+     "き"
+    ],
+    [
+     "取",
+     "と"
+    ],
+    [
+     "り"
+    ]
+   ]
+  },
+  {
+   "id": "1592290",
+   "word": "組み合わせ",
+   "reading": "くみあわせ",
+   "meaning": "combination; assortment; (to) combine",
+   "level": "N2",
+   "kanji": [
+    "組",
+    "合"
+   ],
+   "furigana": [
+    [
+     "組",
+     "く"
+    ],
+    [
+     "み"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "わせ"
+    ]
+   ]
+  },
+  {
+   "id": "1595070",
+   "word": "知り合い",
+   "reading": "しりあい",
+   "meaning": "acquaintance",
+   "level": "N2",
+   "kanji": [
+    "知",
+    "合"
+   ],
+   "furigana": [
+    [
+     "知",
+     "し"
+    ],
+    [
+     "り"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "い"
+    ]
+   ]
+  },
+  {
+   "id": "1598540",
+   "word": "出入り口",
+   "reading": "でいりぐち",
+   "meaning": "exit and entrance",
+   "level": "N2",
+   "kanji": [
+    "出",
+    "入",
+    "口"
+   ],
+   "furigana": [
+    [
+     "出",
+     "で"
+    ],
+    [
+     "入",
+     "い"
+    ],
+    [
+     "り"
+    ],
+    [
+     "口",
+     "ぐち"
+    ]
+   ]
+  },
+  {
+   "id": "1169120",
+   "word": "引き分け",
+   "reading": "ひきわけ",
+   "meaning": "draw (in competition); tie game",
+   "level": "N2",
+   "kanji": [
+    "引",
+    "分"
+   ],
+   "furigana": [
+    [
+     "引",
+     "ひ"
+    ],
+    [
+     "き"
+    ],
+    [
+     "分",
+     "わ"
+    ],
+    [
+     "け"
+    ]
+   ]
+  },
+  {
+   "id": "1497430",
+   "word": "浮かぶ",
+   "reading": "うかぶ",
+   "meaning": "to float; to come to mind",
+   "level": "N2",
+   "kanji": [
+    "浮"
+   ],
+   "furigana": [
+    [
+     "浮",
+     "う"
+    ],
+    [
+     "かぶ"
+    ]
+   ]
+  },
+  {
+   "id": "1588140",
+   "word": "打ち合わせする",
+   "reading": "うちあわせする",
+   "meaning": "to hold a meeting; to arrange in advance",
+   "level": "N2",
+   "kanji": [
+    "打",
+    "合"
+   ],
+   "furigana": [
+    [
+     "打",
+     "う"
+    ],
+    [
+     "ち"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "わせする"
+    ]
+   ]
+  },
+  {
+   "id": "1589080",
+   "word": "押さえる",
+   "reading": "おさえる",
+   "meaning": "to pin down; to hold down",
+   "level": "N2",
+   "kanji": [
+    "押"
+   ],
+   "furigana": [
+    [
+     "押",
+     "お"
+    ],
+    [
+     "さえる"
+    ]
+   ]
+  },
+  {
    "id": "1557650",
    "word": "零れる",
    "reading": "こぼれる",
@@ -41643,6 +41915,138 @@
     ],
     [
      "する"
+    ]
+   ]
+  },
+  {
+   "id": "1597790",
+   "word": "付き合う",
+   "reading": "つきあう",
+   "meaning": "to associate with; to keep company with",
+   "level": "N2",
+   "kanji": [
+    "付",
+    "合"
+   ],
+   "furigana": [
+    [
+     "付",
+     "つ"
+    ],
+    [
+     "き"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "う"
+    ]
+   ]
+  },
+  {
+   "id": "1600460",
+   "word": "乗り換え",
+   "reading": "のりかえ",
+   "meaning": "transfer (between trains, buses, etc.); change",
+   "level": "N2",
+   "kanji": [
+    "乗",
+    "換"
+   ],
+   "furigana": [
+    [
+     "乗",
+     "の"
+    ],
+    [
+     "り"
+    ],
+    [
+     "換",
+     "か"
+    ],
+    [
+     "え"
+    ]
+   ]
+  },
+  {
+   "id": "1600910",
+   "word": "話し合い",
+   "reading": "はなしあい",
+   "meaning": "discussion; talk; (to) discuss",
+   "level": "N2",
+   "kanji": [
+    "話",
+    "合"
+   ],
+   "furigana": [
+    [
+     "話",
+     "はな"
+    ],
+    [
+     "し"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "い"
+    ]
+   ]
+  },
+  {
+   "id": "1601520",
+   "word": "引き受ける",
+   "reading": "ひきうける",
+   "meaning": "to take on; to undertake; to accept",
+   "level": "N2",
+   "kanji": [
+    "引",
+    "受"
+   ],
+   "furigana": [
+    [
+     "引",
+     "ひ"
+    ],
+    [
+     "き"
+    ],
+    [
+     "受",
+     "う"
+    ],
+    [
+     "ける"
+    ]
+   ]
+  },
+  {
+   "id": "1606880",
+   "word": "割り算",
+   "reading": "わりざん",
+   "meaning": "division (arithmetic)",
+   "level": "N2",
+   "kanji": [
+    "割",
+    "算"
+   ],
+   "furigana": [
+    [
+     "割",
+     "わ"
+    ],
+    [
+     "り"
+    ],
+    [
+     "算",
+     "ざん"
     ]
    ]
   }
