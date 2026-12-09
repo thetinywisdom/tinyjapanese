@@ -125,7 +125,7 @@ test('patterns passed in a placement test show as mastered, and the sheet says s
     .find((t) => t.getAttribute('aria-label')?.endsWith('mastered'))!
   expect(tile.querySelector('.bg-mastered')).not.toBeNull()
   await user.click(tile)
-  expect(await screen.findByText('You knew it in a level check. It comes back now and then.')).toBeInTheDocument()
+  expect(await screen.findByText('You knew it in a level check. You’ll still see it in a review sometimes.')).toBeInTheDocument()
 })
 
 test('the sheet steps through the section: ‹ and ›, the arrow keys and a swipe', async () => {
