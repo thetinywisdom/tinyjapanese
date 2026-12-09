@@ -115,7 +115,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
     '<article class="opt" id="opt-' + esc(o.id) + '" aria-current="false">' +
       '<h2>' + esc(o.name) + (o.recommended ? ' <span class="tag">Recommended</span>' : '') + '</h2>' +
       '<div class="pics">' + pic(o.light, 'Light') + pic(o.dark, 'Dark') + '</div>' +
-      '<p>' + esc(o.learner) + '</p>' +
+      '<p>' + esc(o.learner) + '</p>' + (o.link ? '<p><a href="' + esc(o.link) + '" style="color:var(--pick);font-weight:700">' + esc(o.linkText || 'Read it in full') + '</a></p>' : '') +
       '<dl><dt>Pros</dt><dd>' + (o.pros || []).map(esc).join('<br>') + '</dd>' +
       '<dt>Cons</dt><dd>' + (o.cons || []).map(esc).join('<br>') + '</dd>' +
       '<dt>Effort</dt><dd>' + esc(o.effort) + '</dd></dl>' +
