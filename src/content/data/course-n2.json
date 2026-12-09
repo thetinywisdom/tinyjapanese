@@ -8369,7 +8369,7 @@
     },
     {
      "char": "久",
-     "name": null
+     "name": "long time"
     }
    ],
    "grade": 5,
@@ -15474,7 +15474,7 @@
     },
     {
      "char": "屯",
-     "name": null
+     "name": "camp"
     }
    ],
    "grade": 6,
@@ -18897,7 +18897,7 @@
     },
     {
      "char": "屯",
-     "name": null
+     "name": "camp"
     }
    ],
    "grade": 8,
@@ -22260,7 +22260,7 @@
     },
     {
      "char": "啇",
-     "name": null
+     "name": "stem"
     }
    ],
    "grade": 8,
@@ -44283,7 +44283,7 @@
    },
    {
     "ja": "短気は損気。",
-    "en": "A short temper only hurts yourself.",
+    "en": "A short temper only hurts you.",
     "furigana": [
      [
       "短",
@@ -45194,62 +45194,47 @@
   ],
   "札": [
    {
-    "ja": "札幌の出身です。",
-    "en": "I'm from Sapporo.",
+    "ja": "千円札くずれますか。",
+    "en": "Can you break a 1000 yen bill?",
     "furigana": [
      [
+      "千",
+      "せん"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     [
       "札",
-      "さっ"
+      "さつ"
      ],
      [
-      "幌",
-      "ぽろ"
-     ],
-     [
-      "の"
-     ],
-     [
-      "出",
-      "しゅっ"
-     ],
-     [
-      "身",
-      "しん"
-     ],
-     [
-      "です。"
+      "くずれますか。"
      ]
     ]
    },
    {
-    "ja": "私は札幌市民です。",
-    "en": "I am a citizen of Sapporo.",
+    "ja": "値札を取りはずしていただけますか。",
+    "en": "Could you take off the price tag for me?",
     "furigana": [
      [
-      "私",
-      "わたし"
-     ],
-     [
-      "は"
+      "値",
+      "ね"
      ],
      [
       "札",
-      "さっ"
+      "ふだ"
      ],
      [
-      "幌",
-      "ぽろ"
+      "を"
      ],
      [
-      "市",
-      "し"
+      "取",
+      "と"
      ],
      [
-      "民",
-      "みん"
-     ],
-     [
-      "です。"
+      "りはずしていただけますか。"
      ]
     ]
    }
@@ -47918,7 +47903,7 @@
   "損": [
    {
     "ja": "短気は損気。",
-    "en": "Haste is waste.",
+    "en": "A short temper only hurts you.",
     "furigana": [
      [
       "短",

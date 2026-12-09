@@ -3234,7 +3234,7 @@
    "parts": [
     {
      "char": "亀",
-     "name": null
+     "name": "turtle"
     },
     {
      "char": "糸",
@@ -10388,7 +10388,7 @@
     },
     {
      "char": "啇",
-     "name": null
+     "name": "stem"
     }
    ],
    "grade": 6,
@@ -41131,7 +41131,7 @@
     },
     {
      "char": "啇",
-     "name": null
+     "name": "stem"
     }
    ],
    "grade": 8,
@@ -60707,7 +60707,7 @@
     },
     {
      "char": "屯",
-     "name": null
+     "name": "camp"
     }
    ],
    "grade": null,

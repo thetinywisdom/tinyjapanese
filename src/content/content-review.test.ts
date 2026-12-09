@@ -32,6 +32,15 @@ const WHOLE = new Set([
   ...'予言 祖父 可哀相 余所 真面目 呆気 気障 出鱈目 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇'.split(' '),
 ])
 
+test('every kanji part has a name (a blank label taught nothing)', () => {
+  for (const c of courses) for (const k of c.kanji) for (const p of k.parts ?? []) expect(p.name, `${k.char}: part ${p.char}`).toBeTruthy()
+})
+
+test('kanji sentences show the kanji in its own meaning, not only in a place name', () => {
+  const card = courses.find((c) => c.level === 'N2')!.examples['札']
+  expect(card.every((e) => !e.ja.includes('札幌'))).toBe(true)
+})
+
 test('one reading spans several kanji only for words read as a whole', () => {
   const spans = new Set<string>()
   for (const [, f] of allFurigana()) for (const [t, r] of f) if (r && [...t].filter((c) => KANJI.test(c)).length > 1 && !WHOLE.has(t)) spans.add(`${t}[${r}]`)
