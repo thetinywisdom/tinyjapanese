@@ -36072,6 +36072,82 @@
    ]
   },
   {
+   "char": "貫",
+   "level": "N1",
+   "meaning": "pierce; penetrate; carry through",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "つらぬく",
+     "example": {
+      "word": "貫く",
+      "reading": "つらぬく",
+      "meaning": "to go through; to pierce; to stick to",
+      "furigana": [
+       [
+        "貫",
+        "つらぬ"
+       ],
+       [
+        "く"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "かん",
+     "example": {
+      "word": "一貫",
+      "reading": "いっかん",
+      "meaning": "consistency; coherence",
+      "furigana": [
+       [
+        "一",
+        "いっ"
+       ],
+       [
+        "貫",
+        "かん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "貝",
+     "name": "shell"
+    },
+    {
+     "char": "目",
+     "name": "eye"
+    },
+    {
+     "char": "ハ",
+     "name": "eight"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "つらぬく"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "かん"
+    }
+   ]
+  },
+  {
    "char": "赴",
    "level": "N1",
    "meaning": "proceed; go to",
@@ -38086,10 +38162,6 @@
     {
      "char": "勹",
      "name": "wrap"
-    },
-    {
-     "char": "夂",
-     "name": "go"
     },
     {
      "char": "艹",
@@ -43836,6 +43908,63 @@
    ]
   },
   {
+   "char": "繊",
+   "level": "N1",
+   "meaning": "fiber; slender; fine",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "せん",
+     "example": {
+      "word": "繊維",
+      "reading": "せんい",
+      "meaning": "fiber; textile",
+      "furigana": [
+       [
+        "繊",
+        "せん"
+       ],
+       [
+        "維",
+        "い"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "糸",
+     "name": "thread"
+    },
+    {
+     "char": "幺",
+     "name": "thread"
+    },
+    {
+     "char": "小",
+     "name": "small"
+    },
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "戈",
+     "name": "halberd"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "せん"
+    }
+   ]
+  },
+  {
    "char": "羨",
    "level": "N1",
    "meaning": "envy; be envious",
@@ -45520,86 +45649,6 @@
      "start": 0,
      "end": 1,
      "sound": "こう"
-    }
-   ]
-  },
-  {
-   "char": "貫",
-   "level": "N1",
-   "meaning": "pierce; penetrate; carry through",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "つらぬく",
-     "example": {
-      "word": "貫く",
-      "reading": "つらぬく",
-      "meaning": "to go through; to pierce; to stick to",
-      "furigana": [
-       [
-        "貫",
-        "つらぬ"
-       ],
-       [
-        "く"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "かん",
-     "example": {
-      "word": "一貫",
-      "reading": "いっかん",
-      "meaning": "consistency; coherence",
-      "furigana": [
-       [
-        "一",
-        "いっ"
-       ],
-       [
-        "貫",
-        "かん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "貝",
-     "name": "shell"
-    },
-    {
-     "char": "目",
-     "name": "eye"
-    },
-    {
-     "char": "ハ",
-     "name": "eight"
-    },
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "つらぬく"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "かん"
     }
    ]
   },
@@ -50504,67 +50553,6 @@
      "start": 0,
      "end": 3,
      "sound": "ゆるやか"
-    }
-   ]
-  },
-  {
-   "char": "繊",
-   "level": "N1",
-   "meaning": "fiber; slender; fine",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "せん",
-     "example": {
-      "word": "繊維",
-      "reading": "せんい",
-      "meaning": "fiber; textile",
-      "furigana": [
-       [
-        "繊",
-        "せん"
-       ],
-       [
-        "維",
-        "い"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "糸",
-     "name": "thread"
-    },
-    {
-     "char": "幺",
-     "name": "thread"
-    },
-    {
-     "char": "小",
-     "name": "small"
-    },
-    {
-     "char": "土",
-     "name": "earth"
-    },
-    {
-     "char": "戈",
-     "name": "halberd"
-    },
-    {
-     "char": "赤",
-     "name": "red"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "せん"
     }
    ]
   },
@@ -55825,10 +55813,6 @@
     {
      "char": "月",
      "name": "moon"
-    },
-    {
-     "char": "夂",
-     "name": "go"
     },
     {
      "char": "扌",
@@ -69806,7 +69790,7 @@
    "id": "1427870",
    "word": "張り切る",
    "reading": "はりきる",
-   "meaning": "to be in high spirits; to be full of vigor",
+   "meaning": "to be in high spirits; to be full of vigor; to be enthusiastic",
    "level": "N2",
    "kanji": [
     "張",
@@ -75469,7 +75453,7 @@
    "id": "1378770",
    "word": "生まれつき",
    "reading": "うまれつき",
-   "meaning": "by nature; by birth",
+   "meaning": "by nature; by birth; innate",
    "level": "N1",
    "kanji": [
     "生"
@@ -79853,7 +79837,7 @@
    "id": "1260870",
    "word": "元首",
    "reading": "げんしゅ",
-   "meaning": "head of state",
+   "meaning": "head of state; sovereign",
    "level": "N1",
    "kanji": [
     "元",
@@ -81943,7 +81927,7 @@
    "id": "1594100",
    "word": "仕掛け",
    "reading": "しかけ",
-   "meaning": "device; contrivance",
+   "meaning": "device; contrivance; mechanism",
    "level": "N1",
    "kanji": [
     "仕",
@@ -84525,7 +84509,7 @@
    "id": "1375650",
    "word": "成果",
    "reading": "せいか",
-   "meaning": "(good) result; outcome",
+   "meaning": "(good) result; outcome; achievement",
    "level": "N1",
    "kanji": [
     "成",
@@ -85718,7 +85702,7 @@
    "id": "1344390",
    "word": "助け",
    "reading": "たすけ",
-   "meaning": "assistance; help; (to) assist",
+   "meaning": "help; aid; (to) assist",
    "level": "N1",
    "kanji": [
     "助"
@@ -88088,7 +88072,7 @@
    "id": "1368180",
    "word": "人情",
    "reading": "にんじょう",
-   "meaning": "humanity; empathy",
+   "meaning": "humanity; empathy; sympathy",
    "level": "N1",
    "kanji": [
     "人",
@@ -92721,7 +92705,7 @@
    "id": "1559870",
    "word": "連盟",
    "reading": "れんめい",
-   "meaning": "league; federation",
+   "meaning": "league; federation; alliance",
    "level": "N1",
    "kanji": [
     "連",
@@ -93202,7 +93186,7 @@
    "id": "1218410",
    "word": "危ぶむ",
    "reading": "あやぶむ",
-   "meaning": "to fear; to doubt",
+   "meaning": "to fear; to doubt; to be anxious (about)",
    "level": "N1",
    "kanji": [
     "危"
@@ -93477,7 +93461,7 @@
    "id": "1156450",
    "word": "意気込む",
    "reading": "いきごむ",
-   "meaning": "to be enthusiastic (about); to be eager (to do); (to show) eagerness",
+   "meaning": "to be enthusiastic (about); (to show) enthusiasm; (to show) eagerness",
    "level": "N1",
    "kanji": [
     "意",
@@ -96037,7 +96021,7 @@
    "id": "1578970",
    "word": "合併する",
    "reading": "がっぺいする",
-   "meaning": "to merge; to combine",
+   "meaning": "to merge; to combine; to unite",
    "level": "N1",
    "kanji": [
     "合",
@@ -97106,7 +97090,7 @@
    "id": "1230120",
    "word": "窮乏する",
    "reading": "きゅうぼうする",
-   "meaning": "to become impoverished; to be destitute",
+   "meaning": "to become impoverished; to be destitute; (to suffer) poverty",
    "level": "N1",
    "kanji": [
     "窮",
@@ -103253,7 +103237,7 @@
    "id": "1365930",
    "word": "辛抱する",
    "reading": "しんぼうする",
-   "meaning": "to be patient; to endure; to put up with",
+   "meaning": "(to show) patience; to endure; to put up with",
    "level": "N1",
    "kanji": [
     "辛",
@@ -105526,7 +105510,7 @@
    "id": "1386710",
    "word": "絶える",
    "reading": "たえる",
-   "meaning": "to die out; to peter out",
+   "meaning": "to die out; to peter out; to cease",
    "level": "N1",
    "kanji": [
     "絶"
@@ -108381,7 +108365,7 @@
    "id": "1449980",
    "word": "討論する",
    "reading": "とうろんする",
-   "meaning": "to debate; to argue (for and against)",
+   "meaning": "to debate; to argue (for and against); to discuss",
    "level": "N1",
    "kanji": [
     "討",
@@ -108643,7 +108627,7 @@
    "id": "1444900",
    "word": "途絶える",
    "reading": "とだえる",
-   "meaning": "to stop; to cease",
+   "meaning": "to stop; to cease; to end",
    "level": "N1",
    "kanji": [
     "途",
@@ -111032,7 +111016,7 @@
    "id": "1481090",
    "word": "反乱する",
    "reading": "はんらんする",
-   "meaning": "to rebel; to revolt",
+   "meaning": "to rebel; to revolt; (to stage an) insurrection",
    "level": "N1",
    "kanji": [
     "反",
@@ -127978,6 +127962,44 @@
   ],
   "牧": [
    {
+    "ja": "牛が牧場で草を食べている。",
+    "en": "Cows are eating grass in the meadow.",
+    "furigana": [
+     [
+      "牛",
+      "うし"
+     ],
+     [
+      "が"
+     ],
+     [
+      "牧",
+      "ぼく"
+     ],
+     [
+      "場",
+      "じょう"
+     ],
+     [
+      "で"
+     ],
+     [
+      "草",
+      "くさ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "食",
+      "た"
+     ],
+     [
+      "べている。"
+     ]
+    ]
+   },
+   {
     "ja": "ボブは牧師になりました。",
     "en": "Bob became a pastor.",
     "furigana": [
@@ -131067,6 +131089,44 @@
    }
   ],
   "染": [
+   {
+    "ja": "彼女は白いスカートを赤く染めた。",
+    "en": "She dyed her white skirt red.",
+    "furigana": [
+     [
+      "彼",
+      "かの"
+     ],
+     [
+      "女",
+      "じょ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "白",
+      "しろ"
+     ],
+     [
+      "いスカートを"
+     ],
+     [
+      "赤",
+      "あか"
+     ],
+     [
+      "く"
+     ],
+     [
+      "染",
+      "そ"
+     ],
+     [
+      "めた。"
+     ]
+    ]
+   },
    {
     "ja": "風邪は伝染する。",
     "en": "Colds are contagious.",
@@ -136025,9 +136085,34 @@
   ],
   "拶": [
    {
-    "ja": "挨拶に困った。",
-    "en": "I didn't know what to say.",
+    "ja": "彼は笑顔で私に挨拶した。",
+    "en": "He greeted me with a smile.",
     "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "笑",
+      "え"
+     ],
+     [
+      "顔",
+      "がお"
+     ],
+     [
+      "で"
+     ],
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "に"
+     ],
      [
       "挨",
       "あい"
@@ -136037,23 +136122,41 @@
       "さつ"
      ],
      [
-      "に"
-     ],
-     [
-      "困",
-      "こま"
-     ],
-     [
-      "った。"
+      "した。"
      ]
     ]
    }
   ],
   "挨": [
    {
-    "ja": "挨拶に困った。",
-    "en": "I didn't know what to say.",
+    "ja": "彼は笑顔で私に挨拶した。",
+    "en": "He greeted me with a smile.",
     "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "笑",
+      "え"
+     ],
+     [
+      "顔",
+      "がお"
+     ],
+     [
+      "で"
+     ],
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "に"
+     ],
      [
       "挨",
       "あい"
@@ -136063,14 +136166,7 @@
       "さつ"
      ],
      [
-      "に"
-     ],
-     [
-      "困",
-      "こま"
-     ],
-     [
-      "った。"
+      "した。"
      ]
     ]
    }
@@ -138114,37 +138210,44 @@
   ],
   "遇": [
    {
-    "ja": "彼は境遇に満足している。",
-    "en": "He is contented with his lot.",
+    "ja": "彼はもっとよい待遇を受ける権利がある。",
+    "en": "He is entitled to better treatment.",
     "furigana": [
      [
       "彼",
       "かれ"
      ],
      [
-      "は"
+      "はもっとよい"
      ],
      [
-      "境",
-      "きょう"
+      "待",
+      "たい"
      ],
      [
       "遇",
       "ぐう"
      ],
      [
-      "に"
+      "を"
      ],
      [
-      "満",
-      "まん"
+      "受",
+      "う"
      ],
      [
-      "足",
-      "ぞく"
+      "ける"
      ],
      [
-      "している。"
+      "権",
+      "けん"
+     ],
+     [
+      "利",
+      "り"
+     ],
+     [
+      "がある。"
      ]
     ]
    }
@@ -138979,22 +139082,58 @@
   ],
   "勘": [
    {
-    "ja": "お勘定です。",
-    "en": "Here is your bill.",
+    "ja": "その新聞記者はニュースを嗅ぎつける鋭い勘を持っている。",
+    "en": "The newsman has a nose for news.",
     "furigana": [
      [
-      "お"
+      "その"
+     ],
+     [
+      "新",
+      "しん"
+     ],
+     [
+      "聞",
+      "ぶん"
+     ],
+     [
+      "記",
+      "き"
+     ],
+     [
+      "者",
+      "しゃ"
+     ],
+     [
+      "はニュースを"
+     ],
+     [
+      "嗅",
+      "か"
+     ],
+     [
+      "ぎつける"
+     ],
+     [
+      "鋭",
+      "するど"
+     ],
+     [
+      "い"
      ],
      [
       "勘",
       "かん"
      ],
      [
-      "定",
-      "じょう"
+      "を"
      ],
      [
-      "です。"
+      "持",
+      "も"
+     ],
+     [
+      "っている。"
      ]
     ]
    }
@@ -142957,6 +143096,52 @@
     ]
    }
   ],
+  "貫": [
+   {
+    "ja": "光は闇を貫く。",
+    "en": "The light penetrates the darkness.",
+    "furigana": [
+     [
+      "光",
+      "ひかり"
+     ],
+     [
+      "は"
+     ],
+     [
+      "闇",
+      "やみ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "貫",
+      "つらぬ"
+     ],
+     [
+      "く。"
+     ]
+    ]
+   },
+   {
+    "ja": "貫禄がついたね。",
+    "en": "You look very dignified.",
+    "furigana": [
+     [
+      "貫",
+      "かん"
+     ],
+     [
+      "禄",
+      "ろく"
+     ],
+     [
+      "がついたね。"
+     ]
+    ]
+   }
+  ],
   "赴": [
    {
     "ja": "しばしば、彼女は自ら赴かねばならなかった。",
@@ -146116,6 +146301,37 @@
   ],
   "繁": [
    {
+    "ja": "昔、この港は繁栄していた。",
+    "en": "Formerly this harbor was prosperous.",
+    "furigana": [
+     [
+      "昔",
+      "むかし"
+     ],
+     [
+      "、この"
+     ],
+     [
+      "港",
+      "みなと"
+     ],
+     [
+      "は"
+     ],
+     [
+      "繁",
+      "はん"
+     ],
+     [
+      "栄",
+      "えい"
+     ],
+     [
+      "していた。"
+     ]
+    ]
+   },
+   {
     "ja": "うさぎは繁殖が早い。",
     "en": "Rabbits breed quickly.",
     "furigana": [
@@ -146903,52 +147119,6 @@
      ],
      [
       "たか。"
-     ]
-    ]
-   }
-  ],
-  "貫": [
-   {
-    "ja": "光は闇を貫く。",
-    "en": "The light penetrates the darkness.",
-    "furigana": [
-     [
-      "光",
-      "ひかり"
-     ],
-     [
-      "は"
-     ],
-     [
-      "闇",
-      "やみ"
-     ],
-     [
-      "を"
-     ],
-     [
-      "貫",
-      "つらぬ"
-     ],
-     [
-      "く。"
-     ]
-    ]
-   },
-   {
-    "ja": "貫禄がついたね。",
-    "en": "You look very dignified.",
-    "furigana": [
-     [
-      "貫",
-      "かん"
-     ],
-     [
-      "禄",
-      "ろく"
-     ],
-     [
-      "がついたね。"
      ]
     ]
    }

@@ -22887,6 +22887,83 @@
    ]
   },
   {
+   "char": "跡",
+   "level": "N2",
+   "meaning": "trace; mark; ruins",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "せき",
+     "example": {
+      "word": "追跡",
+      "reading": "ついせき",
+      "meaning": "chase; pursuit; tracking",
+      "furigana": [
+       [
+        "追",
+        "つい"
+       ],
+       [
+        "跡",
+        "せき"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "あと",
+     "example": {
+      "word": "足跡",
+      "reading": "あしあと",
+      "meaning": "footprints",
+      "furigana": [
+       [
+        "足",
+        "あし"
+       ],
+       [
+        "跡",
+        "あと"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "止",
+     "name": "stop"
+    },
+    {
+     "char": "足",
+     "name": "foot"
+    },
+    {
+     "char": "亠",
+     "name": "lid"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "せき"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "あと"
+    }
+   ]
+  },
+  {
    "char": "鋭",
    "level": "N2",
    "meaning": "sharp; keen; pointed",
@@ -23979,87 +24056,6 @@
      "start": 0,
      "end": 2,
      "sound": "こす"
-    }
-   ]
-  },
-  {
-   "char": "跡",
-   "level": "N2",
-   "meaning": "trace; mark; ruins",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "せき",
-     "example": {
-      "word": "追跡",
-      "reading": "ついせき",
-      "meaning": "chase; pursuit; tracking",
-      "furigana": [
-       [
-        "追",
-        "つい"
-       ],
-       [
-        "跡",
-        "せき"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "あと",
-     "example": {
-      "word": "足跡",
-      "reading": "あしあと",
-      "meaning": "footprints",
-      "furigana": [
-       [
-        "足",
-        "あし"
-       ],
-       [
-        "跡",
-        "あと"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "止",
-     "name": "stop"
-    },
-    {
-     "char": "赤",
-     "name": "red"
-    },
-    {
-     "char": "足",
-     "name": "foot"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "せき"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "あと"
     }
    ]
   },
@@ -54992,6 +54988,65 @@
     ]
    }
   ],
+  "跡": [
+   {
+    "ja": "ここは城の跡です。",
+    "en": "This is the site of a castle.",
+    "furigana": [
+     [
+      "ここは"
+     ],
+     [
+      "城",
+      "しろ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "跡",
+      "あと"
+     ],
+     [
+      "です。"
+     ]
+    ]
+   },
+   {
+    "ja": "腕の傷は跡を残した。",
+    "en": "The wound in the arm left a scar.",
+    "furigana": [
+     [
+      "腕",
+      "うで"
+     ],
+     [
+      "の"
+     ],
+     [
+      "傷",
+      "きず"
+     ],
+     [
+      "は"
+     ],
+     [
+      "跡",
+      "あと"
+     ],
+     [
+      "を"
+     ],
+     [
+      "残",
+      "のこ"
+     ],
+     [
+      "した。"
+     ]
+    ]
+   }
+  ],
   "零": [
    {
     "ja": "今は零下１０度だ。",
@@ -55437,65 +55492,6 @@
      ],
      [
       "をありがとう。"
-     ]
-    ]
-   }
-  ],
-  "跡": [
-   {
-    "ja": "ここは城の跡です。",
-    "en": "This is the site of a castle.",
-    "furigana": [
-     [
-      "ここは"
-     ],
-     [
-      "城",
-      "しろ"
-     ],
-     [
-      "の"
-     ],
-     [
-      "跡",
-      "あと"
-     ],
-     [
-      "です。"
-     ]
-    ]
-   },
-   {
-    "ja": "腕の傷は跡を残した。",
-    "en": "The wound in the arm left a scar.",
-    "furigana": [
-     [
-      "腕",
-      "うで"
-     ],
-     [
-      "の"
-     ],
-     [
-      "傷",
-      "きず"
-     ],
-     [
-      "は"
-     ],
-     [
-      "跡",
-      "あと"
-     ],
-     [
-      "を"
-     ],
-     [
-      "残",
-      "のこ"
-     ],
-     [
-      "した。"
      ]
     ]
    }
