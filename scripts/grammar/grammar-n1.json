@@ -318,7 +318,7 @@
   "id": "n1-to-wa",
   "level": "N1",
   "pattern": "〜とは",
-  "meaning": "to think that, surprisingly",
+  "meaning": "to think that …!, surprisingly",
   "attach": "plain form (noun / な-adjective, with or without だ) + とは",
   "note": "Shows surprise or shock; the rest (驚いた and so on) is often left unsaid.",
   "examples": [
@@ -498,7 +498,7 @@
   "id": "n1-nami",
   "level": "N1",
   "pattern": "〜並み",
-  "meaning": "on par with, the same level as",
+  "meaning": "on par with, the same level as, as good as",
   "attach": "noun + 並み (だ / の / に)",
   "note": "Often in set words like 人並み \"like most people\" and 平年並み \"an average year's level\".",
   "examples": [
@@ -1083,7 +1083,7 @@
   "id": "n1-kare-kare",
   "level": "N1",
   "pattern": "〜かれ〜かれ",
-  "meaning": "whether … or (in set pairs)",
+  "meaning": "sooner or later, for better or worse",
   "attach": "い-adjective stem + かれ, paired with its opposite: 遅かれ早かれ, 多かれ少なかれ, 良かれ悪しかれ",
   "note": "Mostly fixed phrases: sooner or later, more or less, for better or worse.",
   "examples": [
@@ -1398,7 +1398,7 @@
   "id": "n1-taritomo",
   "level": "N1",
   "pattern": "〜たりとも(〜ない)",
-  "meaning": "not even one, not even (a single)",
+  "meaning": "not even one, even (a single)",
   "attach": "一 + counter (一日, 一円) + たりとも + negative; also 何人 (なんぴと) たりとも",
   "note": "Formal; stresses the smallest amount, like 一日も but stronger.",
   "examples": [
@@ -1443,7 +1443,7 @@
   "id": "n1-tokoro-o",
   "level": "N1",
   "pattern": "〜ところを",
-  "meaning": "when, although (in that situation)",
+  "meaning": "when, though (in that situation)",
   "attach": "verb / い-adjective plain form, noun + の + ところを",
   "note": "Common in polite thanks and apologies: お忙しいところを…ありがとうございました.",
   "examples": [
@@ -2568,7 +2568,7 @@
   "id": "n1-hodo-no-koto-dewa-nai",
   "level": "N1",
   "pattern": "〜ほどのことではない",
-  "meaning": "not worth (doing), not serious enough to",
+  "meaning": "not worth (doing), no need to, not serious enough to",
   "attach": "verb dictionary form + ほどのことではない (also ほどのこともない, ほどのものではない)",
   "note": "Plays something down: it isn't big enough to deserve the action.",
   "examples": [
@@ -2838,7 +2838,7 @@
   "id": "n1-ikan-ni-kakawarazu",
   "level": "N1",
   "pattern": "〜いかんにかかわらず・〜いかんを問わず",
-  "meaning": "regardless of",
+  "meaning": "regardless of, no matter (what)",
   "attach": "noun + の + いかんにかかわらず / いかんを問わず",
   "note": "A formal にかかわらず; いかんによらず means the same.",
   "examples": [
@@ -3378,7 +3378,7 @@
   "id": "n1-n-bakari",
   "level": "N1",
   "pattern": "〜んばかりに・〜んばかりだ",
-  "meaning": "as if about to, as if to say, almost",
+  "meaning": "as if about to, as if to say",
   "attach": "verb ない-stem + んばかり (する → せんばかり); + に before a verb, + の before a noun",
   "note": "Something looks so strong it seems about to happen: 言わんばかりに (as if to say).",
   "examples": [
