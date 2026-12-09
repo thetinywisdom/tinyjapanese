@@ -105,7 +105,7 @@ textarea{width:100%;min-height:96px;resize:vertical;font-family:inherit;font-siz
 
   // A file ending in .mp4 plays as a video; it uses <name>-cover.png as its poster if that file exists.
   const media = (src, cap) => /\.mp4$/i.test(src)
-    ? '<video src="' + esc(src) + '" poster="' + esc(src.replace(/\.mp4$/i, '-cover.png')) + '" controls muted playsinline preload="metadata" aria-label="' + esc(cap) + '"></video>'
+    ? '<video src="' + esc(src) + '" poster="' + esc(src.replace(/\.mp4$/i, '-cover.png')) + '" controls playsinline preload="metadata" aria-label="' + esc(cap) + '"></video>'
     : '<img src="' + esc(src) + '" alt="' + esc(cap) + '" loading="lazy">';
   const pic = (src, cap) => src ? '<figure>' + media(src, cap) + '<figcaption>' + esc(cap) + '</figcaption></figure>' : '';
   $('opts').innerHTML = R.options.map(o =>
