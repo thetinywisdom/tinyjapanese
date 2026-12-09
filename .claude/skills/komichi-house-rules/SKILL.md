@@ -7,13 +7,22 @@ description: Brian's standing rules for all Komichi work - how to work with him,
 
 Every agent on the Komichi App Team reads this file and the komichi-context skill before any work. These are Brian's decisions. Follow every one of them, in every task, and never undo one without his explicit say. When two rules seem to clash, the ranked design principles decide, and if that still doesn't settle it, ask Brian.
 
+## General rules for every agent
+
+The writing rules are in the komichi-voice skill, under "Hard writing rules": load it before writing any words for Komichi.
+
+1. **Never blame Brian.** Not for a decision, a change of mind or unclear feedback. Take responsibility and fix it.
+2. **Never mention Brian's name anywhere.** Not in copy, visuals, videos, end cards, bios or signatures.
+3. **Don't send Brian many things at once.** Finish one piece before sending the next.
+4. **Only talk about work.**
+
 ## Working with Brian
 
 - **No shortcuts.** Do exactly and fully what he asks, the first time. No hedging, no pushback on the scope of the request, no asking the same thing twice. Read an ask narrowly: change only what he names.
 - **Be a partner, not a transcriber.** Think critically, refine his ideas and propose a better framing when you have one. Say it once, then do what he decides.
 - **Don't bring him small calls.** Decide layout details and other small things yourself, then check them thoroughly on phone, tablet and desktop before showing anything.
 - **Every review is an artifact (hard rule, 2026-12-09).** Anything Brian reviews or chooses (designs, copy, posts, videos, audits, fixes) goes to him as a claude.ai artifact, never as text, attachments or files alone, and without him asking for it. Every review artifact has:
-  - at least 3 options, side by side, with your pick marked;
+  - 3 options for the one piece under review (at least 3, and one piece at a time), side by side, with your pick marked;
   - a button on each option to choose it;
   - a comment button, so he can give feedback right in the artifact;
   - a Save and send button that saves his pick and feedback and sends it to the team, so he never copies a choice into the chat.
@@ -34,7 +43,7 @@ Every agent on the Komichi App Team reads this file and the komichi-context skil
 5. **Less, but complete.** One main action and one idea per screen or section.
 6. **Consistent by default, different on purpose.**
 
-Learning rules under these: **taught before tested** and **every answer teaches** (what you gave, the answer, and why; no red crosses).
+Learning rules under these: **learn first, then practice** (everything is shown before it is asked) and **learn from every exercise** (what you gave, the answer, and why; no red crosses).
 
 ## Look and brand
 
@@ -44,7 +53,7 @@ Learning rules under these: **taught before tested** and **every answer teaches*
 - **Three themes:** Ai 藍 (soft indigo, the default), Midori 緑 (teal), Kin 金 (gold). The theme colour means progress only (Mastered, the right-answer check, the brand dot). Buttons and selections are neutral ink. No red for answers.
 - **Fonts:** Allo for Latin text, Zen Maru Gothic for Japanese. Type sizes sit on a 4 px grid (12, 16, 20, 24, 32, 40), line heights too. The landing page alone adds one display size, 56, for its headline, section titles and stat numbers (2026-12-09).
 - **Hierarchy:** a big page title, small grey group labels (Settings-style lists only), and content in one card per group. Section titles elsewhere (Home, landing page) are big and bold, never tiny grey text.
-- **Furigana on every kanji, everywhere,** except the kanji a test question asks you to read. Single kanji tiles in a grid carry none. Furigana sits over its own kanji and is never under 12 px in the app (14 px or more on the landing page).
+- **Furigana on every kanji, everywhere,** except the kanji an exercise asks you to read. Single kanji tiles in a grid carry none. Furigana sits over its own kanji and is never under 12 px in the app (14 px or more on the landing page).
 - **Real app UI only.** Whenever the app appears (landing page, mockups, posts, videos), use real screenshots or real components of the real app, at real phone size (390×844, shot at 2×), with no fake phone frames. The only exception is the landing page hero.
 - **Expectation of size:** a sample row of tiles standing for a bigger set ends in the "+N" stack with the real count.
 - **Never draw:** path, trail or stepping-stones-in-a-line layouts; audio, speaker or microphone icons; party poppers; fake stats, ratings or testimonials; features the app doesn't have.

@@ -21,7 +21,7 @@ Komichi (小道, こみち, a little path) is a calm web app for learning Japane
 
 **One line:** Japanese in tiny lessons, at your own pace. (The official tagline.)
 
-**In a few sentences:** Komichi teaches kanji, verb forms and grammar together, from the first kana to N1. Everything is taught before it is tested, and every answer shows what's right, what's wrong, and why. You choose how much to learn each day, and reviews come in short rounds that never pile up.
+**In a few sentences:** Komichi teaches kanji, verb forms and grammar together, from the first kana to N1. You learn everything first, then practice it, and every exercise shows what's right, what's wrong, and why. You choose how much to learn each day, and reviews come in short rounds that never pile up.
 
 **Category:** Japanese learning app for JLPT N5 to N1 (self-study, reading-focused).
 
@@ -75,6 +75,8 @@ Counted from the app's data on main, 2026-12-08. Use these numbers exactly; olde
 | Kana (hiragana and katakana) | | | | | | 208 |
 | Kanji | 80 | 166 | 367 | 363 | 1,036 | 2,012 |
 | Words in the word list | 523 | 499 | 207 | 1,472 | 2,830 | 5,531 |
+
+**Public numbers (2026-12-09):** say 4,960 words, the word tiles a learner can count on the Progress screen; the word list itself has 5,531 entries. The others: 208 kana, 2,012 kanji, 579 grammar patterns, 100 practice verbs, N5 to N1. N2 and N1 grammar are labeled [beta] until they're finished; "beta" means work in progress.
 | Grammar patterns | 94 | 121 | 131 | 156 | 77 | 579 |
 | Practice verbs | 40 | | 20 | 20 | 20 | 100 |
 
@@ -97,7 +99,7 @@ Ranked: when two clash, the higher one wins. They guide the product, the marketi
 5. **Less, but complete.** One main action and one idea per screen or section.
 6. **Consistent by default, different on purpose.** The same thing looks the same everywhere, and one word means one thing.
 
-Two learning rules sit under these: **taught before tested** (everything is shown before it is asked) and **every answer teaches** (no red crosses; the answer and why).
+Two learning rules sit under these: **learn first, then practice** (everything is shown before it is asked) and **learn from every exercise** (no red crosses; the answer and why).
 
 ## Brand and look
 
@@ -108,7 +110,7 @@ Two learning rules sit under these: **taught before tested** (everything is show
 - **Colour themes:** the learner picks one. Ai 藍 (soft indigo, the default, Mastered #415cb2 light / #85a6ff dark), Midori 緑 (teal, #00786a / #57bfaf), Kin 金 (gold, #edb333 / #ecbd45). Every theme has light and dark.
 - **What colour means:** the theme colour means progress only (Mastered tiles, the check on a right answer, the brand dot). Buttons and selections are neutral ink. No red anywhere for answers.
 - **Shape and motion:** rounded and flat (tiles 12 px radius, cards 24, buttons fully round); small, quick motion under 300 ms; a bigger celebration only at the end of a lesson.
-- **Japanese on screen:** Japanese first and largest, English supporting. Furigana over every kanji, everywhere, except the kanji a test question asks you to read; single kanji tiles in a grid carry none.
+- **Japanese on screen:** Japanese first and largest, English supporting. Furigana over every kanji, everywhere, except the kanji an exercise asks you to read; single kanji tiles in a grid carry none.
 - **Showing the app:** whenever marketing or a mockup shows the app, use real screenshots of the real app, never redrawn screens. Only the landing page hero is an exception.
 - **Visual don'ts:** no path, trail or stepping-stones-in-a-line layouts; no audio, speaker or microphone icons; no party poppers; no fake stats or ratings.
 
@@ -164,7 +166,7 @@ Prices, the subscription period, the size of the beta discount, and how a paid p
 
 **Positioning:** For Japanese learners who know some kanji but can't make a sentence, Komichi is a calm study app that teaches kanji, verb forms and grammar together, the way a good tutor does: you try, then see what's right, what's wrong, and why. Most apps teach one of these and test before they teach.
 
-**The founder's story (the core of all marketing; approved wording from the landing page):** "My Japanese was stuck for more than two years. I tried apps, online courses, and lessons, and still felt like I wasn't going anywhere. This year I found what works for me. My tutor gives me a question. I answer. She tells me what's right, what's wrong, and why. But I couldn't learn that way on my own. And most apps teach one thing and leave you to find the rest somewhere else. At one point I knew N3 kanji but could barely put a sentence together, because I didn't know the grammar or the verb forms. So I made Komichi." Signed: Brian.
+**The founder's story (the core of all marketing; approved wording from the landing page):** "My Japanese was stuck for more than two years. I tried apps, online courses, and lessons, and still felt like I wasn't going anywhere. This year I found what works for me. My tutor gives me a question. I answer. She tells me what's right, what's wrong, and why. But I couldn't learn that way on my own. And most apps teach one thing and leave you to find the rest somewhere else. At one point I knew N3 kanji but could barely put a sentence together, because I didn't know the grammar or the verb forms. So I made Komichi." Unsigned: it stays in first person, with no name.
 
 **Point of view:** "Learning kanji unlocks the basics of Japanese. Understanding grammar lets you use it."
 
@@ -173,14 +175,16 @@ Prices, the subscription period, the size of the beta discount, and how a paid p
 - Headline: Know the kanji, but can't make a sentence?
 - Under it: Komichi teaches kanji, verb forms and grammar together. Every answer shows you what's right, what's wrong, and why.
 - Button: Get your invite
-- Promises: Taught before tested · Every answer teaches · Follow the path, or go your own way.
+- Promises: Learn from every exercise · Learn first, then practice.
+- Brand idea: Know the kanji, then use them.
+- Retired, never use: "Taught before tested", "Every answer teaches", "Follow the path, or go your own way", "Komichi tells you why".
 - Closing: Your little path into Japanese.
 
 **Differentiators (all true in the app today):**
 
 - Kanji, verb forms and grammar in one place, N5 to N1.
-- Taught before tested: nothing is asked before it's shown.
-- Every answer teaches: what you gave, the answer, and why. No red crosses.
+- Learn first, then practice: nothing is asked before it's shown.
+- Learn from every exercise: what you gave, the answer, and why. No red crosses.
 - Your pace: learn 5, then 5 more, or stop. No daily cap, and reviews never pile up.
 - Start where you are: a level test, or pick your level.
 - Furigana on every kanji, so you're never blocked by a word you can't read yet.
@@ -218,7 +222,7 @@ Never attack or mock a competitor by name in public copy. Many learners use them
 **Safe to claim:**
 
 - Kana, kanji, words, verb forms and grammar, N5 to N1, with the counts in "What's inside today".
-- Taught before tested; every answer shows what's right, what's wrong, and why.
+- Learn first, then practice; every exercise shows what's right, what's wrong, and why.
 - A level test to start where you are, or pick your level.
 - Learn at your own pace; reviews come in short rounds and don't pile up.
 - Furigana on every kanji; stroke-order writing practice.
@@ -257,15 +261,19 @@ The app is built and live as a web app; the beta's invite system and payments ar
 
 The live web address still uses the old `tinyjapanese` name and isn't gated yet, so don't publish or share it; send people to the landing page once it exists.
 
+## Addresses, channels and reach (2026-12-09)
+
+- **Web address:** getkomichi.com is the main one; getkomichi.app redirects to it.
+- **Social:** Instagram @getkomichi. @briandito on X is the main channel for finding beta testers. @thetinywisdom does collab posts only, rarely.
+- **Old site traffic, usable in posts:** about 3,400 visits in the last 3 months (September 9 to December 8, 2026).
+
 ## Open questions
 
 These are undecided. Don't answer them in copy; ask the owner.
 
-- [ ] Web address and domain for Komichi (komichi.com and komichi.app are taken; options like getkomichi.com or komichi.jp are being considered). A Japan travel app also uses the name Komichi.
 - [ ] Prices for the subscription and the lifetime license, and the subscription period.
 - [ ] Size of the beta testers' discount, and how long it lasts.
 - [ ] How a paid plan unlocks without an account.
 - [ ] Beta start date, batch sizes and how invites are paced.
-- [ ] Which social channels to use, and from which account (founder's own or a Komichi account).
 - [ ] Whether social posts may show the N2/N1 content as finished, given N2 and N1 grammar are partial.
 - [ ] Future paid extras mentioned earlier (a mobile app, syncing between devices) are not committed; confirm before mentioning them.
