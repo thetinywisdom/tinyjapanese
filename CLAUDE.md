@@ -27,6 +27,7 @@ on the device. Design: `docs/superpowers/specs/2026-12-05-tinyjapanese-design.md
 Eight agents in `.claude/agents/komichi-app-team/`, led by `product-manager` (run it as the main session: `claude --agent product-manager`) (see `docs/komichi-app-team/README.md`). Hand work to the one whose role fits:
 
 - `product-manager`: Brian's main partner; plans, leads the team, brings proposals
+- `product-lead`: vision, roadmap, priorities, what to build next and why (the thinking; the Product Manager does the tracking)
 - `language-expert`: study content (kanji, words, verb forms, grammar, furigana, JLPT levels, sources)
 - `ui-ux-designer`: designing the app and website (flows, screens, states), design reviews and design QA of builds
 - `graphic-designer`: brand, social posts and still marketing visuals

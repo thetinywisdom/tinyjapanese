@@ -5,6 +5,7 @@ Eight Claude Code agents, each one a role on the team, led by the Product Manage
 | Agent | Name to call | What it owns |
 | --- | --- | --- |
 | Product Manager (lead) | `product-manager` | Brian's main partner: takes any ask, decides what to do and who does it, leads the team, brings proposals with pros, cons and a recommendation |
+| Product Lead | `product-lead` | The thinking: vision, roadmap, priorities, learner and competitor research, bets and how we'll know they worked. Never briefs members directly; its work reaches the team through the board |
 | Language Expert | `language-expert` | Study content: kana, kanji, words, verb forms, grammar, example sentences, furigana, readings, meanings, JLPT levels, checking against sources |
 | UI/UX Designer | `ui-ux-designer` | Designing the app and the website: flows, screens, states and interaction, mockups of the real UI, design reviews, and design QA of what's built |
 | Graphic Designer | `graphic-designer` | Brand and still visuals: social posts, carousels, profile and store images, ads, press kit |
