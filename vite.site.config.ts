@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { cp, mkdir, rename, rm } from 'node:fs/promises'
+import { cp, mkdir, rename, rm, writeFile } from 'node:fs/promises'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
@@ -39,6 +39,16 @@ function rootPaths(): Plugin {
   }
 }
 
+/**
+ * Headers for the site's HTML pages (read by Cloudflare, not served as a file).
+ * no-transform stops Cloudflare from changing the HTML on its way out, so a zone setting
+ * such as Web Analytics' automatic setup can't add its script to the pages. The Privacy page
+ * says we use no analytics and no outside scripts. Only the pages get it: JS, CSS and fonts
+ * keep Cloudflare's compression. The deploy checks the live pages (site/check-pages.sh).
+ */
+const HTML_CACHE = 'public, max-age=0, must-revalidate, no-transform'
+const HEADERS = ['/', '/*/'].map((path) => `${path}\n  Cache-Control: ${HTML_CACHE}\n`).join('\n')
+
 /** Puts the page at /, and brings only the public files it uses. */
 function finish(): Plugin {
   return {
@@ -51,6 +61,7 @@ function finish(): Plugin {
         await mkdir(`${OUT}/${dir}`, { recursive: true })
         await cp(here(`./public/${dir}`), `${OUT}/${dir}`, { recursive: true })
       }
+      await writeFile(`${OUT}/_headers`, HEADERS)
     },
   }
 }

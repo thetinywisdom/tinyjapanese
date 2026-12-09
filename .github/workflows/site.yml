@@ -57,3 +57,5 @@ jobs:
             if printf '%s' "$h" | grep -qi '^set-cookie:'; then echo "::error::$1 $2 sets a cookie:"; printf '%s' "$h" | grep -i '^set-cookie:'; fail=1; else echo "ok, no cookie: $1 $2"; fi
           done
           exit $fail
+      - name: Check the live pages load nothing from other sites (the Privacy page says no analytics and no outside scripts)
+        run: site/check-pages.sh
