@@ -211,6 +211,28 @@ class Component extends DCLogic {
     return V;
   }
 
+  // Light or dark: the device's setting until the sun or moon is tapped; the choice is kept on this device only.
+  modeApply(m) {
+    var root = document.documentElement;
+    if (m) root.dataset.mode = m; else delete root.dataset.mode;
+    root.style.colorScheme = m || '';
+    Array.prototype.forEach.call(document.querySelectorAll('source[media]'), function (el) {
+      if (el.dataset.media == null) el.dataset.media = el.getAttribute('media');
+      el.setAttribute('media', m === 'dark' ? 'all' : m === 'light' ? 'not all' : el.dataset.media);
+    });
+  }
+  modeInit() {
+    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+    var m = ''; try { m = localStorage.getItem('komichi-mode') || ''; } catch (e) {}
+    if (m !== 'light' && m !== 'dark') m = '';
+    this.mode = m; this.modeApply(m); this.setState({ dm: m ? m === 'dark' : mq.matches });
+    var self = this;
+    if (mq.addEventListener) mq.addEventListener('change', function () { if (!self.mode) self.setState({ dm: mq.matches }); });
+  }
+  modeSet(m) {
+    this.mode = m; try { localStorage.setItem('komichi-mode', m); } catch (e) {}
+    this.modeApply(m); this.setState({ dm: m === 'dark' });
+  }
   fanWatch() {
     var st = document.getElementById('fan12'); if (!st) return;
     var pin = st.querySelector('.fanpin12'), track = st.querySelector('.fanset12'), big = st.querySelector('.fanh12');
@@ -299,6 +321,7 @@ class Component extends DCLogic {
     var i = (bs.indexOf(e.currentTarget) + d + bs.length) % bs.length; this.setState({ lv: i }); bs[i].focus();
   }
   componentDidMount() {
+    this.modeInit();
     this.fanWatch();
     this.lvWatch();
     this.reveal();
@@ -393,6 +416,7 @@ class Component extends DCLogic {
       onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
       onSuNextf: () => this.suNext('f'), onSuBackf: () => this.suBack('f'), onSuDonef: () => this.suDone('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } },
 
+      mdL: s.dm ? 'false' : 'true', mdD: s.dm ? 'true' : 'false', onMdL: () => this.modeSet('light'), onMdD: () => this.modeSet('dark'),
       notJoined: !s.joined, isJoined: !!s.joined, onJoin: () => this.join(), onJoinHero: () => this.join(true), onJoinKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.join(!e.target.closest('#join')); } }, onCopy: () => this.copy(), copyLabel: s.copied ? 'Link copied' : 'Copy link', copyNote: s.copied ? 'Link copied' : '',
       lv0: s.lv === 0 ? 'true' : 'false', lvT0: (s.lv === 0 || (s.lv < 0 && 0 === 0)) ? '0' : '-1', onLv0: () => this.setState({ lv: 0 }),
       lv1: s.lv === 1 ? 'true' : 'false', lvT1: (s.lv === 1 || (s.lv < 0 && 1 === 0)) ? '0' : '-1', onLv1: () => this.setState({ lv: 1 }),
