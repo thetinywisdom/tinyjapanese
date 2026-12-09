@@ -8890,10 +8890,6 @@
      "name": "water"
     },
     {
-     "char": "亅",
-     "name": "hook"
-    },
-    {
      "char": "戈",
      "name": "halberd"
     }
@@ -11811,10 +11807,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亅",
-     "name": "hook"
     },
     {
      "char": "耒",
