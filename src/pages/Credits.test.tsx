@@ -32,7 +32,7 @@ test('meets the EDRDG, Tatoeba, KanjiVG and font licences’ own asks', () => {
   // Tatoeba: every contributor is named, and orphan sentences are said to be so.
   expect(screen.getByText(`Tatoeba contributors (${tatoeba.contributors.length})`)).toBeInTheDocument()
   expect(screen.getByText(/arnab/)).toBeInTheDocument()
-  expect(screen.getByText(/have no recorded author/)).toBeInTheDocument()
+  expect(screen.getByText(/have no known author/)).toBeInTheDocument()
   // KanjiVG's copyright line, and the OFL files we ship.
   expect(screen.getByText('Copyright © 2009–2026 Ulrich Apel')).toBeInTheDocument()
   expect(screen.getAllByRole('link', { name: 'License file' }).map((a) => a.getAttribute('href'))).toEqual(

@@ -40,10 +40,10 @@ export const GROUPS: { label: string; id: string; sources: Source[] }[] = [
     label: 'Dictionary and kanji data',
     id: 'dictionary',
     sources: [
-      { name: 'JMdict', href: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project', by: EDRDG, use: 'Word meanings and readings, and the words on the kana cards', licence: 'by-sa-4' },
-      { name: 'KANJIDIC2', href: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', by: EDRDG, use: 'Kanji meanings, readings, grades, JLPT levels', licence: 'by-sa-4' },
+      { name: 'JMdict', href: 'https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project', by: EDRDG, use: 'Word meanings and readings, and the example words for kana', licence: 'by-sa-4' },
+      { name: 'KANJIDIC2', href: 'https://www.edrdg.org/wiki/index.php/KANJIDIC_Project', by: EDRDG, use: 'Kanji meanings, readings, school grades and JLPT levels', licence: 'by-sa-4' },
       { name: 'KRADFILE', href: 'https://www.edrdg.org/krad/kradinf.html', by: EDRDG, use: 'Kanji parts', licence: 'by-sa-4' },
-      { name: 'JmdictFurigana', href: 'https://github.com/Doublevil/JmdictFurigana', by: 'Doublevil', use: 'Which kana go over which kanji in N2 and N1 words', licence: 'by-sa-4' },
+      { name: 'JmdictFurigana', href: 'https://github.com/Doublevil/JmdictFurigana', by: 'Doublevil', use: 'Furigana for N2 and N1 words', licence: 'by-sa-4' },
     ],
   },
   {
@@ -51,7 +51,7 @@ export const GROUPS: { label: string; id: string; sources: Source[] }[] = [
     id: 'sentences',
     sources: [
       { name: 'Tanaka Corpus', href: 'https://www.edrdg.org/wiki/index.php/Tanaka_Corpus', by: EDRDG, use: 'Example sentences', licence: 'by-sa-4' },
-      { name: 'Tatoeba', href: 'https://tatoeba.org/', by: 'Tatoeba contributors, listed below', use: 'Grammar example sentences and their English translations; each sentence links to its page', licence: 'by-2-fr' },
+      { name: 'Tatoeba', href: 'https://tatoeba.org/', by: 'Tatoeba contributors, listed below', use: 'Grammar example sentences and their English translations. Each sentence links to its page.', licence: 'by-2-fr' },
     ],
   },
   {
@@ -72,8 +72,8 @@ export const GROUPS: { label: string; id: string; sources: Source[] }[] = [
     id: 'fonts',
     sources: [
       { name: 'Zen Maru Gothic', href: 'https://fonts.google.com/specimen/Zen+Maru+Gothic', by: 'Yoshimichi Ohira', use: 'Japanese typeface', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL.txt` } },
-      { name: 'Allo', href: 'https://allo.joshpuckett.me/', by: 'Josh Puckett, adapted from Inter', use: 'Latin typeface', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL-Allo.txt` } },
-      { name: 'Inter', href: 'https://github.com/rsms/inter', by: 'The Inter Project Authors', use: 'The typeface Allo is adapted from', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL-Allo.txt` } },
+      { name: 'Allo', href: 'https://allo.joshpuckett.me/', by: 'Josh Puckett, based on Inter', use: 'Latin typeface', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL-Allo.txt` } },
+      { name: 'Inter', href: 'https://github.com/rsms/inter', by: 'The Inter Project Authors', use: 'The typeface Allo is based on', licence: 'ofl', licenceFile: { label: 'License file', href: `${base}fonts/OFL-Allo.txt` } },
     ],
   },
 ]
@@ -152,7 +152,7 @@ export function CreditsPage({ back }: { back?: ReactNode }) {
               </summary>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{tatoeba.contributors.join(', ')}</p>
               <p className="mt-2 text-sm text-muted-foreground">
-                {tatoeba.orphans.toLocaleString('en')} sentences have no recorded author on Tatoeba.
+                {tatoeba.orphans.toLocaleString('en')} sentences have no known author on Tatoeba.
               </p>
             </details>
           )}
@@ -166,7 +166,7 @@ export function CreditsPage({ back }: { back?: ReactNode }) {
             <a href={`${base}third-party-licences.txt`} className={cn(link, 'font-medium')}>
               Third-party licenses
             </a>
-            <span className="text-sm text-muted-foreground">The libraries Komichi is built with, and each one’s license and copyright notice</span>
+            <span className="text-sm text-muted-foreground">The software libraries Komichi uses, with their licenses and copyright notices</span>
           </Row>
         </RowCard>
       </Group>
