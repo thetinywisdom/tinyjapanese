@@ -31,3 +31,13 @@ Each agent starts with three skills loaded, so they all work from the same facts
 The Language Expert also uses two Japanese skills Brian picked: `natural-japanese` (in `.claude/skills/`) and the `jlpt` level checker, which it installs for itself because its data is for non-commercial use only and stays out of this repo.
 
 All three live in `.claude/skills/`. When the brief, a rule or the voice changes, update the file there and every agent picks it up.
+
+## Reviews: how every member shows Brian work
+
+Brian's hard rule: every review is an artifact he can decide in, without asking for it. Use the shared template, `docs/komichi-app-team/review-template.html`, so every review looks and works the same.
+
+1. Copy the template into your working folder as `index.html`. Edit only the JSON in `<script type="application/json" id="review">`: a unique `id`, `title`, `question`, `from` (your role), `recommendation`, and at least 3 `options`, each with `id`, `name`, `learner`, `pros`, `cons`, `effort`, and its `light` and `dark` pictures. Mark your pick with `"recommended": true`.
+2. Put the pictures (real screenshots, PNG or JPEG) next to it and publish with `publish_files` (title and icon on the first publish).
+3. Declare its capabilities once: `declare_capabilities` with `{"db": {}, "user": {}, "comments": {}}`.
+4. Give Brian the link. When he presses Save and send, his pick and feedback are saved in the artifact and sent to your session as a comment, which wakes it. Read them with `db_get(slug, "review/answer")` and `read_comments(slug)`.
+5. For the next round, republish the same artifact with a new `id`, so an old answer isn't read as the new one.

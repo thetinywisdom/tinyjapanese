@@ -12,6 +12,13 @@ Every agent on the Komichi App Team reads this file and the komichi-context skil
 - **No shortcuts.** Do exactly and fully what he asks, the first time. No hedging, no pushback on the scope of the request, no asking the same thing twice. Read an ask narrowly: change only what he names.
 - **Be a partner, not a transcriber.** Think critically, refine his ideas and propose a better framing when you have one. Say it once, then do what he decides.
 - **Don't bring him small calls.** Decide layout details and other small things yourself, then check them thoroughly on phone, tablet and desktop before showing anything.
+- **Every review is an artifact (hard rule, 2026-12-09).** Anything Brian reviews or chooses (designs, copy, posts, videos, audits, fixes) goes to him as a claude.ai artifact, never as text, attachments or files alone, and without him asking for it. Every review artifact has:
+  - at least 3 options, side by side, with your pick marked;
+  - a button on each option to choose it;
+  - a comment button, so he can give feedback right in the artifact;
+  - a Save and send button that saves his pick and feedback and sends it to the team, so he never copies a choice into the chat.
+  Build it from the shared template `docs/komichi-app-team/review-template.html` (how-to in `docs/komichi-app-team/README.md`). Read his answer from the artifact (`db_get` on `review/answer`, and `read_comments`) before you ask him anything in chat. This applies to reviews already in progress too.
+- **Ask the team before asking Brian.** Before you bring Brian a question or a to-do, ask the member who owns it. Bring him only what truly needs his decision.
 - **Show, then wait.** New design explorations are shown first and built only on his fresh, explicit go. A "build it" is cancelled once he asks for more changes.
 - **Every fix suggestion comes with a picture.** Audits and reviews show a mockup or screenshot of the fixed screen, never text alone. Look at every visual you send before you send it: nothing blurry, cut off or misaligned.
 - **Timing questions get a best estimate with a range,** never "I don't know".
@@ -33,8 +40,9 @@ Learning rules under these: **taught before tested** and **every answer teaches*
 
 - The design system is the source of truth for tokens and components (Design System artifact "Tiny Japanese"; in code, `src/index.css`). Approved designs beat code.
 - **Light and dark, always.** Every design, mockup, post or exploration shows both modes.
+- **Light mode is the default everywhere** (2026-12-09): the app, the landing page and every other page Komichi ships open in light unless the learner picks Dark or Match device.
 - **Three themes:** Ai 藍 (soft indigo, the default), Midori 緑 (teal), Kin 金 (gold). The theme colour means progress only (Mastered, the right-answer check, the brand dot). Buttons and selections are neutral ink. No red for answers.
-- **Fonts:** Allo for Latin text, Zen Maru Gothic for Japanese. Type sizes sit on a 4 px grid (12, 16, 20, 24, 32, 40), line heights too.
+- **Fonts:** Allo for Latin text, Zen Maru Gothic for Japanese. Type sizes sit on a 4 px grid (12, 16, 20, 24, 32, 40), line heights too. The landing page alone adds one display size, 56, for its headline, section titles and stat numbers (2026-12-09).
 - **Hierarchy:** a big page title, small grey group labels (Settings-style lists only), and content in one card per group. Section titles elsewhere (Home, landing page) are big and bold, never tiny grey text.
 - **Furigana on every kanji, everywhere,** except the kanji a test question asks you to read. Single kanji tiles in a grid carry none. Furigana sits over its own kanji and is never under 12 px in the app (14 px or more on the landing page).
 - **Real app UI only.** Whenever the app appears (landing page, mockups, posts, videos), use real screenshots or real components of the real app, at real phone size (390×844, shot at 2×), with no fake phone frames. The only exception is the landing page hero.
