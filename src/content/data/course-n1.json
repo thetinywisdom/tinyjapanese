@@ -3999,25 +3999,6 @@
      }
     },
     {
-     "kind": "on",
-     "kana": "のう",
-     "example": {
-      "word": "反応",
-      "reading": "はんのう",
-      "meaning": "reaction; response",
-      "furigana": [
-       [
-        "反",
-        "はん"
-       ],
-       [
-        "応",
-        "のう"
-       ]
-      ]
-     }
-    },
-    {
      "kind": "kun",
      "kana": "こたえる",
      "example": {
@@ -4053,11 +4034,6 @@
      "start": 1,
      "end": 2,
      "sound": "おう"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "のう"
     },
     {
      "start": 0,
@@ -12582,20 +12558,20 @@
      }
     },
     {
-     "kind": "kun",
-     "kana": "ぼこ",
+     "kind": "on",
+     "kana": "おう",
      "example": {
-      "word": "凸凹",
-      "reading": "でこぼこ",
-      "meaning": "unevenness; roughness; ruggedness",
+      "word": "凹凸",
+      "reading": "おうとつ",
+      "meaning": "unevenness; bumpiness; roughness",
       "furigana": [
        [
-        "凸",
-        "でこ"
+        "凹",
+        "おう"
        ],
        [
-        "凹",
-        "ぼこ"
+        "凸",
+        "とつ"
        ]
       ]
      }
@@ -12616,9 +12592,9 @@
      "sound": "へこむ"
     },
     {
-     "start": 1,
-     "end": 2,
-     "sound": "ぼこ"
+     "start": 0,
+     "end": 1,
+     "sound": "おう"
     }
    ]
   },
@@ -48791,19 +48767,19 @@
     },
     {
      "kind": "on",
-     "kana": "げん",
+     "kana": "けん",
      "example": {
-      "word": "拳骨",
-      "reading": "げんこつ",
-      "meaning": "(clenched) fist; knuckles",
+      "word": "拳銃",
+      "reading": "けんじゅう",
+      "meaning": "pistol; handgun",
       "furigana": [
        [
         "拳",
-        "げん"
+        "けん"
        ],
        [
-        "骨",
-        "こつ"
+        "銃",
+        "じゅう"
        ]
       ]
      }
@@ -48842,7 +48818,7 @@
     {
      "start": 0,
      "end": 1,
-     "sound": "げん"
+     "sound": "けん"
     }
    ]
   },
@@ -143545,12 +143521,8 @@
       "に"
      ],
      [
-      "梯",
-      "はし"
-     ],
-     [
-      "子",
-      "ご"
+      "梯子",
+      "はしご"
      ],
      [
       "を"

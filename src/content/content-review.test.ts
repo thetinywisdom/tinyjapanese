@@ -154,4 +154,13 @@ test('N2 and N1 fixes from the independent review stay fixed', () => {
   // Pass 4: 準じる is じゅん plus じる, not a kun reading; 襁 alone is swaddling cloth.
   expect(card('準').readings.map((r) => r.kana)).toEqual(['じゅん'])
   expect(card('襁').meaning).toContain('swaddling')
+  // Pass 6: のう (反応) is a sound change after ん, and ぼこ only lives inside 凸凹; teach the real on readings.
+  expect(card('応').readings.map((r) => r.kana)).not.toContain('のう')
+  expect(card('凹').readings[1]).toMatchObject({ kind: 'on', kana: 'おう', example: { word: '凹凸' } })
+  expect(card('拳').readings[1]).toMatchObject({ kind: 'on', kana: 'けん', example: { word: '拳銃' } })
+  expect(get('彼は塀に梯子を掛けた。')).toContain('梯子[はしご]')
+  expect(get('彼は環境に順応した。')).toContain('順[じゅん]応[のう]')
+  const word = (w: string) => show(upper.flatMap((c) => c.words).find((x) => x.word === w)!.furigana!)
+  expect(word('反応する')).toBe('反[はん]応[のう]する')
+  expect(word('凸凹する')).toBe('凸[でこ]凹[ぼこ]する')
 })
