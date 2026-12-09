@@ -838,26 +838,30 @@ html.rvon .fin5[data-rv]{opacity:1;transform:none}
 @media (max-width:767px){.md12{background:none;padding:0}.mdb12[aria-pressed=true]{display:none}.mdb12{color:var(--lp-ink);background:var(--lp-soft)}}
 @media (max-width:379px){.n12 [role=img] > div + *{display:none}}
 
-/* Design QA fixes (UI/UX Designer, 2026-12-09). Type sits on 12/16/20/24/32/40; the landing page adds one display size, 56/64. */
+/* Design QA fixes (UI/UX Designer, 2026-12-09). Type sits on 12/16/20/24/32/40; the landing page adds one display size, 56/64.
+   Widths: phone under 600, tablet 600–1023, desktop 1024 and up. */
+.h1-12,.sh,.fanh12{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-0.02em}
 .num6{font-size:56px;line-height:64px}
-.fanh12{font-size:56px;line-height:64px;font-weight:700;letter-spacing:-.02em}
-.prom12 h2.sh{font-size:40px;line-height:48px;letter-spacing:-0.02em}
-@media (max-width:1023px){.prom12 h2.sh{font-size:32px;line-height:40px}}
-@media (max-width:759px){.fanh12{font-size:32px;line-height:40px}}
-@media (max-width:359px){.sh{font-size:32px;line-height:40px}}
+@media (max-width:1023px){.h1-12,.sh,.fanh12{font-size:40px;line-height:48px}}
+@media (max-width:599px){.h1-12,.sh,.fanh12{font-size:32px;line-height:40px}.num6{font-size:40px;line-height:48px}}
 .fanl12{font-size:20px;line-height:28px}
-.fct12{font-size:20px!important;line-height:28px!important}
+.fct12{font-size:24px!important;line-height:32px!important}
 .rd13{font-size:16px!important;line-height:24px!important}
-.out13{font-size:16px;line-height:24px;padding:10px 0;margin-top:6px}
-.opt13{font-size:16px;line-height:24px}
-.tile13{font-size:56px}
-@media (max-width:820px){.tile13{font-size:40px}.chk13{border-radius:24px}}
-.chk13{border-radius:24px}
-.mdb12{width:44px;height:44px}
-.foot5 a{min-width:44px;text-align:center;box-sizing:border-box}
+.out13{font-size:16px;line-height:24px;padding:10px 12px;margin-top:6px}
+.opt13{font-size:16px!important;line-height:24px}
+.tile13{font-size:56px;line-height:64px}
+@media (max-width:820px){.tile13{font-size:40px;line-height:48px}}
+.tile13 .w13{line-height:inherit}
+.chk13{border-radius:24px!important}
+.mdb12{width:44px!important;height:44px!important}
+.pill12{height:44px!important;font-size:16px!important;line-height:24px!important}
+.sr12{line-height:24px}
+.form12 p,.fin5 p,.rf13 p{text-wrap:pretty}
+.foot5 a{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px;box-sizing:border-box}
+@media (max-width:1023px){.foot5{flex-direction:row;justify-content:space-between;align-items:center;padding-top:8px;text-align:left}.foot5 a{font-size:16px;line-height:24px}}
 /* Errors under a field: ink, never red, with an icon. */
-.emerr14{display:flex;align-items:flex-start;gap:8px;margin:8px 0 0;padding:0 20px;font-size:16px;line-height:24px;color:var(--lp-ink);text-align:left}
-.emerr14 svg{flex:none;margin-top:4px}
+.emerr14{display:flex;align-items:center;gap:8px;margin:8px 0 0;padding:0 20px;font-size:16px;line-height:24px;color:var(--lp-ink);text-align:left}
+.emerr14 svg{flex:none}
 .emerr14[hidden]{display:none}
 input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .suq11+.emerr14,.chg8+.emerr14{padding:0}

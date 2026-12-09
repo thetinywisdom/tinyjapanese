@@ -405,7 +405,7 @@ class Component extends DCLogic {
           var tx = mr.left - sr.left + mr.width / 2 - 15, ty = mr.bottom - sr.top - (14 + at * 15) - 37;
           hop.style.setProperty('--tx', tx + 'px'); hop.style.setProperty('--ty', ty + 'px');
           hop.style.setProperty('--fx', (sr.width / 2 - 15) + 'px'); hop.style.setProperty('--fy', '-40px');
-          me.chkForm(); me.heroForm(!!me.state.joined);
+          me.chkForm(); me.heroForm(!!me.state.joined && !me._chkJoined);
           box.querySelector('.again13').onclick = function () { var r = box.querySelector('.res13'); r.classList.add('view13', 'leave'); setTimeout(function () { start(true); }, 160); };
         });
         var h = box.querySelector('.rh13'); if (h) h.focus({ preventScroll: true });
@@ -426,7 +426,7 @@ class Component extends DCLogic {
   // The sign-up under the result: the email only, sent with the level the check found.
   chkForm() {
     var me = this, f = document.querySelector('#chk13 .rf13'); if (!f) return;
-    var ERRI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>';
+    var ERRI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>';
     if (this.state.joined) {
       // "You're on the list" shows once, in the form that was used.
       f.innerHTML = this._chkJoined ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>' : '';
