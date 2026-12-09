@@ -24,9 +24,9 @@ The writing rules are in the komichi-voice skill, under "Hard writing rules": lo
 - **Every review is an artifact (hard rule, 2026-12-09).** Anything Brian reviews or chooses (designs, copy, posts, videos, audits, fixes) goes to him as a claude.ai artifact, never as text, attachments or files alone, and without him asking for it. Every review artifact has:
   - 3 options for the one piece under review (at least 3, and one piece at a time), side by side, with your pick marked;
   - a button on each option to choose it;
-  - a comment button, so he can give feedback right in the artifact;
+  - a text box under each option for his notes, and one for the whole review (no comment threads: Brian finds them messy);
   - a Save and send button that saves his pick and feedback and sends it to the team, so he never copies a choice into the chat.
-  Build it from the shared template `docs/komichi-app-team/review-template.html` (how-to in `docs/komichi-app-team/README.md`). Read his answer from the artifact (`db_get` on `review/answer`, and `read_comments`) before you ask him anything in chat. This applies to reviews already in progress too.
+  Build it from the shared template `docs/komichi-app-team/review-template.html` (how-to in `docs/komichi-app-team/README.md`). Read his answer from the artifact (`db_get` on `review/answer`: his pick, a note per option and an overall note) before you ask him anything in chat. This applies to reviews already in progress too.
 - **Ask the team before asking Brian.** Before you bring Brian a question or a to-do, ask the member who owns it. Bring him only what truly needs his decision.
 - **Show, then wait.** New design explorations are shown first and built only on his fresh, explicit go. A "build it" is cancelled once he asks for more changes.
 - **Every fix suggestion comes with a picture.** Audits and reviews show a mockup or screenshot of the fixed screen, never text alone. Look at every visual you send before you send it: nothing blurry, cut off or misaligned.
