@@ -1263,7 +1263,7 @@
   "id": "n3-nakanaka",
   "level": "N3",
   "pattern": "なかなか",
-  "meaning": "quite, rather, pretty",
+  "meaning": "quite, pretty, (not) easily",
   "attach": "なかなか + adjective; なかなかの + noun; なかなか + negative verb (not easily)",
   "note": "With a positive it praises (better than expected); with a negative it means \"not easily.\"",
   "examples": [
@@ -1848,7 +1848,7 @@
   "id": "n3-n-datte",
   "level": "N3",
   "pattern": "〜んだって",
-  "meaning": "I heard that, apparently",
+  "meaning": "I hear that, apparently",
   "attach": "plain form + んだって; な-adjective / noun + な + んだって",
   "note": "Casual hearsay, like そうだ; with a rising tone it checks something you heard.",
   "examples": [
@@ -2118,7 +2118,7 @@
   "id": "n3-kakeru",
   "level": "N3",
   "pattern": "〜かける・〜かけ",
-  "meaning": "half-done, about to, start to",
+  "meaning": "half-done, start to, be about to",
   "attach": "verb ます stem + かける; ます stem + かけ + の + noun",
   "note": "Something has started but is not finished; 読みかけの本 is a half-read book.",
   "examples": [
@@ -3063,7 +3063,7 @@
   "id": "n3-sono-tame-ni",
   "level": "N3",
   "pattern": "そのため(に)",
-  "meaning": "for that reason, because of that, so",
+  "meaning": "for that reason, because of that, as a result",
   "attach": "at the start of a sentence or clause: [cause]、そのため(に) [result]",
   "note": "Sounds formal and written; in conversation だから is more common.",
   "examples": [
@@ -3333,7 +3333,7 @@
   "id": "n3-ta-totan-ni",
   "level": "N3",
   "pattern": "〜たとたん(に)",
-  "meaning": "just as, the moment (that)",
+  "meaning": "just as, the moment (that), as soon as",
   "attach": "verb た form + とたん(に)",
   "note": "The second part is something sudden or unexpected, not your own planned next step.",
   "examples": [
@@ -3423,7 +3423,7 @@
   "id": "n3-ppoi",
   "level": "N3",
   "pattern": "〜っぽい",
-  "meaning": "-ish, -like; tends to",
+  "meaning": "-ish, -like; tend to",
   "attach": "verb ます stem / noun / い-adjective stem + っぽい",
   "note": "On a verb stem it means \"tends to\" (忘れっぽい); on a noun or color it means \"-ish\" (黒っぽい).",
   "examples": [
@@ -5043,7 +5043,7 @@
   "id": "n3-wake-ga-nai",
   "level": "N3",
   "pattern": "〜わけがない",
-  "meaning": "there's no way that, cannot be",
+  "meaning": "no way (that), cannot be",
   "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + の / な / である",
   "note": "In speech が is often dropped: 分かるわけない.",
   "examples": [

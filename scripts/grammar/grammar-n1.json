@@ -94,7 +94,7 @@
   "level": "N1",
   "pattern": "きりがない",
   "meaning": "endless, there's no end to it",
-  "attach": "noun + には + きりがない; verb ば / と + きりがない",
+  "attach": "noun + には + きりがない; verb ば / と / たら + きりがない",
   "note": "Often after 言えば: once you start listing, it never ends.",
   "examples": [
    {
@@ -1490,7 +1490,7 @@
   "pattern": "〜ときたら",
   "meaning": "when it comes to, as for (complaint)",
   "attach": "noun + ときたら",
-  "note": "Casual; usually leads into a complaint about someone or something close to the speaker.",
+  "note": "Casual; picks out someone or something, usually to complain about them.",
   "examples": [
    {
     "ja": "彼の子供の扱い方ときたらひどいものだ。",
@@ -3243,7 +3243,7 @@
   "id": "n1-biru",
   "level": "N1",
   "pattern": "〜びる",
-  "meaning": "look like, have the air of",
+  "meaning": "-ish, look like, have an air of",
   "attach": "a few set nouns and adjective stems + びる (conjugates like a group 2 verb): 大人びる, 古びる, 田舎びる",
   "note": "Unlike ぶる, there is no pretending: it describes how someone or something really comes across.",
   "examples": [
@@ -3423,7 +3423,7 @@
   "id": "n1-wo-kaerimizu",
   "level": "N1",
   "pattern": "〜を顧みず",
-  "meaning": "without regard for, regardless of",
+  "meaning": "heedless of, without regard for, regardless of",
   "attach": "noun + を顧みず",
   "note": "Often with danger, cost or other people's worries; also written をかえりみず.",
   "examples": [

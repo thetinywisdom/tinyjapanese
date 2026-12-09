@@ -10,6 +10,8 @@ import n3 from './data/course-n3.json'
 import n2 from './data/course-n2.json'
 import n1 from './data/course-n1.json'
 import grammarJson from './data/grammar.json'
+import { meaningQuestion } from '@/learn/questions'
+import { seeded } from '@/learn/random'
 
 const courses = [n5, n4, n3, n2, n1] as unknown as Course[]
 const grammar = grammarJson as unknown as GrammarPattern[]
@@ -163,4 +165,50 @@ test('N2 and N1 fixes from the independent review stay fixed', () => {
   const word = (w: string) => show(upper.flatMap((c) => c.words).find((x) => x.word === w)!.furigana!)
   expect(word('反応する')).toBe('反[はん]応[のう]する')
   expect(word('凸凹する')).toBe('凸[でこ]凹[ぼこ]する')
+})
+
+test('near-synonym grammar meanings never show up together as two right answers', () => {
+  const meaning = (id: string) => grammar.find((g) => g.id === id)!.meaning
+  const groups = [
+    ['n2-omake-ni', 'n2-shikamo', 'n2-sono-ue', 'n2-ue-ni', 'n2-ni-kuwaete', 'n2-nao'],
+    ['n2-zaru-o-enai', 'n2-yori-shikata-ga-nai', 'n2-yori-hoka-nai', 'n2-nai-wake-ni-wa-ikanai'],
+    ['n2-te-tamaranai', 'n2-te-shikata-ga-nai', 'n2-te-naranai'],
+    ['n2-te-touzen-da', 'n2-no-mo-touzen-da', 'n2-no-mo-mottomo-da', 'n2-mono-da'],
+    ['n2-koto-ka', 'n2-mono-da'],
+    ['n2-kara-miru-to', 'n2-kara-suru-to', 'n2-jou'],
+    ['n2-wo-nozoite', 'n2-igai'],
+    ['n2-dake-atte', 'n2-sasuga'],
+    ['n2-kko-nai', 'n2-mono-ka'],
+    ['n2-tachimachi', 'n2-tadachi-ni'],
+    ['n2-ni-shitagatte', 'n2-ni-oujite'],
+    ['n2-kanenai', 'n2-osore-ga-aru'],
+    ['n2-ni-sugi-nai', 'n2-de-shika-nai'],
+    ['n2-sue-ni', 'n2-iyoiyo'],
+    ['n2-sue-ni', 'n2-ageku'],
+    ['n2-ni-kimatte-iru', 'n2-tashika-ni'],
+    ['n2-te-wa-naranai', 'n2-mono-dewa-nai'],
+    ['n3-sono-tame-ni', 'n3-sono-kekka'],
+    ['n3-wake-ga-nai', 'n3-masaka', 'n3-totemo-nai'],
+    ['n3-ta-totan-ni', 'n3-shidai'],
+    ['n3-kakeru', 'n3-you-to-suru'],
+    ['n3-n-datte', 'n3-to-iu-koto-da'],
+    ['n3-ppoi', 'n3-gachi'],
+    ['n3-tsumari', 'n3-sunawachi'],
+    ['n1-biru', 'n1-meku'],
+    ['n1-wo-kaerimizu', 'n1-ikan-ni-kakawarazu'],
+    ['n1-nari', 'n1-ya-ina-ya'],
+  ]
+  for (const group of groups)
+    for (const a of group)
+      for (const b of group) {
+        if (a === b) continue
+        const q = meaningQuestion(a, a, meaning(a), [meaning(b)], seeded(1))
+        expect(q.choices, `${a} with ${b}`).toEqual([meaning(a)])
+      }
+})
+
+test('grammar notes split words the JmdictFurigana way, and attach lines list the common forms', () => {
+  const p = (id: string) => grammar.find((g) => g.id === id)!
+  expect(show(p('n3-ageru-agaru').noteFurigana!)).toContain('出[で]来[き]上[あ]がる')
+  expect(p('n1-kiri-ga-nai').attach).toContain('たら')
 })
