@@ -1,15 +1,7 @@
 import course from '@/content/course'
-import { meaningQuestion, readingQuestions } from './questions'
+import { meaningQuestion, meaningWords as words, readingQuestions } from './questions'
 import { seeded } from './random'
 
-/** The words of a meaning as a learner reads them: "to leave" and "leave (a place)" are both "leave". */
-const words = (m: string) =>
-  m
-    .toLowerCase()
-    .replace(/\([^)]*\)/g, '')
-    .split(/[;,]/)
-    .map((x) => x.trim().replace(/^to /, ''))
-    .filter(Boolean)
 const pool = [...course.kanji.map((k) => k.meaning), ...course.words.map((w) => w.meaning)]
 
 test('日 gives one reading question per reading, with its highlight', () => {
@@ -52,4 +44,29 @@ test('the same seed gives the same choices', () => {
   const a = meaningQuestion('kanji:木', '木', 'tree; wood', pool, seeded(7))
   const b = meaningQuestion('kanji:木', '木', 'tree; wood', pool, seeded(7))
   expect(a.choices).toEqual(b.choices)
+})
+
+test.each([
+  ['be luxuriant', 'luxuriant'],
+  ['be sold out', 'sold out'],
+  ['the masses', 'masses'],
+  ['pitch-black', 'pitch black'],
+  ['correspond (to)', 'correspond to'],
+  ['apply (for)', 'apply for'],
+  ['(in) one go', 'in one go'],
+  ['not only ... but also', 'not only … but also'],
+])('"%s" and "%s" count as the same meaning', (a, b) => {
+  expect(words(a).some((w) => words(b).includes(w))).toBe(true)
+})
+
+test('a gloss keeps both readings of its brackets, with no double spaces', () => {
+  expect(words('cannot (do) at all')).toEqual(['cannot at all', 'cannot do at all'])
+  expect(words('to leave; leave (a place, a job)')).toEqual(['leave', 'leave a place, a job'])
+})
+
+test('two look-alike glosses are never both choices', () => {
+  for (let seed = 0; seed < 50; seed++) {
+    const q = meaningQuestion('kanji:茂', '茂', 'be luxuriant', ['luxuriant', 'water', 'fire', 'tree', 'gold', 'sky'], seeded(seed))
+    expect(q.choices).not.toContain('luxuriant')
+  }
 })
