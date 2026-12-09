@@ -902,3 +902,8 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 }
 /* At 1024 and up the hero tag is still in view beside the result card, so the card does not repeat it. */
 @media (min-width:1024px){.res13 .tagrow{display:none}}
+/* FAQ "Is it free?" as bullet points */
+.faqul5{margin:4px 0 0;padding:0 0 0 20px;font-size:16px;line-height:24px;color:var(--lp-muted)}
+.faqul5 li{margin:0}
+.faqul5 li+li{margin-top:4px}
+.faqul5 li::marker{color:var(--lp-muted)}
