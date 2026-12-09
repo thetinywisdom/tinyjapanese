@@ -183,6 +183,12 @@ test('words sit in the course of their level, not taught twice', () => {
   for (const w of ['的', '嬢', '棟']) expect(Object.values((n1 as unknown as Course).coveredWords).some((x) => x.word === w), w).toBe(true)
 })
 
+test('meanings use one ellipsis style: …, not three dots', () => {
+  for (const c of courses)
+    for (const m of [...c.kanji.map((k) => k.meaning), ...c.words.map((w) => w.meaning), ...Object.values(c.coveredWords ?? {}).map((w) => w.meaning)]) expect(m).not.toContain('...')
+  for (const g of grammar) expect(g.meaning, g.id).not.toContain('...')
+})
+
 test('N2 and N1 meanings are in English only', () => {
   const JAPANESE = /[ぁ-ヿ㐀-鿿]/u
   for (const c of [n2, n1] as unknown as Course[]) {
@@ -215,6 +221,7 @@ test('kanji and word meanings that mean the same never show up together as two r
   }
   const pairs = [
     [kanjiMeaning('裾'), kanjiMeaning('麓')],
+    [kanjiMeaning('飩'), kanjiMeaning('饂')],
     [kanjiMeaning('斑'), wordMeaning('斑')],
     [wordMeaning('言い訳する'), wordMeaning('弁解する')],
     [wordMeaning('例え'), wordMeaning('例えば')],
