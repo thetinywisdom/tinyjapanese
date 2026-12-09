@@ -2,6 +2,7 @@ import { soundVariants } from '@/content/check'
 import { toHiragana } from '@/content/kana'
 import kanaCourse from '@/content/kana-course'
 import alsoAccepted from '@/content/data/also-accepted.json'
+import meaningShares from '@/content/data/meaning-shares.json'
 import type { CourseKanji, Furigana, Highlight, Kana, Word } from '@/content/types'
 import { shuffle, type Rng } from './random'
 import type { GrammarBlankQuestion } from './grammar'
@@ -137,7 +138,7 @@ const plain = (x: string) =>
  * "to leave" and "leave (a place)" are both "leave"; "correspond (to)" is both "correspond" and "correspond to";
  * "be luxuriant" is "luxuriant"; "pitch-black" is "pitch black"; "brains" is "brain". It only ever adds matches, so it can only filter out more.
  */
-export const meaningWords = (m: string) =>
+const glossItems = (m: string) =>
   m
     .toLowerCase()
     .replaceAll('...', '…')
@@ -146,6 +147,14 @@ export const meaningWords = (m: string) =>
     .split(/[;,](?![^(]*\))/)
     .flatMap((x) => [plain(x.replace(/\([^)]*\)/g, ' ')), plain(x.replace(/[()]/g, ''))])
     .filter((w, i, all) => w && all.indexOf(w) === i)
+
+/**
+ * Items a gloss shares without showing them. A noun's gloss stays a noun ("borrowing; debt"), yet 借り still
+ * shares "borrow" with 借りる, so the two are never both choices. Keyed by the whole gloss as shown.
+ */
+const HIDDEN: Record<string, string[]> = meaningShares
+
+export const meaningWords = (m: string) => [...new Set([...glossItems(m), ...(Object.hasOwn(HIDDEN, m) ? HIDDEN[m] : []).flatMap(glossItems)])]
 
 /** The right meaning plus three others, never two that share a word. */
 export function meaningQuestion(itemId: string, prompt: string, answer: string, pool: string[], rng: Rng): MeaningQuestion {

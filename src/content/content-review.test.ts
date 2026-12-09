@@ -10,6 +10,7 @@ import n3 from './data/course-n3.json'
 import n2 from './data/course-n2.json'
 import n1 from './data/course-n1.json'
 import grammarJson from './data/grammar.json'
+import meaningShares from './data/meaning-shares.json'
 import { meaningQuestion } from '@/learn/questions'
 import { seeded } from '@/learn/random'
 
@@ -194,6 +195,33 @@ test('N2 and N1 meanings are in English only', () => {
   for (const c of [n2, n1] as unknown as Course[]) {
     for (const k of c.kanji) expect(k.meaning, k.char).not.toMatch(JAPANESE)
     for (const w of [...c.words, ...Object.values(c.coveredWords)]) expect(w.meaning, w.word).not.toMatch(JAPANESE)
+  }
+})
+
+test('noun meanings read as nouns and verb meanings as verbs (N2 and N1), with no "(ness)" endings anywhere', () => {
+  const items = (m: string) => m.split(/[;,](?![^(]*\))/).map((x) => x.trim())
+  // 寝坊 is the habit and the act at once; "to some extent" is no verb.
+  const BOTH = new Set(['寝坊', '幾分'])
+  for (const c of [n2, n1] as unknown as Course[])
+    for (const w of c.words) {
+      if (w.word.endsWith('する')) for (const x of items(w.meaning)) expect(x, w.word).toMatch(/\bto\b/)
+      // A word ending in う-row kana or い is a verb or an い-adjective, so only the rest are checked as nouns.
+      else if (!/[うくぐすつぬぶむるい]$/u.test(w.word) && !BOTH.has(w.word))
+        for (const x of items(w.meaning)) expect(x, w.word).not.toMatch(/^\(?to\b/)
+    }
+  // "stubborn(ness)" asks the learner to read two words in one; "word(s)" is a plain plural.
+  for (const c of courses)
+    for (const w of [...c.words, ...Object.values(c.coveredWords ?? {})]) expect(w.meaning, w.word).not.toMatch(/[a-z]\([a-z]{2,}\)/)
+})
+
+test('hidden shared items sit on a meaning the app shows', () => {
+  const shown = new Set([
+    ...courses.flatMap((c) => [...c.kanji.map((k) => k.meaning), ...c.words.map((w) => w.meaning)]),
+    ...grammar.map((g) => g.meaning),
+  ])
+  for (const [m, hidden] of Object.entries(meaningShares as Record<string, string[]>)) {
+    expect(shown.has(m), m).toBe(true)
+    expect(hidden.length, m).toBeGreaterThan(0)
   }
 })
 
@@ -516,6 +544,15 @@ test('kanji and word meanings that mean the same never show up together as two r
     [kanjiMeaning('染'), wordMeaning('染まる')],
     [kanjiMeaning('巧'), wordMeaning('手際')],
     [wordMeaning('落ち着き'), kanjiMeaning('穏')],
+    // Shared through hidden items: the noun stays a noun, the verb a verb.
+    [wordMeaning('借り'), wordMeaning('拝借する')],
+    [wordMeaning('お手上げ'), kanjiMeaning('諦')],
+    [wordMeaning('詫び'), kanjiMeaning('謝')],
+    [wordMeaning('売り出し'), wordMeaning('売り出す')],
+    [wordMeaning('刑罰'), wordMeaning('処罰する')],
+    [wordMeaning('頑固'), wordMeaning('意地')],
+    [wordMeaning('加速する'), wordMeaning('加速度')],
+    [wordMeaning('勘違いする'), wordMeaning('行き違い')],
   ]
   for (const [a, b] of pairs) for (const [x, y] of [[a, b], [b, a]]) expect(meaningQuestion('q', 'q', x, [y], seeded(1)).choices, `${x} with ${y}`).toEqual([x])
 })
@@ -740,6 +777,9 @@ test('near-synonym grammar meanings never show up together as two right answers'
     ['n3-to-iu-yori', 'n3-mushiro'],
     ['n3-ni-tsurete', 'n3-ba-hodo'],
     ['n1-hame-ni-naru', 'n1-wo-yogi-naku-sareru'],
+    // "even" and "because" are hidden items on these two, so their glosses read plainly.
+    ['n1-taritomo', 'n3-sae', 'n1-sura'],
+    ['n3-okage-de', 'n5-kara-reason', 'n4-node'],
   ]
   for (const group of groups)
     for (const a of group)
