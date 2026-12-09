@@ -132,8 +132,8 @@ module.exports = {
     { type: 'text', lines: [T('I tried apps, courses and lessons.', 't-l'), T('Each one taught me only one thing.', 't-l soft')] },
     { type: 'text', lines: [T('Then I saw the real problem.', 't-m'), T('It was not kanji.', 't-m'), T('I did not know the grammar or the verb forms.', 't-m soft')], img: 'row-grammar-n3', imgw: 888 },
     { type: 'text', lines: [T('So I put all of it in one place.', 't-l'), T('That is Komichi.', 't-l soft')] },
-    { type: 'stats', stats: [{ n: '208', l: 'kana', img: 'row-kana', w: 600 }, { n: '2,012', l: 'kanji, N5 to N1', img: 'row-kanji-n3', w: 600 }, { n: '4,960', l: 'words', img: 'row-words-n3', w: 600 }] },
-    { type: 'stats', stats: [{ n: '579', l: 'grammar patterns', sub: 'N2 and N1 grammar <span class="tag">Beta</span>', img: 'row-grammar-n3b', w: 860 }, { n: '100', l: 'verbs to practice', sub: 'Every form with its rule.', img: 'row-verbs', w: 860 }] },
+    { type: 'stats', stats: [{ n: '208', l: 'kana', img: 'row-kana-n3', w: 600 }, { n: '2,012', l: 'kanji, N5 to N1', img: 'row-kanji-n3', w: 600 }, { n: '4,960', l: 'words', img: 'row-words-n3', w: 600 }] },
+    { type: 'stats', stats: [{ n: '579', l: 'grammar patterns', sub: 'N2 and N1 grammar <span class="tag">Beta</span>', img: 'row-grammar-n3b', w: 860 }, { n: '100', l: 'verbs to practice', sub: 'Every form with its rule.', img: 'row-verbs-later', w: 700 }] },
     { type: 'close', brand: true, lines: [T('Learn it all at your own pace.', 't-m'), T('Free up to N5.', 't-m soft'), T('Get your invite at getkomichi.com', 't-m soft')] } ] },
   'post-6-options/c-one-real-tile': { slides: [
     { type: 'text', lines: [T("What's inside Komichi today", 't-xl')] },
