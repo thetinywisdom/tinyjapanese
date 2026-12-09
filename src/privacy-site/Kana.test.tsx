@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Kana } from './Kana'
-import { laidOut, overhang, pieces, plain } from './kana'
+import { laidOut, pieces, placeAll, plain } from './kana'
 
 describe('Kana', () => {
   it('gives each kanji its own reading', () => {
@@ -24,13 +24,21 @@ describe('Kana', () => {
     expect(laidOut('日[ひ]に')).toEqual([['日', 'ひ'], ['に']])
   })
 
-  it('lets a wide reading reach over the kana beside it, at most half a reading character', () => {
-    expect(overhang(['情報', 'じょうほう'])).toBe(0.3)
-    expect(overhang(['使', 'つか'])).toBe(0.1)
-    expect(overhang(['日', 'ひ'])).toBe(0)
-    const html = renderToStaticMarkup(<Kana>{'情[じょう]報[ほう]を'}</Kana>)
-    expect(html).toContain('margin-inline-end:-0.3em')
-    expect(html).not.toContain('margin-inline-start')
+  it('lets a reading reach over kana and the empty half of punctuation, never over kanji, digits or Latin', () => {
+    const reach = (text: string) =>
+      placeAll(text)
+        .filter((p) => p.reading)
+        .map((p) => [p.text, p.start, p.end])
+    // の sits alone between two readings, so each may take only 0.4em of it; 、 after a reading is never covered.
+    expect(reach('動[どう]詞[し]の|形[かたち]、')).toEqual([
+      ['動詞', 0, 0.4],
+      ['形', 0.4, 0],
+    ])
+    // The empty half of 、 before a reading, and of （ after one.
+    expect(reach('かな、|漢[かん]字[じ]（')).toEqual([['漢字', 0.5, 0.5]])
+    // A whole reading character over kana; nothing over Latin letters.
+    expect(reach('Komichiの|運[うん]営[えい]者[しゃ]です')).toEqual([['運営者', 0.6, 0.6]])
+    expect(reach('Cloudflare|上[じょう]X')).toEqual([['上', 0, 0]])
   })
 
   it('keeps the readings out of the page text', () => {

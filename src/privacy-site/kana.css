@@ -17,3 +17,32 @@ ruby.kr > rt::before {
   content: attr(data-r);
   content: attr(data-r) / '';
 }
+
+/*
+ * LeadKana: one reading that starts over the first kanji and reaches on over the kana after it
+ * (ruby-align: start). Drawn outside the text's own width, so nothing is pushed apart.
+ */
+.kl {
+  display: inline-block;
+  position: relative;
+  padding-top: var(--kl-rt);
+  white-space: nowrap;
+  line-height: 1.2;
+}
+.kl::before {
+  content: attr(data-r);
+  content: attr(data-r) / '';
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  font-size: var(--kl-rt);
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  user-select: none;
+}
+/* One underline under the whole word (text-decoration would step under a reading). */
+.kl > .ku {
+  border-bottom: 1.5px solid currentColor;
+  padding-bottom: 2px;
+}

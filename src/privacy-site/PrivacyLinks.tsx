@@ -1,4 +1,4 @@
-import { Kana } from './Kana'
+import { LeadKana } from './Kana'
 
 const link =
   'inline-flex min-h-11 items-center rounded-sm px-1 text-base text-muted-foreground underline outline-none focus-visible:ring-[3px] focus-visible:ring-ring'
@@ -10,8 +10,12 @@ export function PrivacyLinks() {
       <a href="/privacy/#counting" className={link}>
         About counting
       </a>
-      <a href="/privacy/#gaibu-soshin" lang="ja" className={`${link} font-jp`}>
-        <Kana>外[がい]部[ぶ]送[そう]信[しん]|について</Kana>
+      <a
+        href="/privacy/#gaibu-soshin"
+        lang="ja"
+        className="inline-flex min-h-11 items-center rounded-sm px-1 font-jp text-xl text-muted-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+      >
+        <LeadKana kanji="外部送信" reading="がいぶそうしん" rest="について" rt={14} />
       </a>
     </div>
   )

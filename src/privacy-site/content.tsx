@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { CountOptOut } from '../credits-site/CountOptOut'
-import { Kana } from './Kana'
+import { Kana, LeadKana } from './Kana'
 
 /*
  * The Privacy Policy's words. The Writer owns them: change them here, nowhere else.
@@ -161,8 +161,8 @@ export const SECTIONS: Section[] = [
         </p>
         <p>
           The same notice in Japanese:{' '}
-          <a className={`${a} font-jp`} href="#gaibu-soshin" lang="ja">
-            <Kana>外[がい]部[ぶ]送[そう]信[しん]|について</Kana>
+          <a className="rounded-sm font-jp text-primary outline-none focus-visible:ring-[3px] focus-visible:ring-ring" href="#gaibu-soshin" lang="ja">
+            <LeadKana kanji="外部送信" reading="がいぶそうしん" rest="について" rt={12} />
           </a>
         </p>
       </>
@@ -326,7 +326,7 @@ export const SECTIONS: Section[] = [
           </li>
           <li>
             <Kana>
-              お使[つか]いの|ブラウザが|Global Privacy Control（GPC）を|送[おく]って|いる|場[ば]合[あい]は、|何[なに]も|送[そう]信[しん]しません。
+              お使[つか]いの|ブラウザが|Global |Privacy |Control（GPC）を|送[おく]って|いる|場[ば]合[あい]は、|何[なに]も|送[そう]信[しん]しません。
             </Kana>
           </li>
         </ul>

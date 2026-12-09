@@ -3,3 +3,8 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* The app keeps room at the top for its sticky header when jumping to a heading; this page has none. */
+html {
+  scroll-padding-top: 0;
+}

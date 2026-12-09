@@ -40,15 +40,45 @@ export function laidOut(word: string): Piece[] {
   return out
 }
 
+/** A piece placed in the whole text: its words, and how far its reading may reach to each side, in em. */
+export type Placed = { word: number; text: string; reading?: string; start: number; end: number }
+
+const isKana = (c = '') => /[\u3041-\u309F\u30A0-\u30FF]/u.test(c)
+/** Marks whose right half is empty (、。）」』) or whose left half is (（「『). */
+const OPEN_AFTER = '、。）」』'
+const OPEN_BEFORE = '（「『'
+
 /**
- * How far a reading may reach over the kana beside it, in em: the part of it wider than its kanji, up to
- * half a reading's character, as Japanese typesetting allows. Only beside kana in the same word, so a
- * reading never runs past the start or end of a line.
+ * Lays out the whole text, word by word, and works out the most each reading may reach over its
+ * neighbours, the Designer's rule:
+ * - over a hiragana or katakana beside it, up to one reading character (0.6em), or 0.4em when a
+ *   single kana sits between two readings, so the two never meet;
+ * - over the empty half of 、。）」』 before it, or of （「『 after it (0.5em);
+ * - never over a kanji, a digit, Latin letters or another reading.
+ * Kana.tsx then measures the real room on screen and keeps line starts and ends as they are.
  */
-export function overhang([t, r]: Piece): number {
-  if (!r) return 0
-  const extra = ([...r].length * RT - [...t].length) / 2
-  return Math.round(Math.min(Math.max(extra, 0), RT / 2) * 100) / 100
+export function placeAll(text: string): Placed[] {
+  const words = text.split('|').map(laidOut)
+  const flat: { word: number; text: string; reading?: string; at: number }[] = []
+  let at = 0
+  words.forEach((pieces, word) =>
+    pieces.forEach(([t, r]) => {
+      flat.push({ word, text: t, reading: r, at })
+      at += [...t].length
+    }),
+  )
+  const chars = [...plain(text)]
+  const rubyEnds = new Set(flat.filter((p) => p.reading).map((p) => p.at + [...p.text].length - 1))
+  const rubyStarts = new Set(flat.filter((p) => p.reading).map((p) => p.at))
+  return flat.map(({ word, text: t, reading, at: from }) => {
+    if (!reading) return { word, text: t, start: 0, end: 0 }
+    const to = from + [...t].length
+    const before = chars[from - 1]
+    const after = chars[to]
+    const start = isKana(before) ? (rubyEnds.has(from - 2) ? 0.4 : RT) : before && OPEN_AFTER.includes(before) ? 0.5 : 0
+    const end = isKana(after) ? (rubyStarts.has(to + 1) ? 0.4 : RT) : after && OPEN_BEFORE.includes(after) ? 0.5 : 0
+    return { word, text: t, reading, start, end }
+  })
 }
 
 /** The text without its readings, as it's copied, translated and read aloud. */

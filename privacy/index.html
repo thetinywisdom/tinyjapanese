@@ -4,18 +4,18 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f0f7ff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0f1b" />
+    <meta name="theme-color" content="#f0f7ff" />
     <title>Privacy Policy · Komichi</title>
     <meta name="description" content="What Komichi keeps and why: your progress stays on your device, your email only if you ask for an invite, and daily counts you can turn off." />
     <link rel="icon" href="/icons/icon-192.png" />
     <script>
-      // Follow the device's appearance, as the landing page does.
+      // The landing page's light or dark choice (its footer switch), so the site never changes mode from page to page.
       ;(function () {
-        var q = matchMedia('(prefers-color-scheme: dark)')
-        var set = function () { document.documentElement.classList.toggle('dark', q.matches) }
-        set()
-        q.addEventListener('change', set)
+        var m = 'light'
+        try { if (localStorage.getItem('komichi-mode') === 'dark') m = 'dark' } catch (e) {}
+        document.documentElement.classList.toggle('dark', m === 'dark')
+        document.documentElement.style.colorScheme = m
+        if (m === 'dark') document.querySelector('meta[name=theme-color]').content = '#0a0f1b'
       })()
     </script>
   </head>
