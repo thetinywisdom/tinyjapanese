@@ -1797,7 +1797,7 @@
   {
    "char": "的",
    "level": "N1",
-   "meaning": "target; mark; -ic (adjective suffix)",
+   "meaning": "target; mark; -ical (suffix)",
    "readings": [
     {
      "kind": "on",
@@ -2118,7 +2118,7 @@
   {
    "char": "功",
    "level": "N1",
-   "meaning": "achievement; merit; success",
+   "meaning": "achievement; success; achieve",
    "readings": [
     {
      "kind": "on",
@@ -4272,10 +4272,6 @@
     {
      "char": "夂",
      "name": "go"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
     }
    ],
    "grade": 5,
@@ -5663,7 +5659,7 @@
   {
    "char": "検",
    "level": "N1",
-   "meaning": "examination; investigate",
+   "meaning": "examine; investigate; inspection",
    "readings": [
     {
      "kind": "on",
@@ -5920,7 +5916,7 @@
   {
    "char": "評",
    "level": "N1",
-   "meaning": "evaluate; appraise; criticism",
+   "meaning": "evaluate; appraise; criticize",
    "readings": [
     {
      "kind": "on",
@@ -8594,7 +8590,7 @@
   {
    "char": "染",
    "level": "N1",
-   "meaning": "dye; color; stain",
+   "meaning": "dye(d); color; stain",
    "readings": [
     {
      "kind": "on",
@@ -10716,7 +10712,7 @@
   {
    "char": "異",
    "level": "N1",
-   "meaning": "different; unusual; strange",
+   "meaning": "different; difference; strange",
    "readings": [
     {
      "kind": "on",
@@ -10841,7 +10837,7 @@
   {
    "char": "磁",
    "level": "N1",
-   "meaning": "magnet; porcelain",
+   "meaning": "magnet; magnetism; porcelain",
    "readings": [
     {
      "kind": "on",
@@ -13363,10 +13359,6 @@
    ],
    "parts": [
     {
-     "char": "牙",
-     "name": "fang"
-    },
-    {
      "char": "艮",
      "name": "stopping"
     },
@@ -13768,6 +13760,78 @@
    ]
   },
   {
+   "char": "振",
+   "level": "N1",
+   "meaning": "shake; wave; swing",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "ふる",
+     "example": {
+      "word": "振る",
+      "reading": "ふる",
+      "meaning": "to wave; to shake",
+      "furigana": [
+       [
+        "振",
+        "ふ"
+       ],
+       [
+        "る"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "しん",
+     "example": {
+      "word": "不振",
+      "reading": "ふしん",
+      "meaning": "slump; dullness",
+      "furigana": [
+       [
+        "不",
+        "ふ"
+       ],
+       [
+        "振",
+        "しん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    },
+    {
+     "char": "扌",
+     "name": "hand"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "ふる"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "しん"
+    }
+   ]
+  },
+  {
    "char": "携",
    "level": "N1",
    "meaning": "carry; portable; take part in",
@@ -13887,10 +13951,6 @@
     }
    ],
    "parts": [
-    {
-     "char": "牙",
-     "name": "fang"
-    },
     {
      "char": "艮",
      "name": "stopping"
@@ -14528,7 +14588,7 @@
   {
    "char": "玄",
    "level": "N1",
-   "meaning": "mysterious; profound; dark",
+   "meaning": "mysterious; mystery; dark",
    "readings": [
     {
      "kind": "on",
@@ -15384,7 +15444,7 @@
   {
    "char": "遂",
    "level": "N1",
-   "meaning": "accomplish; achieve; finally",
+   "meaning": "accomplish; achievement; finally",
    "readings": [
     {
      "kind": "on",
@@ -15641,7 +15701,7 @@
   {
    "char": "雅",
    "level": "N1",
-   "meaning": "elegant; graceful; refined",
+   "meaning": "elegant; graceful; elegance",
    "readings": [
     {
      "kind": "on",
@@ -16949,10 +17009,6 @@
    ],
    "parts": [
     {
-     "char": "斤",
-     "name": "axe"
-    },
-    {
      "char": "力",
      "name": "power"
     },
@@ -17242,9 +17298,54 @@
    ]
   },
   {
+   "char": "唇",
+   "level": "N1",
+   "meaning": "lips",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "くちびる",
+     "example": {
+      "word": "唇",
+      "reading": "くちびる",
+      "meaning": "lip; lips",
+      "furigana": [
+       [
+        "唇",
+        "くちびる"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "くちびる"
+    }
+   ]
+  },
+  {
    "char": "唯",
    "level": "N1",
-   "meaning": "only; solely; merely",
+   "meaning": "only; solely; sole",
    "readings": [
     {
      "kind": "on",
@@ -17506,6 +17607,55 @@
    ]
   },
   {
+   "char": "娠",
+   "level": "N1",
+   "meaning": "pregnancy; be pregnant; conceive",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "しん",
+     "example": {
+      "word": "妊娠",
+      "reading": "にんしん",
+      "meaning": "conception; pregnancy",
+      "furigana": [
+       [
+        "妊",
+        "にん"
+       ],
+       [
+        "娠",
+        "しん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "女",
+     "name": "woman"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "しん"
+    }
+   ]
+  },
+  {
    "char": "嫁",
    "level": "N1",
    "meaning": "bride; daughter-in-law; marry into",
@@ -17604,7 +17754,7 @@
   {
    "char": "嫌",
    "level": "N1",
-   "meaning": "dislike; detest; hate",
+   "meaning": "dislike; hate; hatred",
    "readings": [
     {
      "kind": "kun",
@@ -19487,82 +19637,6 @@
    ]
   },
   {
-   "char": "振",
-   "level": "N1",
-   "meaning": "shake; wave; swing",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "ふる",
-     "example": {
-      "word": "振る",
-      "reading": "ふる",
-      "meaning": "to wave; to shake",
-      "furigana": [
-       [
-        "振",
-        "ふ"
-       ],
-       [
-        "る"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "しん",
-     "example": {
-      "word": "不振",
-      "reading": "ふしん",
-      "meaning": "slump; dullness",
-      "furigana": [
-       [
-        "不",
-        "ふ"
-       ],
-       [
-        "振",
-        "しん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    },
-    {
-     "char": "扌",
-     "name": "hand"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "ふる"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "しん"
-    }
-   ]
-  },
-  {
    "char": "排",
    "level": "N1",
    "meaning": "exclude; expel; reject",
@@ -20628,10 +20702,6 @@
     }
    ],
    "parts": [
-    {
-     "char": "牙",
-     "name": "fang"
-    },
     {
      "char": "艮",
      "name": "stopping"
@@ -23714,6 +23784,55 @@
    ]
   },
   {
+   "char": "辱",
+   "level": "N1",
+   "meaning": "humiliate; shame; insult",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "じょく",
+     "example": {
+      "word": "侮辱",
+      "reading": "ぶじょく",
+      "meaning": "insult; affront; slight",
+      "furigana": [
+       [
+        "侮",
+        "ぶ"
+       ],
+       [
+        "辱",
+        "じょく"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "寸",
+     "name": "inch"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "じょく"
+    }
+   ]
+  },
+  {
    "char": "迫",
    "level": "N1",
    "meaning": "press; urge; draw near",
@@ -26385,7 +26504,7 @@
   {
    "char": "刑",
    "level": "N1",
-   "meaning": "punishment; penalty; sentence",
+   "meaning": "punishment; punish; sentence",
    "readings": [
     {
      "kind": "on",
@@ -27216,55 +27335,6 @@
    ]
   },
   {
-   "char": "唇",
-   "level": "N1",
-   "meaning": "lips",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "くちびる",
-     "example": {
-      "word": "唇",
-      "reading": "くちびる",
-      "meaning": "lip; lips",
-      "furigana": [
-       [
-        "唇",
-        "くちびる"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "くちびる"
-    }
-   ]
-  },
-  {
    "char": "唾",
    "level": "N1",
    "meaning": "saliva; spit; sputum",
@@ -28007,59 +28077,6 @@
    ]
   },
   {
-   "char": "娠",
-   "level": "N1",
-   "meaning": "pregnancy; be pregnant; conceive",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "しん",
-     "example": {
-      "word": "妊娠",
-      "reading": "にんしん",
-      "meaning": "conception; pregnancy",
-      "furigana": [
-       [
-        "妊",
-        "にん"
-       ],
-       [
-        "娠",
-        "しん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "女",
-     "name": "woman"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "しん"
-    }
-   ]
-  },
-  {
    "char": "娯",
    "level": "N1",
    "meaning": "recreation; pleasure; amusement",
@@ -28205,7 +28222,7 @@
   {
    "char": "嬢",
    "level": "N1",
-   "meaning": "young lady; daughter",
+   "meaning": "young lady; daughter; Miss",
    "readings": [
     {
      "kind": "on",
@@ -28872,7 +28889,7 @@
   {
    "char": "巧",
    "level": "N1",
-   "meaning": "skillful; clever; ingenious",
+   "meaning": "skillful; skill; clever",
    "readings": [
     {
      "kind": "on",
@@ -29406,7 +29423,7 @@
   {
    "char": "怠",
    "level": "N1",
-   "meaning": "neglect; laziness",
+   "meaning": "neglect; negligent; laziness",
    "readings": [
     {
      "kind": "on",
@@ -29501,7 +29518,7 @@
   {
    "char": "悟",
    "level": "N1",
-   "meaning": "enlightenment; perceive; discern",
+   "meaning": "enlightenment; enlighten; perceive",
    "readings": [
     {
      "kind": "on",
@@ -36423,59 +36440,6 @@
    ]
   },
   {
-   "char": "辱",
-   "level": "N1",
-   "meaning": "humiliate; shame; insult",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "じょく",
-     "example": {
-      "word": "侮辱",
-      "reading": "ぶじょく",
-      "meaning": "insult; affront; slight",
-      "furigana": [
-       [
-        "侮",
-        "ぶ"
-       ],
-       [
-        "辱",
-        "じょく"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "寸",
-     "name": "inch"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "じょく"
-    }
-   ]
-  },
-  {
    "char": "迅",
    "level": "N1",
    "meaning": "swift; fast; quick",
@@ -37257,7 +37221,7 @@
   {
    "char": "阻",
    "level": "N1",
-   "meaning": "obstruct; prevent; block",
+   "meaning": "obstruct; prevent; hinder",
    "readings": [
     {
      "kind": "kun",
@@ -40371,7 +40335,7 @@
   {
    "char": "懲",
    "level": "N1",
-   "meaning": "punishment; chastise; discipline",
+   "meaning": "punishment; punish; discipline",
    "readings": [
     {
      "kind": "on",
@@ -48724,7 +48688,7 @@
   {
    "char": "棟",
    "level": "N1",
-   "meaning": "ridge (of a roof); building",
+   "meaning": "ridge (of a roof); building; large building",
    "readings": [
     {
      "kind": "kun",
@@ -50399,7 +50363,7 @@
   {
    "char": "緩",
    "level": "N1",
-   "meaning": "loose; slow; ease",
+   "meaning": "loose; loosen; ease",
    "readings": [
     {
      "kind": "kun",
@@ -51673,7 +51637,7 @@
   {
    "char": "頑",
    "level": "N1",
-   "meaning": "stubborn; persevere; firm",
+   "meaning": "stubborn(ness); persevere; firm",
    "readings": [
     {
      "kind": "on",
@@ -55003,7 +54967,7 @@
   {
    "char": "濡",
    "level": "N1",
-   "meaning": "get wet; damp",
+   "meaning": "get wet; get damp",
    "readings": [
     {
      "kind": "kun",
@@ -55483,7 +55447,7 @@
   {
    "char": "些",
    "level": "N1",
-   "meaning": "a little; trifling",
+   "meaning": "a little; trifling; trifle",
    "readings": [
     {
      "kind": "on",
@@ -57214,6 +57178,58 @@
    ]
   },
   {
+   "char": "賑",
+   "level": "N1",
+   "meaning": "bustling; lively; prosper",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "にぎやか",
+     "example": {
+      "word": "賑やか",
+      "reading": "にぎやか",
+      "meaning": "bustling; busy",
+      "furigana": [
+       [
+        "賑",
+        "にぎ"
+       ],
+       [
+        "やか"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "貝",
+     "name": "shell"
+    },
+    {
+     "char": "目",
+     "name": "eye"
+    },
+    {
+     "char": "ハ",
+     "name": "eight"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    }
+   ],
+   "grade": 9,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "にぎやか"
+    }
+   ]
+  },
+  {
    "char": "逞",
    "level": "N1",
    "meaning": "sturdy; strong; bold",
@@ -58533,62 +58549,6 @@
      "start": 0,
      "end": 2,
      "sound": "もらう"
-    }
-   ]
-  },
-  {
-   "char": "賑",
-   "level": "N1",
-   "meaning": "bustling; lively; prosper",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "にぎやか",
-     "example": {
-      "word": "賑やか",
-      "reading": "にぎやか",
-      "meaning": "bustling; busy",
-      "furigana": [
-       [
-        "賑",
-        "にぎ"
-       ],
-       [
-        "やか"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "貝",
-     "name": "shell"
-    },
-    {
-     "char": "目",
-     "name": "eye"
-    },
-    {
-     "char": "ハ",
-     "name": "eight"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "衣",
-     "name": "clothes"
-    }
-   ],
-   "grade": 9,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "にぎやか"
     }
    ]
   },
@@ -61329,10 +61289,6 @@
     {
      "char": "ノ",
      "name": "slash"
-    },
-    {
-     "char": "斤",
-     "name": "axe"
     },
     {
      "char": "口",
@@ -65140,7 +65096,7 @@
    "word": "可愛い",
    "reading": "かわいい",
    "meaning": "cute; adorable; lovely",
-   "level": "N5",
+   "level": "N1",
    "kanji": [
     "可",
     "愛"
@@ -65602,7 +65558,7 @@
    "id": "1596750",
    "word": "退屈",
    "reading": "たいくつ",
-   "meaning": "boring; tedious; boredom",
+   "meaning": "boring; tedious; (being) bored",
    "level": "N3",
    "kanji": [
     "退",
@@ -66206,7 +66162,7 @@
    "word": "伯母さん",
    "reading": "おばさん",
    "meaning": "aunt",
-   "level": "N2",
+   "level": "N5",
    "kanji": [
     "伯",
     "母"
@@ -69339,7 +69295,7 @@
    "id": "1371210",
    "word": "推定する",
    "reading": "すいていする",
-   "meaning": "to presume; to estimate",
+   "meaning": "to presume; to estimate; to infer",
    "level": "N2",
    "kanji": [
     "推",
@@ -69526,7 +69482,7 @@
    "id": "1408540",
    "word": "妥当",
    "reading": "だとう",
-   "meaning": "valid; proper; appropriate",
+   "meaning": "valid; appropriate; suitable",
    "level": "N2",
    "kanji": [
     "妥",
@@ -69721,7 +69677,7 @@
    "id": "1251910",
    "word": "繋げる",
    "reading": "つなげる",
-   "meaning": "to connect; to tie",
+   "meaning": "to connect; to link; to tie",
    "level": "N2",
    "kanji": [
     "繋"
@@ -70971,7 +70927,7 @@
    "id": "1471740",
    "word": "馬鹿馬鹿しい",
    "reading": "ばかばかしい",
-   "meaning": "absurd; ridiculous",
+   "meaning": "absurd; ridiculous; foolish",
    "level": "N1",
    "kanji": [
     "馬",
@@ -73022,22 +72978,6 @@
    ]
   },
   {
-   "id": "1437260",
-   "word": "的",
-   "reading": "てき",
-   "meaning": "(suffix) -ical; -ive; -like",
-   "level": "N1",
-   "kanji": [
-    "的"
-   ],
-   "furigana": [
-    [
-     "的",
-     "てき"
-    ]
-   ]
-  },
-  {
    "id": "1437380",
    "word": "適宜",
    "reading": "てきぎ",
@@ -74435,7 +74375,7 @@
    "id": "1153430",
    "word": "扱い",
    "reading": "あつかい",
-   "meaning": "treatment; handling; dealing with",
+   "meaning": "treatment; (to) handle; (to) deal with",
    "level": "N1",
    "kanji": [
     "扱"
@@ -74542,7 +74482,7 @@
    "id": "1269500",
    "word": "後回し",
    "reading": "あとまわし",
-   "meaning": "putting off; postponing",
+   "meaning": "putting off; (to) postpone",
    "level": "N1",
    "kanji": [
     "後",
@@ -75369,27 +75309,6 @@
    ]
   },
   {
-   "id": "1352700",
-   "word": "上下",
-   "reading": "じょうげ",
-   "meaning": "going up and down; rising and falling; upper and lower classes",
-   "level": "N1",
-   "kanji": [
-    "上",
-    "下"
-   ],
-   "furigana": [
-    [
-     "上",
-     "じょう"
-    ],
-    [
-     "下",
-     "げ"
-    ]
-   ]
-  },
-  {
    "id": "1329660",
    "word": "受け入れ",
    "reading": "うけいれ",
@@ -75768,7 +75687,7 @@
    "id": "1173050",
    "word": "運輸",
    "reading": "うんゆ",
-   "meaning": "transportation",
+   "meaning": "transportation; (to) transport",
    "level": "N1",
    "kanji": [
     "運",
@@ -76268,7 +76187,7 @@
    "id": "1548590",
    "word": "落ち着き",
    "reading": "おちつき",
-   "meaning": "calmness; composure",
+   "meaning": "calm; composure",
    "level": "N1",
    "kanji": [
     "落",
@@ -76837,7 +76756,7 @@
    "id": "1589970",
    "word": "書き取り",
    "reading": "かきとり",
-   "meaning": "dictation; writing down",
+   "meaning": "dictation; (to) write down",
    "level": "N1",
    "kanji": [
     "書",
@@ -79642,7 +79561,7 @@
    "id": "1249780",
    "word": "刑罰",
    "reading": "けいばつ",
-   "meaning": "(criminal) punishment; penalty",
+   "meaning": "(criminal) punishment; penalty; (to) punish",
    "level": "N1",
    "kanji": [
     "刑",
@@ -81356,7 +81275,7 @@
    "id": "2848289",
    "word": "根本",
    "reading": "こんぽん",
-   "meaning": "root; source",
+   "meaning": "foundation; basis; origin",
    "level": "N1",
    "kanji": [
     "根",
@@ -82876,7 +82795,7 @@
    "id": "1594590",
    "word": "締め切り",
    "reading": "しめきり",
-   "meaning": "deadline; closing",
+   "meaning": "deadline; closing; (to) close (applications)",
    "level": "N1",
    "kanji": [
     "締",
@@ -83068,7 +82987,7 @@
    "id": "1333910",
    "word": "住",
    "reading": "じゅう",
-   "meaning": "dwelling; living",
+   "meaning": "dwelling; living; (to) live (in)",
    "level": "N1",
    "kanji": [
     "住"
@@ -83591,22 +83510,6 @@
     [
      "様",
      "よう"
-    ]
-   ]
-  },
-  {
-   "id": "1355930",
-   "word": "嬢",
-   "reading": "じょう",
-   "meaning": "unmarried woman; Miss",
-   "level": "N1",
-   "kanji": [
-    "嬢"
-   ],
-   "furigana": [
-    [
-     "嬢",
-     "じょう"
     ]
    ]
   },
@@ -84149,7 +84052,7 @@
    "id": "1429050",
    "word": "調べ",
    "reading": "しらべ",
-   "meaning": "investigation; inspection",
+   "meaning": "investigation; (to) investigate; (to) inspect",
    "level": "N1",
    "kanji": [
     "調"
@@ -85915,7 +85818,7 @@
    "id": "1344390",
    "word": "助け",
    "reading": "たすけ",
-   "meaning": "assistance; help",
+   "meaning": "assistance; help; (to) assist",
    "level": "N1",
    "kanji": [
     "助"
@@ -86059,7 +85962,7 @@
    "id": "1421570",
    "word": "弛み",
    "reading": "たるみ",
-   "meaning": "slack; slackening",
+   "meaning": "slack; slackening; (to) slacken",
    "level": "N1",
    "kanji": [
     "弛"
@@ -86644,7 +86547,7 @@
    "id": "1297250",
    "word": "作り",
    "reading": "つくり",
-   "meaning": "making; producing",
+   "meaning": "making; (to) make; (to) produce",
    "level": "N1",
    "kanji": [
     "作"
@@ -86987,7 +86890,7 @@
    "id": "1327380",
    "word": "手回し",
    "reading": "てまわし",
-   "meaning": "preparations; arrangements; turning by hand",
+   "meaning": "(to) arrange; preparations; turning by hand",
    "level": "N1",
    "kanji": [
     "手",
@@ -87214,22 +87117,6 @@
     [
      "体",
      "たい"
-    ]
-   ]
-  },
-  {
-   "id": "1448340",
-   "word": "棟",
-   "reading": "とう",
-   "meaning": "large building; building with a long roof",
-   "level": "N1",
-   "kanji": [
-    "棟"
-   ],
-   "furigana": [
-    [
-     "棟",
-     "とう"
     ]
    ]
   },
@@ -89310,7 +89197,7 @@
    "id": "1464070",
    "word": "日頃",
    "reading": "ひごろ",
-   "meaning": "usually; habitually",
+   "meaning": "everyday; usual; usually",
    "level": "N1",
    "kanji": [
     "日",
@@ -91205,7 +91092,7 @@
    "id": "1349570",
    "word": "招き",
    "reading": "まねき",
-   "meaning": "invitation",
+   "meaning": "invitation; (to) invite",
    "level": "N1",
    "kanji": [
     "招"
@@ -91755,7 +91642,7 @@
    "id": "1605140",
    "word": "申し込み",
    "reading": "もうしこみ",
-   "meaning": "application; entry",
+   "meaning": "application; entry; (to) apply (for)",
    "level": "N1",
    "kanji": [
     "申",
@@ -92173,7 +92060,7 @@
    "id": "2188720",
    "word": "要",
    "reading": "よう",
-   "meaning": "main point; essential point",
+   "meaning": "main point; requirement; need",
    "level": "N1",
    "kanji": [
     "要"
@@ -93097,7 +92984,7 @@
    "id": "1562670",
    "word": "詫び",
    "reading": "わび",
-   "meaning": "apology",
+   "meaning": "apology; (to) apologize",
    "level": "N1",
    "kanji": [
     "詫"
@@ -93158,7 +93045,7 @@
    "id": "1606820",
    "word": "割り当て",
    "reading": "わりあて",
-   "meaning": "allotment; assignment",
+   "meaning": "allotment; assignment; (to) allot",
    "level": "N1",
    "kanji": [
     "割",
@@ -96109,7 +95996,7 @@
    "id": "1196520",
    "word": "霞む",
    "reading": "かすむ",
-   "meaning": "to become misty; to become hazy",
+   "meaning": "to become misty; to be hazy; to grow hazy",
    "level": "N1",
    "kanji": [
     "霞"
@@ -97696,7 +97583,7 @@
    "id": "1219810",
    "word": "寄与する",
    "reading": "きよする",
-   "meaning": "to contribute",
+   "meaning": "to contribute; (to make a) contribution",
    "level": "N1",
    "kanji": [
     "寄",
@@ -97982,7 +97869,7 @@
    "id": "1003810",
    "word": "草臥れる",
    "reading": "くたびれる",
-   "meaning": "to get tired; to become exhausted",
+   "meaning": "to get tired; to become exhausted; to be worn out",
    "level": "N1",
    "kanji": [
     "草",
@@ -98543,7 +98430,7 @@
    "id": "1254870",
    "word": "結晶する",
    "reading": "けっしょうする",
-   "meaning": "to crystallize",
+   "meaning": "to crystallize; (to form) crystals",
    "level": "N1",
    "kanji": [
     "結",
@@ -99754,7 +99641,7 @@
    "id": "1309060",
    "word": "志す",
    "reading": "こころざす",
-   "meaning": "to aspire to; to aim for",
+   "meaning": "to aspire to; to aim for; (to have an) aspiration",
    "level": "N1",
    "kanji": [
     "志"
@@ -100570,7 +100457,7 @@
    "id": "1435370",
    "word": "定まる",
    "reading": "さだまる",
-   "meaning": "to become settled; to be fixed",
+   "meaning": "to be settled; to be fixed; to be decided",
    "level": "N1",
    "kanji": [
     "定"
@@ -101609,7 +101496,7 @@
    "id": "1309140",
    "word": "志望する",
    "reading": "しぼうする",
-   "meaning": "to aspire to; to apply for (a school, job)",
+   "meaning": "to aspire to; (to have an) aspiration; to apply for (a school, job)",
    "level": "N1",
    "kanji": [
     "志",
@@ -101917,7 +101804,7 @@
    "id": "1332070",
    "word": "修飾する",
    "reading": "しゅうしょくする",
-   "meaning": "to decorate; to modify (grammar)",
+   "meaning": "to ornament; to decorate; to modify (grammar)",
    "level": "N1",
    "kanji": [
     "修",
@@ -103032,7 +102919,7 @@
    "id": "1595084",
    "word": "退く",
    "reading": "しりぞく",
-   "meaning": "to step back; to move back; to retreat",
+   "meaning": "to step back; to retreat; to withdraw",
    "level": "N1",
    "kanji": [
     "退"
@@ -104101,7 +103988,7 @@
    "id": "1228580",
    "word": "急かす",
    "reading": "せかす",
-   "meaning": "to hurry (up); to urge on",
+   "meaning": "to hurry (up); to urge (on)",
    "level": "N1",
    "kanji": [
     "急"
@@ -104552,7 +104439,7 @@
    "id": "1390420",
    "word": "戦闘する",
    "reading": "せんとうする",
-   "meaning": "to fight; to do battle",
+   "meaning": "to fight; (to do) battle",
    "level": "N1",
    "kanji": [
     "戦",
@@ -105923,7 +105810,7 @@
    "id": "1416260",
    "word": "達成する",
    "reading": "たっせいする",
-   "meaning": "to achieve; to accomplish",
+   "meaning": "to achieve; to accomplish; to attain",
    "level": "N1",
    "kanji": [
     "達",
@@ -112996,7 +112883,7 @@
    "id": "1516600",
    "word": "放射する",
    "reading": "ほうしゃする",
-   "meaning": "to radiate; to emit",
+   "meaning": "to radiate; to emit; (to give off) radiation",
    "level": "N1",
    "kanji": [
     "放",
@@ -115194,7 +115081,7 @@
    "id": "1543130",
    "word": "予想する",
    "reading": "よそうする",
-   "meaning": "to expect; to anticipate; to predict",
+   "meaning": "to expect; to predict; (to form an) expectation",
    "level": "N1",
    "kanji": [
     "予",
@@ -116148,6 +116035,7 @@
   "1352050": "障",
   "1353260": "司",
   "1354600": "丈",
+  "1355930": "嬢",
   "1356510": "条",
   "1356620": "杖",
   "1357210": "飾",
@@ -116306,6 +116194,7 @@
   "1436730": "諦",
   "1436820": "邸",
   "1436840": "釘",
+  "1437260": "的",
   "1437880": "鋼",
   "1438010": "砲",
   "1438340": "井",
@@ -116314,6 +116203,7 @@
   "1444380": "妬",
   "1444840": "賭",
   "1445550": "俵",
+  "1448340": "棟",
   "1450110": "踏",
   "1450270": "踏",
   "1450510": "透",
@@ -121011,6 +120901,17 @@
     ]
    ]
   },
+  "1355930": {
+   "word": "嬢",
+   "reading": "じょう",
+   "meaning": "unmarried woman; Miss",
+   "furigana": [
+    [
+     "嬢",
+     "じょう"
+    ]
+   ]
+  },
   "1356510": {
    "word": "条件",
    "reading": "じょうけん",
@@ -123227,6 +123128,17 @@
     ]
    ]
   },
+  "1437260": {
+   "word": "的",
+   "reading": "てき",
+   "meaning": "(suffix) -ical; -ive; -like",
+   "furigana": [
+    [
+     "的",
+     "てき"
+    ]
+   ]
+  },
   "1437880": {
    "word": "鉄鋼",
    "reading": "てっこう",
@@ -123345,6 +123257,17 @@
     [
      "俵",
      "ひょう"
+    ]
+   ]
+  },
+  "1448340": {
+   "word": "棟",
+   "reading": "とう",
+   "meaning": "large building; building with a long roof",
+   "furigana": [
+    [
+     "棟",
+     "とう"
     ]
    ]
   },
@@ -129359,19 +129282,18 @@
   ],
   "張": [
    {
-    "ja": "頑張れよ。",
-    "en": "Good luck!",
+    "ja": "ここにテントを張ろう。",
+    "en": "Let's put up our tent here.",
     "furigana": [
      [
-      "頑",
-      "がん"
+      "ここにテントを"
      ],
      [
       "張",
-      "ば"
+      "は"
      ],
      [
-      "れよ。"
+      "ろう。"
      ]
     ]
    },
@@ -133439,6 +133361,35 @@
     ]
    }
   ],
+  "振": [
+   {
+    "ja": "無い袖は振れぬ。",
+    "en": "You can't spend what you don't have.",
+    "furigana": [
+     [
+      "無",
+      "な"
+     ],
+     [
+      "い"
+     ],
+     [
+      "袖",
+      "そで"
+     ],
+     [
+      "は"
+     ],
+     [
+      "振",
+      "ふ"
+     ],
+     [
+      "れぬ。"
+     ]
+    ]
+   }
+  ],
   "携": [
    {
     "ja": "提携しましょう。",
@@ -135154,6 +135105,46 @@
     ]
    }
   ],
+  "娠": [
+   {
+    "ja": "妊娠中ですか。",
+    "en": "Are you pregnant?",
+    "furigana": [
+     [
+      "妊",
+      "にん"
+     ],
+     [
+      "娠",
+      "しん"
+     ],
+     [
+      "中",
+      "ちゅう"
+     ],
+     [
+      "ですか。"
+     ]
+    ]
+   },
+   {
+    "ja": "妊娠しています。",
+    "en": "I'm expecting.",
+    "furigana": [
+     [
+      "妊",
+      "にん"
+     ],
+     [
+      "娠",
+      "しん"
+     ],
+     [
+      "しています。"
+     ]
+    ]
+   }
+  ],
   "嫌": [
    {
     "ja": "みんな嫌い。",
@@ -136089,35 +136080,6 @@
      ],
      [
       "った。"
-     ]
-    ]
-   }
-  ],
-  "振": [
-   {
-    "ja": "無い袖は振れぬ。",
-    "en": "You can't spend what you don't have.",
-    "furigana": [
-     [
-      "無",
-      "な"
-     ],
-     [
-      "い"
-     ],
-     [
-      "袖",
-      "そで"
-     ],
-     [
-      "は"
-     ],
-     [
-      "振",
-      "ふ"
-     ],
-     [
-      "れぬ。"
      ]
     ]
    }
@@ -137977,6 +137939,39 @@
     ]
    }
   ],
+  "辱": [
+   {
+    "ja": "彼は侮辱を受けた。",
+    "en": "He was subjected to insult.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "侮",
+      "ぶ"
+     ],
+     [
+      "辱",
+      "じょく"
+     ],
+     [
+      "を"
+     ],
+     [
+      "受",
+      "う"
+     ],
+     [
+      "けた。"
+     ]
+    ]
+   }
+  ],
   "迫": [
    {
     "ja": "壁が迫ってくる。",
@@ -139423,46 +139418,6 @@
      ],
      [
       "げた。"
-     ]
-    ]
-   }
-  ],
-  "娠": [
-   {
-    "ja": "妊娠中ですか。",
-    "en": "Are you pregnant?",
-    "furigana": [
-     [
-      "妊",
-      "にん"
-     ],
-     [
-      "娠",
-      "しん"
-     ],
-     [
-      "中",
-      "ちゅう"
-     ],
-     [
-      "ですか。"
-     ]
-    ]
-   },
-   {
-    "ja": "妊娠しています。",
-    "en": "I'm expecting.",
-    "furigana": [
-     [
-      "妊",
-      "にん"
-     ],
-     [
-      "娠",
-      "しん"
-     ],
-     [
-      "しています。"
      ]
     ]
    }
@@ -143169,39 +143124,6 @@
      ],
      [
       "します。"
-     ]
-    ]
-   }
-  ],
-  "辱": [
-   {
-    "ja": "彼は侮辱を受けた。",
-    "en": "He was subjected to insult.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "侮",
-      "ぶ"
-     ],
-     [
-      "辱",
-      "じょく"
-     ],
-     [
-      "を"
-     ],
-     [
-      "受",
-      "う"
-     ],
-     [
-      "けた。"
      ]
     ]
    }
@@ -150997,6 +150919,76 @@
     ]
    }
   ],
+  "賑": [
+   {
+    "ja": "この通りは賑やかだ。",
+    "en": "This street is lively.",
+    "furigana": [
+     [
+      "この"
+     ],
+     [
+      "通",
+      "とお"
+     ],
+     [
+      "りは"
+     ],
+     [
+      "賑",
+      "にぎ"
+     ],
+     [
+      "やかだ。"
+     ]
+    ]
+   },
+   {
+    "ja": "彼の店は町の賑やかな区域にある。",
+    "en": "His shop is in a busy section of town.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "店",
+      "みせ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "町",
+      "まち"
+     ],
+     [
+      "の"
+     ],
+     [
+      "賑",
+      "にぎ"
+     ],
+     [
+      "やかな"
+     ],
+     [
+      "区",
+      "く"
+     ],
+     [
+      "域",
+      "いき"
+     ],
+     [
+      "にある。"
+     ]
+    ]
+   }
+  ],
   "喋": [
    {
     "ja": "喋るのをやめろ。",
@@ -151242,76 +151234,6 @@
      ],
      [
       "があるの。"
-     ]
-    ]
-   }
-  ],
-  "賑": [
-   {
-    "ja": "この通りは賑やかだ。",
-    "en": "This street is lively.",
-    "furigana": [
-     [
-      "この"
-     ],
-     [
-      "通",
-      "とお"
-     ],
-     [
-      "りは"
-     ],
-     [
-      "賑",
-      "にぎ"
-     ],
-     [
-      "やかだ。"
-     ]
-    ]
-   },
-   {
-    "ja": "彼の店は町の賑やかな区域にある。",
-    "en": "His shop is in a busy section of town.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "の"
-     ],
-     [
-      "店",
-      "みせ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "町",
-      "まち"
-     ],
-     [
-      "の"
-     ],
-     [
-      "賑",
-      "にぎ"
-     ],
-     [
-      "やかな"
-     ],
-     [
-      "区",
-      "く"
-     ],
-     [
-      "域",
-      "いき"
-     ],
-     [
-      "にある。"
      ]
     ]
    }

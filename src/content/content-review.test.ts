@@ -61,7 +61,9 @@ test('kanji parts are named for the shape a learner sees', () => {
   for (const ch of ['緑', '録', '禄']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain('隶')
   for (const ch of ['歴', '暦']) for (const no of ['麻', '广']) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
   // Shapes the decomposition data lists but a learner can't find in the kanji.
-  const notThere: Record<string, string> = { 衆: '糸', 勧: '矢', 歓: '矢', 盾: '斤', 循: '斤' }
+  const notThere: Record<string, string> = { 衆: '糸', 勧: '矢', 歓: '矢', 盾: '斤', 循: '斤', 各: '攵', 励: '斤', 垢: '斤', 条: '攵' }
+  for (const ch of [...'振唇娠辱賑']) notThere[ch] = '衣'
+  for (const ch of [...'既慨概']) notThere[ch] = '牙'
   for (const ch of [...'麦清毒績挟替喫籍']) notThere[ch] = '亠'
   for (const [ch, no] of Object.entries(notThere)) expect(card(ch).parts?.map((p) => p.char), ch).not.toContain(no)
 })
@@ -90,12 +92,24 @@ test('covered words show the same split as everywhere else', () => {
   expect((n1 as unknown as Course).examples['呆'].map((e) => show(e.furigana!)).join('')).toContain('呆気[あっけ]')
   // A reading question's gloss points to one reading: "etc." is など, not とう.
   expect(word('等').meaning).not.toContain('etc')
+  // Reading questions point to one reading: こんぽん, not ねもと; しりぞく, not ひく; よう, not かなめ.
+  expect(word('根本').meaning).not.toContain('root')
+  expect(word('退く').meaning).not.toContain('move back')
+  expect(word('要').meaning).not.toContain('essential')
+  // 灯 alone is also あかり, so its card doesn't ask for ひ on the lone kanji.
+  const lamp = (n2 as unknown as Course).kanji.find((k) => k.char === '灯')!
+  expect(lamp.readings.map((r) => r.kana)).not.toContain('ひ')
+  // 張's sentences show 張 in its own meaning, not only in the ateji 頑張る.
+  expect((n1 as unknown as Course).examples['張'].map((e) => e.ja)).not.toContain('頑張れよ。')
 })
 
 test('words sit in the course of their level, not taught twice', () => {
   const taught = (c: unknown, w: string) => (c as Course).words.some((x) => x.word === w)
   for (const w of ['零れる', '対立する']) expect(taught(n2, w), w).toBe(true)
-  for (const w of ['零れる', '対立する', '真ん中']) expect(taught(n1, w), w).toBe(false)
+  for (const w of ['零れる', '対立する', '上下']) expect(taught(n2, w), w).toBe(true)
+  for (const w of ['零れる', '対立する', '真ん中', '上下']) expect(taught(n1, w), w).toBe(false)
+  // A card whose meaning is the word's covers it: 的 てき, 嬢 じょう and 棟 とう are learned on their cards.
+  for (const w of ['的', '嬢', '棟']) expect(Object.values((n1 as unknown as Course).coveredWords).some((x) => x.word === w), w).toBe(true)
 })
 
 test('N2 and N1 meanings are in English only', () => {
@@ -117,8 +131,17 @@ test('meanings stay at 3 or fewer', () => {
 
 test('kanji and word meanings that mean the same never show up together as two right answers', () => {
   const upper = [n2, n1] as unknown as Course[]
-  const kanjiMeaning = (ch: string) => upper.flatMap((c) => c.kanji).find((k) => k.char === ch)!.meaning
-  const wordMeaning = (w: string) => upper.flatMap((c) => c.words).find((x) => x.word === w)!.meaning
+  const all = [...upper, ...(courses as unknown as Course[])]
+  const kanjiMeaning = (ch: string) => {
+    const k = all.flatMap((c) => c.kanji).find((x) => x.char === ch)
+    expect(k, ch).toBeDefined()
+    return k!.meaning
+  }
+  const wordMeaning = (w: string) => {
+    const x = all.flatMap((c) => [...c.words, ...Object.values(c.coveredWords ?? {})]).find((y) => y.word === w)
+    expect(x, w).toBeDefined()
+    return x!.meaning
+  }
   const pairs = [
     [kanjiMeaning('裾'), kanjiMeaning('麓')],
     [kanjiMeaning('斑'), wordMeaning('斑')],
@@ -161,6 +184,75 @@ test('kanji and word meanings that mean the same never show up together as two r
     [wordMeaning('繋がる'), wordMeaning('繋がり')],
     [kanjiMeaning('統'), wordMeaning('統一する')],
     [kanjiMeaning('馴'), wordMeaning('慣れ')],
+    [wordMeaning('出迎える'), wordMeaning('出迎え')],
+    [wordMeaning('出来上がり'), wordMeaning('出来上がる')],
+    [wordMeaning('出来上がり'), wordMeaning('仕上がる')],
+    [kanjiMeaning('拝'), wordMeaning('拝見する')],
+    [wordMeaning('行列する'), wordMeaning('並べる')],
+    [wordMeaning('行列する'), kanjiMeaning('並')],
+    [wordMeaning('月給'), wordMeaning('給与')],
+    [wordMeaning('寄せる'), wordMeaning('近寄る')],
+    [wordMeaning('寄せる'), wordMeaning('接近する')],
+    [wordMeaning('集会'), wordMeaning('集合する')],
+    // Round 6, N1 words and kanji.
+    [wordMeaning('扱い'), wordMeaning('取り扱う')],
+    [wordMeaning('締め切り'), wordMeaning('締め切る')],
+    [wordMeaning('繋げる'), wordMeaning('繋がり')],
+    [wordMeaning('作り'), wordMeaning('製作する')],
+    [wordMeaning('刑罰'), wordMeaning('罰する')],
+    [kanjiMeaning('刑'), wordMeaning('罰する')],
+    [kanjiMeaning('懲'), wordMeaning('処罰する')],
+    [kanjiMeaning('評'), wordMeaning('評論する')],
+    [wordMeaning('妥当'), wordMeaning('適宜')],
+    [wordMeaning('修飾する'), wordMeaning('飾り')],
+    [wordMeaning('運輸'), wordMeaning('運送する')],
+    [wordMeaning('調べ'), wordMeaning('取り調べる')],
+    [wordMeaning('後回し'), wordMeaning('遅らす')],
+    [wordMeaning('手回し'), wordMeaning('手配する')],
+    [wordMeaning('割り当て'), wordMeaning('配分する')],
+    [wordMeaning('招き'), kanjiMeaning('誘')],
+    [wordMeaning('詫び'), kanjiMeaning('謝')],
+    [wordMeaning('弛み'), kanjiMeaning('弛')],
+    [wordMeaning('助け'), wordMeaning('補助する')],
+    [wordMeaning('書き取り'), wordMeaning('記す')],
+    [wordMeaning('定まる'), wordMeaning('確定する')],
+    [wordMeaning('霞む'), wordMeaning('煙る')],
+    [wordMeaning('住'), wordMeaning('居住する')],
+    [wordMeaning('寄与する'), kanjiMeaning('貢')],
+    [wordMeaning('寄与する'), kanjiMeaning('献')],
+    [wordMeaning('結晶する'), kanjiMeaning('晶')],
+    [wordMeaning('急かす'), wordMeaning('催促する')],
+    [wordMeaning('推定する'), wordMeaning('推測する')],
+    [wordMeaning('達成する'), wordMeaning('到達する')],
+    [wordMeaning('戦闘する'), wordMeaning('戦')],
+    [wordMeaning('申し込み'), wordMeaning('応募する')],
+    [wordMeaning('日頃'), wordMeaning('通常')],
+    [wordMeaning('志す'), kanjiMeaning('志')],
+    [wordMeaning('志望する'), kanjiMeaning('志')],
+    [kanjiMeaning('緩'), wordMeaning('緩める')],
+    [wordMeaning('予想する'), wordMeaning('見込み')],
+    [wordMeaning('草臥れる'), wordMeaning('消耗する')],
+    [wordMeaning('放射する'), wordMeaning('放射能')],
+    [wordMeaning('退屈'), kanjiMeaning('飽')],
+    [wordMeaning('馬鹿馬鹿しい'), kanjiMeaning('愚')],
+    [wordMeaning('根本'), wordMeaning('起源')],
+    [kanjiMeaning('遂'), kanjiMeaning('功')],
+    [kanjiMeaning('検'), wordMeaning('調べ')],
+    [kanjiMeaning('玄'), wordMeaning('神秘')],
+    [kanjiMeaning('雅'), wordMeaning('気品')],
+    [kanjiMeaning('悟'), kanjiMeaning('啓')],
+    [kanjiMeaning('頑'), wordMeaning('意地')],
+    [kanjiMeaning('怠'), wordMeaning('疎か')],
+    [kanjiMeaning('磁'), wordMeaning('磁気')],
+    [kanjiMeaning('些'), wordMeaning('些事')],
+    [kanjiMeaning('濡'), wordMeaning('湿気る')],
+    [kanjiMeaning('阻'), kanjiMeaning('障')],
+    [kanjiMeaning('唯'), wordMeaning('単独')],
+    [kanjiMeaning('嫌'), wordMeaning('憎しみ')],
+    [kanjiMeaning('異'), wordMeaning('差異')],
+    [kanjiMeaning('染'), wordMeaning('染まる')],
+    [kanjiMeaning('巧'), wordMeaning('手際')],
+    [wordMeaning('落ち着き'), kanjiMeaning('穏')],
   ]
   for (const [a, b] of pairs) for (const [x, y] of [[a, b], [b, a]]) expect(meaningQuestion('q', 'q', x, [y], seeded(1)).choices, `${x} with ${y}`).toEqual([x])
 })
@@ -374,6 +466,8 @@ test('near-synonym grammar meanings never show up together as two right answers'
     ['n4-ou-to-omou', 'n4-tsumori'],
     ['n4-to-ka', 'n4-you-na'],
     ['n4-tari', 'n4-to-ka'],
+    ['n4-to-ka', 'n4-demo'],
+    ['n4-nikui', 'n4-nakanaka'],
     ['n3-wa-mochiron', 'n3-dake-de-naku', 'n3-bakari-de-naku'],
     ['n3-sono-tame-ni', 'n3-okage-de', 'n3-sei-de', 'n3-nazenara', 'n3-mono'],
     ['n3-to-iu-yori', 'n3-kaette'],

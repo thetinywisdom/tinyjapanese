@@ -4864,10 +4864,6 @@
     {
      "char": "夂",
      "name": "go"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
     }
    ],
    "grade": 4,
@@ -6509,21 +6505,6 @@
     },
     {
      "kind": "kun",
-     "kana": "ひ",
-     "example": {
-      "word": "灯",
-      "reading": "ひ",
-      "meaning": "light; lamp; torch",
-      "furigana": [
-       [
-        "灯",
-        "ひ"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
      "kana": "ともす",
      "example": {
       "word": "灯す",
@@ -6562,11 +6543,6 @@
      "start": 0,
      "end": 1,
      "sound": "とう"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "ひ"
     },
     {
      "start": 0,
@@ -25172,7 +25148,7 @@
    "id": "1472270",
    "word": "拝見する",
    "reading": "はいけんする",
-   "meaning": "to look at (humble)",
+   "meaning": "to see (humble); to look at (humble)",
    "level": "N4",
    "kanji": [
     "拝",
@@ -28302,7 +28278,7 @@
    "id": "1255560",
    "word": "月給",
    "reading": "げっきゅう",
-   "meaning": "monthly salary",
+   "meaning": "monthly salary; (monthly) pay",
    "level": "N2",
    "kanji": [
     "月",
@@ -32062,7 +32038,7 @@
    "id": "1340600",
    "word": "出来上がり",
    "reading": "できあがり",
-   "meaning": "completion; finish",
+   "meaning": "completion; finish; (being) completed",
    "level": "N2",
    "kanji": [
     "出",
@@ -36581,7 +36557,7 @@
    "id": "1282220",
    "word": "行列する",
    "reading": "ぎょうれつする",
-   "meaning": "to queue; to form a line (of people waiting)",
+   "meaning": "to queue; to line up; to form a line (of people waiting)",
    "level": "N2",
    "kanji": [
     "行",
@@ -37632,7 +37608,7 @@
    "id": "1333600",
    "word": "集会",
    "reading": "しゅうかい",
-   "meaning": "meeting; assembly; gathering",
+   "meaning": "meeting; gathering; to assemble",
    "level": "N2",
    "kanji": [
     "集",
@@ -39312,7 +39288,7 @@
    "id": "1338720",
    "word": "出迎える",
    "reading": "でむかえる",
-   "meaning": "to go out to meet; to greet",
+   "meaning": "to go out to meet; to greet; to welcome",
    "level": "N2",
    "kanji": [
     "出",
@@ -41389,7 +41365,7 @@
    "id": "1219560",
    "word": "寄せる",
    "reading": "よせる",
-   "meaning": "to bring near; to draw closer; to send (a message)",
+   "meaning": "to bring near; to draw near; to send (a message)",
    "level": "N2",
    "kanji": [
     "寄"
@@ -41639,6 +41615,27 @@
     ],
     [
      "かれる"
+    ]
+   ]
+  },
+  {
+   "id": "1352700",
+   "word": "上下",
+   "reading": "じょうげ",
+   "meaning": "going up and down; rising and falling; upper and lower classes",
+   "level": "N2",
+   "kanji": [
+    "上",
+    "下"
+   ],
+   "furigana": [
+    [
+     "上",
+     "じょう"
+    ],
+    [
+     "下",
+     "げ"
     ]
    ]
   },
