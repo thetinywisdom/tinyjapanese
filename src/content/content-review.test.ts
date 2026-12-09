@@ -78,6 +78,11 @@ test('N5 and N4 words filled from Waller stay taught, with JmdictFurigana readin
     '九日|ここのか': '九[ここの]日[か]', '十日|とおか': '十[とお]日[か]', '二十日|はつか': '二十日[はつか]',
   }
   for (const [w, f] of Object.entries(days)) expect(show(taught.get(w) ?? []), w).toBe(f)
+  // 誰 has no Waller kanji level, so its card and the words 誰 and 誰か sit in the N1 course.
+  const n1 = courses.find((c) => c.level === 'N1')!
+  expect(n1.kanji.find((k) => k.char === '誰')?.readings.map((r) => r.example?.word)).toEqual(['誰'])
+  expect(n1.covered['1416830']).toBe('誰')
+  expect(show(n1.words.find((w) => w.id === '1416840')?.furigana ?? [])).toBe('誰[だれ]か')
 })
 
 test('grammar examples show their own pattern', () => {

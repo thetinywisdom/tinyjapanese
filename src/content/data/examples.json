@@ -775,5 +775,6 @@
 "雨":[{"ja":"雨が降っています。","en":"It's raining."}],
 "兄":[{"ja":"兄弟は何人いますか。","en":"How many siblings do you have?"}],
 "昨":[{"ja":"昨年、日本へ行きました。","en":"I went to Japan last year."}],
-"顔":[{"ja":"顔を洗いました。","en":"I washed my face."},{"ja":"笑顔がすてきです。","en":"That's a lovely smile."}]
+"顔":[{"ja":"顔を洗いました。","en":"I washed my face."},{"ja":"笑顔がすてきです。","en":"That's a lovely smile."}],
+"誰":[{"ja":"あの人は誰ですか。","en":"Who is that man?"},{"ja":"部屋には誰かいますか。","en":"Is there anyone in the room?"}]
 }
