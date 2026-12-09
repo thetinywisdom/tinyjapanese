@@ -18,8 +18,8 @@ function expectAt(test: string, n: number) {
 
 async function begin(user: ReturnType<typeof userEvent.setup>) {
   renderWithProgress(<Placement seed={1} />, '/placement')
-  expect(await screen.findByRole('heading', { level: 1, name: 'Kana and kanji test' })).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Start the test' }))
+  expect(await screen.findByRole('heading', { level: 1, name: 'Find your kana and kanji level' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Start the level check' }))
 }
 
 test('knowing the kana but not the kanji suggests starting with N5 kanji', async () => {
@@ -29,12 +29,12 @@ test('knowing the kana but not the kanji suggests starting with N5 kanji', async
   const rng = seeded(1)
   const kanaQs = placementStage('kana', course, rng)
   for (const [i, q] of kanaQs.entries()) {
-    expectAt('Kana and kanji test', i + 1)
+    expectAt('Find your kana and kanji level', i + 1)
     expect(screen.getByText('What sound is this?')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: q.answer }))
   }
   for (let i = 0; i < 8; i++) {
-    expectAt('Kana and kanji test', i + 1)
+    expectAt('Find your kana and kanji level', i + 1)
     await user.click(screen.getByRole('button', { name: 'Not sure' }))
   }
   expect(screen.getByRole('heading', { level: 1, name: 'Start with N5 kanji' })).toHaveFocus()
@@ -64,12 +64,12 @@ test('Back returns to the last question with its answer still picked, and the an
   await begin(user)
   const [first, second] = placementStage('kana', course, seeded(1))
   await user.click(screen.getByRole('button', { name: first.answer }))
-  expectAt('Kana and kanji test', 2)
+  expectAt('Find your kana and kanji level', 2)
   await user.click(screen.getByRole('button', { name: 'Previous question' }))
-  expectAt('Kana and kanji test', 1)
+  expectAt('Find your kana and kanji level', 1)
   expect(screen.getByRole('button', { name: first.answer })).toHaveAttribute('aria-pressed', 'true')
   await user.click(screen.getByRole('button', { name: 'Not sure' }))
-  expectAt('Kana and kanji test', 2)
+  expectAt('Find your kana and kanji level', 2)
   expect(screen.getByRole('button', { name: second.choices[0] })).toHaveAttribute('aria-pressed', 'false')
   await user.click(screen.getByRole('button', { name: 'Previous question' }))
   expect(screen.getByRole('button', { name: 'Not sure' })).toHaveAttribute('aria-pressed', 'true')
@@ -80,17 +80,17 @@ test('the result can go back to change answers', async () => {
   await begin(user)
   for (let i = 0; i < 8; i++) await user.click(screen.getByRole('button', { name: 'Not sure' }))
   await user.click(screen.getByRole('button', { name: 'Change my answers' }))
-  expectAt('Kana and kanji test', 8)
+  expectAt('Find your kana and kanji level', 8)
 })
 
 test('verb forms passed count as mastered, the missed ones stay to learn, and it can be undone', async () => {
   const user = userEvent.setup()
   renderWithProgress(<Placement area="verbs" seed={7} />, '/placement/verbs')
-  await user.click(await screen.findByRole('button', { name: 'Start the test' }))
+  await user.click(await screen.findByRole('button', { name: 'Start the level check' }))
   const rng = seeded(7)
   const n5 = verbStage('N5', rng)
   for (const [i, q] of n5.entries()) {
-    expectAt('Verb forms test', i + 1)
+    expectAt('Find your verb forms level', i + 1)
     await user.click(screen.getByRole('button', { name: i === 7 ? 'Not sure' : q.answer }))
   }
   for (let i = 0; i < 8; i++) await user.click(screen.getByRole('button', { name: 'Not sure' }))
@@ -117,12 +117,12 @@ test('a verb forms test opened from Settings has one way back, named for it, and
   renderWithProgress(<Placement area="verbs" seed={7} />, '/placement/verbs')
   expect(await screen.findByRole('button', { name: 'Settings' })).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Not now' })).not.toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Start the test' }))
+  await user.click(screen.getByRole('button', { name: 'Start the level check' }))
   for (let i = 0; i < 8; i++) await user.click(screen.getByRole('button', { name: 'Not sure' }))
-  // No Not now on the result: ✕ leaves, after asking, as on the questions.
+  // No skip on the result: ✕ leaves, after asking, as on the questions.
   expect(screen.queryByRole('link', { name: 'Not now' })).not.toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'Leave test' }))
-  expect(screen.getByRole('alertdialog', { name: 'Leave this test?' })).toBeInTheDocument()
+  await user.click(screen.getByRole('button', { name: 'Leave' }))
+  expect(screen.getByRole('alertdialog', { name: 'Leave the level check?' })).toBeInTheDocument()
 })
 
 test('the test can be left at any question, after asking', async () => {
@@ -130,7 +130,7 @@ test('the test can be left at any question, after asking', async () => {
   await begin(user)
   await user.click(screen.getByRole('button', { name: 'Not sure' }))
   await user.click(screen.getByRole('button', { name: 'Leave and go to Today' })) // a first visit: Not now and leaving go home
-  expect(screen.getByRole('alertdialog', { name: 'Leave this test?' })).toBeInTheDocument()
+  expect(screen.getByRole('alertdialog', { name: 'Leave the level check?' })).toBeInTheDocument()
   await user.click(screen.getByRole('button', { name: 'Keep going' }))
   expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument()
 })
