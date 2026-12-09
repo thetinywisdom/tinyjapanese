@@ -213,57 +213,53 @@ class Component extends DCLogic {
 
   fanWatch() {
     var st = document.getElementById('fan12'); if (!st) return;
-    var pin = st.querySelector('.fanpin12'), cards = Array.prototype.slice.call(st.querySelectorAll('.fanc12')), labs = Array.prototype.slice.call(st.querySelectorAll('.fanl12'));
+    var pin = st.querySelector('.fanpin12'), track = st.querySelector('.fanset12'), big = st.querySelector('.fanh12');
+    var cards = Array.prototype.slice.call(st.querySelectorAll('.fanc12')), labs = Array.prototype.slice.call(st.querySelectorAll('.fanl12'));
     var rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-    var EASE = 'cubic-bezier(0.2,0,0,1)';
-    // One rest point per hand. The page snaps gently (proximity) to each one.
-    var snaps = [0, 1, 2].map(function () { var s = document.createElement('div'); s.className = 'fansnap12'; s.setAttribute('aria-hidden', 'true'); st.appendChild(s); return s; });
-    var last = '', queued = false;
-    function apply(step, instant) {
-      var W = pin.clientWidth, H = pin.clientHeight, n = W < 760, seg = (st.offsetHeight - H) / 3;
-      snaps.forEach(function (s, k) { s.style.top = Math.round((k + 0.5) * seg) + 'px'; });
-      var w = n ? Math.min(220, W * 0.52, H * 0.26) : Math.min(230, W * 0.18, H * 0.26);
-      // Fit the hands in the room below the headline so they never cover it.
-      var hd = pin.querySelector('.fanh12'), top = hd.offsetTop + hd.offsetHeight + 28, room = H - top - 64;
-      w = Math.max(120, Math.min(w, room / 1.55));
-      var gap = n ? 0 : Math.min(W / 3, w * 2.1), cy = top + room / 2;
-      // The hands on screen stay centered as a group, so each new hand slides the others aside.
-      var col = function (g) { return g - Math.max(step, g + 1) / 2 + 0.5; };
-      var mh = [0, 0, 0];
-      cards.forEach(function (c) { c.style.width = w + 'px'; var g = +c.dataset.g, h = c.offsetHeight; if (h > mh[g]) mh[g] = h; });
+    var cl = function (x) { return Math.min(1, Math.max(0, x)); };
+    var geo = null, cur = null, raf = 0;
+    // Lay the headline and the three groups out in one row; scrolling down moves the row sideways.
+    function measure() {
+      var W = pin.clientWidth, H = pin.clientHeight, n = W < 760;
+      var w = Math.min(n ? Math.min(280, W * 0.74) : Math.min(280, H * 0.42), (H - 150) / 1.92);
+      var pad = Math.max(16, W * 0.05), gapC = n ? 16 : 24, gapG = n ? 40 : 72, x = pad, pos = [], mh = [0, 0, 0], lx = [];
+      big.style.left = x + 'px'; x += big.offsetWidth + gapG;
       cards.forEach(function (c) {
-        var g = +c.dataset.g, i = +c.dataset.i, h = c.offsetHeight;
-        var shown = n ? g === step - 1 : g < step, passed = n && g < step - 1;
-        var x = W / 2 - w / 2 + col(g) * gap + (i - 1) * w * 0.32, y = cy - h / 2 + Math.abs(i - 1) * 10, r = (i - 1) * 7, o = 1, tr;
-        if (shown) tr = 'transform 600ms ' + EASE + ' ' + i * 70 + 'ms, opacity 250ms ease-out ' + i * 70 + 'ms';
-        else if (passed) { y -= 24; o = 0; tr = 'transform 200ms ease-out, opacity 200ms ease-out'; }
-        else { y = H + 40; r = (i - 1) * 17; tr = 'transform 300ms ' + EASE + ', opacity 200ms ease-out'; }
-        c.style.transition = instant ? 'none' : tr;
-        c.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg)'; c.style.opacity = o; c.style.zIndex = g * 3 + i + 1;
+        var g = +c.dataset.g, i = +c.dataset.i; c.style.width = w + 'px';
+        if (i === 0 && g > 0) x += gapG - gapC;
+        if (i === 0) lx[g] = x;
+        var h = c.offsetHeight; if (h > mh[g]) mh[g] = h;
+        pos.push({ c: c, x: x, h: h }); x += w + gapC;
       });
-      labs.forEach(function (l) {
-        var g = +l.dataset.g, shown = n ? g === step - 1 : g < step;
-        l.style.transition = instant ? 'none' : shown ? 'transform 300ms ease-out 450ms, opacity 300ms ease-out 450ms' : 'transform 150ms ease-out, opacity 150ms ease-out';
-        l.style.opacity = shown ? 1 : 0;
-        l.style.transform = 'translate(' + (W / 2 + col(g) * gap - l.offsetWidth / 2) + 'px,' + (cy + mh[g] / 2 + 22 + (shown ? 0 : 8)) + 'px)';
+      var max = Math.max(0, x - gapC + pad - W);
+      labs.forEach(function (l) { var g = +l.dataset.g; l.style.transform = 'translate(' + lx[g] + 'px,' + (H / 2 - mh[g] / 2 + 12 - 36) + 'px)'; });
+      geo = { W: W, H: H, w: w, pos: pos, max: max };
+    }
+    function target() { var r = st.getBoundingClientRect(); var p = cl(-r.top / (r.height - window.innerHeight)); return -geo.max * cl((p - 0.03) / 0.94); }
+    function paint(off) {
+      track.style.transform = 'translateX(' + off + 'px)';
+      // The card nearest the middle is full size; the others step back a little.
+      geo.pos.forEach(function (p) {
+        var mid = p.x + off + geo.w / 2 - geo.W / 2, s = 1 - Math.min(0.1, Math.abs(mid) / geo.W * 0.2);
+        p.c.style.transform = 'translate(' + p.x + 'px,' + (geo.H / 2 - p.h / 2 + 12) + 'px) scale(' + s + ') rotate(' + (mid / geo.W * 3) + 'deg)';
       });
-      if (instant) void st.offsetHeight;
     }
-    function frame(instant) {
-      queued = false;
-      if (rm.matches) { last = ''; cards.concat(labs).forEach(function (e) { e.style.transform = ''; e.style.opacity = ''; e.style.width = ''; e.style.transition = ''; }); return; }
-      var r = st.getBoundingClientRect(), H = pin.clientHeight, seg = (st.offsetHeight - H) / 3;
-      // Scroll picks which hand is showing; the cards ease into place on their own timing.
-      var step = r.top > H * 0.3 ? 0 : Math.min(3, Math.max(1, Math.floor(-r.top / seg) + 1));
-      var key = step + ':' + pin.clientWidth + 'x' + H;
-      if (key === last && instant !== true) return;
-      var sized = last && last.split(':')[1] !== key.split(':')[1];
-      last = key; apply(step, instant === true || sized);
+    // The row follows the scroll with a little lag, so a fast flick glides instead of whipping past.
+    function tick() {
+      raf = 0; if (rm.matches) return;
+      var r = st.getBoundingClientRect(); if (r.bottom < -50 || r.top > window.innerHeight + 50) { cur = null; return; }
+      var t = target(); cur = cur === null ? t : cur + (t - cur) * 0.14;
+      paint(cur);
+      if (Math.abs(t - cur) > 0.3) raf = requestAnimationFrame(tick);
     }
-    function req() { if (!queued) { queued = true; requestAnimationFrame(frame); } }
-    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req);
-    if (rm.addEventListener) rm.addEventListener('change', function () { last = ''; frame(true); });
-    frame(true);
+    function go() { if (!raf) raf = requestAnimationFrame(tick); }
+    function reset() {
+      if (rm.matches) { [track, big].concat(cards, labs).forEach(function (e) { e.style.transform = ''; e.style.width = ''; e.style.left = ''; }); return; }
+      measure(); cur = null; go();
+    }
+    window.addEventListener('scroll', go, { passive: true }); window.addEventListener('resize', reset);
+    if (rm.addEventListener) rm.addEventListener('change', reset);
+    reset();
   }
 
   suInput(sc) { return document.querySelector(sc === 'h' ? '#emh11' : '#emf11'); }
