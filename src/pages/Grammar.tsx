@@ -182,12 +182,6 @@ function GrammarPage({ seed }: { seed?: number }) {
         <ProgressMeter done={learned} from={learned - items.length} total={total} text={`${level} grammar`} />
       </Card>
       <BottomBar>
-        {/* When the next pattern waits for a verb form, the way on is that form. */}
-        {!upcoming.length && wait && (
-          <Button asChild className={bigButton}>
-<Link to="/verbs">{LEARN_FORMS}</Link>
-          </Button>
-        )}
         {upcoming.length > 0 && (
           <Button
             className={bigButton}
