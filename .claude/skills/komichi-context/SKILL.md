@@ -56,7 +56,7 @@ Also in the app: stroke-order writing practice for kanji, a Verbs page and a Gra
 - Get a tutor's feedback loop (try, then see what's right, what's wrong, and why) while studying alone.
 - Keep learning at their own pace without guilt or a pile of reviews.
 
-**Not a good fit:** people who want to speak or listen (there's no audio), people who want a social or game-like app with streaks, leaderboards or XP, and people who need syncing across devices through an account.
+**Not a good fit:** people who want to speak or listen (there's no audio), people who want a social or game-like app with streaks, leaderboards or XP, and people who need syncing across devices today (it comes with the paid plans, not built yet).
 
 ## The problem it solves
 
@@ -158,7 +158,7 @@ The full voice guide is the komichi-voice skill (`/mnt/project-files/writing/kom
   - Approved page line: "Free up to N5. Beta testers get a discount on the full price."
   - Approved FAQ answer to "Is it free?": "Up to N5, yes. To go further, subscribe or buy a lifetime license. Beta testers get a discount on either."
 - **No pressure tactics:** no countdowns, fake scarcity, "only 3 spots left", or invites traded for shares.
-- **Privacy:** no account; progress stays on the device. Analytics are allowed as long as people can opt out (Brian, 2026-12-09: "never said we need to do no analytics, but they can opt out"). What is measured, where, and how the opt-out works is being decided in a review. Until then: add no new analytics, remove none, and don't write "no analytics" or "no tracking" anywhere new. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
+- **Privacy:** no account to learn; a free learner's progress stays on the device. Buying a plan will need an account, and paid plans will sync progress across devices (see Accounts and sync below). Analytics are allowed as long as people can opt out (Brian, 2026-12-09: "never said we need to do no analytics, but they can opt out"). What is measured, where, and how the opt-out works is being decided in a review. Until then: add no new analytics, remove none, and don't write "no analytics" or "no tracking" anywhere new. The email is used only for the invite and a few beta updates, with one-click unsubscribe.
 
 Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $60 and a lifetime license at $120, with no monthly plan. Beta testers get 40% off, always: $36 a year or $72 one time.
 
@@ -173,7 +173,7 @@ Payment provider: Creem (decided 2026-12-09). It's the merchant of record and co
 
 Refunds: none (decided 2026-12-09). No refunds once the key is sent, except for faults we can't fix (the key never arrives, or a paid part doesn't work) or where the law requires one. Komichi is free up to N5 so people can try it before they pay. A yearly plan can be cancelled any time and runs to the end of the paid year. A payment that Creem or a bank reverses ends the plan.
 
-Still open: how a paid plan unlocks without an account.
+Accounts and sync (Brian, 2026-12-10): "no account, but you will need account to buy" and "lifetime & subscription gives you device sync". Learning needs no account; buying a plan needs one; both paid plans include syncing progress across devices. How sign-in, storage and sync work is being decided in a review ("How the account and sync work"). Nothing is built yet, so until it ships: don't claim accounts or sync in copy, and don't write a plain "no account" anywhere new; write "no account to learn" instead.
 
 ## Marketing and positioning
 
@@ -246,7 +246,7 @@ Never attack or mock a competitor by name in public copy. Many learners use them
 **Never claim or show:**
 
 - Audio, speaking, listening, pronunciation or conversation. No speaker or microphone icons. Never promise fluency or "master Japanese".
-- Accounts, profiles, sign-in or syncing between devices.
+- Accounts, profiles, sign-in or syncing between devices, until they're built. (Decided 2026-12-10: buying will need an account and paid plans will include sync.)
 - Streaks as pressure, leaderboards, XP or badges. (The app shows a quiet "N in a row" count, nothing more.)
 - Reading passages or a diary (the Diary is only "Coming").
 - User numbers, ratings, reviews, testimonials or results. There are none yet; don't invent any.
@@ -286,7 +286,7 @@ These are undecided. Don't answer them in copy; ask the owner.
 
 - [x] Prices: $60 a year, $120 lifetime, no monthly plan. Beta testers 40% off, always. Decided 2026-12-09, public from 2026-12-09.
 - [x] Payment provider: Creem (2026-12-09).
-- [ ] How a paid plan unlocks without an account.
+- [ ] How the account (needed to buy) and the paid plans' device sync work: being decided in a review. Decided 2026-12-10: learning needs no account, buying needs one, both paid plans include sync.
 - [ ] Beta start date, batch sizes and how invites are paced.
 - [ ] Whether social posts may show the N2/N1 content as finished, given N2 and N1 grammar are partial.
-- [ ] Future paid extras mentioned earlier (a mobile app, syncing between devices) are not committed; confirm before mentioning them.
+- [ ] A mobile app as a paid extra is not committed; confirm before mentioning it. (Syncing between devices is now part of both paid plans, decided 2026-12-10, but not built: don't claim it yet.)

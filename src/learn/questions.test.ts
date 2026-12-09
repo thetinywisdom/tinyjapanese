@@ -57,6 +57,9 @@ test.each([
   ['apply (for)', 'apply for'],
   ['(in) one go', 'in one go'],
   ['not only ... but also', 'not only … but also'],
+  ['brains', 'brain'],
+  ['the streets', 'street'],
+  ['customs', 'custom'],
 ])('"%s" and "%s" count as the same meaning', (a, b) => {
   expect(words(a).some((w) => words(b).includes(w))).toBe(true)
 })
@@ -64,6 +67,20 @@ test.each([
 test('a gloss keeps both readings of its brackets, with no double spaces', () => {
   expect(words('cannot (do) at all')).toEqual(['cannot at all', 'cannot do at all'])
   expect(words('to leave; leave (a place, a job)')).toEqual(['leave', 'leave a place, a job'])
+})
+
+test('a final "s" goes, but not from "ss"', () => {
+  expect(words('the streets')).toEqual(['street'])
+  expect(words('brains; nerves')).toEqual(['brain', 'nerve'])
+  expect(words('glass')).toEqual(['glass'])
+  expect(words('the masses')).toEqual(['masse'])
+})
+
+test('"brains" and "brain" are never both choices', () => {
+  for (let seed = 0; seed < 50; seed++) {
+    const q = meaningQuestion('word:頭脳', '頭脳', 'brains', ['brain', 'water', 'fire', 'tree', 'gold', 'sky'], seeded(seed))
+    expect(q.choices).not.toContain('brain')
+  }
 })
 
 test('two look-alike glosses are never both choices', () => {
