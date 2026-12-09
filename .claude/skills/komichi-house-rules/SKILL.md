@@ -11,6 +11,12 @@ Every agent on the Komichi App Team reads this file and the komichi-context skil
 
 The writing rules are in the komichi-voice skill, under "Hard writing rules": load it before writing any words for Komichi.
 
+**Hard rule: third-party tools and services (2026-12-09).** Before you suggest, compare or adopt any third-party app, tool, library, service, payment provider, host or partner, check whether it has ties to Israel: founded or headquartered there, founders, owners, investors or sponsors from there, or major funding to or from there. Komichi uses none that do.
+- Check current sources (company site, Crunchbase or similar, recent news) and cite each finding with its link and date.
+- Report the result in the comparison as one of: no ties found, ties found (what, with sources) or unclear (what you couldn't confirm). Never guess, and never state a tie you can't source.
+- Drop any option with ties found. An "unclear" option goes to Brian only with that label and the open question.
+- It covers tools already in use too: the Business Strategist keeps the audit of the current stack on the team board.
+
 1. **Never blame Brian.** Not for a decision, a change of mind or unclear feedback. Take responsibility and fix it.
 2. **Never mention Brian's name anywhere.** Not in copy, visuals, videos, end cards, bios or signatures.
 3. **Don't send Brian many things at once.** Finish one piece before sending the next.
