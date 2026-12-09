@@ -970,7 +970,7 @@
      "example": {
       "word": "本当",
       "reading": "ほんとう",
-      "meaning": "truth; reality; actuality",
+      "meaning": "truth; reality",
       "furigana": [
        [
         "本",
@@ -11574,7 +11574,7 @@
      "example": {
       "word": "格好",
       "reading": "かっこう",
-      "meaning": "shape; form; figure",
+      "meaning": "appearance; shape; form",
       "furigana": [
        [
         "格",
@@ -27367,7 +27367,7 @@
    "id": "1254130",
    "word": "決して",
    "reading": "けっして",
-   "meaning": "(not) ever; (not) by any means",
+   "meaning": "never (with a negative)",
    "level": "N4",
    "kanji": [
     "決"
@@ -27433,7 +27433,7 @@
    "id": "1593570",
    "word": "ご存じ",
    "reading": "ごぞんじ",
-   "meaning": "knowing (polite); acquaintance",
+   "meaning": "knowing (polite)",
    "level": "N4",
    "kanji": [
     "存"
@@ -31321,7 +31321,7 @@
   "1523060": {
    "word": "本当",
    "reading": "ほんとう",
-   "meaning": "truth; reality; actuality"
+   "meaning": "truth; reality"
   },
   "1528060": {
    "word": "未来",
@@ -31516,7 +31516,7 @@
   "1590480": {
    "word": "格好",
    "reading": "かっこう",
-   "meaning": "shape; form; figure"
+   "meaning": "appearance; shape; form"
   },
   "1591420": {
    "word": "決まる",
