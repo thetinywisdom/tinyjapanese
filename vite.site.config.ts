@@ -74,8 +74,8 @@ export default defineConfig({
   build: {
     outDir: OUT,
     emptyOutDir: true,
-    // The landing page, and the Credits page its footer links to (/credits/).
-    rollupOptions: { input: { landing: here('./landing/index.html'), credits: here('./credits/index.html') } },
+    // The landing page, and the Credits and Privacy pages its footer links to (/credits/, /privacy/).
+    rollupOptions: { input: { landing: here('./landing/index.html'), credits: here('./credits/index.html'), privacy: here('./privacy/index.html') } },
   },
   resolve: { alias: { '@': here('./src') } },
 })

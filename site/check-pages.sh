@@ -9,7 +9,7 @@ set -u
 ORIGIN=https://getkomichi.com
 UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
 pages=("$@")
-[ ${#pages[@]} -eq 0 ] && pages=("$ORIGIN/" "$ORIGIN/credits/")
+[ ${#pages[@]} -eq 0 ] && pages=("$ORIGIN/" "$ORIGIN/credits/" "$ORIGIN/privacy/")
 fail=0
 for url in "${pages[@]}"; do
   html=$(curl -sS --compressed -A "$UA" -H 'Accept: text/html,application/xhtml+xml' "$url?check=$RANDOM") || { echo "::error::could not load $url"; fail=1; continue; }

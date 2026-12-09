@@ -1,0 +1,19 @@
+/*
+ * Readings over kanji (Kana.tsx). The <rt> is empty and its reading is drawn here, so it isn't
+ * copied, translated or read aloud twice. "/ ''" gives it no spoken text.
+ */
+ruby.kr {
+  ruby-position: over;
+  ruby-align: center;
+}
+ruby.kr > rt {
+  font-size: 0.6em;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+  user-select: none;
+}
+ruby.kr > rt::before {
+  content: attr(data-r);
+  content: attr(data-r) / '';
+}

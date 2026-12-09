@@ -6,6 +6,7 @@ import './credits-site.css'
 import { CreditsPage } from '../pages/Credits'
 import { countVisit } from '../landing/count'
 import { CountOptOut } from './CountOptOut'
+import { PrivacyLinks } from '../privacy-site/PrivacyLinks'
 
 /** The Credits page on the Komichi site (getkomichi.com/credits), reached from the landing page's footer. */
 const home = (
@@ -26,6 +27,7 @@ createRoot(document.getElementById('credits')!).render(
         end={
           <footer className="mt-4 grid border-t border-border pt-4">
             {home}
+            <PrivacyLinks />
             <CountOptOut />
           </footer>
         }
