@@ -47679,6 +47679,58 @@
    ]
   },
   {
+   "char": "嗅",
+   "level": "N1",
+   "meaning": "smell; sniff; scent",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "かぐ",
+     "example": {
+      "word": "嗅ぐ",
+      "reading": "かぐ",
+      "meaning": "to sniff; to smell",
+      "furigana": [
+       [
+        "嗅",
+        "か"
+       ],
+       [
+        "ぐ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "自",
+     "name": "self"
+    },
+    {
+     "char": "大",
+     "name": "big"
+    },
+    {
+     "char": "目",
+     "name": "eye"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "かぐ"
+    }
+   ]
+  },
+  {
    "char": "嘆",
    "level": "N1",
    "meaning": "sigh; lament; admire",
@@ -52338,62 +52390,6 @@
      "start": 0,
      "end": 1,
      "sound": "くじら"
-    }
-   ]
-  },
-  {
-   "char": "嗅",
-   "level": "N1",
-   "meaning": "smell; sniff; scent",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "かぐ",
-     "example": {
-      "word": "嗅ぐ",
-      "reading": "かぐ",
-      "meaning": "to sniff; to smell",
-      "furigana": [
-       [
-        "嗅",
-        "か"
-       ],
-       [
-        "ぐ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "自",
-     "name": "self"
-    },
-    {
-     "char": "大",
-     "name": "big"
-    },
-    {
-     "char": "目",
-     "name": "eye"
-    },
-    {
-     "char": "犬",
-     "name": "dog"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "かぐ"
     }
    ]
   },
@@ -147763,6 +147759,59 @@
     ]
    }
   ],
+  "嗅": [
+   {
+    "ja": "嗅覚は鋭いです。",
+    "en": "I have a good sense of smell.",
+    "furigana": [
+     [
+      "嗅",
+      "きゅう"
+     ],
+     [
+      "覚",
+      "かく"
+     ],
+     [
+      "は"
+     ],
+     [
+      "鋭",
+      "するど"
+     ],
+     [
+      "いです。"
+     ]
+    ]
+   },
+   {
+    "ja": "僕は匂いを嗅いだ。",
+    "en": "I sniffed the smell.",
+    "furigana": [
+     [
+      "僕",
+      "ぼく"
+     ],
+     [
+      "は"
+     ],
+     [
+      "匂",
+      "にお"
+     ],
+     [
+      "いを"
+     ],
+     [
+      "嗅",
+      "か"
+     ],
+     [
+      "いだ。"
+     ]
+    ]
+   }
+  ],
   "嘆": [
    {
     "ja": "彼は悲嘆にくれた。",
@@ -149224,59 +149273,6 @@
      ],
      [
       "するのか。"
-     ]
-    ]
-   }
-  ],
-  "嗅": [
-   {
-    "ja": "嗅覚は鋭いです。",
-    "en": "I have a good sense of smell.",
-    "furigana": [
-     [
-      "嗅",
-      "きゅう"
-     ],
-     [
-      "覚",
-      "かく"
-     ],
-     [
-      "は"
-     ],
-     [
-      "鋭",
-      "するど"
-     ],
-     [
-      "いです。"
-     ]
-    ]
-   },
-   {
-    "ja": "僕は匂いを嗅いだ。",
-    "en": "I sniffed the smell.",
-    "furigana": [
-     [
-      "僕",
-      "ぼく"
-     ],
-     [
-      "は"
-     ],
-     [
-      "匂",
-      "にお"
-     ],
-     [
-      "いを"
-     ],
-     [
-      "嗅",
-      "か"
-     ],
-     [
-      "いだ。"
      ]
     ]
    }
