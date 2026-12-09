@@ -4354,8 +4354,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": 4,
@@ -4435,74 +4435,6 @@
      "start": 0,
      "end": 1,
      "sound": "しるし"
-    }
-   ]
-  },
-  {
-   "char": "改",
-   "level": "N2",
-   "meaning": "reform; change; revise",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "かい",
-     "example": {
-      "word": "改正",
-      "reading": "かいせい",
-      "meaning": "revision; amendment; alteration",
-      "furigana": [
-       [
-        "改",
-        "かい"
-       ],
-       [
-        "正",
-        "せい"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "あらためる",
-     "example": {
-      "word": "改める",
-      "reading": "あらためる",
-      "meaning": "to change; to alter",
-      "furigana": [
-       [
-        "改",
-        "あらた"
-       ],
-       [
-        "める"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "已",
-     "name": "already"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
-    }
-   ],
-   "grade": 4,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "かい"
-    },
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "あらためる"
     }
    ]
   },
@@ -5189,6 +5121,74 @@
      "start": 1,
      "end": 2,
      "sound": "ふ"
+    }
+   ]
+  },
+  {
+   "char": "改",
+   "level": "N2",
+   "meaning": "reform; change; revise",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "かい",
+     "example": {
+      "word": "改正",
+      "reading": "かいせい",
+      "meaning": "revision; amendment; alteration",
+      "furigana": [
+       [
+        "改",
+        "かい"
+       ],
+       [
+        "正",
+        "せい"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "あらためる",
+     "example": {
+      "word": "改める",
+      "reading": "あらためる",
+      "meaning": "to change; to alter",
+      "furigana": [
+       [
+        "改",
+        "あらた"
+       ],
+       [
+        "める"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "己",
+     "name": "self"
+    },
+    {
+     "char": "攵",
+     "name": "strike"
+    }
+   ],
+   "grade": 4,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "かい"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "あらためる"
     }
    ]
   },
@@ -13537,7 +13537,7 @@
   {
    "char": "尊",
    "level": "N2",
-   "meaning": "revered; valuable; precious",
+   "meaning": "revered; precious; noble",
    "readings": [
     {
      "kind": "on",
@@ -14805,112 +14805,6 @@
      "start": 1,
      "end": 2,
      "sound": "そう"
-    }
-   ]
-  },
-  {
-   "char": "巻",
-   "level": "N2",
-   "meaning": "roll up; wind; volume",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "まく",
-     "example": {
-      "word": "巻く",
-      "reading": "まく",
-      "meaning": "to wind; to coil; to roll up",
-      "furigana": [
-       [
-        "巻",
-        "ま"
-       ],
-       [
-        "く"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "かん",
-     "example": {
-      "word": "全巻",
-      "reading": "ぜんかん",
-      "meaning": "complete set (of volumes)",
-      "furigana": [
-       [
-        "全",
-        "ぜん"
-       ],
-       [
-        "巻",
-        "かん"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "まき",
-     "example": {
-      "word": "巻き込む",
-      "reading": "まきこむ",
-      "meaning": "to drag into; to involve; to roll up",
-      "furigana": [
-       [
-        "巻",
-        "ま"
-       ],
-       [
-        "き"
-       ],
-       [
-        "込",
-        "こ"
-       ],
-       [
-        "む"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "大",
-     "name": "big"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    },
-    {
-     "char": "丷",
-     "name": "eight (horns)"
-    },
-    {
-     "char": "已",
-     "name": "already"
-    }
-   ],
-   "grade": 6,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "まく"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "かん"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "まき"
     }
    ]
   },
@@ -16276,6 +16170,112 @@
      "start": 0,
      "end": 2,
      "sound": "もっぱら"
+    }
+   ]
+  },
+  {
+   "char": "巻",
+   "level": "N2",
+   "meaning": "roll up; wind; volume",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "まく",
+     "example": {
+      "word": "巻く",
+      "reading": "まく",
+      "meaning": "to wind; to coil; to roll up",
+      "furigana": [
+       [
+        "巻",
+        "ま"
+       ],
+       [
+        "く"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "かん",
+     "example": {
+      "word": "全巻",
+      "reading": "ぜんかん",
+      "meaning": "complete set (of volumes)",
+      "furigana": [
+       [
+        "全",
+        "ぜん"
+       ],
+       [
+        "巻",
+        "かん"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "まき",
+     "example": {
+      "word": "巻き込む",
+      "reading": "まきこむ",
+      "meaning": "to drag into; to involve; to roll up",
+      "furigana": [
+       [
+        "巻",
+        "ま"
+       ],
+       [
+        "き"
+       ],
+       [
+        "込",
+        "こ"
+       ],
+       [
+        "む"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "大",
+     "name": "big"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 6,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "まく"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "かん"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "まき"
     }
    ]
   },
@@ -34939,8 +34939,12 @@
    ],
    "furigana": [
     [
-     "余所",
-     "よそ"
+     "余",
+     "よ"
+    ],
+    [
+     "所",
+     "そ"
     ]
    ]
   },
@@ -44461,56 +44465,6 @@
     ]
    }
   ],
-  "改": [
-   {
-    "ja": "法律が改正された。",
-    "en": "The law was changed.",
-    "furigana": [
-     [
-      "法",
-      "ほう"
-     ],
-     [
-      "律",
-      "りつ"
-     ],
-     [
-      "が"
-     ],
-     [
-      "改",
-      "かい"
-     ],
-     [
-      "正",
-      "せい"
-     ],
-     [
-      "された。"
-     ]
-    ]
-   },
-   {
-    "ja": "ここで改行しなさい。",
-    "en": "Start a new line here.",
-    "furigana": [
-     [
-      "ここで"
-     ],
-     [
-      "改",
-      "かい"
-     ],
-     [
-      "行",
-      "ぎょう"
-     ],
-     [
-      "しなさい。"
-     ]
-    ]
-   }
-  ],
   "仲": [
    {
     "ja": "彼女と仲がよい。",
@@ -44715,6 +44669,56 @@
      ],
      [
       "んだ。"
+     ]
+    ]
+   }
+  ],
+  "改": [
+   {
+    "ja": "法律が改正された。",
+    "en": "The law was changed.",
+    "furigana": [
+     [
+      "法",
+      "ほう"
+     ],
+     [
+      "律",
+      "りつ"
+     ],
+     [
+      "が"
+     ],
+     [
+      "改",
+      "かい"
+     ],
+     [
+      "正",
+      "せい"
+     ],
+     [
+      "された。"
+     ]
+    ]
+   },
+   {
+    "ja": "ここで改行しなさい。",
+    "en": "Start a new line here.",
+    "furigana": [
+     [
+      "ここで"
+     ],
+     [
+      "改",
+      "かい"
+     ],
+     [
+      "行",
+      "ぎょう"
+     ],
+     [
+      "しなさい。"
      ]
     ]
    }
@@ -49468,25 +49472,6 @@
     ]
    }
   ],
-  "巻": [
-   {
-    "ja": "葉巻はいかが？",
-    "en": "Have a cigar?",
-    "furigana": [
-     [
-      "葉",
-      "は"
-     ],
-     [
-      "巻",
-      "まき"
-     ],
-     [
-      "はいかが？"
-     ]
-    ]
-   }
-  ],
   "干": [
    {
     "ja": "彼に干渉するな。",
@@ -49947,6 +49932,25 @@
      ],
      [
       "だ。"
+     ]
+    ]
+   }
+  ],
+  "巻": [
+   {
+    "ja": "葉巻はいかが？",
+    "en": "Have a cigar?",
+    "furigana": [
+     [
+      "葉",
+      "は"
+     ],
+     [
+      "巻",
+      "まき"
+     ],
+     [
+      "はいかが？"
      ]
     ]
    }

@@ -1253,8 +1253,8 @@
      "name": "say"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 2,
@@ -3373,8 +3373,8 @@
      "name": "wine"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 3,
@@ -5265,8 +5265,8 @@
      "name": "eight"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     },
     {
      "char": "井",
@@ -11101,8 +11101,8 @@
      "name": "eight"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": 4,
@@ -21866,7 +21866,7 @@
     },
     {
      "char": "斉",
-     "name": "purify"
+     "name": "equal"
     }
    ],
    "grade": 6,
@@ -23624,8 +23624,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     },
     {
      "char": "扌",

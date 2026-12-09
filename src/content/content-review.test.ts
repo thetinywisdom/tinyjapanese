@@ -31,16 +31,54 @@ function* allFurigana(): Generator<[string, Furigana]> {
 const WHOLE = new Set([
   ...'大人 今日 今年 一人 二人 一日 二十日 二十歳 部屋 上手 下手 明日 今朝 八百屋 美味 一昨日 一昨年 昨日 果物 昨夜 土産 息子 手伝 景色 風邪 二日 日本 時計 煙草 田舎'.split(' '),
   // N2 and N1 (JmdictFurigana reads these as a whole too).
-  ...'予言 祖父 可哀相 余所 真面目 呆気 気障 出鱈目 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇 甲斐'.split(' '),
+  ...'予言 祖父 可哀相 真面目 呆気 気障 伯父 伯母 蕎麦 洒落 図々 区々 何処 何故 何時 其処 剃刀 叔母 可哀想 可愛 吃逆 名残 吹雪 団扇 外方 大凡 天皇 女子 如何 容易 尻尾 強請 彼処 彼方此方 従姉妹 微笑 心地 悪戯 掏摸 揶揄 日向 明々後日 明後日 明白 木綿 梯子 此処 流石 流行 浴衣 清々 為替 玄人 生真面目 発条 白髪 相応 相撲 真似 砂利 祖母 神戸 算盤 素人 自惚 芝生 草履 草臥 行方 裸足 襁褓 貴方 足袋 躊躇 長閑 雪崩 面皰 薔薇 甲斐'.split(' '),
 ])
 
 test('every kanji part has a name (a blank label taught nothing)', () => {
   for (const c of courses) for (const k of c.kanji) for (const p of k.parts ?? []) expect(p.name, `${k.char}: part ${p.char}`).toBeTruthy()
 })
 
-test('kanji sentences show the kanji in its own meaning, not only in a place name', () => {
-  const card = courses.find((c) => c.level === 'N2')!.examples['札']
-  expect(card.every((e) => !e.ja.includes('札幌'))).toBe(true)
+test('kanji sentences show the kanji in its own meaning, not only in a place name or a borrowed spelling', () => {
+  const examples = (ch: string) => courses.flatMap((c) => c.examples[ch] ?? [])
+  // 札幌 and 阿蘇 are names; 寿司, 風邪, 素敵, 怪我, 沢山 and 結構 borrow the kanji for their sound.
+  const avoid: Record<string, string[]> = {
+    札: ['札幌'], 司: ['寿司'], 邪: ['風邪'], 摩: ['摩周'], 蘇: ['阿蘇'], 沢: ['金沢', '沢山'], 弁: ['内弁慶'], 敵: ['素敵'], 我: ['怪我'], 結: ['結構'],
+  }
+  for (const [ch, words] of Object.entries(avoid)) {
+    expect(examples(ch).length, ch).toBeGreaterThan(0)
+    for (const e of examples(ch)) for (const w of words) expect(e.ja, ch).not.toContain(w)
+  }
+})
+
+test('kanji parts are named for the shape a learner sees', () => {
+  const card = (c: string) => courses.flatMap((x) => x.kanji).find((k) => k.char === c)!
+  // The radical list folds 己, 已 and 巳 into one; "already" was the wrong name for all of them here.
+  for (const c of courses) for (const k of c.kanji) expect(k.parts?.map((p) => p.char) ?? [], k.char).not.toContain('已')
+  for (const ch of ['己', '起', '記', '改', '紀', '巻']) expect(card(ch).parts, ch).toContainEqual({ char: '己', name: 'self' })
+  for (const ch of ['包', '港', '選', '飽']) expect(card(ch).parts, ch).toContainEqual({ char: '巳', name: 'snake' })
+  for (const ch of ['斉', '剤', '斎', '済']) expect(card(ch).parts, ch).toContainEqual({ char: '斉', name: 'equal' })
+})
+
+test('meanings stay at 3 or fewer', () => {
+  const count = (m: string, sep: RegExp) => m.replace(/\([^)]*\)/g, '').split(sep).filter((x) => x.trim()).length
+  for (const c of courses) {
+    for (const k of c.kanji) expect(count(k.meaning, /;/), k.char).toBeLessThanOrEqual(3)
+    for (const w of [...c.words, ...Object.values(c.coveredWords)]) expect(count(w.meaning, /;/), w.word).toBeLessThanOrEqual(3)
+  }
+  for (const g of grammar) expect(count(g.meaning, /[;,]/), g.id).toBeLessThanOrEqual(3)
+})
+
+test('kanji and word meanings that mean the same never show up together as two right answers', () => {
+  const upper = [n2, n1] as unknown as Course[]
+  const kanjiMeaning = (ch: string) => upper.flatMap((c) => c.kanji).find((k) => k.char === ch)!.meaning
+  const wordMeaning = (w: string) => upper.flatMap((c) => c.words).find((x) => x.word === w)!.meaning
+  const pairs = [
+    [kanjiMeaning('裾'), kanjiMeaning('麓')],
+    [kanjiMeaning('斑'), wordMeaning('斑')],
+    [wordMeaning('言い訳する'), wordMeaning('弁解する')],
+    [wordMeaning('自衛する'), wordMeaning('防衛する')],
+  ]
+  for (const [a, b] of pairs) for (const [x, y] of [[a, b], [b, a]]) expect(meaningQuestion('q', 'q', x, [y], seeded(1)).choices, `${x} with ${y}`).toEqual([x])
 })
 
 test('one reading spans several kanji only for words read as a whole', () => {
@@ -162,9 +200,13 @@ test('N2 and N1 fixes from the independent review stay fixed', () => {
   expect(card('拳').readings[1]).toMatchObject({ kind: 'on', kana: 'けん', example: { word: '拳銃' } })
   expect(get('彼は塀に梯子を掛けた。')).toContain('梯子[はしご]')
   expect(get('彼は環境に順応した。')).toContain('順[じゅん]応[のう]')
+  expect(get('睡眠不足が響いてきた。')).toContain('不[ぶ]足[そく]')
   const word = (w: string) => show(upper.flatMap((c) => c.words).find((x) => x.word === w)!.furigana!)
   expect(word('反応する')).toBe('反[はん]応[のう]する')
   expect(word('凸凹する')).toBe('凸[でこ]凹[ぼこ]する')
+  expect(word('梯子する')).toBe('梯子[はしご]する')
+  expect(word('出鱈目')).toBe('出[で]鱈[たら]目[め]')
+  expect(word('余所')).toBe('余[よ]所[そ]')
 })
 
 test('near-synonym grammar meanings never show up together as two right answers', () => {

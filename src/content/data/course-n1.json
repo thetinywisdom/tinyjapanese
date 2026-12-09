@@ -5249,59 +5249,6 @@
    ]
   },
   {
-   "char": "紀",
-   "level": "N1",
-   "meaning": "chronicle; record; era",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "き",
-     "example": {
-      "word": "世紀",
-      "reading": "せいき",
-      "meaning": "century",
-      "furigana": [
-       [
-        "世",
-        "せい"
-       ],
-       [
-        "紀",
-        "き"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "糸",
-     "name": "thread"
-    },
-    {
-     "char": "幺",
-     "name": "thread"
-    },
-    {
-     "char": "小",
-     "name": "small"
-    },
-    {
-     "char": "已",
-     "name": "already"
-    }
-   ],
-   "grade": 5,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "き"
-    }
-   ]
-  },
-  {
    "char": "統",
    "level": "N1",
    "meaning": "unite; govern; lineage",
@@ -5759,6 +5706,59 @@
      "start": 0,
      "end": 1,
      "sound": "けん"
+    }
+   ]
+  },
+  {
+   "char": "紀",
+   "level": "N1",
+   "meaning": "chronicle; record; era",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "き",
+     "example": {
+      "word": "世紀",
+      "reading": "せいき",
+      "meaning": "century",
+      "furigana": [
+       [
+        "世",
+        "せい"
+       ],
+       [
+        "紀",
+        "き"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "糸",
+     "name": "thread"
+    },
+    {
+     "char": "幺",
+     "name": "thread"
+    },
+    {
+     "char": "小",
+     "name": "small"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 5,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "き"
     }
    ]
   },
@@ -6640,8 +6640,8 @@
    ],
    "parts": [
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 6,
@@ -14015,8 +14015,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": 8,
@@ -19996,7 +19996,7 @@
     },
     {
      "char": "斉",
-     "name": "purify"
+     "name": "equal"
     }
    ],
    "grade": 8,
@@ -22389,8 +22389,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": 8,
@@ -24890,8 +24890,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": 8,
@@ -26544,7 +26544,7 @@
     },
     {
      "char": "斉",
-     "name": "purify"
+     "name": "equal"
     }
    ],
    "grade": 8,
@@ -33393,8 +33393,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": 8,
@@ -35646,7 +35646,7 @@
   {
    "char": "裾",
    "level": "N1",
-   "meaning": "cuff; hem; foot of mountain",
+   "meaning": "cuff; hem; foot of a mountain",
    "readings": [
     {
      "kind": "kun",
@@ -36668,10 +36668,6 @@
     {
      "char": "大",
      "name": "big"
-    },
-    {
-     "char": "已",
-     "name": "already"
     }
    ],
    "grade": 8,
@@ -47941,75 +47937,6 @@
    ]
   },
   {
-   "char": "圏",
-   "level": "N1",
-   "meaning": "sphere; range; area",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "けん",
-     "example": {
-      "word": "首都圏",
-      "reading": "しゅとけん",
-      "meaning": "capital region; Greater Tokyo area",
-      "furigana": [
-       [
-        "首",
-        "しゅ"
-       ],
-       [
-        "都",
-        "と"
-       ],
-       [
-        "圏",
-        "けん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    },
-    {
-     "char": "大",
-     "name": "big"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    },
-    {
-     "char": "丷",
-     "name": "eight (horns)"
-    },
-    {
-     "char": "囗",
-     "name": "enclosure"
-    },
-    {
-     "char": "已",
-     "name": "already"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 2,
-     "end": 3,
-     "sound": "けん"
-    }
-   ]
-  },
-  {
    "char": "塾",
    "level": "N1",
    "meaning": "cram school; private school",
@@ -52551,6 +52478,75 @@
    ]
   },
   {
+   "char": "圏",
+   "level": "N1",
+   "meaning": "sphere; range; area",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "けん",
+     "example": {
+      "word": "首都圏",
+      "reading": "しゅとけん",
+      "meaning": "capital region; Greater Tokyo area",
+      "furigana": [
+       [
+        "首",
+        "しゅ"
+       ],
+       [
+        "都",
+        "と"
+       ],
+       [
+        "圏",
+        "けん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "人",
+     "name": "person"
+    },
+    {
+     "char": "大",
+     "name": "big"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    },
+    {
+     "char": "囗",
+     "name": "enclosure"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 2,
+     "end": 3,
+     "sound": "けん"
+    }
+   ]
+  },
+  {
    "char": "執",
    "level": "N1",
    "meaning": "grasp; carry out; tenacious",
@@ -53020,7 +53016,7 @@
     },
     {
      "char": "斉",
-     "name": "purify"
+     "name": "equal"
     },
     {
      "char": "示",
@@ -57839,89 +57835,6 @@
    ]
   },
   {
-   "char": "捲",
-   "level": "N1",
-   "meaning": "roll up; turn over (pages)",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "まくる",
-     "example": {
-      "word": "捲る",
-      "reading": "まくる",
-      "meaning": "to turn up; to roll up (e.g. sleeves)",
-      "furigana": [
-       [
-        "捲",
-        "まく"
-       ],
-       [
-        "る"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "めくる",
-     "example": {
-      "word": "捲る",
-      "reading": "めくる",
-      "meaning": "to turn over; to turn pages of a book",
-      "furigana": [
-       [
-        "捲",
-        "めく"
-       ],
-       [
-        "る"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "丷",
-     "name": "eight (horns)"
-    },
-    {
-     "char": "已",
-     "name": "already"
-    },
-    {
-     "char": "扌",
-     "name": "hand"
-    },
-    {
-     "char": "大",
-     "name": "big"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    }
-   ],
-   "grade": 9,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "まくる"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "めくる"
-    }
-   ]
-  },
-  {
    "char": "桐",
    "level": "N1",
    "meaning": "paulownia",
@@ -58873,6 +58786,89 @@
      "start": 0,
      "end": 3,
      "sound": "ささげる"
+    }
+   ]
+  },
+  {
+   "char": "捲",
+   "level": "N1",
+   "meaning": "roll up; turn over (pages)",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "まくる",
+     "example": {
+      "word": "捲る",
+      "reading": "まくる",
+      "meaning": "to turn up; to roll up (e.g. sleeves)",
+      "furigana": [
+       [
+        "捲",
+        "まく"
+       ],
+       [
+        "る"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "めくる",
+     "example": {
+      "word": "捲る",
+      "reading": "めくる",
+      "meaning": "to turn over; to turn pages of a book",
+      "furigana": [
+       [
+        "捲",
+        "めく"
+       ],
+       [
+        "る"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    },
+    {
+     "char": "扌",
+     "name": "hand"
+    },
+    {
+     "char": "大",
+     "name": "big"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    }
+   ],
+   "grade": 9,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "まくる"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "めくる"
     }
    ]
   },
@@ -60371,8 +60367,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": null,
@@ -65235,7 +65231,7 @@
    "id": "1254760",
    "word": "結構",
    "reading": "けっこう",
-   "meaning": "fine; good enough; quite; (no) thank you",
+   "meaning": "fine; quite; (no) thank you",
    "level": "N5",
    "kanji": [
     "結",
@@ -66448,7 +66444,7 @@
    "id": "1591210",
    "word": "基準",
    "reading": "きじゅん",
-   "meaning": "standard; criterion; basis; benchmark",
+   "meaning": "standard; criterion; basis",
    "level": "N2",
    "kanji": [
     "基",
@@ -69056,7 +69052,7 @@
    "id": "1317400",
    "word": "自衛する",
    "reading": "じえいする",
-   "meaning": "to defend oneself",
+   "meaning": "to defend oneself; to defend",
    "level": "N2",
    "kanji": [
     "自",
@@ -69946,12 +69942,8 @@
    ],
    "furigana": [
     [
-     "梯",
-     "はし"
-    ],
-    [
-     "子",
-     "ご"
+     "梯子",
+     "はしご"
     ],
     [
      "する"
@@ -73111,8 +73103,16 @@
    ],
    "furigana": [
     [
-     "出鱈目",
-     "でたらめ"
+     "出",
+     "で"
+    ],
+    [
+     "鱈",
+     "たら"
+    ],
+    [
+     "目",
+     "め"
     ]
    ]
   },
@@ -88481,7 +88481,7 @@
    "id": "1469320",
    "word": "念",
    "reading": "ねん",
-   "meaning": "feeling; desire; attention; care",
+   "meaning": "feeling; desire; attention",
    "level": "N1",
    "kanji": [
     "念"
@@ -89986,7 +89986,7 @@
    "id": "1583240",
    "word": "斑",
    "reading": "ぶち",
-   "meaning": "spots; speckles",
+   "meaning": "spot; speckle",
    "level": "N1",
    "kanji": [
     "斑"
@@ -93663,7 +93663,7 @@
    "id": "1587030",
    "word": "言い訳する",
    "reading": "いいわけする",
-   "meaning": "to make an excuse",
+   "meaning": "to make excuses",
    "level": "N1",
    "kanji": [
     "言",
@@ -119350,7 +119350,7 @@
   "1482660": {
    "word": "卑しい",
    "reading": "いやしい",
-   "meaning": "greedy; vulgar; base; lowly"
+   "meaning": "greedy; vulgar; lowly"
   },
   "1482710": {
    "word": "卑怯",
@@ -121153,50 +121153,68 @@
   ],
   "司": [
    {
-    "ja": "寿司が嫌いです。",
-    "en": "I don't like sushi.",
+    "ja": "彼は私の上司です。",
+    "en": "He is my boss.",
     "furigana": [
      [
-      "寿",
-      "す"
-     ],
-     [
-      "司",
-      "し"
-     ],
-     [
-      "が"
-     ],
-     [
-      "嫌",
-      "きら"
-     ],
-     [
-      "いです。"
-     ]
-    ]
-   },
-   {
-    "ja": "寿司は好きですか。",
-    "en": "Do you like sushi?",
-    "furigana": [
-     [
-      "寿",
-      "す"
-     ],
-     [
-      "司",
-      "し"
+      "彼",
+      "かれ"
      ],
      [
       "は"
      ],
      [
-      "好",
-      "す"
+      "私",
+      "わたし"
      ],
      [
-      "きですか。"
+      "の"
+     ],
+     [
+      "上",
+      "じょう"
+     ],
+     [
+      "司",
+      "し"
+     ],
+     [
+      "です。"
+     ]
+    ]
+   },
+   {
+    "ja": "上司に許可を取ってきます。",
+    "en": "I'll get permission from my superior.",
+    "furigana": [
+     [
+      "上",
+      "じょう"
+     ],
+     [
+      "司",
+      "し"
+     ],
+     [
+      "に"
+     ],
+     [
+      "許",
+      "きょ"
+     ],
+     [
+      "可",
+      "か"
+     ],
+     [
+      "を"
+     ],
+     [
+      "取",
+      "と"
+     ],
+     [
+      "ってきます。"
      ]
     ]
    }
@@ -121442,27 +121460,26 @@
   ],
   "結": [
    {
-    "ja": "結構面白い。",
-    "en": "It's pretty interesting.",
+    "ja": "二人は結婚した。",
+    "en": "They got married.",
     "furigana": [
+     [
+      "二人",
+      "ふたり"
+     ],
+     [
+      "は"
+     ],
      [
       "結",
       "けっ"
      ],
      [
-      "構",
-      "こう"
+      "婚",
+      "こん"
      ],
      [
-      "面",
-      "おも"
-     ],
-     [
-      "白",
-      "しろ"
-     ],
-     [
-      "い。"
+      "した。"
      ]
     ]
    },
@@ -121682,25 +121699,39 @@
   ],
   "弁": [
    {
-    "ja": "勘弁してくれ。",
-    "en": "Give me a break.",
+    "ja": "駅で弁当を買った。",
+    "en": "I bought a box lunch at the station.",
     "furigana": [
      [
-      "勘",
-      "かん"
+      "駅",
+      "えき"
+     ],
+     [
+      "で"
      ],
      [
       "弁",
       "べん"
      ],
      [
-      "してくれ。"
+      "当",
+      "とう"
+     ],
+     [
+      "を"
+     ],
+     [
+      "買",
+      "か"
+     ],
+     [
+      "った。"
      ]
     ]
    },
    {
-    "ja": "彼は内弁慶だ。",
-    "en": "He is a lion at home and a mouse outside.",
+    "ja": "彼は有能な弁護士だ。",
+    "en": "He is an able lawyer.",
     "furigana": [
      [
       "彼",
@@ -121710,16 +121741,27 @@
       "は"
      ],
      [
-      "内",
-      "うち"
+      "有",
+      "ゆう"
+     ],
+     [
+      "能",
+      "のう"
+     ],
+     [
+      "な"
      ],
      [
       "弁",
       "べん"
      ],
      [
-      "慶",
-      "けい"
+      "護",
+      "ご"
+     ],
+     [
+      "士",
+      "し"
      ],
      [
       "だ。"
@@ -123352,19 +123394,33 @@
   ],
   "我": [
    {
-    "ja": "怪我をするよ。",
-    "en": "You will hurt yourself.",
+    "ja": "我々は嵐に遭った。",
+    "en": "We were caught in a storm.",
     "furigana": [
      [
-      "怪",
-      "け"
-     ],
-     [
       "我",
-      "が"
+      "われ"
      ],
      [
-      "をするよ。"
+      "々",
+      "われ"
+     ],
+     [
+      "は"
+     ],
+     [
+      "嵐",
+      "あらし"
+     ],
+     [
+      "に"
+     ],
+     [
+      "遭",
+      "あ"
+     ],
+     [
+      "った。"
      ]
     ]
    },
@@ -124638,22 +124694,29 @@
   ],
   "敵": [
    {
-    "ja": "でも素敵だわ。",
-    "en": "Oh, but this is great.",
+    "ja": "彼らは敵と戦った。",
+    "en": "They fought against the enemy.",
     "furigana": [
      [
-      "でも"
+      "彼",
+      "かれ"
      ],
      [
-      "素",
-      "す"
+      "らは"
      ],
      [
       "敵",
       "てき"
      ],
      [
-      "だわ。"
+      "と"
+     ],
+     [
+      "戦",
+      "たたか"
+     ],
+     [
+      "った。"
      ]
     ]
    },
@@ -126318,68 +126381,26 @@
   ],
   "沢": [
    {
-    "ja": "金沢は静かな町です。",
-    "en": "Kanazawa is a quiet city.",
+    "ja": "贅沢な暮らしをしたい。",
+    "en": "I would like to live in luxury.",
     "furigana": [
      [
-      "金",
-      "かな"
-     ],
-     [
-      "沢",
-      "ざわ"
-     ],
-     [
-      "は"
-     ],
-     [
-      "静",
-      "しず"
-     ],
-     [
-      "かな"
-     ],
-     [
-      "町",
-      "まち"
-     ],
-     [
-      "です。"
-     ]
-    ]
-   },
-   {
-    "ja": "お金が沢山必要ですか。",
-    "en": "Do you need much money?",
-    "furigana": [
-     [
-      "お"
-     ],
-     [
-      "金",
-      "かね"
-     ],
-     [
-      "が"
+      "贅",
+      "ぜい"
      ],
      [
       "沢",
       "たく"
      ],
      [
-      "山",
-      "さん"
+      "な"
      ],
      [
-      "必",
-      "ひつ"
+      "暮",
+      "く"
      ],
      [
-      "要",
-      "よう"
-     ],
-     [
-      "ですか。"
+      "らしをしたい。"
      ]
     ]
    }
@@ -127232,35 +127253,43 @@
   ],
   "邪": [
    {
-    "ja": "風邪ですね。",
-    "en": "It's just a cold.",
+    "ja": "邪魔してすみません。",
+    "en": "I'm sorry to bother you.",
     "furigana": [
      [
-      "風邪",
-      "かぜ"
+      "邪",
+      "じゃ"
      ],
      [
-      "ですね。"
+      "魔",
+      "ま"
+     ],
+     [
+      "してすみません。"
      ]
     ]
    },
    {
-    "ja": "軽い風邪です。",
-    "en": "It's only a slight cold.",
+    "ja": "私の邪魔をするな。",
+    "en": "Don't stand in my way.",
     "furigana": [
      [
-      "軽",
-      "かる"
+      "私",
+      "わたし"
      ],
      [
-      "い"
+      "の"
      ],
      [
-      "風邪",
-      "かぜ"
+      "邪",
+      "じゃ"
      ],
      [
-      "です。"
+      "魔",
+      "ま"
+     ],
+     [
+      "をするな。"
      ]
     ]
    }
@@ -138293,41 +138322,26 @@
   ],
   "摩": [
    {
-    "ja": "彼女は摩周湖が好きです。",
-    "en": "She likes Lake Mashu.",
+    "ja": "摩擦でマッチに火がつくようになる。",
+    "en": "Friction causes a match to light.",
     "furigana": [
-     [
-      "彼",
-      "かの"
-     ],
-     [
-      "女",
-      "じょ"
-     ],
-     [
-      "は"
-     ],
      [
       "摩",
       "ま"
      ],
      [
-      "周",
-      "しゅう"
+      "擦",
+      "さつ"
      ],
      [
-      "湖",
-      "こ"
+      "でマッチに"
      ],
      [
-      "が"
+      "火",
+      "ひ"
      ],
      [
-      "好",
-      "す"
-     ],
-     [
-      "きです。"
+      "がつくようになる。"
      ]
     ]
    }
@@ -140320,7 +140334,7 @@
      ],
      [
       "不",
-      "ふ"
+      "ぶ"
      ],
      [
       "足",
@@ -143799,73 +143813,37 @@
   ],
   "蘇": [
    {
-    "ja": "阿蘇山は活火山だ。",
-    "en": "Mt. Aso is an active volcano.",
+    "ja": "不思議な感じが蘇ってきた。",
+    "en": "The strange feeling came back.",
     "furigana": [
      [
-      "阿",
-      "あ"
+      "不",
+      "ふ"
+     ],
+     [
+      "思",
+      "し"
+     ],
+     [
+      "議",
+      "ぎ"
+     ],
+     [
+      "な"
+     ],
+     [
+      "感",
+      "かん"
+     ],
+     [
+      "じが"
      ],
      [
       "蘇",
-      "そ"
+      "よみがえ"
      ],
      [
-      "山",
-      "さん"
-     ],
-     [
-      "は"
-     ],
-     [
-      "活",
-      "かっ"
-     ],
-     [
-      "火",
-      "か"
-     ],
-     [
-      "山",
-      "ざん"
-     ],
-     [
-      "だ。"
-     ]
-    ]
-   },
-   {
-    "ja": "私は阿蘇山に登った。",
-    "en": "I climbed Mt. Aso.",
-    "furigana": [
-     [
-      "私",
-      "わたし"
-     ],
-     [
-      "は"
-     ],
-     [
-      "阿",
-      "あ"
-     ],
-     [
-      "蘇",
-      "そ"
-     ],
-     [
-      "山",
-      "さん"
-     ],
-     [
-      "に"
-     ],
-     [
-      "登",
-      "のぼ"
-     ],
-     [
-      "った。"
+      "ってきた。"
      ]
     ]
    }
