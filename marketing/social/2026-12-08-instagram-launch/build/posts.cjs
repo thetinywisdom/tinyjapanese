@@ -57,10 +57,10 @@ module.exports = {
   // Post 3 and Post 5, final copy from the Writer (2026-12-09), on the layouts Brian picked
   'post-3-final': { slides: [
     { type: 'text', lines: [T('食べても<br>いいですか。', 'jp jp-hero'), T('Can you read this?', 't-m soft')] },
-    { type: 'shot', label: 'You know [[{食|しょく}]]. It means "eat".', img: 'sheet', cls: 'sheet', w: 600 },
+    { type: 'shot', label: 'You know [[食]]. It means "eat".', img: 'sheet', cls: 'sheet', w: 600 },
     { type: 'shot', label: 'But [[{食|た}べて]] is a verb form.', img: 'teform', w: 800 },
-    { type: 'shot', label: 'And [[てもいい]] is grammar.<br>It means "is it OK to".', img: 'grammar', w: 650 },
-    { type: 'close', url: true, lines: [T('Now you can read it:', 't-m soft'), T('"Is it OK to eat?"', 't-l'), T('Know the kanji, then use them.', 't-m')] } ] },
+    { type: 'shot', label: 'And [[てもいい]] is grammar.<br>It means "it\'s OK to".', img: 'grammar', w: 650 },
+    { type: 'close', url: true, lines: [T('Now you can read it:', 't-m soft'), T('{食|た}べてもいいですか。', 'jp jp-line'), T('"Is it OK to eat?"', 't-l'), T('Know the kanji, then use them.', 't-m')] } ] },
   'post-5-final': { slides: [
     { type: 'text', lines: [T('{少|すこ}しずつ。', 'jp jp-hero ruby fit'), T('Little by little.', 't-s soft'), T("Some days you have time. Some days you don't. Small steps still add up.", 't-m')] },
     { type: 'shot', label: 'Learn 5 new things.<br>Then 5 more, or stop for today.', img: 'lessonend', w: 420 } ] },
