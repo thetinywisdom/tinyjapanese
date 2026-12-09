@@ -47,6 +47,16 @@ export function groupRun(run: Piece[], base: number, rt: number): Piece[] {
   return groups.map((g) => (g.length === 1 ? g[0] : join(g)))
 }
 
+/**
+ * About how wide furigana text lays out, in px: each kanji group as wide as its kanji or its reading, whichever is
+ * wider, grouped as `Run` groups them. `base` is the text's size and `rt` the reading's.
+ */
+export function rubyWidth(text: Furigana, base: number, rt: number): number {
+  const len = (t = '') => [...t].length
+  const piece = ([t, r]: Piece) => Math.max(len(t) * base, len(r) * rt)
+  return stretches(text).reduce((w, s) => w + (s[0][1] ? groupRun(s, base, rt).reduce((n, p) => n + piece(p), 0) : len(s[0][0]) * base), 0)
+}
+
 const RubyPiece = ({ text, reading }: { text: string; reading: string }) => (
   <ruby>
     {text}
