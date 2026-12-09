@@ -169,6 +169,10 @@ Rules for every discount line (the Writer owns the words):
 4. Don't imply anyone can pay today: paid plans open later, and learning is free up to N5 now. The button stays "Get your invite".
 5. It's true for every sign-up: anyone who joins the beta gets it.
 
+Europe and the UK (Brian, 2026-12-10): no representative there. Komichi isn't aimed at Europe, though people there can sign up and buy. To keep that true: no marketing aimed at Europe (no EU or UK ad targeting, no lines like "loved by learners in Germany"), prices in USD only (no euro or pound prices), and no Terms or Privacy wording framed as "if you are in the EU/UK"; rights we give (access, deletion) are given to everyone. Look again if Komichi adds a European language or currency, or if sales from Europe become a real share.
+
+Japanese sales-law page (Brian, 2026-12-10): nothing bought (no virtual office, no 050 number). Creem is named as the seller; the maker's name, address and phone are sent by email on request, without delay.
+
 Payment provider: Creem (decided 2026-12-09). It's the merchant of record and collects and pays sales tax and VAT. The ties check found no ties. Prices stay in USD for now.
 
 Refunds: none (decided 2026-12-09). No refunds once the key is sent, except for faults we can't fix (the key never arrives, or a paid part doesn't work) or where the law requires one. Komichi is free up to N5 so people can try it before they pay. A yearly plan can be cancelled any time and runs to the end of the paid year. A payment that Creem or a bank reverses ends the plan.
