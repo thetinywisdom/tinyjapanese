@@ -216,18 +216,17 @@ class Component extends DCLogic {
     var root = document.documentElement;
     if (m) root.dataset.mode = m; else delete root.dataset.mode;
     root.style.colorScheme = m || '';
+    var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = m === 'dark' ? '#0a0f1b' : '#f0f7ff';
     Array.prototype.forEach.call(document.querySelectorAll('source[media]'), function (el) {
       if (el.dataset.media == null) el.dataset.media = el.getAttribute('media');
       el.setAttribute('media', m === 'dark' ? 'all' : m === 'light' ? 'not all' : el.dataset.media);
     });
   }
+  // Light is the default; dark only when the visitor picks it (the choice is remembered).
   modeInit() {
-    var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
     var m = ''; try { m = localStorage.getItem('komichi-mode') || ''; } catch (e) {}
-    if (m !== 'light' && m !== 'dark') m = '';
-    this.mode = m; this.modeApply(m); this.setState({ dm: m ? m === 'dark' : mq.matches });
-    var self = this;
-    if (mq.addEventListener) mq.addEventListener('change', function () { if (!self.mode) self.setState({ dm: mq.matches }); });
+    if (m !== 'dark') m = 'light';
+    this.mode = m; this.modeApply(m); this.setState({ dm: m === 'dark' });
   }
   modeSet(m) {
     this.mode = m; try { localStorage.setItem('komichi-mode', m); } catch (e) {}
