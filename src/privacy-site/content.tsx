@@ -56,9 +56,10 @@ export const SECTIONS: Section[] = [
     body: (
       <>
         <p>
-          When you join the list, you give us your email and your level (one of 5 choices, picked by you or by the level check). We send them to Kit
-          (United States), the service that sends our emails. We use them to send you news about Komichi, including when it opens and when paid plans
-          open, nothing else. Joining doesn’t send you an email right away. Your email passes through our server on its way to Kit, but we don’t store
+          When you join the list, you give us your email and your level (one of 5 choices, picked by you or by the level check). We also note which
+          form on the page you used. We send these to Kit (United States), the service that sends our emails. We use your email and level to send you
+          news about Komichi, including when it opens and when paid plans open, and nothing else. We use the form only to see which part of the page
+          people join from. Joining doesn’t send you an email right away. Your email passes through our server on its way to Kit, but we don’t store
           it there.
         </p>
         <p>Every email has a one-click unsubscribe link. We keep your email until you unsubscribe or ask us to delete it.</p>
@@ -190,7 +191,7 @@ export const SECTIONS: Section[] = [
     title: '9. Why we can use it',
     body: (
       <ul>
-        <li>Your email and level for the list: you asked to join, and you can unsubscribe at any time.</li>
+        <li>Your email, level and the form you used, for the list: you asked to join, and you can unsubscribe at any time.</li>
         <li>Visit logs: to keep the site working and safe.</li>
         <li>Visit and lesson counts: to see what helps people learn and what to improve.</li>
       </ul>

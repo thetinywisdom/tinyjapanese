@@ -7,11 +7,12 @@ import { emailProblem, suggestEmail } from '../email'
 import { browserSaysNo, count, setTurnedOff, turnedOff } from '../count'
 
 // Kit's confirmation email is off, so joining sends nothing right away. If it's turned on, this becomes
-// 'Check your email to confirm. Then I’ll email you when Komichi opens.', and the privacy page's section 3 changes with it.
+// 'Check your email to confirm. Then I’ll email you when Komichi opens.', and the privacy page's section 3 changes with it
+// ("Kit sends you one email to confirm your address." in place of "Joining doesn’t send you an email right away.").
 // Pressing "Join the list" keeps focus in the email field, so its blur hint can't push the button out from under the press.
 function keepFocus(e) { var a = document.activeElement; if (a && a.type === 'email') e.preventDefault(); }
 var DONE_BODY = 'I’ll email you when Komichi opens.'
-var EM_MSG = { empty: 'Add an email I can write to.', dot: 'Check the part after the @, like gmail.com.' }
+var EM_MSG = { empty: 'Add an email I can write to.', dot: 'Check the part after the\u00a0@, like gmail.com.' }
 var CONSENT = 'I’ll email you news about Komichi, including when it opens and when paid plans open. You can unsubscribe with one click.'
 export default function makeLogic(DCLogic) {
 var LV_STAIR = [{"text": "あ", "level": "Hiragana", "options": ["o", "a", "me"], "answer": "a", "romaji": "a"}, {"text": "カ", "level": "Katakana", "options": ["ra", "ka", "wa"], "answer": "ka", "romaji": "ka"}, {"text": "毎日", "level": "N5", "options": ["まいあさ", "まいにち", "なんにち"], "answer": "まいにち", "meaning": "every day"}, {"text": "運動", "level": "N4", "options": ["うんてん", "うんどう", "うんよう"], "answer": "うんどう", "meaning": "exercise"}, {"text": "情報", "level": "N3", "options": ["じょうほう", "じょうぶ", "しょうほう"], "answer": "じょうほう", "meaning": "information"}, {"text": "構造", "level": "N2", "options": ["こうそう", "こうぞく", "こうぞう"], "answer": "こうぞう", "meaning": "structure"}, {"text": "頻繁", "level": "N1", "options": ["ひんぱん", "ひんばん", "びんぱん"], "answer": "ひんぱん", "meaning": "frequent"}];
@@ -440,7 +441,7 @@ class Component extends DCLogic {
     var ERRI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>';
     if (this.state.joined) {
       // "You're on the list" shows once, in the form that was used.
-      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You’re on the list.</div><p>' + DONE_BODY + '</p></div>' : '';
+      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You’re on the list</div><p>' + DONE_BODY + '</p></div>' : '';
       return;
     }
     f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email I can write to.</span></p><p class="emtyp14" id="emct14" hidden>Did you mean <button type="button" class="sulink11"></button>?</p><p class="emok14">' + CONSENT + '</p><button type="button" class="rbtn13 press">Join the list</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';

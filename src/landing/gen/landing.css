@@ -911,9 +911,11 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 :root[data-mode=dark]{--gold:#ecbd45}
 .ofr,.ofr .pcard{box-sizing:border-box}
 .ofr{position:relative;width:100%;max-width:400px;margin:40px auto 0}
-.ofr .stk{position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(-3deg);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);min-height:40px;padding:8px 20px;margin:0;border-radius:9999px;background:var(--gold);color:var(--goldInk);font:700 16px/24px Allo,sans-serif;text-align:center;text-wrap:balance;cursor:default;box-shadow:0 2px 0 rgb(34 28 18/.22),0 8px 20px rgb(237 179 51/.35)}
-/* On phones the offer runs to two lines: the pill rounds less, and the card makes room under it. */
-@media (max-width:479px){.ofr .stk{border-radius:20px;max-width:calc(100% - 24px)}.ofr .pcard{padding-top:56px}}
+.ofr .stk{position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(-3deg);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:max-content;max-width:calc(100% - 24px);min-height:40px;padding:8px 20px;margin:0;border-radius:20px;background:var(--gold);color:var(--goldInk);font:700 16px/24px Allo,sans-serif;text-align:center;text-wrap:balance;cursor:default;box-shadow:0 2px 0 rgb(34 28 18/.22),0 8px 20px rgb(237 179 51/.35)}
+/* Below 900px the offer runs to two balanced lines, and the card makes room under it. */
+@media (max-width:899px){.ofr .stk{max-width:calc(100% - 64px)}.ofr .pcard{padding-top:56px}}
+/* The closing band's card is narrower: on the smallest phones, a wider pill keeps the offer to two lines. */
+@media (max-width:359px){.ofr .stk{max-width:calc(100% - 24px)}}
 .ofr .pcard{background:var(--lp-card);border-radius:24px;box-shadow:0 0 0 1px var(--lp-line);padding:36px 8px 20px;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);text-align:center}
 .ofr .div{background:var(--lp-line)}
 .pc p{margin:0}
