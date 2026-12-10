@@ -13,8 +13,6 @@ test('a visit and a sign-up are counted, with nothing about the person', async (
   const join = page.locator('#join')
   await join.getByRole('textbox', { name: 'Your email' }).fill('learner@example.com')
   await join.getByRole('button', { name: 'Join the list' }).click()
-  await join.getByRole('radio', { name: 'Beginner, about N5–N4' }).click()
-  await join.getByRole('button', { name: 'Finish sign-up' }).click()
   await expect(join.getByText(/You.re on the list/)).toBeVisible()
   await expect.poll(() => sent.length).toBe(3)
   expect(sent).toEqual([{ e: 'view', l: 'home' }, { e: 'signup-start' }, { e: 'signup-done' }])

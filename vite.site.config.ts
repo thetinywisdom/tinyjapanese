@@ -70,7 +70,7 @@ export default defineConfig({
   base: '/',
   publicDir: false,
   plugins: [rootPaths(), react(), tailwindcss(), thirdPartyLicences(OUT), finish()],
-  define: { 'import.meta.env.VITE_SIGNUP_URL': JSON.stringify('/api/subscribe'), 'import.meta.env.VITE_COUNT_URL': JSON.stringify('/api/count') },
+  define: { 'import.meta.env.VITE_SIGNUP_URL': JSON.stringify('/api/subscribe'), 'import.meta.env.VITE_LEVEL_URL': JSON.stringify('/api/level'), 'import.meta.env.VITE_COUNT_URL': JSON.stringify('/api/count') },
   build: {
     outDir: OUT,
     emptyOutDir: true,

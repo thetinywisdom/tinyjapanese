@@ -2,33 +2,67 @@ import { expect, test, type Page } from '@playwright/test'
 
 const SITE = 'http://localhost:4174/'
 
-async function toStepTwo(page: Page) {
+async function joinAtTheEnd(page: Page) {
   const join = page.locator('#join')
   await join.getByRole('textbox', { name: 'Your email' }).fill('learner@example.com')
   await join.getByRole('button', { name: 'Join the list' }).click()
-  await join.getByRole('radio', { name: 'Beginner, about N5–N4' }).click()
 }
 
-test('a sign-up is sent, then the page says you’re on the list', async ({ page }) => {
+test('one tap sends the sign-up, then an optional question saves the level for the same email', async ({ page }) => {
   let sent: unknown
+  let level: unknown = null
   await page.route('**/api/subscribe', async (route) => {
     sent = route.request().postDataJSON()
     await route.fulfill({ json: { ok: true } })
   })
+  await page.route('**/api/level', async (route) => {
+    level = route.request().postDataJSON()
+    await route.fulfill({ json: { ok: true } })
+  })
   await page.goto(SITE)
-  await toStepTwo(page)
-  await page.locator('#join').getByRole('button', { name: 'Finish sign-up' }).click()
-  await expect(page.locator('#join').getByText(/You.re on the list/)).toBeVisible()
-  expect(sent).toEqual({ email: 'learner@example.com', level: 2, source: 'join' })
+  await joinAtTheEnd(page)
+  const join = page.locator('#join')
+  await expect(join.getByText(/You.re on the list/)).toBeVisible()
+  expect(sent).toEqual({ email: 'learner@example.com', source: 'join' })
+  const group = join.getByRole('group', { name: 'How much Japanese do you know now?' })
+  await expect(join.getByText('Optional. You can skip it.')).toBeVisible()
+  const send = join.getByRole('button', { name: 'Send my answer' })
+  await expect(send).toHaveAttribute('aria-disabled', 'true')
+  // It stays focusable while nothing is chosen, and does nothing.
+  await send.dispatchEvent('click')
+  expect(level).toBeNull()
+  await group.getByRole('button', { name: 'Advanced, about N2 to N1' }).click()
+  await expect(group.getByRole('button', { name: 'Advanced, about N2 to N1' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(send).toHaveAttribute('aria-disabled', 'false')
+  await send.click()
+  await expect(join.getByText('Thanks. I’ve saved your answer.')).toBeFocused()
+  await expect(group).toHaveCount(0)
+  expect(level).toEqual({ email: 'learner@example.com', level: 4 })
+  // Only the form that was used asks.
+  await expect(page.locator('#invite').getByText('How much Japanese do you know now?')).toHaveCount(0)
+})
+
+test('a level answer that doesn’t send says so, and can be tried again', async ({ page }) => {
+  let ok = false
+  await page.route('**/api/subscribe', (route) => route.fulfill({ json: { ok: true } }))
+  await page.route('**/api/level', (route) => route.fulfill({ status: ok ? 200 : 502, json: { ok } }))
+  await page.goto(SITE)
+  await joinAtTheEnd(page)
+  const join = page.locator('#join')
+  await join.getByRole('button', { name: 'I can read kana' }).click()
+  await join.getByRole('button', { name: 'Send my answer' }).click()
+  await expect(join.getByRole('alert')).toHaveText('That didn’t send. Try again in a moment.')
+  ok = true
+  await join.getByRole('button', { name: 'Send my answer' }).click()
+  await expect(join.getByText('Thanks. I’ve saved your answer.')).toBeVisible()
 })
 
 test('a sign-up that doesn’t send says so, and can be tried again', async ({ page }) => {
   let ok = false
   await page.route('**/api/subscribe', (route) => route.fulfill({ status: ok ? 200 : 502, json: { ok } }))
   await page.goto(SITE)
-  await toStepTwo(page)
-  const finish = page.locator('#join').getByRole('button', { name: 'Finish sign-up' })
-  await finish.click()
+  await joinAtTheEnd(page)
+  const finish = page.locator('#join').getByRole('button', { name: 'Join the list' })
   await expect(page.locator('#join').getByRole('alert')).toBeVisible()
   await expect(page.getByText(/You.re on the list/)).toHaveCount(0)
   ok = true
@@ -38,8 +72,7 @@ test('a sign-up that doesn’t send says so, and can be tried again', async ({ p
 
 test('the copy of the page inside the app’s build has no endpoint, and never claims a sign-up', async ({ page }) => {
   await page.goto('landing/')
-  await toStepTwo(page)
-  await page.locator('#join').getByRole('button', { name: 'Finish sign-up' }).click()
+  await joinAtTheEnd(page)
   await expect(page.locator('#join').getByRole('alert')).toBeVisible()
   await expect(page.getByText(/You.re on the list/)).toHaveCount(0)
 })
@@ -65,9 +98,13 @@ test('the level check’s result signs you up with the level it found', async ({
   await check.getByRole('button', { name: 'Join the list' }).click()
   await expect(check.getByText(/You.re on the list/)).toBeVisible()
   expect(sent).toEqual({ email: 'learner@example.com', level: 1, source: 'check' })
+  // The check already found the level, so nobody is asked again.
+  await expect(page.getByText('How much Japanese do you know now?')).toHaveCount(0)
 })
 
-test('once the level check has a result, the price card’s form steps aside; the last form skips “Where are you now?”', async ({ page }) => {
+test('once the level check has a result, the price card’s form steps aside; the last form sends the level it found and doesn’t ask', async ({
+  page,
+}) => {
   let sent: unknown
   await page.route('**/api/subscribe', async (route) => {
     sent = route.request().postDataJSON()
@@ -81,6 +118,7 @@ test('once the level check has a result, the price card’s form steps aside; th
   await page.locator('#join').getByRole('button', { name: 'Join the list' }).click()
   await expect(page.locator('#join').getByText(/You.re on the list/)).toBeVisible()
   expect(sent).toEqual({ email: 'learner@example.com', level: 0, source: 'join' })
+  await expect(page.getByText('How much Japanese do you know now?')).toHaveCount(0)
 })
 
 test('errors show under the field in words, not red', async ({ page }) => {
@@ -88,10 +126,6 @@ test('errors show under the field in words, not red', async ({ page }) => {
   await page.locator('#join').getByRole('button', { name: 'Join the list' }).click()
   await expect(page.locator('#join').getByText('Add an email I can write to.')).toBeVisible()
   await expect(page.locator('#emf11')).toHaveAttribute('aria-invalid', 'true')
-  await page.locator('#emf11').fill('learner@example.com')
-  await page.locator('#join').getByRole('button', { name: 'Join the list' }).click()
-  await page.locator('#join').getByRole('button', { name: 'Finish sign-up' }).click()
-  await expect(page.locator('#join').getByText('Choose where you are now')).toBeVisible()
 })
 
 test('no dot after the @ gets its own line, and a mistyped mail service gets a “Did you mean” on leaving the field', async ({ page }) => {
@@ -116,10 +150,8 @@ test('no dot after the @ gets its own line, and a mistyped mail service gets a �
   await expect(field).toHaveValue('learner@gmail.com')
   await expect(join.getByText('Did you mean')).toHaveCount(0)
   await join.getByRole('button', { name: 'Join the list' }).click()
-  await join.getByRole('radio', { name: 'Beginner, about N5–N4' }).click()
-  await join.getByRole('button', { name: 'Finish sign-up' }).click()
   await expect(join.getByText('You’re on the list', { exact: true })).toBeVisible()
-  expect(sent).toEqual({ email: 'learner@gmail.com', level: 2, source: 'join' })
+  expect(sent).toEqual({ email: 'learner@gmail.com', source: 'join' })
 })
 
 test('“Did you mean” never blocks: the address goes as typed, and the hint goes once it’s fixed', async ({ page }) => {
@@ -164,11 +196,11 @@ test('the price card has its own sign-up, on one row on a wide screen; joining t
   expect(f.y + f.height).toBeLessThanOrEqual(800)
   await field.fill('learner@example.com')
   await price.getByRole('button', { name: 'Join the list' }).click()
-  await price.getByRole('radio', { name: 'Intermediate, about N3' }).click()
-  await price.getByRole('button', { name: 'Finish sign-up' }).click()
   await expect(price.getByText('You’re on the list', { exact: true })).toBeVisible()
   await expect(page.locator('#join').getByText('You’re on the list', { exact: true })).toBeVisible()
-  expect(sent).toEqual({ email: 'learner@example.com', level: 3, source: 'price' })
+  expect(sent).toEqual({ email: 'learner@example.com', source: 'price' })
+  await expect(price.getByRole('group', { name: 'How much Japanese do you know now?' })).toBeVisible()
+  await expect(page.locator('#join').getByText('How much Japanese do you know now?')).toHaveCount(0)
 })
 
 test('the page sets no cookies, before or after a sign-up (the Privacy page says so)', async ({ page, context }) => {
@@ -178,8 +210,6 @@ test('the page sets no cookies, before or after a sign-up (the Privacy page says
   const join = page.locator('#join')
   await join.getByRole('textbox', { name: 'Your email' }).fill('learner@example.com')
   await join.getByRole('button', { name: 'Join the list' }).click()
-  await join.getByRole('radio', { name: 'Beginner, about N5–N4' }).click()
-  await join.getByRole('button', { name: 'Finish sign-up' }).click()
   await expect(join.getByText(/You.re on the list/)).toBeVisible()
   await page.locator('#chk13').getByRole('button', { name: 'I can’t read kana yet' }).click()
   await expect(page.locator('#chk13 .rh13')).toBeVisible()

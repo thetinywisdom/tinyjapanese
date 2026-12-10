@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import worker, { LEVELS, parseSignup, type Env } from './index'
+import worker, { LEVELS, parseLevel, parseSignup, type Env } from './index'
 
 const assets = { fetch: vi.fn(async () => new Response('page')) }
 
@@ -8,8 +8,8 @@ function env(extra: Partial<Env> = {}): Env {
   return { ASSETS: assets, KIT_API_KEY: 'test-key', ...extra }
 }
 
-function post(body: unknown, headers: Record<string, string> = {}): Request {
-  return new Request('https://getkomichi.com/api/subscribe', {
+function post(body: unknown, headers: Record<string, string> = {}, path = '/api/subscribe'): Request {
+  return new Request('https://getkomichi.com' + path, {
     method: 'POST',
     headers: { 'content-type': 'application/json', origin: 'https://getkomichi.com', ...headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
@@ -17,9 +17,9 @@ function post(body: unknown, headers: Record<string, string> = {}): Request {
 }
 
 function kitReplies(...statuses: number[]) {
-  const calls: { url: string; headers: Headers; body: Record<string, unknown> }[] = []
+  const calls: { url: string; headers: Headers; body: Record<string, unknown> | undefined }[] = []
   const mock = vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
-    calls.push({ url: String(url), headers: new Headers(init?.headers), body: JSON.parse(String(init?.body)) })
+    calls.push({ url: String(url), headers: new Headers(init?.headers), body: init?.body ? JSON.parse(String(init.body)) : undefined })
     return new Response('{}', { status: statuses[calls.length - 1] ?? 200 })
   })
   vi.stubGlobal('fetch', mock)
@@ -36,6 +36,11 @@ describe('parseSignup', () => {
     expect(parseSignup('{"email":" a@b.co ","level":2}')).toEqual({ email: 'a@b.co', level: 2, source: null, trap: false })
   })
 
+  it('accepts a sign-up with no level yet: the price card and the closing band ask after', () => {
+    expect(parseSignup('{"email":"a@b.co","source":"price"}')).toEqual({ email: 'a@b.co', level: null, source: 'price', trap: false })
+    expect(parseSignup('{"email":"a@b.co","level":null}')?.level).toBeNull()
+  })
+
   it('keeps a known source and drops anything else without refusing the sign-up', () => {
     expect(parseSignup('{"email":"a@b.co","level":2,"source":"price"}')?.source).toBe('price')
     expect(parseSignup('{"email":"a@b.co","level":2,"source":"check"}')?.source).toBe('check')
@@ -49,7 +54,6 @@ describe('parseSignup', () => {
     ['no email', '{"level":1}'],
     ['a bad email', '{"email":"a@b","level":1}'],
     ['an email with spaces', '{"email":"a b@c.de","level":1}'],
-    ['no level', '{"email":"a@b.co"}'],
     ['a level off the list', `{"email":"a@b.co","level":${LEVELS.length}}`],
     ['a level that is not whole', '{"email":"a@b.co","level":1.5}'],
     ['a body that is too long', JSON.stringify({ email: 'a@b.co', level: 1, pad: 'x'.repeat(3000) })],
@@ -58,7 +62,91 @@ describe('parseSignup', () => {
   })
 })
 
+describe('parseLevel', () => {
+  it('accepts an email and a level', () => {
+    expect(parseLevel('{"email":" a@b.co ","level":4}')).toEqual({ email: 'a@b.co', level: 4 })
+  })
+  it.each([
+    ['no level', '{"email":"a@b.co"}'],
+    ['a level off the list', `{"email":"a@b.co","level":${LEVELS.length}}`],
+    ['a bad email', '{"email":"a@b","level":1}'],
+    ['not json', 'nope'],
+  ])('refuses %s', (_, raw) => {
+    expect(parseLevel(raw)).toBeNull()
+  })
+})
+
+/** Kit's answers in order, each a status and a JSON body. */
+function kitAnswers(...answers: [number, unknown][]) {
+  const calls: { url: string; method: string; body: Record<string, unknown> | undefined }[] = []
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (url: string | URL | Request, init?: RequestInit) => {
+      calls.push({ url: String(url), method: init?.method ?? 'GET', body: init?.body ? JSON.parse(String(init.body)) : undefined })
+      const [status, body] = answers[calls.length - 1] ?? [200, {}]
+      return new Response(JSON.stringify(body), { status })
+    }),
+  )
+  return calls
+}
+
+describe('POST /api/level', () => {
+  it('finds the subscriber by email and changes only their level', async () => {
+    const calls = kitAnswers([200, { subscribers: [{ id: 42 }] }], [200, {}])
+    const res = await worker.fetch(post({ email: 'a+b@c.co', level: 3 }, {}, '/api/level'), env({ KIT_FORM_ID: '9' }))
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ ok: true })
+    expect(calls).toHaveLength(2)
+    expect(calls[0]).toMatchObject({ method: 'GET', url: 'https://api.kit.com/v4/subscribers?email_address=a%2Bb%40c.co&status=all' })
+    expect(calls[1]).toEqual({
+      method: 'PUT',
+      url: 'https://api.kit.com/v4/subscribers/42',
+      body: { email_address: 'a+b@c.co', fields: { level: 'Intermediate, about N3' } },
+    })
+  })
+
+  it('never adds anyone: an email that isn’t on the list gets 404 and no update', async () => {
+    const calls = kitAnswers([200, { subscribers: [] }])
+    const res = await worker.fetch(post({ email: 'a@b.co', level: 1 }, {}, '/api/level'), env({ KIT_FORM_ID: '9' }))
+    expect(res.status).toBe(404)
+    expect(calls).toHaveLength(1)
+  })
+
+  it('says 502 and logs when Kit refuses the update', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    kitAnswers([200, { subscribers: [{ id: 42 }] }], [422, {}])
+    const res = await worker.fetch(post({ email: 'a@b.co', level: 1 }, {}, '/api/level'), env())
+    expect(res.status).toBe(502)
+    expect(log).toHaveBeenCalledWith('kit update', 422)
+  })
+
+  it('refuses a bad body, another site, and a GET, before calling Kit', async () => {
+    const calls = kitAnswers()
+    expect((await worker.fetch(post({ email: 'a@b.co' }, {}, '/api/level'), env())).status).toBe(400)
+    expect((await worker.fetch(post({ email: 'a@b.co', level: 1 }, { origin: 'https://evil.example' }, '/api/level'), env())).status).toBe(403)
+    expect((await worker.fetch(new Request('https://getkomichi.com/api/level'), env())).status).toBe(405)
+    expect(calls).toHaveLength(0)
+  })
+
+  it('shares the sign-up limit', async () => {
+    const calls = kitAnswers()
+    const res = await worker.fetch(
+      post({ email: 'a@b.co', level: 1 }, {}, '/api/level'),
+      env({ SIGNUP_LIMIT: { limit: async () => ({ success: false }) } }),
+    )
+    expect(res.status).toBe(429)
+    expect(calls).toHaveLength(0)
+  })
+})
+
 describe('POST /api/subscribe', () => {
+  it('signs up with no level, sending no level field', async () => {
+    const calls = kitReplies(201)
+    const res = await worker.fetch(post({ email: 'a@b.co', source: 'join' }), env())
+    expect(res.status).toBe(200)
+    expect(calls[0].body).toEqual({ email_address: 'a@b.co', fields: {} })
+  })
+
   it('adds the subscriber to Kit with the level, and says ok', async () => {
     const calls = kitReplies(201)
     const res = await worker.fetch(post({ email: 'a@b.co', level: 2 }), env())
