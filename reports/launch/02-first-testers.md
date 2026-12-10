@@ -5,19 +5,19 @@ This is research, not legal advice. Sources were read on 2026-12-09/10 (Japan ti
 The team's goal is now one thing: more people on the sign-up list from the landing page. Nothing is sent to them for now: no invite, no beta.
 
 ## Recommendation
-- **Four channels, all free, starting Tue Dec 15:**
+- **Three channels, all free, starting Tue Dec 15:**
   1. Personal notes to people you know who study Japanese, each asking them to pass it on.
-  2. A pinned post on your X account.
+  2. A pinned post on your X account, with screens of the app.
   3. One comment in r/LearnJapanese's Wednesday self-promo thread (Dec 16).
-  4. One thread in the WaniKani forum's Resources category (Dec 17).
 
   The Instagram posts already in progress carry the link too, but I don't count on them.
-- **Honest pace:** about 8 sign-ups (range 3–18) in Dec 15–21, then about 4 (range 1–10) in Dec 22–28. After that, 1–4 a week unless a post takes off. That makes about 12 by Dec 28, and about 20 likely around mid-January; in the low case about 8 by Jan 6. The holiday weeks may be slower, and I found no data for this audience. **Est.**
-- **Your time:** about 3 hours in the week of Dec 15, then about 15 minutes a day on replies. The Writer drafts every post and note. You post or send them yourself, from your own accounts.
-- **Lead with what anyone can use today:** N5 is free with no account. The sign-up is for hearing about the rest, so it must not promise an invite date (there isn't one now). Don't call it "invite-only".
-- **Before Dec 15, two checks** (neither needs a new review):
+- **Hold the WaniKani thread until the app opens.** The forum allows one thread per maker, for "an app or resource" people can use. A sign-up page with nothing to try would spend that one thread for few sign-ups, and it reads as promotion, which the forum asks makers to avoid. Posted on opening day, the same thread can point to something people can use.
+- **Honest pace:** about 6 sign-ups (range 2–14) in Dec 15–21, then about 3 (range 0–8) in Dec 22–28. After that, 1–3 a week unless a post takes off. That makes about 9 by Dec 28, and about 20 likely in late January; in the low case about 6 by Jan 6. With nothing to try yet, I expect fewer sign-ups per view than for a usable tool. The holiday weeks may be slower, and I found no data for this audience. **Est.**
+- **Your time:** about 2–3 hours in the week of Dec 15, then about 15 minutes a day on replies. The Writer drafts every post and note. You post or send them yourself, from your own accounts.
+- **The message:** join the list to hear when Komichi opens, plus what Komichi is (for example 2,013 kanji and 5,017 words). The app's address isn't public, so nothing in the posts can be used today. Give no date and don't say "invite-only". The Writer owns the words.
+- **Before Dec 15, two checks:**
   - **Kit's confirmation mail.** Every sign-up gets one, and Japan's email rule counts it as an ad mail. It must show the legal name, an opt-out line and a real address (reports/sales-law/10). The address-review decision is parked, so my pick is to **switch the confirmation mail off** in the Kit form for now. Then a sign-up triggers no mail, and nothing needs the name or an address until the first real mail. Kit still records when and how each person signed up, which is the consent record the law asks for. The guideline recommends double opt-in against fake sign-ups but doesn't require it (guideline 2(5), pp. 6–7). The Browser Operator's task 8 (which address Kit prints) still stands.
-  - **The landing page's "40% off, always".** All four channels send people to it. The 40% off review is parked, so the page keeps its current lines unless the Product Lead says otherwise. The smallest fix stays the one in 05-forty-percent-off.md.
+  - **The landing page's "40% off, always".** Every channel sends people to it. Your pick on the 40% off review settles it; the smallest fix is in 05-forty-percent-off.md.
 - **Dropped for now:**
   - @shigotojapan_ and the EJLX Discord: small or unverified reach.
   - Show HN: ties found (indirect).
@@ -28,22 +28,22 @@ Ranked by sign-ups per hour of your time. **Est.** = my estimate.
 
 | # | Channel | What you do, and when | Your time | Sign-ups (est.) | Rules for makers | Ties |
 |---|---|---|---|---|---|---|
-| 1 | People you know who study, or once studied, Japanese | Tue Dec 15–16: one short personal note each, from support@getkomichi.com once replying from it works, so your own address isn't shown. Say what Komichi is, that N5 is free with no account, and ask them to pass it to one learner. | 60–90 min once, then about 10 min a day on replies | 3–8 | None: personal messages | Email via Cloudflare: ties found (small), in use, kept |
-| 2 | Your X account | Tue Dec 15: one post saying what Komichi is, that N5 is free with no account, and the sign-up link, pinned to your profile. Then one short post a week with something real: a new word set, a fix, a screen. Reply to everyone. | 15 min a post, plus replies | 1–5 a week, depending on how many followers learn Japanese | Your own account | X Corp: ties found; in use, kept until Dec 2027 |
-| 3 | r/LearnJapanese, the Wednesday "Material Recs and Self-Promo" thread | Wed Dec 16: one comment saying what Komichi does for learners and that N5 is free. A standalone post only later, if the comment is well received. Check the live sidebar first. | 15 min, then replies | 0–5 | Creators use the Wednesday thread first | Reddit: no direct ties found |
-| 4 | WaniKani forum, Japanese Language › Resources | Thu Dec 17: one thread saying what Komichi is and that N5 is free with no account, with the sign-up link for the rest. Reply to every comment, and don't bump your own thread. | 20 min to post, then about 15 min a day for 3 days | 2–8 | Allowed: "If you made an app or resource, we would love to see it! Just make sure to only create one thread and not bump up your own post." | Tofugu LLC: no ties found |
+| 1 | People you know who study, or once studied, Japanese | Tue Dec 15–16: one short personal note each, from support@getkomichi.com once replying from it works, so your own address isn't shown. Say what Komichi is, ask them to join the list to hear when it opens, and to pass it to one learner. | 60–90 min once, then about 10 min a day on replies | 3–8 | None: personal messages | Email via Cloudflare: ties found (small), in use, kept |
+| 2 | Your X account | Tue Dec 15: one post saying what Komichi is, with a screen or two and the sign-up link, pinned to your profile. Then one short post a week with something real from the app: a word set, a screen, a short screen video. Reply to everyone. | 15 min a post, plus replies | 1–5 a week, depending on how many followers learn Japanese | Your own account | X Corp: ties found; in use, kept until Dec 2027 |
+| 3 | r/LearnJapanese, the Wednesday "Material Recs and Self-Promo" thread | Wed Dec 16: one comment saying what Komichi does for learners, with the sign-up link. A standalone post only once the app opens. Check the live sidebar first. | 15 min, then replies | 0–3 | Creators use the Wednesday thread first | Reddit: no direct ties found |
+| Later | WaniKani forum, Japanese Language › Resources | **On the day the app opens**, not now: one thread saying what Komichi is, with the app's address. Reply to every comment, and don't bump your own thread. | 20 min to post, then about 15 min a day for 3 days | 2–8 once there's something to try | Allowed: "If you made an app or resource, we would love to see it! Just make sure to only create one thread and not bump up your own post." | Tofugu LLC: no ties found |
 | — | Instagram (posts already in progress; the Reels are due Dec 16) | The sign-up link in the bio and captions from Dec 15 | Already planned | 0–3 a week | Your own account | Meta: ties found; in use, kept until Dec 2027 |
 
-The forum dates are a day apart, so you can answer each before the next goes out.
+The personal notes and the X post come a day before the Reddit comment, so you can answer the first replies before it goes out.
 
 ## Timeline (Japan time)
 - **By Mon Dec 14:** Kit's confirmation mail switched off (or footer settled); the Writer's drafts ready.
 - **Tue Dec 15:** the pinned X post; personal notes begin; the Instagram link goes live.
 - **Wed Dec 16:** the r/LearnJapanese weekly-thread comment.
-- **Thu Dec 17:** the WaniKani Resources thread.
-- **Dec 17–20:** reply to every comment and note.
+- **Dec 16–20:** reply to every comment and note.
+- **Opening day (no date yet):** the WaniKani Resources thread.
 - **Wed Dec 23:** a second X post with something real.
-- **Wed Dec 30:** count sign-ups. If there are fewer than 12, do one more personal round (people's friends) rather than posting again in the same places.
+- **Wed Dec 30:** count sign-ups. If there are fewer than 9, do one more personal round (people's friends) rather than posting again in the same places.
 
 ## Evidence
 | Point | Evidence | Source |
