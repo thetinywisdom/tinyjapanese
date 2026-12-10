@@ -18,8 +18,8 @@ const a = 'text-primary underline underline-offset-2 outline-none focus-visible:
 export const SHORT: ReactNode = (
   <>
     The short version: You don’t need an account to learn, and Komichi doesn’t track you. Your progress stays on your device. We only get your email
-    if you give it to us, and we use it for your invite and a few beta updates. We count website visits and a few steps in the app as daily totals,
-    and you can turn this off.
+    if you give it to us, and we use it to send you news about Komichi, including when it opens and when paid plans open. We count website visits and
+    a few steps in the app as daily totals, and you can turn this off.
   </>
 )
 
@@ -52,13 +52,14 @@ export const SECTIONS: Section[] = [
     ),
   },
   {
-    title: '3. Joining the beta',
+    title: '3. Joining the list',
     body: (
       <>
         <p>
-          When you ask for an invite, you give us your email and your level (one of 5 choices). We send them to Kit (United States), the service that
-          sends our emails. We use them to send your invite and a few beta updates, nothing else. Your email passes through our server on its way to
-          Kit, but we don’t store it there.
+          When you join the list, you give us your email and your level (one of 5 choices, picked by you or by the level check). We send them to Kit
+          (United States), the service that sends our emails. We use them to send you news about Komichi, including when it opens and when paid plans
+          open, nothing else. Joining doesn’t send you an email right away. Your email passes through our server on its way to Kit, but we don’t store
+          it there.
         </p>
         <p>Every email has a one-click unsubscribe link. We keep your email until you unsubscribe or ask us to delete it.</p>
       </>
@@ -189,7 +190,7 @@ export const SECTIONS: Section[] = [
     title: '9. Why we can use it',
     body: (
       <ul>
-        <li>Your email for the beta: you asked us to, and you can unsubscribe at any time.</li>
+        <li>Your email and level for the list: you asked to join, and you can unsubscribe at any time.</li>
         <li>Visit logs: to keep the site working and safe.</li>
         <li>Visit and lesson counts: to see what helps people learn and what to improve.</li>
       </ul>

@@ -3,7 +3,14 @@
 // Generated from the landing page canvas (Round 11): the page's state and behaviour.
 // Hand-edited since: suDone sends the sign-up (sendSignup) before it says "You're on the list".
 import { sendSignup } from '../signup'
+import { emailProblem, suggestEmail } from '../email'
 import { browserSaysNo, count, setTurnedOff, turnedOff } from '../count'
+
+// Kit's confirmation email is off, so joining sends nothing right away. If it's turned on, this becomes
+// 'Check your email to confirm. Then I’ll email you when Komichi opens.', and the privacy page's section 3 changes with it.
+var DONE_BODY = 'I’ll email you when Komichi opens.'
+var EM_MSG = { empty: 'Add an email I can write to.', dot: 'Check the part after the @, like gmail.com.' }
+var CONSENT = 'I’ll email you news about Komichi, including when it opens and when paid plans open. You can unsubscribe with one click.'
 export default function makeLogic(DCLogic) {
 var LV_STAIR = [{"text": "あ", "level": "Hiragana", "options": ["o", "a", "me"], "answer": "a", "romaji": "a"}, {"text": "カ", "level": "Katakana", "options": ["ra", "ka", "wa"], "answer": "ka", "romaji": "ka"}, {"text": "毎日", "level": "N5", "options": ["まいあさ", "まいにち", "なんにち"], "answer": "まいにち", "meaning": "every day"}, {"text": "運動", "level": "N4", "options": ["うんてん", "うんどう", "うんよう"], "answer": "うんどう", "meaning": "exercise"}, {"text": "情報", "level": "N3", "options": ["じょうほう", "じょうぶ", "しょうほう"], "answer": "じょうほう", "meaning": "information"}, {"text": "構造", "level": "N2", "options": ["こうそう", "こうぞく", "こうぞう"], "answer": "こうぞう", "meaning": "structure"}, {"text": "頻繁", "level": "N1", "options": ["ひんぱん", "ひんばん", "びんぱん"], "answer": "ひんぱん", "meaning": "frequent"}];
 var LV_N = 7, LV_SIZE = 96, LV_DX = 115, LV_DY = 31, LV_T = 72, LV_K = 34 / 96, LV_START_MAX = 6;
@@ -430,16 +437,22 @@ class Component extends DCLogic {
     var ERRI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>';
     if (this.state.joined) {
       // "You're on the list" shows once, in the form that was used.
-      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>' : '';
+      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You’re on the list.</div><p>' + DONE_BODY + '</p></div>' : '';
       return;
     }
-    f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email I can write to.</span></p><button type="button" class="rbtn13 press">Get your invite</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
-    var inp = f.querySelector('input'), btn = f.querySelector('button'), err = f.querySelector('.rerr13'), eml = f.querySelector('.emerr14');
+    f.innerHTML = '<p class="rlead13">Join the list, and I’ll email you when Komichi opens.</p><label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email I can write to.</span></p><p class="emtyp14" id="emct14" hidden>Did you mean <button type="button" class="sulink11"></button>?</p><p class="emok14">' + CONSENT + '</p><button type="button" class="rbtn13 press">Join the list</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
+    var inp = f.querySelector('input'), btn = f.querySelector('.rbtn13'), err = f.querySelector('.rerr13'), eml = f.querySelector('.emerr14');
+    var typ = f.querySelector('.emtyp14'), typBtn = typ.querySelector('button'), typFor = null;
+    typBtn.onclick = function () { inp.value = typBtn.textContent; typ.hidden = true; typFor = null; inp.removeAttribute('aria-describedby'); inp.focus(); };
     var other = document.querySelector('#emh11'); if (other && other.value) inp.value = other.value;
     var go = function () {
-      var bad = !inp.value || !inp.checkValidity();
+      var bad = emailProblem(inp.value, inp.checkValidity());
       eml.hidden = !bad; inp.setAttribute('aria-invalid', bad ? 'true' : 'false');
-      if (bad) { inp.setAttribute('aria-describedby', 'emec14'); inp.focus(); return; }
+      if (bad) { eml.querySelector('span').textContent = EM_MSG[bad]; typ.hidden = true; inp.setAttribute('aria-describedby', 'emec14'); inp.focus(); return; }
+      // A likely typo in the mail service gets one "Did you mean …?"; pressing again sends the address as typed.
+      var fix = suggestEmail(inp.value);
+      if (fix && typFor !== inp.value) { typFor = inp.value; typBtn.textContent = fix; typ.hidden = false; inp.setAttribute('aria-describedby', 'emct14'); inp.focus(); return; }
+      typ.hidden = true;
       inp.removeAttribute('aria-describedby');
       if (me.state.suBusy) return;
       count('signup-start');
@@ -462,8 +475,13 @@ class Component extends DCLogic {
   suNext(sc) {
     var el = this.suInput(sc); if (!el) return;
     // A missing or mistyped email gets Komichi's own line under the field, not the browser's bubble.
-    if (!el.value || !el.checkValidity()) { this.setState(sc === 'h' ? { emErrh: true } : { emErrf: true }); el.focus(); return; }
-    this.setState(sc === 'h' ? { emErrh: false } : { emErrf: false });
+    var E = sc === 'h' ? 'emErrh' : 'emErrf', T = sc === 'h' ? 'typoh' : 'typof', st = {};
+    var bad = emailProblem(el.value, el.checkValidity());
+    if (bad) { st[E] = bad; st[T] = null; this.setState(st); el.focus(); return; }
+    // A likely typo in the mail service gets one "Did you mean …?"; pressing again sends the address as typed.
+    var fix = suggestEmail(el.value), t = this.state[T];
+    if (fix && !(t && t.for === el.value)) { st[E] = false; st[T] = { for: el.value, fix: fix }; this.setState(st); el.focus(); return; }
+    st[E] = false; st[T] = null; this.setState(st);
     count('signup-start');
     var other = this.suInput(sc === 'h' ? 'f' : 'h'); if (other) other.value = el.value;
     // The level check already answered "Where are you now?".
@@ -471,6 +489,10 @@ class Component extends DCLogic {
     this.setState({ su: 'level', suEmail: el.value });
     this.focusSoon((sc === 'h' ? '#invite' : '#join') + ' .chip5');
     if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
+  }
+  typoUse(sc) {
+    var el = this.suInput(sc), T = sc === 'h' ? 'typoh' : 'typof', t = this.state[T], st = {}; if (!el || !t) return;
+    el.value = t.fix; st[T] = null; this.setState(st); el.focus();
   }
   suBack(sc) {
     this.setState({ su: 'email', suErr: false, lvErr: false }); var me = this;
@@ -601,7 +623,9 @@ class Component extends DCLogic {
     G = s.wf ? GW : GN;
     var LVV = this.lvVals();
     return Object.assign(LVV, {
-      suE: s.su === 'email' ? '' : 'display:none', suLevel: s.su === 'level', suEmail: s.suEmail, suNo: s.suBusy ? 'true' : 'false', emErrh: !!s.emErrh, emErrf: !!s.emErrf, emInvh: s.emErrh ? 'true' : 'false', emInvf: s.emErrf ? 'true' : 'false', emDbh: s.emErrh ? 'emeh14' : '', emDbf: s.emErrf ? 'emef14' : '', lvErr: !!s.lvErr, lvDbh: s.lvErr ? 'lveh14' : '', lvDbf: s.lvErr ? 'lvef14' : '', suBusy: s.suBusy ? 'true' : 'false', suErr: !!s.suErr, onLvKey: (e) => this.lvKey(e),
+      suE: s.su === 'email' ? '' : 'display:none', suLevel: s.su === 'level', suEmail: s.suEmail, suNo: s.suBusy ? 'true' : 'false', emErrh: !!s.emErrh, emErrf: !!s.emErrf, emInvh: s.emErrh ? 'true' : 'false', emInvf: s.emErrf ? 'true' : 'false', emDbh: s.emErrh ? 'emeh14' : s.typoh ? 'emth14' : '', emDbf: s.emErrf ? 'emef14' : s.typof ? 'emtf14' : '',
+      emMsgh: EM_MSG[s.emErrh] || EM_MSG.empty, emMsgf: EM_MSG[s.emErrf] || EM_MSG.empty, doneBody: DONE_BODY,
+      typoOnh: !!s.typoh, typoh: s.typoh ? s.typoh.fix : '', onTypoh: () => this.typoUse('h'), typoOnf: !!s.typof, typof: s.typof ? s.typof.fix : '', onTypof: () => this.typoUse('f'), lvErr: !!s.lvErr, lvDbh: s.lvErr ? 'lveh14' : '', lvDbf: s.lvErr ? 'lvef14' : '', suBusy: s.suBusy ? 'true' : 'false', suErr: !!s.suErr, onLvKey: (e) => this.lvKey(e),
       onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
       onSuNextf: () => this.suNext('f'), onSuBackf: () => this.suBack('f'), onSuDonef: () => this.suDone('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } },
 

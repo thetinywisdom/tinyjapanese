@@ -5,7 +5,7 @@ const SITE = 'http://localhost:4174/'
 async function toStepTwo(page: Page) {
   const join = page.locator('#join')
   await join.getByRole('textbox', { name: 'Your email' }).fill('learner@example.com')
-  await join.getByRole('button', { name: 'Get your invite' }).click()
+  await join.getByRole('button', { name: 'Join the list' }).click()
   await join.getByRole('radio', { name: 'Beginner, about N5–N4' }).click()
 }
 
@@ -62,7 +62,7 @@ test('the level check’s result signs you up with the level it found', async ({
   await checkToN5(page)
   const check = page.locator('#chk13')
   await check.getByRole('textbox', { name: 'Your email' }).fill('learner@example.com')
-  await check.getByRole('button', { name: 'Get your invite' }).click()
+  await check.getByRole('button', { name: 'Join the list' }).click()
   await expect(check.getByText(/You.re on the list/)).toBeVisible()
   expect(sent).toEqual({ email: 'learner@example.com', level: 1 })
 })
@@ -78,20 +78,66 @@ test('the first screen is the level check, with no email form above it; the last
   await expect(page.getByRole('heading', { name: 'You’d start with hiragana, the first kana.' })).toBeVisible()
   await expect(page.locator('#emh11')).toBeHidden()
   await page.locator('#emf11').fill('learner@example.com')
-  await page.locator('#join').getByRole('button', { name: 'Get your invite' }).click()
+  await page.locator('#join').getByRole('button', { name: 'Join the list' }).click()
   await expect(page.locator('#join').getByText(/You.re on the list/)).toBeVisible()
   expect(sent).toEqual({ email: 'learner@example.com', level: 0 })
 })
 
 test('errors show under the field in words, not red', async ({ page }) => {
   await page.goto(SITE)
-  await page.locator('#join').getByRole('button', { name: 'Get your invite' }).click()
+  await page.locator('#join').getByRole('button', { name: 'Join the list' }).click()
   await expect(page.locator('#join').getByText('Add an email I can write to.')).toBeVisible()
   await expect(page.locator('#emf11')).toHaveAttribute('aria-invalid', 'true')
   await page.locator('#emf11').fill('learner@example.com')
-  await page.locator('#join').getByRole('button', { name: 'Get your invite' }).click()
+  await page.locator('#join').getByRole('button', { name: 'Join the list' }).click()
   await page.locator('#join').getByRole('button', { name: 'Finish sign-up' }).click()
   await expect(page.locator('#join').getByText('Choose where you are now')).toBeVisible()
+})
+
+test('no dot after the @ gets its own line, and a mistyped mail service gets one “Did you mean”', async ({ page }) => {
+  let sent: unknown = null
+  await page.route('**/api/subscribe', (route) => {
+    sent = route.request().postDataJSON()
+    return route.fulfill({ json: { ok: true } })
+  })
+  await page.goto(SITE)
+  const join = page.locator('#join')
+  const field = page.locator('#emf11')
+  await field.fill('learner@gmail')
+  await join.getByRole('button', { name: 'Join the list' }).click()
+  await expect(join.getByText('Check the part after the @, like gmail.com.')).toBeVisible()
+  await field.fill('learner@gmial.com')
+  await join.getByRole('button', { name: 'Join the list' }).click()
+  await expect(join.getByText('Did you mean')).toBeVisible()
+  await expect(field).toHaveAttribute('aria-describedby', 'emtf14')
+  await join.getByRole('button', { name: 'learner@gmail.com' }).click()
+  await expect(field).toHaveValue('learner@gmail.com')
+  await expect(join.getByText('Did you mean')).toHaveCount(0)
+  await join.getByRole('button', { name: 'Join the list' }).click()
+  await join.getByRole('radio', { name: 'Beginner, about N5–N4' }).click()
+  await join.getByRole('button', { name: 'Finish sign-up' }).click()
+  await expect(join.getByText('You’re on the list.')).toBeVisible()
+  expect(sent).toEqual({ email: 'learner@gmail.com', level: 2 })
+})
+
+test('“Did you mean” never blocks: pressing again sends the address as typed', async ({ page }) => {
+  let sent: unknown = null
+  await page.route('**/api/subscribe', (route) => {
+    sent = route.request().postDataJSON()
+    return route.fulfill({ json: { ok: true } })
+  })
+  await page.goto(SITE)
+  await page.locator('#chk13').getByRole('button', { name: 'I can’t read kana yet' }).click()
+  const check = page.locator('#chk13')
+  await expect(check.getByText('Join the list, and I’ll email you when Komichi opens.')).toBeVisible()
+  await check.getByRole('textbox', { name: 'Your email' }).fill('learner@hotmial.com')
+  await check.getByRole('button', { name: 'Join the list' }).click()
+  await expect(check.getByText('Did you mean')).toBeVisible()
+  expect(sent).toBeNull()
+  await check.getByRole('button', { name: 'Join the list' }).click()
+  await expect(check.getByText('You’re on the list.')).toBeVisible()
+  await expect(check.getByText('I’ll email you when Komichi opens.')).toBeVisible()
+  expect(sent).toEqual({ email: 'learner@hotmial.com', level: 0 })
 })
 
 test('the page sets no cookies, before or after a sign-up (the Privacy page says so)', async ({ page, context }) => {
@@ -100,7 +146,7 @@ test('the page sets no cookies, before or after a sign-up (the Privacy page says
   expect(await context.cookies()).toEqual([])
   const join = page.locator('#join')
   await join.getByRole('textbox', { name: 'Your email' }).fill('learner@example.com')
-  await join.getByRole('button', { name: 'Get your invite' }).click()
+  await join.getByRole('button', { name: 'Join the list' }).click()
   await join.getByRole('radio', { name: 'Beginner, about N5–N4' }).click()
   await join.getByRole('button', { name: 'Finish sign-up' }).click()
   await expect(join.getByText(/You.re on the list/)).toBeVisible()
