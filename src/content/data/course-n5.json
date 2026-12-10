@@ -2135,7 +2135,7 @@
      "example": {
       "word": "以上",
       "reading": "いじょう",
-      "meaning": "not less than ...; ... and over",
+      "meaning": "not less than …; … and over",
       "furigana": [
        [
         "以",
@@ -4193,10 +4193,6 @@
    ],
    "parts": [
     {
-     "char": "母",
-     "name": "mother"
-    },
-    {
      "char": "毋",
      "name": "do not"
     }
@@ -5006,10 +5002,6 @@
     {
      "char": "米",
      "name": "rice"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     },
     {
      "char": "木",

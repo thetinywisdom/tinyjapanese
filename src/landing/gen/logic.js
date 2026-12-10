@@ -5,7 +5,7 @@
 import { sendSignup } from '../signup'
 import { browserSaysNo, count, setTurnedOff, turnedOff } from '../count'
 export default function makeLogic(DCLogic) {
-var LV_STAIR = [{"text": "あ", "level": "Hiragana", "options": ["o", "a", "me"], "answer": "a", "romaji": "a"}, {"text": "カ", "level": "Katakana", "options": ["ra", "ka", "wa"], "answer": "ka", "romaji": "ka"}, {"text": "毎日", "level": "N5", "options": ["まいあさ", "まいにち", "なんにち"], "answer": "まいにち", "meaning": "every day"}, {"text": "運動", "level": "N4", "options": ["うんてん", "うんどう", "うんよう"], "answer": "うんどう", "meaning": "exercise"}, {"text": "情報", "level": "N3", "options": ["じょうほう", "じょうぶ", "しょうほう"], "answer": "じょうほう", "meaning": "information"}, {"text": "構造", "level": "N2", "options": ["こうそう", "こうぞく", "こうぞう"], "answer": "こうぞう", "meaning": "structure"}, {"text": "曖昧", "level": "N1", "options": ["あいまい", "えいまい", "あいみ"], "answer": "あいまい", "meaning": "vague"}];
+var LV_STAIR = [{"text": "あ", "level": "Hiragana", "options": ["o", "a", "me"], "answer": "a", "romaji": "a"}, {"text": "カ", "level": "Katakana", "options": ["ra", "ka", "wa"], "answer": "ka", "romaji": "ka"}, {"text": "毎日", "level": "N5", "options": ["まいあさ", "まいにち", "なんにち"], "answer": "まいにち", "meaning": "every day"}, {"text": "運動", "level": "N4", "options": ["うんてん", "うんどう", "うんよう"], "answer": "うんどう", "meaning": "exercise"}, {"text": "情報", "level": "N3", "options": ["じょうほう", "じょうぶ", "しょうほう"], "answer": "じょうほう", "meaning": "information"}, {"text": "構造", "level": "N2", "options": ["こうそう", "こうぞく", "こうぞう"], "answer": "こうぞう", "meaning": "structure"}, {"text": "頻繁", "level": "N1", "options": ["ひんぱん", "ひんばん", "びんぱん"], "answer": "ひんぱん", "meaning": "frequent"}];
 var LV_N = 7, LV_SIZE = 96, LV_DX = 115, LV_DY = 31, LV_T = 72, LV_K = 34 / 96, LV_START_MAX = 6;
 var LV_WM = { left: -149.25, top: 114, nameLeft: -22.75, nameWidth: 172 }, LV_NAME_H = (172 * 1563) / 6903;
 var LV_TOTALS = { kana: 208, N5: 79, N4: 166, N3: 367, N2: 363, N1: 1037 };
@@ -331,7 +331,7 @@ class Component extends DCLogic {
       { t: '運動', o: ['うんてん', 'うんどう', 'うんよう'], a: 'うんどう', m: 'N4' },
       { t: '情報', o: ['じょうほう', 'じょうぶ', 'しょうほう'], a: 'じょうほう', m: 'N3' },
       { t: '構造', o: ['こうそう', 'こうぞく', 'こうぞう'], a: 'こうぞう', m: 'N2' },
-      { t: '曖昧', o: ['あいまい', 'えいまい', 'あいみ'], a: 'あいまい', m: 'N1' }
+      { t: '頻繁', o: ['ひんぱん', 'ひんばん', 'びんぱん'], a: 'ひんぱん', m: 'N1' }
     ];
     var STEPS = ['Kana', 'N5', 'N4', 'N3', 'N2', 'N1'];
     var CK = '<svg class="ck13" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

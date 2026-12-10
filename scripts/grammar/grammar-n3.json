@@ -3,7 +3,7 @@
   "id": "n3-okage-de",
   "level": "N3",
   "pattern": "〜おかげで",
-  "meaning": "thanks to, because of (good result)",
+  "meaning": "thanks to, because of (a good result)",
   "attach": "noun + の / plain form (な-adjective + な) + おかげで",
   "note": "For a bad result use 〜せいで; おかげで with a bad result sounds sarcastic.",
   "examples": [
@@ -319,7 +319,7 @@
   "level": "N3",
   "pattern": "いくら〜ても",
   "meaning": "no matter how (much)",
-  "attach": "いくら + verb て form + も; い-adjective + くても; noun / な-adjective + でも",
+  "attach": "いくら + verb て form / い-adjective くて + も; noun / な-adjective + でも",
   "note": "Same meaning as どんなに〜ても; いくら on its own asks \"how much\".",
   "examples": [
    {
@@ -363,7 +363,7 @@
   "id": "n3-amari-ni-mo",
   "level": "N3",
   "pattern": "あまりに(も)",
-  "meaning": "too, excessively",
+  "meaning": "too, excessively, so ... that",
   "attach": "あまりに(も) + adjective / verb",
   "note": "Unlike あまり〜ない (not very), it means \"too much\"; often paired with 〜すぎる.",
   "examples": [
@@ -633,7 +633,7 @@
   "id": "n3-sei-de",
   "level": "N3",
   "pattern": "〜せいで・〜せいだ",
-  "meaning": "because of, due to (a bad result)",
+  "meaning": "because (of), due to (a bad result)",
   "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + せいで・せいだ",
   "note": "Used to blame something for a bad result; for a good one, use おかげで.",
   "examples": [
@@ -813,7 +813,7 @@
   "id": "n3-chuu-juu",
   "level": "N3",
   "pattern": "〜中・〜中",
-  "meaning": "during, in the middle of; throughout, all over",
+  "meaning": "during, in the middle of; throughout",
   "attach": "noun + 中 (during) / noun + 中 (all through)",
   "note": "Read ちゅう for \"during, in the middle of\" (会議中, 午前中) and じゅう for \"all through\" a whole time or place (一日中, 世界中).",
   "examples": [
@@ -1263,7 +1263,7 @@
   "id": "n3-nakanaka",
   "level": "N3",
   "pattern": "なかなか",
-  "meaning": "quite, rather, pretty",
+  "meaning": "quite, pretty, (not) easily",
   "attach": "なかなか + adjective; なかなかの + noun; なかなか + negative verb (not easily)",
   "note": "With a positive it praises (better than expected); with a negative it means \"not easily.\"",
   "examples": [
@@ -1533,7 +1533,7 @@
   "id": "n3-wa-mochiron",
   "level": "N3",
   "pattern": "〜はもちろん",
-  "meaning": "not to mention, of course",
+  "meaning": "not to mention, not only ... but also, of course",
   "attach": "noun + はもちろん, (another noun) + も",
   "note": "Names the obvious case first, then adds a further one with も.",
   "examples": [
@@ -1713,7 +1713,7 @@
   "id": "n3-moshimo-tara",
   "level": "N3",
   "pattern": "もしも〜たら",
-  "meaning": "if by any chance",
+  "meaning": "if, if by any chance",
   "attach": "もしも + verb たら form; noun / な-adjective + だったら (polite: でしたら)",
   "note": "A stronger もし that stresses the situation is unlikely.",
   "examples": [
@@ -1848,7 +1848,7 @@
   "id": "n3-n-datte",
   "level": "N3",
   "pattern": "〜んだって",
-  "meaning": "I heard that, apparently",
+  "meaning": "I hear that, apparently",
   "attach": "plain form + んだって; な-adjective / noun + な + んだって",
   "note": "Casual hearsay, like そうだ; with a rising tone it checks something you heard.",
   "examples": [
@@ -1938,7 +1938,7 @@
   "id": "n3-you-to-suru",
   "level": "N3",
   "pattern": "〜ようとする",
-  "meaning": "try to, be about to",
+  "meaning": "try (to), be about to",
   "attach": "verb volitional form + とする",
   "note": "An effort that may not succeed, unlike てみる (try and see). With things nobody does on purpose, or in 〜ようとしたとき, it means \"about to\".",
   "examples": [
@@ -1983,7 +1983,7 @@
   "id": "n3-kuse-ni",
   "level": "N3",
   "pattern": "〜くせに",
-  "meaning": "even though (with blame)",
+  "meaning": "even though, although (with blame)",
   "attach": "verb / い-adjective plain form, な-adjective + な, noun + の + くせに",
   "note": "Like のに but with blame or scorn; used about others, not yourself.",
   "examples": [
@@ -2118,7 +2118,7 @@
   "id": "n3-kakeru",
   "level": "N3",
   "pattern": "〜かける・〜かけ",
-  "meaning": "half-done, about to, start to",
+  "meaning": "half-done, start to, be about to",
   "attach": "verb ます stem + かける; ます stem + かけ + の + noun",
   "note": "Something has started but is not finished; 読みかけの本 is a half-read book.",
   "examples": [
@@ -2163,7 +2163,7 @@
   "id": "n3-gimi",
   "level": "N3",
   "pattern": "〜気味",
-  "meaning": "a touch of, slightly, a bit",
+  "meaning": "a touch of, slightly, -ish",
   "attach": "noun / verb ます stem + 気味",
   "note": "Usually for something unwelcome, like 風邪気味 (a slight cold).",
   "examples": [
@@ -2433,7 +2433,7 @@
   "id": "n3-amari",
   "level": "N3",
   "pattern": "〜あまり(に)",
-  "meaning": "so much that, out of too much",
+  "meaning": "so ... that, out of too much",
   "attach": "noun + の / な-adjective + な / verb plain form + あまり(に)",
   "note": "Mostly with feelings (喜び, 心配); the result is something extreme.",
   "examples": [
@@ -2748,7 +2748,7 @@
   "id": "n3-saichuu-ni",
   "level": "N3",
   "pattern": "〜最中に",
-  "meaning": "in the middle of, right while",
+  "meaning": "in the middle of, (right) while",
   "attach": "noun + の / verb ている form + 最中に",
   "note": "Usually something happens to interrupt the ongoing action.",
   "examples": [
@@ -3063,7 +3063,7 @@
   "id": "n3-sono-tame-ni",
   "level": "N3",
   "pattern": "そのため(に)",
-  "meaning": "for that reason, because of that, so",
+  "meaning": "for that reason, as a result, because (of that)",
   "attach": "at the start of a sentence or clause: [cause]、そのため(に) [result]",
   "note": "Sounds formal and written; in conversation だから is more common.",
   "examples": [
@@ -3333,7 +3333,7 @@
   "id": "n3-ta-totan-ni",
   "level": "N3",
   "pattern": "〜たとたん(に)",
-  "meaning": "just as, the moment (that)",
+  "meaning": "just as, the moment (that), as soon as",
   "attach": "verb た form + とたん(に)",
   "note": "The second part is something sudden or unexpected, not your own planned next step.",
   "examples": [
@@ -3423,7 +3423,7 @@
   "id": "n3-ppoi",
   "level": "N3",
   "pattern": "〜っぽい",
-  "meaning": "-ish, -like; tends to",
+  "meaning": "-ish, -like; tend to",
   "attach": "verb ます stem / noun / い-adjective stem + っぽい",
   "note": "On a verb stem it means \"tends to\" (忘れっぽい); on a noun or color it means \"-ish\" (黒っぽい).",
   "examples": [
@@ -3918,7 +3918,7 @@
   "id": "n3-to-iu-yori",
   "level": "N3",
   "pattern": "〜というより",
-  "meaning": "rather than, more ... than",
+  "meaning": "rather (than), more ... than",
   "attach": "noun / な-adjective stem / plain form + というより",
   "note": "Often followed by むしろ: A というよりむしろ B, \"not so much A as B.\"",
   "examples": [
@@ -3963,7 +3963,7 @@
   "id": "n3-to-tomo-ni",
   "level": "N3",
   "pattern": "〜と共に",
-  "meaning": "together with, along with, as",
+  "meaning": "together (with), along with, as",
   "attach": "noun + と共に; verb dictionary form + と共に",
   "note": "A more formal と一緒に; with time or change it means \"as\": 年とともに.",
   "examples": [
@@ -4008,7 +4008,7 @@
   "id": "n3-to-itte-mo",
   "level": "N3",
   "pattern": "〜といっても",
-  "meaning": "although, even if one says",
+  "meaning": "although, though one may say",
   "attach": "noun / plain form + といっても",
   "note": "Says the word does not tell the whole story: it is less than you might think, or covers many kinds.",
   "examples": [
@@ -4458,7 +4458,7 @@
   "id": "n3-ni-tsurete",
   "level": "N3",
   "pattern": "〜につれて",
-  "meaning": "as ..., (so) ...",
+  "meaning": "as (one thing changes, so does another); the more ..., the more ...",
   "attach": "verb dictionary form / noun + につれて",
   "note": "Both halves are gradual changes that move together.",
   "examples": [
@@ -4953,7 +4953,7 @@
   "id": "n3-mushiro",
   "level": "N3",
   "pattern": "むしろ",
-  "meaning": "rather, if anything",
+  "meaning": "rather, rather than, if anything",
   "attach": "A より(も) むしろ B; also 〜というより むしろ",
   "note": "Picks the second option as the better fit, often after より.",
   "examples": [
@@ -5043,7 +5043,7 @@
   "id": "n3-wake-ga-nai",
   "level": "N3",
   "pattern": "〜わけがない",
-  "meaning": "there's no way that, cannot be",
+  "meaning": "no way (that), cannot be",
   "attach": "verb / い-adjective plain form + わけがない; な-adjective + な; noun + の / な / である",
   "note": "In speech が is often dropped: 分かるわけない.",
   "examples": [
@@ -5088,7 +5088,7 @@
   "id": "n3-wake-da",
   "level": "N3",
   "pattern": "〜わけだ",
-  "meaning": "that's why, no wonder, so",
+  "meaning": "no wonder, that means, so",
   "attach": "verb / い-adjective plain form + わけだ; な-adjective + な; noun + な / である / という",
   "note": "Draws a conclusion that follows naturally; 道理で〜わけだ means \"no wonder\".",
   "examples": [
@@ -5403,7 +5403,7 @@
   "id": "n3-kara-iu-to",
   "level": "N3",
   "pattern": "〜から言うと",
-  "meaning": "in terms of, from the point of view of",
+  "meaning": "in terms of, judging from",
   "attach": "noun + から言うと (also から言えば, から言って)",
   "note": "Names the angle you judge from; common with 観点, 立場, 経験.",
   "examples": [
@@ -5808,7 +5808,7 @@
   "id": "n3-ni-shite-mo",
   "level": "N3",
   "pattern": "〜にしても",
-  "meaning": "even if, whatever",
+  "meaning": "even if, no matter what",
   "attach": "verb plain form / noun + にしても",
   "note": "With a question word it means \"whatever\": 何をするにしても.",
   "examples": [

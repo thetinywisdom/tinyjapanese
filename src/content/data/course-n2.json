@@ -1197,7 +1197,7 @@
   {
    "char": "算",
    "level": "N2",
-   "meaning": "calculate; count",
+   "meaning": "calculate; calculation; count",
    "readings": [
     {
      "kind": "on",
@@ -1329,10 +1329,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 2,
@@ -3314,6 +3310,63 @@
    ]
   },
   {
+   "char": "農",
+   "level": "N2",
+   "meaning": "agriculture; farmers",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "のう",
+     "example": {
+      "word": "農業",
+      "reading": "のうぎょう",
+      "meaning": "agriculture",
+      "furigana": [
+       [
+        "農",
+        "のう"
+       ],
+       [
+        "業",
+        "ぎょう"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 3,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "のう"
+    }
+   ]
+  },
+  {
    "char": "階",
    "level": "N2",
    "meaning": "floor; story; stairs",
@@ -3434,7 +3487,7 @@
   {
    "char": "拾",
    "level": "N2",
-   "meaning": "pick up; gather",
+   "meaning": "pick (up); gather",
    "readings": [
     {
      "kind": "kun",
@@ -3729,6 +3782,82 @@
    ]
   },
   {
+   "char": "祭",
+   "level": "N2",
+   "meaning": "festival; celebration; worship",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "まつり",
+     "example": {
+      "word": "祭り",
+      "reading": "まつり",
+      "meaning": "festival",
+      "furigana": [
+       [
+        "祭",
+        "まつ"
+       ],
+       [
+        "り"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "さい",
+     "example": {
+      "word": "祭日",
+      "reading": "さいじつ",
+      "meaning": "national holiday",
+      "furigana": [
+       [
+        "祭",
+        "さい"
+       ],
+       [
+        "日",
+        "じつ"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "示",
+     "name": "altar"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    },
+    {
+     "char": "小",
+     "name": "small"
+    },
+    {
+     "char": "癶",
+     "name": "footsteps"
+    }
+   ],
+   "grade": 3,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "まつり"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "さい"
+    }
+   ]
+  },
+  {
    "char": "緑",
    "level": "N2",
    "meaning": "green",
@@ -3788,10 +3917,6 @@
     {
      "char": "水",
      "name": "water"
-    },
-    {
-     "char": "隶",
-     "name": "slave"
     }
    ],
    "grade": 3,
@@ -3810,25 +3935,29 @@
    ]
   },
   {
-   "char": "農",
+   "char": "鉄",
    "level": "N2",
-   "meaning": "agriculture; farmers",
+   "meaning": "iron",
    "readings": [
     {
      "kind": "on",
-     "kana": "のう",
+     "kana": "てつ",
      "example": {
-      "word": "農業",
-      "reading": "のうぎょう",
-      "meaning": "agriculture",
+      "word": "地下鉄",
+      "reading": "ちかてつ",
+      "meaning": "subway; metro",
       "furigana": [
        [
-        "農",
-        "のう"
+        "地",
+        "ち"
        ],
        [
-        "業",
-        "ぎょう"
+        "下",
+        "か"
+       ],
+       [
+        "鉄",
+        "てつ"
        ]
       ]
      }
@@ -3836,37 +3965,29 @@
    ],
    "parts": [
     {
-     "char": "｜",
-     "name": "line"
+     "char": "ノ",
+     "name": "slash"
     },
     {
-     "char": "衣",
-     "name": "clothes"
+     "char": "金",
+     "name": "metal"
     },
     {
-     "char": "一",
-     "name": "one"
+     "char": "二",
+     "name": "two"
     },
     {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
+     "char": "大",
+     "name": "big"
     }
    ],
    "grade": 3,
    "teachable": true,
    "highlights": [
     {
-     "start": 0,
-     "end": 1,
-     "sound": "のう"
+     "start": 2,
+     "end": 3,
+     "sound": "てつ"
     }
    ]
   },
@@ -3952,86 +4073,6 @@
    ]
   },
   {
-   "char": "祭",
-   "level": "N2",
-   "meaning": "festival; celebrate; worship",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "まつり",
-     "example": {
-      "word": "祭り",
-      "reading": "まつり",
-      "meaning": "festival",
-      "furigana": [
-       [
-        "祭",
-        "まつ"
-       ],
-       [
-        "り"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "さい",
-     "example": {
-      "word": "祭日",
-      "reading": "さいじつ",
-      "meaning": "national holiday",
-      "furigana": [
-       [
-        "祭",
-        "さい"
-       ],
-       [
-        "日",
-        "じつ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "示",
-     "name": "altar"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    },
-    {
-     "char": "小",
-     "name": "small"
-    },
-    {
-     "char": "人",
-     "name": "person (roof)"
-    },
-    {
-     "char": "癶",
-     "name": "footsteps"
-    }
-   ],
-   "grade": 3,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "まつり"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "さい"
-    }
-   ]
-  },
-  {
    "char": "章",
    "level": "N2",
    "meaning": "chapter; badge; composition",
@@ -4081,67 +4122,6 @@
      "start": 1,
      "end": 2,
      "sound": "しょう"
-    }
-   ]
-  },
-  {
-   "char": "鉄",
-   "level": "N2",
-   "meaning": "iron",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "てつ",
-     "example": {
-      "word": "地下鉄",
-      "reading": "ちかてつ",
-      "meaning": "subway; metro",
-      "furigana": [
-       [
-        "地",
-        "ち"
-       ],
-       [
-        "下",
-        "か"
-       ],
-       [
-        "鉄",
-        "てつ"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "金",
-     "name": "metal"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    },
-    {
-     "char": "矢",
-     "name": "arrow"
-    },
-    {
-     "char": "大",
-     "name": "big"
-    }
-   ],
-   "grade": 3,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 2,
-     "end": 3,
-     "sound": "てつ"
     }
    ]
   },
@@ -4306,74 +4286,6 @@
    ]
   },
   {
-   "char": "包",
-   "level": "N2",
-   "meaning": "wrap; pack; cover",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "つつむ",
-     "example": {
-      "word": "包む",
-      "reading": "つつむ",
-      "meaning": "to wrap up; to pack",
-      "furigana": [
-       [
-        "包",
-        "つつ"
-       ],
-       [
-        "む"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "ほう",
-     "example": {
-      "word": "包装",
-      "reading": "ほうそう",
-      "meaning": "packing; wrapping",
-      "furigana": [
-       [
-        "包",
-        "ほう"
-       ],
-       [
-        "装",
-        "そう"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "勹",
-     "name": "wrap"
-    },
-    {
-     "char": "已",
-     "name": "already"
-    }
-   ],
-   "grade": 4,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "つつむ"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "ほう"
-    }
-   ]
-  },
-  {
    "char": "印",
    "level": "N2",
    "meaning": "stamp; seal; mark",
@@ -4435,74 +4347,6 @@
      "start": 0,
      "end": 1,
      "sound": "しるし"
-    }
-   ]
-  },
-  {
-   "char": "改",
-   "level": "N2",
-   "meaning": "reform; change; revise",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "かい",
-     "example": {
-      "word": "改正",
-      "reading": "かいせい",
-      "meaning": "revision; amendment; alteration",
-      "furigana": [
-       [
-        "改",
-        "かい"
-       ],
-       [
-        "正",
-        "せい"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "あらためる",
-     "example": {
-      "word": "改める",
-      "reading": "あらためる",
-      "meaning": "to change; to alter",
-      "furigana": [
-       [
-        "改",
-        "あらた"
-       ],
-       [
-        "める"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "已",
-     "name": "already"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
-    }
-   ],
-   "grade": 4,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "かい"
-    },
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "あらためる"
     }
    ]
   },
@@ -4578,7 +4422,7 @@
   {
    "char": "衣",
    "level": "N2",
-   "meaning": "clothes; garment",
+   "meaning": "clothes; garment; attire",
    "readings": [
     {
      "kind": "on",
@@ -4912,6 +4756,74 @@
    ]
   },
   {
+   "char": "包",
+   "level": "N2",
+   "meaning": "wrap; pack; cover",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "つつむ",
+     "example": {
+      "word": "包む",
+      "reading": "つつむ",
+      "meaning": "to wrap up; to pack",
+      "furigana": [
+       [
+        "包",
+        "つつ"
+       ],
+       [
+        "む"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "ほう",
+     "example": {
+      "word": "包装",
+      "reading": "ほうそう",
+      "meaning": "packing; wrapping",
+      "furigana": [
+       [
+        "包",
+        "ほう"
+       ],
+       [
+        "装",
+        "そう"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "勹",
+     "name": "wrap"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 4,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "つつむ"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "ほう"
+    }
+   ]
+  },
+  {
    "char": "各",
    "level": "N2",
    "meaning": "each; every",
@@ -4944,10 +4856,6 @@
     {
      "char": "夂",
      "name": "go"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
     }
    ],
    "grade": 4,
@@ -5193,6 +5101,74 @@
    ]
   },
   {
+   "char": "改",
+   "level": "N2",
+   "meaning": "reform; change; revise",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "かい",
+     "example": {
+      "word": "改正",
+      "reading": "かいせい",
+      "meaning": "revision; amendment; alteration",
+      "furigana": [
+       [
+        "改",
+        "かい"
+       ],
+       [
+        "正",
+        "せい"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "あらためる",
+     "example": {
+      "word": "改める",
+      "reading": "あらためる",
+      "meaning": "to change; to alter",
+      "furigana": [
+       [
+        "改",
+        "あらた"
+       ],
+       [
+        "める"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "己",
+     "name": "self"
+    },
+    {
+     "char": "攵",
+     "name": "strike"
+    }
+   ],
+   "grade": 4,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "かい"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "あらためる"
+    }
+   ]
+  },
+  {
    "char": "械",
    "level": "N2",
    "meaning": "machine; device",
@@ -5292,7 +5268,7 @@
   {
    "char": "祝",
    "level": "N2",
-   "meaning": "celebrate; congratulate",
+   "meaning": "celebrate; congratulate; celebration",
    "readings": [
     {
      "kind": "on",
@@ -5768,7 +5744,7 @@
   {
    "char": "勇",
    "level": "N2",
-   "meaning": "courage; bravery",
+   "meaning": "courage; bravery; brave",
    "readings": [
     {
      "kind": "on",
@@ -6078,7 +6054,7 @@
   {
    "char": "希",
    "level": "N2",
-   "meaning": "hope; rare",
+   "meaning": "hope; wish; rare",
    "readings": [
     {
      "kind": "on",
@@ -6521,21 +6497,6 @@
     },
     {
      "kind": "kun",
-     "kana": "ひ",
-     "example": {
-      "word": "灯",
-      "reading": "ひ",
-      "meaning": "light; lamp; torch",
-      "furigana": [
-       [
-        "灯",
-        "ひ"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
      "kana": "ともす",
      "example": {
       "word": "灯す",
@@ -6574,11 +6535,6 @@
      "start": 0,
      "end": 1,
      "sound": "とう"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "ひ"
     },
     {
      "start": 0,
@@ -7055,7 +7011,7 @@
   {
    "char": "貨",
    "level": "N2",
-   "meaning": "goods; freight; currency",
+   "meaning": "goods; cargo; currency",
    "readings": [
     {
      "kind": "on",
@@ -7146,10 +7102,6 @@
     {
      "char": "水",
      "name": "water"
-    },
-    {
-     "char": "隶",
-     "name": "slave"
     }
    ],
    "grade": 4,
@@ -7403,7 +7355,7 @@
   {
    "char": "浴",
    "level": "N2",
-   "meaning": "bathe; bask in",
+   "meaning": "bathe; bath; bask in",
    "readings": [
     {
      "kind": "on",
@@ -7631,7 +7583,7 @@
   {
    "char": "量",
    "level": "N2",
-   "meaning": "quantity; measure; weight",
+   "meaning": "quantity; amount; measure",
    "readings": [
     {
      "kind": "on",
@@ -7703,7 +7655,7 @@
   {
    "char": "順",
    "level": "N2",
-   "meaning": "order; turn; obey",
+   "meaning": "order; (in) turn; obey",
    "readings": [
     {
      "kind": "on",
@@ -7758,9 +7710,86 @@
    ]
   },
   {
+   "char": "塩",
+   "level": "N2",
+   "meaning": "salt",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "しお",
+     "example": {
+      "word": "塩",
+      "reading": "しお",
+      "meaning": "salt; common salt",
+      "furigana": [
+       [
+        "塩",
+        "しお"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "えん",
+     "example": {
+      "word": "食塩",
+      "reading": "しょくえん",
+      "meaning": "table salt",
+      "furigana": [
+       [
+        "食",
+        "しょく"
+       ],
+       [
+        "塩",
+        "えん"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "皿",
+     "name": "dish"
+    },
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 4,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "しお"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "えん"
+    }
+   ]
+  },
+  {
    "char": "清",
    "level": "N2",
-   "meaning": "pure; purify; cleanse",
+   "meaning": "pure; purify; clean",
    "readings": [
     {
      "kind": "on",
@@ -7820,10 +7849,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 4,
@@ -8034,87 +8059,6 @@
      "start": 1,
      "end": 2,
      "sound": "わ"
-    }
-   ]
-  },
-  {
-   "char": "塩",
-   "level": "N2",
-   "meaning": "salt",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "しお",
-     "example": {
-      "word": "塩",
-      "reading": "しお",
-      "meaning": "salt; common salt",
-      "furigana": [
-       [
-        "塩",
-        "しお"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "えん",
-     "example": {
-      "word": "食塩",
-      "reading": "しょくえん",
-      "meaning": "table salt",
-      "furigana": [
-       [
-        "食",
-        "しょく"
-       ],
-       [
-        "塩",
-        "えん"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "皿",
-     "name": "dish"
-    },
-    {
-     "char": "土",
-     "name": "earth"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    }
-   ],
-   "grade": 4,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "しお"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "えん"
     }
    ]
   },
@@ -8369,7 +8313,7 @@
     },
     {
      "char": "久",
-     "name": null
+     "name": "long time"
     }
    ],
    "grade": 5,
@@ -8780,7 +8724,7 @@
   {
    "char": "永",
    "level": "N2",
-   "meaning": "eternity; long; lengthy",
+   "meaning": "eternity; long (time); lengthy",
    "readings": [
     {
      "kind": "on",
@@ -8861,10 +8805,6 @@
      "name": "lid"
     },
     {
-     "char": "攵",
-     "name": "strike"
-    },
-    {
      "char": "夕",
      "name": "evening"
     }
@@ -8882,7 +8822,7 @@
   {
    "char": "減",
    "level": "N2",
-   "meaning": "dwindle; decrease; reduce",
+   "meaning": "decrease; reduce; decline",
    "readings": [
     {
      "kind": "on",
@@ -8948,10 +8888,6 @@
     {
      "char": "氵",
      "name": "water"
-    },
-    {
-     "char": "亅",
-     "name": "hook"
     },
     {
      "char": "戈",
@@ -10106,6 +10042,63 @@
    ]
   },
   {
+   "char": "復",
+   "level": "N2",
+   "meaning": "restore; return to; revert",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "ふく",
+     "example": {
+      "word": "回復",
+      "reading": "かいふく",
+      "meaning": "restoration; rehabilitation; recovery",
+      "furigana": [
+       [
+        "回",
+        "かい"
+       ],
+       [
+        "復",
+        "ふく"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "夂",
+     "name": "go"
+    },
+    {
+     "char": "彳",
+     "name": "step"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 5,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "ふく"
+    }
+   ]
+  },
+  {
    "char": "技",
    "level": "N2",
    "meaning": "skill; art; craft",
@@ -10296,6 +10289,100 @@
      "start": 1,
      "end": 2,
      "sound": "せつ"
+    }
+   ]
+  },
+  {
+   "char": "歴",
+   "level": "N2",
+   "meaning": "history; career; record",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "れき",
+     "example": {
+      "word": "歴史",
+      "reading": "れきし",
+      "meaning": "history",
+      "furigana": [
+       [
+        "歴",
+        "れき"
+       ],
+       [
+        "史",
+        "し"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "止",
+     "name": "stop"
+    },
+    {
+     "char": "木",
+     "name": "tree"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 5,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "れき"
+    }
+   ]
+  },
+  {
+   "char": "毒",
+   "level": "N2",
+   "meaning": "poison; harm",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "どく",
+     "example": {
+      "word": "毒",
+      "reading": "どく",
+      "meaning": "poison; toxicant",
+      "furigana": [
+       [
+        "毒",
+        "どく"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "土",
+     "name": "earth"
+    },
+    {
+     "char": "毋",
+     "name": "do not"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    }
+   ],
+   "grade": 5,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "どく"
     }
    ]
   },
@@ -10530,7 +10617,7 @@
   {
    "char": "略",
    "level": "N2",
-   "meaning": "abbreviation; omission; outline",
+   "meaning": "abbreviate; omit; outline",
    "readings": [
     {
      "kind": "on",
@@ -11244,67 +11331,6 @@
    ]
   },
   {
-   "char": "復",
-   "level": "N2",
-   "meaning": "restore; return to; revert",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "ふく",
-     "example": {
-      "word": "回復",
-      "reading": "かいふく",
-      "meaning": "restoration; rehabilitation; recovery",
-      "furigana": [
-       [
-        "回",
-        "かい"
-       ],
-       [
-        "復",
-        "ふく"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "夂",
-     "name": "go"
-    },
-    {
-     "char": "彳",
-     "name": "step"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    }
-   ],
-   "grade": 5,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "ふく"
-    }
-   ]
-  },
-  {
    "char": "快",
    "level": "N2",
    "meaning": "cheerful; pleasant; agreeable",
@@ -11366,7 +11392,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     }
    ],
    "grade": 5,
@@ -11559,116 +11585,6 @@
      "start": 1,
      "end": 2,
      "sound": "さ"
-    }
-   ]
-  },
-  {
-   "char": "歴",
-   "level": "N2",
-   "meaning": "history; career; record",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "れき",
-     "example": {
-      "word": "歴史",
-      "reading": "れきし",
-      "meaning": "history",
-      "furigana": [
-       [
-        "歴",
-        "れき"
-       ],
-       [
-        "史",
-        "し"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "止",
-     "name": "stop"
-    },
-    {
-     "char": "麻",
-     "name": "hemp"
-    },
-    {
-     "char": "木",
-     "name": "tree"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    },
-    {
-     "char": "广",
-     "name": "dotted cliff"
-    }
-   ],
-   "grade": 5,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "れき"
-    }
-   ]
-  },
-  {
-   "char": "毒",
-   "level": "N2",
-   "meaning": "poison; harm",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "どく",
-     "example": {
-      "word": "毒",
-      "reading": "どく",
-      "meaning": "poison; toxicant",
-      "furigana": [
-       [
-        "毒",
-        "どく"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "土",
-     "name": "earth"
-    },
-    {
-     "char": "母",
-     "name": "mother"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
-     "char": "毋",
-     "name": "do not"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    }
-   ],
-   "grade": 5,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "どく"
     }
    ]
   },
@@ -11891,10 +11807,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亅",
-     "name": "hook"
     },
     {
      "char": "耒",
@@ -13093,10 +13005,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -13537,7 +13445,7 @@
   {
    "char": "尊",
    "level": "N2",
-   "meaning": "revered; valuable; precious",
+   "meaning": "revere; precious; noble",
    "readings": [
     {
      "kind": "on",
@@ -13609,7 +13517,7 @@
   {
    "char": "幼",
    "level": "N2",
-   "meaning": "infancy; childhood",
+   "meaning": "infancy; childhood; (young) child",
    "readings": [
     {
      "kind": "on",
@@ -14042,7 +13950,7 @@
   {
    "char": "著",
    "level": "N2",
-   "meaning": "author; write; remarkable",
+   "meaning": "author; writing; remarkable",
    "readings": [
     {
      "kind": "on",
@@ -14809,112 +14717,6 @@
    ]
   },
   {
-   "char": "巻",
-   "level": "N2",
-   "meaning": "roll up; wind; volume",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "まく",
-     "example": {
-      "word": "巻く",
-      "reading": "まく",
-      "meaning": "to wind; to coil; to roll up",
-      "furigana": [
-       [
-        "巻",
-        "ま"
-       ],
-       [
-        "く"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "かん",
-     "example": {
-      "word": "全巻",
-      "reading": "ぜんかん",
-      "meaning": "complete set (of volumes)",
-      "furigana": [
-       [
-        "全",
-        "ぜん"
-       ],
-       [
-        "巻",
-        "かん"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "まき",
-     "example": {
-      "word": "巻き込む",
-      "reading": "まきこむ",
-      "meaning": "to drag into; to involve; to roll up",
-      "furigana": [
-       [
-        "巻",
-        "ま"
-       ],
-       [
-        "き"
-       ],
-       [
-        "込",
-        "こ"
-       ],
-       [
-        "む"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "大",
-     "name": "big"
-    },
-    {
-     "char": "二",
-     "name": "two"
-    },
-    {
-     "char": "丷",
-     "name": "eight (horns)"
-    },
-    {
-     "char": "已",
-     "name": "already"
-    }
-   ],
-   "grade": 6,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "まく"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "かん"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "まき"
-    }
-   ]
-  },
-  {
    "char": "干",
    "level": "N2",
    "meaning": "dry; ebb; interfere",
@@ -15474,7 +15276,7 @@
     },
     {
      "char": "屯",
-     "name": null
+     "name": "camp"
     }
    ],
    "grade": 6,
@@ -15637,7 +15439,7 @@
   {
    "char": "装",
    "level": "N2",
-   "meaning": "attire; dress up; pretend",
+   "meaning": "attire; dress (up); pretend",
    "readings": [
     {
      "kind": "on",
@@ -16069,7 +15871,7 @@
   {
    "char": "乱",
    "level": "N2",
-   "meaning": "disorder; riot; disturb",
+   "meaning": "(in) disorder; riot; disturb",
    "readings": [
     {
      "kind": "on",
@@ -16276,6 +16078,112 @@
      "start": 0,
      "end": 2,
      "sound": "もっぱら"
+    }
+   ]
+  },
+  {
+   "char": "巻",
+   "level": "N2",
+   "meaning": "roll up; wind; volume",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "まく",
+     "example": {
+      "word": "巻く",
+      "reading": "まく",
+      "meaning": "to wind; to coil; to roll up",
+      "furigana": [
+       [
+        "巻",
+        "ま"
+       ],
+       [
+        "く"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "かん",
+     "example": {
+      "word": "全巻",
+      "reading": "ぜんかん",
+      "meaning": "complete set (of volumes)",
+      "furigana": [
+       [
+        "全",
+        "ぜん"
+       ],
+       [
+        "巻",
+        "かん"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "まき",
+     "example": {
+      "word": "巻き込む",
+      "reading": "まきこむ",
+      "meaning": "to drag into; to involve; to roll up",
+      "furigana": [
+       [
+        "巻",
+        "ま"
+       ],
+       [
+        "き"
+       ],
+       [
+        "込",
+        "こ"
+       ],
+       [
+        "む"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "大",
+     "name": "big"
+    },
+    {
+     "char": "二",
+     "name": "two"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    },
+    {
+     "char": "己",
+     "name": "self"
+    }
+   ],
+   "grade": 6,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "まく"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "かん"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "まき"
     }
    ]
   },
@@ -16763,10 +16671,6 @@
      "name": "eight"
     },
     {
-     "char": "欠",
-     "name": "lack"
-    },
-    {
      "char": "マ",
      "name": "katakana ma"
     },
@@ -17226,55 +17130,6 @@
    ]
   },
   {
-   "char": "濯",
-   "level": "N2",
-   "meaning": "wash; rinse; laundry",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "たく",
-     "example": {
-      "word": "洗濯",
-      "reading": "せんたく",
-      "meaning": "laundry; to do laundry",
-      "furigana": [
-       [
-        "洗",
-        "せん"
-       ],
-       [
-        "濯",
-        "たく"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "ヨ",
-     "name": "snout"
-    },
-    {
-     "char": "氵",
-     "name": "water"
-    },
-    {
-     "char": "隹",
-     "name": "small bird"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "たく"
-    }
-   ]
-  },
-  {
    "char": "甘",
    "level": "N2",
    "meaning": "sweet; indulge; lenient",
@@ -17408,7 +17263,7 @@
   {
    "char": "了",
    "level": "N2",
-   "meaning": "finish; complete; understand",
+   "meaning": "finish; be completed; understand",
    "readings": [
     {
      "kind": "on",
@@ -17453,7 +17308,7 @@
   {
    "char": "介",
    "level": "N2",
-   "meaning": "mediate; intervene; between",
+   "meaning": "mediate; intervene; go-between",
    "readings": [
     {
      "kind": "on",
@@ -17727,7 +17582,7 @@
   {
    "char": "恋",
    "level": "N2",
-   "meaning": "love; romance; yearn for",
+   "meaning": "love; romance; longing",
    "readings": [
     {
      "kind": "kun",
@@ -18506,7 +18361,7 @@
   {
    "char": "湿",
    "level": "N2",
-   "meaning": "damp; humid; moist",
+   "meaning": "damp; humid; moisture",
    "readings": [
     {
      "kind": "on",
@@ -18572,6 +18427,59 @@
      "start": 0,
      "end": 2,
      "sound": "しめる"
+    }
+   ]
+  },
+  {
+   "char": "濯",
+   "level": "N2",
+   "meaning": "wash; rinse; laundry",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "たく",
+     "example": {
+      "word": "洗濯",
+      "reading": "せんたく",
+      "meaning": "laundry; to do laundry",
+      "furigana": [
+       [
+        "洗",
+        "せん"
+       ],
+       [
+        "濯",
+        "たく"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "羽",
+     "name": "feather"
+    },
+    {
+     "char": "氵",
+     "name": "water"
+    },
+    {
+     "char": "隹",
+     "name": "small bird"
+    },
+    {
+     "char": "冫",
+     "name": "ice"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "たく"
     }
    ]
   },
@@ -18897,7 +18805,7 @@
     },
     {
      "char": "屯",
-     "name": null
+     "name": "camp"
     }
    ],
    "grade": 8,
@@ -18912,6 +18820,78 @@
      "start": 0,
      "end": 2,
      "sound": "にぶい"
+    }
+   ]
+  },
+  {
+   "char": "震",
+   "level": "N2",
+   "meaning": "quake; shake; tremble",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "しん",
+     "example": {
+      "word": "地震",
+      "reading": "じしん",
+      "meaning": "earthquake",
+      "furigana": [
+       [
+        "地",
+        "じ"
+       ],
+       [
+        "震",
+        "しん"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "ふるえる",
+     "example": {
+      "word": "震える",
+      "reading": "ふるえる",
+      "meaning": "to shiver; to shake; to quake",
+      "furigana": [
+       [
+        "震",
+        "ふる"
+       ],
+       [
+        "える"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "雨",
+     "name": "rain"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "しん"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "ふるえる"
     }
    ]
   },
@@ -19621,7 +19601,7 @@
   {
    "char": "患",
    "level": "N2",
-   "meaning": "suffer from; illness; affliction",
+   "meaning": "suffer (from); illness; affliction",
    "readings": [
     {
      "kind": "on",
@@ -19693,7 +19673,7 @@
   {
    "char": "憎",
    "level": "N2",
-   "meaning": "hate; detest",
+   "meaning": "hate; detest; hateful",
    "readings": [
     {
      "kind": "kun",
@@ -19792,7 +19772,7 @@
   {
    "char": "捜",
    "level": "N2",
-   "meaning": "search; look for; locate",
+   "meaning": "search for; look for; locate",
    "readings": [
     {
      "kind": "on",
@@ -19872,7 +19852,7 @@
   {
    "char": "昇",
    "level": "N2",
-   "meaning": "rise; ascend",
+   "meaning": "rise; ascend; ascent",
    "readings": [
     {
      "kind": "on",
@@ -20020,7 +20000,7 @@
   {
    "char": "汚",
    "level": "N2",
-   "meaning": "dirty; pollute; disgrace",
+   "meaning": "dirty; pollute; pollution",
    "readings": [
     {
      "kind": "kun",
@@ -20189,6 +20169,90 @@
      "start": 1,
      "end": 2,
      "sound": "りょう"
+    }
+   ]
+  },
+  {
+   "char": "濃",
+   "level": "N2",
+   "meaning": "concentrated; thick; dark",
+   "readings": [
+    {
+     "kind": "on",
+     "kana": "のう",
+     "example": {
+      "word": "濃度",
+      "reading": "のうど",
+      "meaning": "concentration; density",
+      "furigana": [
+       [
+        "濃",
+        "のう"
+       ],
+       [
+        "度",
+        "ど"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "こい",
+     "example": {
+      "word": "濃い",
+      "reading": "こい",
+      "meaning": "dark; deep (color); thick",
+      "furigana": [
+       [
+        "濃",
+        "こ"
+       ],
+       [
+        "い"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "｜",
+     "name": "line"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    },
+    {
+     "char": "氵",
+     "name": "water"
+    },
+    {
+     "char": "辰",
+     "name": "dragon"
+    },
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "厂",
+     "name": "cliff"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "のう"
+    },
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "こい"
     }
    ]
   },
@@ -20685,7 +20749,7 @@
   {
    "char": "腕",
    "level": "N2",
-   "meaning": "arm; ability; talent",
+   "meaning": "arm; ability; skill",
    "readings": [
     {
      "kind": "kun",
@@ -21337,6 +21401,82 @@
    ]
   },
   {
+   "char": "鋭",
+   "level": "N2",
+   "meaning": "sharp; keen; pointed",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "するどい",
+     "example": {
+      "word": "鋭い",
+      "reading": "するどい",
+      "meaning": "sharp; keen",
+      "furigana": [
+       [
+        "鋭",
+        "するど"
+       ],
+       [
+        "い"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "えい",
+     "example": {
+      "word": "新鋭",
+      "reading": "しんえい",
+      "meaning": "up-and-coming; new and excellent",
+      "furigana": [
+       [
+        "新",
+        "しん"
+       ],
+       [
+        "鋭",
+        "えい"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "金",
+     "name": "metal"
+    },
+    {
+     "char": "口",
+     "name": "mouth"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
+    },
+    {
+     "char": "儿",
+     "name": "legs"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "するどい"
+    },
+    {
+     "start": 1,
+     "end": 2,
+     "sound": "えい"
+    }
+   ]
+  },
+  {
    "char": "隅",
    "level": "N2",
    "meaning": "corner; nook",
@@ -21470,85 +21610,9 @@
    ]
   },
   {
-   "char": "震",
-   "level": "N2",
-   "meaning": "quake; shake; tremble",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "しん",
-     "example": {
-      "word": "地震",
-      "reading": "じしん",
-      "meaning": "earthquake",
-      "furigana": [
-       [
-        "地",
-        "じ"
-       ],
-       [
-        "震",
-        "しん"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "ふるえる",
-     "example": {
-      "word": "震える",
-      "reading": "ふるえる",
-      "meaning": "to shiver; to shake; to quake",
-      "furigana": [
-       [
-        "震",
-        "ふる"
-       ],
-       [
-        "える"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "雨",
-     "name": "rain"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "しん"
-    },
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "ふるえる"
-    }
-   ]
-  },
-  {
    "char": "駐",
    "level": "N2",
-   "meaning": "stay; be stationed; park",
+   "meaning": "stay; be stationed; parking",
    "readings": [
     {
      "kind": "on",
@@ -21868,10 +21932,6 @@
      "name": "dot"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "扌",
      "name": "hand"
     }
@@ -21998,7 +22058,7 @@
   {
    "char": "枯",
    "level": "N2",
-   "meaning": "wither; die; dry up",
+   "meaning": "wither; die; dry",
    "readings": [
     {
      "kind": "kun",
@@ -22260,7 +22320,7 @@
     },
     {
      "char": "啇",
-     "name": null
+     "name": "stem"
     }
    ],
    "grade": 8,
@@ -22275,94 +22335,6 @@
      "start": 0,
      "end": 1,
      "sound": "しずく"
-    }
-   ]
-  },
-  {
-   "char": "濃",
-   "level": "N2",
-   "meaning": "concentrated; thick; dark",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "のう",
-     "example": {
-      "word": "濃度",
-      "reading": "のうど",
-      "meaning": "concentration; density",
-      "furigana": [
-       [
-        "濃",
-        "のう"
-       ],
-       [
-        "度",
-        "ど"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "こい",
-     "example": {
-      "word": "濃い",
-      "reading": "こい",
-      "meaning": "dark; deep (color); thick",
-      "furigana": [
-       [
-        "濃",
-        "こ"
-       ],
-       [
-        "い"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "｜",
-     "name": "line"
-    },
-    {
-     "char": "衣",
-     "name": "clothes"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "氵",
-     "name": "water"
-    },
-    {
-     "char": "辰",
-     "name": "dragon"
-    },
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "厂",
-     "name": "cliff"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "のう"
-    },
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "こい"
     }
    ]
   },
@@ -22983,43 +22955,44 @@
    ]
   },
   {
-   "char": "鋭",
+   "char": "跡",
    "level": "N2",
-   "meaning": "sharp; keen; pointed",
+   "meaning": "trace; mark; ruins",
    "readings": [
     {
-     "kind": "kun",
-     "kana": "するどい",
+     "kind": "on",
+     "kana": "せき",
      "example": {
-      "word": "鋭い",
-      "reading": "するどい",
-      "meaning": "sharp; keen",
+      "word": "追跡",
+      "reading": "ついせき",
+      "meaning": "chase; pursuit; tracking",
       "furigana": [
        [
-        "鋭",
-        "するど"
+        "追",
+        "つい"
        ],
        [
-        "い"
+        "跡",
+        "せき"
        ]
       ]
      }
     },
     {
-     "kind": "on",
-     "kana": "えい",
+     "kind": "kun",
+     "kana": "あと",
      "example": {
-      "word": "新鋭",
-      "reading": "しんえい",
-      "meaning": "up-and-coming; new and excellent",
+      "word": "足跡",
+      "reading": "あしあと",
+      "meaning": "footprints",
       "furigana": [
        [
-        "新",
-        "しん"
+        "足",
+        "あし"
        ],
        [
-        "鋭",
-        "えい"
+        "跡",
+        "あと"
        ]
       ]
      }
@@ -23027,38 +23000,34 @@
    ],
    "parts": [
     {
-     "char": "金",
-     "name": "metal"
-    },
-    {
      "char": "口",
      "name": "mouth"
     },
     {
-     "char": "丷",
-     "name": "eight (horns)"
+     "char": "止",
+     "name": "stop"
     },
     {
-     "char": "人",
-     "name": "person (roof)"
+     "char": "足",
+     "name": "foot"
     },
     {
-     "char": "儿",
-     "name": "legs"
+     "char": "亠",
+     "name": "lid"
     }
    ],
    "grade": 8,
    "teachable": true,
    "highlights": [
     {
-     "start": 0,
+     "start": 1,
      "end": 2,
-     "sound": "するどい"
+     "sound": "せき"
     },
     {
      "start": 1,
      "end": 2,
-     "sound": "えい"
+     "sound": "あと"
     }
    ]
   },
@@ -23112,6 +23081,113 @@
      "start": 0,
      "end": 1,
      "sound": "れい"
+    }
+   ]
+  },
+  {
+   "char": "乾",
+   "level": "N2",
+   "meaning": "dry; drought",
+   "readings": [
+    {
+     "kind": "kun",
+     "kana": "かわく",
+     "example": {
+      "word": "乾く",
+      "reading": "かわく",
+      "meaning": "to get dry",
+      "furigana": [
+       [
+        "乾",
+        "かわ"
+       ],
+       [
+        "く"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "on",
+     "kana": "かん",
+     "example": {
+      "word": "乾電池",
+      "reading": "かんでんち",
+      "meaning": "dry cell battery",
+      "furigana": [
+       [
+        "乾",
+        "かん"
+       ],
+       [
+        "電",
+        "でん"
+       ],
+       [
+        "池",
+        "ち"
+       ]
+      ]
+     }
+    },
+    {
+     "kind": "kun",
+     "kana": "かわかす",
+     "example": {
+      "word": "乾かす",
+      "reading": "かわかす",
+      "meaning": "to dry (clothes, etc.)",
+      "furigana": [
+       [
+        "乾",
+        "かわ"
+       ],
+       [
+        "かす"
+       ]
+      ]
+     }
+    }
+   ],
+   "parts": [
+    {
+     "char": "乙",
+     "name": "second"
+    },
+    {
+     "char": "十",
+     "name": "ten"
+    },
+    {
+     "char": "日",
+     "name": "sun"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "一",
+     "name": "one"
+    }
+   ],
+   "grade": 8,
+   "teachable": true,
+   "highlights": [
+    {
+     "start": 0,
+     "end": 2,
+     "sound": "かわく"
+    },
+    {
+     "start": 0,
+     "end": 1,
+     "sound": "かん"
+    },
+    {
+     "start": 0,
+     "end": 3,
+     "sound": "かわかす"
     }
    ]
   },
@@ -23489,10 +23565,6 @@
     {
      "char": "日",
      "name": "sun"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 8,
@@ -23976,87 +24048,6 @@
    ]
   },
   {
-   "char": "跡",
-   "level": "N2",
-   "meaning": "trace; mark; ruins",
-   "readings": [
-    {
-     "kind": "on",
-     "kana": "せき",
-     "example": {
-      "word": "追跡",
-      "reading": "ついせき",
-      "meaning": "chase; pursuit; tracking",
-      "furigana": [
-       [
-        "追",
-        "つい"
-       ],
-       [
-        "跡",
-        "せき"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "あと",
-     "example": {
-      "word": "足跡",
-      "reading": "あしあと",
-      "meaning": "footprints",
-      "furigana": [
-       [
-        "足",
-        "あし"
-       ],
-       [
-        "跡",
-        "あと"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "口",
-     "name": "mouth"
-    },
-    {
-     "char": "止",
-     "name": "stop"
-    },
-    {
-     "char": "赤",
-     "name": "red"
-    },
-    {
-     "char": "足",
-     "name": "foot"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "せき"
-    },
-    {
-     "start": 1,
-     "end": 2,
-     "sound": "あと"
-    }
-   ]
-  },
-  {
    "char": "踊",
    "level": "N2",
    "meaning": "dance; leap",
@@ -24133,117 +24124,6 @@
      "start": 1,
      "end": 2,
      "sound": "よう"
-    }
-   ]
-  },
-  {
-   "char": "乾",
-   "level": "N2",
-   "meaning": "dry; drought",
-   "readings": [
-    {
-     "kind": "kun",
-     "kana": "かわく",
-     "example": {
-      "word": "乾く",
-      "reading": "かわく",
-      "meaning": "to get dry",
-      "furigana": [
-       [
-        "乾",
-        "かわ"
-       ],
-       [
-        "く"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "on",
-     "kana": "かん",
-     "example": {
-      "word": "乾電池",
-      "reading": "かんでんち",
-      "meaning": "dry cell battery",
-      "furigana": [
-       [
-        "乾",
-        "かん"
-       ],
-       [
-        "電",
-        "でん"
-       ],
-       [
-        "池",
-        "ち"
-       ]
-      ]
-     }
-    },
-    {
-     "kind": "kun",
-     "kana": "かわかす",
-     "example": {
-      "word": "乾かす",
-      "reading": "かわかす",
-      "meaning": "to dry (clothes, etc.)",
-      "furigana": [
-       [
-        "乾",
-        "かわ"
-       ],
-       [
-        "かす"
-       ]
-      ]
-     }
-    }
-   ],
-   "parts": [
-    {
-     "char": "乙",
-     "name": "second"
-    },
-    {
-     "char": "十",
-     "name": "ten"
-    },
-    {
-     "char": "日",
-     "name": "sun"
-    },
-    {
-     "char": "ノ",
-     "name": "slash"
-    },
-    {
-     "char": "一",
-     "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
-    }
-   ],
-   "grade": 8,
-   "teachable": true,
-   "highlights": [
-    {
-     "start": 0,
-     "end": 2,
-     "sound": "かわく"
-    },
-    {
-     "start": 0,
-     "end": 1,
-     "sound": "かん"
-    },
-    {
-     "start": 0,
-     "end": 3,
-     "sound": "かわかす"
     }
    ]
   },
@@ -24352,10 +24232,6 @@
     {
      "char": "刀",
      "name": "sword"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     },
     {
      "char": "二",
@@ -24589,7 +24465,7 @@
   {
    "char": "籍",
    "level": "N2",
-   "meaning": "register; enrollment; membership",
+   "meaning": "register; family register; membership",
    "readings": [
     {
      "kind": "on",
@@ -24641,10 +24517,6 @@
      "name": "tree"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "耒",
      "name": "plow"
     },
@@ -24669,6 +24541,22 @@
   }
  ],
  "words": [
+  {
+   "id": "1577650",
+   "word": "管",
+   "reading": "くだ",
+   "meaning": "pipe; tube",
+   "level": "N3",
+   "kanji": [
+    "管"
+   ],
+   "furigana": [
+    [
+     "管",
+     "くだ"
+    ]
+   ]
+  },
   {
    "id": "1182030",
    "word": "黄色い",
@@ -24990,7 +24878,7 @@
    "id": "1282340",
    "word": "講堂",
    "reading": "こうどう",
-   "meaning": "auditorium; lecture hall",
+   "meaning": "auditorium; lecture hall; assembly hall",
    "level": "N4",
    "kanji": [
     "講",
@@ -25162,7 +25050,7 @@
    "id": "1511790",
    "word": "片付ける",
    "reading": "かたづける",
-   "meaning": "to put in order; to tidy up",
+   "meaning": "to put in order; to tidy up; to clean up",
    "level": "N4",
    "kanji": [
     "片",
@@ -25240,7 +25128,7 @@
    "id": "1472270",
    "word": "拝見する",
    "reading": "はいけんする",
-   "meaning": "to look at (humble)",
+   "meaning": "to see (humble); to look at (humble)",
    "level": "N4",
    "kanji": [
     "拝",
@@ -25517,7 +25405,7 @@
    "id": "1558760",
    "word": "恋しい",
    "reading": "こいしい",
-   "meaning": "missed; longed for; dear",
+   "meaning": "missed; longing (for); dear",
    "level": "N2",
    "kanji": [
     "恋"
@@ -25560,7 +25448,7 @@
    "id": "1307100",
    "word": "四角い",
    "reading": "しかくい",
-   "meaning": "square; rectangular",
+   "meaning": "square; quadrilateral",
    "level": "N2",
    "kanji": [
     "四",
@@ -26089,7 +25977,7 @@
    "id": "1378790",
    "word": "生意気",
    "reading": "なまいき",
-   "meaning": "impertinent; saucy",
+   "meaning": "impertinent; saucy; impudent",
    "level": "N2",
    "kanji": [
     "生",
@@ -26272,7 +26160,7 @@
    "id": "1604080",
    "word": "真っ青",
    "reading": "まっさお",
-   "meaning": "deep blue; deathly pale",
+   "meaning": "deep blue; (deathly) pale",
    "level": "N2",
    "kanji": [
     "真",
@@ -26451,7 +26339,7 @@
    "id": "1155100",
    "word": "以後",
    "reading": "いご",
-   "meaning": "after this; from now on",
+   "meaning": "after this; from now on; hereafter",
    "level": "N2",
    "kanji": [
     "以",
@@ -26472,7 +26360,7 @@
    "id": "1155110",
    "word": "以降",
    "reading": "いこう",
-   "meaning": "on and after; from ... onward",
+   "meaning": "on and after; from … onward; hereafter",
    "level": "N2",
    "kanji": [
     "以",
@@ -27547,7 +27435,7 @@
    "id": "1206590",
    "word": "学科",
    "reading": "がっか",
-   "meaning": "subject (of study); course of study",
+   "meaning": "subject (of study); course (of study)",
    "level": "N2",
    "kanji": [
     "学",
@@ -28370,7 +28258,7 @@
    "id": "1255560",
    "word": "月給",
    "reading": "げっきゅう",
-   "meaning": "monthly salary",
+   "meaning": "monthly salary; (monthly) pay",
    "level": "N2",
    "kanji": [
     "月",
@@ -28517,7 +28405,7 @@
    "id": "1262490",
    "word": "原料",
    "reading": "げんりょう",
-   "meaning": "raw materials; ingredient",
+   "meaning": "(raw) materials; ingredient",
    "level": "N2",
    "kanji": [
     "原",
@@ -29205,7 +29093,7 @@
    "id": "1303230",
    "word": "山林",
    "reading": "さんりん",
-   "meaning": "mountain forest; forest on a mountain",
+   "meaning": "mountain forest; forest (on a mountain)",
    "level": "N2",
    "kanji": [
     "山",
@@ -29226,7 +29114,7 @@
    "id": "1315960",
    "word": "時間割",
    "reading": "じかんわり",
-   "meaning": "timetable; class schedule",
+   "meaning": "timetable; (class) schedule",
    "level": "N2",
    "kanji": [
     "時",
@@ -30400,7 +30288,7 @@
    "id": "1609990",
    "word": "水産",
    "reading": "すいさん",
-   "meaning": "aquatic products; fisheries",
+   "meaning": "aquatic products; fishery",
    "level": "N2",
    "kanji": [
     "水",
@@ -30985,7 +30873,7 @@
    "id": "1596210",
    "word": "先頭",
    "reading": "せんとう",
-   "meaning": "head (of a line, group, etc.); front",
+   "meaning": "head (of a line, group, etc.); front; forefront",
    "level": "N2",
    "kanji": [
     "先",
@@ -31006,7 +30894,7 @@
    "id": "1396020",
    "word": "全般",
    "reading": "ぜんぱん",
-   "meaning": "(the) whole; as a whole",
+   "meaning": "(the) whole; as a whole; general",
    "level": "N2",
    "kanji": [
     "全",
@@ -32033,7 +31921,7 @@
    "id": "1328020",
    "word": "手洗い",
    "reading": "てあらい",
-   "meaning": "washing one's hands; restroom",
+   "meaning": "washing one's hands; restroom; toilet",
    "level": "N2",
    "kanji": [
     "手",
@@ -32130,7 +32018,7 @@
    "id": "1340600",
    "word": "出来上がり",
    "reading": "できあがり",
-   "meaning": "completion; finish",
+   "meaning": "completion; finish; (being) completed",
    "level": "N2",
    "kanji": [
     "出",
@@ -34100,7 +33988,7 @@
    "id": "1259710",
    "word": "見出し",
    "reading": "みだし",
-   "meaning": "heading; headline",
+   "meaning": "heading; headline; title",
    "level": "N2",
    "kanji": [
     "見",
@@ -34124,7 +34012,7 @@
    "id": "1611770",
    "word": "道順",
    "reading": "みちじゅん",
-   "meaning": "route; way",
+   "meaning": "route; way; directions",
    "level": "N2",
    "kanji": [
     "道",
@@ -34741,7 +34629,7 @@
    "id": "1542750",
    "word": "夕日",
    "reading": "ゆうひ",
-   "meaning": "evening sun; setting sun",
+   "meaning": "evening sun; setting sun; sunset",
    "level": "N2",
    "kanji": [
     "夕",
@@ -34939,8 +34827,12 @@
    ],
    "furigana": [
     [
-     "余所",
-     "よそ"
+     "余",
+     "よ"
+    ],
+    [
+     "所",
+     "そ"
     ]
    ]
   },
@@ -35552,7 +35444,7 @@
    "id": "1321820",
    "word": "写る",
    "reading": "うつる",
-   "meaning": "to be photographed; to be projected",
+   "meaning": "to be photographed; to be projected; to appear (in a photo)",
    "level": "N2",
    "kanji": [
     "写"
@@ -36645,7 +36537,7 @@
    "id": "1282220",
    "word": "行列する",
    "reading": "ぎょうれつする",
-   "meaning": "to queue; to form a line (of people waiting)",
+   "meaning": "to queue; to line up; to form a line (of people waiting)",
    "level": "N2",
    "kanji": [
     "行",
@@ -36998,7 +36890,7 @@
    "id": "1285140",
    "word": "合同する",
    "reading": "ごうどうする",
-   "meaning": "to combine; to unite",
+   "meaning": "to combine; to unite; to merge",
    "level": "N2",
    "kanji": [
     "合",
@@ -37408,7 +37300,7 @@
    "id": "1556750",
    "word": "冷める",
    "reading": "さめる",
-   "meaning": "to cool down; to get cold",
+   "meaning": "to cool (down); to get cold",
    "level": "N2",
    "kanji": [
     "冷"
@@ -37696,7 +37588,7 @@
    "id": "1333600",
    "word": "集会",
    "reading": "しゅうかい",
-   "meaning": "meeting; assembly; gathering",
+   "meaning": "meeting; gathering; assembly",
    "level": "N2",
    "kanji": [
     "集",
@@ -37717,7 +37609,7 @@
    "id": "2841455",
    "word": "住居",
    "reading": "じゅうきょ",
-   "meaning": "dwelling; residence",
+   "meaning": "dwelling; residence; house",
    "level": "N2",
    "kanji": [
     "住",
@@ -37786,7 +37678,7 @@
    "id": "1333040",
    "word": "終了する",
    "reading": "しゅうりょうする",
-   "meaning": "to end; to finish",
+   "meaning": "to end; to finish; to be finished",
    "level": "N2",
    "kanji": [
     "終",
@@ -37882,7 +37774,7 @@
    "id": "1352710",
    "word": "上下する",
    "reading": "じょうげする",
-   "meaning": "to go up and down; to rise and fall",
+   "meaning": "to go up and down; to rise and fall; to fluctuate",
    "level": "N2",
    "kanji": [
     "上",
@@ -38050,7 +37942,7 @@
    "id": "1554380",
    "word": "涼む",
    "reading": "すずむ",
-   "meaning": "to cool oneself; to cool off",
+   "meaning": "to cool (oneself); to cool off",
    "level": "N2",
    "kanji": [
     "涼"
@@ -38213,7 +38105,7 @@
    "id": "1472860",
    "word": "背負う",
    "reading": "せおう",
-   "meaning": "to carry on one's back; to be burdened with",
+   "meaning": "to carry on one's back; to bear (a burden)",
    "level": "N2",
    "kanji": [
     "背",
@@ -38304,7 +38196,7 @@
    "id": "1392910",
    "word": "前後する",
    "reading": "ぜんごする",
-   "meaning": "to be out of order; to happen around the same time",
+   "meaning": "to be out of order; to happen at (about) the same time",
    "level": "N2",
    "kanji": [
     "前",
@@ -38681,7 +38573,7 @@
    "id": "1597130",
    "word": "例える",
    "reading": "たとえる",
-   "meaning": "to compare (something) to; to liken",
+   "meaning": "to liken; to compare (to)",
    "level": "N2",
    "kanji": [
     "例"
@@ -38863,7 +38755,7 @@
    "id": "1303420",
    "word": "散らかす",
    "reading": "ちらかす",
-   "meaning": "to scatter around; to leave untidy",
+   "meaning": "to scatter (around); to leave untidy",
    "level": "N2",
    "kanji": [
     "散"
@@ -38939,7 +38831,7 @@
    "id": "1432460",
    "word": "追加する",
    "reading": "ついかする",
-   "meaning": "to add; to append",
+   "meaning": "to add (to); to append",
    "level": "N2",
    "kanji": [
     "追",
@@ -39165,7 +39057,7 @@
    "id": "1240820",
    "word": "努める",
    "reading": "つとめる",
-   "meaning": "to endeavor; to strive",
+   "meaning": "to endeavor; to strive; to work hard (at)",
    "level": "N2",
    "kanji": [
     "努"
@@ -39376,7 +39268,7 @@
    "id": "1338720",
    "word": "出迎える",
    "reading": "でむかえる",
-   "meaning": "to meet; to greet",
+   "meaning": "to go out to meet; to greet; to welcome",
    "level": "N2",
    "kanji": [
     "出",
@@ -39624,7 +39516,7 @@
    "id": "1546090",
    "word": "溶け込む",
    "reading": "とけこむ",
-   "meaning": "to melt into; to dissolve into",
+   "meaning": "to melt (into); to dissolve (into)",
    "level": "N2",
    "kanji": [
     "溶",
@@ -40045,7 +39937,7 @@
    "id": "1477660",
    "word": "発想する",
    "reading": "はっそうする",
-   "meaning": "to conceive (an idea); to think up",
+   "meaning": "to conceive (an idea); to think up; to come up with",
    "level": "N2",
    "kanji": [
     "発",
@@ -40136,7 +40028,7 @@
    "id": "1601040",
    "word": "歯磨きする",
    "reading": "はみがきする",
-   "meaning": "to brush one's teeth",
+   "meaning": "to brush (one's) teeth",
    "level": "N2",
    "kanji": [
     "歯",
@@ -40405,7 +40297,7 @@
    "id": "1161830",
    "word": "一休みする",
    "reading": "ひとやすみする",
-   "meaning": "to take a short rest; to take a breather",
+   "meaning": "to take a break; to take a breather",
    "level": "N2",
    "kanji": [
     "一",
@@ -40889,7 +40781,7 @@
    "id": "1603920",
    "word": "混ざる",
    "reading": "まざる",
-   "meaning": "to be mixed; to be blended with",
+   "meaning": "to mix; to be mixed; to be blended with",
    "level": "N2",
    "kanji": [
     "混"
@@ -40908,7 +40800,7 @@
    "id": "1603930",
    "word": "混じる",
    "reading": "まじる",
-   "meaning": "to be mixed; to be blended with",
+   "meaning": "to mix; to be mixed; to be blended with",
    "level": "N2",
    "kanji": [
     "混"
@@ -41453,7 +41345,7 @@
    "id": "1219560",
    "word": "寄せる",
    "reading": "よせる",
-   "meaning": "to bring near; to draw closer; to send (a message)",
+   "meaning": "to bring near; to draw near; to send (a message)",
    "level": "N2",
    "kanji": [
     "寄"
@@ -41523,7 +41415,7 @@
    "id": "1549100",
    "word": "乱暴する",
    "reading": "らんぼうする",
-   "meaning": "to use violence; to assault",
+   "meaning": "to use violence; to assault; to be rough (with)",
    "level": "N2",
    "kanji": [
     "乱",
@@ -41703,6 +41595,458 @@
     ],
     [
      "かれる"
+    ]
+   ]
+  },
+  {
+   "id": "1352700",
+   "word": "上下",
+   "reading": "じょうげ",
+   "meaning": "going up and down; rise and fall; upper and lower classes",
+   "level": "N2",
+   "kanji": [
+    "上",
+    "下"
+   ],
+   "furigana": [
+    [
+     "上",
+     "じょう"
+    ],
+    [
+     "下",
+     "げ"
+    ]
+   ]
+  },
+  {
+   "id": "1329770",
+   "word": "受け取り",
+   "reading": "うけとり",
+   "meaning": "receiving; receipt",
+   "level": "N2",
+   "kanji": [
+    "受",
+    "取"
+   ],
+   "furigana": [
+    [
+     "受",
+     "う"
+    ],
+    [
+     "け"
+    ],
+    [
+     "取",
+     "と"
+    ],
+    [
+     "り"
+    ]
+   ]
+  },
+  {
+   "id": "1588590",
+   "word": "売れ行き",
+   "reading": "うれゆき",
+   "meaning": "sales; demand",
+   "level": "N2",
+   "kanji": [
+    "売",
+    "行"
+   ],
+   "furigana": [
+    [
+     "売",
+     "う"
+    ],
+    [
+     "れ"
+    ],
+    [
+     "行",
+     "ゆ"
+    ],
+    [
+     "き"
+    ]
+   ]
+  },
+  {
+   "id": "1589970",
+   "word": "書き取り",
+   "reading": "かきとり",
+   "meaning": "dictation; writing down",
+   "level": "N2",
+   "kanji": [
+    "書",
+    "取"
+   ],
+   "furigana": [
+    [
+     "書",
+     "か"
+    ],
+    [
+     "き"
+    ],
+    [
+     "取",
+     "と"
+    ],
+    [
+     "り"
+    ]
+   ]
+  },
+  {
+   "id": "1592290",
+   "word": "組み合わせ",
+   "reading": "くみあわせ",
+   "meaning": "combination; assortment",
+   "level": "N2",
+   "kanji": [
+    "組",
+    "合"
+   ],
+   "furigana": [
+    [
+     "組",
+     "く"
+    ],
+    [
+     "み"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "わせ"
+    ]
+   ]
+  },
+  {
+   "id": "1595070",
+   "word": "知り合い",
+   "reading": "しりあい",
+   "meaning": "acquaintance",
+   "level": "N2",
+   "kanji": [
+    "知",
+    "合"
+   ],
+   "furigana": [
+    [
+     "知",
+     "し"
+    ],
+    [
+     "り"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "い"
+    ]
+   ]
+  },
+  {
+   "id": "1598540",
+   "word": "出入り口",
+   "reading": "でいりぐち",
+   "meaning": "exit and entrance",
+   "level": "N2",
+   "kanji": [
+    "出",
+    "入",
+    "口"
+   ],
+   "furigana": [
+    [
+     "出",
+     "で"
+    ],
+    [
+     "入",
+     "い"
+    ],
+    [
+     "り"
+    ],
+    [
+     "口",
+     "ぐち"
+    ]
+   ]
+  },
+  {
+   "id": "1169120",
+   "word": "引き分け",
+   "reading": "ひきわけ",
+   "meaning": "draw (in competition); tie game",
+   "level": "N2",
+   "kanji": [
+    "引",
+    "分"
+   ],
+   "furigana": [
+    [
+     "引",
+     "ひ"
+    ],
+    [
+     "き"
+    ],
+    [
+     "分",
+     "わ"
+    ],
+    [
+     "け"
+    ]
+   ]
+  },
+  {
+   "id": "1497430",
+   "word": "浮かぶ",
+   "reading": "うかぶ",
+   "meaning": "to float; to come to mind",
+   "level": "N2",
+   "kanji": [
+    "浮"
+   ],
+   "furigana": [
+    [
+     "浮",
+     "う"
+    ],
+    [
+     "かぶ"
+    ]
+   ]
+  },
+  {
+   "id": "1588140",
+   "word": "打ち合わせする",
+   "reading": "うちあわせする",
+   "meaning": "to hold a meeting; to arrange in advance",
+   "level": "N2",
+   "kanji": [
+    "打",
+    "合"
+   ],
+   "furigana": [
+    [
+     "打",
+     "う"
+    ],
+    [
+     "ち"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "わせする"
+    ]
+   ]
+  },
+  {
+   "id": "1589080",
+   "word": "押さえる",
+   "reading": "おさえる",
+   "meaning": "to pin down; to hold down",
+   "level": "N2",
+   "kanji": [
+    "押"
+   ],
+   "furigana": [
+    [
+     "押",
+     "お"
+    ],
+    [
+     "さえる"
+    ]
+   ]
+  },
+  {
+   "id": "1557650",
+   "word": "零れる",
+   "reading": "こぼれる",
+   "meaning": "to spill; to fall out of",
+   "level": "N2",
+   "kanji": [
+    "零"
+   ],
+   "furigana": [
+    [
+     "零",
+     "こぼ"
+    ],
+    [
+     "れる"
+    ]
+   ]
+  },
+  {
+   "id": "1410290",
+   "word": "対立する",
+   "reading": "たいりつする",
+   "meaning": "to be opposed (to); to clash",
+   "level": "N2",
+   "kanji": [
+    "対",
+    "立"
+   ],
+   "furigana": [
+    [
+     "対",
+     "たい"
+    ],
+    [
+     "立",
+     "りつ"
+    ],
+    [
+     "する"
+    ]
+   ]
+  },
+  {
+   "id": "1597790",
+   "word": "付き合う",
+   "reading": "つきあう",
+   "meaning": "to associate with; to keep company with",
+   "level": "N2",
+   "kanji": [
+    "付",
+    "合"
+   ],
+   "furigana": [
+    [
+     "付",
+     "つ"
+    ],
+    [
+     "き"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "う"
+    ]
+   ]
+  },
+  {
+   "id": "1600460",
+   "word": "乗り換え",
+   "reading": "のりかえ",
+   "meaning": "transfer (between trains, buses, etc.); change",
+   "level": "N2",
+   "kanji": [
+    "乗",
+    "換"
+   ],
+   "furigana": [
+    [
+     "乗",
+     "の"
+    ],
+    [
+     "り"
+    ],
+    [
+     "換",
+     "か"
+    ],
+    [
+     "え"
+    ]
+   ]
+  },
+  {
+   "id": "1600910",
+   "word": "話し合い",
+   "reading": "はなしあい",
+   "meaning": "discussion; talk; (to) discuss",
+   "level": "N2",
+   "kanji": [
+    "話",
+    "合"
+   ],
+   "furigana": [
+    [
+     "話",
+     "はな"
+    ],
+    [
+     "し"
+    ],
+    [
+     "合",
+     "あ"
+    ],
+    [
+     "い"
+    ]
+   ]
+  },
+  {
+   "id": "1601520",
+   "word": "引き受ける",
+   "reading": "ひきうける",
+   "meaning": "to take on; to undertake; to accept",
+   "level": "N2",
+   "kanji": [
+    "引",
+    "受"
+   ],
+   "furigana": [
+    [
+     "引",
+     "ひ"
+    ],
+    [
+     "き"
+    ],
+    [
+     "受",
+     "う"
+    ],
+    [
+     "ける"
+    ]
+   ]
+  },
+  {
+   "id": "1606880",
+   "word": "割り算",
+   "reading": "わりざん",
+   "meaning": "division (arithmetic)",
+   "level": "N2",
+   "kanji": [
+    "割",
+    "算"
+   ],
+   "furigana": [
+    [
+     "割",
+     "わ"
+    ],
+    [
+     "り"
+    ],
+    [
+     "算",
+     "ざん"
     ]
    ]
   }
@@ -41985,1362 +42329,3840 @@
   "1155980": {
    "word": "囲む",
    "reading": "かこむ",
-   "meaning": "to surround; to encircle"
+   "meaning": "to surround; to encircle",
+   "furigana": [
+    [
+     "囲",
+     "かこ"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1158160": {
    "word": "移す",
    "reading": "うつす",
-   "meaning": "to move; to transfer; to change"
+   "meaning": "to move; to transfer; to change",
+   "furigana": [
+    [
+     "移",
+     "うつ"
+    ],
+    [
+     "す"
+    ]
+   ]
   },
   "1158210": {
    "word": "移る",
    "reading": "うつる",
-   "meaning": "to move; to shift; to change"
+   "meaning": "to move; to shift; to change",
+   "furigana": [
+    [
+     "移",
+     "うつ"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1168390": {
    "word": "印象",
    "reading": "いんしょう",
-   "meaning": "impression"
+   "meaning": "impression",
+   "furigana": [
+    [
+     "印",
+     "いん"
+    ],
+    [
+     "象",
+     "しょう"
+    ]
+   ]
   },
   "1173100": {
    "word": "雲",
    "reading": "くも",
-   "meaning": "cloud"
+   "meaning": "cloud",
+   "furigana": [
+    [
+     "雲",
+     "くも"
+    ]
+   ]
   },
   "1176860": {
    "word": "演劇",
    "reading": "えんげき",
-   "meaning": "drama; theater"
+   "meaning": "drama; theater",
+   "furigana": [
+    [
+     "演",
+     "えん"
+    ],
+    [
+     "劇",
+     "げき"
+    ]
+   ]
   },
   "1178940": {
    "word": "汚い",
    "reading": "きたない",
-   "meaning": "dirty; filthy"
+   "meaning": "dirty; filthy",
+   "furigana": [
+    [
+     "汚",
+     "きたな"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1179005": {
    "word": "汚れる",
    "reading": "よごれる",
-   "meaning": "to get dirty; to become dirty"
+   "meaning": "to get dirty; to become dirty",
+   "furigana": [
+    [
+     "汚",
+     "よご"
+    ],
+    [
+     "れる"
+    ]
+   ]
   },
   "1183450": {
    "word": "温泉",
    "reading": "おんせん",
-   "meaning": "hot spring; onsen"
+   "meaning": "hot spring; onsen",
+   "furigana": [
+    [
+     "温",
+     "おん"
+    ],
+    [
+     "泉",
+     "せん"
+    ]
+   ]
   },
   "1195430": {
    "word": "荷物",
    "reading": "にもつ",
-   "meaning": "luggage; baggage"
+   "meaning": "luggage; baggage",
+   "furigana": [
+    [
+     "荷",
+     "に"
+    ],
+    [
+     "物",
+     "もつ"
+    ]
+   ]
   },
   "1195840": {
    "word": "課長",
    "reading": "かちょう",
-   "meaning": "section manager; section chief"
+   "meaning": "section manager; section chief",
+   "furigana": [
+    [
+     "課",
+     "か"
+    ],
+    [
+     "長",
+     "ちょう"
+    ]
+   ]
   },
   "1195890": {
    "word": "貨物",
    "reading": "かもつ",
-   "meaning": "cargo; freight"
+   "meaning": "cargo; freight",
+   "furigana": [
+    [
+     "貨",
+     "か"
+    ],
+    [
+     "物",
+     "もつ"
+    ]
+   ]
   },
   "1200060": {
    "word": "快晴",
    "reading": "かいせい",
-   "meaning": "clear weather; cloudless weather"
+   "meaning": "clear weather; cloudless weather",
+   "furigana": [
+    [
+     "快",
+     "かい"
+    ],
+    [
+     "晴",
+     "せい"
+    ]
+   ]
   },
   "1200750": {
    "word": "改める",
    "reading": "あらためる",
-   "meaning": "to change; to alter"
+   "meaning": "to change; to alter",
+   "furigana": [
+    [
+     "改",
+     "あらた"
+    ],
+    [
+     "める"
+    ]
+   ]
   },
   "1201280": {
    "word": "海岸",
    "reading": "かいがん",
-   "meaning": "seashore; coast"
+   "meaning": "seashore; coast",
+   "furigana": [
+    [
+     "海",
+     "かい"
+    ],
+    [
+     "岸",
+     "がん"
+    ]
+   ]
   },
   "1201970": {
    "word": "灰色",
    "reading": "はいいろ",
-   "meaning": "gray"
+   "meaning": "gray",
+   "furigana": [
+    [
+     "灰",
+     "はい"
+    ],
+    [
+     "色",
+     "いろ"
+    ]
+   ]
   },
   "1203090": {
    "word": "階段",
    "reading": "かいだん",
-   "meaning": "stairs; stairway"
+   "meaning": "stairs; stairway",
+   "furigana": [
+    [
+     "階",
+     "かい"
+    ],
+    [
+     "段",
+     "だん"
+    ]
+   ]
   },
   "1203100": {
    "word": "貝",
    "reading": "かい",
-   "meaning": "shellfish; seashell"
+   "meaning": "shellfish; seashell",
+   "furigana": [
+    [
+     "貝",
+     "かい"
+    ]
+   ]
   },
   "1205010": {
    "word": "各自",
    "reading": "かくじ",
-   "meaning": "each (person); everyone"
+   "meaning": "each (person); everyone",
+   "furigana": [
+    [
+     "各",
+     "かく"
+    ],
+    [
+     "自",
+     "じ"
+    ]
+   ]
   },
   "1206110": {
    "word": "角",
    "reading": "かど",
-   "meaning": "corner; edge"
+   "meaning": "corner; edge",
+   "furigana": [
+    [
+     "角",
+     "かど"
+    ]
+   ]
   },
   "1206190": {
    "word": "角度",
    "reading": "かくど",
-   "meaning": "angle"
+   "meaning": "angle",
+   "furigana": [
+    [
+     "角",
+     "かく"
+    ],
+    [
+     "度",
+     "ど"
+    ]
+   ]
   },
   "1209630": {
    "word": "乾かす",
    "reading": "かわかす",
-   "meaning": "to dry (something)"
+   "meaning": "to dry (something)",
+   "furigana": [
+    [
+     "乾",
+     "かわ"
+    ],
+    [
+     "かす"
+    ]
+   ]
   },
   "1209650": {
    "word": "乾く",
    "reading": "かわく",
-   "meaning": "to get dry"
+   "meaning": "to get dry",
+   "furigana": [
+    [
+     "乾",
+     "かわ"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1210100": {
    "word": "乾電池",
    "reading": "かんでんち",
-   "meaning": "dry cell battery"
+   "meaning": "dry cell battery",
+   "furigana": [
+    [
+     "乾",
+     "かん"
+    ],
+    [
+     "電",
+     "でん"
+    ],
+    [
+     "池",
+     "ち"
+    ]
+   ]
   },
   "1211200": {
    "word": "巻く",
    "reading": "まく",
-   "meaning": "to wind; to coil"
+   "meaning": "to wind; to coil",
+   "furigana": [
+    [
+     "巻",
+     "ま"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1211730": {
    "word": "官庁",
    "reading": "かんちょう",
-   "meaning": "government office; government agency"
+   "meaning": "government office; government agency",
+   "furigana": [
+    [
+     "官",
+     "かん"
+    ],
+    [
+     "庁",
+     "ちょう"
+    ]
+   ]
   },
   "1212210": {
    "word": "患者",
    "reading": "かんじゃ",
-   "meaning": "patient"
+   "meaning": "patient",
+   "furigana": [
+    [
+     "患",
+     "かん"
+    ],
+    [
+     "者",
+     "じゃ"
+    ]
+   ]
   },
   "1213060": {
    "word": "汗",
    "reading": "あせ",
-   "meaning": "sweat; perspiration"
+   "meaning": "sweat; perspiration",
+   "furigana": [
+    [
+     "汗",
+     "あせ"
+    ]
+   ]
   },
   "1213400": {
    "word": "甘い",
    "reading": "あまい",
-   "meaning": "sweet; lenient; naive"
+   "meaning": "sweet; lenient; naive",
+   "furigana": [
+    [
+     "甘",
+     "あま"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1213440": {
    "word": "甘える",
    "reading": "あまえる",
-   "meaning": "to behave like a spoiled child; to fawn on"
+   "meaning": "to behave like a spoiled child; to fawn on",
+   "furigana": [
+    [
+     "甘",
+     "あま"
+    ],
+    [
+     "える"
+    ]
+   ]
   },
   "1214330": {
    "word": "簡単",
    "reading": "かんたん",
-   "meaning": "simple; easy"
+   "meaning": "simple; easy",
+   "furigana": [
+    [
+     "簡",
+     "かん"
+    ],
+    [
+     "単",
+     "たん"
+    ]
+   ]
   },
   "1214560": {
    "word": "缶詰",
    "reading": "かんづめ",
-   "meaning": "canned food"
+   "meaning": "canned food",
+   "furigana": [
+    [
+     "缶",
+     "かん"
+    ],
+    [
+     "詰",
+     "づめ"
+    ]
+   ]
   },
   "1216890": {
    "word": "含める",
    "reading": "ふくめる",
-   "meaning": "to include"
+   "meaning": "to include",
+   "furigana": [
+    [
+     "含",
+     "ふく"
+    ],
+    [
+     "める"
+    ]
+   ]
   },
   "1220210": {
    "word": "机",
    "reading": "つくえ",
-   "meaning": "desk"
+   "meaning": "desk",
+   "furigana": [
+    [
+     "机",
+     "つくえ"
+    ]
+   ]
   },
   "1220810": {
    "word": "機械",
    "reading": "きかい",
-   "meaning": "machine; mechanism"
+   "meaning": "machine; mechanism",
+   "furigana": [
+    [
+     "機",
+     "き"
+    ],
+    [
+     "械",
+     "かい"
+    ]
+   ]
   },
   "1221880": {
    "word": "気圧",
    "reading": "きあつ",
-   "meaning": "atmospheric pressure; air pressure"
+   "meaning": "atmospheric pressure; air pressure",
+   "furigana": [
+    [
+     "気",
+     "き"
+    ],
+    [
+     "圧",
+     "あつ"
+    ]
+   ]
   },
   "1222770": {
    "word": "祈る",
    "reading": "いのる",
-   "meaning": "to pray; to say a prayer"
+   "meaning": "to pray; to say a prayer",
+   "furigana": [
+    [
+     "祈",
+     "いの"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1223021": {
    "word": "規則",
    "reading": "きそく",
-   "meaning": "rule; regulation"
+   "meaning": "rule; regulation",
+   "furigana": [
+    [
+     "規",
+     "き"
+    ],
+    [
+     "則",
+     "そく"
+    ]
+   ]
   },
   "1225130": {
    "word": "技術",
    "reading": "ぎじゅつ",
-   "meaning": "technology; technique; skill"
+   "meaning": "technology; technique; skill",
+   "furigana": [
+    [
+     "技",
+     "ぎ"
+    ],
+    [
+     "術",
+     "じゅつ"
+    ]
+   ]
   },
   "1226440": {
    "word": "喫茶店",
    "reading": "きっさてん",
-   "meaning": "coffee shop; tearoom"
+   "meaning": "coffee shop; tearoom",
+   "furigana": [
+    [
+     "喫",
+     "きっ"
+    ],
+    [
+     "茶",
+     "さ"
+    ],
+    [
+     "店",
+     "てん"
+    ]
+   ]
   },
   "1226480": {
    "word": "詰まる",
    "reading": "つまる",
-   "meaning": "to be packed (with); to be filled"
+   "meaning": "to be packed (with); to be filled",
+   "furigana": [
+    [
+     "詰",
+     "つ"
+    ],
+    [
+     "まる"
+    ]
+   ]
   },
   "1226510": {
    "word": "詰める",
    "reading": "つめる",
-   "meaning": "to stuff into; to jam"
+   "meaning": "to stuff into; to jam",
+   "furigana": [
+    [
+     "詰",
+     "つ"
+    ],
+    [
+     "める"
+    ]
+   ]
   },
   "1226970": {
    "word": "逆さ",
    "reading": "さかさ",
-   "meaning": "inverted; upside down"
+   "meaning": "inverted; upside down",
+   "furigana": [
+    [
+     "逆",
+     "さか"
+    ],
+    [
+     "さ"
+    ]
+   ]
   },
   "1231590": {
    "word": "牛乳",
    "reading": "ぎゅうにゅう",
-   "meaning": "(cow's) milk"
+   "meaning": "(cow's) milk",
+   "furigana": [
+    [
+     "牛",
+     "ぎゅう"
+    ],
+    [
+     "乳",
+     "にゅう"
+    ]
+   ]
   },
   "1232990": {
    "word": "漁業",
    "reading": "ぎょぎょう",
-   "meaning": "fishing industry; fishery"
+   "meaning": "fishing industry; fishery",
+   "furigana": [
+    [
+     "漁",
+     "ぎょ"
+    ],
+    [
+     "業",
+     "ぎょう"
+    ]
+   ]
   },
   "1233010": {
    "word": "漁師",
    "reading": "りょうし",
-   "meaning": "fisherman"
+   "meaning": "fisherman",
+   "furigana": [
+    [
+     "漁",
+     "りょう"
+    ],
+    [
+     "師",
+     "し"
+    ]
+   ]
   },
   "1234140": {
    "word": "競争",
    "reading": "きょうそう",
-   "meaning": "competition; contest"
+   "meaning": "competition; contest",
+   "furigana": [
+    [
+     "競",
+     "きょう"
+    ],
+    [
+     "争",
+     "そう"
+    ]
+   ]
   },
   "1234210": {
    "word": "競馬",
    "reading": "けいば",
-   "meaning": "horse racing"
+   "meaning": "horse racing",
+   "furigana": [
+    [
+     "競",
+     "けい"
+    ],
+    [
+     "馬",
+     "ば"
+    ]
+   ]
   },
   "1235910": {
    "word": "叫ぶ",
    "reading": "さけぶ",
-   "meaning": "to shout; to cry (out)"
+   "meaning": "to shout; to cry (out)",
+   "furigana": [
+    [
+     "叫",
+     "さけ"
+    ],
+    [
+     "ぶ"
+    ]
+   ]
   },
   "1235960": {
    "word": "境界",
    "reading": "きょうかい",
-   "meaning": "boundary; border"
+   "meaning": "boundary; border",
+   "furigana": [
+    [
+     "境",
+     "きょう"
+    ],
+    [
+     "界",
+     "かい"
+    ]
+   ]
   },
   "1237410": {
    "word": "橋",
    "reading": "はし",
-   "meaning": "bridge"
+   "meaning": "bridge",
+   "furigana": [
+    [
+     "橋",
+     "はし"
+    ]
+   ]
   },
   "1244090": {
    "word": "区域",
    "reading": "くいき",
-   "meaning": "area; zone"
+   "meaning": "area; zone",
+   "furigana": [
+    [
+     "区",
+     "く"
+    ],
+    [
+     "域",
+     "いき"
+    ]
+   ]
   },
   "1246440": {
    "word": "隅",
    "reading": "すみ",
-   "meaning": "corner; nook"
+   "meaning": "corner; nook",
+   "furigana": [
+    [
+     "隅",
+     "すみ"
+    ]
+   ]
   },
   "1246690": {
    "word": "掘る",
    "reading": "ほる",
-   "meaning": "to dig; to excavate"
+   "meaning": "to dig; to excavate",
+   "furigana": [
+    [
+     "掘",
+     "ほ"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1247510": {
    "word": "群れ",
    "reading": "むれ",
-   "meaning": "group; crowd"
+   "meaning": "group; crowd",
+   "furigana": [
+    [
+     "群",
+     "む"
+    ],
+    [
+     "れ"
+    ]
+   ]
   },
   "1250700": {
    "word": "敬う",
    "reading": "うやまう",
-   "meaning": "to show respect for; to revere"
+   "meaning": "to show respect for; to revere",
+   "furigana": [
+    [
+     "敬",
+     "うやま"
+    ],
+    [
+     "う"
+    ]
+   ]
   },
   "1252560": {
    "word": "軽い",
    "reading": "かるい",
-   "meaning": "light (not heavy); slight; easy"
+   "meaning": "light (not heavy); slight; easy",
+   "furigana": [
+    [
+     "軽",
+     "かる"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1253130": {
    "word": "芸能",
    "reading": "げいのう",
-   "meaning": "public entertainment; performing arts"
+   "meaning": "public entertainment; performing arts",
+   "furigana": [
+    [
+     "芸",
+     "げい"
+    ],
+    [
+     "能",
+     "のう"
+    ]
+   ]
   },
   "1255060": {
    "word": "血",
    "reading": "ち",
-   "meaning": "blood"
+   "meaning": "blood",
+   "furigana": [
+    [
+     "血",
+     "ち"
+    ]
+   ]
   },
   "1255120": {
    "word": "血液",
    "reading": "けつえき",
-   "meaning": "blood"
+   "meaning": "blood",
+   "furigana": [
+    [
+     "血",
+     "けつ"
+    ],
+    [
+     "液",
+     "えき"
+    ]
+   ]
   },
   "1257110": {
    "word": "硬い",
    "reading": "かたい",
-   "meaning": "hard; solid; stiff"
+   "meaning": "hard; solid; stiff",
+   "furigana": [
+    [
+     "硬",
+     "かた"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1258880": {
    "word": "県庁",
    "reading": "けんちょう",
-   "meaning": "prefectural office"
+   "meaning": "prefectural office",
+   "furigana": [
+    [
+     "県",
+     "けん"
+    ],
+    [
+     "庁",
+     "ちょう"
+    ]
+   ]
   },
   "1258950": {
    "word": "肩",
    "reading": "かた",
-   "meaning": "shoulder"
+   "meaning": "shoulder",
+   "furigana": [
+    [
+     "肩",
+     "かた"
+    ]
+   ]
   },
   "1263110": {
    "word": "減らす",
    "reading": "へらす",
-   "meaning": "to decrease; to reduce"
+   "meaning": "to decrease; to reduce",
+   "furigana": [
+    [
+     "減",
+     "へ"
+    ],
+    [
+     "らす"
+    ]
+   ]
   },
   "1263120": {
    "word": "減る",
    "reading": "へる",
-   "meaning": "to decrease (in size or number); to diminish"
+   "meaning": "to decrease (in size or number); to diminish",
+   "furigana": [
+    [
+     "減",
+     "へ"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1266970": {
    "word": "戸",
    "reading": "と",
-   "meaning": "door (esp. Japanese-style); shutter"
+   "meaning": "door (esp. Japanese-style); shutter",
+   "furigana": [
+    [
+     "戸",
+     "と"
+    ]
+   ]
   },
   "1267220": {
    "word": "枯れる",
    "reading": "かれる",
-   "meaning": "to wither; to die (of a plant)"
+   "meaning": "to wither; to die (of a plant)",
+   "furigana": [
+    [
+     "枯",
+     "か"
+    ],
+    [
+     "れる"
+    ]
+   ]
   },
   "1267280": {
    "word": "湖",
    "reading": "みずうみ",
-   "meaning": "lake"
+   "meaning": "lake",
+   "furigana": [
+    [
+     "湖",
+     "みずうみ"
+    ]
+   ]
   },
   "1275320": {
    "word": "厚い",
    "reading": "あつい",
-   "meaning": "thick; kind; warm (hospitality)"
+   "meaning": "thick; kind; warm (hospitality)",
+   "furigana": [
+    [
+     "厚",
+     "あつ"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1276110": {
    "word": "口紅",
    "reading": "くちべに",
-   "meaning": "lipstick"
+   "meaning": "lipstick",
+   "furigana": [
+    [
+     "口",
+     "くち"
+    ],
+    [
+     "紅",
+     "べに"
+    ]
+   ]
   },
   "1279790": {
    "word": "構造",
    "reading": "こうぞう",
-   "meaning": "structure; construction"
+   "meaning": "structure; construction",
+   "furigana": [
+    [
+     "構",
+     "こう"
+    ],
+    [
+     "造",
+     "ぞう"
+    ]
+   ]
   },
   "1280770": {
    "word": "紅茶",
    "reading": "こうちゃ",
-   "meaning": "black tea"
+   "meaning": "black tea",
+   "furigana": [
+    [
+     "紅",
+     "こう"
+    ],
+    [
+     "茶",
+     "ちゃ"
+    ]
+   ]
   },
   "1280950": {
    "word": "耕す",
    "reading": "たがやす",
-   "meaning": "to till; to plow"
+   "meaning": "to till; to plow",
+   "furigana": [
+    [
+     "耕",
+     "たがや"
+    ],
+    [
+     "す"
+    ]
+   ]
   },
   "1281450": {
    "word": "荒い",
    "reading": "あらい",
-   "meaning": "rough; wild"
+   "meaning": "rough; wild",
+   "furigana": [
+    [
+     "荒",
+     "あら"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1282280": {
    "word": "講師",
    "reading": "こうし",
-   "meaning": "speaker; lecturer"
+   "meaning": "speaker; lecturer",
+   "furigana": [
+    [
+     "講",
+     "こう"
+    ],
+    [
+     "師",
+     "し"
+    ]
+   ]
   },
   "1282490": {
    "word": "郊外",
    "reading": "こうがい",
-   "meaning": "suburbs; outskirts"
+   "meaning": "suburbs; outskirts",
+   "furigana": [
+    [
+     "郊",
+     "こう"
+    ],
+    [
+     "外",
+     "がい"
+    ]
+   ]
   },
   "1282650": {
    "word": "鉱物",
    "reading": "こうぶつ",
-   "meaning": "mineral"
+   "meaning": "mineral",
+   "furigana": [
+    [
+     "鉱",
+     "こう"
+    ],
+    [
+     "物",
+     "ぶつ"
+    ]
+   ]
   },
   "1283060": {
    "word": "香水",
    "reading": "こうすい",
-   "meaning": "perfume; scent"
+   "meaning": "perfume; scent",
+   "furigana": [
+    [
+     "香",
+     "こう"
+    ],
+    [
+     "水",
+     "すい"
+    ]
+   ]
   },
   "1283690": {
    "word": "高層",
    "reading": "こうそう",
-   "meaning": "high-rise (building); multistory"
+   "meaning": "high-rise (building); multistory",
+   "furigana": [
+    [
+     "高",
+     "こう"
+    ],
+    [
+     "層",
+     "そう"
+    ]
+   ]
   },
   "1286780": {
    "word": "国籍",
    "reading": "こくせき",
-   "meaning": "nationality; citizenship"
+   "meaning": "nationality; citizenship",
+   "furigana": [
+    [
+     "国",
+     "こく"
+    ],
+    [
+     "籍",
+     "せき"
+    ]
+   ]
   },
   "1290310": {
    "word": "混ぜる",
    "reading": "まぜる",
-   "meaning": "to mix; to stir"
+   "meaning": "to mix; to stir",
+   "furigana": [
+    [
+     "混",
+     "ま"
+    ],
+    [
+     "ぜる"
+    ]
+   ]
   },
   "1291500": {
    "word": "砂",
    "reading": "すな",
-   "meaning": "sand; grit"
+   "meaning": "sand; grit",
+   "furigana": [
+    [
+     "砂",
+     "すな"
+    ]
+   ]
   },
   "1291980": {
    "word": "座布団",
    "reading": "ざぶとん",
-   "meaning": "floor cushion (zabuton)"
+   "meaning": "floor cushion (zabuton)",
+   "furigana": [
+    [
+     "座",
+     "ざ"
+    ],
+    [
+     "布",
+     "ぶ"
+    ],
+    [
+     "団",
+     "とん"
+    ]
+   ]
   },
   "1293660": {
    "word": "再来年",
    "reading": "さらいねん",
-   "meaning": "year after next"
+   "meaning": "year after next",
+   "furigana": [
+    [
+     "再",
+     "さ"
+    ],
+    [
+     "来",
+     "らい"
+    ],
+    [
+     "年",
+     "ねん"
+    ]
+   ]
   },
   "1295310": {
    "word": "祭日",
    "reading": "さいじつ",
-   "meaning": "national holiday; festival day"
+   "meaning": "national holiday; festival day",
+   "furigana": [
+    [
+     "祭",
+     "さい"
+    ],
+    [
+     "日",
+     "じつ"
+    ]
+   ]
   },
   "1295510": {
    "word": "細い",
    "reading": "ほそい",
-   "meaning": "thin; slender"
+   "meaning": "thin; slender",
+   "furigana": [
+    [
+     "細",
+     "ほそ"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1295530": {
    "word": "細かい",
    "reading": "こまかい",
-   "meaning": "small; fine"
+   "meaning": "small; fine",
+   "furigana": [
+    [
+     "細",
+     "こま"
+    ],
+    [
+     "かい"
+    ]
+   ]
   },
   "1296970": {
    "word": "財布",
    "reading": "さいふ",
-   "meaning": "wallet; purse"
+   "meaning": "wallet; purse",
+   "furigana": [
+    [
+     "財",
+     "さい"
+    ],
+    [
+     "布",
+     "ふ"
+    ]
+   ]
   },
   "1297110": {
    "word": "坂",
    "reading": "さか",
-   "meaning": "slope; incline"
+   "meaning": "slope; incline",
+   "furigana": [
+    [
+     "坂",
+     "さか"
+    ]
+   ]
   },
   "1297210": {
    "word": "咲く",
    "reading": "さく",
-   "meaning": "to bloom; to flower"
+   "meaning": "to bloom; to flower",
+   "furigana": [
+    [
+     "咲",
+     "さ"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1298670": {
    "word": "刷る",
    "reading": "する",
-   "meaning": "to print"
+   "meaning": "to print",
+   "furigana": [
+    [
+     "刷",
+     "す"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1299400": {
    "word": "雑誌",
    "reading": "ざっし",
-   "meaning": "magazine; journal"
+   "meaning": "magazine; journal",
+   "furigana": [
+    [
+     "雑",
+     "ざっ"
+    ],
+    [
+     "誌",
+     "し"
+    ]
+   ]
   },
   "1305700": {
    "word": "伺う",
    "reading": "うかがう",
-   "meaning": "to visit (humble); to ask (humble); to hear (humble)"
+   "meaning": "to visit (humble); to ask (humble); to hear (humble)",
+   "furigana": [
+    [
+     "伺",
+     "うかが"
+    ],
+    [
+     "う"
+    ]
+   ]
   },
   "1306390": {
    "word": "刺さる",
    "reading": "ささる",
-   "meaning": "to stick into (of something with a sharp point); to prick"
+   "meaning": "to stick into (of something with a sharp point); to prick",
+   "furigana": [
+    [
+     "刺",
+     "さ"
+    ],
+    [
+     "さる"
+    ]
+   ]
   },
   "1306470": {
    "word": "刺す",
    "reading": "さす",
-   "meaning": "to pierce; to stab"
+   "meaning": "to pierce; to stab",
+   "furigana": [
+    [
+     "刺",
+     "さ"
+    ],
+    [
+     "す"
+    ]
+   ]
   },
   "1307130": {
    "word": "四季",
    "reading": "しき",
-   "meaning": "the four seasons"
+   "meaning": "the four seasons",
+   "furigana": [
+    [
+     "四",
+     "し"
+    ],
+    [
+     "季",
+     "き"
+    ]
+   ]
   },
   "1307990": {
    "word": "子孫",
    "reading": "しそん",
-   "meaning": "descendant; progeny"
+   "meaning": "descendant; progeny",
+   "furigana": [
+    [
+     "子",
+     "し"
+    ],
+    [
+     "孫",
+     "そん"
+    ]
+   ]
   },
   "1310050": {
    "word": "指輪",
    "reading": "ゆびわ",
-   "meaning": "(finger) ring"
+   "meaning": "(finger) ring",
+   "furigana": [
+    [
+     "指",
+     "ゆび"
+    ],
+    [
+     "輪",
+     "わ"
+    ]
+   ]
   },
   "1310530": {
    "word": "枝",
    "reading": "えだ",
-   "meaning": "branch; bough"
+   "meaning": "branch; bough",
+   "furigana": [
+    [
+     "枝",
+     "えだ"
+    ]
+   ]
   },
   "1311450": {
    "word": "糸",
    "reading": "いと",
-   "meaning": "thread; yarn"
+   "meaning": "thread; yarn",
+   "furigana": [
+    [
+     "糸",
+     "いと"
+    ]
+   ]
   },
   "1311750": {
    "word": "脂",
    "reading": "あぶら",
-   "meaning": "fat; tallow"
+   "meaning": "fat; tallow",
+   "furigana": [
+    [
+     "脂",
+     "あぶら"
+    ]
+   ]
   },
   "1315060": {
    "word": "児童",
    "reading": "じどう",
-   "meaning": "children; juvenile"
+   "meaning": "children; juvenile",
+   "furigana": [
+    [
+     "児",
+     "じ"
+    ],
+    [
+     "童",
+     "どう"
+    ]
+   ]
   },
   "1315240": {
    "word": "寺",
    "reading": "てら",
-   "meaning": "temple (Buddhist)"
+   "meaning": "temple (Buddhist)",
+   "furigana": [
+    [
+     "寺",
+     "てら"
+    ]
+   ]
   },
   "1315250": {
    "word": "寺院",
    "reading": "じいん",
-   "meaning": "Buddhist temple; religious building"
+   "meaning": "Buddhist temple; religious building",
+   "furigana": [
+    [
+     "寺",
+     "じ"
+    ],
+    [
+     "院",
+     "いん"
+    ]
+   ]
   },
   "1320390": {
    "word": "湿る",
    "reading": "しめる",
-   "meaning": "to become damp; to become moist"
+   "meaning": "to become damp; to become moist",
+   "furigana": [
+    [
+     "湿",
+     "しめ"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1320490": {
    "word": "湿度",
    "reading": "しつど",
-   "meaning": "humidity"
+   "meaning": "humidity",
+   "furigana": [
+    [
+     "湿",
+     "しつ"
+    ],
+    [
+     "度",
+     "ど"
+    ]
+   ]
   },
   "1322320": {
    "word": "捨てる",
    "reading": "すてる",
-   "meaning": "to throw away; to cast away"
+   "meaning": "to throw away; to cast away",
+   "furigana": [
+    [
+     "捨",
+     "す"
+    ],
+    [
+     "てる"
+    ]
+   ]
   },
   "1323120": {
    "word": "車庫",
    "reading": "しゃこ",
-   "meaning": "garage; carport"
+   "meaning": "garage; carport",
+   "furigana": [
+    [
+     "車",
+     "しゃ"
+    ],
+    [
+     "庫",
+     "こ"
+    ]
+   ]
   },
   "1323280": {
    "word": "車輪",
    "reading": "しゃりん",
-   "meaning": "wheel"
+   "meaning": "wheel",
+   "furigana": [
+    [
+     "車",
+     "しゃ"
+    ],
+    [
+     "輪",
+     "りん"
+    ]
+   ]
   },
   "1324520": {
    "word": "弱い",
    "reading": "よわい",
-   "meaning": "weak; frail"
+   "meaning": "weak; frail",
+   "furigana": [
+    [
+     "弱",
+     "よわ"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1324870": {
    "word": "弱点",
    "reading": "じゃくてん",
-   "meaning": "weak point; weakness"
+   "meaning": "weak point; weakness",
+   "furigana": [
+    [
+     "弱",
+     "じゃく"
+    ],
+    [
+     "点",
+     "てん"
+    ]
+   ]
   },
   "1331300": {
    "word": "周辺",
    "reading": "しゅうへん",
-   "meaning": "surroundings; vicinity; outskirts"
+   "meaning": "surroundings; vicinity; outskirts",
+   "furigana": [
+    [
+     "周",
+     "しゅう"
+    ],
+    [
+     "辺",
+     "へん"
+    ]
+   ]
   },
   "1332570": {
    "word": "拾う",
    "reading": "ひろう",
-   "meaning": "to pick up; to gather"
+   "meaning": "to pick up; to gather",
+   "furigana": [
+    [
+     "拾",
+     "ひろ"
+    ],
+    [
+     "う"
+    ]
+   ]
   },
   "1335440": {
    "word": "柔道",
    "reading": "じゅうどう",
-   "meaning": "judo"
+   "meaning": "judo",
+   "furigana": [
+    [
+     "柔",
+     "じゅう"
+    ],
+    [
+     "道",
+     "どう"
+    ]
+   ]
   },
   "1336900": {
    "word": "重量",
    "reading": "じゅうりょう",
-   "meaning": "weight"
+   "meaning": "weight",
+   "furigana": [
+    [
+     "重",
+     "じゅう"
+    ],
+    [
+     "量",
+     "りょう"
+    ]
+   ]
   },
   "1337390": {
    "word": "祝う",
    "reading": "いわう",
-   "meaning": "to celebrate; to congratulate"
+   "meaning": "to celebrate; to congratulate",
+   "furigana": [
+    [
+     "祝",
+     "いわ"
+    ],
+    [
+     "う"
+    ]
+   ]
   },
   "1337500": {
    "word": "祝日",
    "reading": "しゅくじつ",
-   "meaning": "national holiday; public holiday"
+   "meaning": "national holiday; public holiday",
+   "furigana": [
+    [
+     "祝",
+     "しゅく"
+    ],
+    [
+     "日",
+     "じつ"
+    ]
+   ]
   },
   "1341670": {
    "word": "準備",
    "reading": "じゅんび",
-   "meaning": "preparation; arrangements"
+   "meaning": "preparation; arrangements",
+   "furigana": [
+    [
+     "準",
+     "じゅん"
+    ],
+    [
+     "備",
+     "び"
+    ]
+   ]
   },
   "1347710": {
    "word": "将来",
    "reading": "しょうらい",
-   "meaning": "future; prospects"
+   "meaning": "future; prospects",
+   "furigana": [
+    [
+     "将",
+     "しょう"
+    ],
+    [
+     "来",
+     "らい"
+    ]
+   ]
   },
   "1349410": {
    "word": "床屋",
    "reading": "とこや",
-   "meaning": "barbershop; barber"
+   "meaning": "barbershop; barber",
+   "furigana": [
+    [
+     "床",
+     "とこ"
+    ],
+    [
+     "屋",
+     "や"
+    ]
+   ]
   },
   "1349440": {
    "word": "承る",
    "reading": "うけたまわる",
-   "meaning": "to hear; to receive (an order) (humble)"
+   "meaning": "to hear; to receive (an order) (humble)",
+   "furigana": [
+    [
+     "承",
+     "うけたまわ"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1349480": {
    "word": "承知",
    "reading": "しょうち",
-   "meaning": "knowledge (of); consent; acknowledgment"
+   "meaning": "knowledge (of); consent; acknowledgment",
+   "furigana": [
+    [
+     "承",
+     "しょう"
+    ],
+    [
+     "知",
+     "ち"
+    ]
+   ]
   },
   "1350600": {
    "word": "焼く",
    "reading": "やく",
-   "meaning": "to burn; to roast"
+   "meaning": "to burn; to roast",
+   "furigana": [
+    [
+     "焼",
+     "や"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1350610": {
    "word": "焼ける",
    "reading": "やける",
-   "meaning": "to burn; to burn down"
+   "meaning": "to burn; to burn down",
+   "furigana": [
+    [
+     "焼",
+     "や"
+    ],
+    [
+     "ける"
+    ]
+   ]
   },
   "1350840": {
    "word": "照らす",
    "reading": "てらす",
-   "meaning": "to shine on; to illuminate"
+   "meaning": "to shine on; to illuminate",
+   "furigana": [
+    [
+     "照",
+     "て"
+    ],
+    [
+     "らす"
+    ]
+   ]
   },
   "1351430": {
    "word": "紹介",
    "reading": "しょうかい",
-   "meaning": "introduction; referral"
+   "meaning": "introduction; referral",
+   "furigana": [
+    [
+     "紹",
+     "しょう"
+    ],
+    [
+     "介",
+     "かい"
+    ]
+   ]
   },
   "1351930": {
    "word": "賞金",
    "reading": "しょうきん",
-   "meaning": "prize money; monetary award"
+   "meaning": "prize money; monetary award",
+   "furigana": [
+    [
+     "賞",
+     "しょう"
+    ],
+    [
+     "金",
+     "きん"
+    ]
+   ]
   },
   "1356700": {
    "word": "状況",
    "reading": "じょうきょう",
-   "meaning": "state of affairs; situation"
+   "meaning": "state of affairs; situation",
+   "furigana": [
+    [
+     "状",
+     "じょう"
+    ],
+    [
+     "況",
+     "きょう"
+    ]
+   ]
   },
   "1356750": {
    "word": "畳",
    "reading": "たたみ",
-   "meaning": "tatami mat; Japanese straw floor coverings"
+   "meaning": "tatami mat; Japanese straw floor coverings",
+   "furigana": [
+    [
+     "畳",
+     "たたみ"
+    ]
+   ]
   },
   "1356780": {
    "word": "畳む",
    "reading": "たたむ",
-   "meaning": "to fold (clothes, umbrella); to close (a shop, business)"
+   "meaning": "to fold (clothes, umbrella); to close (a shop, business)",
+   "furigana": [
+    [
+     "畳",
+     "たた"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1356900": {
    "word": "蒸す",
    "reading": "むす",
-   "meaning": "to steam (food, towel, etc.); to be hot and humid"
+   "meaning": "to steam (food, towel, etc.); to be hot and humid",
+   "furigana": [
+    [
+     "蒸",
+     "む"
+    ],
+    [
+     "す"
+    ]
+   ]
   },
   "1357250": {
    "word": "植える",
    "reading": "うえる",
-   "meaning": "to plant; to grow"
+   "meaning": "to plant; to grow",
+   "furigana": [
+    [
+     "植",
+     "う"
+    ],
+    [
+     "える"
+    ]
+   ]
   },
   "1357980": {
    "word": "触る",
    "reading": "さわる",
-   "meaning": "to touch; to feel"
+   "meaning": "to touch; to feel",
+   "furigana": [
+    [
+     "触",
+     "さわ"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1358410": {
    "word": "食塩",
    "reading": "しょくえん",
-   "meaning": "table salt"
+   "meaning": "table salt",
+   "furigana": [
+    [
+     "食",
+     "しょく"
+    ],
+    [
+     "塩",
+     "えん"
+    ]
+   ]
   },
   "1362490": {
    "word": "森",
    "reading": "もり",
-   "meaning": "forest; woods"
+   "meaning": "forest; woods",
+   "furigana": [
+    [
+     "森",
+     "もり"
+    ]
+   ]
   },
   "1362530": {
    "word": "森林",
    "reading": "しんりん",
-   "meaning": "forest; woodland (large area)"
+   "meaning": "forest; woodland (large area)",
+   "furigana": [
+    [
+     "森",
+     "しん"
+    ],
+    [
+     "林",
+     "りん"
+    ]
+   ]
   },
   "1365850": {
    "word": "辛い",
    "reading": "からい",
-   "meaning": "spicy; hot"
+   "meaning": "spicy; hot",
+   "furigana": [
+    [
+     "辛",
+     "から"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1365860": {
    "word": "辛い",
    "reading": "つらい",
-   "meaning": "painful; bitter"
+   "meaning": "painful; bitter",
+   "furigana": [
+    [
+     "辛",
+     "つら"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1371660": {
    "word": "水蒸気",
    "reading": "すいじょうき",
-   "meaning": "water vapor; steam"
+   "meaning": "water vapor; steam",
+   "furigana": [
+    [
+     "水",
+     "すい"
+    ],
+    [
+     "蒸",
+     "じょう"
+    ],
+    [
+     "気",
+     "き"
+    ]
+   ]
   },
   "1371880": {
    "word": "水滴",
    "reading": "すいてき",
-   "meaning": "drop of water"
+   "meaning": "drop of water",
+   "furigana": [
+    [
+     "水",
+     "すい"
+    ],
+    [
+     "滴",
+     "てき"
+    ]
+   ]
   },
   "1375190": {
    "word": "姓",
    "reading": "せい",
-   "meaning": "surname; family name"
+   "meaning": "surname; family name",
+   "furigana": [
+    [
+     "姓",
+     "せい"
+    ]
+   ]
   },
   "1376060": {
    "word": "政党",
    "reading": "せいとう",
-   "meaning": "political party"
+   "meaning": "political party",
+   "furigana": [
+    [
+     "政",
+     "せい"
+    ],
+    [
+     "党",
+     "とう"
+    ]
+   ]
   },
   "1376310": {
    "word": "星",
    "reading": "ほし",
-   "meaning": "star"
+   "meaning": "star",
+   "furigana": [
+    [
+     "星",
+     "ほし"
+    ]
+   ]
   },
   "1378140": {
    "word": "清い",
    "reading": "きよい",
-   "meaning": "clean; clear"
+   "meaning": "clean; clear",
+   "furigana": [
+    [
+     "清",
+     "きよ"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1382100": {
    "word": "税金",
    "reading": "ぜいきん",
-   "meaning": "tax; duty"
+   "meaning": "tax; duty",
+   "furigana": [
+    [
+     "税",
+     "ぜい"
+    ],
+    [
+     "金",
+     "きん"
+    ]
+   ]
   },
   "1385170": {
    "word": "切符",
    "reading": "きっぷ",
-   "meaning": "ticket"
+   "meaning": "ticket",
+   "furigana": [
+    [
+     "切",
+     "きっ"
+    ],
+    [
+     "符",
+     "ぷ"
+    ]
+   ]
   },
   "1389430": {
    "word": "占う",
    "reading": "うらなう",
-   "meaning": "to tell someone's fortune; to divine (the future)"
+   "meaning": "to tell someone's fortune; to divine (the future)",
+   "furigana": [
+    [
+     "占",
+     "うらな"
+    ],
+    [
+     "う"
+    ]
+   ]
   },
   "1389460": {
    "word": "占める",
    "reading": "しめる",
-   "meaning": "to occupy; to hold"
+   "meaning": "to occupy; to hold",
+   "furigana": [
+    [
+     "占",
+     "し"
+    ],
+    [
+     "める"
+    ]
+   ]
   },
   "1390800": {
    "word": "浅い",
    "reading": "あさい",
-   "meaning": "shallow; superficial"
+   "meaning": "shallow; superficial",
+   "furigana": [
+    [
+     "浅",
+     "あさ"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1390980": {
    "word": "洗濯",
    "reading": "せんたく",
-   "meaning": "laundry; washing"
+   "meaning": "laundry; washing",
+   "furigana": [
+    [
+     "洗",
+     "せん"
+    ],
+    [
+     "濯",
+     "たく"
+    ]
+   ]
   },
   "1391780": {
    "word": "線",
    "reading": "せん",
-   "meaning": "line; stripe"
+   "meaning": "line; stripe",
+   "furigana": [
+    [
+     "線",
+     "せん"
+    ]
+   ]
   },
   "1391880": {
    "word": "線路",
    "reading": "せんろ",
-   "meaning": "railway track; railway line"
+   "meaning": "railway track; railway line",
+   "furigana": [
+    [
+     "線",
+     "せん"
+    ],
+    [
+     "路",
+     "ろ"
+    ]
+   ]
   },
   "1399760": {
    "word": "掃く",
    "reading": "はく",
-   "meaning": "to sweep; to brush"
+   "meaning": "to sweep; to brush",
+   "furigana": [
+    [
+     "掃",
+     "は"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1399790": {
    "word": "掃除",
    "reading": "そうじ",
-   "meaning": "cleaning; sweeping"
+   "meaning": "cleaning; sweeping",
+   "furigana": [
+    [
+     "掃",
+     "そう"
+    ],
+    [
+     "除",
+     "じ"
+    ]
+   ]
   },
   "1403440": {
    "word": "憎む",
    "reading": "にくむ",
-   "meaning": "to hate; to detest"
+   "meaning": "to hate; to detest",
+   "furigana": [
+    [
+     "憎",
+     "にく"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1403550": {
    "word": "贈る",
    "reading": "おくる",
-   "meaning": "to give (as a gift); to present"
+   "meaning": "to give (as a gift); to present",
+   "furigana": [
+    [
+     "贈",
+     "おく"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1405890": {
    "word": "卒業",
    "reading": "そつぎょう",
-   "meaning": "graduation"
+   "meaning": "graduation",
+   "furigana": [
+    [
+     "卒",
+     "そつ"
+    ],
+    [
+     "業",
+     "ぎょう"
+    ]
+   ]
   },
   "1406820": {
    "word": "村",
    "reading": "むら",
-   "meaning": "village"
+   "meaning": "village",
+   "furigana": [
+    [
+     "村",
+     "むら"
+    ]
+   ]
   },
   "1414220": {
    "word": "大勢",
    "reading": "おおぜい",
-   "meaning": "crowd of people; great number of people"
+   "meaning": "crowd of people; great number of people",
+   "furigana": [
+    [
+     "大",
+     "おお"
+    ],
+    [
+     "勢",
+     "ぜい"
+    ]
+   ]
   },
   "1418140": {
    "word": "担ぐ",
    "reading": "かつぐ",
-   "meaning": "to shoulder; to carry on one's shoulder"
+   "meaning": "to shoulder; to carry on one's shoulder",
+   "furigana": [
+    [
+     "担",
+     "かつ"
+    ],
+    [
+     "ぐ"
+    ]
+   ]
   },
   "1418620": {
    "word": "短い",
    "reading": "みじかい",
-   "meaning": "short; brief"
+   "meaning": "short; brief",
+   "furigana": [
+    [
+     "短",
+     "みじか"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1418640": {
    "word": "短期",
    "reading": "たんき",
-   "meaning": "short-term"
+   "meaning": "short-term",
+   "furigana": [
+    [
+     "短",
+     "たん"
+    ],
+    [
+     "期",
+     "き"
+    ]
+   ]
   },
   "1419300": {
    "word": "団地",
    "reading": "だんち",
-   "meaning": "multi-unit apartments; apartment complex"
+   "meaning": "multi-unit apartments; apartment complex",
+   "furigana": [
+    [
+     "団",
+     "だん"
+    ],
+    [
+     "地",
+     "ち"
+    ]
+   ]
   },
   "1420900": {
    "word": "地下鉄",
    "reading": "ちかてつ",
-   "meaning": "subway; metro"
+   "meaning": "subway; metro",
+   "furigana": [
+    [
+     "地",
+     "ち"
+    ],
+    [
+     "下",
+     "か"
+    ],
+    [
+     "鉄",
+     "てつ"
+    ]
+   ]
   },
   "1421210": {
    "word": "地震",
    "reading": "じしん",
-   "meaning": "earthquake"
+   "meaning": "earthquake",
+   "furigana": [
+    [
+     "地",
+     "じ"
+    ],
+    [
+     "震",
+     "しん"
+    ]
+   ]
   },
   "1421360": {
    "word": "地帯",
    "reading": "ちたい",
-   "meaning": "zone; area"
+   "meaning": "zone; area",
+   "furigana": [
+    [
+     "地",
+     "ち"
+    ],
+    [
+     "帯",
+     "たい"
+    ]
+   ]
   },
   "1421700": {
    "word": "池",
    "reading": "いけ",
-   "meaning": "pond"
+   "meaning": "pond",
+   "furigana": [
+    [
+     "池",
+     "いけ"
+    ]
+   ]
   },
   "1422230": {
    "word": "竹",
    "reading": "たけ",
-   "meaning": "bamboo"
+   "meaning": "bamboo",
+   "furigana": [
+    [
+     "竹",
+     "たけ"
+    ]
+   ]
   },
   "1425790": {
    "word": "仲間",
    "reading": "なかま",
-   "meaning": "companion; fellow"
+   "meaning": "companion; fellow",
+   "furigana": [
+    [
+     "仲",
+     "なか"
+    ],
+    [
+     "間",
+     "ま"
+    ]
+   ]
   },
   "1426680": {
    "word": "虫",
    "reading": "むし",
-   "meaning": "insect; bug"
+   "meaning": "insect; bug",
+   "furigana": [
+    [
+     "虫",
+     "むし"
+    ]
+   ]
   },
   "1426920": {
    "word": "駐車場",
    "reading": "ちゅうしゃじょう",
-   "meaning": "parking lot"
+   "meaning": "parking lot",
+   "furigana": [
+    [
+     "駐",
+     "ちゅう"
+    ],
+    [
+     "車",
+     "しゃ"
+    ],
+    [
+     "場",
+     "じょう"
+    ]
+   ]
   },
   "1427080": {
    "word": "著す",
    "reading": "あらわす",
-   "meaning": "to write; to publish"
+   "meaning": "to write; to publish",
+   "furigana": [
+    [
+     "著",
+     "あらわ"
+    ],
+    [
+     "す"
+    ]
+   ]
   },
   "1431670": {
    "word": "沈む",
    "reading": "しずむ",
-   "meaning": "to sink; to go under"
+   "meaning": "to sink; to go under",
+   "furigana": [
+    [
+     "沈",
+     "しず"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1431850": {
    "word": "珍しい",
    "reading": "めずらしい",
-   "meaning": "rare; uncommon"
+   "meaning": "rare; uncommon",
+   "furigana": [
+    [
+     "珍",
+     "めずら"
+    ],
+    [
+     "しい"
+    ]
+   ]
   },
   "1434180": {
    "word": "低い",
    "reading": "ひくい",
-   "meaning": "low; short (in height)"
+   "meaning": "low; short (in height)",
+   "furigana": [
+    [
+     "低",
+     "ひく"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1437820": {
    "word": "鉄橋",
    "reading": "てっきょう",
-   "meaning": "railway bridge; iron bridge"
+   "meaning": "railway bridge; iron bridge",
+   "furigana": [
+    [
+     "鉄",
+     "てっ"
+    ],
+    [
+     "橋",
+     "きょう"
+    ]
+   ]
   },
   "1443620": {
    "word": "電池",
    "reading": "でんち",
-   "meaning": "battery; cell"
+   "meaning": "battery; cell",
+   "furigana": [
+    [
+     "電",
+     "でん"
+    ],
+    [
+     "池",
+     "ち"
+    ]
+   ]
   },
   "1443630": {
    "word": "電柱",
    "reading": "でんちゅう",
-   "meaning": "utility pole; power pole"
+   "meaning": "utility pole; power pole",
+   "furigana": [
+    [
+     "電",
+     "でん"
+    ],
+    [
+     "柱",
+     "ちゅう"
+    ]
+   ]
   },
   "1443720": {
    "word": "電波",
    "reading": "でんぱ",
-   "meaning": "radio wave; reception"
+   "meaning": "radio wave; reception",
+   "furigana": [
+    [
+     "電",
+     "でん"
+    ],
+    [
+     "波",
+     "ぱ"
+    ]
+   ]
   },
   "1444270": {
    "word": "塗る",
    "reading": "ぬる",
-   "meaning": "to paint; to spread"
+   "meaning": "to paint; to spread",
+   "furigana": [
+    [
+     "塗",
+     "ぬ"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1446180": {
    "word": "凍える",
    "reading": "こごえる",
-   "meaning": "to freeze (of one's body); to be frozen"
+   "meaning": "to freeze (of one's body); to be frozen",
+   "furigana": [
+    [
+     "凍",
+     "こご"
+    ],
+    [
+     "える"
+    ]
+   ]
   },
   "1446760": {
    "word": "島",
    "reading": "しま",
-   "meaning": "island"
+   "meaning": "island",
+   "furigana": [
+    [
+     "島",
+     "しま"
+    ]
+   ]
   },
   "1448580": {
    "word": "湯",
    "reading": "ゆ",
-   "meaning": "hot water; hot bath"
+   "meaning": "hot water; hot bath",
+   "furigana": [
+    [
+     "湯",
+     "ゆ"
+    ]
+   ]
   },
   "1448760": {
    "word": "灯油",
    "reading": "とうゆ",
-   "meaning": "kerosene"
+   "meaning": "kerosene",
+   "furigana": [
+    [
+     "灯",
+     "とう"
+    ],
+    [
+     "油",
+     "ゆ"
+    ]
+   ]
   },
   "1457200": {
    "word": "届く",
    "reading": "とどく",
-   "meaning": "to reach; to touch"
+   "meaning": "to reach; to touch",
+   "furigana": [
+    [
+     "届",
+     "とど"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1457210": {
    "word": "届ける",
    "reading": "とどける",
-   "meaning": "to deliver; to forward"
+   "meaning": "to deliver; to forward",
+   "furigana": [
+    [
+     "届",
+     "とど"
+    ],
+    [
+     "ける"
+    ]
+   ]
   },
   "1457560": {
    "word": "曇る",
    "reading": "くもる",
-   "meaning": "to get cloudy; to cloud over"
+   "meaning": "to get cloudy; to cloud over",
+   "furigana": [
+    [
+     "曇",
+     "くも"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1460180": {
    "word": "南極",
    "reading": "なんきょく",
-   "meaning": "South Pole; the Antarctic"
+   "meaning": "South Pole; the Antarctic",
+   "furigana": [
+    [
+     "南",
+     "なん"
+    ],
+    [
+     "極",
+     "きょく"
+    ]
+   ]
   },
   "1469570": {
    "word": "燃える",
    "reading": "もえる",
-   "meaning": "to burn; to get fired up"
+   "meaning": "to burn; to get fired up",
+   "furigana": [
+    [
+     "燃",
+     "も"
+    ],
+    [
+     "える"
+    ]
+   ]
   },
   "1469870": {
    "word": "悩む",
    "reading": "なやむ",
-   "meaning": "to be worried; to be troubled"
+   "meaning": "to be worried; to be troubled",
+   "furigana": [
+    [
+     "悩",
+     "なや"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1469970": {
    "word": "濃度",
    "reading": "のうど",
-   "meaning": "concentration; density"
+   "meaning": "concentration; density",
+   "furigana": [
+    [
+     "濃",
+     "のう"
+    ],
+    [
+     "度",
+     "ど"
+    ]
+   ]
   },
   "1470730": {
    "word": "農村",
    "reading": "のうそん",
-   "meaning": "agricultural community; farm village"
+   "meaning": "agricultural community; farm village",
+   "furigana": [
+    [
+     "農",
+     "のう"
+    ],
+    [
+     "村",
+     "そん"
+    ]
+   ]
   },
   "1471420": {
    "word": "破片",
    "reading": "はへん",
-   "meaning": "fragment; broken piece"
+   "meaning": "fragment; broken piece",
+   "furigana": [
+    [
+     "破",
+     "は"
+    ],
+    [
+     "片",
+     "へん"
+    ]
+   ]
   },
   "1472230": {
    "word": "拝む",
    "reading": "おがむ",
-   "meaning": "to pray (palms together); to worship; to beg"
+   "meaning": "to pray (palms together); to worship; to beg",
+   "furigana": [
+    [
+     "拝",
+     "おが"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1473230": {
    "word": "倍",
    "reading": "ばい",
-   "meaning": "double; twice (as much)"
+   "meaning": "double; twice (as much)",
+   "furigana": [
+    [
+     "倍",
+     "ばい"
+    ]
+   ]
   },
   "1474850": {
    "word": "泊まる",
    "reading": "とまる",
-   "meaning": "to stay (overnight)"
+   "meaning": "to stay (overnight)",
+   "furigana": [
+    [
+     "泊",
+     "と"
+    ],
+    [
+     "まる"
+    ]
+   ]
   },
   "1474860": {
    "word": "泊める",
    "reading": "とめる",
-   "meaning": "to give shelter to; to lodge"
+   "meaning": "to give shelter to; to lodge",
+   "furigana": [
+    [
+     "泊",
+     "と"
+    ],
+    [
+     "める"
+    ]
+   ]
   },
   "1475480": {
    "word": "薄い",
    "reading": "うすい",
-   "meaning": "thin (of an object); pale"
+   "meaning": "thin (of an object); pale",
+   "furigana": [
+    [
+     "薄",
+     "うす"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1479770": {
    "word": "半島",
    "reading": "はんとう",
-   "meaning": "peninsula"
+   "meaning": "peninsula",
+   "furigana": [
+    [
+     "半",
+     "はん"
+    ],
+    [
+     "島",
+     "とう"
+    ]
+   ]
   },
   "1483540": {
    "word": "比べる",
    "reading": "くらべる",
-   "meaning": "to compare; to make a comparison (between)"
+   "meaning": "to compare; to make a comparison (between)",
+   "furigana": [
+    [
+     "比",
+     "くら"
+    ],
+    [
+     "べる"
+    ]
+   ]
   },
   "1483920": {
    "word": "皮膚",
    "reading": "ひふ",
-   "meaning": "skin"
+   "meaning": "skin",
+   "furigana": [
+    [
+     "皮",
+     "ひ"
+    ],
+    [
+     "膚",
+     "ふ"
+    ]
+   ]
   },
   "1484330": {
    "word": "被る",
    "reading": "かぶる",
-   "meaning": "to put on (one's head); to wear"
+   "meaning": "to put on (one's head); to wear",
+   "furigana": [
+    [
+     "被",
+     "かぶ"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1486720": {
    "word": "鼻",
    "reading": "はな",
-   "meaning": "nose"
+   "meaning": "nose",
+   "furigana": [
+    [
+     "鼻",
+     "はな"
+    ]
+   ]
   },
   "1487830": {
    "word": "筆者",
    "reading": "ひっしゃ",
-   "meaning": "writer; author"
+   "meaning": "writer; author",
+   "furigana": [
+    [
+     "筆",
+     "ひっ"
+    ],
+    [
+     "者",
+     "しゃ"
+    ]
+   ]
   },
   "1488840": {
    "word": "氷",
    "reading": "こおり",
-   "meaning": "ice"
+   "meaning": "ice",
+   "furigana": [
+    [
+     "氷",
+     "こおり"
+    ]
+   ]
   },
   "1497190": {
    "word": "普通",
    "reading": "ふつう",
-   "meaning": "normal; ordinary"
+   "meaning": "normal; ordinary",
+   "furigana": [
+    [
+     "普",
+     "ふ"
+    ],
+    [
+     "通",
+     "つう"
+    ]
+   ]
   },
   "1499690": {
    "word": "封筒",
    "reading": "ふうとう",
-   "meaning": "envelope"
+   "meaning": "envelope",
+   "furigana": [
+    [
+     "封",
+     "ふう"
+    ],
+    [
+     "筒",
+     "とう"
+    ]
+   ]
   },
   "1501350": {
    "word": "複雑",
    "reading": "ふくざつ",
-   "meaning": "complex; complicated"
+   "meaning": "complex; complicated",
+   "furigana": [
+    [
+     "複",
+     "ふく"
+    ],
+    [
+     "雑",
+     "ざつ"
+    ]
+   ]
   },
   "1501660": {
    "word": "沸かす",
    "reading": "わかす",
-   "meaning": "to boil; to heat (a liquid)"
+   "meaning": "to boil; to heat (a liquid)",
+   "furigana": [
+    [
+     "沸",
+     "わ"
+    ],
+    [
+     "かす"
+    ]
+   ]
   },
   "1505470": {
    "word": "文章",
    "reading": "ぶんしょう",
-   "meaning": "writing; composition"
+   "meaning": "writing; composition",
+   "furigana": [
+    [
+     "文",
+     "ぶん"
+    ],
+    [
+     "章",
+     "しょう"
+    ]
+   ]
   },
   "1508380": {
    "word": "並ぶ",
    "reading": "ならぶ",
-   "meaning": "to line up; to stand in a line"
+   "meaning": "to line up; to stand in a line",
+   "furigana": [
+    [
+     "並",
+     "なら"
+    ],
+    [
+     "ぶ"
+    ]
+   ]
   },
   "1511760": {
    "word": "片道",
    "reading": "かたみち",
-   "meaning": "one-way (trip); one-way ticket"
+   "meaning": "one-way (trip); one-way ticket",
+   "furigana": [
+    [
+     "片",
+     "かた"
+    ],
+    [
+     "道",
+     "みち"
+    ]
+   ]
   },
   "1511950": {
    "word": "編む",
    "reading": "あむ",
-   "meaning": "to knit; to plait"
+   "meaning": "to knit; to plait",
+   "furigana": [
+    [
+     "編",
+     "あ"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1512070": {
    "word": "辺",
    "reading": "へん",
-   "meaning": "area; vicinity"
+   "meaning": "area; vicinity",
+   "furigana": [
+    [
+     "辺",
+     "へん"
+    ]
+   ]
   },
   "1514460": {
    "word": "補う",
    "reading": "おぎなう",
-   "meaning": "to supplement; to make up for"
+   "meaning": "to supplement; to make up for",
+   "furigana": [
+    [
+     "補",
+     "おぎな"
+    ],
+    [
+     "う"
+    ]
+   ]
   },
   "1517040": {
    "word": "方針",
    "reading": "ほうしん",
-   "meaning": "policy; course"
+   "meaning": "policy; course",
+   "furigana": [
+    [
+     "方",
+     "ほう"
+    ],
+    [
+     "針",
+     "しん"
+    ]
+   ]
   },
   "1517480": {
    "word": "法律",
    "reading": "ほうりつ",
-   "meaning": "law; legislation"
+   "meaning": "law; legislation",
+   "furigana": [
+    [
+     "法",
+     "ほう"
+    ],
+    [
+     "律",
+     "りつ"
+    ]
+   ]
   },
   "1519170": {
    "word": "帽子",
    "reading": "ぼうし",
-   "meaning": "hat; cap"
+   "meaning": "hat; cap",
+   "furigana": [
+    [
+     "帽",
+     "ぼう"
+    ],
+    [
+     "子",
+     "し"
+    ]
+   ]
   },
   "1519340": {
    "word": "暴れる",
    "reading": "あばれる",
-   "meaning": "to act violently; to rage"
+   "meaning": "to act violently; to rage",
+   "furigana": [
+    [
+     "暴",
+     "あば"
+    ],
+    [
+     "れる"
+    ]
+   ]
   },
   "1520120": {
    "word": "貿易",
    "reading": "ぼうえき",
-   "meaning": "trade; commerce"
+   "meaning": "trade; commerce",
+   "furigana": [
+    [
+     "貿",
+     "ぼう"
+    ],
+    [
+     "易",
+     "えき"
+    ]
+   ]
   },
   "1523940": {
    "word": "磨く",
    "reading": "みがく",
-   "meaning": "to polish; to shine"
+   "meaning": "to polish; to shine",
+   "furigana": [
+    [
+     "磨",
+     "みが"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1524500": {
    "word": "埋める",
    "reading": "うめる",
-   "meaning": "to bury; to fill up"
+   "meaning": "to bury; to fill up",
+   "furigana": [
+    [
+     "埋",
+     "う"
+    ],
+    [
+     "める"
+    ]
+   ]
   },
   "1531550": {
    "word": "名刺",
    "reading": "めいし",
-   "meaning": "business card"
+   "meaning": "business card",
+   "furigana": [
+    [
+     "名",
+     "めい"
+    ],
+    [
+     "刺",
+     "し"
+    ]
+   ]
   },
   "1531570": {
    "word": "名詞",
    "reading": "めいし",
-   "meaning": "noun"
+   "meaning": "noun",
+   "furigana": [
+    [
+     "名",
+     "めい"
+    ],
+    [
+     "詞",
+     "し"
+    ]
+   ]
   },
   "1533820": {
    "word": "毛",
    "reading": "け",
-   "meaning": "hair; fur"
+   "meaning": "hair; fur",
+   "furigana": [
+    [
+     "毛",
+     "け"
+    ]
+   ]
   },
   "1537370": {
    "word": "野菜",
    "reading": "やさい",
-   "meaning": "vegetable"
+   "meaning": "vegetable",
+   "furigana": [
+    [
+     "野",
+     "や"
+    ],
+    [
+     "菜",
+     "さい"
+    ]
+   ]
   },
   "1538440": {
    "word": "踊る",
    "reading": "おどる",
-   "meaning": "to dance"
+   "meaning": "to dance",
+   "furigana": [
+    [
+     "踊",
+     "おど"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1538820": {
    "word": "輸出",
    "reading": "ゆしゅつ",
-   "meaning": "export; exportation"
+   "meaning": "export; exportation",
+   "furigana": [
+    [
+     "輸",
+     "ゆ"
+    ],
+    [
+     "出",
+     "しゅつ"
+    ]
+   ]
   },
   "1542430": {
    "word": "郵便局",
    "reading": "ゆうびんきょく",
-   "meaning": "post office"
+   "meaning": "post office",
+   "furigana": [
+    [
+     "郵",
+     "ゆう"
+    ],
+    [
+     "便",
+     "びん"
+    ],
+    [
+     "局",
+     "きょく"
+    ]
+   ]
   },
   "1542690": {
    "word": "夕刊",
    "reading": "ゆうかん",
-   "meaning": "evening edition (of a daily newspaper); evening paper"
+   "meaning": "evening edition (of a daily newspaper); evening paper",
+   "furigana": [
+    [
+     "夕",
+     "ゆう"
+    ],
+    [
+     "刊",
+     "かん"
+    ]
+   ]
   },
   "1544970": {
    "word": "預かる",
    "reading": "あずかる",
-   "meaning": "to look after; to take care of"
+   "meaning": "to look after; to take care of",
+   "furigana": [
+    [
+     "預",
+     "あず"
+    ],
+    [
+     "かる"
+    ]
+   ]
   },
   "1544990": {
    "word": "預ける",
    "reading": "あずける",
-   "meaning": "to leave (in someone's keeping); to put (in someone's care)"
+   "meaning": "to leave (in someone's keeping); to put (in someone's care)",
+   "furigana": [
+    [
+     "預",
+     "あず"
+    ],
+    [
+     "ける"
+    ]
+   ]
   },
   "1545160": {
    "word": "幼児",
    "reading": "ようじ",
-   "meaning": "young child; toddler"
+   "meaning": "young child; toddler",
+   "furigana": [
+    [
+     "幼",
+     "よう"
+    ],
+    [
+     "児",
+     "じ"
+    ]
+   ]
   },
   "1546040": {
    "word": "溶かす",
    "reading": "とかす",
-   "meaning": "to melt; to liquefy"
+   "meaning": "to melt; to liquefy",
+   "furigana": [
+    [
+     "溶",
+     "と"
+    ],
+    [
+     "かす"
+    ]
+   ]
   },
   "1546070": {
    "word": "溶ける",
    "reading": "とける",
-   "meaning": "to melt; to liquefy"
+   "meaning": "to melt; to liquefy",
+   "furigana": [
+    [
+     "溶",
+     "と"
+    ],
+    [
+     "ける"
+    ]
+   ]
   },
   "1546120": {
    "word": "溶岩",
    "reading": "ようがん",
-   "meaning": "lava"
+   "meaning": "lava",
+   "furigana": [
+    [
+     "溶",
+     "よう"
+    ],
+    [
+     "岩",
+     "がん"
+    ]
+   ]
   },
   "1547450": {
    "word": "浴びる",
    "reading": "あびる",
-   "meaning": "to pour over oneself; to take (a shower); to bask in"
+   "meaning": "to pour over oneself; to take (a shower); to bask in",
+   "furigana": [
+    [
+     "浴",
+     "あ"
+    ],
+    [
+     "びる"
+    ]
+   ]
   },
   "1549140": {
    "word": "卵",
    "reading": "たまご",
-   "meaning": "egg"
+   "meaning": "egg",
+   "furigana": [
+    [
+     "卵",
+     "たまご"
+    ]
+   ]
   },
   "1550190": {
    "word": "裏",
    "reading": "うら",
-   "meaning": "back; reverse side; behind"
+   "meaning": "back; reverse side; behind",
+   "furigana": [
+    [
+     "裏",
+     "うら"
+    ]
+   ]
   },
   "1552890": {
    "word": "粒",
    "reading": "つぶ",
-   "meaning": "grain; bead"
+   "meaning": "grain; bead",
+   "furigana": [
+    [
+     "粒",
+     "つぶ"
+    ]
+   ]
   },
   "1554370": {
    "word": "涼しい",
    "reading": "すずしい",
-   "meaning": "cool; refreshing"
+   "meaning": "cool; refreshing",
+   "furigana": [
+    [
+     "涼",
+     "すず"
+    ],
+    [
+     "しい"
+    ]
+   ]
   },
   "1555300": {
    "word": "緑",
    "reading": "みどり",
-   "meaning": "green; greenery"
+   "meaning": "green; greenery",
+   "furigana": [
+    [
+     "緑",
+     "みどり"
+    ]
+   ]
   },
   "1555440": {
    "word": "林",
    "reading": "はやし",
-   "meaning": "woods; grove"
+   "meaning": "woods; grove",
+   "furigana": [
+    [
+     "林",
+     "はやし"
+    ]
+   ]
   },
   "1557110": {
    "word": "冷蔵庫",
    "reading": "れいぞうこ",
-   "meaning": "refrigerator; fridge"
+   "meaning": "refrigerator; fridge",
+   "furigana": [
+    [
+     "冷",
+     "れい"
+    ],
+    [
+     "蔵",
+     "ぞう"
+    ],
+    [
+     "庫",
+     "こ"
+    ]
+   ]
   },
   "1557630": {
    "word": "零",
    "reading": "れい",
-   "meaning": "zero"
+   "meaning": "zero",
+   "furigana": [
+    [
+     "零",
+     "れい"
+    ]
+   ]
   },
   "1558050": {
    "word": "歴史",
    "reading": "れきし",
-   "meaning": "history"
+   "meaning": "history",
+   "furigana": [
+    [
+     "歴",
+     "れき"
+    ],
+    [
+     "史",
+     "し"
+    ]
+   ]
   },
   "1559160": {
    "word": "練習",
    "reading": "れんしゅう",
-   "meaning": "practice; training"
+   "meaning": "practice; training",
+   "furigana": [
+    [
+     "練",
+     "れん"
+    ],
+    [
+     "習",
+     "しゅう"
+    ]
+   ]
   },
   "1559900": {
    "word": "連絡",
    "reading": "れんらく",
-   "meaning": "contact; communication; connection"
+   "meaning": "contact; communication; connection",
+   "furigana": [
+    [
+     "連",
+     "れん"
+    ],
+    [
+     "絡",
+     "らく"
+    ]
+   ]
   },
   "1562850": {
    "word": "腕",
    "reading": "うで",
-   "meaning": "arm; ability"
+   "meaning": "arm; ability",
+   "furigana": [
+    [
+     "腕",
+     "うで"
+    ]
+   ]
   },
   "1576630": {
    "word": "塩",
    "reading": "しお",
-   "meaning": "salt"
+   "meaning": "salt",
+   "furigana": [
+    [
+     "塩",
+     "しお"
+    ]
+   ]
   },
   "1576760": {
    "word": "黄色",
    "reading": "きいろ",
-   "meaning": "yellow"
+   "meaning": "yellow",
+   "furigana": [
+    [
+     "黄",
+     "き"
+    ],
+    [
+     "色",
+     "いろ"
+    ]
+   ]
   },
   "1578210": {
    "word": "傾く",
    "reading": "かたむく",
-   "meaning": "to incline toward; to slant"
+   "meaning": "to incline toward; to slant",
+   "furigana": [
+    [
+     "傾",
+     "かたむ"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1581330": {
    "word": "足跡",
    "reading": "あしあと",
-   "meaning": "footprints; tracks; achievements"
+   "meaning": "footprints; tracks; achievements",
+   "furigana": [
+    [
+     "足",
+     "あし"
+    ],
+    [
+     "跡",
+     "あと"
+    ]
+   ]
   },
   "1582390": {
    "word": "銅",
    "reading": "どう",
-   "meaning": "copper; bronze (medal)"
+   "meaning": "copper; bronze (medal)",
+   "furigana": [
+    [
+     "銅",
+     "どう"
+    ]
+   ]
   },
   "1582430": {
    "word": "鈍い",
    "reading": "にぶい",
-   "meaning": "dull; blunt; slow (to react)"
+   "meaning": "dull; blunt; slow (to react)",
+   "furigana": [
+    [
+     "鈍",
+     "にぶ"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1582900": {
    "word": "燃やす",
    "reading": "もやす",
-   "meaning": "to burn; to burn with (emotion, feeling)"
+   "meaning": "to burn; to burn with (emotion, feeling)",
+   "furigana": [
+    [
+     "燃",
+     "も"
+    ],
+    [
+     "やす"
+    ]
+   ]
   },
   "1584060": {
    "word": "包む",
    "reading": "つつむ",
-   "meaning": "to wrap up; to pack"
+   "meaning": "to wrap up; to pack",
+   "furigana": [
+    [
+     "包",
+     "つつ"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1584800": {
    "word": "門",
    "reading": "もん",
-   "meaning": "gate"
+   "meaning": "gate",
+   "furigana": [
+    [
+     "門",
+     "もん"
+    ]
+   ]
   },
   "1589780": {
    "word": "替える",
    "reading": "かえる",
-   "meaning": "to replace; to convert"
+   "meaning": "to replace; to convert",
+   "furigana": [
+    [
+     "替",
+     "か"
+    ],
+    [
+     "える"
+    ]
+   ]
   },
   "1591100": {
    "word": "効く",
    "reading": "きく",
-   "meaning": "to be effective; to take effect"
+   "meaning": "to be effective; to take effect",
+   "furigana": [
+    [
+     "効",
+     "き"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1593100": {
    "word": "凍る",
    "reading": "こおる",
-   "meaning": "to freeze; to become frozen"
+   "meaning": "to freeze; to become frozen",
+   "furigana": [
+    [
+     "凍",
+     "こお"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1599160": {
    "word": "採る",
    "reading": "とる",
-   "meaning": "to adopt (a policy); to take (measures); to collect"
+   "meaning": "to adopt (a policy); to take (measures); to collect",
+   "furigana": [
+    [
+     "採",
+     "と"
+    ],
+    [
+     "る"
+    ]
+   ]
   },
   "1599340": {
    "word": "泥棒",
    "reading": "どろぼう",
-   "meaning": "thief"
+   "meaning": "thief",
+   "furigana": [
+    [
+     "泥",
+     "どろ"
+    ],
+    [
+     "棒",
+     "ぼう"
+    ]
+   ]
   },
   "1599640": {
    "word": "並木",
    "reading": "なみき",
-   "meaning": "roadside trees; row of trees"
+   "meaning": "roadside trees; row of trees",
+   "furigana": [
+    [
+     "並",
+     "なみ"
+    ],
+    [
+     "木",
+     "き"
+    ]
+   ]
   },
   "1600740": {
    "word": "挟む",
    "reading": "はさむ",
-   "meaning": "to hold between; to sandwich; to put between"
+   "meaning": "to hold between; to sandwich; to put between",
+   "furigana": [
+    [
+     "挟",
+     "はさ"
+    ],
+    [
+     "む"
+    ]
+   ]
   },
   "1603510": {
    "word": "干す",
    "reading": "ほす",
-   "meaning": "to air; to dry"
+   "meaning": "to air; to dry",
+   "furigana": [
+    [
+     "干",
+     "ほ"
+    ],
+    [
+     "す"
+    ]
+   ]
   },
   "1604230": {
    "word": "丸い",
    "reading": "まるい",
-   "meaning": "round; circular"
+   "meaning": "round; circular",
+   "furigana": [
+    [
+     "丸",
+     "まる"
+    ],
+    [
+     "い"
+    ]
+   ]
   },
   "1604290": {
    "word": "周り",
    "reading": "まわり",
-   "meaning": "surroundings; around"
+   "meaning": "surroundings; around",
+   "furigana": [
+    [
+     "周",
+     "まわ"
+    ],
+    [
+     "り"
+    ]
+   ]
   },
   "1605630": {
    "word": "柔らかい",
    "reading": "やわらかい",
-   "meaning": "soft; tender"
+   "meaning": "soft; tender",
+   "furigana": [
+    [
+     "柔",
+     "やわ"
+    ],
+    [
+     "らかい"
+    ]
+   ]
   },
   "1606680": {
    "word": "沸く",
    "reading": "わく",
-   "meaning": "to boil; to get hot; to get excited"
+   "meaning": "to boil; to get hot; to get excited",
+   "furigana": [
+    [
+     "沸",
+     "わ"
+    ],
+    [
+     "く"
+    ]
+   ]
   },
   "1609390": {
    "word": "欧米",
    "reading": "おうべい",
-   "meaning": "Europe and the United States; Europe and America"
+   "meaning": "Europe and the United States; Europe and America",
+   "furigana": [
+    [
+     "欧",
+     "おう"
+    ],
+    [
+     "米",
+     "べい"
+    ]
+   ]
   },
   "2849867": {
    "word": "混む",
    "reading": "こむ",
-   "meaning": "to be crowded; to be packed"
+   "meaning": "to be crowded; to be packed",
+   "furigana": [
+    [
+     "混",
+     "こ"
+    ],
+    [
+     "む"
+    ]
+   ]
   }
  },
  "examples": {
@@ -43625,37 +46447,40 @@
   ],
   "区": [
    {
-    "ja": "彼は善悪の区別がない。",
-    "en": "He cannot tell right from wrong.",
+    "ja": "この地区には書店が少ない。",
+    "en": "There are few bookstores in this area.",
     "furigana": [
      [
-      "彼",
-      "かれ"
+      "この"
      ],
      [
-      "は"
-     ],
-     [
-      "善",
-      "ぜん"
-     ],
-     [
-      "悪",
-      "あく"
-     ],
-     [
-      "の"
+      "地",
+      "ち"
      ],
      [
       "区",
       "く"
      ],
      [
-      "別",
-      "べつ"
+      "には"
      ],
      [
-      "がない。"
+      "書",
+      "しょ"
+     ],
+     [
+      "店",
+      "てん"
+     ],
+     [
+      "が"
+     ],
+     [
+      "少",
+      "すく"
+     ],
+     [
+      "ない。"
      ]
     ]
    }
@@ -44283,7 +47108,7 @@
    },
    {
     "ja": "短気は損気。",
-    "en": "A short temper only hurts yourself.",
+    "en": "A short temper only hurts you.",
     "furigana": [
      [
       "短",
@@ -44374,56 +47199,6 @@
     ]
    }
   ],
-  "包": [
-   {
-    "ja": "包帯をしなさい。",
-    "en": "Apply a bandage.",
-    "furigana": [
-     [
-      "包",
-      "ほう"
-     ],
-     [
-      "帯",
-      "たい"
-     ],
-     [
-      "をしなさい。"
-     ]
-    ]
-   },
-   {
-    "ja": "彼に小包を送った。",
-    "en": "I mailed a parcel to him.",
-    "furigana": [
-     [
-      "彼",
-      "かれ"
-     ],
-     [
-      "に"
-     ],
-     [
-      "小",
-      "こ"
-     ],
-     [
-      "包",
-      "づつみ"
-     ],
-     [
-      "を"
-     ],
-     [
-      "送",
-      "おく"
-     ],
-     [
-      "った。"
-     ]
-    ]
-   }
-  ],
   "印": [
    {
     "ja": "沈黙は承諾の印。",
@@ -44457,56 +47232,6 @@
      ],
      [
       "。"
-     ]
-    ]
-   }
-  ],
-  "改": [
-   {
-    "ja": "法律が改正された。",
-    "en": "The law was changed.",
-    "furigana": [
-     [
-      "法",
-      "ほう"
-     ],
-     [
-      "律",
-      "りつ"
-     ],
-     [
-      "が"
-     ],
-     [
-      "改",
-      "かい"
-     ],
-     [
-      "正",
-      "せい"
-     ],
-     [
-      "された。"
-     ]
-    ]
-   },
-   {
-    "ja": "ここで改行しなさい。",
-    "en": "Start a new line here.",
-    "furigana": [
-     [
-      "ここで"
-     ],
-     [
-      "改",
-      "かい"
-     ],
-     [
-      "行",
-      "ぎょう"
-     ],
-     [
-      "しなさい。"
      ]
     ]
    }
@@ -44670,6 +47395,56 @@
     ]
    }
   ],
+  "包": [
+   {
+    "ja": "包帯をしなさい。",
+    "en": "Apply a bandage.",
+    "furigana": [
+     [
+      "包",
+      "ほう"
+     ],
+     [
+      "帯",
+      "たい"
+     ],
+     [
+      "をしなさい。"
+     ]
+    ]
+   },
+   {
+    "ja": "彼に小包を送った。",
+    "en": "I mailed a parcel to him.",
+    "furigana": [
+     [
+      "彼",
+      "かれ"
+     ],
+     [
+      "に"
+     ],
+     [
+      "小",
+      "こ"
+     ],
+     [
+      "包",
+      "づつみ"
+     ],
+     [
+      "を"
+     ],
+     [
+      "送",
+      "おく"
+     ],
+     [
+      "った。"
+     ]
+    ]
+   }
+  ],
   "底": [
    {
     "ja": "底を持ってくれ。",
@@ -44715,6 +47490,56 @@
      ],
      [
       "んだ。"
+     ]
+    ]
+   }
+  ],
+  "改": [
+   {
+    "ja": "法律が改正された。",
+    "en": "The law was changed.",
+    "furigana": [
+     [
+      "法",
+      "ほう"
+     ],
+     [
+      "律",
+      "りつ"
+     ],
+     [
+      "が"
+     ],
+     [
+      "改",
+      "かい"
+     ],
+     [
+      "正",
+      "せい"
+     ],
+     [
+      "された。"
+     ]
+    ]
+   },
+   {
+    "ja": "ここで改行しなさい。",
+    "en": "Start a new line here.",
+    "furigana": [
+     [
+      "ここで"
+     ],
+     [
+      "改",
+      "かい"
+     ],
+     [
+      "行",
+      "ぎょう"
+     ],
+     [
+      "しなさい。"
      ]
     ]
    }
@@ -44860,6 +47685,41 @@
      [
       "令",
       "れい"
+     ],
+     [
+      "だ。"
+     ]
+    ]
+   },
+   {
+    "ja": "私の命令は絶対だ。",
+    "en": "My orders are absolute.",
+    "furigana": [
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "の"
+     ],
+     [
+      "命",
+      "めい"
+     ],
+     [
+      "令",
+      "れい"
+     ],
+     [
+      "は"
+     ],
+     [
+      "絶",
+      "ぜっ"
+     ],
+     [
+      "対",
+      "たい"
      ],
      [
       "だ。"
@@ -45194,62 +48054,47 @@
   ],
   "札": [
    {
-    "ja": "札幌の出身です。",
-    "en": "I'm from Sapporo.",
+    "ja": "千円札くずれますか。",
+    "en": "Can you break a 1000 yen bill?",
     "furigana": [
      [
+      "千",
+      "せん"
+     ],
+     [
+      "円",
+      "えん"
+     ],
+     [
       "札",
-      "さっ"
+      "さつ"
      ],
      [
-      "幌",
-      "ぽろ"
-     ],
-     [
-      "の"
-     ],
-     [
-      "出",
-      "しゅっ"
-     ],
-     [
-      "身",
-      "しん"
-     ],
-     [
-      "です。"
+      "くずれますか。"
      ]
     ]
    },
    {
-    "ja": "私は札幌市民です。",
-    "en": "I am a citizen of Sapporo.",
+    "ja": "値札を取りはずしていただけますか。",
+    "en": "Could you take off the price tag for me?",
     "furigana": [
      [
-      "私",
-      "わたし"
-     ],
-     [
-      "は"
+      "値",
+      "ね"
      ],
      [
       "札",
-      "さっ"
+      "ふだ"
      ],
      [
-      "幌",
-      "ぽろ"
+      "を"
      ],
      [
-      "市",
-      "し"
+      "取",
+      "と"
      ],
      [
-      "民",
-      "みん"
-     ],
-     [
-      "です。"
+      "りはずしていただけますか。"
      ]
     ]
    }
@@ -47270,6 +50115,36 @@
     ]
    }
   ],
+  "復": [
+   {
+    "ja": "天気が回復した。",
+    "en": "The weather has improved.",
+    "furigana": [
+     [
+      "天",
+      "てん"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "が"
+     ],
+     [
+      "回",
+      "かい"
+     ],
+     [
+      "復",
+      "ふく"
+     ],
+     [
+      "した。"
+     ]
+    ]
+   }
+  ],
   "技": [
    {
     "ja": "私の兄は技師です。",
@@ -47388,6 +50263,62 @@
      ],
      [
       "になりそうだ。"
+     ]
+    ]
+   }
+  ],
+  "毒": [
+   {
+    "ja": "お気の毒様。",
+    "en": "I am sorry for you.",
+    "furigana": [
+     [
+      "お"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "の"
+     ],
+     [
+      "毒",
+      "どく"
+     ],
+     [
+      "様",
+      "さま"
+     ],
+     [
+      "。"
+     ]
+    ]
+   },
+   {
+    "ja": "全く気の毒だ。",
+    "en": "What a pity!",
+    "furigana": [
+     [
+      "全",
+      "まった"
+     ],
+     [
+      "く"
+     ],
+     [
+      "気",
+      "き"
+     ],
+     [
+      "の"
+     ],
+     [
+      "毒",
+      "どく"
+     ],
+     [
+      "だ。"
      ]
     ]
    }
@@ -47831,36 +50762,6 @@
     ]
    }
   ],
-  "復": [
-   {
-    "ja": "天気が回復した。",
-    "en": "The weather has improved.",
-    "furigana": [
-     [
-      "天",
-      "てん"
-     ],
-     [
-      "気",
-      "き"
-     ],
-     [
-      "が"
-     ],
-     [
-      "回",
-      "かい"
-     ],
-     [
-      "復",
-      "ふく"
-     ],
-     [
-      "した。"
-     ]
-    ]
-   }
-  ],
   "快": [
    {
     "ja": "気候は快適です。",
@@ -47918,7 +50819,7 @@
   "損": [
    {
     "ja": "短気は損気。",
-    "en": "Haste is waste.",
+    "en": "A short temper only hurts you.",
     "furigana": [
      [
       "短",
@@ -48019,62 +50920,6 @@
      ],
      [
       "けた。"
-     ]
-    ]
-   }
-  ],
-  "毒": [
-   {
-    "ja": "お気の毒様。",
-    "en": "I am sorry for you.",
-    "furigana": [
-     [
-      "お"
-     ],
-     [
-      "気",
-      "き"
-     ],
-     [
-      "の"
-     ],
-     [
-      "毒",
-      "どく"
-     ],
-     [
-      "様",
-      "さま"
-     ],
-     [
-      "。"
-     ]
-    ]
-   },
-   {
-    "ja": "全く気の毒だ。",
-    "en": "What a pity!",
-    "furigana": [
-     [
-      "全",
-      "まった"
-     ],
-     [
-      "く"
-     ],
-     [
-      "気",
-      "き"
-     ],
-     [
-      "の"
-     ],
-     [
-      "毒",
-      "どく"
-     ],
-     [
-      "だ。"
      ]
     ]
    }
@@ -48818,18 +51663,30 @@
   ],
   "片": [
    {
-    "ja": "それ片づけて。",
-    "en": "Put that away.",
+    "ja": "往復ですか、片道ですか。",
+    "en": "Round trip or one-way?",
     "furigana": [
      [
-      "それ"
+      "往",
+      "おう"
+     ],
+     [
+      "復",
+      "ふく"
+     ],
+     [
+      "ですか、"
      ],
      [
       "片",
       "かた"
      ],
      [
-      "づけて。"
+      "道",
+      "みち"
+     ],
+     [
+      "ですか。"
      ]
     ]
    },
@@ -49483,25 +52340,6 @@
     ]
    }
   ],
-  "巻": [
-   {
-    "ja": "葉巻はいかが？",
-    "en": "Have a cigar?",
-    "furigana": [
-     [
-      "葉",
-      "は"
-     ],
-     [
-      "巻",
-      "まき"
-     ],
-     [
-      "はいかが？"
-     ]
-    ]
-   }
-  ],
   "干": [
    {
     "ja": "彼に干渉するな。",
@@ -49966,6 +52804,25 @@
     ]
    }
   ],
+  "巻": [
+   {
+    "ja": "葉巻はいかが？",
+    "en": "Have a cigar?",
+    "furigana": [
+     [
+      "葉",
+      "は"
+     ],
+     [
+      "巻",
+      "まき"
+     ],
+     [
+      "はいかが？"
+     ]
+    ]
+   }
+  ],
   "捨": [
    {
     "ja": "僕は見捨てない。",
@@ -50292,8 +53149,8 @@
   ],
   "泥": [
    {
-    "ja": "彼は泥棒だ。",
-    "en": "He is a thief.",
+    "ja": "彼は泥だらけだった。",
+    "en": "He was covered with mud.",
     "furigana": [
      [
       "彼",
@@ -50307,80 +53164,7 @@
       "どろ"
      ],
      [
-      "棒",
-      "ぼう"
-     ],
-     [
-      "だ。"
-     ]
-    ]
-   }
-  ],
-  "濯": [
-   {
-    "ja": "鬼の留守に洗濯。",
-    "en": "When the cat is away, the mice will play.",
-    "furigana": [
-     [
-      "鬼",
-      "おに"
-     ],
-     [
-      "の"
-     ],
-     [
-      "留",
-      "る"
-     ],
-     [
-      "守",
-      "す"
-     ],
-     [
-      "に"
-     ],
-     [
-      "洗",
-      "せん"
-     ],
-     [
-      "濯",
-      "たく"
-     ],
-     [
-      "。"
-     ]
-    ]
-   },
-   {
-    "ja": "母は毎日洗濯する。",
-    "en": "Mother does the laundry every day.",
-    "furigana": [
-     [
-      "母",
-      "はは"
-     ],
-     [
-      "は"
-     ],
-     [
-      "毎",
-      "まい"
-     ],
-     [
-      "日",
-      "にち"
-     ],
-     [
-      "洗",
-      "せん"
-     ],
-     [
-      "濯",
-      "たく"
-     ],
-     [
-      "する。"
+      "だらけだった。"
      ]
     ]
    }
@@ -50487,26 +53271,41 @@
   ],
   "介": [
    {
-    "ja": "厄介な事だ。",
-    "en": "It's a difficult matter.",
+    "ja": "警察が騒動に介入した。",
+    "en": "The police intervened in the disturbance.",
     "furigana": [
      [
-      "厄",
-      "やっ"
+      "警",
+      "けい"
+     ],
+     [
+      "察",
+      "さつ"
+     ],
+     [
+      "が"
+     ],
+     [
+      "騒",
+      "そう"
+     ],
+     [
+      "動",
+      "どう"
+     ],
+     [
+      "に"
      ],
      [
       "介",
       "かい"
      ],
      [
-      "な"
+      "入",
+      "にゅう"
      ],
      [
-      "事",
-      "こと"
-     ],
-     [
-      "だ。"
+      "した。"
      ]
     ]
    },
@@ -50914,6 +53713,75 @@
     ]
    }
   ],
+  "濯": [
+   {
+    "ja": "鬼の留守に洗濯。",
+    "en": "When the cat is away, the mice will play.",
+    "furigana": [
+     [
+      "鬼",
+      "おに"
+     ],
+     [
+      "の"
+     ],
+     [
+      "留",
+      "る"
+     ],
+     [
+      "守",
+      "す"
+     ],
+     [
+      "に"
+     ],
+     [
+      "洗",
+      "せん"
+     ],
+     [
+      "濯",
+      "たく"
+     ],
+     [
+      "。"
+     ]
+    ]
+   },
+   {
+    "ja": "母は毎日洗濯する。",
+    "en": "Mother does the laundry every day.",
+    "furigana": [
+     [
+      "母",
+      "はは"
+     ],
+     [
+      "は"
+     ],
+     [
+      "毎",
+      "まい"
+     ],
+     [
+      "日",
+      "にち"
+     ],
+     [
+      "洗",
+      "せん"
+     ],
+     [
+      "濯",
+      "たく"
+     ],
+     [
+      "する。"
+     ]
+    ]
+   }
+  ],
   "被": [
    {
     "ja": "被告は無罪になった。",
@@ -50940,6 +53808,60 @@
      ],
      [
       "になった。"
+     ]
+    ]
+   }
+  ],
+  "震": [
+   {
+    "ja": "私は地震が怖い。",
+    "en": "I'm afraid of earthquakes.",
+    "furigana": [
+     [
+      "私",
+      "わたし"
+     ],
+     [
+      "は"
+     ],
+     [
+      "地",
+      "じ"
+     ],
+     [
+      "震",
+      "しん"
+     ],
+     [
+      "が"
+     ],
+     [
+      "怖",
+      "こわ"
+     ],
+     [
+      "い。"
+     ]
+    ]
+   },
+   {
+    "ja": "今朝地震があった。",
+    "en": "There was an earthquake this morning.",
+    "furigana": [
+     [
+      "今朝",
+      "けさ"
+     ],
+     [
+      "地",
+      "じ"
+     ],
+     [
+      "震",
+      "しん"
+     ],
+     [
+      "があった。"
      ]
     ]
    }
@@ -51793,60 +54715,6 @@
     ]
    }
   ],
-  "震": [
-   {
-    "ja": "私は地震が怖い。",
-    "en": "I'm afraid of earthquakes.",
-    "furigana": [
-     [
-      "私",
-      "わたし"
-     ],
-     [
-      "は"
-     ],
-     [
-      "地",
-      "じ"
-     ],
-     [
-      "震",
-      "しん"
-     ],
-     [
-      "が"
-     ],
-     [
-      "怖",
-      "こわ"
-     ],
-     [
-      "い。"
-     ]
-    ]
-   },
-   {
-    "ja": "今朝地震があった。",
-    "en": "There was an earthquake this morning.",
-    "furigana": [
-     [
-      "今朝",
-      "けさ"
-     ],
-     [
-      "地",
-      "じ"
-     ],
-     [
-      "震",
-      "しん"
-     ],
-     [
-      "があった。"
-     ]
-    ]
-   }
-  ],
   "駐": [
    {
     "ja": "ここは駐車禁止です。",
@@ -52512,6 +55380,65 @@
     ]
    }
   ],
+  "跡": [
+   {
+    "ja": "ここは城の跡です。",
+    "en": "This is the site of a castle.",
+    "furigana": [
+     [
+      "ここは"
+     ],
+     [
+      "城",
+      "しろ"
+     ],
+     [
+      "の"
+     ],
+     [
+      "跡",
+      "あと"
+     ],
+     [
+      "です。"
+     ]
+    ]
+   },
+   {
+    "ja": "腕の傷は跡を残した。",
+    "en": "The wound in the arm left a scar.",
+    "furigana": [
+     [
+      "腕",
+      "うで"
+     ],
+     [
+      "の"
+     ],
+     [
+      "傷",
+      "きず"
+     ],
+     [
+      "は"
+     ],
+     [
+      "跡",
+      "あと"
+     ],
+     [
+      "を"
+     ],
+     [
+      "残",
+      "のこ"
+     ],
+     [
+      "した。"
+     ]
+    ]
+   }
+  ],
   "零": [
    {
     "ja": "今は零下１０度だ。",
@@ -52572,6 +55499,48 @@
      ],
      [
       "だった。"
+     ]
+    ]
+   }
+  ],
+  "乾": [
+   {
+    "ja": "あなたに乾杯！",
+    "en": "Here's to you!",
+    "furigana": [
+     [
+      "あなたに"
+     ],
+     [
+      "乾",
+      "かん"
+     ],
+     [
+      "杯",
+      "ぱい"
+     ],
+     [
+      "！"
+     ]
+    ]
+   },
+   {
+    "ja": "乾いたタオルを持ってきて。",
+    "en": "Bring me a dry towel.",
+    "furigana": [
+     [
+      "乾",
+      "かわ"
+     ],
+     [
+      "いたタオルを"
+     ],
+     [
+      "持",
+      "も"
+     ],
+     [
+      "ってきて。"
      ]
     ]
    }
@@ -52919,65 +55888,6 @@
     ]
    }
   ],
-  "跡": [
-   {
-    "ja": "ここは城の跡です。",
-    "en": "This is the site of a castle.",
-    "furigana": [
-     [
-      "ここは"
-     ],
-     [
-      "城",
-      "しろ"
-     ],
-     [
-      "の"
-     ],
-     [
-      "跡",
-      "あと"
-     ],
-     [
-      "です。"
-     ]
-    ]
-   },
-   {
-    "ja": "腕の傷は跡を残した。",
-    "en": "The wound in the arm left a scar.",
-    "furigana": [
-     [
-      "腕",
-      "うで"
-     ],
-     [
-      "の"
-     ],
-     [
-      "傷",
-      "きず"
-     ],
-     [
-      "は"
-     ],
-     [
-      "跡",
-      "あと"
-     ],
-     [
-      "を"
-     ],
-     [
-      "残",
-      "のこ"
-     ],
-     [
-      "した。"
-     ]
-    ]
-   }
-  ],
   "踊": [
    {
     "ja": "踊りましょうか。",
@@ -53013,55 +55923,6 @@
      ],
      [
       "りませんか。"
-     ]
-    ]
-   }
-  ],
-  "乾": [
-   {
-    "ja": "あなたに乾杯！",
-    "en": "Here's to you!",
-    "furigana": [
-     [
-      "あなたに"
-     ],
-     [
-      "乾",
-      "かん"
-     ],
-     [
-      "杯",
-      "ぱい"
-     ],
-     [
-      "！"
-     ]
-    ]
-   },
-   {
-    "ja": "あなた方に、乾杯。",
-    "en": "Here's to you! Cheers!",
-    "furigana": [
-     [
-      "あなた"
-     ],
-     [
-      "方",
-      "がた"
-     ],
-     [
-      "に、"
-     ],
-     [
-      "乾",
-      "かん"
-     ],
-     [
-      "杯",
-      "ぱい"
-     ],
-     [
-      "。"
      ]
     ]
    }

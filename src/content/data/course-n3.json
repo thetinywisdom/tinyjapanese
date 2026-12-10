@@ -1253,8 +1253,8 @@
      "name": "say"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 2,
@@ -1649,10 +1649,6 @@
     {
      "char": "攵",
      "name": "strike"
-    },
-    {
-     "char": "夂",
-     "name": "go"
     }
    ],
    "grade": 2,
@@ -2710,10 +2706,6 @@
     {
      "char": "日",
      "name": "sun"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 2,
@@ -3373,8 +3365,8 @@
      "name": "wine"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     }
    ],
    "grade": 3,
@@ -4426,16 +4418,20 @@
    ],
    "parts": [
     {
-     "char": "王",
-     "name": "king"
-    },
-    {
      "char": "广",
      "name": "dotted cliff"
     },
     {
      "char": "廴",
      "name": "long stride"
+    },
+    {
+     "char": "ノ",
+     "name": "slash"
+    },
+    {
+     "char": "士",
+     "name": "scholar"
     }
    ],
    "grade": 3,
@@ -5265,8 +5261,8 @@
      "name": "eight"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     },
     {
      "char": "井",
@@ -8018,16 +8014,12 @@
      "name": "ten"
     },
     {
-     "char": "辛",
-     "name": "spicy"
+     "char": "土",
+     "name": "earth"
     },
     {
-     "char": "立",
-     "name": "stand"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
+     "char": "丷",
+     "name": "eight (horns)"
     }
    ],
    "grade": 3,
@@ -8393,7 +8385,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     }
    ],
    "grade": 3,
@@ -9038,10 +9030,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 3,
@@ -10188,7 +10176,7 @@
     },
     {
      "char": "ユ",
-     "name": "snout"
+     "name": "katakana yu"
     }
    ],
    "grade": 4,
@@ -10355,8 +10343,8 @@
    ],
    "parts": [
     {
-     "char": "一",
-     "name": "one"
+     "char": "大",
+     "name": "big"
     },
     {
      "char": "厶",
@@ -11101,8 +11089,8 @@
      "name": "eight"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "巳",
+     "name": "snake"
     }
    ],
    "grade": 4,
@@ -12029,10 +12017,6 @@
     {
      "char": "木",
      "name": "tree"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 4,
@@ -12927,10 +12911,6 @@
     {
      "char": "隹",
      "name": "small bird"
-    },
-    {
-     "char": "矢",
-     "name": "arrow"
     }
    ],
    "grade": 4,
@@ -13289,10 +13269,6 @@
     {
      "char": "大",
      "name": "big"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 4,
@@ -13684,10 +13660,6 @@
     }
    ],
    "parts": [
-    {
-     "char": "｜",
-     "name": "line"
-    },
     {
      "char": "一",
      "name": "one"
@@ -14527,10 +14499,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -14614,10 +14582,6 @@
     {
      "char": "亅",
      "name": "hook"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     },
     {
      "char": "勹",
@@ -16201,10 +16165,6 @@
     {
      "char": "ノ",
      "name": "slash"
-    },
-    {
-     "char": "王",
-     "name": "king"
     },
     {
      "char": "亻",
@@ -18226,10 +18186,6 @@
      "name": "eight"
     },
     {
-     "char": "母",
-     "name": "mother"
-    },
-    {
      "char": "忄",
      "name": "heart"
     },
@@ -18699,7 +18655,7 @@
      "example": {
       "word": "解く",
       "reading": "とく",
-      "meaning": "to untie; to unfasten",
+      "meaning": "to solve; to untie; to unfasten",
       "furigana": [
        [
         "解",
@@ -19194,7 +19150,7 @@
     },
     {
      "char": "啇",
-     "name": null
+     "name": "stem"
     }
    ],
    "grade": 5,
@@ -19299,10 +19255,6 @@
      "name": "ten"
     },
     {
-     "char": "辛",
-     "name": "spicy"
-    },
-    {
      "char": "土",
      "name": "earth"
     },
@@ -19311,16 +19263,12 @@
      "name": "again"
     },
     {
-     "char": "立",
-     "name": "stand"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "卩",
      "name": "seal"
+    },
+    {
+     "char": "丷",
+     "name": "eight (horns)"
     }
    ],
    "grade": 5,
@@ -19457,10 +19405,6 @@
     {
      "char": "忄",
      "name": "heart"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -19649,10 +19593,6 @@
      "name": "earth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -19828,10 +19768,6 @@
     {
      "char": "米",
      "name": "rice"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -19950,10 +19886,6 @@
     {
      "char": "二",
      "name": "two"
-    },
-    {
-     "char": "亠",
-     "name": "lid"
     }
    ],
    "grade": 5,
@@ -20344,10 +20276,6 @@
     {
      "char": "夂",
      "name": "go"
-    },
-    {
-     "char": "攵",
-     "name": "strike"
     }
    ],
    "grade": 6,
@@ -21048,7 +20976,7 @@
      "example": {
       "word": "以降",
       "reading": "いこう",
-      "meaning": "on and after; from ... onward",
+      "meaning": "on and after; from … onward",
       "furigana": [
        [
         "以",
@@ -21699,10 +21627,6 @@
    ],
    "parts": [
     {
-     "char": "矢",
-     "name": "arrow"
-    },
-    {
      "char": "木",
      "name": "tree"
     },
@@ -21866,7 +21790,7 @@
     },
     {
      "char": "斉",
-     "name": "purify"
+     "name": "equal"
     }
    ],
    "grade": 6,
@@ -22194,10 +22118,6 @@
     {
      "char": "勹",
      "name": "wrap"
-    },
-    {
-     "char": "夂",
-     "name": "go"
     },
     {
      "char": "艹",
@@ -22758,10 +22678,6 @@
      "name": "mouth"
     },
     {
-     "char": "亠",
-     "name": "lid"
-    },
-    {
      "char": "二",
      "name": "two"
     }
@@ -23136,10 +23052,6 @@
     {
      "char": "一",
      "name": "one"
-    },
-    {
-     "char": "人",
-     "name": "person"
     }
    ],
    "grade": 6,
@@ -23624,8 +23536,8 @@
      "name": "wrap"
     },
     {
-     "char": "已",
-     "name": "already"
+     "char": "己",
+     "name": "self"
     },
     {
      "char": "扌",
@@ -26781,6 +26693,161 @@
  ],
  "words": [
   {
+   "id": "1378440",
+   "word": "生",
+   "reading": "なま",
+   "meaning": "raw; uncooked; live (not recorded)",
+   "level": "N3",
+   "kanji": [
+    "生"
+   ],
+   "furigana": [
+    [
+     "生",
+     "なま"
+    ]
+   ]
+  },
+  {
+   "id": "1505080",
+   "word": "文",
+   "reading": "ぶん",
+   "meaning": "sentence; writing; composition",
+   "level": "N3",
+   "kanji": [
+    "文"
+   ],
+   "furigana": [
+    [
+     "文",
+     "ぶん"
+    ]
+   ]
+  },
+  {
+   "id": "1308080",
+   "word": "市",
+   "reading": "いち",
+   "meaning": "market; fair",
+   "level": "N3",
+   "kanji": [
+    "市"
+   ],
+   "furigana": [
+    [
+     "市",
+     "いち"
+    ]
+   ]
+  },
+  {
+   "id": "1597120",
+   "word": "例え",
+   "reading": "たとえ",
+   "meaning": "example; simile",
+   "level": "N3",
+   "kanji": [
+    "例"
+   ],
+   "furigana": [
+    [
+     "例",
+     "たと"
+    ],
+    [
+     "え"
+    ]
+   ]
+  },
+  {
+   "id": "1598750",
+   "word": "年寄り",
+   "reading": "としより",
+   "meaning": "old person; elderly person",
+   "level": "N3",
+   "kanji": [
+    "年",
+    "寄"
+   ],
+   "furigana": [
+    [
+     "年",
+     "とし"
+    ],
+    [
+     "寄",
+     "よ"
+    ],
+    [
+     "り"
+    ]
+   ]
+  },
+  {
+   "id": "1296290",
+   "word": "際",
+   "reading": "さい",
+   "meaning": "occasion; time; when",
+   "level": "N3",
+   "kanji": [
+    "際"
+   ],
+   "furigana": [
+    [
+     "際",
+     "さい"
+    ]
+   ]
+  },
+  {
+   "id": "1304200",
+   "word": "賛成する",
+   "reading": "さんせいする",
+   "meaning": "to agree; to approve; to support",
+   "level": "N3",
+   "kanji": [
+    "賛",
+    "成"
+   ],
+   "furigana": [
+    [
+     "賛",
+     "さん"
+    ],
+    [
+     "成",
+     "せい"
+    ],
+    [
+     "する"
+    ]
+   ]
+  },
+  {
+   "id": "1305380",
+   "word": "仕舞う",
+   "reading": "しまう",
+   "meaning": "to put away; to finish; to close (a shop)",
+   "level": "N3",
+   "kanji": [
+    "仕",
+    "舞"
+   ],
+   "furigana": [
+    [
+     "仕",
+     "し"
+    ],
+    [
+     "舞",
+     "ま"
+    ],
+    [
+     "う"
+    ]
+   ]
+  },
+  {
    "id": "1586330",
    "word": "朝御飯",
    "reading": "あさごはん",
@@ -27476,7 +27543,7 @@
    "id": "1556370",
    "word": "例えば",
    "reading": "たとえば",
-   "meaning": "for example; for instance",
+   "meaning": "(for) example; for instance",
    "level": "N4",
    "kanji": [
     "例"
@@ -29251,7 +29318,7 @@
    "word": "落とす",
    "reading": "おとす",
    "meaning": "to drop; to lose",
-   "level": "N3",
+   "level": "N4",
    "kanji": [
     "落"
    ],
@@ -29414,25 +29481,6 @@
     ],
     [
      "る"
-    ]
-   ]
-  },
-  {
-   "id": "1586265",
-   "word": "空く",
-   "reading": "すく",
-   "meaning": "to become less crowded; to thin out",
-   "level": "N3",
-   "kanji": [
-    "空"
-   ],
-   "furigana": [
-    [
-     "空",
-     "す"
-    ],
-    [
-     "く"
     ]
    ]
   },
@@ -30241,7 +30289,7 @@
   "1198890": {
    "word": "解く",
    "reading": "とく",
-   "meaning": "to untie; to unfasten"
+   "meaning": "to solve; to untie; to unfasten"
   },
   "1198910": {
    "word": "解ける",

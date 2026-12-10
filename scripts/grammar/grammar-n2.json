@@ -228,7 +228,7 @@
   "id": "n2-omake-ni",
   "level": "N2",
   "pattern": "おまけに",
-  "meaning": "on top of that, what is more",
+  "meaning": "on top of that, what's more, besides",
   "attach": "clause + おまけに + clause",
   "note": "Adds one more point, often one that makes things worse.",
   "examples": [
@@ -588,7 +588,7 @@
   "id": "n2-kara-miru-to",
   "level": "N2",
   "pattern": "〜から見ると",
-  "meaning": "from the point of view of, in the eyes of",
+  "meaning": "from the point of view of, from the standpoint of, in the eyes of",
   "attach": "noun + から見ると / から見れば",
   "note": null,
   "examples": [
@@ -633,7 +633,7 @@
   "id": "n2-shikamo",
   "level": "N2",
   "pattern": "しかも",
-  "meaning": "moreover, what's more, and at that",
+  "meaning": "moreover, what's more, besides",
   "attach": "sentence + しかも + sentence (or adds a point after 、)",
   "note": "Adds a point that makes the first one stronger: 安くて、しかもおいしい.",
   "examples": [
@@ -768,7 +768,7 @@
   "id": "n2-sono-ue",
   "level": "N2",
   "pattern": "その上",
-  "meaning": "in addition, what's more",
+  "meaning": "in addition, what's more, besides",
   "attach": "sentence。その上(、) + sentence",
   "note": "Like しかも; adds a further point of the same kind.",
   "examples": [
@@ -948,7 +948,7 @@
   "id": "n2-te-tamaranai",
   "level": "N2",
   "pattern": "〜てたまらない",
-  "meaning": "unbearably, dying to",
+  "meaning": "unbearably, extremely, dying to",
   "attach": "verb て form / い-adjective くて / な-adjective + で / verb たい → たくて + たまらない",
   "note": "Usually describes your own feelings or body sensations.",
   "examples": [
@@ -1038,7 +1038,7 @@
   "id": "n2-te-wa-naranai",
   "level": "N2",
   "pattern": "〜てはならない",
-  "meaning": "must not",
+  "meaning": "must not, shouldn't",
   "attach": "verb て form + はならない (で → ではならない)",
   "note": "A formal, written version of てはいけない, common in rules and advice.",
   "examples": [
@@ -1173,7 +1173,7 @@
   "id": "n2-datte",
   "level": "N2",
   "pattern": "だって",
-  "meaning": "even, too; but, because",
+  "meaning": "even; but, because",
   "attach": "noun + だって; at the start of a sentence: だって〜(んだ)もの / から",
   "note": "Casual speech: after a noun it works like でも or も, and at the start of a reply it gives a reason or excuse.",
   "examples": [
@@ -1578,7 +1578,7 @@
   "id": "n2-ni-kimatte-iru",
   "level": "N2",
   "pattern": "〜に決まっている",
-  "meaning": "bound to, surely, must be",
+  "meaning": "bound to, must be, certainly",
   "attach": "verb plain form / い-adjective / な-adjective / noun + に決まっている",
   "note": "A strong, confident guess; in speech it is often に決まってる.",
   "examples": [
@@ -1623,7 +1623,7 @@
   "id": "n2-ni-sugi-nai",
   "level": "N2",
   "pattern": "〜にすぎない",
-  "meaning": "merely, nothing more than",
+  "meaning": "merely, only, nothing more than",
   "attach": "noun / verb plain form + にすぎない",
   "note": "Also written に過ぎない. It plays something down: \"only that, nothing more.\"",
   "examples": [
@@ -2343,7 +2343,7 @@
   "id": "n2-wo-nozoite",
   "level": "N2",
   "pattern": "〜を除いて",
-  "meaning": "except for, apart from",
+  "meaning": "except (for), apart from",
   "attach": "noun + を除いて (formal: を除き)",
   "note": "A more formal 以外: 日曜を除いて means the same as 日曜以外.",
   "examples": [
@@ -2613,7 +2613,7 @@
   "id": "n2-ue-ni",
   "level": "N2",
   "pattern": "〜上に",
-  "meaning": "besides, on top of",
+  "meaning": "besides, on top of that",
   "attach": "verb plain form / い-adjective / な-adjective + な / noun + の・である + 上に",
   "note": "Adds a second point in the same direction, good or bad.",
   "examples": [
@@ -2793,7 +2793,7 @@
   "id": "n2-ageku",
   "level": "N2",
   "pattern": "〜あげく",
-  "meaning": "after (a long process), in the end",
+  "meaning": "after (a long process), in the end, finally",
   "attach": "verb た form / noun + の + あげく",
   "note": "Usually a long, troublesome process with a bad end. 考えた挙げ句 (after much thought) can be neutral. 挙げ句の果てに is stronger.",
   "examples": [
@@ -3198,7 +3198,7 @@
   "id": "n2-koto-ka",
   "level": "N2",
   "pattern": "〜ことか",
-  "meaning": "how (very) ...!",
+  "meaning": "how …!",
   "attach": "plain form (な-adjective + な) + ことか",
   "note": "Often with なんと, どれほど or どんなに to show strong feeling.",
   "examples": [
@@ -3288,7 +3288,7 @@
   "id": "n2-kanenai",
   "level": "N2",
   "pattern": "〜かねない",
-  "meaning": "might well, could (a bad result)",
+  "meaning": "might well, may (a bad result)",
   "attach": "verb ます stem + かねない",
   "note": "Only for outcomes you fear. Don't mix it up with かねる, which means \"can't\".",
   "examples": [
@@ -3333,7 +3333,7 @@
   "id": "n2-ge",
   "level": "N2",
   "pattern": "〜げ",
-  "meaning": "looking, seeming",
+  "meaning": "looking, with an air of",
   "attach": "い-adjective stem (いい → よさげ) / な-adjective stem / verb ます or たい stem (言いたげ, ありげ) + げ (げな + noun, げに + verb)",
   "note": "A little literary; 楽しげ is close to 楽しそう.",
   "examples": [
@@ -3423,7 +3423,7 @@
   "id": "n2-zaru-o-enai",
   "level": "N2",
   "pattern": "〜ざるを得ない",
-  "meaning": "have no choice but to, cannot help (doing)",
+  "meaning": "have no choice but to, be forced to, must",
   "attach": "verb ない-stem + ざるを得ない (する → せざるを得ない)",
   "note": "Formal; outside circumstances leave no other option.",
   "examples": [
@@ -3603,7 +3603,7 @@
   "id": "n2-sue-ni",
   "level": "N2",
   "pattern": "〜末(に)",
-  "meaning": "after (a long process), finally after",
+  "meaning": "after (a long process), finally",
   "attach": "verb た-form + 末(に) / noun + の + 末(に)",
   "note": "The result comes after long effort or thought: よく考えた末に.",
   "examples": [
@@ -3828,7 +3828,7 @@
   "id": "n2-tachimachi",
   "level": "N2",
   "pattern": "たちまち",
-  "meaning": "instantly, in no time",
+  "meaning": "instantly, in no time, at once",
   "attach": "adverb before a verb: たちまち + verb (usually past)",
   "note": "Describes something that happened, not a request: たちまち売り切れた.",
   "examples": [
@@ -3918,7 +3918,7 @@
   "id": "n2-tsutsu-aru",
   "level": "N2",
   "pattern": "〜つつある",
-  "meaning": "be in the process of, be gradually (doing)",
+  "meaning": "be in the process of, be steadily (doing)",
   "attach": "verb ます-stem + つつある",
   "note": "Formal; describes a change that is under way, often with verbs like 増える or 近づく.",
   "examples": [
@@ -3963,7 +3963,7 @@
   "id": "n2-kko-nai",
   "level": "N2",
   "pattern": "〜っこない",
-  "meaning": "no way that, can't possibly",
+  "meaning": "no way (that), cannot (possibly)",
   "attach": "verb ます-stem + っこない",
   "note": "Casual and emphatic; a spoken cousin of わけがない.",
   "examples": [
@@ -4008,7 +4008,7 @@
   "id": "n2-te-touzen-da",
   "level": "N2",
   "pattern": "〜て当然だ",
-  "meaning": "it's only natural that, deserve to",
+  "meaning": "it's natural that, deserve to",
   "attach": "verb て form / い-adjective くて / な-adjective・noun + で + 当然だ",
   "note": "Says a result is fair or to be expected; 当たり前だ is a more casual near-synonym.",
   "examples": [
@@ -4053,7 +4053,7 @@
   "id": "n2-te-demo",
   "level": "N2",
   "pattern": "〜てでも",
-  "meaning": "even if it means (doing), at any cost",
+  "meaning": "even if (it means doing), at any cost",
   "attach": "verb て form + でも",
   "note": "Shows strong will: you would go as far as that step to get what you want.",
   "examples": [
@@ -4143,7 +4143,7 @@
   "id": "n2-te-ite-wa",
   "level": "N2",
   "pattern": "〜ていては",
-  "meaning": "if you keep (doing)",
+  "meaning": "if (you keep doing)",
   "attach": "verb て form + いては",
   "note": "Warns that carrying on like this leads to a bad result.",
   "examples": [
@@ -4458,7 +4458,7 @@
   "id": "n2-de-shika-nai",
   "level": "N2",
   "pattern": "〜でしかない",
-  "meaning": "nothing but, merely",
+  "meaning": "nothing but, merely, only",
   "attach": "noun + でしかない",
   "note": "Stresses that something is no more than this, often with a slightly dismissive tone.",
   "examples": [
@@ -4503,7 +4503,7 @@
   "id": "n2-ni-shitagatte",
   "level": "N2",
   "pattern": "〜にしたがって",
-  "meaning": "as, in accordance with, following",
+  "meaning": "as, according to, following",
   "attach": "verb dictionary form / noun + にしたがって (also written 従って)",
   "note": "After a verb it means \"as one thing changes, so does another\", like につれて; after a rule or order it means \"following\".",
   "examples": [
@@ -4593,7 +4593,7 @@
   "id": "n2-ni-kakawarazu",
   "level": "N2",
   "pattern": "〜にかかわらず",
-  "meaning": "regardless of, whether or not",
+  "meaning": "regardless of, whether (or not)",
   "attach": "noun + にかかわらず; verb plain form + verb ない form + にかかわらず (いるいないにかかわらず)",
   "note": "Often follows a pair of opposites (晴雨, rain or shine) or a word with a range, like 年齢 or 天候.",
   "examples": [
@@ -4953,7 +4953,7 @@
   "id": "n2-ni-tsuki",
   "level": "N2",
   "pattern": "〜につき",
-  "meaning": "per, for each; due to",
+  "meaning": "per, each; due to",
   "attach": "number or noun + につき",
   "note": "On signs and notices it also means \"due to\": 工事中につき, \"due to construction.\"",
   "examples": [
@@ -5319,7 +5319,7 @@
   "examples": [
    {
     "ja": "検査に手落ちがあったのではないだろうか。",
-    "en": "I suspect that there was an oversight in the examination.",
+    "en": "I suspect that there was an oversight in the inspection.",
     "source": "tatoeba",
     "sourceId": "175383",
     "enSourceId": "239082",
@@ -5403,7 +5403,7 @@
   "id": "n2-nomi-narazu",
   "level": "N2",
   "pattern": "〜のみならず",
-  "meaning": "not only ... but also",
+  "meaning": "not only … but also",
   "attach": "verb / い-adjective plain form + のみならず; noun / な-adjective (+ である) + のみならず (... も)",
   "note": "A formal ばかりでなく or だけでなく. The second part usually has も.",
   "examples": [
@@ -5538,7 +5538,7 @@
   "id": "n2-hatashite",
   "level": "N2",
   "pattern": "果たして",
-  "meaning": "really (doubtful), sure enough",
+  "meaning": "really (doubtful), sure enough, as expected",
   "attach": "果たして + question (〜だろうか, 〜のか) / statement of what was expected",
   "note": "With a question it doubts whether something is true; in a statement it means things turned out as expected.",
   "examples": [
@@ -5898,7 +5898,7 @@
   "id": "n2-you-ga-nai",
   "level": "N2",
   "pattern": "〜ようがない・〜ようもない",
-  "meaning": "no way to, cannot (do) at all",
+  "meaning": "no way to, cannot (at all)",
   "attach": "verb ます stem + ようがない / ようもない; する verb: noun + の + しようがない",
   "note": "There is no means or method to do it at all, not just that you don't want to.",
   "examples": [
@@ -5988,7 +5988,7 @@
   "id": "n2-yori-shikata-ga-nai",
   "level": "N2",
   "pattern": "〜よりしかたがない",
-  "meaning": "have no choice but to",
+  "meaning": "have no choice but to, must",
   "attach": "verb dictionary form + より仕方(が)ない",
   "note": "Same meaning as よりほかない and しかない: it's the only option left.",
   "examples": [
@@ -6033,7 +6033,7 @@
   "id": "n2-yori-hoka-nai",
   "level": "N2",
   "pattern": "〜よりほかない・〜ほかない",
-  "meaning": "have no choice but to, can only",
+  "meaning": "have no choice but to, can only, must",
   "attach": "verb dictionary form + (より)ほか(は)ない",
   "note": "A more formal way to say しかない.",
   "examples": [
@@ -6123,7 +6123,7 @@
   "id": "n2-wo-towazu",
   "level": "N2",
   "pattern": "〜を問わず",
-  "meaning": "regardless of, whether … or not",
+  "meaning": "regardless of, whether (… or not)",
   "attach": "noun + を問わず",
   "note": "Often with pairs of opposites or range words: 男女を問わず, 年齢を問わず, 晴雨を問わず.",
   "examples": [
@@ -6528,7 +6528,7 @@
   "id": "n2-te-naranai",
   "level": "N2",
   "pattern": "〜てならない",
-  "meaning": "can't help (feeling), terribly",
+  "meaning": "can't help (feeling), terribly, extremely",
   "attach": "verb て form (思える, 気になる…) / い-adjective くて / な-adjective で + ならない",
   "note": "Mostly with feelings that well up on their own, as in 思えてならない; more formal than 〜てたまらない.",
   "examples": [
@@ -6573,7 +6573,7 @@
   "id": "n2-dake-atte",
   "level": "N2",
   "pattern": "〜だけあって・〜だけのことはある",
-  "meaning": "as expected of, living up to",
+  "meaning": "as expected (of), living up to",
   "attach": "noun / verb・い-adjective plain form / な-adjective + な + だけあって (だけのことはある)",
   "note": "Praises a result that fits what someone is or has done, often with さすが.",
   "examples": [
@@ -6753,7 +6753,7 @@
   "id": "n2-nao",
   "level": "N2",
   "pattern": "なお",
-  "meaning": "still, even (more), in addition",
+  "meaning": "still, even (more), besides",
   "attach": "なお + adjective / verb (今なお = even now)",
   "note": "At the start of a sentence in notices, なお adds one more point: \"note also\".",
   "examples": [
@@ -6843,7 +6843,7 @@
   "id": "n2-ni-hoka-naranai",
   "level": "N2",
   "pattern": "〜にほかならない",
-  "meaning": "nothing other than, none other than",
+  "meaning": "none other than, precisely",
   "attach": "noun + にほかならない; 〜のは … からにほかならない (the reason is none other than)",
   "note": "Also written に他ならない. A firm, formal way to say \"this is exactly X.\"",
   "examples": [
