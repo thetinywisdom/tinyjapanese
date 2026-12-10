@@ -33,7 +33,15 @@ afterEach(() => {
 
 describe('parseSignup', () => {
   it('accepts an email and a level, trimming the email', () => {
-    expect(parseSignup('{"email":" a@b.co ","level":2}')).toEqual({ email: 'a@b.co', level: 2, trap: false })
+    expect(parseSignup('{"email":" a@b.co ","level":2}')).toEqual({ email: 'a@b.co', level: 2, source: null, trap: false })
+  })
+
+  it('keeps a known source and drops anything else without refusing the sign-up', () => {
+    expect(parseSignup('{"email":"a@b.co","level":2,"source":"price"}')?.source).toBe('price')
+    expect(parseSignup('{"email":"a@b.co","level":2,"source":"check"}')?.source).toBe('check')
+    expect(parseSignup('{"email":"a@b.co","level":2,"source":"join"}')?.source).toBe('join')
+    expect(parseSignup('{"email":"a@b.co","level":2,"source":"<b>ad</b>"}')?.source).toBeNull()
+    expect(parseSignup('{"email":"a@b.co","level":2,"source":7}')?.source).toBeNull()
   })
 
   it.each([
@@ -62,6 +70,15 @@ describe('POST /api/subscribe', () => {
     expect(calls[0].body).toEqual({ email_address: 'a@b.co', fields: { level: 'Beginner, about N5–N4' } })
   })
 
+  it('sends the source to Kit only once its field is set up', async () => {
+    let calls = kitReplies(201)
+    await worker.fetch(post({ email: 'a@b.co', level: 2, source: 'price' }), env())
+    expect(calls[0].body).toEqual({ email_address: 'a@b.co', fields: { level: 'Beginner, about N5–N4' } })
+    calls = kitReplies(201)
+    await worker.fetch(post({ email: 'a@b.co', level: 2, source: 'price' }), env({ KIT_SOURCE_FIELD: 'source' }))
+    expect(calls[0].body).toEqual({ email_address: 'a@b.co', fields: { level: 'Beginner, about N5–N4', source: 'price' } })
+  })
+
   it('also adds them to the form when one is set', async () => {
     const calls = kitReplies(201, 201)
     const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }), env({ KIT_FORM_ID: '42' }))
@@ -79,7 +96,10 @@ describe('POST /api/subscribe', () => {
   })
 
   it('reports a failure when Kit can’t be reached', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new Error('down'))))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Promise.reject(new Error('down'))),
+    )
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const res = await worker.fetch(post({ email: 'a@b.co', level: 0 }), env())
     expect(res.status).toBe(502)
@@ -152,7 +172,13 @@ describe('everything else', () => {
 // (A cookie Cloudflare's edge adds is caught after each deploy, in .github/workflows/site.yml.)
 describe('no cookies', () => {
   it.each([
-    ['a sign-up', () => { kitReplies(201); return post({ email: 'a@b.co', level: 2 }) }],
+    [
+      'a sign-up',
+      () => {
+        kitReplies(201)
+        return post({ email: 'a@b.co', level: 2 })
+      },
+    ],
     ['a refused sign-up', () => post('nope')],
     ['another site’s form', () => post({ email: 'a@b.co', level: 2 }, { origin: 'https://example.com' })],
     ['a GET on the endpoint', () => new Request('https://getkomichi.com/api/subscribe')],

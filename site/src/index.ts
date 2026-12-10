@@ -12,6 +12,8 @@ export interface Env {
   KIT_API_KEY?: string
   /** Optional Kit form to add each sign-up to (it sends the form's own emails). */
   KIT_FORM_ID?: string
+  /** Optional key of a Kit custom field for which form a sign-up came from. Set it only once the field exists in Kit. */
+  KIT_SOURCE_FIELD?: string
   /** Optional limiter; absent in tests and local runs. */
   SIGNUP_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> }
   /** The daily totals (D1). Absent in tests and local runs. */
@@ -38,7 +40,11 @@ function json(body: unknown, status = 200): Response {
   })
 }
 
-type Signup = { email: string; level: number }
+/** Which form on the page a sign-up came from: the level check, the price card, or the closing band. */
+export const SOURCES = ['check', 'price', 'join'] as const
+type Source = (typeof SOURCES)[number]
+
+type Signup = { email: string; level: number; source: Source | null }
 
 /** Reads and checks the request body. Returns null for anything that isn't a sign-up. */
 export function parseSignup(raw: string): (Signup & { trap: boolean }) | null {
@@ -50,13 +56,15 @@ export function parseSignup(raw: string): (Signup & { trap: boolean }) | null {
     return null
   }
   if (typeof data !== 'object' || data === null) return null
-  const { email, level, website } = data as Record<string, unknown>
+  const { email, level, website, source } = data as Record<string, unknown>
   if (typeof email !== 'string' || typeof level !== 'number') return null
   const clean = email.trim()
   if (clean.length > 254 || !EMAIL.test(clean)) return null
   if (!Number.isInteger(level) || level < 0 || level >= LEVELS.length) return null
   // "website" is a field people never see; only scripts fill it.
-  return { email: clean, level, trap: typeof website === 'string' && website !== '' }
+  // An unknown source is dropped, never refused: it only tells us which form works best.
+  const from = SOURCES.find((s) => s === source) ?? null
+  return { email: clean, level, source: from, trap: typeof website === 'string' && website !== '' }
 }
 
 async function kit(env: Env, path: string, body: unknown): Promise<Response> {
@@ -71,7 +79,10 @@ async function kit(env: Env, path: string, body: unknown): Promise<Response> {
 export async function addToKit(env: Env, signup: Signup, referrer: string): Promise<boolean> {
   const created = await kit(env, '/subscribers', {
     email_address: signup.email,
-    fields: { [LEVEL_FIELD]: LEVELS[signup.level] },
+    fields: {
+      [LEVEL_FIELD]: LEVELS[signup.level],
+      ...(env.KIT_SOURCE_FIELD && signup.source ? { [env.KIT_SOURCE_FIELD]: signup.source } : {}),
+    },
   })
   if (!created.ok) {
     console.error('kit subscribers', created.status)

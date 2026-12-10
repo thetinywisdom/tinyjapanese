@@ -50,6 +50,9 @@ function fill(text: string, scope: Scope): string {
 const EVENTS: Record<string, string> = {
   onclick: 'onClick',
   onkeydown: 'onKeyDown',
+  onblur: 'onBlur',
+  oninput: 'onInput',
+  onmousedown: 'onMouseDown',
   onpointerdown: 'onPointerDown',
   onpointermove: 'onPointerMove',
   onpointerup: 'onPointerUp',
