@@ -900,7 +900,9 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 :root[data-mode=dark]{--gold:#ecbd45}
 .ofr,.ofr .pcard{box-sizing:border-box}
 .ofr{position:relative;width:100%;max-width:400px;margin:40px auto 0}
-.ofr .stk{position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(-3deg);display:inline-flex;align-items:center;height:40px;padding:0 20px;margin:0;border-radius:9999px;background:var(--gold);color:var(--goldInk);font:700 16px/24px Allo,sans-serif;white-space:nowrap;cursor:default;box-shadow:0 2px 0 rgb(34 28 18/.22),0 8px 20px rgb(237 179 51/.35)}
+.ofr .stk{position:absolute;top:0;left:50%;transform:translate(-50%,-50%) rotate(-3deg);display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:max-content;max-width:calc(100% - 16px);min-height:40px;padding:8px 20px;margin:0;border-radius:9999px;background:var(--gold);color:var(--goldInk);font:700 16px/24px Allo,sans-serif;text-align:center;text-wrap:balance;cursor:default;box-shadow:0 2px 0 rgb(34 28 18/.22),0 8px 20px rgb(237 179 51/.35)}
+/* On narrow phones the offer runs to two lines and the pill rounds less, so it stays on screen. */
+@media (max-width:379px){.ofr .stk{border-radius:20px}}
 .ofr .pcard{background:var(--lp-card);border-radius:24px;box-shadow:0 0 0 1px var(--lp-line);padding:36px 8px 20px;display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);text-align:center}
 .ofr .div{background:var(--lp-line)}
 .pc p{margin:0}
