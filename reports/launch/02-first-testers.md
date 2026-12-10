@@ -1,66 +1,49 @@
-# 02: Where the first 20 or so testers come from (input for the Product Lead's beta review)
+# 02: Growing the sign-up list (re-cut 2026-12-10, no invite step)
 
-This is research, not legal advice. Sources were read on 2026-12-09/10 (Japan time) unless another date is given. (s) marks a source read as search-result text only, which is weaker. **Est.** marks my own estimate.
+This is research, not legal advice. Sources were read on 2026-12-09/10 (Japan time) unless another date is given. (s) marks a source read as search-result text only, which is weaker. **Est.** marks my own estimate. The earlier version of this plan, built around a first beta invite, is in this file's git history.
+
+The team's goal is now one thing: more people on the sign-up list from the landing page. Nothing is sent to them for now: no invite, no beta.
 
 ## Recommendation
-- **Ask people directly first, then post in two learner forums. Pay for nothing.** In order:
-  1. Personal notes to people you know who study Japanese, and a pinned post on your X account (the team's main channel for testers).
-  2. Ask the 2 people who signed up to pass it on.
-  3. A thread in the WaniKani forum's Resources category.
-  4. One comment in r/LearnJapanese's Wednesday self-promo thread.
-  5. The Instagram launch posts.
-  6. One ask to @shigotojapan_.
-- **Honest pace (re-dated 2026-12-10 for a first invite on about Dec 17–18).** About 5 sign-ups (range 2–12) in Dec 15–21, then about 6 (range 2–15) in Dec 22–28, when the two forum posts land. After that, 1–4 a week unless a post takes off. **Est.**
-  - Reaching about 20 sign-ups is likely between Dec 30 and Jan 13. In the low case there are about 10 by Jan 6. The Christmas and New Year weeks may be slower; I found no data for this audience. **Est.**
-  - At the beta report's rates (01-beta-opening.md), 20 sign-ups give about 8–10 active testers.
-- **Your time:** about 3–4 hours in the first week, then about 15 minutes a day answering replies. The Writer drafts every post and note; you send or post them yourself, from your own accounts.
-- **Drop for now:**
-  - Show HN: ties found (indirect). Its rules also suit free things to try, and paid Japanese tools there have scored about 1 point.
-  - BetaList: it now charges for every listing.
-  - Any paid listing or ad.
-- **"Invite-only":** not a fair claim once invites go out to everyone who signs up and the app's address opens for anyone. Say "early access: sign up and we'll send your invite" instead. The full answer is at the end.
+- **Four channels, all free, starting Tue Dec 15:**
+  1. Personal notes to people you know who study Japanese, each asking them to pass it on.
+  2. A pinned post on your X account.
+  3. One comment in r/LearnJapanese's Wednesday self-promo thread (Dec 16).
+  4. One thread in the WaniKani forum's Resources category (Dec 17).
 
-## Places, ranked
-Places are ranked by sign-ups per hour of your time. **Est.** = my estimate.
+  The Instagram posts already in progress carry the link too, but I don't count on them.
+- **Honest pace:** about 8 sign-ups (range 3–18) in Dec 15–21, then about 4 (range 1–10) in Dec 22–28. After that, 1–4 a week unless a post takes off. That makes about 12 by Dec 28, and about 20 likely around mid-January; in the low case about 8 by Jan 6. The holiday weeks may be slower, and I found no data for this audience. **Est.**
+- **Your time:** about 3 hours in the week of Dec 15, then about 15 minutes a day on replies. The Writer drafts every post and note. You post or send them yourself, from your own accounts.
+- **Lead with what anyone can use today:** N5 is free with no account. The sign-up is for hearing about the rest, so it must not promise an invite date (there isn't one now). Don't call it "invite-only".
+- **Before Dec 15, two checks** (neither needs a new review):
+  - **Kit's confirmation mail.** Every sign-up gets one, and Japan's email rule counts it as an ad mail. It must show the legal name, an opt-out line and a real address (reports/sales-law/10). The address-review decision is parked, so my pick is to **switch the confirmation mail off** in the Kit form for now. Then a sign-up triggers no mail, and nothing needs the name or an address until the first real mail. Kit still records when and how each person signed up, which is the consent record the law asks for. The guideline recommends double opt-in against fake sign-ups but doesn't require it (guideline 2(5), pp. 6–7). The Browser Operator's task 8 (which address Kit prints) still stands.
+  - **The landing page's "40% off, always".** All four channels send people to it. The 40% off review is parked, so the page keeps its current lines unless the Product Lead says otherwise. The smallest fix stays the one in 05-forty-percent-off.md.
+- **Dropped for now:**
+  - @shigotojapan_ and the EJLX Discord: small or unverified reach.
+  - Show HN: ties found (indirect).
+  - BetaList and any paid listing or ad.
 
-| # | Place | What you do, and when | Your time | Sign-ups (est.) | Rules for makers | Ties |
+## Channels, ranked
+Ranked by sign-ups per hour of your time. **Est.** = my estimate.
+
+| # | Channel | What you do, and when | Your time | Sign-ups (est.) | Rules for makers | Ties |
 |---|---|---|---|---|---|---|
-| 1 | People you know who study, or once studied, Japanese | Tue Dec 15–16 (2–3 days before the first invite): one short personal note each, saying invites go out from about Dec 17, from support@getkomichi.com once replying from it works (to-do on Need review), so your own address isn't shown. Ask each person to pass it on to one learner. | 60–90 min once, then about 10 min a day on replies | 3–8 in week 1 | None: personal messages | Email via Cloudflare: ties found (small), already in use, kept |
-| 1b | Your own X account (the team brief names it as the main channel for finding beta testers) | Tue Dec 15: one post saying what Komichi is, that N5 is free with no account, and the sign-up link, pinned to your profile. Then one short post a week with something real: a fix from tester feedback, or a screen. Reply to everyone who asks. | 15 min a post, plus replies | Depends on how many of your followers learn Japanese; without that count, 1–5 a week is my guess | Your own account | X Corp: ties found; in use, kept until Dec 2027 (reports/ties-audit/02 and 11) |
-| 2 | The 2 people who signed up | In their invite (from about Dec 17–18), add one line: "Know someone learning Japanese? Forward this." | 5 min | 0–1 | None | Kit: no ties found |
-| 3 | WaniKani forum, Japanese Language › Resources | Sat Dec 19, after the first invites go out: one thread saying what Komichi is, that N5 is free with no account, and that beta sign-ups get every level. Then reply to every comment, and don't bump your own thread. | 20 min to post, then about 15 min a day for 3 days | 2–8, mostly in the week of Dec 17–23 | Allowed: "If you made an app or resource, we would love to see it! Just make sure to only create one thread and not bump up your own post." | Tofugu LLC: no ties found |
-| 4 | r/LearnJapanese, the Wednesday "Material Recs and Self-Promo" thread | Wed Dec 23: one comment that says what Komichi does for learners. A standalone post comes only later, and only if the comment is well received. | 15 min, then replies | 0–5 | Creators must use the Wednesday thread first; standalone posts need mod review (wiki, 2024–25 mirrors). Check the live sidebar before posting. | Reddit: no direct ties found |
-| 5 | Komichi's Instagram launch posts (6 posts; the Reels are due Dec 16) | From Dec 15 as the posts are ready (the Reels are due Dec 16): the sign-up link in the bio and the captions | About 10 min a post, plus replies | 0–3 a week at first | Your own account | Meta: ties found; in use, kept by your decision (revisit Dec 2027) |
-| 6 | @shigotojapan_ (credited on Komichi's About page) | Tue Dec 15: one message asking whether they'd share the sign-up link once. Their audience is likely Indonesian, and Komichi is in English, so fewer will fit. | 10 min | 0–3 | Their choice | Instagram (Meta): as row 5 |
-| 7 | EJLX Discord (about 86k members) | Only if its #rules channel allows makers to share; read it first. Otherwise just take part, with no link. | 10 min to check | 0–3 | **Not verified**: the rules are inside the server | Discord: no ties found |
+| 1 | People you know who study, or once studied, Japanese | Tue Dec 15–16: one short personal note each, from support@getkomichi.com once replying from it works, so your own address isn't shown. Say what Komichi is, that N5 is free with no account, and ask them to pass it to one learner. | 60–90 min once, then about 10 min a day on replies | 3–8 | None: personal messages | Email via Cloudflare: ties found (small), in use, kept |
+| 2 | Your X account | Tue Dec 15: one post saying what Komichi is, that N5 is free with no account, and the sign-up link, pinned to your profile. Then one short post a week with something real: a new word set, a fix, a screen. Reply to everyone. | 15 min a post, plus replies | 1–5 a week, depending on how many followers learn Japanese | Your own account | X Corp: ties found; in use, kept until Dec 2027 |
+| 3 | r/LearnJapanese, the Wednesday "Material Recs and Self-Promo" thread | Wed Dec 16: one comment saying what Komichi does for learners and that N5 is free. A standalone post only later, if the comment is well received. Check the live sidebar first. | 15 min, then replies | 0–5 | Creators use the Wednesday thread first | Reddit: no direct ties found |
+| 4 | WaniKani forum, Japanese Language › Resources | Thu Dec 17: one thread saying what Komichi is and that N5 is free with no account, with the sign-up link for the rest. Reply to every comment, and don't bump your own thread. | 20 min to post, then about 15 min a day for 3 days | 2–8 | Allowed: "If you made an app or resource, we would love to see it! Just make sure to only create one thread and not bump up your own post." | Tofugu LLC: no ties found |
+| — | Instagram (posts already in progress; the Reels are due Dec 16) | The sign-up link in the bio and captions from Dec 15 | Already planned | 0–3 a week | Your own account | Meta: ties found; in use, kept until Dec 2027 |
 
-Dropped:
-- **Show HN (Hacker News).**
-  - Ties: Y Combinator, which runs HN, has funded about 28 Israel-based companies. That is ties found (indirect), and rows 3–4 reach learners better.
-  - Its rules want something people can try "without barriers such as signups". Free tools have scored well there (a free kana trainer got 282 points); paid Japanese tools got about 1 point.
-- **BetaList.** "There is no free submission option" (FAQ). Ties: no ties found.
-- **Kit's referral feature.** It's on a paid plan, so a plain "forward this" line does the same job here.
+The forum dates are a day apart, so you can answer each before the next goes out.
 
-## Timeline (Japan time), re-dated 2026-12-10
-The first invite now waits on the platform review, the beta review, the storage fix and possibly the address move, so it goes out about **Thu Dec 17 – Fri Dec 18** (the earlier plan assumed Dec 12). The steps up to Dec 16 come before it; every forum post comes after it.
-
-- **Before Dec 15, not public:**
-  - Kit sends from getkomichi.com, and the footer address is settled or Kit's confirmation mail is off (reports/sales-law/10). Both must be done before any sign-up mail goes out.
-  - The "40% off" landing-page review is settled (see the deadline note below).
-- **Tue Dec 15 (2–3 days before the first invite):**
-  - The pinned X post (row 1b).
-  - Notes to people you know (row 1), saying invites go out from about Dec 17.
-  - The message to @shigotojapan_ (row 6).
-  - Instagram: the sign-up link in the bio and captions from now on (row 5).
-- **Thu Dec 17 – Fri Dec 18:** the first invite, to the 2 people who signed up plus anyone from Dec 15–16. Each invite carries the "forward this" line.
-- **Sat Dec 19:** the WaniKani Resources thread (row 3). This is the first forum post.
-- **Wed Dec 23:** the r/LearnJapanese weekly-thread comment (row 4). Dec 16 is too early: it's before any invite has gone out.
-- **Dec 19–30:** answer replies, and invite new sign-ups each week (the beta report says at most weekly, once every reply is answered).
-- **Wed Dec 30:** count sign-ups. If there are fewer than 12, add one more personal round (row 1, people's friends) rather than posting again in the same places.
-
-**Why Dec 15 and not Dec 11 for the X post and notes:** started on Dec 11, people would wait about a week for their invite. Starting on Dec 15 keeps the wait to 2–3 days, and nothing that sends people to the landing page goes out before the "40% off" review can be settled. **Est.**: I found no study of how many sign-ups a week's wait loses.
-
-**Deadline for the "40% off" review:** the Product Lead set it at the first forum thread, now **Sat Dec 19**. The X post, the personal notes and the Instagram link send people to the same page from **Tue Dec 15**, so Dec 15 is the safer deadline. Dec 19 is the latest. If Dec 15 is too tight, the X post and notes can go out on Dec 15 anyway: their reach is small, and the page is already public.
+## Timeline (Japan time)
+- **By Mon Dec 14:** Kit's confirmation mail switched off (or footer settled); the Writer's drafts ready.
+- **Tue Dec 15:** the pinned X post; personal notes begin; the Instagram link goes live.
+- **Wed Dec 16:** the r/LearnJapanese weekly-thread comment.
+- **Thu Dec 17:** the WaniKani Resources thread.
+- **Dec 17–20:** reply to every comment and note.
+- **Wed Dec 23:** a second X post with something real.
+- **Wed Dec 30:** count sign-ups. If there are fewer than 12, do one more personal round (people's friends) rather than posting again in the same places.
 
 ## Evidence
 | Point | Evidence | Source |
@@ -75,9 +58,9 @@ The first invite now waits on the platform review, the beta review, the storage 
 | BetaList is paid | "There is no free submission option." | https://betalist.com/faq (read 2026-12-10) |
 | Instagram reach is small | Brand accounts average 0.48% engagement by followers (2025) | (s) https://www.socialinsider.io/blog/instagram-benchmarks/ |
 | Hand recruiting works first | "recruit users manually" at the start | Paul Graham, "Do Things that Don't Scale", Jul 2013: https://paulgraham.com/ds.html |
-| Sign-up → active tester | invite about 16–20 to get about 8–10 active | reports/launch/01-beta-opening.md |
+| Double opt-in is recommended, not required | 「『ダブルオプトイン』を実施することが推奨される」, and it may not suit services people want to join easily | MIC/CAA guideline (2011-08) 2(5), pp. 6–7: https://www.soumu.go.jp/main_content/000127185.pdf |
 
-Every per-place number in the table is **Est.**: views × an assumed 3–8% who sign up for forums, and 20–40% for personal notes. I found no study of sign-ups from a single forum thread.
+Every per-channel number in the table is **Est.**: views × an assumed 3–8% who sign up for forums, and 20–40% for personal notes. I found no study of sign-ups from a single forum thread.
 
 ## Ties check
 | Place / tool | Label | Link, date |
@@ -92,6 +75,3 @@ Every per-place number in the table is **Est.**: views × an assumed 3–8% who 
 | Hacker News (Y Combinator) | ties found (indirect): YC has funded about 28 Israel-based companies | https://www.roundfunded.com/en/yc-startups/country/israel (read 2026-12-10) |
 | BetaList | no ties found: founded and run by a Dutch founder, Marc Köhlbrugge | https://mixergy.com/interviews/marc-kohlbrugge-betalist (searched 2026-12-10) |
 | @shigotojapan_ | an account, not a tool: it runs on Instagram (above) | — |
-
-## "Invite-only": is it still fair?
-No. If everyone who signs up gets an invite and the app's address opens for anyone, "invite-only" suggests a gate that isn't there. Say "early access: sign up and we'll send your invite". "Invite-only" becomes fair again only if the beta levels open solely through the invite. No rule names the phrase; this is the plain test that misleading-ad rules apply (the overall impression must be true).
