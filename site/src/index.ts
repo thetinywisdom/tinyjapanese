@@ -1,7 +1,6 @@
 /**
  * The Komichi site on Cloudflare: the landing page (static files) and two endpoints.
  * POST /api/subscribe adds a sign-up to Kit; the Kit key lives here as a secret, never in the page.
- * POST /api/level saves the optional "How much Japanese do you know now?" answer for someone already on the list.
  * POST /api/count adds one to a daily total (see count.ts).
  */
 
@@ -23,7 +22,7 @@ export interface Env {
   COUNT_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> }
 }
 
-/** The level choices, in the page's order. The page sends the index; Kit keeps these words. */
+/** The level choices, in the level check's order. The page sends the index; Kit keeps these words. */
 export const LEVELS = ['Starting from zero', 'I can read kana', 'Beginner, about N5–N4', 'Intermediate, about N3', 'Advanced, about N2–N1'] as const
 
 /** The key of the Kit custom field that holds the choice. */
@@ -45,10 +44,11 @@ function json(body: unknown, status = 200): Response {
 export const SOURCES = ['check', 'price', 'join'] as const
 type Source = (typeof SOURCES)[number]
 
-/** `level` is null when the person hasn't said yet: the price card and the closing band sign up first and ask after. */
+/** `level` is null unless the person finished the level check: the price card and the closing band send none. */
 type Signup = { email: string; level: number | null; source: Source | null }
 
-function readBody(raw: string): Record<string, unknown> | null {
+/** Reads and checks the request body. Returns null for anything that isn't a sign-up. */
+export function parseSignup(raw: string): (Signup & { trap: boolean }) | null {
   if (raw.length > MAX_BODY) return null
   let data: unknown
   try {
@@ -56,44 +56,23 @@ function readBody(raw: string): Record<string, unknown> | null {
   } catch {
     return null
   }
-  return typeof data === 'object' && data !== null ? (data as Record<string, unknown>) : null
-}
-
-const cleanEmail = (email: unknown): string | null => {
+  if (typeof data !== 'object' || data === null) return null
+  const { email, level, website, source } = data as Record<string, unknown>
   if (typeof email !== 'string') return null
   const clean = email.trim()
-  return clean.length <= 254 && EMAIL.test(clean) ? clean : null
-}
-
-const isLevel = (level: unknown): level is number => typeof level === 'number' && Number.isInteger(level) && level >= 0 && level < LEVELS.length
-
-/** Reads and checks the request body. Returns null for anything that isn't a sign-up. */
-export function parseSignup(raw: string): (Signup & { trap: boolean }) | null {
-  const data = readBody(raw)
-  if (!data) return null
-  const { email, level, website, source } = data
-  const clean = cleanEmail(email)
-  if (!clean) return null
-  if (level != null && !isLevel(level)) return null
+  if (clean.length > 254 || !EMAIL.test(clean)) return null
+  if (level != null && (typeof level !== 'number' || !Number.isInteger(level) || level < 0 || level >= LEVELS.length)) return null
   // "website" is a field people never see; only scripts fill it.
   // An unknown source is dropped, never refused: it only tells us which form works best.
   const from = SOURCES.find((s) => s === source) ?? null
   return { email: clean, level: level ?? null, source: from, trap: typeof website === 'string' && website !== '' }
 }
 
-/** Reads the optional level answer: an email that's already on the list, and a level. */
-export function parseLevel(raw: string): { email: string; level: number } | null {
-  const data = readBody(raw)
-  if (!data) return null
-  const email = cleanEmail(data.email)
-  return email && isLevel(data.level) ? { email, level: data.level } : null
-}
-
-async function kit(env: Env, path: string, body?: unknown, method = 'POST'): Promise<Response> {
+async function kit(env: Env, path: string, body: unknown): Promise<Response> {
   return fetch(KIT + path, {
-    method,
+    method: 'POST',
     headers: { 'content-type': 'application/json', 'X-Kit-Api-Key': env.KIT_API_KEY ?? '' },
-    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+    body: JSON.stringify(body),
   })
 }
 
@@ -120,38 +99,16 @@ export async function addToKit(env: Env, signup: Signup, referrer: string): Prom
   return true
 }
 
-/**
- * Saves the level for someone already on the list. 'saved', 'missing' when Kit has no such email, or 'failed'.
- * It only changes the level field: it never adds a subscriber or adds anyone to the form, so it can't send Kit's emails.
- */
-export async function saveLevel(env: Env, email: string, level: number): Promise<'saved' | 'missing' | 'failed'> {
-  // status=all also finds people who haven't confirmed their address yet.
-  const found = await kit(env, `/subscribers?email_address=${encodeURIComponent(email)}&status=all`, undefined, 'GET')
-  if (!found.ok) {
-    console.error('kit find', found.status)
-    return 'failed'
-  }
-  const { subscribers } = (await found.json()) as { subscribers?: { id: number }[] }
-  const id = subscribers?.[0]?.id
-  if (id == null) return 'missing'
-  const updated = await kit(env, `/subscribers/${id}`, { email_address: email, fields: { [LEVEL_FIELD]: LEVELS[level] } }, 'PUT')
-  if (!updated.ok) {
-    console.error('kit update', updated.status)
-    return 'failed'
-  }
-  return 'saved'
-}
-
-/** The checks both endpoints make before they call Kit. Returns a response to send back, or null to go on. */
-async function refuse(request: Request): Promise<Response | null> {
+async function subscribe(request: Request, env: Env): Promise<Response> {
   if (request.method !== 'POST') return json({ ok: false }, 405)
   // The page calls this from its own address; anything else is someone else's form.
   const origin = request.headers.get('origin')
   if (origin && origin !== new URL(request.url).origin) return json({ ok: false }, 403)
-  return null
-}
 
-async function limited(request: Request, env: Env): Promise<Response | null> {
+  const signup = parseSignup(await request.text())
+  if (!signup) return json({ ok: false }, 400)
+  if (signup.trap) return json({ ok: true })
+
   if (env.SIGNUP_LIMIT) {
     const who = request.headers.get('cf-connecting-ip') ?? 'unknown'
     const { success } = await env.SIGNUP_LIMIT.limit({ key: who })
@@ -161,35 +118,6 @@ async function limited(request: Request, env: Env): Promise<Response | null> {
     console.error('KIT_API_KEY is not set')
     return json({ ok: false }, 503)
   }
-  return null
-}
-
-async function level(request: Request, env: Env): Promise<Response> {
-  const no = await refuse(request)
-  if (no) return no
-  const answer = parseLevel(await request.text())
-  if (!answer) return json({ ok: false }, 400)
-  const stop = await limited(request, env)
-  if (stop) return stop
-  try {
-    const result = await saveLevel(env, answer.email, answer.level)
-    return result === 'saved' ? json({ ok: true }) : json({ ok: false }, result === 'missing' ? 404 : 502)
-  } catch {
-    console.error('kit unreachable')
-    return json({ ok: false }, 502)
-  }
-}
-
-async function subscribe(request: Request, env: Env): Promise<Response> {
-  const no = await refuse(request)
-  if (no) return no
-
-  const signup = parseSignup(await request.text())
-  if (!signup) return json({ ok: false }, 400)
-  if (signup.trap) return json({ ok: true })
-
-  const stop = await limited(request, env)
-  if (stop) return stop
   try {
     const ok = await addToKit(env, signup, new URL(request.url).origin + '/')
     return ok ? json({ ok: true }) : json({ ok: false }, 502)
@@ -229,7 +157,6 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url)
     if (pathname === '/api/subscribe') return subscribe(request, env)
-    if (pathname === '/api/level') return level(request, env)
     if (pathname === '/api/count') return count(request, env)
     if (pathname.startsWith('/api/')) return json({ ok: false }, 404)
     const page = await env.ASSETS.fetch(request)
