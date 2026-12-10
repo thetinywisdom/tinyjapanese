@@ -923,3 +923,5 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 /* "That didn’t send" looks like the field errors and sits 12px under "Join the list": the price form's grid has a 10px gap, the band's column 12px. */
 .emerr14.suerr14{margin-top:2px}
 #join .emerr14.suerr14{margin-top:0}
+/* The done line is balanced in all three forms, so a two-line "Check your email to confirm…" breaks evenly. */
+.sudone11 p,.rdone13 p,#joined5+p{text-wrap:balance}
