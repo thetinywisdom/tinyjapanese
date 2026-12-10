@@ -3,6 +3,7 @@
 // Generated from the landing page canvas (Round 11): the page's state and behaviour.
 // Hand-edited since: suSend sends the sign-up (sendSignup) before it says "You're on the list".
 import { sendSignup } from '../signup'
+import { CONFIRM } from '../confirm'
 import { emailProblem, suggestEmail } from '../email'
 import { browserSaysNo, count, setTurnedOff, turnedOff } from '../count'
 
@@ -11,7 +12,8 @@ import { browserSaysNo, count, setTurnedOff, turnedOff } from '../count'
 // ("Kit sends you one email to confirm your address." in place of "Joining doesn’t send you an email right away.").
 // Pressing "Join the list" keeps focus in the email field, so its blur hint can't push the button out from under the press.
 function keepFocus(e) { var a = document.activeElement; if (a && a.type === 'email') e.preventDefault(); }
-var DONE_BODY = 'I’ll email you when Komichi opens.'
+// The done line depends on Kit's confirmation email (see src/landing/confirm.ts).
+var DONE_BODY = CONFIRM.doneBody
 var EM_MSG = { empty: 'Add an email I can write to.', dot: 'Check the part after the\u00a0@, like gmail.com.' }
 var CONSENT = 'I’ll email you news about Komichi, including when it opens and when paid plans open. You can unsubscribe with one click.'
 export default function makeLogic(DCLogic) {

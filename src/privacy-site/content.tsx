@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { CountOptOut } from '../credits-site/CountOptOut'
+import { CONFIRM } from '../landing/confirm'
 import { Kana, LeadKana } from './Kana'
 
 /*
@@ -59,8 +60,7 @@ export const SECTIONS: Section[] = [
           When you join the list, you give us your email, and we note which form on the page you used. If you finished the level check, we also get
           the level it found (one of 5). We send these to Kit (United States), the service that sends our emails. We use your email and level to send
           you news about Komichi, including when it opens and when paid plans open, and nothing else. We use the form only to see which part of the
-          page people join from. Joining doesn’t send you an email right away. Your email passes through our server on its way to Kit, but we don’t
-          store it there.
+          page people join from. {CONFIRM.privacy} Your email passes through our server on its way to Kit, but we don’t store it there.
         </p>
         <p>Every email has a one-click unsubscribe link. We keep your email until you unsubscribe or ask us to delete it.</p>
       </>

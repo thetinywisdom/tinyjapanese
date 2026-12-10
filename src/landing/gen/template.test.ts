@@ -17,3 +17,10 @@ test('nor do its alt texts, labels and titles', () => {
   expect(said.length).toBeGreaterThan(0)
   expect(said.filter((t) => t.includes("'"))).toEqual([])
 })
+
+test('its tags are whole: every sc-if closes, and no stray < or > shows as text', () => {
+  expect(html.match(/<sc-if[\s>]/g)?.length).toBe(html.match(/<\/sc-if>/g)?.length)
+  expect(html.match(/<\/[a-z0-9-]+(?=[^a-z0-9->])/g) ?? []).toEqual([])
+  const text = shown.replace(/<[^>]*>/g, '\n').split('\n')
+  expect(text.filter((t) => /[<>]/.test(t))).toEqual([])
+})

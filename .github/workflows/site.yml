@@ -10,6 +10,7 @@ on:
       - 'landing/**'
       - 'src/landing/**'
       - 'src/credits-site/**'
+      - 'src/privacy-site/**'
       - 'credits/**'
       - 'public/landing/**'
       - 'public/fonts/**'
@@ -39,6 +40,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Kit's confirmation email must be set to match Kit (src/landing/confirm.ts), never left unknown
+        run: |
+          if ! grep -qE "^export const KIT_CONFIRM_EMAIL = '(on|off)' as" src/landing/confirm.ts; then
+            echo "::error::Set KIT_CONFIRM_EMAIL in src/landing/confirm.ts to 'on' or 'off', to match the setting on Kit's form."
+            exit 1
+          fi
       - run: npm run build:site
       - name: Bring the counter's table up to date (site/migrations)
         run: npx --yes wrangler@4 d1 migrations apply komichi-counts --remote -c site/wrangler.jsonc
