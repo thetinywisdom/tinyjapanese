@@ -12,8 +12,8 @@ import { browserSaysNo, count, setTurnedOff, turnedOff } from '../count'
 // ("Kit sends you one email to confirm your address." in place of "Joining doesn’t send you an email right away.").
 // Pressing "Join the list" keeps focus in the email field, so its blur hint can't push the button out from under the press.
 function keepFocus(e) { var a = document.activeElement; if (a && a.type === 'email') e.preventDefault(); }
-// The done line depends on Kit's confirmation email (see src/landing/confirm.ts).
-var DONE_BODY = CONFIRM.doneBody
+// The done heading and line depend on Kit's confirmation email (see src/landing/confirm.ts).
+var DONE_HEAD = CONFIRM.doneHead, DONE_BODY = CONFIRM.doneBody
 var EM_MSG = { empty: 'Add an email I can write to.', dot: 'Check the part after the\u00a0@, like gmail.com.' }
 var CONSENT = 'I’ll email you news about Komichi, including when it opens and when paid plans open. You can unsubscribe with one click.'
 export default function makeLogic(DCLogic) {
@@ -443,7 +443,7 @@ class Component extends DCLogic {
     var ERRI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>';
     if (this.state.joined) {
       // "You're on the list" shows once, in the form that was used.
-      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You’re on the list</div><p>' + DONE_BODY + '</p></div>' : '';
+      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">' + DONE_HEAD + '</div><p>' + DONE_BODY + '</p></div>' : '';
       return;
     }
     f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email I can write to.</span></p><p class="emtyp14" id="emct14" hidden>Did you mean <button type="button" class="sulink11"></button>?</p><p class="emok14">' + CONSENT + '</p><button type="button" class="rbtn13 press">Join the list</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
@@ -627,7 +627,7 @@ class Component extends DCLogic {
     var LVV = this.lvVals();
     return Object.assign(LVV, {
       suE: s.su === 'email' ? '' : 'display:none', suEmail: s.suEmail, emErrh: !!s.emErrh, emErrf: !!s.emErrf, emInvh: s.emErrh ? 'true' : 'false', emInvf: s.emErrf ? 'true' : 'false', emDbh: s.emErrh ? 'emeh14' : s.typoh ? 'emth14' : '', emDbf: s.emErrf ? 'emef14' : s.typof ? 'emtf14' : '',
-      emMsgh: EM_MSG[s.emErrh] || EM_MSG.empty, emMsgf: EM_MSG[s.emErrf] || EM_MSG.empty, doneBody: DONE_BODY,
+      emMsgh: EM_MSG[s.emErrh] || EM_MSG.empty, emMsgf: EM_MSG[s.emErrf] || EM_MSG.empty, doneHead: DONE_HEAD, doneBody: DONE_BODY,
       typoOnh: !!s.typoh, typoh: s.typoh ? s.typoh.fix : '', onTypoh: () => this.typoUse('h'), typoOnf: !!s.typof, typof: s.typof ? s.typof.fix : '', onTypof: () => this.typoUse('f'), suBusy: s.suBusy ? 'true' : 'false', suErrh: !!s.suErr && s.suSc === 'h', suErrf: !!s.suErr && s.suSc === 'f',
       onSuNexth: () => this.suNext('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } }, onKeepFocus: keepFocus, onSuBlurh: () => this.typoCheck('h', false), onSuInh: () => this.typoCheck('h', true),
       onSuNextf: () => this.suNext('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } }, onSuBlurf: () => this.typoCheck('f', false), onSuInf: () => this.typoCheck('f', true),
