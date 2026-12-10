@@ -1,0 +1,19 @@
+/* The Terms (and later Privacy) pages on getkomichi.com: the Writer's text, in the app's type and colours, like Credits. */
+@import '../index.css';
+
+.legal { max-width: 640px; margin: 0 auto; padding: 16px 16px 64px; }
+@media (min-width: 640px) { .legal { padding-left: 24px; padding-right: 24px; } }
+.legal .back { display: inline-flex; align-items: center; gap: 2px; height: 44px; margin-left: -8px; padding-right: 8px; border-radius: 9999px; font-size: 16px; line-height: 24px; font-weight: 700; color: inherit; text-decoration: none; }
+/* A dated note about the page, apart from the text itself. It comes off when paid plans open. */
+.legal .note { margin: 0 0 16px; padding: 12px 16px; border-radius: 16px; background: var(--muted); color: var(--foreground); }
+.legal h1 { margin: 8px 0 4px; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.legal h2 { margin: 32px 0 8px; font-size: 20px; line-height: 28px; font-weight: 700; text-wrap: balance; }
+.legal p, .legal ul { margin: 0 0 12px; font-size: 16px; line-height: 24px; text-wrap: pretty; }
+.legal ul { padding-left: 20px; list-style: disc; }
+.legal li { margin: 0 0 8px; }
+.legal li::marker { color: var(--muted-foreground); }
+.legal .date { margin-bottom: 16px; color: var(--muted-foreground); }
+.legal .short { margin-bottom: 8px; padding: 16px; border-radius: 16px; background: var(--card); box-shadow: inset 0 0 0 1px var(--border); }
+.legal article a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+.legal a:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--ring); border-radius: 4px; }
+.legal .end { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--border); }
