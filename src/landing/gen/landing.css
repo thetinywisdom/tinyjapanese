@@ -860,6 +860,7 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 #invite.pf14{margin-left:0}
 #invite .row14{grid-template-columns:minmax(0,1fr) auto}
 #invite .row14>*{grid-column:1/-1;order:3}
+#invite .row14>.emok14{order:4}
 #invite .row14>input{grid-column:1;order:1}
 #invite .row14>button.press{grid-column:2;order:2;width:auto!important;padding:0 24px!important}
 }
@@ -919,4 +920,6 @@ input[aria-invalid="true"]{border:2px solid var(--lp-ink)!important}
 .kl::before{content:attr(data-r);content:attr(data-r) / '';position:absolute;inset-inline-start:0;top:0;font-size:var(--kl-rt);line-height:1;letter-spacing:0;white-space:nowrap;user-select:none}
 .kl>.ku{border-bottom:1.5px solid currentColor;padding-bottom:2px}
 #emh11::placeholder{color:var(--lp-muted);opacity:1}
-.suerr14{margin-top:0}
+/* "That didn’t send" looks like the field errors and sits 12px under "Join the list": the price form's grid has a 10px gap, the band's column 12px. */
+.emerr14.suerr14{margin-top:2px}
+#join .emerr14.suerr14{margin-top:0}
