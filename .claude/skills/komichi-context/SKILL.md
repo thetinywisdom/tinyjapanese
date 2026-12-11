@@ -164,7 +164,7 @@ Decided 2026-12-09 and public from 2026-12-09: a yearly plan at $60 and a lifeti
 
 Rules for every discount line (the Writer owns the words):
 1. Always show the full price beside the beta price ("$36 a year instead of $60", "$72 one time instead of $120"), or say "40% off the full price".
-2. "Always" means every renewal stays at the beta price, even after a break. Write "40% off, always", never the idiom "for good".
+2. The beta price applies to every renewal, even after a break. On buttons, badges and labels, write "Sign up during the beta and get 40% off paid plans" (Brian's wording, Dec 10). Never write "40% off, always" or the idiom "for good". The renewal detail belongs in the FAQ, in full sentences.
 3. Never "limited", "only N spots", "ends soon", a countdown or a deadline. Repeating the line around the page is fine.
 4. Don't imply anyone can pay today: paid plans open later, and learning is free up to N5 now. The button stays "Get your invite".
 5. It's true for every sign-up: anyone who joins the beta gets it.
