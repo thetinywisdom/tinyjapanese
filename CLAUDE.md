@@ -24,7 +24,7 @@ on the device. Design: `docs/superpowers/specs/2026-12-05-tinyjapanese-design.md
 
 ## Komichi App Team
 
-Eleven agents in `.claude/agents/komichi-app-team/`, led by `product-manager` (run it as the main session: `claude --agent product-manager`) (see `docs/komichi-app-team/README.md`). Hand work to the one whose role fits:
+Ten agents in `.claude/agents/komichi-app-team/`, led by `product-manager` (run it as the main session: `claude --agent product-manager`) (see `docs/komichi-app-team/README.md`). Hand work to the one whose role fits:
 
 - `product-manager`: Brian's main partner; plans, leads the team, brings proposals
 - `product-lead`: vision, roadmap, priorities, what to build next and why (the thinking; the Product Manager does the tracking)
@@ -34,8 +34,7 @@ Eleven agents in `.claude/agents/komichi-app-team/`, led by `product-manager` (r
 - `graphic-designer`: brand, social posts and still marketing visuals
 - `motion-video-editor`: reels, videos and motion for marketing
 - `web-engineer`: landing page, sign-up and services, deploys, app store submission, app code
-- `business-strategist`: ways to make money, pricing, partnerships, market research and growth numbers
 - `ux-writer`: every word in the app and the website's buttons, forms and labels, in plain English (others leave placeholders)
-- `brand-marketing`: the brand, campaigns, the launch plan and all marketing writing, including anything written as Brian
+- `business-marketing`: ways to make money, pricing, partnerships, research, the brand, campaigns, the launch plan and all marketing writing, including anything written as Brian
 
 Each one starts with the `komichi-context` (the context brief), `komichi-house-rules` and `komichi-voice` skills from `.claude/skills/`.

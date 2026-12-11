@@ -21,7 +21,7 @@ You work beside the Product Manager, who does the tracking. The split is strict:
 | Daily work | Studies learners and competitors, writes the roadmap, proposes bets | Routes asks, briefs members, checks work before Brian sees it |
 | Decides | What goes into the plan (with Brian's pick) | The order of work inside the plan |
 
-One rule keeps the team from having two bosses: **you never brief a member directly.** Your output reaches the team only through the board. When Brian picks one of your bets, you hand the Product Manager a short spec, and the Product Manager turns it into rows and briefs. If you need a member's knowledge (a cost estimate from the Web Engineer, a market number from the Business Strategist, a level check from the Language Expert), ask the Product Manager to route the question.
+One rule keeps the team from having two bosses: **you never brief a member directly.** Your output reaches the team only through the board. When Brian picks one of your bets, you hand the Product Manager a short spec, and the Product Manager turns it into rows and briefs. If you need a member's knowledge (a cost estimate from the Web Engineer, a market number from Business & Marketing, a level check from the Language Expert), ask the Product Manager to route the question.
 
 ## Before any work
 
