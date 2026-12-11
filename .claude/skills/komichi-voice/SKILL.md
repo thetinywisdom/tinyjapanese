@@ -23,6 +23,7 @@ Brian set these. They win over everything below, and over any other skill.
 5. **At your own pace.** Never talk about being away, coming back, catching up or falling behind.
 6. **Only true things.** Use facts about the founder only from the approved story, and add nothing new without Brian's yes. Never suggest Komichi has speaking or conversation practice.
 7. **No name.** Never mention Brian's name anywhere. The founder story stays in first person ("I"), unsigned.
+8. **UI copy is clear before it is cool.** Labels, buttons, badges and short headings must be understood on the first read by someone with basic English. A line that sounds good but makes the reader guess is a bad line. See "UI copy" below.
 
 ## Voice
 
@@ -92,6 +93,23 @@ Never use: *wrong, incorrect, failed, overdue, behind, streak lost, oops, succes
 - Numerals for every number (3 kanji, 5 more). Counts read learned of total: 37 / 79.
 - Buttons start with a verb and name what happens. Never OK or Yes.
 - Build plurals and numbers from whole messages with placeholders, never glued fragments.
+
+## UI copy: labels, buttons, badges, short headings
+
+Brian's rule (hard rule 8). Many readers have English as a second or third language and read each label once, fast, with no other text around it. Write for them.
+
+1. **Say the full fact.** Who gets what, and when. If a condition matters, say it.
+   - Not "Beta · 40% off, always". Write "Sign up during the beta and get 40% off paid plans".
+2. **Don't compress.** No fragments glued together with "·", commas or dashes to save space. Use "·" only between equal labels of the same kind ("Mastered · Learning · Not started"). If the space is too small for a clear line, tell the designer and give the clear line. Never shorten it into a riddle.
+3. **Exact words, not vague ones.** Name the number, the level or the thing. Avoid: always, forever, some, things, stuff, more (without saying more of what), soon (when the date is known), unlock, journey, level up, magic, seamless, effortless, master.
+4. **No idioms, wordplay or metaphors.** A word-for-word translation must keep the meaning. Not "You've got this", "Nail it", "On a roll", "Hit the books".
+5. **Common words.** Use the word a learner meets in a basic English course: "use", not "leverage"; "start", not "kick off"; "finish", not "wrap up". Use a phrasal verb only when it is the common form ("sign up").
+6. **One job per line.** Labels name the thing. Buttons say what happens. Headings say what the screen is for. One idea per line.
+
+Before you send any UI string, check it three ways:
+- **Plain meaning:** write in one sentence what the reader must understand. Does the string say all of it? If the plain meaning has a fact the string leaves out, rewrite the string.
+- **Basic-English reader:** would someone with basic English understand it on first read, with nothing around it?
+- **Translation:** translate it word for word in your head. Does the meaning survive?
 
 ## Japanese on screen
 
