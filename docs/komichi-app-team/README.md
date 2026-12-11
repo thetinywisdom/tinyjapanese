@@ -1,6 +1,6 @@
 # Komichi App Team
 
-Eleven Claude Code agents, each one a role on the team, led by the Product Manager. Their definitions live in `.claude/agents/komichi-app-team/`. Claude Code finds them there on its own (it scans `.claude/agents/` and its subfolders), and every description starts with "Komichi App Team" so you can spot them in `/agents`.
+Ten Claude Code agents, each one a role on the team, led by the Product Manager. Their definitions live in `.claude/agents/komichi-app-team/`. Claude Code finds them there on its own (it scans `.claude/agents/` and its subfolders), and every description starts with "Komichi App Team" so you can spot them in `/agents`.
 
 | Agent | Name to call | What it owns |
 | --- | --- | --- |
@@ -12,9 +12,8 @@ Eleven Claude Code agents, each one a role on the team, led by the Product Manag
 | Graphic Designer | `graphic-designer` | Brand and still visuals: social posts, carousels, profile and store images, ads, press kit |
 | Motion Video Editor | `motion-video-editor` | Video and motion for marketing: reels, app previews, demo and launch videos, animated logo and posts |
 | Web Engineer | `web-engineer` | Building and shipping: app code, landing page, beta sign-up and invites, Kit and other services, deploys, app store submission |
-| Business Analyst & Strategist | `business-strategist` | Ways to make money, pricing research, partnerships and collaborations, market research and growth numbers |
 | UX Writer | `ux-writer` | Every word in the app, and the website's buttons, forms, badges and short labels, in plain English for second-language readers. Fills the copy placeholders the others leave |
-| Brand & Marketing | `brand-marketing` | The brand, positioning, the founder's story, campaigns and the launch plan, and every marketing word: landing page story sections, emails, posts, store listing, press, outreach |
+| Business & Marketing | `business-marketing` | Ways to make money, pricing, partnerships, market research, the ties check on new tools, the brand and the founder's story, campaigns and the launch plan, and every marketing word: landing page story sections, emails, posts, store listing, press, outreach |
 
 ## How to use them
 
