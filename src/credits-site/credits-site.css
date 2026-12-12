@@ -1,0 +1,5 @@
+/* The fade for the footer's opt-out swap (CountOptOut), the same as the landing page's. */
+@keyframes fcnt5 {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

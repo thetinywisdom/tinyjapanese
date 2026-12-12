@@ -1,8 +1,21 @@
 /* eslint-disable */
 // @ts-nocheck
 // Generated from the landing page canvas (Round 11): the page's state and behaviour.
-// Hand-edited since: suDone sends the sign-up (sendSignup) before it says "You're on the list".
+// Hand-edited since: suSend sends the sign-up (sendSignup) before it says "You're on the list".
 import { sendSignup } from '../signup'
+import { CONFIRM } from '../confirm'
+import { emailProblem, suggestEmail } from '../email'
+import { browserSaysNo, count, setTurnedOff, turnedOff } from '../count'
+
+// Kit's confirmation email is off, so joining sends nothing right away. If it's turned on, this becomes
+// 'Check your email to confirm. Then I’ll email you when Komichi opens.', and the privacy page's section 3 changes with it
+// ("Kit sends you one email to confirm your address." in place of "Joining doesn’t send you an email right away.").
+// Pressing "Join the list" keeps focus in the email field, so its blur hint can't push the button out from under the press.
+function keepFocus(e) { var a = document.activeElement; if (a && a.type === 'email') e.preventDefault(); }
+// The done heading and line depend on Kit's confirmation email (see src/landing/confirm.ts).
+var DONE_HEAD = CONFIRM.doneHead, DONE_BODY = CONFIRM.doneBody
+var EM_MSG = { empty: 'Add an email I can write to.', dot: 'Check the part after the\u00a0@, like gmail.com.' }
+var CONSENT = 'I’ll email you news about Komichi, including when it opens and when paid plans open. You can unsubscribe with one click.'
 export default function makeLogic(DCLogic) {
 var LV_STAIR = [{"text": "あ", "level": "Hiragana", "options": ["o", "a", "me"], "answer": "a", "romaji": "a"}, {"text": "カ", "level": "Katakana", "options": ["ra", "ka", "wa"], "answer": "ka", "romaji": "ka"}, {"text": "毎日", "level": "N5", "options": ["まいあさ", "まいにち", "なんにち"], "answer": "まいにち", "meaning": "every day"}, {"text": "運動", "level": "N4", "options": ["うんてん", "うんどう", "うんよう"], "answer": "うんどう", "meaning": "exercise"}, {"text": "情報", "level": "N3", "options": ["じょうほう", "じょうぶ", "しょうほう"], "answer": "じょうほう", "meaning": "information"}, {"text": "構造", "level": "N2", "options": ["こうそう", "こうぞく", "こうぞう"], "answer": "こうぞう", "meaning": "structure"}, {"text": "頻繁", "level": "N1", "options": ["ひんぱん", "ひんばん", "びんぱん"], "answer": "ひんぱん", "meaning": "frequent"}];
 var LV_N = 7, LV_SIZE = 96, LV_DX = 115, LV_DY = 31, LV_T = 72, LV_K = 34 / 96, LV_START_MAX = 6;
@@ -87,7 +100,7 @@ function hitBlank(x, y) {
 }
 
 class Component extends DCLogic {
-  constructor(a, b) { super(a, b); this.state = Object.assign({ su: 'email', suEmail: '',  lvx: { k: 'w' }, lvPicks: {}, lvBurst: null, lvTk: 0, lvOk: 0, lvSc: 1,joined: false, lv: -1, copied: false, phase: 'scatter', round: 0, cyc: 0, entered: false, landed: false, placed: false, wrong: null, drag: -1, dx: 0, dy: 0, over: false, hop: 0, burst: 0, wig: 0, touched: false, busy: false, done: false, wf: (window.innerWidth >= 1024 || window.innerWidth >= 584), fsc: Math.min(1, ((window.innerWidth >= 1024 || window.innerWidth >= 584) ? 1 : (window.innerWidth - 32) / 358)), }, INIT); }
+  constructor(a, b) { super(a, b); this.state = Object.assign({ su: 'email', suEmail: '',  lvx: { k: 'w' }, lvPicks: {}, lvBurst: null, lvTk: 0, lvOk: 0, lvSc: 1,joined: false, lv: -1, suSc: 'h', copied: false, phase: 'scatter', round: 0, cyc: 0, entered: false, landed: false, placed: false, wrong: null, drag: -1, dx: 0, dy: 0, over: false, hop: 0, burst: 0, wig: 0, touched: false, busy: false, done: false, wf: (window.innerWidth >= 1024 || window.innerWidth >= 584), fsc: Math.min(1, ((window.innerWidth >= 1024 || window.innerWidth >= 584) ? 1 : (window.innerWidth - 32) / 358)), }, INIT); }
 
 
 
@@ -398,7 +411,7 @@ class Component extends DCLogic {
       var v = box.querySelector('.view13'); if (v) v.classList.add('leave');
       setTimeout(function () {
         fit(function () {
-          box.innerHTML = '<div class="res13"><div class="stairs13" aria-hidden="true">' + STEPS.map(function (s, i) { return '<div class="step13' + (i === at ? ' me' : '') + '" style="--s:' + i + '"><b></b><small>' + s + '</small></div>'; }).join('') + '<span class="hop13" lang="ja">こ</span></div><h2 class="rh13" tabindex="-1">' + line + '</h2><div class="rf13"></div><button type="button" class="out13 again13">Do it again</button></div>';
+          box.innerHTML = '<div class="res13"><div class="stairs13" aria-hidden="true">' + STEPS.map(function (s, i) { return '<div class="step13' + (i === at ? ' me' : '') + '" style="--s:' + i + '"><b></b><small>' + s + '</small></div>'; }).join('') + '<span class="hop13" lang="ja">こ</span></div><h2 class="rh13" tabindex="-1">' + line + '</h2><p class="rlead13">Join the list, and I’ll email you when Komichi opens.</p><div class="rf13"></div><button type="button" class="out13 again13">Do it again</button></div>';
           var st = box.querySelector('.stairs13'), bar = all('.step13')[at].querySelector('b'), hop = box.querySelector('.hop13');
           var sr = st.getBoundingClientRect(), mr = bar.getBoundingClientRect();
           // The bar is still growing, so land on its final height.
@@ -426,24 +439,37 @@ class Component extends DCLogic {
   // The sign-up under the result: the email only, sent with the level the check found.
   chkForm() {
     var me = this, f = document.querySelector('#chk13 .rf13'); if (!f) return;
+    var lead = document.querySelector('#chk13 .rlead13'); if (lead) lead.hidden = !!this.state.joined;
     var ERRI = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>';
     if (this.state.joined) {
       // "You're on the list" shows once, in the form that was used.
-      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">You\'re on the list</div><p>I\'ll email your invite soon.</p></div>' : '';
+      f.innerHTML = (this._chkJoined || this.state.joined) ? '<div class="rdone13" tabindex="-1"><div class="rdt13">' + DONE_HEAD + '</div><p>' + DONE_BODY + '</p></div>' : '';
       return;
     }
-    f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email I can write to.</span></p><button type="button" class="rbtn13 press">Get your invite</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
-    var inp = f.querySelector('input'), btn = f.querySelector('button'), err = f.querySelector('.rerr13'), eml = f.querySelector('.emerr14');
+    f.innerHTML = '<label for="emc13" class="sr12">Your email</label><input id="emc13" type="email" name="email" autocomplete="email" placeholder="Your email" aria-invalid="false"><p class="emerr14" id="emec14" hidden>' + ERRI + '<span>Add an email I can write to.</span></p><p class="emtyp14" id="emct14" hidden>Did you mean <button type="button" class="sulink11"></button>?</p><p class="emok14">' + CONSENT + '</p><button type="button" class="rbtn13 press">Join the list</button><p class="rerr13" role="alert" hidden>That didn’t send. Try again in a moment.</p>';
+    var inp = f.querySelector('input'), btn = f.querySelector('.rbtn13'), err = f.querySelector('.rerr13'), eml = f.querySelector('.emerr14');
+    var typ = f.querySelector('.emtyp14'), typBtn = typ.querySelector('button');
+    typBtn.onclick = function () { inp.value = typBtn.textContent; typ.hidden = true; inp.removeAttribute('aria-describedby'); inp.focus(); };
+    var typo = function (onlyIfShown) {
+      if (onlyIfShown && typ.hidden) return;
+      var ok = !emailProblem(inp.value, inp.checkValidity()), fix = ok ? suggestEmail(inp.value) : null;
+      if (ok && !eml.hidden) { eml.hidden = true; inp.setAttribute('aria-invalid', 'false'); if (inp.getAttribute('aria-describedby') === 'emec14') inp.removeAttribute('aria-describedby'); }
+      typ.hidden = !fix; if (fix) typBtn.textContent = fix;
+      if (fix) inp.setAttribute('aria-describedby', 'emct14'); else if (inp.getAttribute('aria-describedby') === 'emct14') inp.removeAttribute('aria-describedby');
+    };
+    inp.onblur = function () { typo(false); }; inp.oninput = function () { typo(true); };
+    btn.onmousedown = keepFocus;
     var other = document.querySelector('#emh11'); if (other && other.value) inp.value = other.value;
     var go = function () {
-      var bad = !inp.value || !inp.checkValidity();
+      var bad = emailProblem(inp.value, inp.checkValidity());
       eml.hidden = !bad; inp.setAttribute('aria-invalid', bad ? 'true' : 'false');
-      if (bad) { inp.setAttribute('aria-describedby', 'emec14'); inp.focus(); return; }
-      inp.removeAttribute('aria-describedby');
+      if (bad) { eml.querySelector('span').textContent = EM_MSG[bad]; typ.hidden = true; inp.setAttribute('aria-describedby', 'emec14'); inp.focus(); return; }
+      if (typ.hidden) inp.removeAttribute('aria-describedby');
       if (me.state.suBusy) return;
+      count('signup-start');
       btn.setAttribute('aria-busy', 'true'); err.hidden = true;
       me.setState({ suBusy: true, suErr: false, suEmail: inp.value, lv: me.chkLv });
-      sendSignup(inp.value, me.chkLv).then(function (ok) {
+      sendSignup(inp.value, me.chkLv, undefined, 'check').then(function (ok) {
         btn.removeAttribute('aria-busy');
         if (!ok) { me.setState({ suBusy: false }); err.hidden = false; return; }
         me._chkJoined = true; me.setState({ su: 'done', joined: true, suBusy: false });
@@ -460,29 +486,36 @@ class Component extends DCLogic {
   suNext(sc) {
     var el = this.suInput(sc); if (!el) return;
     // A missing or mistyped email gets Komichi's own line under the field, not the browser's bubble.
-    if (!el.value || !el.checkValidity()) { this.setState(sc === 'h' ? { emErrh: true } : { emErrf: true }); el.focus(); return; }
-    this.setState(sc === 'h' ? { emErrh: false } : { emErrf: false });
+    var E = sc === 'h' ? 'emErrh' : 'emErrf', st = {};
+    var bad = emailProblem(el.value, el.checkValidity());
+    if (bad) { st[E] = bad; this.setState(st); el.focus(); return; }
+    st[E] = false; this.setState(st);
+    count('signup-start');
     var other = this.suInput(sc === 'h' ? 'f' : 'h'); if (other) other.value = el.value;
-    // The level check already answered "Where are you now?".
-    if (this.chkLv != null) { this.setState({ suEmail: el.value, lv: this.chkLv }); this.suDone(sc); return; }
-    this.setState({ su: 'level', suEmail: el.value });
-    this.focusSoon((sc === 'h' ? '#invite' : '#join') + ' .chip5');
-    if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
+    // One tap sends it. Only the level check's result gives a level; without one, none is sent.
+    this.suSend(sc, el.value, this.chkLv != null ? this.chkLv : null);
   }
-  suBack(sc) {
-    this.setState({ su: 'email', suErr: false, lvErr: false }); var me = this;
-    setTimeout(function () { var el = me.suInput(sc); if (el) { el.focus({ preventScroll: true }); try { el.select(); } catch (x) {} } }, 60);
-    if (this.measureArrow) { setTimeout(this.measureArrow, 60); setTimeout(this.measureArrow, 360); }
+  // "Did you mean …?" is a hint, never a block: it appears when the field is left, follows edits while it shows, and goes when the address looks right.
+  typoCheck(sc, onlyIfShown) {
+    var el = this.suInput(sc), T = sc === 'h' ? 'typoh' : 'typof', st = {}; if (!el || (onlyIfShown && !this.state[T])) return;
+    var ok = !emailProblem(el.value, el.checkValidity()), fix = ok ? suggestEmail(el.value) : null, E = sc === 'h' ? 'emErrh' : 'emErrf';
+    // Once the address looks right, an old error under the field goes too.
+    if (ok && this.state[E]) st[E] = false;
+    if ((this.state[T] && this.state[T].fix) !== fix) st[T] = fix ? { fix: fix } : null;
+    if (Object.keys(st).length) this.setState(st);
   }
-  suDone(sc) {
-    if (this.state.lv < 0) { this.setState({ lvErr: true }); this.focusSoon((sc === 'h' ? '#invite' : '#join') + ' .chip5'); return; }
+  typoUse(sc) {
+    var el = this.suInput(sc), T = sc === 'h' ? 'typoh' : 'typof', t = this.state[T], st = {}; if (!el || !t) return;
+    el.value = t.fix; st[T] = null; this.setState(st); el.focus();
+  }
+  suSend(sc, email, lv) {
     if (this.state.suBusy) return;
-    this.setState({ suBusy: true, suErr: false }); var me = this;
-    sendSignup(this.state.suEmail, this.state.lv).then(function (ok) {
+    this.setState({ suBusy: true, suErr: false, suSc: sc, suEmail: email, lv: lv }); var me = this;
+    sendSignup(email, lv, undefined, sc === 'h' ? 'price' : 'join').then(function (ok) {
       if (!ok) {
         me.setState({ suBusy: false, suErr: true });
         // The line sits under the button, which can be at the very bottom of the screen.
-        setTimeout(function () { var el = document.querySelector((sc === 'h' ? '#invite' : '#join') + ' .suerr11'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60);
+        setTimeout(function () { var el = document.querySelector((sc === 'h' ? '#invite' : '#join') + ' .suerr14'); if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 60);
         return;
       }
       me.setState({ su: 'done', joined: true, suBusy: false });
@@ -491,12 +524,16 @@ class Component extends DCLogic {
       if (me.measureArrow) { setTimeout(me.measureArrow, 60); setTimeout(me.measureArrow, 360); }
     });
   }
-  lvKey(e) {
-    var k = e.key, d = (k === 'ArrowDown' || k === 'ArrowRight') ? 1 : (k === 'ArrowUp' || k === 'ArrowLeft') ? -1 : 0; if (!d) return;
-    e.preventDefault(); var g = e.currentTarget.parentElement, bs = Array.prototype.slice.call(g.querySelectorAll('.chip5'));
-    var i = (bs.indexOf(e.currentTarget) + d + bs.length) % bs.length; this.setState({ lv: i, lvErr: false }); bs[i].focus();
+  // The footer's "Don’t count my visits": 'on' (counting), 'off' (turned off here) or 'gpc' (the browser says no).
+  cntState() { return browserSaysNo() ? 'gpc' : turnedOff() ? 'off' : 'on'; }
+  cntSet(off) {
+    setTurnedOff(off);
+    this.setState({ cnt: this.cntState(), cntAnim: true });
+    // The row's text changes in place; keyboard focus moves to the row's new button.
+    setTimeout(function () { var b = document.getElementById(off ? 'cnton5' : 'cntoff5'); if (b) b.focus({ preventScroll: true }); }, 0);
   }
   componentDidMount() {
+    this.setState({ cnt: this.cntState() });
     this.modeInit();
     this.navWatch();
     this.fanWatch();
@@ -589,17 +626,16 @@ class Component extends DCLogic {
     G = s.wf ? GW : GN;
     var LVV = this.lvVals();
     return Object.assign(LVV, {
-      suE: s.su === 'email' ? '' : 'display:none', suLevel: s.su === 'level', suEmail: s.suEmail, suNo: s.suBusy ? 'true' : 'false', emErrh: !!s.emErrh, emErrf: !!s.emErrf, emInvh: s.emErrh ? 'true' : 'false', emInvf: s.emErrf ? 'true' : 'false', emDbh: s.emErrh ? 'emeh14' : '', emDbf: s.emErrf ? 'emef14' : '', lvErr: !!s.lvErr, lvDbh: s.lvErr ? 'lveh14' : '', lvDbf: s.lvErr ? 'lvef14' : '', suBusy: s.suBusy ? 'true' : 'false', suErr: !!s.suErr, onLvKey: (e) => this.lvKey(e),
-      onSuNexth: () => this.suNext('h'), onSuBackh: () => this.suBack('h'), onSuDoneh: () => this.suDone('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } },
-      onSuNextf: () => this.suNext('f'), onSuBackf: () => this.suBack('f'), onSuDonef: () => this.suDone('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } },
+      suE: s.su === 'email' ? '' : 'display:none', suEmail: s.suEmail, emErrh: !!s.emErrh, emErrf: !!s.emErrf, emInvh: s.emErrh ? 'true' : 'false', emInvf: s.emErrf ? 'true' : 'false', emDbh: s.emErrh ? 'emeh14' : s.typoh ? 'emth14' : '', emDbf: s.emErrf ? 'emef14' : s.typof ? 'emtf14' : '',
+      emMsgh: EM_MSG[s.emErrh] || EM_MSG.empty, emMsgf: EM_MSG[s.emErrf] || EM_MSG.empty, doneHead: DONE_HEAD, doneBody: DONE_BODY,
+      typoOnh: !!s.typoh, typoh: s.typoh ? s.typoh.fix : '', onTypoh: () => this.typoUse('h'), typoOnf: !!s.typof, typof: s.typof ? s.typof.fix : '', onTypof: () => this.typoUse('f'), suBusy: s.suBusy ? 'true' : 'false', suErrh: !!s.suErr && s.suSc === 'h', suErrf: !!s.suErr && s.suSc === 'f',
+      onSuNexth: () => this.suNext('h'), onSuKeyh: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('h'); } }, onKeepFocus: keepFocus, onSuBlurh: () => this.typoCheck('h', false), onSuInh: () => this.typoCheck('h', true),
+      onSuNextf: () => this.suNext('f'), onSuKeyf: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.suNext('f'); } }, onSuBlurf: () => this.typoCheck('f', false), onSuInf: () => this.typoCheck('f', true),
 
+      cntOn: (s.cnt || 'on') === 'on', cntOff: s.cnt === 'off', cntGpc: s.cnt === 'gpc', cntAnim: s.cntAnim ? 'fcnt anim' : 'fcnt',
+      onCntOff: () => this.cntSet(true), onCntOn: () => this.cntSet(false),
       mdL: s.dm ? 'false' : 'true', mdD: s.dm ? 'true' : 'false', onMdL: () => this.modeSet('light'), onMdD: () => this.modeSet('dark'),
       notJoined: !s.joined, isJoined: !!s.joined, onJoin: () => this.join(), onJoinHero: () => this.join(true), onJoinKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.join(!e.target.closest('#join')); } }, onCopy: () => this.copy(), copyLabel: s.copied ? 'Link copied' : 'Copy link', copyNote: s.copied ? 'Link copied' : '',
-      lv0: s.lv === 0 ? 'true' : 'false', lvT0: (s.lv === 0 || (s.lv < 0 && 0 === 0)) ? '0' : '-1', onLv0: () => this.setState({ lv: 0, lvErr: false }),
-      lv1: s.lv === 1 ? 'true' : 'false', lvT1: (s.lv === 1 || (s.lv < 0 && 1 === 0)) ? '0' : '-1', onLv1: () => this.setState({ lv: 1, lvErr: false }),
-      lv2: s.lv === 2 ? 'true' : 'false', lvT2: (s.lv === 2 || (s.lv < 0 && 2 === 0)) ? '0' : '-1', onLv2: () => this.setState({ lv: 2, lvErr: false }),
-      lv3: s.lv === 3 ? 'true' : 'false', lvT3: (s.lv === 3 || (s.lv < 0 && 3 === 0)) ? '0' : '-1', onLv3: () => this.setState({ lv: 3, lvErr: false }),
-      lv4: s.lv === 4 ? 'true' : 'false', lvT4: (s.lv === 4 || (s.lv < 0 && 4 === 0)) ? '0' : '-1', onLv4: () => this.setState({ lv: 4, lvErr: false }),
 
       ftiles: (() => {
         var L = layout(s);

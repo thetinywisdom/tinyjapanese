@@ -1,8 +1,10 @@
 /**
- * The Komichi site on Cloudflare: the landing page (static files) and its one endpoint,
- * POST /api/subscribe, which adds a sign-up to Kit. The Kit key lives here as a secret,
- * never in the page.
+ * The Komichi site on Cloudflare: the landing page (static files) and two endpoints.
+ * POST /api/subscribe adds a sign-up to Kit; the Kit key lives here as a secret, never in the page.
+ * POST /api/count adds one to a daily total (see count.ts).
  */
+
+import { addCount, asksNotToCount, cleanUp, parseCount, type CountsDB } from './count'
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
@@ -10,11 +12,17 @@ export interface Env {
   KIT_API_KEY?: string
   /** Optional Kit form to add each sign-up to (it sends the form's own emails). */
   KIT_FORM_ID?: string
+  /** Optional key of a Kit custom field for which form a sign-up came from. Set it only once the field exists in Kit. */
+  KIT_SOURCE_FIELD?: string
   /** Optional limiter; absent in tests and local runs. */
   SIGNUP_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> }
+  /** The daily totals (D1). Absent in tests and local runs. */
+  COUNTS?: CountsDB
+  /** Optional limiter for counts, so one caller can't run up the totals. Its key is never stored. */
+  COUNT_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> }
 }
 
-/** The "Where are you now?" choices, in the page's order. The page sends the index. */
+/** The level choices, in the level check's order. The page sends the index; Kit keeps these words. */
 export const LEVELS = ['Starting from zero', 'I can read kana', 'Beginner, about N5–N4', 'Intermediate, about N3', 'Advanced, about N2–N1'] as const
 
 /** The key of the Kit custom field that holds the choice. */
@@ -32,7 +40,12 @@ function json(body: unknown, status = 200): Response {
   })
 }
 
-type Signup = { email: string; level: number }
+/** Which form on the page a sign-up came from: the level check, the price card, or the closing band. */
+export const SOURCES = ['check', 'price', 'join'] as const
+type Source = (typeof SOURCES)[number]
+
+/** `level` is null unless the person finished the level check: the price card and the closing band send none. */
+type Signup = { email: string; level: number | null; source: Source | null }
 
 /** Reads and checks the request body. Returns null for anything that isn't a sign-up. */
 export function parseSignup(raw: string): (Signup & { trap: boolean }) | null {
@@ -44,13 +57,15 @@ export function parseSignup(raw: string): (Signup & { trap: boolean }) | null {
     return null
   }
   if (typeof data !== 'object' || data === null) return null
-  const { email, level, website } = data as Record<string, unknown>
-  if (typeof email !== 'string' || typeof level !== 'number') return null
+  const { email, level, website, source } = data as Record<string, unknown>
+  if (typeof email !== 'string') return null
   const clean = email.trim()
   if (clean.length > 254 || !EMAIL.test(clean)) return null
-  if (!Number.isInteger(level) || level < 0 || level >= LEVELS.length) return null
+  if (level != null && (typeof level !== 'number' || !Number.isInteger(level) || level < 0 || level >= LEVELS.length)) return null
   // "website" is a field people never see; only scripts fill it.
-  return { email: clean, level, trap: typeof website === 'string' && website !== '' }
+  // An unknown source is dropped, never refused: it only tells us which form works best.
+  const from = SOURCES.find((s) => s === source) ?? null
+  return { email: clean, level: level ?? null, source: from, trap: typeof website === 'string' && website !== '' }
 }
 
 async function kit(env: Env, path: string, body: unknown): Promise<Response> {
@@ -65,7 +80,10 @@ async function kit(env: Env, path: string, body: unknown): Promise<Response> {
 export async function addToKit(env: Env, signup: Signup, referrer: string): Promise<boolean> {
   const created = await kit(env, '/subscribers', {
     email_address: signup.email,
-    fields: { [LEVEL_FIELD]: LEVELS[signup.level] },
+    fields: {
+      ...(signup.level != null ? { [LEVEL_FIELD]: LEVELS[signup.level] } : {}),
+      ...(env.KIT_SOURCE_FIELD && signup.source ? { [env.KIT_SOURCE_FIELD]: signup.source } : {}),
+    },
   })
   if (!created.ok) {
     console.error('kit subscribers', created.status)
@@ -109,14 +127,45 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
   }
 }
 
+/** Nothing to say back: a count either happened or didn't, and the page doesn't wait for it. */
+const done = (status = 204) => new Response(null, { status, headers: { 'cache-control': 'no-store' } })
+
+async function count(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return done(405)
+  const origin = request.headers.get('origin')
+  if (origin && origin !== new URL(request.url).origin) return done(403)
+  // The page doesn't send a count when the browser asks sites not to; this holds even if it did.
+  if (asksNotToCount(request)) return done()
+
+  const c = parseCount(await request.text())
+  if (!c) return done(400)
+  if (env.COUNT_LIMIT) {
+    const { success } = await env.COUNT_LIMIT.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' })
+    if (!success) return done(429)
+  }
+  if (!env.COUNTS) return done(503)
+  try {
+    await addCount(env.COUNTS, c.event, c.label)
+    return done()
+  } catch {
+    console.error('count failed')
+    return done(500)
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url)
     if (pathname === '/api/subscribe') return subscribe(request, env)
+    if (pathname === '/api/count') return count(request, env)
     if (pathname.startsWith('/api/')) return json({ ok: false }, 404)
     const page = await env.ASSETS.fetch(request)
     // The site is one page: an address it doesn't have leads back to it, never to a dead end.
     if (page.status === 404 && request.method === 'GET') return Response.redirect(new URL('/', request.url).href, 302)
     return page
+  },
+  /** Once a day: deletes the totals older than 12 months. */
+  async scheduled(_event: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }): Promise<void> {
+    if (env.COUNTS) ctx.waitUntil(cleanUp(env.COUNTS))
   },
 }

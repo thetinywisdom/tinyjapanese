@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f0f7ff" />
+    <title>Privacy Policy · Komichi</title>
+    <meta name="description" content="What Komichi keeps and why: your progress stays on your device, your email and level only if you join the list, and daily counts you can turn off." />
+    <link rel="icon" href="/icons/icon-192.png" />
+    <script>
+      // The landing page's light or dark choice (its footer switch), so the site never changes mode from page to page.
+      ;(function () {
+        var m = 'light'
+        try { if (localStorage.getItem('komichi-mode') === 'dark') m = 'dark' } catch (e) {}
+        document.documentElement.classList.toggle('dark', m === 'dark')
+        document.documentElement.style.colorScheme = m
+        if (m === 'dark') document.querySelector('meta[name=theme-color]').content = '#0a0f1b'
+      })()
+    </script>
+  </head>
+  <body class="bg-background text-foreground">
+    <div id="privacy"></div>
+    <script type="module" src="/src/privacy-site/main.tsx"></script>
+  </body>
+</html>
