@@ -175,12 +175,12 @@ function HomePage() {
             </div>
           </>
         ) : (
-          // All caught up: a quiet mark, and practice as the one way forward.
+          // Everything reviewed for now: a quiet mark, and practice as the one way forward.
           <div className="my-auto flex flex-col items-center gap-3 py-2 text-center sm:row-span-3">
             <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-primary/10 text-primary/70">
               <Leaf className="size-6" strokeWidth={2} />
             </span>
-            <p className="text-base font-medium">You’re all caught up</p>
+            <p className="text-base font-medium">You’ve reviewed everything for now.</p>
             <Button variant="secondary" className={`${bigButton} mt-1`} onClick={() => setPractice(true)}>
               Practice anyway
             </Button>
