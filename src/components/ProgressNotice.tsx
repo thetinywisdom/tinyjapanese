@@ -10,7 +10,7 @@ export function ProgressNotice() {
       <Alert role="status">
         <TriangleAlert aria-hidden="true" />
         <AlertTitle>Your progress is from a newer version</AlertTitle>
-        <AlertDescription>Reload the page to update Komichi, then carry on where you left off.</AlertDescription>
+        <AlertDescription>Reload the page to update Komichi. Your progress is kept.</AlertDescription>
       </Alert>
     )
   }

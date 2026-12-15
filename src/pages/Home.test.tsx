@@ -47,7 +47,7 @@ test('a new learner sees the next 5 kanji and nothing to review', () => {
   const next = screen.getByRole('list', { name: 'Your next 5 kanji' })
   for (const c of '一二三四五') expect(within(next).getByText(c)).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Start lesson' })).toHaveAttribute('href', '/learn')
-  expect(within(screen.getByRole('region', { name: 'Review' })).getByText("You’re all caught up")).toBeInTheDocument()
+  expect(within(screen.getByRole('region', { name: 'Review' })).getByText("You’ve reviewed everything for now.")).toBeInTheDocument()
   expect(screen.queryByRole('link', { name: 'Start review' })).not.toBeInTheDocument()
   expect(screen.getByRole('progressbar', { name: 'N5 kanji: 0 of 80' })).toBeInTheDocument()
 })
@@ -119,7 +119,7 @@ test('a learner who reads kana also has grammar: the next three patterns, and ho
   expect(within(card).getByRole('link', { name: 'Learn 3 patterns' })).toHaveAttribute('href', '/grammar')
 })
 
-test('the review card offers free practice, and Practice anyway once caught up', async () => {
+test('the review card offers free practice, and Practice anyway once everything is reviewed', async () => {
   const user = userEvent.setup()
   seedProgress([learnItem(kanjiId('一'), Date.now() - 2 * DAY)])
   const { unmount } = renderWithProgress(<Home />)

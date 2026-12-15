@@ -52,7 +52,7 @@ function ReviewPage({ seed }: { seed?: number }) {
     return (
       <EmptyState
         icon={Leaf}
-        title="You’re all caught up"
+        title="You’ve reviewed everything for now."
         titleAs="p"
         // The same way forward as the Today card when nothing is ready: practice anyway.
         actions={[

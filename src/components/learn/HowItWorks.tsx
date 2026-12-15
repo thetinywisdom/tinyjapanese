@@ -218,7 +218,7 @@ export function HowItWorks({
             <KanaHow q={q} typed={typed} picked={picked} close={close} />
           ) : null}
         </Card>
-        <p className="text-center text-base text-muted-foreground">This one comes back later in this round.</p>
+        <p className="text-center text-base text-muted-foreground">You’ll see it again later in this round.</p>
         <BottomBar>
           <Button
             ref={button}
@@ -302,7 +302,7 @@ export function HowItWorks({
           (word ?? meaningWord)?.kanji.map((c) => kanjiByChar(c)).map((k) => k && <KanjiLine key={k.char} kanji={k} />)
         )}
       </Card>
-      <p className="text-center text-base text-muted-foreground">This one comes back later in this round.</p>
+      <p className="text-center text-base text-muted-foreground">You’ll see it again later in this round.</p>
       <BottomBar>
         <Button
           ref={button}
