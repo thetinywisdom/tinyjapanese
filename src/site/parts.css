@@ -33,7 +33,7 @@ rt span{position:absolute;bottom:100%;left:-9em;right:-9em;width:max-content;mar
 /* buttons */
 .btn{min-height:56px;padding:16px 32px;border-radius:var(--radius-button);background:var(--color-button-fill);color:var(--color-button-label);display:inline-grid;place-items:center;text-align:center;font:var(--type-button);box-shadow:0 10px 24px var(--color-sticker-shadow);cursor:pointer}
 .txtbtn{min-height:56px;padding:16px 32px;display:inline-grid;place-items:center;text-align:center;font:var(--type-button);background:none;color:inherit;border-radius:28px;cursor:pointer}
-.btn2{min-height:48px;padding:12px 24px;border-radius:var(--radius-button);background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;display:inline-grid;place-items:center;text-align:center;font:var(--type-button);cursor:pointer}
+.btn2{min-height:56px;padding:12px 24px;border-radius:var(--radius-button);background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;display:inline-grid;place-items:center;text-align:center;font:var(--type-button);cursor:pointer}
 .btn:active,.answer:active,.blk:active{transform:scale(0.97)}
 .txtbtn:active{background:color-mix(in srgb,currentColor 12%,transparent);transform:scale(0.97)}
 .btn2:active{background:color-mix(in srgb,currentColor 24%,transparent);transform:scale(0.97)}

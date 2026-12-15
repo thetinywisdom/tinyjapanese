@@ -20,7 +20,7 @@ export function Japanese({ parts, hideReadings = false }: { parts: Part[]; hideR
   )
 }
 
-/** A reason in English. Each run of Japanese in it stays on one line. */
+/** A reason in English. Each run of Japanese in it stays on one line, and so does "is しゃ". */
 export function Reason({ parts }: { parts: ReasonPart[] }) {
   return (
     <p className="why">
@@ -30,7 +30,7 @@ export function Reason({ parts }: { parts: ReasonPart[] }) {
             <Japanese parts={part.japanese} />
           </span>
         ) : (
-          part.english
+          part.english?.replace(/ is $/, ' is\u00a0')
         ),
       )}
     </p>

@@ -219,6 +219,35 @@ for (const [width, height] of [[568, 320], [667, 331], [844, 340], [844, 390], [
   })
 }
 
+test('every button with words is as tall as the next', async ({ page }) => {
+  for (const [width, height] of [[390, 664], [320, 568], [844, 390], [1440, 810]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    if (await button(page, 'Find my level').count()) await button(page, 'Find my level').click()
+    expect.soft(await button(page, 'Not sure').evaluate((el) => (el as HTMLElement).offsetHeight), `${width} × ${height}`).toBe(56)
+  }
+})
+
+test('on a phone held sideways, no strip for Safari’s bars lies over the page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto(SITE)
+  const strips = () => page.locator('.bar').evaluateAll((bars) => bars.filter((bar) => (bar as HTMLElement).offsetHeight).length)
+  expect(await strips()).toBe(0)
+  await button(page, 'What’s in the app').click()
+  await expect(page.locator('html')).toHaveClass(/dark-top/)
+  expect(await strips()).toBe(0)
+})
+
+test('on a laptop, the first sentence of step 2 takes three lines', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 })
+  await page.goto(SITE)
+  await button(page, 'Find my level').click()
+  await button(page, 'Skip step 1').click()
+  const rows = await page.locator('.lsn .blk').evaluateAll((pieces) => new Set(pieces.map((piece) => Math.round(piece.getBoundingClientRect().bottom / 10))).size)
+  expect(rows).toBe(3)
+})
+
 test('turning a phone keeps the typed email and the answers', async ({ page }) => {
   await page.setViewportSize({ width: 430, height: 739 })
   await page.goto(SITE)
