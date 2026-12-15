@@ -1,0 +1,96 @@
+/* The design system's tokens this site uses. Change them in the design system, not here. */
+:root {
+  --color-ink: #15151a;
+  --color-on-sky-day: #15151a;
+  --color-on-sky-night: #f5f5f8;
+  --color-logo-name-day: #1d3a8a;
+  --color-logo-name-night: #f5f5f8;
+  --color-sticker-surface: #ffffff;
+  --color-sticker-soft: #15151a1f;
+  --color-sticker-shadow: #00326e4d;
+  --color-progress-mastered: #415cb2;
+  --color-progress-on-mastered: #ffffff;
+  --color-progress-learning: #e6ecff;
+  --color-progress-on-learning: #415cb2;
+  --color-progress-learning-edge: #415cb2;
+  --color-progress-not-started-edge: #6b6b76;
+  --color-button-fill: #15151a;
+  --color-button-label: #ffffff;
+  --color-button-disabled-fill: #6b6b76;
+  --color-night-ink: #f5f5f8;
+  --color-night-sticker-surface: #222228;
+  --color-night-sticker-soft: #ffffff24;
+  --color-night-sticker-shadow: #00000066;
+  --color-night-sticker-edge: #ffffff1f;
+  --color-night-progress-mastered: #8ea4f0;
+  --color-night-progress-on-mastered: #15151a;
+  --color-night-progress-learning: #222228;
+  --color-night-progress-on-learning: #8ea4f0;
+  --color-night-progress-learning-edge: #8ea4f0;
+  --color-night-progress-not-started-edge: #9a9aa6;
+  --color-night-button-fill: #f5f5f8;
+  --color-night-button-label: #15151a;
+  --color-night-button-disabled-fill: #8e8e9a;
+  --color-night-progress-tile-mastered: #415cb2;
+  --color-night-progress-tile-on-mastered: #ffffff;
+  --color-night-progress-tile-learning: #e6ecff;
+  --color-night-progress-tile-learning-edge: #8ea4f0;
+  --color-night-progress-tile-on-learning: #415cb2;
+  --color-sky-day: linear-gradient(180deg,#aee0ff 0%,#aee0ff 52%,#fdfdff 100%);
+  --color-sky-night: linear-gradient(180deg,#070a24 0%,#272a66 55%,#6a4c8e 100%);
+  --type-display: 800 40px/44px Allo,system-ui,sans-serif;
+  --type-title: 800 32px/40px Allo,system-ui,sans-serif;
+  --type-heading: 800 20px/24px Allo,system-ui,sans-serif;
+  --type-button: 800 16px/24px Allo,system-ui,sans-serif;
+  --type-choice: 700 16px/24px Allo,system-ui,sans-serif;
+  --type-body: 600 16px/24px Allo,system-ui,sans-serif;
+  --type-label: 700 12px/16px Allo,system-ui,sans-serif;
+  --type-ja-answer: 700 20px/24px 'Zen Maru Gothic',system-ui;
+  --type-ja-sentence: 700 20px/40px 'Zen Maru Gothic',system-ui;
+  --type-ja-word: 700 16px/20px 'Zen Maru Gothic',system-ui;
+  --type-display-word-space: 0.12em;
+  --type-title-word-space: 0.12em;
+  --type-heading-word-space: 0.12em;
+  --radius-sticker: 24px;
+  --radius-tile: 12px;
+  --radius-button: 28px;
+  --shadow-sticker: 0 10px 24px #00326e4d;
+  --motion-press: 100ms;
+  --motion-quick: 160ms;
+  --motion-standard: 240ms;
+  --motion-large: 400ms;
+  --curve-out: cubic-bezier(.23,1,.32,1);
+  --curve-standard: cubic-bezier(.32,.72,0,1);
+  --shadow-sticker-press: 0 3px 8px var(--color-sticker-shadow);
+  --spring-settle-time: 630ms;
+  --spring-settle: cubic-bezier(.2,0,0,1);
+  --spring-release-time: 450ms;
+  --spring-release: cubic-bezier(.2,0,0,1);
+  --spring-check-time: 525ms;
+  --spring-check: cubic-bezier(.2,0,0,1);
+}
+/* on the dark part */
+.night {
+  --color-ink: var(--color-night-ink);
+  --color-sticker-surface: var(--color-night-sticker-surface);
+  --color-sticker-soft: var(--color-night-sticker-soft);
+  --color-sticker-shadow: var(--color-night-sticker-shadow);
+  --color-progress-mastered: var(--color-night-progress-mastered);
+  --color-progress-on-mastered: var(--color-night-progress-on-mastered);
+  --color-progress-learning: var(--color-night-progress-learning);
+  --color-progress-on-learning: var(--color-night-progress-on-learning);
+  --color-progress-learning-edge: var(--color-night-progress-learning-edge);
+  --color-progress-not-started-edge: var(--color-night-progress-not-started-edge);
+  --color-button-fill: var(--color-night-button-fill);
+  --color-button-label: var(--color-night-button-label);
+  --color-button-disabled-fill: var(--color-night-button-disabled-fill);
+  --shadow-sticker: 0 10px 24px var(--color-night-sticker-shadow), inset 0 0 0 1px var(--color-night-sticker-edge);
+  --shadow-sticker-press: 0 3px 8px var(--color-sticker-shadow), inset 0 0 0 1px var(--color-night-sticker-edge);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring-settle: linear(0,0.0238,0.0816,0.1582,0.2431,0.3294,0.4129,0.4909,0.562,0.6256,0.6819,0.731,0.7736,0.8101,0.8412,0.8677,0.89,0.9088,0.9246,0.9377,0.9487,0.9578,0.9653,0.9716,0.9767,0.9809,0.9844,0.9873,0.9896,0.9916,0.9931,0.9944,0.9955,0.9963,0.997,0.9976,0.998,0.9984,0.9987,0.999,1);
+    --spring-release: linear(0,0.0238,0.0816,0.1582,0.2431,0.3294,0.4129,0.4909,0.562,0.6256,0.6819,0.731,0.7736,0.8101,0.8412,0.8677,0.89,0.9088,0.9246,0.9377,0.9487,0.9578,0.9653,0.9716,0.9767,0.9809,0.9844,0.9873,0.9896,0.9916,0.9931,0.9944,0.9955,0.9963,0.997,0.9976,0.998,0.9984,0.9987,0.999,1);
+    --spring-check: linear(0,0.0238,0.0816,0.1582,0.2431,0.3294,0.4129,0.4909,0.562,0.6256,0.6819,0.731,0.7736,0.8101,0.8412,0.8677,0.89,0.9088,0.9246,0.9377,0.9487,0.9578,0.9653,0.9716,0.9767,0.9809,0.9844,0.9873,0.9896,0.9916,0.9931,0.9944,0.9955,0.9963,0.997,0.9976,0.998,0.9984,0.9987,0.999,1);
+  }
+}

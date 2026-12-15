@@ -11,7 +11,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
     },
     {
-      // The landing page as the Komichi site serves it (npm run build:site).
+      // The Komichi site (npm run build:site).
       command: 'npx vite preview -c vite.site.config.ts --port 4174 --strictPort',
       url: 'http://localhost:4174/',
       reuseExistingServer: !process.env.CI,

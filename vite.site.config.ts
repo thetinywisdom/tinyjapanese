@@ -1,70 +1,48 @@
 import { fileURLToPath, URL } from 'node:url'
-import { cp, mkdir, rename, rm } from 'node:fs/promises'
+import { copyFile, cp, mkdir } from 'node:fs/promises'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import { defineConfig, type Plugin } from 'vite'
 import { thirdPartyLicences } from './licences.config.ts'
+import { previewSignup } from './site/preview-signup.ts'
+import { fillPage } from './src/site/shell.ts'
 
 /**
- * The landing page on its own, for the Komichi site at the root of its domain (see site/).
- * The same page as /tinyjapanese/landing/ in the app's build; only its addresses differ.
- * It also builds the Credits page at /credits/, the same page the app shows at /tinyjapanese/credits.
+ * The Komichi site: the landing page at /, and /privacy/ and /credits/. The pages are in src/site/, and site/ has
+ * the Cloudflare side.
  */
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 const OUT = here('./dist-site')
-/** The site's main address. getkomichi.app leads here (site/redirect). */
-const ORIGIN = 'https://getkomichi.com'
 
-/** The page's files name the app's base path; at the site's root that prefix goes. */
-function rootPaths(): Plugin {
-  const strip = (code: string) => code.replaceAll('/tinyjapanese/', '/')
-  // The footer's About link opens the app's About page, and the app isn't on this site.
-  const ABOUT = /<span><a href=\\"\/tinyjapanese\/about\\"[^>]*>About<\/a><\/span>/
+/** Fills in what the pages share: the head, the logo and the footer. */
+function pages(): Plugin {
   return {
-    name: 'komichi-site-root-paths',
-    enforce: 'pre',
-    transform(code, id) {
-      if (!id.includes('/src/landing/') || !code.includes('/tinyjapanese/')) return null
-      if (id.includes('template.html')) {
-        if (!ABOUT.test(code)) this.error('The About link in the landing template has changed; update vite.site.config.ts.')
-        code = code.replace(ABOUT, '')
-      }
-      return { code: strip(code), map: null }
-    },
-    transformIndexHtml: {
-      order: 'pre',
-      handler: (html) => strip(html).replace('</head>', `  <link rel="canonical" href="${ORIGIN}/" />\n  </head>`),
-    },
+    name: 'komichi-site-pages',
+    transformIndexHtml: { order: 'pre', handler: (html, { path }) => fillPage(html, path.replace(/index\.html$/, '')) },
   }
 }
 
-/** Puts the page at /, and brings only the public files it uses. */
-function finish(): Plugin {
+/** Brings the icons, at their fixed addresses, and the licenses of the two fonts. */
+function publicFiles(): Plugin {
   return {
-    name: 'komichi-site-finish',
+    name: 'komichi-site-public-files',
     apply: 'build',
     async closeBundle() {
-      await rename(`${OUT}/landing/index.html`, `${OUT}/index.html`)
-      await rm(`${OUT}/landing`, { recursive: true })
-      for (const dir of ['fonts', 'icons', 'landing/img']) {
-        await mkdir(`${OUT}/${dir}`, { recursive: true })
-        await cp(here(`./public/${dir}`), `${OUT}/${dir}`, { recursive: true })
-      }
+      await cp(here('./public/icons'), `${OUT}/icons`, { recursive: true })
+      await mkdir(`${OUT}/fonts`, { recursive: true })
+      for (const file of ['OFL.txt', 'OFL-Allo.txt']) await copyFile(here(`./public/fonts/${file}`), `${OUT}/fonts/${file}`)
     },
   }
 }
 
 export default defineConfig({
+  root: here('./src/site'),
   base: '/',
   publicDir: false,
-  plugins: [rootPaths(), react(), tailwindcss(), thirdPartyLicences(OUT), finish()],
-  define: { 'import.meta.env.VITE_SIGNUP_URL': JSON.stringify('/api/subscribe') },
+  plugins: [pages(), react(), thirdPartyLicences(OUT), publicFiles(), previewSignup()],
   build: {
     outDir: OUT,
     emptyOutDir: true,
-    // The landing page, and the Credits page its footer links to (/credits/).
-    rollupOptions: { input: { landing: here('./landing/index.html'), credits: here('./credits/index.html') } },
+    rollupOptions: { input: { home: here('./src/site/index.html'), privacy: here('./src/site/privacy/index.html'), credits: here('./src/site/credits/index.html') } },
   },
-  resolve: { alias: { '@': here('./src') } },
 })

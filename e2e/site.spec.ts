@@ -1,0 +1,315 @@
+import { expect, test, type Page } from '@playwright/test'
+
+const SITE = 'http://localhost:4174'
+
+const field = (page: Page, place: 'top' | 'end' = 'top') => page.getByRole('textbox', { name: 'Your email' }).nth(place === 'top' ? 0 : 1)
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const THANKS = 'You’re on the waitlist'
+
+/** Answers for the endpoint, and keeps what the page sent. */
+async function endpoint(page: Page, ...statuses: number[]) {
+  const sent: unknown[] = []
+  await page.route('**/api/subscribe', async (route) => {
+    sent.push(route.request().postDataJSON())
+    const status = statuses[sent.length - 1] ?? 200
+    await route.fulfill({ status, json: { ok: status === 200 } })
+  })
+  return sent
+}
+
+test('a sign-up sends only the email, and the level check stays where it was', async ({ page }) => {
+  const sent = await endpoint(page)
+  await page.goto(SITE)
+  await button(page, 'Find my level').click()
+  await button(page, 'Skip step 1').click()
+  await field(page).fill('learner@example.com')
+  await button(page, 'Join the waitlist').first().click()
+  await expect(page.getByRole('heading', { name: THANKS }).first()).toBeFocused()
+  await expect(page.getByRole('heading', { name: THANKS })).toHaveCount(2)
+  await expect(page.getByText('Step 2 of 3')).toBeVisible()
+  expect(sent).toEqual([{ email: 'learner@example.com', website: '' }])
+})
+
+for (const [width, height] of [[1440, 790], [390, 664]]) {
+  test(`at ${width} × ${height} a sign-up that doesn’t go through says so in view, keeps the email, and can be tried again`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await endpoint(page, 502, 200)
+    await page.goto(SITE)
+    await field(page).fill('learner@example.com')
+    await field(page).press('Enter')
+    const message = page.getByRole('status').first()
+    await expect(message).toContainText('Komichi didn’t get your email')
+    await expect(message).toBeInViewport({ ratio: 1 })
+    await expect(field(page)).toHaveValue('learner@example.com')
+    await field(page).press('Enter')
+    await expect(page.getByRole('heading', { name: THANKS }).first()).toBeVisible()
+  })
+}
+
+test('the button to join stays the same size while it sends', async ({ page }) => {
+  await page.route('**/api/subscribe', () => {})
+  await page.goto(SITE)
+  const join = page.locator('.first .join .btn')
+  const before = await join.boundingBox()
+  await field(page).fill('learner@example.com')
+  await join.click()
+  await expect(join).toHaveText('Joining…')
+  expect(await join.boundingBox()).toEqual(before)
+})
+
+test('the level check runs to a result with the keyboard alone', async ({ page }) => {
+  await page.goto(SITE)
+  const press = async (name: string) => {
+    await button(page, name).focus()
+    await page.keyboard.press('Enter')
+  }
+  await press('Find my level')
+  for (const reading of ['でんしゃ', 'がっこう']) await press(reading)
+  await expect(page.locator('.stair .ask', { hasText: '台風' })).toBeVisible()
+  await press('Not sure')
+  await press('Next')
+  await expect(page.getByRole('heading', { name: 'You’re at about N5 so far' })).toBeFocused()
+  await press('Next: Find the mistake')
+  await press('Skip step 2')
+  await press('I can read it')
+  await press('Next')
+  await press('Not yet')
+  await press('Next')
+  await expect(page.getByRole('heading', { name: 'You’re at about N5' })).toBeFocused()
+  await expect(page.getByText('You can start with N4')).toBeVisible()
+})
+
+/** What a visitor would see go wrong: a part that's taller than the window, text that's cut off, or two readings that touch. */
+const problems = (page: Page) =>
+  page.evaluate(() => {
+    const out: string[] = []
+    if (document.documentElement.scrollWidth > innerWidth) out.push(`scrolls sideways ${document.documentElement.scrollWidth - innerWidth}px`)
+    for (const part of document.querySelectorAll<HTMLElement>('.first, .second, .last')) {
+      if (part.offsetHeight > innerHeight) out.push(`taller than the window: .${part.className} by ${part.offsetHeight - innerHeight}px`)
+    }
+    // The tiles at the ends of the row and the names of the features may go past the edge, and nothing else.
+    for (const el of document.querySelectorAll('a, button, input, h1, h2, h3, p, .card, .klogo, .phone')) {
+      const { left, right, width } = el.getBoundingClientRect()
+      if (width > 1 && !el.closest('.toc') && (left < -1 || right > innerWidth + 1)) out.push(`cut off: ${el.textContent}`)
+    }
+    // Nothing covers anything else: the buttons at the edge of a part stay clear of what's above them.
+    for (const cue of document.querySelectorAll('.cue, .foots')) {
+      const { top, bottom, left, right } = cue.getBoundingClientRect()
+      for (const el of document.querySelectorAll('.first .join > *, .lsn .under > *, .lsn .card, .lsn .answers2, .last .bottom')) {
+        const box = el.getBoundingClientRect()
+        if (box.height && box.bottom > top + 1 && box.top < bottom && box.right > left && box.left < right) out.push(`${cue.textContent} covers: ${el.textContent}`)
+      }
+    }
+    for (const word of document.querySelectorAll('.stone:not(.off) .pt.w > span')) {
+      if (word.getBoundingClientRect().width > word.parentElement!.offsetWidth) out.push(`wider than its tile: ${word.textContent}`)
+    }
+    const readings = [...document.querySelectorAll('.lsn rt span')].map((el) => [el.textContent, el.getBoundingClientRect()] as const).filter(([, box]) => box.width > 0)
+    readings.forEach(([a, x], i) =>
+      readings.slice(i + 1).forEach(([b, y]) => {
+        if (Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 3 && Math.min(x.right, y.right) > Math.max(x.left, y.left)) out.push(`readings touch: ${a} ${b}`)
+      }),
+    )
+    return out
+  })
+
+const MISTAKE_AT = [5, 5, 1, 3, 4]
+
+/** Goes through every level of steps 2 and 3, the longest screens, and calls `look` on each. */
+async function walk(page: Page, look: (name: string) => Promise<void>) {
+  await page.goto(SITE)
+  await look('opening')
+  // On a phone the first question is there from the start.
+  if (await button(page, 'Find my level').count()) await button(page, 'Find my level').click()
+  await look('step 1')
+  await button(page, 'Not sure').click()
+  await look('step 1, missed')
+  await button(page, 'Next').click()
+  await look('between')
+  await button(page, 'Next: Find the mistake').click()
+  for (const [level, at] of MISTAKE_AT.entries()) {
+    await look(`step 2, question ${level + 1}`)
+    await page.getByRole('group', { name: 'Which part has the mistake?' }).getByRole('button').nth(at).click()
+    await look(`step 2, answer ${level + 1}`)
+    await button(page, 'Next').click()
+  }
+  await button(page, 'Next: Can you read the sentence?').click()
+  for (let level = 1; level <= 5; level++) {
+    await look(`step 3, question ${level}`)
+    await button(page, 'I can read it').click()
+    await look(`step 3, answer ${level}`)
+    await button(page, 'Next').click()
+  }
+  await look('result')
+}
+
+const SIZES = [[390, 664], [375, 553], [320, 568], [1280, 633], [1366, 620], [1440, 790], [1024, 700], [1024, 600]]
+for (const [width, height] of SIZES) {
+  test(`at ${width} × ${height} every part fits the window and nothing is cut off, at every level`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await walk(page, async (name) => expect.soft(await problems(page), name).toEqual([]))
+  })
+
+  test(`at ${width} × ${height} each feature shows its own words and its own screen, whole`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    const names = await page.locator('.toc button').allTextContents()
+    expect(names).toHaveLength(9)
+    for (const [n, name] of names.entries()) {
+      await page.locator('[data-step]').nth(n).evaluate((step) => scrollTo({ top: step.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+      await expect(page.locator('.toc [aria-current=true]'), name).toHaveText(name)
+      await expect(page.locator('.say.on'), name).toHaveCSS('opacity', '1')
+      for (const part of ['.toc [aria-current=true]', '.say.on h3', '.say.on p', '.screens']) await expect(page.locator(part), `${name}: ${part}`).toBeInViewport({ ratio: 0.99 })
+      const gap = await page.evaluate(() => document.querySelector('.screens')!.getBoundingClientRect().top - document.querySelector('.say.on p')!.getBoundingClientRect().bottom)
+      if (width < 900) expect(gap, `${name}: the words stay above the phone`).toBeGreaterThanOrEqual(0)
+      expect(await page.locator('.screens img.on').evaluate((img: HTMLImageElement) => img.decode().then(() => img.naturalWidth))).toBeGreaterThan(375)
+    }
+  })
+}
+
+test('with the keyboard on a phone, each name comes into view whole, clear of the faded edges', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 664 })
+  await page.goto(SITE)
+  const names = page.getByRole('navigation', { name: 'What’s in the app' }).getByRole('button')
+  await names.first().focus()
+  for (let n = 1; n < await names.count(); n++) {
+    await page.keyboard.press('Tab')
+    await expect(names.nth(n)).toBeFocused()
+    await expect.poll(() => names.nth(n).evaluate((name) => { const box = name.getBoundingClientRect(); return box.left >= 40 && box.right <= innerWidth - 40 }), { message: `name ${n + 1}` }).toBe(true)
+  }
+})
+
+test('a tap on a name goes straight to that feature', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 790 })
+  await page.goto(SITE)
+  await button(page, 'What’s in the app').click()
+  await expect(page.locator('.features')).toBeFocused()
+  await page.locator('.toc').getByRole('button', { name: 'Kana' }).click()
+  await expect(page.locator('.say.on h3')).toHaveText('Read and write all 208 kana')
+  await expect.poll(() => page.locator('[data-step]').nth(7).evaluate((step) => Math.round(step.getBoundingClientRect().top))).toBe(0)
+  await expect(page.locator('.say.on h3')).toHaveText('Read and write all 208 kana')
+})
+
+// A phone held sideways, low laptop windows, and phones and laptops at 200% zoom.
+for (const [width, height] of [[568, 320], [667, 331], [844, 340], [844, 390], [932, 390], [960, 440], [1024, 500], [1280, 599], [640, 316], [320, 400], [195, 332], [160, 284]]) {
+  test(`at ${width} × ${height} the page scrolls down, the level check can be finished, and the features follow each other`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    const heights: number[] = []
+    await walk(page, async (name) => {
+      const found = await problems(page)
+      expect.soft(found.filter((problem) => !problem.startsWith('taller')), name).toEqual([])
+      if (name !== 'opening' && name !== 'result') heights.push(await page.locator('.quiz').evaluate((quiz) => quiz.getBoundingClientRect().height))
+    })
+    if (width >= 520 && width < 900) expect(new Set(heights.map(Math.round)), 'the level check keeps one height, so nothing jumps').toEqual(new Set([420]))
+    await expect(page.locator('html')).toHaveCSS('scroll-snap-type', 'none')
+    await expect(page.locator('.toc')).toBeHidden()
+    const rows = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('.say')].map((say, n) => {
+        const words = say.getBoundingClientRect(), screen = document.querySelectorAll('.screens img')[n].getBoundingClientRect()
+        return { name: getComputedStyle(say, '::before').content, shown: getComputedStyle(say).opacity, top: Math.min(words.top, screen.top), bottom: Math.max(words.bottom, screen.bottom), screen: screen.width, apart: screen.left >= words.right || screen.top >= words.bottom, inside: words.left >= 0 && Math.max(words.right, screen.right) <= innerWidth }
+      }),
+    )
+    expect(rows.map((row) => row.name)).toEqual(['Your answers', 'Grammar', 'Verb forms', 'Kanji', 'Words', 'Review and Practice', 'Progress', 'Kana', 'Find your level'].map((name) => `"${name}"`))
+    for (const [n, row] of rows.entries()) {
+      expect(row, row.name).toMatchObject({ shown: '1', apart: true, inside: true })
+      expect(row.screen, row.name).toBeGreaterThan(130)
+      if (n) expect(row.top, `${row.name} comes after the one before`).toBeGreaterThanOrEqual(rows[n - 1].bottom)
+    }
+  })
+}
+
+test('turning a phone keeps the typed email and the answers', async ({ page }) => {
+  await page.setViewportSize({ width: 430, height: 739 })
+  await page.goto(SITE)
+  await page.getByLabel('Your email').first().fill('learner@example.com')
+  await button(page, 'Skip step 1').click()
+  const question = () => page.locator('.ltop, .lsn .blk').allTextContents()
+  expect((await question()).length).toBeGreaterThan(3)
+  const before = await question()
+  await page.setViewportSize({ width: 932, height: 390 })
+  await expect(page.getByLabel('Your email').first()).toHaveValue('learner@example.com')
+  expect(await question()).toEqual(before)
+  await page.setViewportSize({ width: 430, height: 739 })
+  await expect(page.getByLabel('Your email').first()).toHaveValue('learner@example.com')
+  expect(await question()).toEqual(before)
+})
+
+test('on a phone held sideways, Join waitlist under the result brings the email field into view', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 568, height: 320 })
+  await walk(page, async () => {})
+  await page.locator('.quiz').getByRole('button', { name: 'Join waitlist' }).click()
+  const field = page.getByLabel('Your email').first()
+  await expect(field).toBeFocused()
+  await expect(field).toBeInViewport({ ratio: 1 })
+})
+
+test('with text twice as large, a word still fits its tile', async ({ page }) => {
+  await page.goto(SITE)
+  await page.addStyleTag({ content: '.stone .pt.w { font-size: calc(var(--wk) * 2) !important }' })
+  await button(page, 'Find my level').click()
+  expect((await problems(page)).filter((problem) => problem.startsWith('wider'))).toEqual([])
+})
+
+test('Credits links to the licenses of the software the site uses', async ({ page }) => {
+  await page.goto(`${SITE}/credits/`)
+  await expect(page.getByText('Software licenses: the open-source software this website uses.')).toBeVisible()
+  const href = await page.getByRole('link', { name: 'Software licenses' }).getAttribute('href')
+  const text = await (await page.request.get(SITE + href)).text()
+  expect(text).toContain('Each one’s license and copyright notice follows.')
+  expect(text).toMatch(/react-dom [\d.]+\nLicense: MIT\n/)
+})
+
+test('on a phone, Safari’s bars turn dark with the features, and back', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 664 })
+  await page.goto(SITE)
+  // Safari keeps the first colour it read from an element, so the dark strips are elements of their own.
+  const bars = () =>
+    page.evaluate(() => {
+      const shown = [...document.querySelectorAll<HTMLElement>('.bar')].filter((bar) => bar.offsetHeight)
+      const at = (edge: (box: DOMRect) => boolean) => shown.filter((bar) => edge(bar.getBoundingClientRect())).map((bar) => getComputedStyle(bar).backgroundColor)
+      return { top: at((box) => box.top === 0), bottom: at((box) => box.bottom === innerHeight), theme: document.querySelector<HTMLMetaElement>('meta[name=theme-color]')!.content }
+    })
+  const light = { top: ['rgb(174, 224, 255)'], bottom: ['rgb(253, 253, 255)'], theme: '#aee0ff' }
+  expect(await bars()).toEqual(light)
+  await button(page, 'What’s in the app').click()
+  await expect.poll(bars).toEqual({ top: ['rgb(7, 10, 36)'], bottom: ['rgb(106, 76, 142)'], theme: '#070a24' })
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  await expect.poll(bars).toEqual(light)
+})
+
+test('on a phone, Safari can take the sky’s two colours for its own bars', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 })
+  for (const path of ['/', '/privacy/', '/credits/']) {
+    await page.goto(SITE + path)
+    // Safari reads the top bar's colour from a fixed element, and only from a real one, not from ::before.
+    const bar = page.locator('body > .bar')
+    await expect(bar).toHaveCSS('position', 'fixed')
+    await expect(bar).toHaveCSS('background-color', 'rgb(174, 224, 255)')
+    await expect(page.locator('html')).toHaveCSS('background-color', 'rgb(253, 253, 255)')
+  }
+})
+
+test('the pages are light, also on a device in dark mode', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  for (const path of ['/', '/privacy/', '/credits/']) {
+    await page.goto(SITE + path)
+    await expect(page.locator('html')).toHaveClass('sky day')
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe('light')
+  }
+})
+
+test('no cookies, nothing saved on the device, and nothing from another site (the Privacy page says so)', async ({ page, context }) => {
+  const elsewhere: string[] = []
+  page.on('request', (r) => void (r.url().startsWith(SITE) || elsewhere.push(r.url())))
+  await endpoint(page)
+  for (const path of ['/privacy/', '/credits/', '/']) await page.goto(SITE + path)
+  await field(page).fill('learner@example.com')
+  await field(page).press('Enter')
+  await expect(page.getByRole('heading', { name: THANKS }).first()).toBeVisible()
+  expect(await context.cookies()).toEqual([])
+  expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0)
+  expect(elsewhere).toEqual([])
+})

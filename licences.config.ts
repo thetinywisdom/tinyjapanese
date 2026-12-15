@@ -42,7 +42,7 @@ export function thirdPartyLicences(outDir: string): Plugin {
         file: `${outDir}/third-party-licences.txt`,
         template(deps) {
           const head =
-            'Komichi is built with these open-source packages. Each one’s licence and copyright notice follows.\n' +
+            'Komichi is built with these open-source packages. Each one’s license and copyright notice follows.\n' +
             'Data sources and fonts are credited on the Credits page.\n'
           const seen = new Set(deps.map((d) => d.name))
           const all = [
@@ -65,7 +65,7 @@ export function thirdPartyLicences(outDir: string): Plugin {
                 [
                   '\n' + '='.repeat(72),
                   `${d.name} ${d.version}`,
-                  `Licence: ${d.license}`,
+                  `License: ${d.license}`,
                   d.author ? `Author: ${d.author}` : '',
                   d.repository ? `Source: ${d.repository}` : '',
                   '',

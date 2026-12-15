@@ -37,21 +37,12 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,json}'],
         maximumFileSizeToCacheInBytes: 3_000_000,
         navigateFallback: '/tinyjapanese/index.html',
-        // The landing page is its own page, not a route of the app.
+        // The old address of the landing page isn't a route of the app: it leads to getkomichi.com (public/landing/).
         navigateFallbackDenylist: [/^\/tinyjapanese\/landing/],
         globIgnores: ['landing/**'],
       },
     }),
   ],
-  build: {
-    rollupOptions: {
-      // The app, and the landing page at /tinyjapanese/landing/.
-      input: isPreview ? undefined : {
-        main: fileURLToPath(new URL('./index.html', import.meta.url)),
-        landing: fileURLToPath(new URL('./landing/index.html', import.meta.url)),
-      },
-    },
-  },
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },

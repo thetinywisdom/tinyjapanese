@@ -1,0 +1,100 @@
+import { parseJapanese, type Part } from './furigana'
+import grammar from './screens/grammar.webp'
+import kanji from './screens/kanji.webp'
+import level from './screens/level.webp'
+import ta from './screens/ta.webp'
+import trace from './screens/trace.webp'
+import wall from './screens/wall.webp'
+import why from './screens/why.webp'
+import words from './screens/words.webp'
+import today from './screens/today.webp'
+
+/** The app's home screen. It's also beside the last form. */
+export const TODAY = today
+
+/** A tile as on the app's Progress page. m: Mastered, l: Learning, n: Not started. */
+type Tile = { text: Part[]; state: 'm' | 'l' | 'n' }
+export type Feature = { name: string; title: string; text: string; tiles: Tile[]; screen: string; alt: string }
+
+/** "晴:l 〜を:m": each tile's text, then its state. */
+const tiles = (source: string): Tile[] =>
+  source.split(' ').map((tile) => {
+    const [text, state] = tile.split(':')
+    return { text: parseJapanese(text), state: state as Tile['state'] }
+  })
+
+/** What's in the app, in the order the page shows it. The pictures are the app's own screens, 375 × 812. */
+export const FEATURES: Feature[] = [
+  {
+    name: 'Your answers',
+    title: 'See why an answer isn’t right',
+    text: 'Komichi shows your answer, the right one and why.',
+    tiles: tiles('晴:l'),
+    screen: why,
+    alt: 'You typed はれ. In 快晴, clear weather, the underlined part is read せい. 晴 can be read せい, like 青 in 青年.',
+  },
+  {
+    name: 'Grammar',
+    title: 'See how each pattern is used',
+    text: 'Every grammar pattern comes with its meaning, how to build it and example sentences.',
+    tiles: tiles('〜を:m 〜も:l'),
+    screen: grammar,
+    alt: 'The pattern 〜を, the object marker: noun, を, verb. Two example sentences, such as 魚を食べる, I eat fish.',
+  },
+  {
+    name: 'Verb forms',
+    title: 'Turn “eat” into “ate”, “can eat” and “let’s eat”',
+    text: 'Learn 16 verb forms and practice them with 100 verbs.',
+    tiles: tiles('〜ます:m 〜た:l'),
+    screen: ta,
+    alt: 'The plain past, 〜た: did something. 食べる becomes 食べた, with more verbs under it.',
+  },
+  {
+    name: 'Kanji',
+    title: 'Kanji you can picture',
+    text: 'Each N5 and N4 kanji has a short line to imagine, to help you remember its meaning.',
+    tiles: tiles('時:m 晴:l'),
+    screen: kanji,
+    alt: 'The kanji 時, time or hour. Imagine a temple bell that rings as the sun moves: it tells the time.',
+  },
+  {
+    name: 'Words',
+    title: 'Read words with the kanji you know',
+    text: 'Every kanji comes with a word that uses it, and more words follow when you know their kanji.',
+    tiles: tiles('一人[ひとり]:m 食[た]べる:l'),
+    screen: words,
+    alt: 'The word 一人, one person or being alone, with its 2 kanji, 一 and 人.',
+  },
+  {
+    name: 'Review and Practice',
+    title: 'Review before you forget',
+    text: 'Review brings back what you’re most likely to forget, up to 10 at a time. In Practice, you choose what to work on.',
+    tiles: tiles('一:l 二:l 三:l'),
+    screen: today,
+    alt: 'Today, the app’s home screen: Review, Kana, Kanji, Words, Verb forms and Grammar.',
+  },
+  {
+    name: 'Progress',
+    title: 'See what you’ve learned',
+    text: 'Every kana, kanji and word is a tile that fills in as you learn it.',
+    tiles: tiles('木:m 時:l 魚:n'),
+    screen: wall,
+    alt: 'All N5 kanji as tiles. The ones you’ve learned are filled in.',
+  },
+  {
+    name: 'Kana',
+    title: 'Read and write all 208 kana',
+    text: 'Learn hiragana and katakana, and trace each one with your finger.',
+    tiles: tiles('あ:m きゃ:l'),
+    screen: trace,
+    alt: 'Writing the kana きゃ with your finger: stroke 4 of 7.',
+  },
+  {
+    name: 'Find your level',
+    title: 'Start where you are',
+    text: 'A level check finds your level, and your lessons start there.',
+    tiles: tiles('日:m 花:l 馬:n'),
+    screen: level,
+    alt: 'You can read N5 words. Your lessons start with N4.',
+  },
+]

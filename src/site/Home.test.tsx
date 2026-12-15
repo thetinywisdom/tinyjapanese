@@ -1,0 +1,120 @@
+import { cleanup, render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { Home } from './Home'
+
+function open(phone: boolean) {
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('width') && phone, addEventListener() {}, removeEventListener() {} }))
+  render(<Home />)
+}
+
+beforeEach(() => {
+  vi.stubGlobal('scrollTo', vi.fn())
+  return () => {
+    cleanup()
+    vi.unstubAllGlobals()
+  }
+})
+
+const button = (name: string) => screen.getByRole('button', { name })
+const fields = () => screen.getAllByRole('textbox', { name: 'Your email' })
+const check = () => within(screen.getByRole('region', { name: 'Find your level' }))
+
+describe('Home on a computer', () => {
+  it('opens with what Komichi is, the sign-up and the level check', () => {
+    open(false)
+    expect(screen.getByRole('heading', { level: 1, name: 'Learn Japanese from where you are' })).toBeVisible()
+    expect(screen.getByText('An iPhone app for learning Japanese')).toBeVisible()
+    expect(check().getByRole('heading', { name: 'Find your level' })).toBeVisible()
+    expect(check().getByText('Do you want to know how much Japanese you can read?')).toBeVisible()
+    expect(screen.queryByText('Step 1 of 3')).toBeNull()
+  })
+
+  it('starts step 1 on "Find my level"', async () => {
+    open(false)
+    await userEvent.click(button('Find my level'))
+    expect(screen.getByRole('heading', { name: /Read the kanji/ })).toHaveFocus()
+    expect(screen.getByText('Step 1 of 3')).toBeVisible()
+  })
+
+  it('puts them in the email field on "Not now", and can still start', async () => {
+    open(false)
+    await userEvent.click(button('Not now'))
+    expect(fields()[0]).toHaveFocus()
+    expect(screen.queryByText('Do you want to know how much Japanese you can read?')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Not now' })).toBeNull()
+    await userEvent.click(button('Find my level'))
+    expect(screen.getByText('Step 1 of 3')).toBeVisible()
+  })
+
+  it('ends with the beta, what it needs, and a second form', () => {
+    open(false)
+    const end = within(screen.getByRole('region', { name: 'Get an invite to the iPhone beta' }))
+    expect(end.getByText('The beta is free. It’s for iPhones with iOS 18 or later.')).toBeVisible()
+    expect(end.getByRole('textbox', { name: 'Your email' })).toBeVisible()
+  })
+
+  it('goes from the features to the second form, until they’ve joined', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{"ok":true}')))
+    open(false)
+    const features = within(screen.getByRole('region', { name: 'What’s in the app' }))
+    await userEvent.click(features.getByRole('button', { name: 'Join the waitlist' }))
+    expect(fields()[1]).toHaveFocus()
+    await userEvent.keyboard('name@example.com{Enter}')
+    expect(await screen.findAllByRole('heading', { name: 'You’re on the waitlist' })).toHaveLength(2)
+    expect(features.queryByRole('button', { name: 'Join the waitlist' })).toBeNull()
+  })
+
+  it('keeps the level check where it was after they join', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('{"ok":true}')))
+    open(false)
+    await userEvent.click(button('Find my level'))
+    await userEvent.click(button('Skip step 1'))
+    await userEvent.type(fields()[0], 'name@example.com{Enter}')
+    expect(await screen.findAllByRole('heading', { name: 'You’re on the waitlist' })).toHaveLength(2)
+    expect(screen.getByText('Step 2 of 3')).toBeVisible()
+  })
+
+  it('has Privacy and Credits at the end', () => {
+    open(false)
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy/')
+    expect(screen.getByRole('link', { name: 'Credits' })).toHaveAttribute('href', '/credits/')
+  })
+})
+
+describe('Home on a phone', () => {
+  it('has the level check at its first question from the start, and doesn’t take the focus', () => {
+    open(true)
+    expect(screen.getByText('An iPhone app')).toBeVisible()
+    expect(screen.getByText('Step 1 of 3')).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Find my level' })).toBeNull()
+    expect(document.body).toHaveFocus()
+  })
+
+  it('has the shorter words at the end', () => {
+    open(true)
+    expect(screen.getByText('It’s free and needs iOS 18 or later.')).toBeVisible()
+    expect(screen.queryByText(/The beta is free/)).toBeNull()
+  })
+
+  it('goes to each part with its button', async () => {
+    open(true)
+    // The first "Find your level" is the way there. The second is the last name in the list of features.
+    await userEvent.click(screen.getAllByRole('button', { name: 'Find your level' })[0])
+    expect(screen.getByRole('region', { name: 'Find your level' })).toHaveFocus()
+    await userEvent.click(button('What’s in the app'))
+    expect(screen.getByRole('region', { name: 'What’s in the app' })).toHaveFocus()
+    expect(window.scrollTo).toHaveBeenCalledTimes(2)
+  })
+
+  it('goes from the result back to the form at the top', async () => {
+    open(true)
+    await userEvent.click(button('Skip step 1'))
+    await userEvent.click(button('Skip step 2'))
+    await userEvent.click(button('Not yet'))
+    await userEvent.click(button('Next'))
+    expect(check().getByText('In the app, your lessons start at your level.')).toBeVisible()
+    await userEvent.click(check().getByRole('button', { name: 'Join waitlist' }))
+    expect(fields()[0]).toHaveFocus()
+  })
+})

@@ -1,0 +1,81 @@
+/* The design system's parts this site uses, as they are there. Change them in the design system, not here. */
+@font-face{font-family:'Zen Maru Gothic';font-weight:700;font-display:swap;src:url('../../public/fonts/zen-maru-gothic-700.woff2') format('woff2')}
+@font-face{font-family:'Allo';font-weight:100 900;font-display:swap;src:url('../../public/fonts/allo-variable-friendly.woff2') format('woff2')}
+
+/* the sky: the background of a page */
+.sky.day{background:var(--color-sky-day);color:var(--color-on-sky-day);--focus:var(--color-on-sky-day);--title:var(--color-on-sky-day)}.sky.day .klogo{color:var(--color-logo-name-day)}
+.sky.night{background:var(--color-sky-night);color:var(--color-on-sky-night);--focus:var(--color-on-sky-night);--title:var(--color-on-sky-night)}.sky.night .klogo{color:var(--color-logo-name-night)}
+.skytitle{color:var(--title)}
+
+/* parts are real buttons: clear the browser's own look, and give every one the same focus ring */
+.btn,.txtbtn,.btn2,.answer,.blk{border:0;margin:0;appearance:none;-webkit-appearance:none;outline:none}
+.btn:focus-visible,.txtbtn:focus-visible,.btn2:focus-visible,.answer:focus-visible,.blk:focus-visible{outline:3px solid var(--focus,var(--color-ink));outline-offset:2px}
+
+/* furigana: it grows with its kanji, between a smallest and a largest size */
+ruby{--rs:clamp(12px,0.45em,26px);display:inline;position:relative}
+/* out of the line, so it's as high in every browser (Safari keeps rt itself in the line). fitReadings.ts sets how far above its kanji a reading goes. */
+rt{display:inline;font:inherit}
+rt span{position:absolute;bottom:100%;left:-9em;right:-9em;width:max-content;margin-inline:auto;font:700 var(--rs)/1.2 'Zen Maru Gothic';white-space:nowrap}
+
+/* logo */
+.klogo{display:inline-flex;align-items:flex-end}.klogo svg{overflow:visible}.kstones{position:relative;flex:none}
+.kstone{position:absolute;border-radius:28%;display:grid;place-items:center;box-shadow:0 0 0 var(--edge,2.5px) #fff,0 3px 8px var(--color-sticker-shadow)}.kstone svg{width:60%;height:60%}
+.kstone.k0{background:#fff;color:#15151a}.kstone.k1{background:#cfd9ff;color:#15151a}.kstone.k2{background:#415cb2;color:#fff}
+
+/* item tiles: n not started, l learning, m mastered */
+.pt{--tk:min(var(--ts,1),2);width:calc(46px*var(--tk));height:calc(46px*var(--tk));border-radius:calc(var(--radius-tile)*var(--tk));display:inline-grid;flex:none;place-items:center;font:700 calc(24px*var(--tk))/1 'Zen Maru Gothic';background:var(--color-sticker-surface);box-sizing:border-box}
+.pt.m{background:var(--color-progress-mastered);color:var(--color-progress-on-mastered)}
+.pt.l{background:var(--color-progress-learning);background-clip:padding-box;color:var(--color-progress-on-learning);border:2.5px solid var(--color-progress-learning-edge)}
+.night .pt.m{background:var(--color-night-progress-tile-mastered);color:var(--color-night-progress-tile-on-mastered)}.night .pt.l{background-color:var(--color-night-progress-tile-learning);color:var(--color-night-progress-tile-on-learning);border-color:var(--color-night-progress-tile-learning-edge)}
+.pt.n{color:var(--color-ink);border:1.5px dashed var(--color-progress-not-started-edge)}
+.pt.more{width:auto;min-width:calc(46px*var(--tk));padding:0 calc(4px*var(--tk));background:none;color:var(--color-ink);font:800 calc(16px*var(--tk))/1 Allo,system-ui}
+
+/* buttons */
+.btn{min-height:56px;padding:16px 32px;border-radius:var(--radius-button);background:var(--color-button-fill);color:var(--color-button-label);display:inline-grid;place-items:center;text-align:center;font:var(--type-button);box-shadow:0 10px 24px var(--color-sticker-shadow);cursor:pointer}
+.txtbtn{min-height:56px;padding:16px 32px;display:inline-grid;place-items:center;text-align:center;font:var(--type-button);background:none;color:inherit;border-radius:28px;cursor:pointer}
+.btn2{min-height:48px;padding:12px 24px;border-radius:var(--radius-button);background:color-mix(in srgb,currentColor 12%,transparent);color:inherit;display:inline-grid;place-items:center;text-align:center;font:var(--type-button);cursor:pointer}
+.btn:active,.answer:active,.blk:active{transform:scale(0.97)}
+.txtbtn:active{background:color-mix(in srgb,currentColor 12%,transparent);transform:scale(0.97)}
+.btn2:active{background:color-mix(in srgb,currentColor 24%,transparent);transform:scale(0.97)}
+
+/* answer and card */
+.answer{min-height:58px;padding:17px 52px;position:relative;max-width:100%;overflow-wrap:anywhere;border-radius:20px;background:var(--color-sticker-surface);color:var(--color-ink);display:inline-grid;place-items:center;text-align:center;font:700 20px/24px 'Zen Maru Gothic';box-shadow:var(--shadow-sticker);transform:rotate(-0.8deg);cursor:pointer}
+.answer:nth-child(even):not(:active){transform:rotate(0.8deg)}
+.answer.en{font:var(--type-choice)}
+.answers2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer.short{min-width:0;min-height:72px;padding:16px 12px}
+.card{background:var(--color-sticker-surface);color:var(--color-ink);border-radius:var(--radius-sticker);padding:22px 28px;box-shadow:var(--shadow-sticker);display:flex;flex-direction:column;align-items:center;gap:8px}
+.card b{font:var(--type-heading);word-spacing:var(--type-heading-word-space)}
+.lvl{background:var(--color-sticker-soft);border-radius:999px;padding:2px 12px;font:var(--type-label)}
+
+/* the email field: white with an edge, so it looks ready to type in */
+.field{display:block;width:100%;min-height:56px;margin:0;padding:12px 24px;border:0;border-radius:var(--radius-button);appearance:none;-webkit-appearance:none;outline:none;background:var(--color-sticker-surface);color:var(--color-ink);caret-color:currentColor;font:700 16px/30px Allo,system-ui;box-shadow:inset 0 0 0 1.5px var(--color-progress-not-started-edge)}
+.field:focus{box-shadow:inset 0 0 0 2.5px var(--color-ink)}
+
+/* icons, and the check mark of a right answer */
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.check{width:28px;height:28px;flex:none;border-radius:50%;background:var(--color-progress-mastered);color:var(--color-progress-on-mastered);display:inline-grid;place-items:center}
+.check .ic{width:16px;height:16px;stroke-width:2.8}
+.answer .check{position:absolute;right:16px;top:50%;margin-top:-14px}.answer.short .check{top:8px;right:8px;margin-top:0}
+
+/* word blocks */
+.blk{display:inline-grid;place-items:end center;min-width:44px;min-height:56px;padding:0 10.5px 3.2px;border:1.5px solid transparent;border-radius:12px;background:var(--color-sticker-surface);color:var(--color-ink);font:700 20px/36px 'Zen Maru Gothic';text-align:center;white-space:nowrap;box-shadow:var(--shadow-sticker);cursor:pointer}
+.blk:not(:has(ruby)){min-height:44px}
+.btray{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px}
+
+/* the phone: one plain frame, with no camera or buttons, because Apple doesn't allow drawings of an iPhone in marketing. --pw: the width of the screen in it, which is 375 x 812. */
+.phone{--pw:300px;--e:calc(var(--pw)*.03);display:block;flex:none;box-sizing:content-box;position:relative;width:var(--pw);height:calc(var(--pw)*812/375);padding:var(--e);border-radius:calc(var(--pw)*.15);background:var(--color-ink);box-shadow:0 18px 40px var(--color-sticker-shadow)}
+.phone img{display:block;width:100%;height:100%;border-radius:calc(var(--pw)*.12);background:var(--color-sky-day)}
+
+/* motion: a press goes flat in 100 ms and comes back with a spring, and the check is set down on a right answer */
+.btn,.answer,.blk,.txtbtn,.btn2{transition:transform var(--spring-release-time) var(--spring-release),box-shadow var(--spring-release-time) var(--spring-release),background-color var(--motion-press) var(--curve-out)}
+.btn:active,.answer:active,.blk:active,.txtbtn:active,.btn2:active{transition-duration:var(--motion-press);transition-timing-function:var(--curve-out)}
+.answer:active,.blk:active{box-shadow:var(--shadow-sticker-press)}
+.set{animation:check-set var(--spring-check-time) var(--spring-check) both,fade 100ms linear both}@keyframes check-set{from{translate:0 -10px;scale:1.15}}@keyframes fade{from{opacity:0}}
+@keyframes land-move{from{translate:0 -12px;scale:1.04}}
+.answer:has(> .check.set){animation:dip 360ms 140ms both}@keyframes dip{0%{translate:0 0;animation-timing-function:var(--curve-out)}50%{translate:0 2px;animation-timing-function:var(--curve-standard)}100%{translate:0 0}}
+@media(prefers-reduced-motion:reduce){
+  .set{animation:fade var(--motion-quick) linear both}.answer:has(> .check.set){animation:none}
+  .btn,.answer,.blk,.txtbtn,.btn2{transition:none}
+  .btn:active,.answer:active,.blk:active,.txtbtn:active,.btn2:active{transform:none;opacity:0.7}
+}
