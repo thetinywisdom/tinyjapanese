@@ -346,6 +346,65 @@ test('holding a button doesn’t select its words, and the Japanese in an answer
   await expect(page.locator('.blk').first()).toHaveCSS('user-select', 'none')
 })
 
+test('the arrow to the level check stays clear of the phone, the headline and the edge of the window', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, height] of [[900, 480], [912, 370], [1024, 600], [1024, 768], [1280, 633], [1366, 768], [1440, 810], [1920, 1080], [1920, 1200]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    await page.evaluate(() => document.fonts.ready)
+    const room = await page.evaluate(() => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const line = box('.try svg'), drawn = box('.try g'), words = box('.try span'), phone = box('.lsn'), title = box('h1')
+      return { phone: line.left - phone.right, fromTop: phone.top - line.top, title: title.top - Math.max(drawn.bottom, words.bottom), words: words.left - line.right, edge: innerWidth - words.right, top: Math.min(line.top, words.top) }
+    })
+    const at = `${width} × ${height}`
+    expect.soft(Math.round(room.phone), at).toBe(9)
+    expect.soft(Math.round(room.fromTop), `${at}: level with the top of the phone`).toBe(8)
+    expect.soft(room.title, at).toBeGreaterThanOrEqual(30)
+    expect.soft(room.words, at).toBeGreaterThanOrEqual(7)
+    expect.soft(room.edge, at).toBeGreaterThanOrEqual(20)
+    expect.soft(room.top, at).toBeGreaterThanOrEqual(0)
+  }
+})
+
+test('the arrow draws itself again and again, and stands still for people who asked for less motion', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 })
+  await page.goto(SITE)
+  const moving = () => page.locator('.try').evaluate((arrow) => arrow.getAnimations({ subtree: true }).map((a) => a.effect!.getComputedTiming()).map(({ duration, iterations }) => [duration, iterations]))
+  expect(await moving()).toEqual(Array(5).fill([3110, Infinity]))
+  // Paused at a time, so each moment is the same on every computer: the line is drawn, the head is there, the tap is at its furthest.
+  const at = (ms: number) =>
+    page.locator('.try').evaluate((arrow, ms) => {
+      for (const a of arrow.getAnimations({ subtree: true })) { a.pause(); a.currentTime = ms }
+      const style = (part: string) => getComputedStyle(arrow.querySelector(part)!)
+      return { line: parseFloat(style('.ln').strokeDashoffset), head: style('.hd').opacity, move: new DOMMatrix(style('g').transform).f }
+    }, ms)
+  expect(await at(0)).toMatchObject({ line: 1.04, head: '0', move: 0 })
+  expect(await at(640)).toMatchObject({ line: 0, head: '1' })
+  expect((await at(774)).move).toBeCloseTo(-8.6, 0)
+  expect(await at(2000)).toMatchObject({ line: 0, head: '1', move: 0 })
+  expect(await at(3000)).toMatchObject({ line: -1.04, head: '0' })
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.reload()
+  expect(await moving()).toEqual([])
+  expect(await page.locator('.try').evaluate((arrow) => [getComputedStyle(arrow.querySelector('.ln')!).strokeDashoffset, getComputedStyle(arrow.querySelector('.hd')!).opacity])).toEqual(['0px', '1'])
+})
+
+test('the arrow starts the level check, and it isn’t on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 810 })
+  await page.goto(SITE)
+  const arrow = button(page, 'Try the level check')
+  await expect(arrow).toHaveCSS('user-select', 'none')
+  await expect(arrow).toHaveCSS('-webkit-tap-highlight-color', 'rgba(0, 0, 0, 0)')
+  await arrow.click()
+  await expect(page.getByRole('heading', { name: /Read the kanji/ })).toBeFocused()
+  await expect(arrow).toHaveCount(0)
+  await page.setViewportSize({ width: 390, height: 664 })
+  await page.reload()
+  await expect(arrow).toHaveCount(0)
+})
+
 test('on a computer the headline always has the same two lines', async ({ page }) => {
   for (const [width, height] of [[900, 700], [1024, 600], [1024, 768], [1280, 633], [1366, 768], [1440, 810], [1920, 1000]]) {
     await page.setViewportSize({ width, height })

@@ -29,6 +29,22 @@ function Cue({ onClick, children }: { onClick: () => void; children: ReactNode }
   )
 }
 
+/** "Try the level check", with an arrow that draws itself to the phone beside it. The motion is in layout.css. */
+function TryArrow({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" className="try" onClick={onClick}>
+      <svg viewBox="0 0 176 145" aria-hidden="true">
+        <g>
+          <path className="ln" pathLength={1} d="M171 46 C142 28 104 30 94 56 C86 80 112 92 120 70 C126 48 92 44 64 58 C38 71 16 90 3 112" />
+          <path className="hd" pathLength={1} d="M3 112 L26.6 101.0" />
+          <path className="hd" pathLength={1} d="M3 112 L1.3 86.1" />
+        </g>
+      </svg>
+      <span>Try the level check</span>
+    </button>
+  )
+}
+
 /**
  * The first page, in parts that are each as tall as the window. On a computer: the sign-up with the level check beside
  * it, what's in the app, and the sign-up again. On a phone the level check is a part of its own, at its first question
@@ -66,6 +82,8 @@ export function Home() {
     scrollToField(part, field)
     field?.focus({ preventScroll: true })
   }
+  // A phone starts at the first question, and turned sideways it can be wide enough for the other layout.
+  const waiting = !phone && stage !== 'started' && check === FIRST
   const toFeatures = <Cue onClick={() => goTo(features.current)}>What’s in the app</Cue>
   const levelCheck = (
     <LevelCheck
@@ -73,8 +91,7 @@ export function Home() {
       go={go}
       sectionRef={level}
       start={
-        // A phone starts at the first question, and turned sideways it can be wide enough for the other layout.
-        phone || stage === 'started' || check !== FIRST ? null : (
+        !waiting ? null : (
           <div className="ask1">
             <h2 className="qt">Find your level</h2>
             {stage === 'asking' && <p className="q">Do you want to know how much Japanese you can read?</p>}
@@ -119,6 +136,7 @@ export function Home() {
             <JoinForm signup={signup} place="top" phone={phone} fieldRef={topField} />
           </div>
           {phone ? <Cue onClick={() => goTo(level.current)}>Find your level</Cue> : levelCheck}
+          {waiting && stage === 'asking' && <TryArrow onClick={() => setStage('started')} />}
           {!phone && toFeatures}
         </section>
         {phone && (

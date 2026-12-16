@@ -47,6 +47,23 @@ describe('Home on a computer', () => {
     expect(screen.getByText('Step 1 of 3')).toBeVisible()
   })
 
+  it('starts step 1 on the arrow too, and then the arrow is gone', async () => {
+    open(false)
+    await userEvent.click(button('Try the level check'))
+    expect(screen.getByRole('heading', { name: /Read the kanji/ })).toHaveFocus()
+    expect(screen.getByText('Step 1 of 3')).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Try the level check' })).toBeNull()
+  })
+
+  it('has no arrow after "Find my level" or "Not now"', async () => {
+    for (const name of ['Find my level', 'Not now']) {
+      open(false)
+      await userEvent.click(button(name))
+      expect(screen.queryByRole('button', { name: 'Try the level check' })).toBeNull()
+      cleanup()
+    }
+  })
+
   it('ends with the beta, what it needs, and a second form', () => {
     open(false)
     const end = within(screen.getByRole('region', { name: 'Get an invite to the Komichi beta' }))
@@ -88,6 +105,7 @@ describe('Home on a phone', () => {
     expect(screen.getByText('An iPhone app')).toBeVisible()
     expect(screen.getByText('Step 1 of 3')).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Find my level' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Try the level check' })).toBeNull()
     expect(document.body).toHaveFocus()
   })
 
