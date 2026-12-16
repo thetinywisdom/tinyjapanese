@@ -32,7 +32,7 @@ export const FEATURES: Feature[] = [
     text: 'Komichi shows your answer, the right one and why.',
     tiles: tiles('晴:l'),
     screen: why,
-    alt: 'You typed はれ. In 快晴, clear weather, the underlined part is read せい. 晴 can be read せい, like 青 in 青年.',
+    alt: 'You typed かいはれ. In 快晴, clear weather, the underlined part is read せい. 晴 can be read せい, like 青 in 青年.',
   },
   {
     name: 'Grammar',
