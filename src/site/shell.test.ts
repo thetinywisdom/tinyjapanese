@@ -67,3 +67,21 @@ describe('Privacy', () => {
     expect(html).toContain('Cloudflare counts page views. For each one, it records which page you opened, the page you came from, your country, your type of device, browser and system, and how fast the page loaded.')
   })
 })
+
+// Safari on iOS 18 adds a line to text with both text-wrap: balance and word-spacing, which only headings have. It doesn't know "pretty".
+describe('the styles', () => {
+  it('balance the lines of headings only in browsers that know text-wrap: pretty, and of paragraphs everywhere', () => {
+    const css = read('./layout.css')
+    expect(css).toContain(':root{--even-lines:wrap}@supports (text-wrap:pretty){:root{--even-lines:balance}}')
+    const rules = [...css.matchAll(/([^{}]+)\{[^{}]*text-wrap:(balance|var\(--even-lines\))/g)].map(([, selector, wrap]) => [selector.split('\n').at(-1)!, wrap])
+    expect(rules.length).toBeGreaterThan(8)
+    for (const [selector, wrap] of rules) expect(wrap, selector).toBe(/\bh[123]$/.test(selector) ? 'var(--even-lines)' : 'balance')
+  })
+
+  // Safari on iOS 18 colours its bars without the strips, and there the lower one shows as a whiter line over the page.
+  it('show the strips for Safari’s bars only in browsers that know text-wrap: pretty', () => {
+    const layout = read('./layout.css')
+    expect(layout).toContain('@supports (text-wrap:pretty){@media (max-width:899px){.bar:not(.dark)')
+    expect(layout.match(/\.bar[^{}]*\{display:block\}/g)).toHaveLength(1)
+  })
+})

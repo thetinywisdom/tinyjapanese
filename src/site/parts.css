@@ -7,8 +7,8 @@
 .sky.night{background:var(--color-sky-night);color:var(--color-on-sky-night);--focus:var(--color-on-sky-night);--title:var(--color-on-sky-night)}.sky.night .klogo{color:var(--color-logo-name-night)}
 .skytitle{color:var(--title)}
 
-/* parts are real buttons: clear the browser's own look, and give every one the same focus ring */
-.btn,.txtbtn,.btn2,.answer,.blk{border:0;margin:0;appearance:none;-webkit-appearance:none;outline:none}
+/* parts are real buttons: clear the browser's own look, with the grey square Safari draws on a tap, and give every one the same focus ring */
+.btn,.txtbtn,.btn2,.answer,.blk{border:0;margin:0;appearance:none;-webkit-appearance:none;outline:none;-webkit-tap-highlight-color:transparent}
 .btn:focus-visible,.txtbtn:focus-visible,.btn2:focus-visible,.answer:focus-visible,.blk:focus-visible{outline:3px solid var(--focus,var(--color-ink));outline-offset:2px}
 
 /* furigana: it grows with its kanji, between a smallest and a largest size */

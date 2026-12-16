@@ -239,6 +239,78 @@ test('on a phone held sideways, no strip for Safari’s bars lies over the page'
   expect(await strips()).toBe(0)
 })
 
+for (const [width, height] of [[667, 331], [844, 390], [932, 390]]) {
+  test(`at ${width} × ${height} each new question starts at the top of the screen`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    const top = () => page.locator('.quiz').evaluate((quiz) => Math.round(quiz.getBoundingClientRect().top))
+    const tapFromBelow = async (name: string) => {
+      const next = button(page, name)
+      await next.evaluate((el) => scrollTo(0, el.getBoundingClientRect().bottom + scrollY - innerHeight + 40))
+      expect(await top(), `before ${name}`).not.toBe(0)
+      await next.click()
+      expect(await top(), `after ${name}`).toBe(0)
+    }
+    if (width >= 900) await button(page, 'Find my level').click()
+    await tapFromBelow('Not sure')
+    await tapFromBelow('Next')
+    await expect(page.locator('.res')).toBeInViewport({ ratio: 1 })
+    await tapFromBelow('Next: Find the mistake')
+    await tapFromBelow('Skip step 2')
+  })
+}
+
+test('on a phone held sideways, a right answer stays where it is until the next word', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 667, height: 331 })
+  await page.goto(SITE)
+  const top = () => page.locator('.quiz').evaluate((quiz) => Math.round(quiz.getBoundingClientRect().top))
+  await page.locator('.quiz').evaluate((quiz) => scrollTo(0, quiz.getBoundingClientRect().top + scrollY + 60))
+  await button(page, 'でんしゃ').click()
+  expect(await top()).toBe(-60)
+  await expect.poll(top).toBe(0)
+})
+
+test('on an upright phone, the page stays where it is between questions', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 390, height: 664 })
+  await page.goto(SITE)
+  await page.locator('.first .cue').click()
+  const before = await page.evaluate(() => scrollY)
+  for (const name of ['Not sure', 'Next', 'Next: Find the mistake', 'Skip step 2']) {
+    await button(page, name).click()
+    expect(await page.evaluate(() => scrollY), name).toBe(before)
+  }
+})
+
+test('a tap shows Safari’s grey square only on buttons with no pressed look of their own', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 })
+  await page.goto(SITE)
+  const square = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).getPropertyValue('-webkit-tap-highlight-color'))
+  const none = 'rgba(0, 0, 0, 0)'
+  for (const own of ['.btn', '.answer', '.btn2', '.txtbtn']) expect.soft(await square(own), own).toBe(none)
+  for (const plain of ['.cue', '.toc button']) expect.soft(await square(plain), plain).not.toBe(none)
+  await button(page, 'Skip step 1').click()
+  expect(await square('.blk')).toBe(none)
+})
+
+test('headings break into even lines where the browser does it well', async ({ page }) => {
+  await page.goto(SITE)
+  for (const heading of ['h1', '.last h2', '.say h3']) await expect(page.locator(heading).first()).toHaveCSS('text-wrap-style', 'balance')
+})
+
+test('the frame around the level check never moves sideways, also when the browser looks for a tile at its edge', async ({ page }) => {
+  await page.setViewportSize({ width: 932, height: 390 })
+  await page.goto(SITE)
+  await button(page, 'Find my level').click()
+  const moved = await page.locator('.lsn').evaluate((frame) => {
+    frame.querySelectorAll('.stone').forEach((tile) => tile.scrollIntoView({ inline: 'end', behavior: 'instant' }))
+    return frame.scrollLeft
+  })
+  expect(moved).toBe(0)
+})
+
 test('on a laptop, the first sentence of step 2 takes three lines', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 810 })
   await page.goto(SITE)

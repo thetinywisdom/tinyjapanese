@@ -4,6 +4,7 @@ import { Check } from './Check'
 import { plain } from './furigana'
 import { Japanese, Reason } from './Japanese'
 import { LEVELS, overallLevel, startLevelAfter, type Action, type Check as State, type Step } from './rules'
+import { scrollToStart } from './scroll'
 import { Stair } from './Stair'
 
 const NAMES: Record<Step, string> = { 1: 'Read the kanji', 2: 'Find the mistake', 3: 'Can you read the sentence?' }
@@ -27,18 +28,21 @@ type CheckProps = {
 /** The row of levels, then the 3 steps and the result. The rules are in rules.ts. */
 export function LevelCheck({ check, go, start = null, onJoin, sectionRef }: CheckProps) {
   const landing = useRef<HTMLElement & HTMLDivElement & HTMLHeadingElement>(null)
+  const quiz = useRef<HTMLDivElement>(null)
   const { step, view, at, word } = check
   const started = !start
   // A right answer in step 1 stays on the button they pressed, and moves on by itself.
   const movesOn = step === 1 && view === 'answer' && check.right
 
-  // The focus follows the screen. On a phone the first question is there from the start, and then nothing moves.
+  // The focus follows the screen, and in a low window so does the page. On a phone the first question is there from the start, and then nothing moves.
   const screen = started ? `${step} ${view} ${at} ${word}` : 'start'
   const last = useRef(screen)
   useLayoutEffect(() => {
     if (last.current === screen) return
     last.current = screen
-    if (!movesOn) landing.current?.focus({ preventScroll: true })
+    if (movesOn) return
+    landing.current?.focus({ preventScroll: true })
+    scrollToStart(quiz.current)
   }, [screen, movesOn])
   useEffect(() => {
     if (!movesOn) return
@@ -50,7 +54,7 @@ export function LevelCheck({ check, go, start = null, onJoin, sectionRef }: Chec
   const looks = !started ? 'op' : view === 'between' || view === 'result' ? view : `s${step}`
   return (
     <section className={`quiz ${looks}`} ref={sectionRef} tabIndex={-1} aria-label="Find your level">
-      <div className="lsn">
+      <div className="lsn" ref={quiz}>
         {started && (
           <p className="ltop">
             <span>Find your level</span>

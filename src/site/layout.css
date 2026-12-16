@@ -2,15 +2,18 @@
 *{box-sizing:border-box}
 html{min-height:100%;font:var(--type-body);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;color-scheme:light}
 /* On a phone Safari colours its own bars from the page: the one behind the clock from what's fixed at the top, and the one at the bottom from what's fixed there, or else from the page's colour. These are the ends of the sky, and of the night sky behind the features.
-   It keeps the first colour it read from an element, so the night sky has strips of its own (useBarColours.ts shows them). */
+   It keeps the first colour it read from an element, so the night sky has strips of its own (useBarColours.ts shows them).
+   Safari on iOS 18 doesn't use the strips: its bars look the same without them, and the lower one would show as a whiter line. It's the Safari that doesn't know "pretty". */
 html.sky.day{background-color:#fdfdff}
 .bar{display:none;position:fixed;inset:0 0 auto;z-index:3;height:6px;background:#aee0ff;pointer-events:none}.bar.low{inset:auto 0 0;background:#fdfdff}
 .bar.dark{background:#070a24}.bar.dark.low{background:#6a4c8e}
-@media (max-width:899px){.bar:not(.dark),.dark-top .bar.dark:not(.low),.dark-bottom .bar.dark.low{display:block}.dark-top .bar:not(.dark,.low),.dark-bottom .bar.low:not(.dark){display:none}}
+@supports (text-wrap:pretty){@media (max-width:899px){.bar:not(.dark),.dark-top .bar.dark:not(.low),.dark-bottom .bar.dark.low{display:block}.dark-top .bar:not(.dark,.low),.dark-bottom .bar.low:not(.dark){display:none}}}
+/* headings have lines of about the same length. Safari on iOS 18 adds a line to such text when it also has word-spacing, as headings do, and it's the Safari that doesn't know "pretty". */
+:root{--even-lines:wrap}@supports (text-wrap:pretty){:root{--even-lines:balance}}
 body,h1,h2,h3,p,ul,ol{margin:0}
 [hidden]{display:none!important}
 [tabindex='-1']{outline:none}
-h1,h2,h3{text-wrap:balance}
+h1,h2,h3{text-wrap:var(--even-lines)}
 a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 a:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:2px;border-radius:4px}
 ruby,.why .nb{white-space:nowrap}
@@ -201,8 +204,8 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .join .btn{min-width:10.7em;padding-inline:24px}
   .first .cue{bottom:24px;left:calc(var(--fw) + var(--gap));height:40px}
 
-  /* the level check is the screen of a phone: the app's sky and its white cards */
-  .lsn{min-height:var(--h);padding:28px 16px 16px;gap:20px;overflow:hidden;background:var(--color-sky-day);border:9px solid var(--color-ink);border-radius:48px;box-shadow:0 18px 40px var(--color-sticker-shadow)}
+  /* the level check is the screen of a phone: the app's sky and its white cards. clip: the tiles at the ends are cut off, and nothing can scroll them into it */
+  .lsn{min-height:var(--h);padding:28px 16px 16px;gap:20px;overflow:clip;background:var(--color-sky-day);border:9px solid var(--color-ink);border-radius:48px;box-shadow:0 18px 40px var(--color-sticker-shadow)}
   .stair{margin-inline:-16px}
   .op .stair{--rise:10px;margin-top:clamp(0px,7vh,64px)}.ask1{flex:1;min-height:0}.two{margin-top:auto;width:100%;display:flex;flex-direction:column}
   /* so 中止せざるを得なかった。 stays on one line */
@@ -244,7 +247,7 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .show{position:relative;display:grid;grid-template:none/minmax(0,360px) 220px;justify-content:center;align-items:center;gap:40px 48px;height:auto;padding:40px 0}
   .steps,.side,.show .marks{display:none}.swaps,.belt,.show .screens{display:contents}
   .swaps .say{grid-area:var(--i)/1;gap:8px;align-items:flex-start;text-align:left;opacity:1;translate:0 0!important;pointer-events:auto;transition:none}
-  .say::before{content:attr(data-name);font:var(--type-button)}.swaps .say h3{font:var(--type-title);text-wrap:balance}.swaps .say p{font-size:16px;line-height:24px;text-wrap:pretty}
+  .say::before{content:attr(data-name);font:var(--type-button)}.swaps .say h3{font:var(--type-title);text-wrap:var(--even-lines)}.swaps .say p{font-size:16px;line-height:24px;text-wrap:pretty}
   .show .screens::before,.show .screens::after{display:none}
   .screens img,.screens img.on{position:static;grid-area:var(--i)/2;box-sizing:border-box;width:220px;max-width:100%;height:auto;opacity:1;transition:none;border:6px solid var(--color-button-label);border-radius:32px;box-shadow:0 0 0 1.5px var(--color-progress-not-started-edge),0 18px 40px var(--color-sticker-shadow)}
 }

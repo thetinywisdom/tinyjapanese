@@ -1,7 +1,7 @@
 import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useReducer } from 'react'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LevelCheck } from './LevelCheck'
 import { FIRST, next } from './rules'
 import { MISTAKES } from './content'
@@ -27,7 +27,11 @@ const tapPiece = async (level: number, piece: number) => {
   await userEvent.click(pieces[piece])
 }
 
-afterEach(() => vi.useRealTimers())
+beforeEach(() => vi.stubGlobal('matchMedia', () => ({ matches: false })))
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.useRealTimers()
+})
 
 describe('step 1 on screen', () => {
   it('asks for the reading, with no furigana, and 4 readings to pick from', () => {

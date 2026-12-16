@@ -1,3 +1,6 @@
+/** Windows too low for parts of their own height, as in layout.css: a phone held sideways, or a page at 200% zoom. */
+const LOW = '(max-width: 899px) and (max-height: 479px), (min-width: 900px) and (max-height: 599px)'
+
 /** Scrolls the page to the top of a part. It moves there at once for people who asked their device for less motion. */
 export function scrollToPart(part: Element | null | undefined) {
   if (!part) return
@@ -12,4 +15,9 @@ export function scrollToField(part: Element | null, field: Element | null) {
   if (box.bottom - part.getBoundingClientRect().top <= innerHeight - 64) return scrollToPart(part)
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   scrollTo({ top: box.top + scrollY - (innerHeight - box.height) / 2, behavior: calm ? 'auto' : 'smooth' })
+}
+
+/** For a new question: in a low window the page may be scrolled past its start. In any other window the part fits, and nothing moves. */
+export function scrollToStart(part: Element | null | undefined) {
+  if (matchMedia(LOW).matches) scrollToPart(part)
 }
