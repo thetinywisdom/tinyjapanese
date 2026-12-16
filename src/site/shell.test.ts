@@ -123,6 +123,7 @@ describe('the styles', () => {
     const layout = read('./layout.css')
     const height = /\.show\{[^}]*?(height:[^}]+)\}/.exec(layout)![1]
     expect(height).toBe('height:100vh;height:100dvh')
-    expect(layout).toContain(`.steps > :last-child{${height}}`)
+    // Rounded up to a whole pixel, where the page stops, or a thin line of the features stays at the top of the last part.
+    expect(layout).toContain(`.steps > :last-child{${height};height:round(up,100dvh,1px)}`)
   })
 })

@@ -122,8 +122,8 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 /* ---------- What's in the app: the words and the phone stand still over nine steps ---------- */
 .features{display:grid;position:relative;overflow:visible clip}
 .show,.steps{grid-area:1/1;min-width:0}.steps > *{height:100svh}
-/* as tall as .show, or it would rest too high on the last feature when Safari's bar is small */
-.steps > :last-child{height:100vh;height:100dvh}
+/* as tall as .show, or it would rest too high on the last feature when Safari's bar is small. Rounded up, as the page stops at whole pixels: half a pixel of the features would stay as a line over the last part */
+.steps > :last-child{height:100vh;height:100dvh;height:round(up,100dvh,1px)}
 .show{position:sticky;top:0;z-index:1;align-self:start;height:100vh;height:100dvh}
 /* the app's night sky, from edge to edge */
 .show.sky.night{background:none}.show.night::before{content:'';position:absolute;inset:0 calc(50% - 50vw);z-index:-1;background:var(--color-sky-night)}
