@@ -247,7 +247,7 @@ test('the headline never breaks inside "at your level", also where the browser d
 test('on every phone, the words of a feature stay clear of the list above them and the screen below', async ({ page }) => {
   // Without motion, the words that wait for their turn are already in their place.
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const [width, height] of [[320, 568], [340, 640], [341, 640], [360, 640], [375, 553], [390, 664], [430, 739]]) {
+  for (const [width, height] of [[320, 568], [340, 640], [341, 640], [359, 640], [360, 640], [375, 553], [390, 664], [430, 739]]) {
     await page.setViewportSize({ width, height })
     await page.goto(SITE)
     await page.evaluate(() => document.fonts.ready)
@@ -334,6 +334,48 @@ test('a tap shows Safari’s grey square only on buttons with no pressed look of
   await button(page, 'Skip step 1').click()
   expect(await square('.blk')).toBe(none)
 })
+
+test('holding a button doesn’t select its words, and the Japanese in an answer can be copied', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 })
+  await page.goto(SITE)
+  for (const own of ['.btn', '.answer', '.btn2', '.txtbtn']) await expect.soft(page.locator(own).first(), own).toHaveCSS('user-select', 'none')
+  await button(page, 'Not sure').click()
+  await expect(page.locator('.lsn .card').first()).not.toHaveCSS('user-select', 'none')
+  await button(page, 'Next').click()
+  await button(page, 'Next: Find the mistake').click()
+  await expect(page.locator('.blk').first()).toHaveCSS('user-select', 'none')
+})
+
+test('on a computer the headline always has the same two lines', async ({ page }) => {
+  for (const [width, height] of [[900, 700], [1024, 600], [1024, 768], [1280, 633], [1366, 768], [1440, 810], [1920, 1000]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    await page.evaluate(() => document.fonts.ready)
+    const lines = await page.locator('h1').evaluate((h1) => Math.round(h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight)))
+    expect.soft(lines, `${width} × ${height}`).toBe(2)
+  }
+})
+
+// An iPhone Air held sideways gets the computer's layout, and an iPhone 16 the phone's.
+for (const [width, height, notch, own] of [[912, 370, 68, 28], [852, 340, 59, 20]]) {
+  test(`at ${width} × ${height} with a Dynamic Island nothing is under it, and without one the edges stay ${own}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    const edges = () =>
+      page.evaluate(() => {
+        const boxes = [...document.querySelectorAll('.brandbar .klogo, .lsn, h1, .field, .say, .screens img, .last h2, .last .field, .foots a')].map((el) => el.getBoundingClientRect())
+        return { left: Math.min(...boxes.map((b) => b.left)), right: innerWidth - Math.max(...boxes.map((b) => b.right)), page: parseFloat(getComputedStyle(document.querySelector('.page')!).paddingLeft), sideways: document.documentElement.scrollWidth - innerWidth }
+      })
+    expect((await edges()).page).toBe(own)
+    const device = await page.context().newCDPSession(page)
+    await device.send('Emulation.setSafeAreaInsetsOverride', { insets: { left: notch, right: notch, bottom: 20 } })
+    const { left, right, sideways } = await edges()
+    expect(left).toBeGreaterThanOrEqual(notch)
+    expect(right).toBeGreaterThanOrEqual(notch)
+    expect(sideways).toBeLessThanOrEqual(0)
+    if (width >= 900) await expect(page.locator('.what'), 'on one line').toHaveJSProperty('offsetHeight', 32)
+  })
+}
 
 test('headings break into even lines where the browser does it well', async ({ page }) => {
   await page.goto(SITE)
