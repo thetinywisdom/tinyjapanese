@@ -11,6 +11,28 @@ const head = (path: string) => `<meta charset="UTF-8" />
     <link rel="preload" href="${path === '/' ? '' : '../'}../../public/fonts/allo-variable-friendly.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/site.css" />`
 
+/** What the preview of a shared link says about its image. */
+const PREVIEW_ALT = 'Learn Japanese at your level. An iPhone app for learning Japanese. Next to the words, a phone shows Komichi’s home screen, with Review, Kana, Kanji and Words.'
+
+/** The preview of a shared link to the home page, in messages and on social sites. Its words are the page's own title and description. */
+const preview = (html: string) => {
+  const title = /<title>([^<]+)<\/title>/.exec(html)![1]
+  const description = /<meta name="description" content="([^"]+)"/.exec(html)![1]
+  return `
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Komichi" />
+    <meta property="og:url" content="${ORIGIN}/" />
+    <meta property="og:title" content="${title}" />
+    <meta property="og:description" content="${description}" />
+    <meta property="og:image" content="${ORIGIN}/link-preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="${PREVIEW_ALT}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content="${PREVIEW_ALT}" />`
+}
+
 const foot = (path: string) => {
   const link = (to: string, name: string) => `<a href="${to}"${to === path ? ' aria-current="page"' : ''}>${name}</a>`
   return `<footer class="foot">
@@ -22,7 +44,7 @@ const foot = (path: string) => {
 /** Fills in what the pages share. Privacy and Credits are plain HTML, with no JavaScript. */
 export function fillPage(html: string, path: string): string {
   return html
-    .replace('<!--head-->', () => head(path))
+    .replace('<!--head-->', () => head(path) + (path === '/' ? preview(html) : ''))
     .replace(/<body[^>]*>/, (body) => `${body}\n    <div class="bar"></div>`)
     .replace('<!--home-->', () => `<a class="homelink" href="/" aria-label="Komichi home page">${logo(20)}</a>`)
     .replace('<!--foot-->', () => foot(path))

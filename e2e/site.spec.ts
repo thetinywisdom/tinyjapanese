@@ -429,3 +429,20 @@ test('no cookies, nothing saved on the device, and nothing from another site (th
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0)
   expect(elsewhere).toEqual([])
 })
+
+test('the image for shared links is on the site, at the address and in the size the tags say', async ({ page }) => {
+  await page.goto(SITE)
+  const tag = (name: string) => page.locator(`meta[property="og:${name}"]`).getAttribute('content')
+  const address = new URL((await tag('image'))!)
+  expect(address.origin).toBe('https://getkomichi.com')
+  const answer = await page.request.get(SITE + address.pathname)
+  expect(answer.status()).toBe(200)
+  expect(answer.headers()['content-type']).toBe(await tag('image:type'))
+  const size = await page.evaluate(async (src) => {
+    const image = new Image()
+    image.src = src
+    await image.decode()
+    return [image.naturalWidth, image.naturalHeight].map(String)
+  }, address.pathname)
+  expect(size).toEqual([await tag('image:width'), await tag('image:height')])
+})

@@ -22,13 +22,14 @@ function pages(): Plugin {
   }
 }
 
-/** Brings the icons, at their fixed addresses, and the licenses of the two fonts. */
+/** Brings the icons and the image for shared links, at their fixed addresses, and the licenses of the two fonts. A file that's missing stops the build. */
 function publicFiles(): Plugin {
   return {
     name: 'komichi-site-public-files',
     apply: 'build',
     async closeBundle() {
       await cp(here('./public/icons'), `${OUT}/icons`, { recursive: true })
+      await copyFile(here('./src/site/link-preview.png'), `${OUT}/link-preview.png`)
       await mkdir(`${OUT}/fonts`, { recursive: true })
       for (const file of ['OFL.txt', 'OFL-Allo.txt']) await copyFile(here(`./public/fonts/${file}`), `${OUT}/fonts/${file}`)
     },

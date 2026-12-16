@@ -36,6 +36,39 @@ describe.each(pages)('the page at %s', (path, source, title) => {
   })
 })
 
+describe('the preview of a shared link', () => {
+  const tags = (path: string, source: string) => Object.fromEntries([...fillPage(source, path).matchAll(/<meta (?:property|name)="((?:og|twitter):[^"]+)" content="([^"]*)" \/>/g)].map(([, name, content]) => [name, content]))
+
+  it('has the home page’s own title and description, and an image with its size and an alt text', () => {
+    const home = pages[0][1]
+    const found = tags('/', home)
+    expect(found).toEqual({
+      'og:type': 'website',
+      'og:site_name': 'Komichi',
+      'og:url': 'https://getkomichi.com/',
+      'og:title': pages[0][2],
+      'og:description': home.match(/name="description" content="([^"]+)"/)![1],
+      'og:image': 'https://getkomichi.com/link-preview.png',
+      'og:image:type': 'image/png',
+      'og:image:width': '1200',
+      'og:image:height': '630',
+      'og:image:alt': expect.stringMatching(/^.{10,200}$/),
+      'twitter:card': 'summary_large_image',
+      'twitter:image:alt': found['og:image:alt'],
+    })
+  })
+
+  it('is only for the home page', () => {
+    for (const [path, source] of pages.slice(1)) expect(tags(path, source)).toEqual({})
+  })
+
+  it('has an image of the size the tags say', () => {
+    const png = readFileSync(new URL('./link-preview.png', import.meta.url))
+    expect(png.toString('latin1', 1, 4)).toBe('PNG')
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
+  })
+})
+
 describe('Privacy and Credits', () => {
   it.each(pages.slice(1))('%s reads without JavaScript, with a way back and both links', (path, source) => {
     const html = fillPage(source, path)
