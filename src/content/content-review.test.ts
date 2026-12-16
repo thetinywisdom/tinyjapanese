@@ -253,6 +253,7 @@ test('kanji and word meanings that mean the same never show up together as two r
     [kanjiMeaning('斑'), wordMeaning('斑')],
     [wordMeaning('言い訳する'), wordMeaning('弁解する')],
     [wordMeaning('例え'), wordMeaning('例えば')],
+    [wordMeaning('少数'), wordMeaning('小数')],
     [wordMeaning('自衛する'), wordMeaning('防衛する')],
     [wordMeaning('情勢'), wordMeaning('状態')],
     [wordMeaning('不景気'), wordMeaning('不況')],
@@ -805,4 +806,22 @@ test('grammar notes split words the JmdictFurigana way, and attach lines list th
   for (const e of p('n2-kai-ga-aru').examples) expect(show(e.furigana), e.ja).toContain('甲斐[かい]')
   expect(p('n1-kiri-ga-nai').attach).toContain('たら')
   expect(p('n3-ikura-temo').attach).not.toContain('い-adjective + くても')
+})
+
+test('meanings the Language Expert corrected on Dec 16, 2026, on every screen that shows them', () => {
+  const want: Record<string, string> = {
+    忘れる: 'to forget; to leave behind by mistake',
+    定食: 'set meal; fixed-price meal',
+    頭脳: 'intelligence; brains',
+  }
+  const shown = courses.flatMap((c) => [
+    ...c.words,
+    ...Object.values(c.coveredWords ?? {}),
+    ...c.kanji.flatMap((k) => k.readings.flatMap((r) => (r.example ? [r.example] : []))),
+  ])
+  for (const [word, meaning] of Object.entries(want)) {
+    const all = shown.filter((x) => x.word === word)
+    expect(all.length, word).toBeGreaterThan(0)
+    for (const x of all) expect(x.meaning, word).toBe(meaning)
+  }
 })
