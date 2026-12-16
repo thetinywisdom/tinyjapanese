@@ -57,4 +57,13 @@ describe('Privacy', () => {
     expect(html).toContain('Everyone who joins the waitlist or the beta before paid plans open gets 40% off paid plans.')
     expect(html).not.toMatch(/beta list|the list\b|[$¥€]/)
   })
+
+  // Cloudflare adds its Web Analytics script to the live pages, so the page can't say nobody is tracked.
+  it('names Cloudflare’s visitor statistics, and doesn’t claim that nothing is measured', () => {
+    expect(html).not.toMatch(/track you|doesn’t track(?! individual people)/)
+    expect(html).toContain('It runs on Cloudflare, which counts page views.')
+    expect(html).toContain('This website runs on <b>Cloudflare</b>, which counts page views.')
+    expect(html).toContain('Cloudflare says it doesn’t track individual people across the websites that use it.')
+    expect(html).toContain('Cloudflare counts page views. For each one, it records which page you opened, the page you came from, your country, your type of device, browser and system, and how fast the page loaded.')
+  })
 })
