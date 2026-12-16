@@ -40,6 +40,8 @@ ruby,.why .nb{white-space:nowrap}
 html:has(.home){background-image:none;scroll-snap-type:y mandatory}
 /* the sky stands still behind the page, so every part goes from blue to white */
 .home{isolation:isolate}.home::before{content:'';position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;background:var(--color-sky-day)}
+/* while the features fill the window, it's dark: after a tap on a feature's name Safari on iOS 18 can show it for a moment (useBarColours.ts sets the two classes) */
+.dark-top.dark-bottom .home::before{background:var(--color-sky-night)}
 /* in step 1 the tiles at the ends go past the edge of a phone's screen */
 #page{overflow-x:clip}
 /* --side: wide enough for the Dynamic Island of an iPhone held sideways */

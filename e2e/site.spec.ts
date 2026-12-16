@@ -568,6 +568,30 @@ test('on a phone, Safari’s bars turn dark with the features, and back', async 
   await expect.poll(bars).toEqual(light)
 })
 
+test('behind the features the page’s own sky is dark too, and light again before and after them', async ({ page }) => {
+  // Safari on iOS 18 can show the sky behind the features for a moment after a tap on a name.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, height] of [[375, 553], [1920, 1000]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    const sky = () => page.evaluate(() => getComputedStyle(document.querySelector('.home')!, '::before').backgroundImage.includes('rgb(7, 10, 36)'))
+    const go = (selector: string, n = 0) => page.locator(selector).nth(n).evaluate((part) => scrollTo({ top: part.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+    expect(await sky()).toBe(false)
+    for (const n of [0, 4, 8]) {
+      await go('[data-step]', n)
+      await expect.poll(sky, { message: `feature ${n + 1}` }).toBe(true)
+    }
+    // It never shows beside the features.
+    expect(await page.evaluate(() => { const show = document.querySelector('.show')!, box = show.getBoundingClientRect(), dark = getComputedStyle(show, '::before'); return [box.top, box.height === innerHeight, parseFloat(dark.width) >= document.documentElement.clientWidth] })).toEqual([0, true, true])
+    await go('.last')
+    await expect.poll(sky).toBe(false)
+    await go('[data-step]', 8)
+    await expect.poll(sky).toBe(true)
+    await go('.first')
+    await expect.poll(sky).toBe(false)
+  }
+})
+
 test('on a phone, Safari can take the sky’s two colours for its own bars', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 })
   for (const path of ['/', '/privacy/', '/credits/']) {
