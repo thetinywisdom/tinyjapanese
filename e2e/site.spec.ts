@@ -244,6 +244,32 @@ test('the headline never breaks inside "at your level", also where the browser d
   }
 })
 
+test('two feature titles keep their last words together, also where the browser doesn’t even out the lines', async ({ page }) => {
+  for (const [width, height] of [[300, 568], [320, 568], [375, 553], [390, 664], [402, 681], [430, 739], [667, 331], [844, 390], [1024, 768], [1440, 810]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    await page.addStyleTag({ content: ':root{--even-lines:wrap!important}' })
+    await page.evaluate(() => document.fonts.ready)
+    for (const words of ['your imagination', 'you know']) {
+      const lines = await page.evaluate((words) => {
+        const title = [...document.querySelectorAll('.say h3')].find((h3) => h3.textContent!.endsWith(words))!
+        const walk = document.createTreeWalker(title, NodeFilter.SHOW_TEXT)
+        const tops: number[] = []
+        while (walk.nextNode())
+          for (let i = 0; i < walk.currentNode.textContent!.length; i++) {
+            const range = document.createRange()
+            range.setStart(walk.currentNode, i)
+            range.setEnd(walk.currentNode, i + 1)
+            const box = range.getBoundingClientRect()
+            if (box.width) tops.push(Math.round(box.top))
+          }
+        return new Set(tops.slice(-words.length)).size
+      }, words)
+      expect.soft(lines, `${words}, ${width} × ${height}`).toBe(1)
+    }
+  }
+})
+
 test('on every phone, the words of a feature stay clear of the list above them and the screen below', async ({ page }) => {
   // Without motion, the words that wait for their turn are already in their place.
   await page.emulateMedia({ reducedMotion: 'reduce' })

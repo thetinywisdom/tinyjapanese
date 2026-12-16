@@ -14,7 +14,8 @@ export const TODAY = today
 
 /** A tile as on the app's Progress page. m: Mastered, l: Learning, n: Not started. */
 type Tile = { text: Part[]; state: 'm' | 'l' | 'n' }
-export type Feature = { name: string; title: string; text: string; tiles: Tile[]; screen: string; alt: string }
+/** together: the last words of the title, when they have to stay on one line. */
+export type Feature = { name: string; title: string; together?: string; text: string; tiles: Tile[]; screen: string; alt: string }
 
 /** "晴:l 〜を:m": each tile's text, then its state. */
 const tiles = (source: string): Tile[] =>
@@ -51,7 +52,8 @@ export const FEATURES: Feature[] = [
   },
   {
     name: 'Kanji',
-    title: 'Remember kanji with your imagination',
+    title: 'Remember kanji with',
+    together: 'your imagination',
     text: 'Each N5 and N4 kanji has a short text that helps you imagine its meaning and remember it.',
     tiles: tiles('時:m 晴:l'),
     screen: kanji,
@@ -59,7 +61,8 @@ export const FEATURES: Feature[] = [
   },
   {
     name: 'Words',
-    title: 'Read words with the kanji you know',
+    title: 'Read words with the kanji',
+    together: 'you know',
     text: 'Every kanji comes with a word that uses it, and more words follow when you know their kanji.',
     tiles: tiles('一人[ひとり]:m 食[た]べる:l'),
     screen: words,

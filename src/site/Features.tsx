@@ -76,7 +76,15 @@ export function Features({ phone, joined, onJoin, sectionRef }: { phone: boolean
           {FEATURES.map((feature, n) => (
             <div className={`say ${place(n)}`} key={feature.name} data-name={feature.name} style={row(n)}>
               <Tiles feature={feature} />
-              <h3>{feature.title}</h3>
+              <h3>
+                {feature.title}
+                {feature.together && (
+                  <>
+                    {' '}
+                    <span className="nb">{feature.together}</span>
+                  </>
+                )}
+              </h3>
               <p>{feature.text}</p>
             </div>
           ))}
