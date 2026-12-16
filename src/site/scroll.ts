@@ -8,6 +8,11 @@ export function scrollToPart(part: Element | null | undefined) {
   scrollTo({ top: part.getBoundingClientRect().top + scrollY, behavior: calm ? 'auto' : 'smooth' })
 }
 
+/** To the top of a part at once, without moving there. */
+export function jumpToPart(part: Element) {
+  scrollTo({ top: part.getBoundingClientRect().top + scrollY, behavior: 'instant' })
+}
+
 /** To the top of the part that has this field. In a low window the field would be out of view there, so the page goes to the field itself. */
 export function scrollToField(part: Element | null, field: Element | null) {
   if (!part || !field) return

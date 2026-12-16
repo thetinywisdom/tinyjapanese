@@ -3,10 +3,10 @@ import { FEATURES, type Feature } from './featureList'
 import { plain } from './furigana'
 import { Japanese } from './Japanese'
 import { Logo } from './Logo'
-import { scrollToPart } from './scroll'
+import { jumpToPart } from './scroll'
 
-/** Browsers that don't say when scrolling ends get this long. */
-const JUMP_TAKES = 1500
+/** How long the page doesn't stop on parts after a tap on a name. */
+const JUMP_TAKES = 400
 
 /**
  * What's in the app: nine features, and one phone that shows them. The words and the phone stand still while the page
@@ -37,20 +37,25 @@ export function Features({ phone, joined, onJoin, sectionRef }: { phone: boolean
     }
   }, [])
 
-  /** A tap on a name goes straight there: the ones on the way don't flash by. */
+  /**
+   * A tap on a name goes straight there: the ones on the way don't flash by. It goes at once, as the words and the phone
+   * stand still anyway. The page stops on parts (scroll-snap-type in layout.css), and Safari would often take it back to
+   * the part it came from, so that's off for a moment.
+   */
   function show(n: number) {
     landed.current?.()
     jumping.current = true
+    const page = document.documentElement.style
+    page.scrollSnapType = 'none'
     const done = () => {
       jumping.current = false
+      page.scrollSnapType = ''
       clearTimeout(timer)
-      removeEventListener('scrollend', done)
     }
     const timer = setTimeout(done, JUMP_TAKES)
-    addEventListener('scrollend', done)
     landed.current = done
     setAt(n)
-    scrollToPart(steps.current!.children[n])
+    jumpToPart(steps.current!.children[n])
   }
 
   const place = (n: number) => (n === at ? 'on' : n < at ? 'was' : 'will')

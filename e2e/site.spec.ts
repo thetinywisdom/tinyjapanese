@@ -191,6 +191,22 @@ test('a tap on a name goes straight to that feature', async ({ page }) => {
   await expect(page.locator('.say.on h3')).toHaveText('Read and write all 208 kana')
 })
 
+test('a tap on any name leaves the page at that feature, also one tap right after the other', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 553 })
+  await page.goto(SITE)
+  const names = page.locator('.toc button')
+  const top = (n: number) => page.locator('[data-step]').nth(n).evaluate((step) => Math.round(step.getBoundingClientRect().top))
+  await page.locator('[data-step]').first().evaluate((step) => scrollTo({ top: step.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+  for (const n of [1, 8, 0, 4, 3, 7, 2]) {
+    await names.nth(n).evaluate((name: HTMLElement) => name.click())
+    expect.soft(await top(n), `name ${n + 1}, at once`).toBe(0)
+  }
+  await expect(page.locator('html')).toHaveAttribute('style', '')
+  await expect(page.locator('html')).toHaveCSS('scroll-snap-type', 'y mandatory')
+  expect(await top(2)).toBe(0)
+  await expect(page.locator('.say.on')).toHaveAttribute('data-name', 'Verb forms')
+})
+
 // A phone held sideways, low laptop windows, and phones and laptops at 200% zoom.
 for (const [width, height] of [[568, 320], [667, 331], [844, 340], [844, 390], [932, 390], [960, 440], [1024, 500], [1280, 599], [640, 316], [320, 400], [195, 332], [160, 284]]) {
   test(`at ${width} × ${height} the page scrolls down, the level check can be finished, and the features follow each other`, async ({ page }) => {
@@ -380,8 +396,8 @@ test('the arrow to the level check stays clear of the phone, the headline and th
     await page.evaluate(() => document.fonts.ready)
     const room = await page.evaluate(() => {
       const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
-      const line = box('.try svg'), drawn = box('.try g'), words = box('.try span'), phone = box('.lsn'), title = box('h1')
-      return { phone: line.left - phone.right, fromTop: phone.top - line.top, title: title.top - Math.max(drawn.bottom, words.bottom), words: words.left - line.right, edge: innerWidth - words.right, top: Math.min(line.top, words.top) }
+      const arrow = box('.try'), drawn = box('.try g'), words = box('.try span'), phone = box('.lsn'), title = box('h1')
+      return { phone: arrow.left - phone.right, fromTop: phone.top - arrow.top, title: title.top - Math.max(drawn.bottom, words.bottom), words: words.left - drawn.right, edge: innerWidth - words.right, top: Math.min(drawn.top, words.top) }
     })
     const at = `${width} × ${height}`
     expect.soft(Math.round(room.phone), at).toBe(9)
@@ -423,7 +439,11 @@ test('the arrow starts the level check, and it isn’t on a phone', async ({ pag
   const arrow = button(page, 'Try the level check')
   await expect(arrow).toHaveCSS('user-select', 'none')
   await expect(arrow).toHaveCSS('-webkit-tap-highlight-color', 'rgba(0, 0, 0, 0)')
-  await arrow.click()
+  // On the line itself, where it meets the loop. The line has room around it in its own picture: Safari leaves specks of what moves outside.
+  const line = (await page.locator('.try .ln').boundingBox())!
+  const picture = (await page.locator('.try svg').boundingBox())!
+  expect(Math.min(line.x - picture.x, line.y - picture.y, picture.x + picture.width - line.x - line.width)).toBeGreaterThanOrEqual(10)
+  await page.mouse.click(line.x + line.width * 0.3, line.y + line.height * 0.45)
   await expect(page.getByRole('heading', { name: /Read the kanji/ })).toBeFocused()
   await expect(arrow).toHaveCount(0)
   await page.setViewportSize({ width: 390, height: 664 })

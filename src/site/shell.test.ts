@@ -117,4 +117,12 @@ describe('the styles', () => {
     expect(layout).toContain('@supports (text-wrap:pretty){@media (max-width:899px){.bar:not(.dark)')
     expect(layout.match(/\.bar[^{}]*\{display:block\}/g)).toHaveLength(1)
   })
+
+  // What stands still over the steps grows when Safari's bar gets smaller. With a last step that doesn't, it rests too high on the last feature.
+  it('make the last step as tall as what stands still over it', () => {
+    const layout = read('./layout.css')
+    const height = /\.show\{[^}]*?(height:[^}]+)\}/.exec(layout)![1]
+    expect(height).toBe('height:100vh;height:100dvh')
+    expect(layout).toContain(`.steps > :last-child{${height}}`)
+  })
 })

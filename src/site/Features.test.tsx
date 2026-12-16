@@ -48,13 +48,31 @@ describe('Features', () => {
   it('goes straight to a name they tap, without the ones on the way', async () => {
     render(<Features phone={false} joined={false} onJoin={() => {}} />)
     await userEvent.click(screen.getByRole('button', { name: 'Progress' }))
-    expect(window.scrollTo).toHaveBeenCalledOnce()
+    expect(window.scrollTo).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ behavior: 'instant' }))
     expect(current()).toBe('Progress')
     await scrollTo(4)
     expect(current()).toBe('Progress')
-    act(() => void dispatchEvent(new Event('scrollend')))
+    await new Promise((done) => setTimeout(done, 420))
     await scrollTo(5)
     expect(current()).toBe('Review and Practice')
+  })
+
+  it('lets the page go to a name without stopping on a part, for 400ms after the last tap', () => {
+    vi.useFakeTimers()
+    const { unmount } = render(<Features phone={false} joined={false} onJoin={() => {}} />)
+    const snap = () => document.documentElement.style.scrollSnapType
+    const tap = (name: string) => act(() => screen.getByRole('button', { name }).click())
+    tap('Progress')
+    expect(snap()).toBe('none')
+    vi.advanceTimersByTime(300)
+    tap('Grammar')
+    vi.advanceTimersByTime(300)
+    expect(snap()).toBe('none')
+    vi.advanceTimersByTime(100)
+    expect(snap()).toBe('')
+    tap('Kana')
+    unmount()
+    expect(snap()).toBe('')
   })
 
   it('can be read in full by a screen reader, one after the other', () => {
