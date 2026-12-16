@@ -64,7 +64,7 @@ describe('step 1 on screen', () => {
     expect(screen.getByText('Train')).toBeVisible()
     expect(screen.getByText(/on its own/i)).toBeVisible()
     await click('Next')
-    expect(heading('You’re at the start so far')).toHaveFocus()
+    expect(heading('Your level after step 1: beginner')).toHaveFocus()
     await click('Next: Find the mistake')
     expect(heading(/Find the mistake/)).toHaveFocus()
   })
@@ -96,7 +96,7 @@ describe('step 2 on screen', () => {
     expect(screen.queryByText(/You tapped/)).toBeNull()
     expect(screen.getByRole('img', { name: 'Right' })).toBeVisible()
     expect(bare(screen.getByText(/The mistake:/))).toBe('The mistake: おもしろいでした。')
-    expect(bare(screen.getByText(/^It’s/))).toBe('It’s おもしろかったです。')
+    expect(bare(screen.getByText(/^It should be/))).toBe('It should be おもしろかったです。')
   })
 
   it('adds what they tapped when it was another piece', async () => {
@@ -130,18 +130,18 @@ describe('step 3 and the result on screen', () => {
     await click('Next')
     await click('Not yet')
     await click('Next')
-    expect(heading('You’re at about N5')).toHaveFocus()
+    expect(heading('Your level is about N5')).toHaveFocus()
     expect(screen.getByText('You can start with N4')).toBeVisible()
     expect(screen.getByText('+162')).toBeVisible()
     await click('Start again')
     expect(heading(/Read the kanji/)).toHaveFocus()
   })
 
-  it('says they’re at the start when nothing was read', async () => {
+  it('says they’re a beginner when nothing was read', async () => {
     await open()
     await click('Not yet')
     await click('Next')
-    expect(heading('You’re at the start')).toBeVisible()
+    expect(heading('You’re a beginner')).toBeVisible()
     expect(screen.getByText('You can start with kana or N5')).toBeVisible()
     expect(screen.getByText('+76')).toBeVisible()
   })

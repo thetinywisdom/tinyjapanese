@@ -114,7 +114,7 @@ export function Home() {
       <main>
         <section className="first" ref={top} aria-label="Komichi">
           <div className="words">
-            <h1>Learn Japanese from where you are</h1>
+            <h1>Learn Japanese at your level</h1>
             <p className="what">{phone ? 'An iPhone app' : 'An iPhone app for learning Japanese'}</p>
             <JoinForm signup={signup} place="top" phone={phone} fieldRef={topField} />
           </div>
@@ -131,7 +131,7 @@ export function Home() {
         <section className="last" ref={end} aria-labelledby="beta">
           <Logo />
           <div className="bottom">
-            <h2 id="beta">Get an invite to the iPhone beta</h2>
+            <h2 id="beta">Get an invite to the Komichi beta</h2>
             <p className="sub">{phone ? 'It’s free and needs iOS 18 or later.' : 'The beta is free. It’s for iPhones with iOS 18 or later.'}</p>
             <JoinForm signup={signup} place="end" phone={phone} fieldRef={endField} />
           </div>

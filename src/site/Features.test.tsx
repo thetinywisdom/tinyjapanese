@@ -41,7 +41,7 @@ describe('Features', () => {
     render(<Features phone={false} joined={false} onJoin={() => {}} />)
     await scrollTo(3)
     expect(current()).toBe('Kanji')
-    expect(shown()).toEqual(['Kanji you can picture'])
+    expect(shown()).toEqual(['Remember kanji with your imagination'])
     expect(document.querySelector('.screens .on')).toHaveAttribute('alt', FEATURES[3].alt)
   })
 

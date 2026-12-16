@@ -35,18 +35,18 @@ export const WORDS: Word[][] = [
   [word('過[か]去[こ]', 'かこ', 'かきょ、かっこ、かこう', 'The past', '去 is きょ in 去年 (きょねん). In 過去, it’s こ.'),
     word('平[びょう]等[どう]', 'びょうどう', 'へいとう、びょうとう、へいどう', 'Equality', '平 is へい in 平和 (へいわ). In 平等, it’s びょう.')],
   [word('雨[あま]戸[ど]', 'あまど', 'あめど、あまと、あめと', 'Storm shutter', '雨 is あめ on its own. At the start of some words, it’s あま.'),
-    word('頭[ず]脳[のう]', 'ずのう', 'とうのう、ずの、あたまのう', 'Brains', '頭 is とう in 先頭 (せんとう). In 頭脳, it’s ず.')],
-  [word('内[うち]訳[わけ]', 'うちわけ', 'ないやく、うちやく、ないわけ', 'Breakdown of costs', 'Both kanji use their Japanese readings here: うち and わけ.'),
+    word('頭[ず]脳[のう]', 'ずのう', 'とうのう、ずの、あたまのう', 'Intelligence', '頭 is とう in 先頭 (せんとう). In 頭脳, it’s ず.')],
+  [word('内[うち]訳[わけ]', 'うちわけ', 'ないやく、うちやく、ないわけ', 'The parts of a total', 'Both kanji use their Japanese readings here: うち and わけ.'),
     word('秩[ちつ]序[じょ]', 'ちつじょ', 'しつじょ、ちつじょう、ちじょ', 'Order, discipline', '秩 is ちつ. 序 is じょ, as in 順序 (じゅんじょ).')],
 ]
 
 /** Step 2. One text for each level, each with one mistake. */
 export const MISTAKES: Mistake[] = [
   mistake('きのう、/友[とも]達[だち]と/映[えい]画[が]を/見[み]ました。/とても/おもしろいでした。', 5, 'おもしろかったです。', 'Yesterday I watched a movie with a friend. It was very interesting.', 'For the past, い-\u2060adjectives change their own ending: おもしろい → おもしろかった.'),
-  mistake('あしたは/日[にち]曜[よう]日[び]だから、/あの/店[みせ]は/人[ひと]が/多[おお]いだと思[おも]います。', 5, '多[おお]いと思[おも]います。', 'Tomorrow is Sunday, so I think that shop will have a lot of people.', 'Before と思[おも]います, an い-\u2060adjective doesn’t take だ. A noun does: 日[にち]曜[よう]日[び]だと思[おも]います.'),
-  mistake('このスープを/飲[の]んだたびに、/母[はは]の/台[だい]所[どころ]を/思[おも]い出[だ]します。', 1, '飲[の]むたびに、', 'Every time I drink this soup, I remember my mother’s kitchen.', 'たびに follows the dictionary form, also when you talk about the past: 飲[の]むたびに.'),
+  mistake('あしたは/日[にち]曜[よう]日[び]だから、/あの/店[みせ]は/人[ひと]が/多[おお]いだと思[おも]います。', 5, '多[おお]いと思[おも]います。', 'Tomorrow is Sunday, so I think that shop will have a lot of people.', 'Before と思[おも]います, don’t add だ to an い-\u2060adjective. Add だ to a noun: 日[にち]曜[よう]日[び]だと思[おも]います.'),
+  mistake('このスープを/飲[の]んだたびに、/母[はは]の/台[だい]所[どころ]を/思[おも]い出[だ]します。', 1, '飲[の]むたびに、', 'Every time I drink this soup, I remember my mother’s kitchen.', 'たびに comes after the dictionary form, also when you talk about the past: 飲[の]むたびに.'),
   mistake('台[たい]風[ふう]が/近[ちか]づいたため、/花[はな]火[び]大[たい]会[かい]を/中[ちゅう]止[し]しざるを得[え]なかった。', 3, '中[ちゅう]止[し]せざるを得[え]なかった。', 'A typhoon was coming, so they had no choice but to cancel the fireworks festival.', 'Before ざるを得[え]ない, する becomes せ: 中[ちゅう]止[し]せざるを得[え]ない.'),
-  mistake('睡[すい]眠[みん]が/健[けん]康[こう]に/欠[か]かせないことは、/今[いま]さら/言[い]ったまでもない。', 4, '言[い]うまでもない。', 'It goes without saying that sleep is essential for good health.', 'までもない follows the dictionary form: 言[い]うまでもない.'),
+  mistake('睡[すい]眠[みん]が/健[けん]康[こう]に/欠[か]かせないことは、/今[いま]さら/言[い]ったまでもない。', 4, '言[い]うまでもない。', 'I don’t need to tell you that sleep is essential for good health.', 'までもない comes after the dictionary form: 言[い]うまでもない.'),
 ]
 
 /** Step 3. The same thing, said the way each level would say it. */

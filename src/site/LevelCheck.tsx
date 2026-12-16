@@ -191,7 +191,7 @@ function FindTheMistake({ state, go, landing }: Props & Landing) {
               The mistake: <Japanese parts={q.pieces[q.mistake]} />
             </p>
             <p className="bsay">
-              It’s <Japanese parts={q.fix} />
+              It should be <Japanese parts={q.fix} />
             </p>
             <Reason parts={q.why} />
           </div>
@@ -257,14 +257,15 @@ function ReadTheSentence({ state, go, landing }: Props & Landing) {
 }
 
 /** "about N4". 0 is below N5, and the page never says that. */
-const youAreAt = (level: number) => (level === 0 ? 'You’re at the start' : `You’re at about ${LEVELS[level - 1]}`)
+const about = (level: number) => `about ${LEVELS[level - 1]}`
 
 function Between({ state, go, landing }: Props & Landing) {
+  const level = overallLevel(state.levels)
   return (
     <>
       <div className="mid">
         <h2 className="res" ref={landing} tabIndex={-1}>
-          {youAreAt(overallLevel(state.levels))} so far
+          Your level after step {state.step}: {level === 0 ? 'beginner' : about(level)}
         </h2>
       </div>
       <Next go={go}>Next: {NAMES[(state.step + 1) as Step]}</Next>
@@ -279,7 +280,7 @@ function Result({ state, go, landing, onJoin }: Props & Landing) {
     <>
       <div className="mid end">
         <h2 className="res" ref={landing} tabIndex={-1}>
-          {youAreAt(level)}
+          {level === 0 ? 'You’re a beginner' : `Your level is ${about(level)}`}
         </h2>
         <div className="card">
           <b>{level === 0 ? 'You can start with kana or N5' : `You can start with ${start.level}`}</b>

@@ -23,7 +23,7 @@ const check = () => within(screen.getByRole('region', { name: 'Find your level' 
 describe('Home on a computer', () => {
   it('opens with what Komichi is, the sign-up and the level check', () => {
     open(false)
-    expect(screen.getByRole('heading', { level: 1, name: 'Learn Japanese from where you are' })).toBeVisible()
+    expect(screen.getByRole('heading', { level: 1, name: 'Learn Japanese at your level' })).toBeVisible()
     expect(screen.getByText('An iPhone app for learning Japanese')).toBeVisible()
     expect(check().getByRole('heading', { name: 'Find your level' })).toBeVisible()
     expect(check().getByText('Do you want to know how much Japanese you can read?')).toBeVisible()
@@ -49,7 +49,7 @@ describe('Home on a computer', () => {
 
   it('ends with the beta, what it needs, and a second form', () => {
     open(false)
-    const end = within(screen.getByRole('region', { name: 'Get an invite to the iPhone beta' }))
+    const end = within(screen.getByRole('region', { name: 'Get an invite to the Komichi beta' }))
     expect(end.getByText('The beta is free. It’s for iPhones with iOS 18 or later.')).toBeVisible()
     expect(end.getByRole('textbox', { name: 'Your email' })).toBeVisible()
   })

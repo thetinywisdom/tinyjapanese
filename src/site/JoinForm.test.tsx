@@ -46,18 +46,18 @@ describe('JoinForm', () => {
   it('says which emails people get: under the form on desktop', () => {
     render(<Both />)
     for (const place of ['top', 'end'] as const) {
-      expect(at(place).getByText('The app isn’t out yet. Komichi will email you a beta invite, updates and news of paid plans.')).toBeVisible()
-      expect(at(place).queryByText(/one offer/)).toBeNull()
+      expect(at(place).getByText('You can’t download the app yet. Komichi will email you a beta invite, short updates about the beta, and news about paid plans.')).toBeVisible()
+      expect(at(place).queryByText(/special offer/)).toBeNull()
     }
   })
 
   it('says which emails people get: above the field on a phone, with a shorter button', () => {
     render(<Both phone />)
     for (const place of ['top', 'end'] as const) {
-      const line = at(place).getByText('Komichi will email you a beta invite, short updates and one offer.')
+      const line = at(place).getByText('Komichi will email you a beta invite, short updates and one special offer.')
       expect(line.compareDocumentPosition(field(place)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
       expect(at(place).getByRole('button', { name: 'Join waitlist' })).toBeVisible()
-      expect(at(place).queryByText(/isn’t out yet/)).toBeNull()
+      expect(at(place).queryByText(/can’t download the app yet/)).toBeNull()
     }
   })
 
@@ -144,7 +144,7 @@ describe('JoinForm', () => {
     render(<Both />)
     await userEvent.type(field(), 'name@example.com{Enter}')
     answer(new Response('{"ok":false}', { status: 502 }))
-    expect(await at('top').findByText('Komichi didn’t get your email')).toBeVisible()
+    expect(await at('top').findByText('Komichi didn’t get your email address')).toBeVisible()
     expect(at('top').getByRole('status')).toHaveTextContent('Check your internet, wait a minute, then try again. If it still doesn’t work, write to support@getkomichi.com.')
     expect(at('top').getByRole('link', { name: 'support@getkomichi.com' })).toHaveAttribute('href', 'mailto:support@getkomichi.com')
     expect(at('end').getByRole('status')).toBeEmptyDOMElement()

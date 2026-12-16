@@ -36,7 +36,7 @@ export function JoinForm({ signup: { email, state, place: used, type, submit }, 
   const message = `message-${place}`
   return (
     <section className="join" ref={section} aria-label="Join the waitlist">
-      {phone && <p className="mails">Komichi will email you a beta invite, short updates and one offer.</p>}
+      {phone && <p className="mails">Komichi will email you a beta invite, short updates and one special offer.</p>}
       <form
         noValidate
         onSubmit={(event: FormEvent<HTMLFormElement>) => {
@@ -71,11 +71,11 @@ export function JoinForm({ signup: { email, state, place: used, type, submit }, 
         {here && state === 'incomplete' && 'This email doesn’t look complete. It should look like name@example.com.'}
         {here && state === 'failed' && (
           <>
-            <b>Komichi didn’t get your email</b> Check your internet, wait a minute, then try again. If it still doesn’t work, write to {SUPPORT}.
+            <b>Komichi didn’t get your email address</b> Check your internet, wait a minute, then try again. If it still doesn’t work, write to {SUPPORT}.
           </>
         )}
       </div>
-      {!phone && <p className="note">The app isn’t out yet. Komichi will email you a beta invite, updates and news of paid plans.</p>}
+      {!phone && <p className="note">You can’t download the app yet. Komichi will email you a beta invite, short updates about the beta, and news about paid plans.</p>}
     </section>
   )
 }

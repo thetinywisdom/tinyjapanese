@@ -51,8 +51,8 @@ export const FEATURES: Feature[] = [
   },
   {
     name: 'Kanji',
-    title: 'Kanji you can picture',
-    text: 'Each N5 and N4 kanji has a short line to imagine, to help you remember its meaning.',
+    title: 'Remember kanji with your imagination',
+    text: 'Each N5 and N4 kanji has a short text that helps you imagine its meaning and remember it.',
     tiles: tiles('時:m 晴:l'),
     screen: kanji,
     alt: 'The kanji 時, time or hour. Imagine a temple bell that rings as the sun moves: it tells the time.',
@@ -67,7 +67,7 @@ export const FEATURES: Feature[] = [
   },
   {
     name: 'Review and Practice',
-    title: 'Review before you forget',
+    title: 'Review what you learned before you forget it',
     text: 'Review brings back what you’re most likely to forget, up to 10 at a time. In Practice, you choose what to work on.',
     tiles: tiles('一:l 二:l 三:l'),
     screen: today,
@@ -76,7 +76,7 @@ export const FEATURES: Feature[] = [
   {
     name: 'Progress',
     title: 'See what you’ve learned',
-    text: 'Every kana, kanji and word is a tile that fills in as you learn it.',
+    text: 'Every kana, kanji and word is a tile. Its color changes as you learn it.',
     tiles: tiles('木:m 時:l 魚:n'),
     screen: wall,
     alt: 'All N5 kanji as tiles. The ones you’ve learned are filled in.',
@@ -91,7 +91,7 @@ export const FEATURES: Feature[] = [
   },
   {
     name: 'Find your level',
-    title: 'Start where you are',
+    title: 'Start at your level',
     text: 'A level check finds your level, and your lessons start there.',
     tiles: tiles('日:m 花:l 馬:n'),
     screen: level,

@@ -38,7 +38,7 @@ for (const [width, height] of [[1440, 790], [390, 664]]) {
     await field(page).fill('learner@example.com')
     await field(page).press('Enter')
     const message = page.getByRole('status').first()
-    await expect(message).toContainText('Komichi didn’t get your email')
+    await expect(message).toContainText('Komichi didn’t get your email address')
     await expect(message).toBeInViewport({ ratio: 1 })
     await expect(field(page)).toHaveValue('learner@example.com')
     await field(page).press('Enter')
@@ -68,14 +68,14 @@ test('the level check runs to a result with the keyboard alone', async ({ page }
   await expect(page.locator('.stair .ask', { hasText: '台風' })).toBeVisible()
   await press('Not sure')
   await press('Next')
-  await expect(page.getByRole('heading', { name: 'You’re at about N5 so far' })).toBeFocused()
+  await expect(page.getByRole('heading', { name: 'Your level after step 1: about N5' })).toBeFocused()
   await press('Next: Find the mistake')
   await press('Skip step 2')
   await press('I can read it')
   await press('Next')
   await press('Not yet')
   await press('Next')
-  await expect(page.getByRole('heading', { name: 'You’re at about N5' })).toBeFocused()
+  await expect(page.getByRole('heading', { name: 'Your level is about N5' })).toBeFocused()
   await expect(page.getByText('You can start with N4')).toBeVisible()
 })
 
@@ -218,6 +218,21 @@ for (const [width, height] of [[568, 320], [667, 331], [844, 340], [844, 390], [
     }
   })
 }
+
+test('on every phone, the words of a feature stay clear of the list above them and the screen below', async ({ page }) => {
+  // Without motion, the words that wait for their turn are already in their place.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [width, height] of [[320, 568], [340, 640], [341, 640], [360, 640], [375, 553], [390, 664], [430, 739]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    await page.evaluate(() => document.fonts.ready)
+    const gaps = await page.evaluate(() => {
+      const box = (selector: string, part: ParentNode = document) => part.querySelector(selector)!.getBoundingClientRect()
+      return [...document.querySelectorAll('.say')].flatMap((say) => [box('h3', say).top - box('.toc').bottom, box('.show .screens').top - box('p', say).bottom])
+    })
+    expect.soft(Math.min(...gaps), `${width} × ${height}`).toBeGreaterThanOrEqual(8)
+  }
+})
 
 test('every button with words is as tall as the next', async ({ page }) => {
   for (const [width, height] of [[390, 664], [320, 568], [844, 390], [1440, 810]]) {

@@ -164,22 +164,25 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .lsn{gap:16px;min-width:0}.stair{margin-inline:calc(var(--side)*-1)}
   .result .mid{margin-block:auto}
 
-  .show{display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 20px}
+  /* --words: the room for a title and its text, 2 and 3 lines at most */
+  .show{--words:124px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0 20px}
   .side{display:contents}.names{width:calc(100% + var(--side)*2);flex:none}
   .names h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .toc{position:relative;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#0000,#000 40px,#000 calc(100% - 40px),#0000);mask:linear-gradient(90deg,#0000,#000 40px,#000 calc(100% - 40px),#0000)}.toc::-webkit-scrollbar{display:none}
   .toc ol{display:flex;gap:4px;width:max-content;padding-inline:50vw}
   .toc button{height:48px;padding:0 18px;border-radius:24px;transition:background-color var(--motion-quick)}.toc button:focus-visible{outline-offset:-3px}
   .toc button[aria-current=true]{background:color-mix(in srgb,currentColor 18%,transparent)}
-  .swaps{flex:none;width:100%;height:124px}.say{align-items:center;gap:4px;text-align:center}.marks{display:none}
+  .swaps{flex:none;width:100%;height:var(--words)}.say{align-items:center;gap:4px;text-align:center}.marks{display:none}
   .say h3{font:var(--type-heading);word-spacing:var(--type-heading-word-space)}
-  .belt{flex:1;min-height:0;display:grid;place-items:start center;width:100%}.screens{--pw:clamp(120px,calc((100dvh - 220px)*.4493),340px)}
+  .belt{flex:1;min-height:0;display:grid;place-items:start center;width:100%}.screens{--pw:clamp(120px,calc((100dvh - 96px - var(--words))*.4493),340px)}
 
   .last{padding:24px 0 calc(72px + var(--under));align-items:center;gap:26px}.last .brand{zoom:.85}
   .bottom{width:100%;max-width:440px;padding:28px 12px 20px;background:var(--color-sticker-surface);border-radius:var(--radius-sticker);box-shadow:var(--shadow-sticker)}
   .last h2{font-size:28px;line-height:32px}.sub{text-wrap:balance}.last .join{margin-top:12px}
   .foots{position:absolute;inset:auto 0 0;justify-content:center;padding-bottom:calc(28px + var(--under))}
 }
+/* the narrowest phones: the text takes 4 lines */
+@media (max-width:340px){.show{--words:148px}}
 @media (max-height:650px){.answer.short{min-height:58px;padding:12px}.sent{line-height:36px}}
 /* small phones, such as an iPhone SE */
 @media (max-width:899px) and (max-height:650px){
@@ -265,6 +268,6 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .ltop{flex-wrap:wrap;justify-content:center;gap:0 16px}.answers2{gap:8px}.lsn .card{padding-inline:12px}
   .page{--side:12px}.what{white-space:normal}.brandbar .klogo,.last .klogo{zoom:.6}.join .btn,.lsn .under > .btn,.cue{white-space:normal}.cue{padding:0 4px;width:max-content;max-width:100%}
   .stair.all{--ts:.65;--step:32px;--rise:6px}.stair.one{--ts:1.1;--step:60px;--rise:8px;--wk:20px;--wr:12px}
-  .why .nb{white-space:normal}.samples{flex-wrap:wrap}.res{font-size:22px;line-height:28px}.last h2{font-size:22px;line-height:28px}.foots{gap:16px}
+  .why .nb{white-space:normal}.samples{flex-wrap:wrap}.res,.last h2,.swaps .say h3{font-size:22px;line-height:28px}.foots{gap:16px}
   .lsn .brow3{display:flex;flex-wrap:wrap;justify-content:center}.lsn .brow3 > :empty{display:none}
 }
