@@ -219,6 +219,31 @@ for (const [width, height] of [[568, 320], [667, 331], [844, 340], [844, 390], [
   })
 }
 
+test('the headline never breaks inside "at your level", also where the browser doesn’t even out the lines', async ({ page }) => {
+  for (const [width, height] of [[160, 284], [320, 568], [375, 553], [390, 664], [430, 739], [844, 390], [1440, 810]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    await page.addStyleTag({ content: ':root{--even-lines:wrap!important}' })
+    await page.evaluate(() => document.fonts.ready)
+    const { tops, over } = await page.evaluate(() => {
+      const h1 = document.querySelector('h1')!
+      const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT)
+      const letters: { top: number; right: number }[] = []
+      while (walk.nextNode())
+        for (let i = 0; i < walk.currentNode.textContent!.length; i++) {
+          const range = document.createRange()
+          range.setStart(walk.currentNode, i)
+          range.setEnd(walk.currentNode, i + 1)
+          const box = range.getBoundingClientRect()
+          if (box.width) letters.push({ top: Math.round(box.top), right: box.right })
+        }
+      return { tops: letters.slice(-'at your level'.length).map((l) => l.top), over: Math.max(...letters.map((l) => l.right)) - innerWidth }
+    })
+    expect.soft(new Set(tops).size, `${width} × ${height}`).toBe(1)
+    expect.soft(over, `${width} × ${height}`).toBeLessThanOrEqual(0)
+  }
+})
+
 test('on every phone, the words of a feature stay clear of the list above them and the screen below', async ({ page }) => {
   // Without motion, the words that wait for their turn are already in their place.
   await page.emulateMedia({ reducedMotion: 'reduce' })

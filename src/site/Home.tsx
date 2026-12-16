@@ -114,7 +114,7 @@ export function Home() {
       <main>
         <section className="first" ref={top} aria-label="Komichi">
           <div className="words">
-            <h1>Learn Japanese at your level</h1>
+            <h1>Learn Japanese <span className="nb">at your level</span></h1>
             <p className="what">{phone ? 'An iPhone app' : 'An iPhone app for learning Japanese'}</p>
             <JoinForm signup={signup} place="top" phone={phone} fieldRef={topField} />
           </div>
