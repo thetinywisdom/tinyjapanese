@@ -966,6 +966,58 @@ test('in a low window, where the features follow each other, Progress shows one 
   expect((await progressShows(page)).current).toBe(before)
 })
 
+for (const [width, height] of [[1440, 900], [1280, 633], [1024, 600], [2560, 1440]] as const) {
+  test(`at ${width} × ${height} a click anywhere on the phone's start screen starts the level check, and there's no Not now`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    const screenPart = page.locator('.quiz .lsn')
+    const started = () => expect(page.getByText('Step 1 of 3')).toBeVisible()
+    for (const [part, click] of [
+      ['a stone', () => page.locator('.stair .stone').nth(2).click()],
+      ['the title', () => page.locator('.ask1 .qt').click()],
+      // Between the words and the button.
+      ['an empty part', async () => {
+        const at = await page.evaluate(() => {
+          const lsn = document.querySelector('.quiz .lsn')!.getBoundingClientRect()
+          const words = document.querySelector('.ask1 .get')!.getBoundingClientRect(), button = document.querySelector('.ask1 .btn')!.getBoundingClientRect()
+          return { x: lsn.left + 24, y: (words.bottom + button.top) / 2 }
+        })
+        expect(await page.evaluate(({ x, y }) => document.elementFromPoint(x, y)!.matches('.ask1, .two, .lsn'), at)).toBe(true)
+        await page.mouse.click(at.x, at.y)
+      }],
+    ] as const) {
+      await page.goto(SITE)
+      await expect(page.getByRole('button', { name: 'Not now' })).toHaveCount(0)
+      expect.soft(await screenPart.evaluate((el) => getComputedStyle(el).cursor), part).toBe('pointer')
+      await click()
+      await started()
+      expect.soft(await screenPart.evaluate((el) => getComputedStyle(el).cursor), `${part}, after`).not.toBe('pointer')
+    }
+  })
+}
+
+test('on the start screen, the keyboard reaches "Find my level" once and starts the check with it', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(SITE)
+  const stops: string[] = []
+  for (let n = 0; n < 12; n++) {
+    await page.keyboard.press('Tab')
+    stops.push(await page.evaluate(() => (document.activeElement!.closest('.quiz') ? document.activeElement!.textContent || document.activeElement!.className : '')))
+  }
+  expect(stops.filter(Boolean)).toEqual(['Find my level'])
+  await button(page, 'Find my level').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Step 1 of 3')).toBeVisible()
+})
+
+test('a phone opens at the first question, with no start screen and no Not now', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 })
+  await page.goto(SITE)
+  await expect(page.getByText('Step 1 of 3')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Find my level' })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: 'Not now' })).toHaveCount(0)
+})
+
 // Phones don't show the tiles.
 for (const [width, height] of [[2560, 1440], [1440, 900], [1280, 633], [1024, 600]] as const) {
   test(`at ${width} × ${height} the text of every tile in What's in the app stays inside its tile, きゃ on one line`, async ({ page }) => {

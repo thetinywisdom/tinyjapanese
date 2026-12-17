@@ -55,7 +55,7 @@ export function Home() {
   const signup = useSignup()
   const joined = signup.state === 'joined'
   const [check, go] = useReducer(next, FIRST)
-  const [stage, setStage] = useState<'asking' | 'notNow' | 'started'>('asking')
+  const [started, setStarted] = useState(false)
 
   const page = useRef<HTMLDivElement>(null)
   const top = useRef<HTMLElement>(null)
@@ -83,35 +83,24 @@ export function Home() {
     field?.focus({ preventScroll: true })
   }
   // A phone starts at the first question, and turned sideways it can be wide enough for the other layout.
-  const waiting = !phone && stage !== 'started' && check === FIRST
+  const waiting = !phone && !started && check === FIRST
   const toFeatures = <Cue onClick={() => goTo(features.current)}>What’s in the app</Cue>
   const levelCheck = (
     <LevelCheck
       check={check}
       go={go}
       sectionRef={level}
+      onStart={waiting ? () => setStarted(true) : undefined}
       start={
         !waiting ? null : (
           <div className="ask1">
             <h2 className="qt">Find your level</h2>
-            {stage === 'asking' && <p className="q">Do you want to know how much Japanese you can read?</p>}
+            <p className="q">Do you want to know how much Japanese you can read?</p>
             <p className="get">In 3 short steps, you’ll see your level, such as “about N4”.</p>
             <div className="two">
-              <button type="button" className="btn" onClick={() => setStage('started')}>
+              <button type="button" className="btn" onClick={() => setStarted(true)}>
                 Find my level
               </button>
-              {stage === 'asking' && (
-                <button
-                  type="button"
-                  className="txtbtn"
-                  onClick={() => {
-                    setStage('notNow')
-                    topField.current?.focus()
-                  }}
-                >
-                  Not now
-                </button>
-              )}
             </div>
           </div>
         )
@@ -136,7 +125,7 @@ export function Home() {
             <JoinForm signup={signup} place="top" phone={phone} fieldRef={topField} />
           </div>
           {phone ? <Cue onClick={() => goTo(level.current)}>Find your level</Cue> : levelCheck}
-          {waiting && stage === 'asking' && <TryArrow onClick={() => setStage('started')} />}
+          {waiting && <TryArrow onClick={() => setStarted(true)} />}
           {!phone && toFeatures}
         </section>
         {phone && (

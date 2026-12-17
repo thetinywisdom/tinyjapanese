@@ -31,6 +31,11 @@ type CheckProps = {
   go: Dispatch<Action>
   /** What shows under the row of levels before they start. null once they have. */
   start?: ReactNode
+  /**
+   * With the start screen: a click anywhere on it starts, as "Find my level" does (Brian, Dec 17). The button stays the
+   * one way for the keyboard and screen readers.
+   */
+  onStart?: () => void
   /** Adds a way to the sign-up under the result. */
   join?: Join
   sectionRef?: Ref<HTMLElement>
@@ -46,7 +51,7 @@ function entrance(was: State, now: State, afterHop: boolean): Entrance | null {
 }
 
 /** The row of levels, then the 3 steps and the result. The rules are in rules.ts. */
-export function LevelCheck({ check, go: act, start = null, join, sectionRef }: CheckProps) {
+export function LevelCheck({ check, go: act, start = null, onStart, join, sectionRef }: CheckProps) {
   const landing = useRef<HTMLElement & HTMLDivElement & HTMLHeadingElement>(null)
   const quiz = useRef<HTMLDivElement>(null)
   const { step, view, at, word } = check
@@ -105,7 +110,7 @@ export function LevelCheck({ check, go: act, start = null, join, sectionRef }: C
   const looks = !started ? 'op' : view === 'between' || view === 'result' ? view : `s${step}`
   return (
     <section className={`quiz ${looks}`} ref={sectionRef} tabIndex={-1} aria-label="Find your level">
-      <div className="lsn" ref={quiz}>
+      <div className={onStart ? 'lsn tostart' : 'lsn'} ref={quiz} onClick={onStart}>
         {started && (
           <p className="ltop">
             <span>Find your level</span>

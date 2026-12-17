@@ -37,14 +37,38 @@ describe('Home on a computer', () => {
     expect(screen.getByText('Step 1 of 3')).toBeVisible()
   })
 
-  it('puts them in the email field on "Not now", and can still start', async () => {
+  it('has "Find my level" as its one button, and no "Not now"', () => {
     open(false)
-    await userEvent.click(button('Not now'))
-    expect(fields()[0]).toHaveFocus()
-    expect(screen.queryByText('Do you want to know how much Japanese you can read?')).toBeNull()
+    expect(check().getAllByRole('button').map((b) => b.textContent)).toEqual(['Find my level'])
     expect(screen.queryByRole('button', { name: 'Not now' })).toBeNull()
+  })
+
+  for (const [part, find] of [
+    ['a stone', () => document.querySelector('.stair .stone')!],
+    ['the title', () => check().getByRole('heading', { name: 'Find your level' })],
+    ['an empty part of its screen', () => document.querySelector('.quiz .lsn')!],
+  ] as const) {
+    it(`starts step 1 on a tap on ${part}`, async () => {
+      open(false)
+      await userEvent.click(find())
+      expect(screen.getByRole('heading', { name: /Read the kanji/ })).toHaveFocus()
+      expect(screen.getByText('Step 1 of 3')).toBeVisible()
+    })
+  }
+
+  it('starts step 1 from the keyboard on "Find my level"', async () => {
+    open(false)
+    button('Find my level').focus()
+    await userEvent.keyboard('{Enter}')
+    expect(screen.getByRole('heading', { name: /Read the kanji/ })).toHaveFocus()
+  })
+
+  it('takes a tap on the question as an answer once step 1 runs, and starts nothing again', async () => {
+    open(false)
     await userEvent.click(button('Find my level'))
+    await userEvent.click(document.querySelector('.quiz .lsn')!)
     expect(screen.getByText('Step 1 of 3')).toBeVisible()
+    expect(document.querySelector('.quiz .lsn')).not.toHaveClass('tostart')
   })
 
   it('starts step 1 on the arrow too, and then the arrow is gone', async () => {
@@ -55,8 +79,8 @@ describe('Home on a computer', () => {
     expect(screen.queryByRole('button', { name: 'Try the level check' })).toBeNull()
   })
 
-  it('has no arrow after "Find my level" or "Not now"', async () => {
-    for (const name of ['Find my level', 'Not now']) {
+  it('has no arrow after "Find my level"', async () => {
+    for (const name of ['Find my level']) {
       open(false)
       await userEvent.click(button(name))
       expect(screen.queryByRole('button', { name: 'Try the level check' })).toBeNull()
