@@ -4,7 +4,7 @@ import { sendSignup } from './signup'
 
 /** The form is on the page twice: at the top and at the end. */
 export type Place = 'top' | 'end'
-export type SignupState = 'ready' | 'empty' | 'incomplete' | 'sending' | 'failed' | 'joined'
+export type SignupState = 'ready' | 'empty' | 'incomplete' | 'sending' | 'busy' | 'failed' | 'joined'
 
 /** One sign-up for both forms: they share the email, and a message shows only at the form that was used. */
 export function useSignup() {
@@ -30,7 +30,7 @@ export function useSignup() {
         return false
       }
       setState('sending')
-      void sendSignup(clean, website).then((joined) => setState(joined ? 'joined' : 'failed'))
+      void sendSignup(clean, website).then(setState)
       return true
     },
   }

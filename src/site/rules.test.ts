@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FIRST, type Action, type Check, next, overallLevel, startLevelAfter } from './rules'
+import { closerTo, FIRST, type Action, type Check, levelToShow, next, overallLevel, startLevelAfter } from './rules'
 import { MISTAKES, WORDS } from './content'
 
 const run = (actions: Action[], from: Check = FIRST) => actions.reduce(next, from)
@@ -146,6 +146,117 @@ describe('back and start again', () => {
 
   it('clears everything on "Start again"', () => {
     expect(run([SKIP, SKIP, NOT_YET, NEXT, { type: 'again' }])).toEqual(FIRST)
+  })
+})
+
+/** Reads `levels` sentences in step 3, then not the next one. */
+const step3 = (levels: number, from: Check) => run([...times(levels, READ, NEXT), ...(levels === 5 ? [] : [NOT_YET, NEXT])], from)
+/** Misses step 2 until it ends. */
+const missStep2 = (from: Check) => {
+  let s = from
+  while (s.view === 'question') s = next(next(s, NOT_SURE), NEXT)
+  return s
+}
+
+describe('gold', () => {
+  it('comes in step 1 when both words of a level are right, with the answer itself', () => {
+    let s = next(FIRST, { type: 'pick', reading: 'でんしゃ' })
+    expect(s.gold).toBe(0)
+    s = run([NEXT, { type: 'pick', reading: 'がっこう' }], s)
+    expect(s).toMatchObject({ view: 'answer', gold: 1 })
+  })
+
+  it('stays after "Skip step" in the middle of step 1, and counts', () => {
+    let s: Check = FIRST
+    for (let i = 0; i < 4; i++) s = run([{ type: 'pick', reading: WORDS[s.at][s.word].right }, NEXT], s)
+    s = next(s, SKIP)
+    expect(s).toMatchObject({ step: 2, gold: 2, levels: [null, null, null] })
+    s = missStep2(s)
+    expect(levelToShow(s)).toBe(2)
+    expect(levelToShow(step3(0, next(s, NEXT)))).toBe(2)
+  })
+
+  it('never comes from step 2 alone, whose level still shows until step 3', () => {
+    let s = next(FIRST, SKIP)
+    for (let i = 0; i < 3; i++) s = next(find(s), NEXT)
+    s = next(miss(s), NEXT)
+    expect(s).toMatchObject({ view: 'between', gold: 0, levels: [null, 3, null] })
+    expect(levelToShow(s)).toBe(3)
+    s = step3(2, next(s, NEXT))
+    expect(s).toMatchObject({ view: 'result', gold: 2 })
+    expect(levelToShow(s)).toBe(2)
+  })
+
+  it('needs two steps that agree after step 1', () => {
+    let s = next(step1(1), NEXT)
+    for (let i = 0; i < 3; i++) s = next(find(s), NEXT)
+    expect(s.gold).toBe(1)
+    s = next(next(miss(s), NEXT), NEXT)
+    expect(s).toMatchObject({ step: 3, gold: 1, levels: [1, 3, null] })
+    s = run([READ, NEXT, READ], s)
+    expect(s.gold).toBe(2)
+    expect(step3(3, next(s, NEXT)).gold).toBe(3)
+  })
+
+  it('comes from step 3 alone when no other step is finished', () => {
+    expect(step3(3, run([SKIP, SKIP]))).toMatchObject({ view: 'result', gold: 3 })
+  })
+
+  it('stays when a step is done again, and goes away only on "Start again"', () => {
+    const again = run([NEXT, BACK], step1(3))
+    expect(again).toMatchObject({ step: 1, gold: 3, levels: [null, null, null] })
+    expect(step1(1, again).gold).toBe(3)
+    expect(next(again, { type: 'again' }).gold).toBe(0)
+  })
+
+  it('never goes down or jumps, and always gives the level of the title, in 3000 random games', () => {
+    let seed = 7
+    const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+    for (let game = 0; game < 3000; game++) {
+      let s: Check = FIRST
+      let simple = true
+      const skill = random()
+      for (let i = 0; i < 200 && s.view !== 'result'; i++) {
+        const right = random() < skill
+        const way = random()
+        const action: Action =
+          s.view !== 'question' ? NEXT
+          : way < 0.03 ? SKIP
+          : way < 0.05 ? BACK
+          : s.step === 1 ? { type: 'pick', reading: right ? WORDS[s.at][s.word].right : 'x' }
+          : s.step === 2 ? { type: 'tap', piece: right ? MISTAKES[s.at].mistake : -1 }
+          : { type: 'canRead', yes: right }
+        if (action === BACK || (action === SKIP && s.step === 1 && s.gold > 0)) simple = false
+        const was = s
+        s = next(s, action)
+        expect(s.gold - was.gold === 0 || s.gold - was.gold === 1).toBe(true)
+        if (s.view === 'between' && (s.step === 1 || s.levels[0] !== null)) expect(levelToShow(s)).toBe(s.gold)
+      }
+      expect(s.view).toBe('result')
+      expect(levelToShow(s)).toBe(s.gold)
+      // With nothing done twice or left in the middle: the middle one, or step 1's when that's higher.
+      if (simple) expect(s.gold).toBe(Math.max(overallLevel(s.levels), s.levels[0] ?? 0))
+    }
+  })
+})
+
+describe('closerTo, when the kanji level is far above the rest', () => {
+  it('is the level of the rest, from 2 levels apart, and never below N5', () => {
+    const far = missStep2(next(step1(4), NEXT))
+    expect(far).toMatchObject({ view: 'between', gold: 4, levels: [4, 0, null] })
+    expect(closerTo(far)).toBe(1)
+    const end = step3(2, next(far, NEXT))
+    expect(end).toMatchObject({ view: 'result', levels: [4, 0, 2] })
+    expect(closerTo(end)).toBe(2)
+  })
+
+  it('is null when the rest is 1 level below', () => {
+    expect(closerTo(step3(1, next(missStep2(next(step1(2), NEXT)), NEXT)))).toBeNull()
+  })
+
+  it('is null after step 1 and while they’re answering', () => {
+    expect(closerTo(step1(4))).toBeNull()
+    expect(closerTo(next(step1(4), NEXT))).toBeNull()
   })
 })
 

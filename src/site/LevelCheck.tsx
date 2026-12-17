@@ -3,17 +3,25 @@ import { MISTAKES, SENTENCES, START_KANJI, WORDS } from './content'
 import { Check } from './Check'
 import { plain } from './furigana'
 import { Japanese, Reason } from './Japanese'
-import { LEVELS, overallLevel, startLevelAfter, type Action, type Check as State, type Step } from './rules'
+import { closerTo, LEVELS, levelToShow, startLevelAfter, type Action, type Check as State, type Step } from './rules'
+import { enter, type Entrance } from './enter'
+import { hopTime, readyTime } from './hop'
 import { scrollToStart } from './scroll'
 import { Stair } from './Stair'
 
 const NAMES: Record<Step, string> = { 1: 'Read the kanji', 2: 'Find the mistake', 3: 'Can you read the sentence?' }
-/** How long a right answer in step 1 stays on screen before the next word. */
-const MOVE_ON_AFTER = 1400
+/** A right answer stays this long: then the next word comes, or the stone of a level they passed starts to hop. As in the app. */
+const HOLD = 300
+/** The second tap of a double tap would land on the next question, so a new one takes no taps this long. Nobody can read it that fast. */
+const NO_TAPS_FOR = 200
 
 type Props = { state: State; go: Dispatch<Action>; onJoin?: () => void }
 /** Where the focus goes when the screen changes: its heading, or the card with the answer. */
-type Landing = { landing: Ref<HTMLElement & HTMLDivElement & HTMLHeadingElement> }
+type Landing = {
+  landing: Ref<HTMLElement & HTMLDivElement & HTMLHeadingElement>
+  /** The screen came by itself after a right answer. The button that said "Right" is gone, so the heading says it first, to screen readers only. */
+  afterRight?: boolean
+}
 
 type CheckProps = {
   check: State
@@ -25,30 +33,70 @@ type CheckProps = {
   sectionRef?: Ref<HTMLElement>
 }
 
+/** How the screen comes in after `was`. A right answer in step 1 changes nothing but its check. */
+function entrance(was: State, now: State, afterHop: boolean): Entrance | null {
+  const onQuestion = ({ view }: State) => view === 'question' || view === 'answer'
+  if (was.step !== now.step || onQuestion(was) !== onQuestion(now)) return 'page'
+  if (now.view === 'answer') return now.step === 3 ? 'meaning' : now.step === 1 && now.right ? null : 'answer'
+  if (now.step !== 1) return 'nextQuestion'
+  return afterHop ? 'nextWordAfterHop' : 'nextWord'
+}
+
 /** The row of levels, then the 3 steps and the result. The rules are in rules.ts. */
-export function LevelCheck({ check, go, start = null, onJoin, sectionRef }: CheckProps) {
+export function LevelCheck({ check, go: act, start = null, onJoin, sectionRef }: CheckProps) {
   const landing = useRef<HTMLElement & HTMLDivElement & HTMLHeadingElement>(null)
   const quiz = useRef<HTMLDivElement>(null)
   const { step, view, at, word } = check
   const started = !start
+  const [afterRight, setAfterRight] = useState(false)
+  const noTapsUntil = useRef(0)
+  const go = (action: Action) => {
+    if (performance.now() < noTapsUntil.current) return
+    setAfterRight(false)
+    act(action)
+  }
   // A right answer in step 1 stays on the button they pressed, and moves on by itself.
   const movesOn = step === 1 && view === 'answer' && check.right
+  // A new gold level is gold in the rules at once, so it's never lost. On screen its stone stays white for HOLD, then hops.
+  const [hopped, setHopped] = useState<State | null>(null)
+  const hopping = check.newGold && hopped === check
+  const waits = check.newGold && !hopping
+  // In step 1 the next level's stone gets ready while the gold one lands.
+  const [readyFor, setReadyFor] = useState<State | null>(null)
+  const ready = hopping && readyFor === check && at < LEVELS.length - 1
 
   // The focus follows the screen, and in a low window so does the page. On a phone the first question is there from the start, and then nothing moves.
   const screen = started ? `${step} ${view} ${at} ${word}` : 'start'
-  const last = useRef(screen)
+  const last = useRef({ screen, check })
   useLayoutEffect(() => {
-    if (last.current === screen) return
-    last.current = screen
+    const was = last.current
+    if (was.screen === screen) return
+    last.current = { screen, check }
+    const how = was.screen === 'start' ? 'open' : entrance(was.check, check, hopped === was.check)
+    if (how) enter(quiz.current, how)
     if (movesOn) return
     landing.current?.focus({ preventScroll: true })
     scrollToStart(quiz.current)
-  }, [screen, movesOn])
+  }, [screen, movesOn, check, hopped])
   useEffect(() => {
-    if (!movesOn) return
-    const timer = setTimeout(() => go({ type: 'next' }), MOVE_ON_AFTER)
+    if (!waits) return
+    const timer = setTimeout(() => setHopped(check), HOLD)
     return () => clearTimeout(timer)
-  }, [movesOn, at, word, go])
+  }, [waits, check])
+  useEffect(() => {
+    if (!hopping || step !== 1) return
+    const timer = setTimeout(() => setReadyFor(check), readyTime())
+    return () => clearTimeout(timer)
+  }, [hopping, step, check])
+  useEffect(() => {
+    if (!movesOn || waits) return
+    const timer = setTimeout(() => {
+      noTapsUntil.current = performance.now() + NO_TAPS_FOR
+      setAfterRight(true)
+      act({ type: 'next' })
+    }, hopping ? hopTime() : HOLD)
+    return () => clearTimeout(timer)
+  }, [movesOn, waits, hopping, at, word, act])
 
   // What's on screen, for layout.css.
   const looks = !started ? 'op' : view === 'between' || view === 'result' ? view : `s${step}`
@@ -61,8 +109,8 @@ export function LevelCheck({ check, go, start = null, onJoin, sectionRef }: Chec
             {view !== 'result' && <span className="of">Step {step} of 3</span>}
           </p>
         )}
-        <Stair check={started ? check : null} />
-        {start ?? <Screen state={check} go={go} landing={landing} onJoin={onJoin} />}
+        <Stair check={started ? check : null} gold={waits ? at : check.gold} hopping={hopping ? at : null} ready={ready} />
+        {start ?? <Screen state={check} go={go} landing={landing} afterRight={afterRight} onJoin={onJoin} />}
       </div>
     </section>
   )
@@ -76,9 +124,17 @@ function Screen(props: Props & Landing) {
   return step === 2 ? <FindTheMistake {...props} /> : <ReadTheSentence {...props} />
 }
 
-function StepName({ state, landing }: Omit<Props, 'go'> & Landing) {
+/** For screen readers: what the last answer was, before the new screen. */
+const SaysRight = () => (
+  <>
+    <span className="only">Right.</span>{' '}
+  </>
+)
+
+function StepName({ state, landing, afterRight }: Omit<Props, 'go'> & Landing) {
   return (
     <h2 className="qh" ref={landing} tabIndex={-1}>
+      {afterRight && <SaysRight />}
       <span className="lvl">{LEVELS[state.at]}</span> {NAMES[state.step]}
     </h2>
   )
@@ -130,7 +186,7 @@ function shuffled<T>(items: T[]): T[] {
     .map(({ item }) => item)
 }
 
-function ReadTheKanji({ state, go, landing }: Props & Landing) {
+function ReadTheKanji({ state, go, landing, afterRight }: Props & Landing) {
   const q = WORDS[state.at][state.word]
   const [choices] = useState(() => shuffled(q.choices))
   const answered = state.view === 'answer'
@@ -156,7 +212,7 @@ function ReadTheKanji({ state, go, landing }: Props & Landing) {
     )
   return (
     <>
-      <StepName state={state} landing={landing} />
+      <StepName state={state} landing={landing} afterRight={afterRight} />
       {/* The word is on its tile, and the tiles are only drawn. */}
       <p className="only" lang="ja">
         {plain(q.word)}
@@ -259,13 +315,15 @@ function ReadTheSentence({ state, go, landing }: Props & Landing) {
 /** "about N4". 0 is below N5, and the page never says that. */
 const about = (level: number) => `about ${LEVELS[level - 1]}`
 
-function Between({ state, go, landing }: Props & Landing) {
-  const level = overallLevel(state.levels)
+function Between({ state, go, landing, afterRight }: Props & Landing) {
+  const level = levelToShow(state)
+  const kanjiOnly = closerTo(state) !== null
   return (
     <>
       <div className="mid">
         <h2 className="res" ref={landing} tabIndex={-1}>
-          Your level after step {state.step}: {level === 0 ? 'beginner' : about(level)}
+          {afterRight && <SaysRight />}
+          Your {kanjiOnly ? 'kanji level' : 'level'} after step {state.step}: {level === 0 ? 'beginner' : about(level)}
         </h2>
       </div>
       <Next go={go}>Next: {NAMES[(state.step + 1) as Step]}</Next>
@@ -274,16 +332,17 @@ function Between({ state, go, landing }: Props & Landing) {
 }
 
 function Result({ state, go, landing, onJoin }: Props & Landing) {
-  const level = overallLevel(state.levels)
+  const level = levelToShow(state)
+  const rest = closerTo(state)
   const start = START_KANJI.find((s) => s.level === startLevelAfter(level))!
   return (
     <>
       <div className="mid end">
         <h2 className="res" ref={landing} tabIndex={-1}>
-          {level === 0 ? 'You’re a beginner' : `Your level is ${about(level)}`}
+          {level === 0 ? 'You’re a beginner' : `Your ${rest === null ? 'level' : 'kanji level'} is ${about(level)}`}
         </h2>
         <div className="card">
-          <b>{level === 0 ? 'You can start with kana or N5' : `You can start with ${start.level}`}</b>
+          <b>{level === 0 ? 'You can start with kana or N5' : `You can start with ${start.level}${rest === null ? '' : ' kanji'}`}</b>
           <span className="samples">
             {start.kanji.map((kanji) => (
               <span className="pt n" lang="ja" key={kanji}>
@@ -295,7 +354,9 @@ function Result({ state, go, landing, onJoin }: Props & Landing) {
         </div>
       </div>
       <div className="under">
-        <p className="says">In the app, your lessons start at your level.</p>
+        <p className="says">
+          {rest === null ? 'In the app, your lessons start at your level.' : `${state.levels[1] === null ? 'With sentences, you’re' : 'Your grammar is'} closer to ${LEVELS[rest - 1]}.`}
+        </p>
         {onJoin && (
           <button type="button" className="btn" onClick={onJoin}>
             Join waitlist

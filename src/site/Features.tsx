@@ -147,10 +147,17 @@ function Tiles({ feature: { tiles } }: { feature: Feature }) {
         const letters = plain(text)
         // きゃ is one kana, so it stays square, as in the app.
         const shape = /^.[ゃゅょャュョ]$/.test(letters) ? 'pair ' : [...letters].length > 1 ? 'w ' : ''
-        return (
-          <span className={`pt ${shape}${state}`} key={letters}>
+        const tile = (
+          <span className={`pt ${shape}${state === 'g' ? 'm' : state}`} key={letters}>
             <Japanese parts={text} />
           </span>
+        )
+        return state === 'g' ? (
+          <span className="goldst" key={letters}>
+            {tile}
+          </span>
+        ) : (
+          tile
         )
       })}
     </span>

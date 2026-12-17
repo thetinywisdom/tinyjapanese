@@ -13,7 +13,8 @@ import today from './screens/today.webp'
 export const TODAY = today
 
 /** A tile as on the app's Progress page. m: Mastered, l: Learning, n: Not started. */
-type Tile = { text: Part[]; state: 'm' | 'l' | 'n' }
+/** m: Mastered, g: Mastered and gold, a level that was passed. l: Learning. n: Not started. */
+type Tile = { text: Part[]; state: 'm' | 'g' | 'l' | 'n' }
 /** together: the last words of the title, when they have to stay on one line. */
 export type Feature = { name: string; title: string; together?: string; text: string; tiles: Tile[]; screen: string; alt: string }
 
@@ -32,7 +33,7 @@ export const FEATURES: Feature[] = [
     text: 'Komichi shows your answer, the right one and why.',
     tiles: tiles('晴:l'),
     screen: why,
-    alt: 'You typed かいはれ. In 快晴, clear weather, the underlined part is read せい. 晴 can be read せい, like 青 in 青年.',
+    alt: 'In 快晴, clear weather, 晴 is read せい. You typed かいはれ. The hint: 晴 can be read せい, like 青 in 青年.',
   },
   {
     name: 'Grammar',
@@ -40,7 +41,7 @@ export const FEATURES: Feature[] = [
     text: 'Every grammar pattern comes with its meaning, how to build it and example sentences.',
     tiles: tiles('〜を:m 〜も:l'),
     screen: grammar,
-    alt: 'The pattern 〜を, the object marker: noun, を, verb. Two example sentences, such as 魚を食べる, I eat fish.',
+    alt: 'The pattern 〜を. を comes after the thing you do something to: what you eat, read or watch. Under it, an explanation and 2 example sentences, such as 魚を食べる, I eat fish.',
   },
   {
     name: 'Verb forms',
@@ -96,8 +97,8 @@ export const FEATURES: Feature[] = [
     name: 'Find your level',
     title: 'Start at your level',
     text: 'A level check finds your level, and your lessons start there.',
-    tiles: tiles('日:m 花:l 馬:n'),
+    tiles: tiles('日:g 花:l 馬:n'),
     screen: level,
-    alt: 'You can read N5 words. Your lessons start with N4.',
+    alt: 'The result of a level check: you know N5 verb forms, and N5 is gold. Your lessons start with N4 verb forms.',
   },
 ]

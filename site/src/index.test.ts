@@ -83,6 +83,14 @@ describe('POST /api/subscribe', () => {
     expect(await res.json()).toEqual({ ok: false })
   })
 
+  it('says it’s too many sign-ups, not a failure, when Kit is over its limit', async () => {
+    kitReplies(429)
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    const res = await worker.fetch(post({ email: 'a@b.co' }), env())
+    expect(res.status).toBe(429)
+    expect(await res.json()).toEqual({ ok: false })
+  })
+
   it('reports a failure when Kit can’t be reached', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new Error('down'))))
     vi.spyOn(console, 'error').mockImplementation(() => {})

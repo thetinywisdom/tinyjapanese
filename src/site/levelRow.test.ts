@@ -27,16 +27,16 @@ describe('the row of tiles', () => {
     expect(asked.tiles.map((t) => t.hidden)).toEqual([false, false, false, true, true])
   })
 
-  it('fills in the tile and shows the reading on a right answer', () => {
+  it('shows the reading on a right answer, and stays white', () => {
     const right = run([pick('でんしゃ')])
-    expect(looks(right)).toBe('passed new new new new')
+    expect(looks(right)).toBe('asked new new new new')
     expect(tileRow(right).tiles[0].word).toEqual([{ text: '電車', reading: 'でんしゃ' }])
   })
 
   it('keeps a passed level’s last word, and moves the next level to the middle', () => {
     const n4 = run([pick('でんしゃ'), NEXT, pick('がっこう'), NEXT])
     expect(tileRow(n4).middle).toBe(1)
-    expect(looks(n4)).toBe('passed asked new new new')
+    expect(looks(n4)).toBe('gold asked new new new')
     expect(texts(n4)).toBe('学校 台風 馬 森 豪')
   })
 
@@ -51,7 +51,7 @@ describe('the row of tiles', () => {
     const found = run([SKIP, { type: 'tap', piece: 5 }, NEXT])
     expect(tileRow(found).size).toBe('few')
     expect(looks(found)).toBe('passed asked new new new')
-    expect(looks(run([SKIP, SKIP, { type: 'canRead', yes: true }, NEXT]))).toBe('passed asked new new new')
+    expect(looks(run([SKIP, SKIP, { type: 'canRead', yes: true }, NEXT]))).toBe('gold asked new new new')
   })
 
   it('fills in only what they passed when step 2 goes down', () => {
@@ -61,12 +61,39 @@ describe('the row of tiles', () => {
     expect(looks(down)).toBe('new asked new new new')
   })
 
+  it('is gold from the second right word, or stays white until the page turns it gold', () => {
+    const both = run([pick('でんしゃ'), NEXT, pick('がっこう')])
+    expect(looks(both)).toBe('gold new new new new')
+    expect(tileRow(both, 0).tiles[0].look).toBe('asked')
+  })
+
+  it('gets the next level’s stone ready, white and with its first word, while the new gold one lands', () => {
+    const both = run([pick('でんしゃ'), NEXT, pick('がっこう')])
+    expect(looks(both)).toBe('gold new new new new')
+    const row = tileRow(both, 1, true)
+    expect(row.tiles.map((t) => t.look).join(' ')).toBe('gold asked new new new')
+    expect(row.tiles[1].word).toEqual([{ text: '台風' }])
+    expect(row.middle).toBe(0)
+  })
+
+  it('keeps gold in the later steps, and only tilts it while its level is asked again', () => {
+    const second = run([NEXT], { ...FIRST, view: 'between', levels: [2, null, null], gold: 2 })
+    expect(second).toMatchObject({ step: 2, at: 1 })
+    expect(looks(second)).toBe('gold gold new new new')
+    expect(tileRow(second).tiles.map((t) => t.tilted)).toEqual([false, true, false, false, false])
+    expect(tileRow(next(second, NOT_SURE)).tiles.map((t) => t.tilted)).toEqual([false, false, false, false, false])
+  })
+
+  it('shows a level found only in step 2 in blue, above the gold', () => {
+    expect(looks({ ...FIRST, step: 2, view: 'between', levels: [null, 3, null], gold: 1 })).toBe('gold passed passed new new')
+  })
+
   it('shows the level so far between steps, and where to start at the end', () => {
-    expect(looks({ ...FIRST, view: 'between', levels: [2, null, null] })).toBe('passed passed new new new')
-    const end = (level: number) => ({ ...FIRST, step: 3, view: 'result', levels: [level, level, level] }) as Check
+    expect(looks({ ...FIRST, view: 'between', levels: [2, null, null], gold: 2 })).toBe('gold gold new new new')
+    const end = (level: number) => ({ ...FIRST, step: 3, view: 'result', levels: [level, level, level], gold: level }) as Check
     expect(tileRow(end(2)).size).toBe('all')
-    expect(looks(end(2))).toBe('passed passed learning new new')
+    expect(looks(end(2))).toBe('gold gold learning new new')
     expect(looks(end(0))).toBe('learning new new new new')
-    expect(looks(end(5))).toBe('passed passed passed passed passed')
+    expect(looks(end(5))).toBe('gold gold gold gold gold')
   })
 })

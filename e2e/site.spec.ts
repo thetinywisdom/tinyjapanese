@@ -5,6 +5,11 @@ const SITE = 'http://localhost:4174'
 const field = (page: Page, place: 'top' | 'end' = 'top') => page.getByRole('textbox', { name: 'Your email' }).nth(place === 'top' ? 0 : 1)
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const THANKS = 'You’re on the waitlist'
+/** Waits until this word of step 1 is the question, and a little more: a new question takes no taps for 200 ms. */
+async function word(page: Page, kanji: string) {
+  await expect(page.locator('.only[lang=ja]')).toHaveText(kanji)
+  await page.waitForTimeout(250)
+}
 
 /** Answers for the endpoint, and keeps what the page sent. */
 async function endpoint(page: Page, ...statuses: number[]) {
@@ -30,19 +35,27 @@ test('a sign-up sends only the email, and the level check stays where it was', a
   expect(sent).toEqual([{ email: 'learner@example.com', website: '' }])
 })
 
-for (const [width, height] of [[1440, 790], [390, 664]]) {
-  test(`at ${width} × ${height} a sign-up that doesn’t go through says so in view, keeps the email, and can be tried again`, async ({ page }) => {
+for (const [width, height, place, status, says] of [
+  [1440, 790, 'top', 502, 'Komichi didn’t get your email address'],
+  [390, 664, 'top', 502, 'Komichi didn’t get your email address'],
+  [1440, 790, 'top', 429, 'You’re not on the waitlist yet'],
+  [390, 664, 'top', 429, 'You’re not on the waitlist yet'],
+  [320, 454, 'top', 429, 'You’re not on the waitlist yet'],
+  [320, 454, 'end', 429, 'You’re not on the waitlist yet'],
+] as const) {
+  test(`at ${width} × ${height} a sign-up at the ${place} that gets a ${status} says so in view, keeps the email, and can be tried again`, async ({ page }) => {
     await page.setViewportSize({ width, height })
-    await endpoint(page, 502, 200)
+    await endpoint(page, status, 200)
     await page.goto(SITE)
-    await field(page).fill('learner@example.com')
-    await field(page).press('Enter')
-    const message = page.getByRole('status').first()
-    await expect(message).toContainText('Komichi didn’t get your email address')
+    await field(page, place).fill('learner@example.com')
+    await field(page, place).press('Enter')
+    // The form they didn’t use keeps its message empty and hidden, so there’s only one.
+    const message = page.getByRole('status')
+    await expect(message).toContainText(says)
     await expect(message).toBeInViewport({ ratio: 1 })
-    await expect(field(page)).toHaveValue('learner@example.com')
-    await field(page).press('Enter')
-    await expect(page.getByRole('heading', { name: THANKS }).first()).toBeVisible()
+    await expect(field(page, place)).toHaveValue('learner@example.com')
+    await field(page, place).press('Enter')
+    await expect(page.getByRole('heading', { name: THANKS }).nth(place === 'top' ? 0 : 1)).toBeVisible()
   })
 }
 
@@ -57,6 +70,49 @@ test('the button to join stays the same size while it sends', async ({ page }) =
   expect(await join.boundingBox()).toEqual(before)
 })
 
+test('a second tap right after the next question came doesn’t answer it', async ({ page }) => {
+  await page.goto(SITE)
+  await button(page, 'Find my level').click()
+  // Taps the same spot as soon as the next word is there, as a finger would that's still tapping.
+  await page.evaluate(() => {
+    const spot = document.querySelector('.answers2 .answer')!.getBoundingClientRect()
+    const word = () => document.querySelector('.only[lang=ja]')?.textContent
+    const first = word()
+    new MutationObserver((_, seen) => {
+      if (word() === first) return
+      seen.disconnect()
+      ;(document.elementFromPoint(spot.x + spot.width / 2, spot.y + spot.height / 2)!.closest('button') as HTMLElement).click()
+    }).observe(document.querySelector('.lsn')!, { childList: true, subtree: true, characterData: true })
+  })
+  await button(page, 'でんしゃ').click()
+  await expect(page.locator('.only[lang=ja]')).toHaveText('学校')
+  // Long enough for a right answer to move on: the answers are shuffled, so the tap can land on that one too.
+  await page.waitForTimeout(2000)
+  expect(await page.locator('.only[lang=ja]').allTextContents()).toEqual(['学校'])
+})
+
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`a passed level turns gold and stays gold, and the stones look right after it (motion: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto(SITE)
+    await button(page, 'Find my level').click()
+    for (const [kanji, reading] of [['電車', 'でんしゃ'], ['学校', 'がっこう'], ['台風', 'たいふう'], ['出発', 'しゅっぱつ']]) {
+      await word(page, kanji)
+      await button(page, reading).click()
+    }
+    await expect(page.locator('.stair .ask')).toHaveCount(1)
+    await expect(page.locator('.stair .goldst')).toHaveCount(2)
+    await word(page, '過去')
+    await button(page, 'Skip step 1').click()
+    await expect(page.locator('.stair .goldst')).toHaveCount(2)
+    // Nothing of the movement is left on a stone, the title or an answer.
+    await expect.poll(() => page.evaluate(() => document.querySelector('.quiz')!.getAnimations({ subtree: true }).length)).toBe(0)
+    const stones = await page.locator('.stone .pt').evaluateAll((all) => all.map((el) => getComputedStyle(el)).map((s) => [s.backgroundImage.includes('linear-gradient'), s.backgroundColor, s.zIndex]))
+    expect(stones.map(([gold]) => gold)).toEqual([true, true, false, false, false])
+    expect(new Set(stones.slice(2).map(String)).size).toBe(1)
+  })
+}
+
 test('the level check runs to a result with the keyboard alone', async ({ page }) => {
   await page.goto(SITE)
   const press = async (name: string) => {
@@ -64,8 +120,11 @@ test('the level check runs to a result with the keyboard alone', async ({ page }
     await page.keyboard.press('Enter')
   }
   await press('Find my level')
-  for (const reading of ['でんしゃ', 'がっこう']) await press(reading)
-  await expect(page.locator('.stair .ask', { hasText: '台風' })).toBeVisible()
+  for (const [kanji, reading] of [['電車', 'でんしゃ'], ['学校', 'がっこう']]) {
+    await word(page, kanji)
+    await press(reading)
+  }
+  await word(page, '台風')
   await press('Not sure')
   await press('Next')
   await expect(page.getByRole('heading', { name: 'Your level after step 1: about N5' })).toBeFocused()
@@ -310,6 +369,41 @@ test('every button with words is as tall as the next', async ({ page }) => {
   }
 })
 
+test('the button after a step stays on one line, also in a low window on a computer', async ({ page }) => {
+  for (const [width, height] of [[1280, 680], [1440, 810], [390, 664], [320, 568]]) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    if (await button(page, 'Find my level').count()) await button(page, 'Find my level').click()
+    await word(page, '電車')
+    await button(page, 'Skip step 1').click()
+    // Step 2 starts at N5: missing it ends the step.
+    await page.waitForTimeout(250)
+    await button(page, 'Not sure').click()
+    await button(page, 'Next').click()
+    const next = button(page, 'Next: Can you read the sentence?')
+    expect.soft(await next.evaluate((el) => (el as HTMLElement).offsetHeight), `${width} × ${height}`).toBe(56)
+  }
+})
+
+// Safari's bigger text makes the page larger, like a narrower window: a 320 phone at 200% is 160 wide. There the button may take 2 lines.
+test('the button after a step is never cut off or wider than the window, on a 320 phone and with bigger text', async ({ page }) => {
+  for (const [width, height, zoom] of [[320, 568, '100%'], [320, 480, '100%'], [214, 379, '150%'], [160, 284, '200%']] as const) {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    if (await button(page, 'Find my level').count()) await button(page, 'Find my level').click()
+    await word(page, '電車')
+    await button(page, 'Skip step 1').click()
+    await page.waitForTimeout(250)
+    await button(page, 'Not sure').click()
+    await button(page, 'Next').click()
+    const fit = await button(page, 'Next: Can you read the sentence?').evaluate((el) => {
+      const { left, right } = el.getBoundingClientRect()
+      return { inside: left >= 0 && right <= innerWidth, cut: el.scrollWidth > el.clientWidth, sideways: document.documentElement.scrollWidth > innerWidth }
+    })
+    expect.soft(fit, `${width} × ${height}, like a 320 phone at ${zoom}`).toEqual({ inside: true, cut: false, sideways: false })
+  }
+})
+
 test('on a phone held sideways, no strip for Safari’s bars lies over the page', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 844, height: 390 })
@@ -349,8 +443,13 @@ test('on a phone held sideways, a right answer stays where it is until the next 
   await page.goto(SITE)
   const top = () => page.locator('.quiz').evaluate((quiz) => Math.round(quiz.getBoundingClientRect().top))
   await page.locator('.quiz').evaluate((quiz) => scrollTo(0, quiz.getBoundingClientRect().top + scrollY + 60))
-  await button(page, 'でんしゃ').click()
-  expect(await top()).toBe(-60)
+  // Measured in the page right after the tap: the next word is only 300 ms away.
+  const after = await button(page, 'でんしゃ').evaluate(async (answer: HTMLElement) => {
+    answer.click()
+    await new Promise(requestAnimationFrame)
+    return Math.round(document.querySelector('.quiz')!.getBoundingClientRect().top)
+  })
+  expect(after).toBe(-60)
   await expect.poll(top).toBe(0)
 })
 

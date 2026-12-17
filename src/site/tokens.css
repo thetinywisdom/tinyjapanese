@@ -14,6 +14,13 @@
   --color-progress-on-learning: #415cb2;
   --color-progress-learning-edge: #415cb2;
   --color-progress-not-started-edge: #6b6b76;
+  --color-finished-gold-base: #f0c64c;
+  --color-finished-gold-highlight: #f8df91;
+  --color-finished-gold-light: #f4cf61;
+  --color-finished-gold-dark: #e5b53f;
+  --color-finished-gold-glow: #f8db7e;
+  --color-finished-gold-deep: #dba836;
+  --color-finished-ink: #352100;
   --color-button-fill: #15151a;
   --color-button-label: #ffffff;
   --color-button-disabled-fill: #6b6b76;
@@ -62,8 +69,11 @@
   --curve-out: cubic-bezier(.23,1,.32,1);
   --curve-standard: cubic-bezier(.32,.72,0,1);
   --shadow-sticker-press: 0 3px 8px var(--color-sticker-shadow);
+  --shadow-sticker-lift: 0 22px 36px color-mix(in srgb,var(--color-sticker-shadow) 53%,transparent);
   --spring-settle-time: 630ms;
   --spring-settle: cubic-bezier(.2,0,0,1);
+  --spring-tilt-time: 750ms;
+  --spring-tilt: cubic-bezier(.2,0,0,1);
   --spring-release-time: 450ms;
   --spring-release: cubic-bezier(.2,0,0,1);
   --spring-check-time: 525ms;
@@ -90,6 +100,7 @@
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
     --spring-settle: linear(0,0.0238,0.0816,0.1582,0.2431,0.3294,0.4129,0.4909,0.562,0.6256,0.6819,0.731,0.7736,0.8101,0.8412,0.8677,0.89,0.9088,0.9246,0.9377,0.9487,0.9578,0.9653,0.9716,0.9767,0.9809,0.9844,0.9873,0.9896,0.9916,0.9931,0.9944,0.9955,0.9963,0.997,0.9976,0.998,0.9984,0.9987,0.999,1);
+    --spring-tilt: linear(0,0.0238,0.0816,0.1582,0.2431,0.3294,0.4129,0.4909,0.562,0.6256,0.6819,0.731,0.7736,0.8101,0.8412,0.8677,0.89,0.9088,0.9246,0.9377,0.9487,0.9578,0.9653,0.9716,0.9767,0.9809,0.9844,0.9873,0.9896,0.9916,0.9931,0.9944,0.9955,0.9963,0.997,0.9976,0.998,0.9984,0.9987,0.999,1);
     --spring-release: linear(0,0.0238,0.0816,0.1582,0.2431,0.3294,0.4129,0.4909,0.562,0.6256,0.6819,0.731,0.7736,0.8101,0.8412,0.8677,0.89,0.9088,0.9246,0.9377,0.9487,0.9578,0.9653,0.9716,0.9767,0.9809,0.9844,0.9873,0.9896,0.9916,0.9931,0.9944,0.9955,0.9963,0.997,0.9976,0.998,0.9984,0.9987,0.999,1);
     --spring-check: linear(0,0.0238,0.0816,0.1582,0.2431,0.3294,0.4129,0.4909,0.562,0.6256,0.6819,0.731,0.7736,0.8101,0.8412,0.8677,0.89,0.9088,0.9246,0.9377,0.9487,0.9578,0.9653,0.9716,0.9767,0.9809,0.9844,0.9873,0.9896,0.9916,0.9931,0.9944,0.9955,0.9963,0.997,0.9976,0.998,0.9984,0.9987,0.999,1);
   }

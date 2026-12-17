@@ -43,17 +43,17 @@ export function parseSignup(raw: string): { email: string; trap: boolean } | nul
 }
 
 /**
- * Adds the email to Kit. True when Kit has the subscriber. Nobody is added to a Kit form: a form can send a
+ * Adds the email to Kit. The answer is Kit's status: 429 when it gets more than 120 sign-ups a minute. Nobody is added to a Kit form: a form can send a
  * confirmation email, and the page says a sign-up sends none.
  */
-export async function addToKit(env: Env, email: string): Promise<boolean> {
+export async function addToKit(env: Env, email: string): Promise<{ ok: boolean; status: number }> {
   const created = await fetch(`${KIT}/subscribers`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'X-Kit-Api-Key': env.KIT_API_KEY ?? '' },
     body: JSON.stringify({ email_address: email }),
   })
   if (!created.ok) console.error('kit subscribers', created.status)
-  return created.ok
+  return { ok: created.ok, status: created.status }
 }
 
 async function subscribe(request: Request, env: Env): Promise<Response> {
@@ -76,8 +76,9 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
     return json({ ok: false }, 503)
   }
   try {
-    const ok = await addToKit(env, signup.email)
-    return ok ? json({ ok: true }) : json({ ok: false }, 502)
+    const { ok, status } = await addToKit(env, signup.email)
+    // 429 here means the same as our own limit: too many sign-ups at once. The page then says so.
+    return ok ? json({ ok: true }) : json({ ok: false }, status === 429 ? 429 : 502)
   } catch {
     console.error('kit unreachable')
     return json({ ok: false }, 502)

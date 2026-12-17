@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type FormEvent, type Ref } from 'react'
 import { Check } from './Check'
+import { scrollToMessage } from './scroll'
 import type { Place, Signup } from './useSignup'
 
 const SUPPORT = <a href="mailto:support@getkomichi.com">support@getkomichi.com</a>
@@ -15,6 +16,7 @@ export function JoinForm({ signup: { email, state, place: used, type, submit }, 
   // Before the screen is drawn, so the focus never stays behind on a field that's gone.
   useLayoutEffect(() => {
     if (here && state === 'joined') section.current?.querySelector<HTMLElement>('.joined [tabindex]')?.focus({ preventScroll: true })
+    else if (here && state !== 'ready' && state !== 'sending') scrollToMessage(section.current?.querySelector('.msg'))
   }, [here, state])
 
   if (state === 'joined') {
@@ -69,6 +71,11 @@ export function JoinForm({ signup: { email, state, place: used, type, submit }, 
       <div className="msg" id={message} role="status">
         {here && state === 'empty' && 'Type your email to join the waitlist.'}
         {here && state === 'incomplete' && 'This email doesn’t look complete. It should look like name@example.com.'}
+        {here && state === 'busy' && (
+          <>
+            <b>You’re not on the waitlist yet</b> Sorry, too many people pressed the button at the same time. Please wait 1&nbsp;minute, then press the button again.
+          </>
+        )}
         {here && state === 'failed' && (
           <>
             <b>Komichi didn’t get your email address</b> Check your internet, wait a minute, then try again. If it still doesn’t work, write to {SUPPORT}.

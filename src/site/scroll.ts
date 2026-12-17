@@ -26,3 +26,12 @@ export function scrollToField(part: Element | null, field: Element | null) {
 export function scrollToStart(part: Element | null | undefined) {
   if (matchMedia(LOW).matches) scrollToPart(part)
 }
+
+/** Just far enough to show all of a message that came up below the window. When it's in view, nothing moves. */
+export function scrollToMessage(message: Element | null | undefined) {
+  if (!message) return
+  const below = message.getBoundingClientRect().bottom + 12 - innerHeight
+  if (below <= 0) return
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  scrollBy({ top: below, behavior: calm ? 'auto' : 'smooth' })
+}
