@@ -30,7 +30,7 @@ export type Check = {
   /** Step 2: which way it's going. */
   direction: -1 | 0 | 1
   levels: Levels
-  /** How many levels are gold, from N5 up. It only goes up: a level they passed is never taken back. Only "Start again" clears it. */
+  /** How many levels are gold, from N5 up. It only goes up: a level they passed is never taken back. Only "Try again" clears it. */
   gold: number
   /** The answer on screen is the one that turned its level gold. */
   newGold: boolean

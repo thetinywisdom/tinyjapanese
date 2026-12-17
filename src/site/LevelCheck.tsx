@@ -16,7 +16,9 @@ const HOLD = 300
 /** The second tap of a double tap would land on the next question, so a new one takes no taps this long. Nobody can read it that fast. */
 const NO_TAPS_FOR = 200
 
-type Props = { state: State; go: Dispatch<Action>; onJoin?: () => void }
+/** The result's way to the sign-up form: the words of the form's own button, and where it goes. */
+type Join = { words: string; go: () => void }
+type Props = { state: State; go: Dispatch<Action>; join?: Join }
 /** Where the focus goes when the screen changes: its heading, or the card with the answer. */
 type Landing = {
   landing: Ref<HTMLElement & HTMLDivElement & HTMLHeadingElement>
@@ -30,7 +32,7 @@ type CheckProps = {
   /** What shows under the row of levels before they start. null once they have. */
   start?: ReactNode
   /** Adds a way to the sign-up under the result. */
-  onJoin?: () => void
+  join?: Join
   sectionRef?: Ref<HTMLElement>
 }
 
@@ -44,7 +46,7 @@ function entrance(was: State, now: State, afterHop: boolean): Entrance | null {
 }
 
 /** The row of levels, then the 3 steps and the result. The rules are in rules.ts. */
-export function LevelCheck({ check, go: act, start = null, onJoin, sectionRef }: CheckProps) {
+export function LevelCheck({ check, go: act, start = null, join, sectionRef }: CheckProps) {
   const landing = useRef<HTMLElement & HTMLDivElement & HTMLHeadingElement>(null)
   const quiz = useRef<HTMLDivElement>(null)
   const { step, view, at, word } = check
@@ -111,7 +113,7 @@ export function LevelCheck({ check, go: act, start = null, onJoin, sectionRef }:
           </p>
         )}
         <Stair check={started ? check : null} gold={waits ? at : check.gold} hopping={hopping ? at : null} ready={ready} />
-        {start ?? <Screen state={check} go={go} landing={landing} afterRight={afterRight} onJoin={onJoin} />}
+        {start ?? <Screen state={check} go={go} landing={landing} afterRight={afterRight} join={join} />}
       </div>
     </section>
   )
@@ -231,6 +233,38 @@ function ReadTheKanji({ state, go, landing, afterRight }: Props & Landing) {
   )
 }
 
+/**
+ * A card that is taller than its room scrolls. It marks its area while it does (data-scrolls), and the sides where there's
+ * more to see (data-up, data-down): layout.css fades those edges, as the app's scroll views do.
+ */
+function useScrollEdges(shown: boolean) {
+  const area = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = area.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const mark = () => {
+      el.toggleAttribute('data-scrolls', el.scrollHeight - el.clientHeight > 1)
+      el.toggleAttribute('data-up', el.scrollTop > 1)
+      el.toggleAttribute('data-down', el.scrollTop < el.scrollHeight - el.clientHeight - 1)
+    }
+    // data-scrolls changes the room, so look again once it's set.
+    const update = () => {
+      mark()
+      mark()
+    }
+    update()
+    el.addEventListener('scroll', mark, { passive: true })
+    const resized = new ResizeObserver(update)
+    resized.observe(el)
+    if (el.firstElementChild) resized.observe(el.firstElementChild)
+    return () => {
+      el.removeEventListener('scroll', mark)
+      resized.disconnect()
+    }
+  }, [shown])
+  return area
+}
+
 /** "Say" or "Not": a line that breaks only between phrases, with what changed underlined. */
 function Line({ phrases, soft = false }: { phrases: Phrase[]; soft?: boolean }) {
   return (
@@ -258,13 +292,14 @@ function Line({ phrases, soft = false }: { phrases: Phrase[]; soft?: boolean }) 
 
 function FindTheMistake({ state, go, landing }: Props & Landing) {
   const q = MISTAKES[state.at]
+  const area = useScrollEdges(state.view === 'answer')
   if (state.view === 'answer') {
     const { say, not } = sayNot(q)
     const yours = state.tapped !== null && !state.right ? bare(q.pieces[state.tapped]) : null
     // The app's answer page, with the grammar pages' "Say" and "Not".
     return (
       <>
-        <div className="mid ap">
+        <div className="mid ap" ref={area}>
           <section className="card tc ac ahero" ref={landing} tabIndex={-1}>
             <div className="ah1">
               <h3>
@@ -382,7 +417,7 @@ function Between({ state, go, landing, afterRight }: Props & Landing) {
   )
 }
 
-function Result({ state, go, landing, onJoin }: Props & Landing) {
+function Result({ state, go, landing, join }: Props & Landing) {
   const level = levelToShow(state)
   const rest = closerTo(state)
   const start = START_KANJI.find((s) => s.level === startLevelAfter(level))!
@@ -393,7 +428,7 @@ function Result({ state, go, landing, onJoin }: Props & Landing) {
           {level === 0 ? 'You’re a beginner' : `Your ${rest === null ? 'level' : 'kanji level'} is ${about(level)}`}
         </h2>
         <div className="card">
-          <b>{level === 0 ? 'You can start with kana or N5' : `You can start with ${start.level}${rest === null ? '' : ' kanji'}`}</b>
+          <b>{level === 0 ? 'You can start with kana\u00a0or\u00a0N5' : `You can start with ${start.level}${rest === null ? '' : ' kanji'}`}</b>
           <span className="samples">
             {start.kanji.map((kanji) => (
               <span className="pt n" lang="ja" key={kanji}>
@@ -408,13 +443,13 @@ function Result({ state, go, landing, onJoin }: Props & Landing) {
         <p className="says">
           {rest === null ? 'In the app, your lessons start at your level.' : `${state.levels[1] === null ? 'With sentences, you’re' : 'Your grammar is'} closer to ${LEVELS[rest - 1]}.`}
         </p>
-        {onJoin && (
-          <button type="button" className="btn" onClick={onJoin}>
-            Join waitlist
+        {join && (
+          <button type="button" className="btn" onClick={join.go}>
+            {join.words}
           </button>
         )}
-        <button type="button" className="txtbtn" onClick={() => go({ type: 'again' })}>
-          Start again
+        <button type="button" className="btn2" onClick={() => go({ type: 'again' })}>
+          Try again
         </button>
       </div>
     </>

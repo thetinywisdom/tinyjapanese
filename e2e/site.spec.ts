@@ -433,8 +433,196 @@ for (const [width, height, gap] of [[1440, 900, 20], [1280, 680, 10], [390, 664,
   })
 }
 
-for (const [width, height, top] of [[1440, 900, 249], [1280, 680, 159], [390, 664, 144], [375, 553, 48], [320, 568, 48]] as const) {
-  test(`at ${width} × ${height} the card after Find the mistake stands under the levels, whole, above Next`, async ({ page }) => {
+for (const [width, height] of [[1440, 900], [2560, 1440], [1280, 680], [390, 844], [390, 664]] as const) {
+  test(`at ${width} × ${height} the question and the answer stand in the middle, as much space above them as under them, in every step`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    /** Between the top line and the buttons at the bottom: the space above the question and under it. */
+    const spaces = () =>
+      page.evaluate(() => {
+        const parts = [...document.querySelector('.lsn')!.children].filter((el) => getComputedStyle(el).position !== 'absolute' && el.getBoundingClientRect().height > 0)
+        // The answer card of step 2 has room under it for its shadow: the card itself is what's seen.
+        const box = (el: Element) => (el.matches('.mid.ap') ? el.querySelector('.card')! : el).getBoundingClientRect()
+        const question = parts.slice(1, -1)
+        return { above: Math.round(box(question[0]).top - box(parts[0]).bottom), under: Math.round(box(parts.at(-1)!).top - box(question.at(-1)!).bottom) }
+      })
+    const look = async (name: string) => {
+      await page.waitForTimeout(400)
+      const { above, under } = await spaces()
+      expect.soft(Math.abs(above - under), `${name}: ${above} above, ${under} under`).toBeLessThanOrEqual(3)
+    }
+    await page.goto(SITE)
+    if (await button(page, 'Find my level').count()) await button(page, 'Find my level').click()
+    await word(page, '電車')
+    await look('step 1')
+    await button(page, 'Not sure').click()
+    await look('step 1, its answer')
+    await button(page, 'Next').click()
+    await look('step 1 done')
+    await button(page, 'Next: Find the mistake').click()
+    await look('step 2')
+    await button(page, 'Not sure').click()
+    await look('step 2, its answer')
+    await button(page, 'Next').click()
+    await look('step 2 done')
+    await button(page, 'Next: Can you read the sentence?').click()
+    await look('step 3')
+    await button(page, 'I can read it').click()
+    await look('step 3, with its meaning')
+  })
+}
+
+for (const [width, height, words] of [[1440, 900, 'Join the waitlist'], [2560, 1440, 'Join the waitlist'], [390, 844, 'Join waitlist'], [320, 568, 'Join waitlist']] as const) {
+  test(`at ${width} × ${height} the result stands in the middle, "${words}" and "Try again" are the same size, and "${words}" goes to the email field`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    let sent = 0
+    await page.route('**/api/subscribe', (route) => {
+      sent++
+      return route.abort()
+    })
+    await page.goto(SITE)
+    if (await button(page, 'Find my level').count()) await button(page, 'Find my level').click()
+    for (const name of ['Skip step 1', 'Skip step 2', 'Not yet', 'Next']) await button(page, name).click()
+    await expect(page.getByRole('heading', { name: 'You’re a beginner' })).toBeVisible()
+    await page.waitForTimeout(400)
+    const look = await page.evaluate(() => {
+      const lsn = document.querySelector('.lsn')!
+      const parts = [...lsn.children].filter((el) => getComputedStyle(el).position !== 'absolute' && el.getBoundingClientRect().height > 0).map((el) => el.getBoundingClientRect())
+      // On a computer the result has no top line: the frame's inside edge is above it.
+      const top = document.querySelector('.ltop')!.getBoundingClientRect().height > 0 ? parts.shift()!.bottom : lsn.getBoundingClientRect().top + parseFloat(getComputedStyle(lsn).borderTopWidth)
+      const size = (el: Element) => [Math.round(el.getBoundingClientRect().width), Math.round(el.getBoundingClientRect().height)]
+      const [main, again] = document.querySelectorAll('.lsn .under button')
+      // "kana or N5" is on one line, never with N5 alone.
+      const text = document.querySelector('.mid.end .card b')!.firstChild!
+      const at = (word: string) => {
+        const range = document.createRange()
+        range.setStart(text, text.textContent!.indexOf(word))
+        range.setEnd(text, text.textContent!.indexOf(word) + word.length)
+        return range.getBoundingClientRect().top
+      }
+      return {
+        above: Math.round(parts[0].top - top),
+        under: Math.round(parts.at(-1)!.top - parts.at(-2)!.bottom),
+        main: size(main),
+        again: size(again),
+        kanaOrN5: Math.abs(at('kana') - at('N5')) < 4,
+      }
+    })
+    expect.soft(Math.abs(look.above - look.under), `${look.above} above, ${look.under} under`).toBeLessThanOrEqual(3)
+    expect.soft(look.again, 'Try again').toEqual(look.main)
+    expect.soft(look.main[1]).toBe(56)
+    expect.soft(look.kanaOrN5).toBe(true)
+    await page.locator('.quiz').getByRole('button', { name: words, exact: true }).click()
+    const field = page.getByLabel('Your email').first()
+    await expect(field).toBeFocused()
+    await expect(field).toBeInViewport({ ratio: 1 })
+    await expect(field).toHaveValue('')
+    expect(sent).toBe(0)
+  })
+}
+
+test('"Try again" under the result clears the gold and starts over', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(SITE)
+  await button(page, 'Find my level').click()
+  for (const [kanji, reading] of [['電車', 'でんしゃ'], ['学校', 'がっこう'], ['台風', 'たいふう'], ['出発', 'しゅっぱつ']]) {
+    await word(page, kanji)
+    await button(page, reading).click()
+  }
+  await word(page, '過去')
+  for (const name of ['Skip step 1', 'Skip step 2', 'Not yet', 'Next']) await button(page, name).click()
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible()
+  await expect(page.locator('.stair .goldst')).toHaveCount(2)
+  await button(page, 'Try again').click()
+  await expect(page.locator('.ltop')).toContainText('Step 1 of 3')
+  await expect(page.locator('.stair .goldst')).toHaveCount(0)
+})
+
+for (const [width, height, scrolls] of [[320, 520, true], [1280, 633, true], [1440, 900, false]] as const) {
+  test(`at ${width} × ${height} a card that scrolls fades softly at an edge only where there's more, and its last line comes fully into view`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    await stepTwo(page, 3)
+    await page.getByRole('group', { name: 'Which part has the mistake?' }).getByRole('button').nth(MISTAKE_AT[3]).click()
+    const area = page.locator('.mid.ap')
+    const edges = () =>
+      area.evaluate((el) => {
+        const mask = getComputedStyle(el).maskImage || getComputedStyle(el).getPropertyValue('-webkit-mask-image')
+        const next = document.querySelector('.lsn .under .btn')!.getBoundingClientRect()
+        const box = el.getBoundingClientRect()
+        const words = [...el.querySelectorAll('h3, p, .gj')].map((w) => w.getBoundingClientRect())
+        return {
+          top: el.hasAttribute('data-up'),
+          bottom: el.hasAttribute('data-down'),
+          gradient: /gradient/.test(mask),
+          // The fade is inside the card's own area: it never lies over Next or the stones.
+          clearOfNext: box.bottom <= next.top + 0.5,
+          lastLineInView: words.at(-1)!.bottom <= Math.min(box.bottom, next.top) + 0.5,
+        }
+      })
+    if (!scrolls) {
+      expect(await edges()).toMatchObject({ top: false, bottom: false, lastLineInView: true })
+      return
+    }
+    await page.waitForTimeout(250)
+    expect.soft(await edges(), 'at the start').toMatchObject({ top: false, bottom: true, gradient: true, clearOfNext: true })
+    await area.evaluate((el) => el.scrollTo({ top: el.scrollHeight, behavior: 'instant' }))
+    await page.waitForTimeout(100)
+    expect.soft(await edges(), 'at the end').toEqual({ top: true, bottom: false, gradient: true, clearOfNext: true, lastLineInView: true })
+  })
+}
+
+/** The gaps between the lines of a text: a line with readings starts at the top of its readings. */
+const lineGaps = (page: Page, text: string) =>
+  page.locator(text).evaluate((p) => {
+    const words: DOMRect[] = []
+    const readings: DOMRect[] = []
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!node.textContent!.trim()) continue
+      const range = document.createRange()
+      range.selectNodeContents(node)
+      const boxes = [...range.getClientRects()].filter((r) => r.width > 0)
+      if (node.parentElement!.closest('rt')) readings.push(...boxes)
+      else words.push(...boxes)
+    }
+    // Words whose middles are close are one line.
+    const lines: { top: number; bottom: number; middle: number }[] = []
+    for (const box of words) {
+      const middle = (box.top + box.bottom) / 2
+      const line = lines.find((l) => Math.abs(l.middle - middle) < 6)
+      if (line) {
+        line.top = Math.min(line.top, box.top)
+        line.bottom = Math.max(line.bottom, box.bottom)
+      } else lines.push({ top: box.top, bottom: box.bottom, middle })
+    }
+    lines.sort((a, b) => a.top - b.top)
+    // A reading belongs to the line it stands on.
+    for (const reading of readings) {
+      const line = lines.find((l) => reading.bottom >= l.top - 8 && reading.bottom <= l.top + 12)
+      if (line) line.top = Math.min(line.top, reading.top)
+    }
+    return lines.slice(1).map((line, i) => Math.round(line.top - lines[i].bottom))
+  })
+
+for (const [width, height] of [[1440, 900], [390, 664], [320, 568]] as const) {
+  test(`at ${width} × ${height} the lines of How to use are evenly apart, with room for readings only where a line has them`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    await stepTwo(page, 0)
+    for (const [level, at] of MISTAKE_AT.entries()) {
+      await page.getByRole('group', { name: 'Which part has the mistake?' }).getByRole('button').nth(at).click()
+      const gaps = await lineGaps(page, '.ap .why')
+      if (gaps.length) expect.soft(Math.max(...gaps) - Math.min(...gaps), `level ${level + 1}: gaps ${gaps.join(', ')}`).toBeLessThanOrEqual(3)
+      await button(page, 'Next').click()
+      await page.waitForTimeout(250)
+    }
+  })
+}
+
+for (const [width, height] of [[1440, 900], [1280, 680], [390, 664], [375, 553], [320, 568]] as const) {
+  test(`at ${width} × ${height} the card after Find the mistake is whole and above Next`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width, height })
     const look = async (name: string) => {
@@ -446,20 +634,22 @@ for (const [width, height, top] of [[1440, 900, 249], [1280, 680, 159], [390, 66
           const [r, g, b] = (getComputedStyle(el).color.match(/\d+/g) ?? []).map(Number)
           return r - Math.max(g, b) > 60
         })
+        const next = box(document.querySelector('.lsn .under .btn')!).top
+        const seen = Math.min(box(area).bottom, next)
         return {
-          top: Math.round(box(card).top),
-          // The scroll area may reach into the 24 px under the card that keeps its shadow, nothing more.
-          whole: box(card).bottom <= box(area).bottom + 0.5,
+          // Under the stones, or under the top line where the stones aren't shown.
+          underTheTop: box(card).top >= box(document.querySelector('.stair')!.checkVisibility() ? document.querySelector('.stair')! : document.querySelector('.ltop')!).bottom,
+          whole: box(card).bottom <= seen + 0.5,
           // On a 320 phone the longest cards scroll a little, and all their words stay in view.
-          wordsInView: lines.every((el) => box(el).bottom <= box(area).bottom + 0.5),
-          aboveNext: box(area).bottom <= box(document.querySelector('.lsn .under .btn')!).top,
+          wordsInView: lines.every((el) => box(el).bottom <= seen + 0.5),
+          aboveNext: box(card).bottom <= next,
           past: lines.filter((el) => box(el).right > box(card).right + 0.5 || box(el).left < box(card).left - 0.5).map((el) => el.textContent),
           sideways: document.documentElement.scrollWidth > innerWidth,
           red: red.length,
           wrong: /wrong/i.test(card.textContent!),
         }
       })
-      expect.soft(card, name).toEqual({ top, whole: width === 320 ? expect.any(Boolean) : true, wordsInView: true, aboveNext: true, past: [], sideways: false, red: 0, wrong: false })
+      expect.soft(card, name).toEqual({ underTheTop: true, whole: width === 320 ? expect.any(Boolean) : true, wordsInView: true, aboveNext: width === 320 ? expect.any(Boolean) : true, past: [], sideways: false, red: 0, wrong: false })
       expect.soft(await button(page, 'Next').evaluate((el) => el.getBoundingClientRect().height), `${name}: Next on one line`).toBe(56)
     }
     const frame = () => page.locator('.lsn').evaluate((el) => el.getBoundingClientRect().height)

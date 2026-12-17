@@ -95,25 +95,30 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 .mid.bld{align-self:stretch;gap:10px}.bld .btray{align-self:stretch;margin-top:12px}
 .answer.short{font:var(--type-ja-answer)}.answer.short.en{font:var(--type-choice)}
 .says{text-align:center;text-wrap:balance;margin-bottom:8px}
-.lsn .under{margin-top:auto;display:flex;flex-direction:column;gap:4px}.lsn .under > .btn,.lsn .under > .txtbtn{width:100%;padding-inline:8px}.lsn .under > .btn{white-space:nowrap;letter-spacing:-.01em}
+.lsn .under{margin-top:auto;display:flex;flex-direction:column;gap:4px}.lsn .under > .btn,.lsn .under > .txtbtn,.lsn .under > .btn2{width:100%;padding-inline:8px}.lsn .under > .btn{white-space:nowrap;letter-spacing:-.01em}
 .lsn .brow3{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:56px}.brow3 .l{justify-self:start}.brow3 .r{justify-self:end}
 .brow3 .txtbtn{padding-inline:8px;white-space:nowrap}.brow3 .btn2{padding-inline:22px;white-space:nowrap}
-.result .lsn > *{flex:none}.result .mid,.result .under{margin:0}
+.result .lsn > *{flex:none}.result .mid{margin:0}
 
-/* The task line stands right above what it's about, with the screen's own gap, as "Read the kanji" does over its answers. The free space goes above the task line and under the question, never between them. */
-.lsn .qh:has(+ :is(.mid.bld,.card.qc)){margin-top:auto}
-.lsn .qh + :is(.mid.bld,.card.qc){margin-top:0}
-.lsn .qh + .mid.bld,.lsn .qh + .card.qc:not(:has(+ .answers2)){margin-bottom:auto}
-.lsn .qh + .card.qc:has(+ .answers2){margin-bottom:0}
-.lsn .qh + .card.qc + .answers2{margin-top:0;margin-bottom:auto}
+/* A question, its answer and the screen between two steps stand in the middle of the space between the top line and the buttons at the bottom, at every window height (Brian, Dec 17): the stones, then the task line and the answers or the sentence, or the answer card, as one block. The top line and the buttons share the free space equally; nothing inside the block takes any, so the task line stands right above what it's about, with the screen's own gap. */
+.lsn:has(> .qh, > .mid > .card.tc, > .mid:not(.end) > .res) > .ltop{margin-bottom:auto}
+.lsn:has(> .qh, > .mid > .card.tc, > .mid:not(.end) > .res) > :is(.mid,.card.qc){margin-block:0}
+/* The result too: the stones and the level in the middle, the buttons at the bottom. On a computer it has no top line: the frame's own edge is above it. */
+.result .lsn > .ltop{margin-bottom:auto}.result .lsn > .mid{margin-block:0}
 
 /* After an answer in step 2: the app's answer page. It stands under the row of levels, and Next stays at the bottom. */
-.lsn .mid.ap{margin:0 0 auto;gap:12px;align-self:stretch;align-items:stretch}
+.lsn .mid.ap{gap:12px;align-self:stretch;align-items:stretch}
 .ap .card.ac.ahero{box-shadow:var(--shadow-sticker)}
 .quiz .lsn .mid.ap .card.ac.ahero{padding:0;gap:0;text-align:left}
 .quiz .lsn > .mid.ap > .card{flex:none}
 /* too tall for the window: the card scrolls and Next stays, as the app's page does. The padding keeps the card's shadow. */
-.quiz .lsn > .mid.ap{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px 24px;margin-inline:-16px;margin-bottom:auto}
+.quiz .lsn > .mid.ap{flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:0 16px 24px;margin-inline:-16px}
+/* The room for the shadow under the card lies over the free space, so the card itself stands in the middle. */
+.lsn:has(> .qh, > .mid > .card.tc) > .mid.ap{margin-bottom:-24px}
+/* A card that scrolls: its area ends above Next, and an edge with more to see fades out, as the app's scroll views do (8 at the top, 28 at the bottom). */
+.lsn:has(> .qh, > .mid > .card.tc) > .mid.ap[data-scrolls]{margin-bottom:0}
+.quiz .lsn > .mid.ap{--up:0px;--down:0px;-webkit-mask-image:linear-gradient(#0000,#000 var(--up),#000 calc(100% - var(--down)),#0000);mask-image:linear-gradient(#0000,#000 var(--up),#000 calc(100% - var(--down)),#0000)}
+.quiz .lsn > .mid.ap[data-up]{--up:8px}.quiz .lsn > .mid.ap[data-down]{--down:28px}
 /* Say and Not: .nt is the soft "Not". The labels are the app's 14/20 800. */
 .ap .ah1 .gsl .nt{color:var(--color-ink-soft)}
 .ap .gsl .nb{white-space:nowrap}
@@ -121,8 +126,9 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 /* the check before "Right answer" */
 .ap .ah1 > h3:has(.check){display:flex;align-items:center;gap:8px}
 .ap .ah1 > h3 .check{flex:none;margin:0}
-/* "How to use" is the reason: the app's line for text with readings, with no room added above it */
-.ap .ar .why{padding-top:0}
+/* "How to use" is the reason. Its lines are the normal 24 apart; a line with readings gets room for them above it, and no other line does, so the gaps look even (the grammar pages' way: an invisible letter raised to the top of the readings). */
+.ap .ar p.why,.ap .ar p.why:has(ruby){line-height:24px;margin-top:0;padding-top:0}
+.ap .ar .why .nb:has(ruby)::before{content:'\2060';line-height:0;vertical-align:26px}
 /* a narrow card (the phone on a 1280x680 screen, a 320 phone): titles above their text, 2 apart, the app's rule for large text */
 .quiz .lsn > .mid.ap{container-type:inline-size}
 @container (max-width:330px){.ap .ar{grid-template-columns:minmax(0,1fr);row-gap:2px}}
@@ -254,7 +260,7 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .op .stair{--rise:10px;margin-top:clamp(0px,7vh,64px)}.ask1{flex:1;min-height:0}.two{margin-top:auto;width:100%;display:flex;flex-direction:column}
   /* so 中止せざるを得なかった。 stays on one line */
   .lsn .card.tc{padding-inline:12px}
-  .result .ltop{display:none}.result .lsn{justify-content:center;gap:24px}
+  .result .ltop{display:none}.result .lsn{gap:28px}.result .lsn > .stair{margin-top:auto}
 
   .show{display:grid;grid-template-columns:200px minmax(0,440px) auto;justify-content:space-between;align-items:center;column-gap:48px}
   .side{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding-bottom:calc((100vh - var(--h))/2)}.side .btn{padding-inline:0;width:100%}
@@ -272,12 +278,12 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 @media (min-width:900px) and (max-width:1180px){.page{--side:max(28px,env(safe-area-inset-left),env(safe-area-inset-right))}}
 @media (min-width:900px) and (max-width:1119px){.page{--gap:48px}.show{grid-template-columns:184px minmax(0,440px) auto;column-gap:36px}.say h3{font:var(--type-title)}}
 @media (min-width:900px) and (max-width:1119px) and (max-height:479px){.page{--gap:32px}}
-@media (min-width:900px) and (max-height:780px){.lsn{gap:10px}.stair.one{--ts:1.4;--rise:12px;--wk:25px;--wr:12px}.s2 .stair,.s3 .stair{display:none}.op .lsn{gap:20px}}
+@media (min-width:900px) and (max-height:780px){.result .lsn{gap:10px;padding-top:16px}.result .mid.end{gap:8px}.result .says{margin-bottom:0}.lsn{gap:10px}.stair.one{--ts:1.4;--rise:12px;--wk:25px;--wr:12px}.s2 .stair,.s3 .stair{display:none}.op .lsn{gap:20px}}
 @media (min-width:900px) and (max-height:700px){
   .op .stair{margin-top:0}.first .cue{bottom:12px}h1,.last h2{font-size:min(52px,4.05vw)}.first .join{margin-top:14px}.toc{--row:32px}
 }
 @media (min-width:900px) and (max-height:650px){.stair.one{--step:82px}}
-@media (min-width:900px) and (max-height:625px){.lsn{gap:6px;padding-block:16px 8px}.lsn .card{padding-block:12px}.result .lsn{gap:14px}}
+@media (min-width:900px) and (max-height:625px){.lsn{gap:6px;padding-block:16px 8px}.lsn .card{padding-block:12px}.result .lsn{gap:10px}}
 
 /* "Try the level check": it starts beside the top of the phone, above the headline, and takes no room. One round of its motion is 3110ms: the line draws itself (500ms), the head follows (130ms), it taps toward the phone twice (2 x 240ms), rests (1500ms), runs into the phone (250ms) and waits (250ms). */
 .try{--w:clamp(116px,(100vh - 300px)*.345,176px);position:absolute;grid-area:1/1/2/2;z-index:3;top:calc(50% - var(--h)/2 - 8px);left:calc(100% + 9px);width:calc(var(--w) + 206px);padding:0;border:0;border-radius:14px;appearance:none;-webkit-appearance:none;background:none;color:var(--color-logo-name-day);text-align:left;white-space:nowrap;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}

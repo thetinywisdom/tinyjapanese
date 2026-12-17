@@ -45,7 +45,7 @@ export function enter(screen: Element | null, how: Entrance) {
   switch (how) {
     case 'open':
     case 'page':
-      return each('.qh, .res, .mid > .en, .card, .answer, .blk, .brow3, .under > .btn, .under > .txtbtn, .says', (el, n) => land(el, how === 'open' ? 0 : Math.min(n * GAP, LAST)))
+      return each('.qh, .res, .mid > .en, .card, .answer, .blk, .brow3, .under > .btn, .under > .txtbtn, .under > .btn2, .says', (el, n) => land(el, how === 'open' ? 0 : Math.min(n * GAP, LAST)))
     case 'answer':
       each('.card', (el) => land(el, 0))
       return each('.under > .btn', (el) => land(el, GAP))

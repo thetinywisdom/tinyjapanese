@@ -144,7 +144,7 @@ describe('back and start again', () => {
     expect(s.levels).toEqual([null, null, null])
   })
 
-  it('clears everything on "Start again"', () => {
+  it('clears everything on "Try again"', () => {
     expect(run([SKIP, SKIP, NOT_YET, NEXT, { type: 'again' }])).toEqual(FIRST)
   })
 })
@@ -202,7 +202,7 @@ describe('gold', () => {
     expect(step3(3, run([SKIP, SKIP]))).toMatchObject({ view: 'result', gold: 3 })
   })
 
-  it('stays when a step is done again, and goes away only on "Start again"', () => {
+  it('stays when a step is done again, and goes away only on "Try again"', () => {
     const again = run([NEXT, BACK], step1(3))
     expect(again).toMatchObject({ step: 1, gold: 3, levels: [null, null, null] })
     expect(step1(1, again).gold).toBe(3)

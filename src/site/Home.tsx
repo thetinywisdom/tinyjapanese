@@ -116,7 +116,7 @@ export function Home() {
           </div>
         )
       }
-      onJoin={phone && !joined ? () => goJoin(top.current, topField.current) : undefined}
+      join={joined ? undefined : { words: phone ? 'Join waitlist' : 'Join the waitlist', go: () => goJoin(top.current, topField.current) }}
     />
   )
 

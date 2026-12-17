@@ -208,7 +208,7 @@ describe('a level that turns gold', () => {
     expect(bare(document.querySelector('.only[lang=ja]')!)).toBe('台風')
   })
 
-  it('hops again for the same level after "Start again"', () => {
+  it('hops again for the same level after "Try again"', () => {
     const passN5 = () => {
       press('でんしゃ')
       wait(2000)
@@ -225,15 +225,15 @@ describe('a level that turns gold', () => {
     }
     render(<Started />)
     passN5()
-    for (const name of ['Skip step 1', 'Skip step 2', 'Not yet', 'Next', 'Start again']) press(name)
+    for (const name of ['Skip step 1', 'Skip step 2', 'Not yet', 'Next', 'Try again']) press(name)
     passN5()
   })
 
-  it('leaves no gold after "Start again"', () => {
+  it('leaves no gold after "Try again"', () => {
     render(<Started />)
     for (const name of ['Skip step 1', 'Skip step 2', 'I can read it', 'Next', 'Not yet', 'Next']) press(name)
     expect(gold()).toBe(1)
-    press('Start again')
+    press('Try again')
     expect(gold()).toBe(0)
   })
 })
@@ -288,7 +288,7 @@ describe('how each screen comes in', () => {
     press('Not yet')
     moves = []
     press('Next')
-    expect(landed()).toEqual([['res', 0], ['card', 60], ['says', 120], ['txtbtn', 180]])
+    expect(landed()).toEqual([['res', 0], ['card', 60], ['says', 120], ['btn2', 180]])
   })
 
   it('keeps the card of step 3 still: the meaning and the readings fade in, and Next lands', () => {
@@ -436,7 +436,7 @@ describe('step 3 and the result on screen', () => {
     expect(document.querySelector('rt')).toBeVisible()
   })
 
-  it('ends with the level, where to start, and "Start again"', async () => {
+  it('ends with the level, where to start, and "Try again" as the second button', async () => {
     await open()
     await click('I can read it')
     await click('Next')
@@ -445,7 +445,9 @@ describe('step 3 and the result on screen', () => {
     expect(heading('Your level is about N5')).toHaveFocus()
     expect(screen.getByText('You can start with N4')).toBeVisible()
     expect(screen.getByText('+162')).toBeVisible()
-    await click('Start again')
+    expect(button('Try again')).toHaveClass('btn2')
+    expect(screen.queryByRole('button', { name: 'Start again' })).toBeNull()
+    await click('Try again')
     expect(heading(/Read the kanji/)).toHaveFocus()
   })
 
@@ -454,7 +456,8 @@ describe('step 3 and the result on screen', () => {
     await click('Not yet')
     await click('Next')
     expect(heading('You’re a beginner')).toBeVisible()
-    expect(screen.getByText('You can start with kana or N5')).toBeVisible()
+    // “kana or N5” stays on one line.
+    expect(screen.getByText('You can start with kana or N5').textContent).toBe('You can start with kana\u00a0or\u00a0N5')
     expect(screen.getByText('+76')).toBeVisible()
   })
 })

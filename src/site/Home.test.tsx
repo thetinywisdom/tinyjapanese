@@ -125,6 +125,17 @@ describe('Home on a phone', () => {
     expect(window.scrollTo).toHaveBeenCalledTimes(2)
   })
 
+  it('goes from the result to the form beside it on a computer, with the words of the form’s own button', async () => {
+    open(false)
+    await userEvent.click(button('Find my level'))
+    await userEvent.click(button('Skip step 1'))
+    await userEvent.click(button('Skip step 2'))
+    await userEvent.click(button('Not yet'))
+    await userEvent.click(button('Next'))
+    await userEvent.click(check().getByRole('button', { name: 'Join the waitlist' }))
+    expect(fields()[0]).toHaveFocus()
+  })
+
   it('goes from the result back to the form at the top', async () => {
     open(true)
     await userEvent.click(button('Skip step 1'))
