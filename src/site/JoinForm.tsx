@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, type FormEvent, type Ref } from 'react'
+import { useEffect, useLayoutEffect, useRef, type FormEvent, type Ref } from 'react'
 import { Check } from './Check'
+import { keepAboveKeyboard } from './keyboard'
 import { scrollToMessage } from './scroll'
 import type { Place, Signup } from './useSignup'
 
@@ -10,6 +11,13 @@ type Props = { signup: Signup; place: Place; phone: boolean; fieldRef?: Ref<HTML
 /** The sign-up. It asks for an email and nothing else. A phone has shorter words, and says which emails come above the field. */
 export function JoinForm({ signup: { email, state, place: used, type, submit }, place, phone, fieldRef }: Props) {
   const section = useRef<HTMLElement>(null)
+  /** Puts back what keepAboveKeyboard changed while the field has the focus. */
+  const away = useRef(() => {})
+  // The field can go without a blur: when they've joined, or when the page closes.
+  useEffect(() => () => away.current(), [])
+  useEffect(() => {
+    if (state === 'joined') away.current()
+  }, [state])
   const here = used === place
   const wrong = here && (state === 'empty' || state === 'incomplete')
 
@@ -49,6 +57,10 @@ export function JoinForm({ signup: { email, state, place: used, type, submit }, 
       >
         <input
           ref={fieldRef}
+          onFocus={(event) => {
+            away.current()
+            away.current = keepAboveKeyboard(event.currentTarget, event.currentTarget.form!)
+          }}
           className="field"
           type="email"
           name="email"

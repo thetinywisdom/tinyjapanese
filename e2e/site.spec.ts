@@ -1161,3 +1161,97 @@ test('the image for shared links is on the site, at the address and in the size 
   }, address.pathname)
   expect(size).toEqual([await tag('image:width'), await tag('image:height')])
 })
+
+// An iPhone in Instagram's or X's browser. Chrome here has no keyboard, so a stand-in for the visual viewport shrinks by
+// the keyboard's height when asked, as iOS's does.
+test.describe('on an iPhone, the keyboard', () => {
+  const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 357.0.0.25.101'
+  test.use({ userAgent: IOS, viewport: { width: 390, height: 664 }, hasTouch: true })
+  const KEYBOARD = 336
+  test.beforeEach(async ({ page }) => {
+    await page.route('**/api/subscribe', (route) => route.abort())
+    await page.addInitScript(() => {
+      const view = Object.assign(new EventTarget(), { offsetTop: 0, offsetLeft: 0, pageTop: 0, pageLeft: 0, width: innerWidth, height: innerHeight, scale: 1, onresize: null, onscroll: null, onscrollend: null })
+      Object.defineProperty(window, 'visualViewport', { get: () => view })
+      Object.assign(window, {
+        keyboard: (height: number) => {
+          view.height = innerHeight - height
+          view.dispatchEvent(new Event('resize'))
+        },
+      })
+    })
+  })
+  const typing = (page: Page) => page.evaluate(() => document.activeElement?.tagName === 'INPUT')
+
+  test('never opens by itself: not when the page opens, scrolls or runs the level check', async ({ page }) => {
+    await page.goto(SITE)
+    await page.waitForTimeout(800)
+    expect(await typing(page)).toBe(false)
+    for (const part of ['.second', '.features', '.last', '.first']) {
+      await page.locator(part).evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+      await page.waitForTimeout(400)
+      expect(await typing(page), part).toBe(false)
+    }
+    await page.locator('.second').evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+    for (const name of ['Skip step 1', 'Skip step 2', 'Not yet', 'Next']) {
+      await button(page, name).tap()
+      expect(await typing(page), name).toBe(false)
+    }
+    await expect(page.getByText('In the app, your lessons start at your level.')).toBeVisible()
+    await page.waitForTimeout(800)
+    expect(await typing(page)).toBe(false)
+    // Only this button puts them in the field, on purpose.
+    await page.locator('.quiz').getByRole('button', { name: 'Join waitlist' }).tap()
+    expect(await typing(page)).toBe(true)
+  })
+
+  test('lets iOS lift the page to the field, and moves it no further when the field is already above the keyboard', async ({ page }) => {
+    await page.goto(SITE)
+    await page.waitForTimeout(300)
+    const field = page.locator('.first').getByLabel('Your email')
+    await field.tap()
+    // iOS lifts the page as the keyboard comes, before it says how tall the keyboard is.
+    const lifted = await field.evaluate((el, keyboard) => {
+      const to = scrollY + Math.round(el.closest('form')!.getBoundingClientRect().bottom - (innerHeight - keyboard) + 24)
+      scrollTo({ top: to, behavior: 'instant' })
+      return to
+    }, KEYBOARD)
+    expect(lifted).toBeGreaterThan(0)
+    await page.waitForTimeout(500)
+    expect(await page.evaluate(() => scrollY), 'the page stays where iOS put it').toBe(lifted)
+    await page.evaluate((height) => (window as unknown as { keyboard: (h: number) => void }).keyboard(height), KEYBOARD)
+    await page.waitForTimeout(300)
+    expect(await page.evaluate(() => scrollY), 'and nothing moves it again').toBe(lifted)
+  })
+
+  for (const place of ['first', 'last'] as const) {
+    test(`leaves the email field, its button and the line above them in view when they tap the field (${place} form)`, async ({ page }) => {
+      await page.goto(SITE)
+      const part = page.locator(`.${place}`)
+      await part.evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+      await page.waitForTimeout(300)
+      const field = part.getByLabel('Your email')
+      await field.tap()
+      await page.evaluate((height) => (window as unknown as { keyboard: (h: number) => void }).keyboard(height), KEYBOARD)
+      await page.waitForTimeout(300)
+      await expect(field).toBeFocused()
+      const seen = await part.evaluate((el) => {
+        const view = visualViewport!
+        const box = (selector: string) => el.querySelector(selector)?.getBoundingClientRect()
+        const field = box('.field')!, button = box('form .btn')!, line = box('.mails') ?? field
+        return { top: Math.round(line.top - view.offsetTop), under: Math.round(view.offsetTop + view.height - Math.max(field.bottom, button.bottom)) }
+      })
+      expect(seen.top, 'the line above the field is under the top of the screen').toBeGreaterThanOrEqual(0)
+      expect(seen.under, 'the field and its button are above the keyboard').toBeGreaterThanOrEqual(8)
+      // Typing still works, a tap on the button with the keyboard up lands, and the page snaps to its parts again once
+      // the keyboard has gone.
+      await page.keyboard.type('learner@example.com')
+      await expect(field).toHaveValue('learner@example.com')
+      await part.locator('form .btn').tap()
+      await expect(part.getByRole('status')).toContainText('Check your internet')
+      await page.evaluate(() => (window as unknown as { keyboard: (h: number) => void }).keyboard(0))
+      await expect(page.locator('html')).toHaveCSS('scroll-snap-type', 'y mandatory')
+      expect(await page.evaluate(() => document.body.style.paddingBottom)).toBe('')
+    })
+  }
+})
