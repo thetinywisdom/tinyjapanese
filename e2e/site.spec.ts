@@ -404,6 +404,92 @@ test('the button after a step is never cut off or wider than the window, on a 32
   }
 })
 
+/** Step 2 at this level: the right pieces of the levels before it are tapped. Reduce Motion: no hop to wait for. */
+async function stepTwo(page: Page, level: number) {
+  await page.goto(SITE)
+  if (await button(page, 'Find my level').count()) await button(page, 'Find my level').click()
+  await word(page, '電車')
+  await button(page, 'Skip step 1').click()
+  for (const at of MISTAKE_AT.slice(0, level)) {
+    await page.waitForTimeout(250)
+    await page.getByRole('group', { name: 'Which part has the mistake?' }).getByRole('button').nth(at).click()
+    await button(page, 'Next').click()
+  }
+  await page.waitForTimeout(250)
+}
+
+for (const [width, height, gap] of [[1440, 900, 20], [1280, 680, 10], [390, 664, 16], [375, 553, 8]] as const) {
+  test(`at ${width} × ${height} the task line stands ${gap} above its question in steps 2 and 3`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    const above = (question: string) =>
+      page.evaluate((question) => Math.round(document.querySelector(question)!.getBoundingClientRect().top - document.querySelector('.lsn .qh')!.getBoundingClientRect().bottom), question)
+    await stepTwo(page, 0)
+    expect.soft(await above('.mid.bld'), 'step 2').toBe(gap)
+    await button(page, 'Not sure').click()
+    await button(page, 'Next').click()
+    await button(page, 'Next: Can you read the sentence?').click()
+    expect.soft(await above('.card.qc'), 'step 3').toBe(gap)
+  })
+}
+
+for (const [width, height, top] of [[1440, 900, 249], [1280, 680, 159], [390, 664, 144], [375, 553, 48], [320, 568, 48]] as const) {
+  test(`at ${width} × ${height} the card after Find the mistake stands under the levels, whole, above Next`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.setViewportSize({ width, height })
+    const look = async (name: string) => {
+      const card = await page.locator('.mid.ap').evaluate((area) => {
+        const box = (el: Element) => el.getBoundingClientRect()
+        const card = area.querySelector('.card')!
+        const lines = [...card.querySelectorAll('h3, p, .gj, .nb, .aj')]
+        const red = [...card.querySelectorAll('*')].filter((el) => {
+          const [r, g, b] = (getComputedStyle(el).color.match(/\d+/g) ?? []).map(Number)
+          return r - Math.max(g, b) > 60
+        })
+        return {
+          top: Math.round(box(card).top),
+          // The scroll area may reach into the 24 px under the card that keeps its shadow, nothing more.
+          whole: box(card).bottom <= box(area).bottom + 0.5,
+          // On a 320 phone the longest cards scroll a little, and all their words stay in view.
+          wordsInView: lines.every((el) => box(el).bottom <= box(area).bottom + 0.5),
+          aboveNext: box(area).bottom <= box(document.querySelector('.lsn .under .btn')!).top,
+          past: lines.filter((el) => box(el).right > box(card).right + 0.5 || box(el).left < box(card).left - 0.5).map((el) => el.textContent),
+          sideways: document.documentElement.scrollWidth > innerWidth,
+          red: red.length,
+          wrong: /wrong/i.test(card.textContent!),
+        }
+      })
+      expect.soft(card, name).toEqual({ top, whole: width === 320 ? expect.any(Boolean) : true, wordsInView: true, aboveNext: true, past: [], sideways: false, red: 0, wrong: false })
+      expect.soft(await button(page, 'Next').evaluate((el) => el.getBoundingClientRect().height), `${name}: Next on one line`).toBe(56)
+    }
+    const frame = () => page.locator('.lsn').evaluate((el) => el.getBoundingClientRect().height)
+
+    await stepTwo(page, 0)
+    const before = await frame()
+    for (const [level, at] of MISTAKE_AT.entries()) {
+      await page.getByRole('group', { name: 'Which part has the mistake?' }).getByRole('button').nth(at).click()
+      await look(`found, level ${level + 1}`)
+      if (width >= 900) expect.soft(await frame(), `found, level ${level + 1}: the phone keeps its height`).toBe(before)
+      if (level === 3) {
+        // 中止せざるを得なかった breaks only after を, and only where the card is narrow.
+        const rows = await page.locator('.gsl .gj').first().locator(':scope > .nb').evaluateAll((phrases) => new Set(phrases.map((el) => Math.round(el.getBoundingClientRect().top))).size)
+        expect.soft(rows, 'Say: 中止せざるを / 得なかった').toBe(width === 1280 || width === 320 ? 2 : 1)
+      }
+      await button(page, 'Next').click()
+      await page.waitForTimeout(250)
+    }
+
+    // The longest: another piece tapped in the last level.
+    await stepTwo(page, 4)
+    await page.getByRole('group', { name: 'Which part has the mistake?' }).getByRole('button').nth(2).click()
+    await look('another piece, level 5')
+
+    await stepTwo(page, 0)
+    await button(page, 'Not sure').click()
+    await look('Not sure')
+  })
+}
+
 test('on a phone held sideways, no strip for Safari’s bars lies over the page', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 844, height: 390 })

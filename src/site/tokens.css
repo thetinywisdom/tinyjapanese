@@ -1,6 +1,7 @@
 /* The design system's tokens this site uses. Change them in the design system, not here. */
 :root {
   --color-ink: #15151a;
+  --color-ink-soft: #5c5c66;
   --color-on-sky-day: #15151a;
   --color-on-sky-night: #f5f5f8;
   --color-logo-name-day: #1d3a8a;
@@ -10,6 +11,7 @@
   --color-sticker-shadow: #00326e4d;
   --color-progress-mastered: #415cb2;
   --color-progress-on-mastered: #ffffff;
+  --color-progress-answer: #e6ecff;
   --color-progress-learning: #e6ecff;
   --color-progress-on-learning: #415cb2;
   --color-progress-learning-edge: #415cb2;

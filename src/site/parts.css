@@ -63,6 +63,23 @@ rt span{position:absolute;bottom:100%;left:-9em;right:-9em;width:max-content;mar
 .blk:not(:has(ruby)){min-height:44px}
 .btray{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px}
 
+/* the page after an answer (answer.css): the right answer on its own light blue, then titles beside their text */
+.ap .card.ac{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:18px 20px 20px;text-align:left;align-self:stretch;margin:0;transform:none;rotate:none}
+.ap .ac h3{margin:0;font:800 14px/20px Allo,system-ui;color:var(--color-ink-soft);white-space:nowrap}.ap .ac p{margin:0;max-width:none;font:600 16px/24px Allo,'Zen Maru Gothic',system-ui;text-wrap:pretty;text-align:left}.ap .ac p [lang]{font-weight:700}
+.ap :is(.ae,.aj){overflow-wrap:anywhere;min-width:0}.ap .av{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:32px}.ap .aj{font:700 22px/30px 'Zen Maru Gothic'}.ap .aj:has(ruby){line-height:44px}
+.ap .albl{display:flex;flex-direction:column;gap:20px}.ap .ar{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:10px;align-items:baseline;margin:0}.ap .ar.big{align-items:center}
+.ap .ar p:has(ruby){line-height:36px;margin-top:-6px}
+.ap .yr :is(.ae,.aj){color:var(--color-ink-soft)}
+.ap .card.ac.ahero{padding:0;gap:0;overflow:hidden}.ap .ah1{display:flex;flex-direction:column;gap:10px;padding:18px 20px 20px;background:var(--color-progress-answer);color:var(--color-ink)}.ap .ah1 h3{color:inherit}
+.ap .ah2{padding:20px}
+.ap .av .aj{text-wrap:balance}
+
+/* Say and Not (grammar.css): the right form over the wrong one, what changed underlined */
+.gx{--gs:1;align-self:stretch;display:flex;flex-direction:column;text-align:left;min-width:0}
+.gx .gj{display:block;font:700 calc(20px*var(--gs))/calc(30px*var(--gs)) 'Zen Maru Gothic'}.gx .gj:has(ruby){line-height:calc(40px*var(--gs));margin-bottom:calc(-4px*var(--gs))}
+.gx .hl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.gsl{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:baseline}.gsl small{font:800 calc(14px*var(--gs))/calc(20px*var(--gs)) Allo,system-ui}.gsl .gj{margin:0}
+
 /* the phone: one plain frame, with no camera or buttons, because Apple doesn't allow drawings of an iPhone in marketing. --pw: the width of the screen in it, which is 375 x 812. */
 .phone{--pw:300px;--e:calc(var(--pw)*.03);display:block;flex:none;box-sizing:content-box;position:relative;width:var(--pw);height:calc(var(--pw)*812/375);padding:var(--e);border-radius:calc(var(--pw)*.15);background:var(--color-ink);box-shadow:0 18px 40px var(--color-sticker-shadow)}
 .phone img{display:block;width:100%;height:100%;border-radius:calc(var(--pw)*.12);background:var(--color-sky-day)}

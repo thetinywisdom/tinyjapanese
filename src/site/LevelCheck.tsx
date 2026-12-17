@@ -8,6 +8,7 @@ import { enter, type Entrance } from './enter'
 import { hopTime, readyTime } from './hop'
 import { scrollToStart } from './scroll'
 import { Stair } from './Stair'
+import { bare, sayNot, type Phrase } from './sayNot'
 
 const NAMES: Record<Step, string> = { 1: 'Read the kanji', 2: 'Find the mistake', 3: 'Can you read the sentence?' }
 /** A right answer stays this long: then the next word comes, or the stone of a level they passed starts to hop. As in the app. */
@@ -230,31 +231,81 @@ function ReadTheKanji({ state, go, landing, afterRight }: Props & Landing) {
   )
 }
 
+/** "Say" or "Not": a line that breaks only between phrases, with what changed underlined. */
+function Line({ phrases, soft = false }: { phrases: Phrase[]; soft?: boolean }) {
+  return (
+    <span className={soft ? 'gj nt' : 'gj'} lang="ja">
+      {phrases.map((phrase, i) => (
+        <Fragment key={i}>
+          <span className="nb">
+            {phrase.map((part, j) => {
+              const letters = part.reading ? <Japanese parts={[part]} /> : part.text
+              return part.changed ? (
+                <span className="hl" key={j}>
+                  {letters}
+                </span>
+              ) : (
+                <Fragment key={j}>{letters}</Fragment>
+              )
+            })}
+          </span>
+          <wbr />
+        </Fragment>
+      ))}
+    </span>
+  )
+}
+
 function FindTheMistake({ state, go, landing }: Props & Landing) {
   const q = MISTAKES[state.at]
-  if (state.view === 'answer')
+  if (state.view === 'answer') {
+    const { say, not } = sayNot(q)
+    const yours = state.tapped !== null && !state.right ? bare(q.pieces[state.tapped]) : null
+    // The app's answer page, with the grammar pages' "Say" and "Not".
     return (
       <>
-        <div className="mid">
-          <div className="card tc" ref={landing} tabIndex={-1}>
-            {state.right && <Check label="Right" />}
-            {state.tapped !== null && !state.right && (
-              <small>
-                You tapped <Japanese parts={q.pieces[state.tapped]} />
-              </small>
-            )}
-            <p className="bsay">
-              The mistake: <Japanese parts={q.pieces[q.mistake]} />
-            </p>
-            <p className="bsay">
-              It should be <Japanese parts={q.fix} />
-            </p>
-            <Reason parts={q.why} />
-          </div>
+        <div className="mid ap">
+          <section className="card tc ac ahero" ref={landing} tabIndex={-1}>
+            <div className="ah1">
+              <h3>
+                {state.right && <Check label="Right" />}
+                Right answer
+              </h3>
+              <div className="gx">
+                <div className="gsl">
+                  <small>Say</small>
+                  <Line phrases={say} />
+                  <small className="nt">Not</small>
+                  <Line phrases={not} soft />
+                </div>
+              </div>
+            </div>
+            <div className="ah2 albl">
+              {yours && (
+                <section className="ar big yr">
+                  <h3>Your answer</h3>
+                  <div>
+                    <span className="av">
+                      <span className="aj">
+                        <Japanese parts={yours} />
+                      </span>
+                    </span>
+                  </div>
+                </section>
+              )}
+              <section className="ar">
+                <h3>How to use</h3>
+                <div>
+                  <Reason parts={q.why} />
+                </div>
+              </section>
+            </div>
+          </section>
         </div>
         <Next go={go} />
       </>
     )
+  }
   return (
     <>
       <StepName state={state} landing={landing} />

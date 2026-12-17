@@ -370,19 +370,51 @@ describe('step 2 on screen', () => {
     expect(button('Back to step 1')).toHaveTextContent('Back')
   })
 
-  it('shows the mistake and the right one when they found it', async () => {
+  /** The card's rows: each title and the text beside it, without readings. */
+  const rows = () =>
+    [...document.querySelectorAll('.ap h3')].map((h) => [h.textContent, h.nextElementSibling ? bare(h.nextElementSibling) : ''])
+  const underlined = () => [...document.querySelectorAll('.gsl .hl')].map((el) => bare(el))
+
+  it('shows the right answer, Say over Not and how to use it when they found the mistake', async () => {
     await open()
     await tapPiece(0, 5)
-    expect(screen.queryByText(/You tapped/)).toBeNull()
-    expect(screen.getByRole('img', { name: 'Right' })).toBeVisible()
-    expect(bare(screen.getByText(/The mistake:/))).toBe('The mistake: おもしろいでした。')
-    expect(bare(screen.getByText(/^It should be/))).toBe('It should be おもしろかったです。')
+    expect(within(heading(/Right answer/)).getByRole('img', { name: 'Right' })).toBeVisible()
+    expect(rows()).toEqual([
+      ['Right answer', 'SayおもしろかったですNotおもしろいでした'],
+      ['How to use', bare(document.querySelector('.ap .why')!)],
+    ])
+    expect(underlined()).toEqual(['かったです', 'いでした'])
+    expect(document.querySelector('.ap .why')).toHaveTextContent(/い-\u2060adjectives change their own ending/)
+    // The old card's lines are gone.
+    expect(screen.queryByText(/The mistake:|It should be|You tapped/)).toBeNull()
   })
 
-  it('adds what they tapped when it was another piece', async () => {
+  it('adds their answer, with no comma at its end, when they tapped another piece', async () => {
     await open()
-    await tapPiece(0, 1)
-    expect(bare(screen.getByText(/You tapped/))).toBe('You tapped 友達と')
+    await tapPiece(0, 0)
+    expect(screen.queryByRole('img', { name: 'Right' })).toBeNull()
+    expect(rows().map(([title]) => title)).toEqual(['Right answer', 'Your answer', 'How to use'])
+    expect(rows()[1][1]).toBe('きのう')
+  })
+
+  it('shows the right answer and how to use it after Not sure', async () => {
+    await open()
+    await click('Not sure')
+    expect(screen.queryByRole('img', { name: 'Right' })).toBeNull()
+    expect(rows().map(([title]) => title)).toEqual(['Right answer', 'How to use'])
+  })
+
+  it('breaks Say and Not only between phrases', async () => {
+    render(<Started />)
+    await click('Skip step 1')
+    for (let level = 0; level < 3; level++) await tapPiece(level, MISTAKES[level].mistake).then(() => click('Next'))
+    await tapPiece(3, 3)
+    const phrases = [...document.querySelectorAll('.gsl .gj')].map((line) => [...line.querySelectorAll(':scope > .nb')].map(bare))
+    expect(phrases).toEqual([
+      ['中止せざるを', '得なかった'],
+      ['中止しざるを', '得なかった'],
+    ])
+    expect(underlined()).toEqual(['せ', 'し'])
   })
 })
 
