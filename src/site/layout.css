@@ -317,6 +317,8 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .say::before{content:attr(data-name);font:var(--type-button)}.swaps .say h3{font:var(--type-title);text-wrap:var(--even-lines)}.swaps .say p{font-size:16px;line-height:24px;text-wrap:pretty}
   .show .screens::before,.show .screens::after{display:none}
   .screens img,.screens img.on{position:static;grid-area:var(--i)/2;box-sizing:border-box;width:220px;max-width:100%;height:auto;opacity:1;transition:none;border:6px solid var(--color-button-label);border-radius:32px;box-shadow:0 0 0 1.5px var(--color-progress-not-started-edge),0 18px 40px var(--color-sticker-shadow)}
+  /* The pictures of one feature share its place: only the one showing is seen, and the next fades in over it. */
+  .screens img.slide{transition:opacity var(--motion-standard) var(--curve-out)}.screens img.slide.off{opacity:0}
 }
 /* the level check keeps one height through all the questions, so nothing jumps while you answer */
 @media (max-width:899px) and (max-height:479px){.second{min-height:0}.quiz{min-height:420px}.quiz:has(.mid.ap){height:auto}}

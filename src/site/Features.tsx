@@ -96,9 +96,13 @@ export function Features({ phone, joined, onJoin, sectionRef }: { phone: boolean
         </div>
         <div className="belt">
           <div className="phone screens">
-            {FEATURES.map(({ name, screen, alt }, n) => (
-              <img className={place(n)} style={row(n)} key={name} src={screen} alt={alt} width={375} height={812} loading="lazy" decoding="async" />
-            ))}
+            {FEATURES.map((feature, n) =>
+              feature.slides ? (
+                <Slides key={feature.name} feature={feature} place={place(n)} style={row(n)} />
+              ) : (
+                <img className={place(n)} style={row(n)} key={feature.name} src={feature.screen} alt={feature.alt} width={375} height={812} loading="lazy" decoding="async" />
+              ),
+            )}
           </div>
         </div>
       </div>
@@ -109,6 +113,51 @@ export function Features({ phone, joined, onJoin, sectionRef }: { phone: boolean
       </div>
     </section>
   )
+}
+
+/** How long each picture of a slideshow shows. */
+const SLIDE = 2000
+
+/**
+ * A feature with more than one picture (Progress: its screen, then its walls). Each shows for 2 s, then the next fades in,
+ * as the pictures do between features, and after the last it starts again. Only while the feature can be seen; never for
+ * people who asked for less motion: they see the first picture.
+ */
+function Slides({ feature: { screen, alt, slides = [] }, place, style }: { feature: Feature; place: string; style: CSSProperties }) {
+  const all = [{ screen, alt }, ...slides]
+  const [shown, setShown] = useState(0)
+  const first = useRef<HTMLImageElement>(null)
+  const on = place === 'on'
+  useEffect(() => {
+    const img = first.current!
+    let seen = typeof IntersectionObserver === 'undefined'
+    const watch = seen ? null : new IntersectionObserver(([entry]) => void (seen = entry.isIntersecting))
+    watch?.observe(img)
+    // In a window too low for the phone to stand still, every feature's picture is in the page at once (layout.css).
+    const inPage = () => on || getComputedStyle(img).position === 'static'
+    const timer = setInterval(() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setShown(0)
+      if (seen && !document.hidden && inPage()) setShown((n) => (n + 1) % all.length)
+    }, SLIDE)
+    return () => {
+      clearInterval(timer)
+      watch?.disconnect()
+    }
+  }, [on, all.length])
+  return all.map(({ screen, alt }, n) => (
+    <img
+      ref={n === 0 ? first : undefined}
+      className={`slide${n ? ' more' : ''}${n === shown ? ` ${place}` : ` off ${on ? 'will' : place}`}`}
+      style={style}
+      key={screen}
+      src={screen}
+      alt={alt}
+      width={375}
+      height={812}
+      loading="lazy"
+      decoding="async"
+    />
+  ))
 }
 
 /** A list beside the words, or one line of names on a phone. There the current name moves to the middle. */
@@ -145,7 +194,7 @@ function Tiles({ feature: { tiles } }: { feature: Feature }) {
     <span className="marks" aria-hidden="true">
       {tiles.map(({ text, state }) => {
         const letters = plain(text)
-        // きゃ is one kana, so it stays square, as in the app.
+        // きゃ is one kana, so it stays square with smaller letters, as on the app's kana wall.
         const shape = /^.[ゃゅょャュョ]$/.test(letters) ? 'pair ' : [...letters].length > 1 ? 'w ' : ''
         const tile = (
           <span className={`pt ${shape}${state === 'g' ? 'm' : state}`} key={letters}>

@@ -117,7 +117,7 @@ describe('Home on a phone', () => {
 
   it('goes to each part with its button', async () => {
     open(true)
-    // The first "Find your level" is the way there. The second is the last name in the list of features.
+    // The first "Find your level" is the way there. The second is the first name in the list of features.
     await userEvent.click(screen.getAllByRole('button', { name: 'Find your level' })[0])
     expect(screen.getByRole('region', { name: 'Find your level' })).toHaveFocus()
     await userEvent.click(button('What’s in the app'))

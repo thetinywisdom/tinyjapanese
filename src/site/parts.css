@@ -29,6 +29,8 @@ rt span{position:absolute;bottom:100%;left:-9em;right:-9em;width:max-content;mar
 .night .pt.m{background:var(--color-night-progress-tile-mastered);color:var(--color-night-progress-tile-on-mastered)}.night .pt.l{background-color:var(--color-night-progress-tile-learning);color:var(--color-night-progress-tile-on-learning);border-color:var(--color-night-progress-tile-learning-edge)}
 .pt.n{color:var(--color-ink);border:1.5px dashed var(--color-progress-not-started-edge)}
 .pt.more{width:auto;min-width:calc(46px*var(--tk));padding:0 calc(4px*var(--tk));background:none;color:var(--color-ink);font:800 calc(16px*var(--tk))/1 Allo,system-ui}
+/* Two kana in one tile (きゃ): the tile stays square and the letters get smaller, as on the app's kana wall (.pt.two there; .two is taken here). */
+.pt.pair{font-size:calc(17px*var(--tk));letter-spacing:-.04em}
 
 /* buttons */
 .btn{min-height:56px;padding:16px 32px;border-radius:var(--radius-button);background:var(--color-button-fill);color:var(--color-button-label);display:inline-grid;place-items:center;text-align:center;font:var(--type-button);box-shadow:0 10px 24px var(--color-sticker-shadow);cursor:pointer}

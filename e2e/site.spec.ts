@@ -246,7 +246,7 @@ test('a tap on a name goes straight to that feature', async ({ page }) => {
   await expect(page.locator('.features')).toBeFocused()
   await page.locator('.toc').getByRole('button', { name: 'Kana' }).click()
   await expect(page.locator('.say.on h3')).toHaveText('Read and write all 208 kana')
-  await expect.poll(() => page.locator('[data-step]').nth(7).evaluate((step) => Math.round(step.getBoundingClientRect().top))).toBe(0)
+  await expect.poll(() => page.locator('[data-step]').nth(8).evaluate((step) => Math.round(step.getBoundingClientRect().top))).toBe(0)
   await expect(page.locator('.say.on h3')).toHaveText('Read and write all 208 kana')
 })
 
@@ -263,7 +263,7 @@ test('a tap on any name leaves the page at that feature, also one tap right afte
   await expect(page.locator('html')).toHaveAttribute('style', '')
   await expect(page.locator('html')).toHaveCSS('scroll-snap-type', 'y mandatory')
   expect(await top(2)).toBe(0)
-  await expect(page.locator('.say.on')).toHaveAttribute('data-name', 'Verb forms')
+  await expect(page.locator('.say.on')).toHaveAttribute('data-name', 'Your answers')
 })
 
 // A phone held sideways, low laptop windows, and phones and laptops at 200% zoom.
@@ -281,11 +281,11 @@ for (const [width, height] of [[568, 320], [667, 331], [844, 340], [844, 390], [
     await expect(page.locator('.toc')).toBeHidden()
     const rows = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>('.say')].map((say, n) => {
-        const words = say.getBoundingClientRect(), screen = document.querySelectorAll('.screens img')[n].getBoundingClientRect()
+        const words = say.getBoundingClientRect(), screen = document.querySelectorAll('.screens img:not(.more)')[n].getBoundingClientRect()
         return { name: getComputedStyle(say, '::before').content, shown: getComputedStyle(say).opacity, top: Math.min(words.top, screen.top), bottom: Math.max(words.bottom, screen.bottom), screen: screen.width, apart: screen.left >= words.right || screen.top >= words.bottom, inside: words.left >= 0 && Math.max(words.right, screen.right) <= innerWidth }
       }),
     )
-    expect(rows.map((row) => row.name)).toEqual(['Your answers', 'Grammar', 'Verb forms', 'Kanji', 'Words', 'Review and Practice', 'Progress', 'Kana', 'Find your level'].map((name) => `"${name}"`))
+    expect(rows.map((row) => row.name)).toEqual(['Find your level', 'Review and Practice', 'Your answers', 'Kanji', 'Verb forms', 'Grammar', 'Words', 'Progress', 'Kana'].map((name) => `"${name}"`))
     for (const [n, row] of rows.entries()) {
       expect(row, row.name).toMatchObject({ shown: '1', apart: true, inside: true })
       expect(row.screen, row.name).toBeGreaterThan(130)
@@ -907,6 +907,98 @@ test('on a phone held sideways, Join waitlist under the result brings the email 
   await expect(field).toBeFocused()
   await expect(field).toBeInViewport({ ratio: 1 })
 })
+
+/** Which of Progress's pictures shows: its file's name, and how many of its pictures can be seen. */
+const progressShows = (page: Page) =>
+  page.evaluate(() => {
+    const slides = [...document.querySelectorAll<HTMLImageElement>('.screens img.slide')]
+    const seen = slides.filter((img) => getComputedStyle(img).opacity === '1')
+    const name = (img: HTMLImageElement) => img.src.split('/').pop()!.replace(/-[\w-]{8}\.webp$|\.webp$/, '')
+    return { file: seen.map(name).join(' '), seen: seen.length, sharp: slides.every((img) => !img.complete || img.naturalWidth === 750), current: name(slides.find((img) => !img.classList.contains('off'))!) }
+  })
+
+test('Progress shows its screen, then the kana, words, verb forms and grammar walls, about 2 s each, and stops off screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(SITE)
+  await page.locator('.toc').getByRole('button', { name: 'Progress' }).click()
+  await expect(page.locator('.say.on h3')).toHaveText('See what you’ve learned')
+  await expect.poll(() => progressShows(page)).toMatchObject({ file: 'progress', seen: 1, sharp: true })
+  const order: string[] = []
+  const started = Date.now()
+  while (order.length < 6 && Date.now() - started < 16000) {
+    const { file, seen } = await progressShows(page)
+    if (seen === 1 && order.at(-1) !== file) order.push(file)
+    await page.waitForTimeout(100)
+  }
+  expect(order).toEqual(['progress', 'wall-kana', 'wall-words', 'wall-verbs', 'wall-grammar', 'progress'])
+  expect(Date.now() - started).toBeGreaterThan(9000)
+  // Off screen, it waits.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+  const before = (await progressShows(page)).current
+  await page.waitForTimeout(4500)
+  expect((await progressShows(page)).current).toBe(before)
+  expect((await progressShows(page)).sharp).toBe(true)
+})
+
+test('with less motion, Progress stays on its screen', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(SITE)
+  await page.locator('.toc').getByRole('button', { name: 'Progress' }).click()
+  await page.waitForTimeout(5000)
+  expect(await progressShows(page)).toMatchObject({ file: 'progress', seen: 1, sharp: true, current: 'progress' })
+})
+
+test('in a low window, where the features follow each other, Progress shows one picture at a time and changes them', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto(SITE)
+  const first = page.locator('.screens img.slide').first()
+  await first.scrollIntoViewIfNeeded()
+  await expect.poll(() => progressShows(page)).toMatchObject({ seen: 1 })
+  const was = (await progressShows(page)).file
+  await expect.poll(() => progressShows(page).then((p) => p.file), { timeout: 5000 }).not.toBe(was)
+  expect((await progressShows(page)).seen).toBe(1)
+  // Off screen, it waits.
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+  await expect(first).not.toBeInViewport()
+  const before = (await progressShows(page)).current
+  await page.waitForTimeout(4500)
+  expect((await progressShows(page)).current).toBe(before)
+})
+
+// Phones don't show the tiles.
+for (const [width, height] of [[2560, 1440], [1440, 900], [1280, 633], [1024, 600]] as const) {
+  test(`at ${width} × ${height} the text of every tile in What's in the app stays inside its tile, きゃ on one line`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    await page.evaluate(() => document.fonts.ready)
+    const tiles = await page.locator('.features .marks .pt').evaluateAll((all) =>
+      all.map((tile) => {
+        const box = tile.getBoundingClientRect()
+        // Each letter outside the readings: where it is, and which line it's on.
+        const letters: DOMRect[] = []
+        const walker = document.createTreeWalker(tile, NodeFilter.SHOW_TEXT)
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          if (node.parentElement!.closest('rt')) continue
+          for (let i = 0; i < node.textContent!.length; i++) {
+            const range = document.createRange()
+            range.setStart(node, i)
+            range.setEnd(node, i + 1)
+            const r = range.getBoundingClientRect()
+            if (r.width > 0) letters.push(r)
+          }
+        }
+        const middles = letters.map((r) => (r.top + r.bottom) / 2)
+        const lines = middles.filter((m, i) => middles.slice(0, i).every((other) => Math.abs(other - m) > 6)).length
+        const out = Math.max(0, ...letters.map((r) => Math.max(box.left - r.left, r.right - box.right, box.top - r.top, r.bottom - box.bottom)))
+        return { text: tile.textContent, out: Math.round(out * 10) / 10, lines }
+      }),
+    )
+    expect(tiles.length).toBeGreaterThan(15)
+    for (const tile of tiles) expect.soft(tile, tile.text!).toMatchObject({ out: 0, lines: 1 })
+    expect(tiles.find((tile) => tile.text === 'きゃ')).toBeTruthy()
+  })
+}
 
 test('with text twice as large, a word still fits its tile', async ({ page }) => {
   await page.goto(SITE)
