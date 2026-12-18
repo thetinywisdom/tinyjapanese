@@ -15,7 +15,7 @@ describe('the row of tiles', () => {
   it('shows all 5 levels on the opening, none reached', () => {
     expect(tileRow(null)).toMatchObject({ size: 'all', middle: 2 })
     expect(looks(null)).toBe('new new new new new')
-    expect(texts(null)).toBe('日 花 馬 森 豪')
+    expect(texts(null)).toBe('日 心 馬 児 豪')
     expect(tileRow(null).tiles.map((t) => t.level)).toEqual(['N5', 'N4', 'N3', 'N2', 'N1'])
   })
 
@@ -37,14 +37,14 @@ describe('the row of tiles', () => {
     const n4 = run([pick('でんしゃ'), NEXT, pick('がっこう'), NEXT])
     expect(tileRow(n4).middle).toBe(1)
     expect(looks(n4)).toBe('gold asked new new new')
-    expect(texts(n4)).toBe('学校 台風 馬 森 豪')
+    expect(texts(n4)).toBe('学校 台風 馬 児 豪')
   })
 
   it('makes room for the reason after another answer', () => {
     const missed = run([NOT_SURE])
     expect(tileRow(missed)).toMatchObject({ size: 'few', middle: 2 })
     expect(looks(missed)).toBe('learning new new new new')
-    expect(texts(missed)).toBe('日 花 馬 森 豪')
+    expect(texts(missed)).toBe('日 心 馬 児 豪')
   })
 
   it('marks the level of the question in steps 2 and 3', () => {

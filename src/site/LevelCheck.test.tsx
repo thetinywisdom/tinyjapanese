@@ -164,7 +164,7 @@ describe('a level that turns gold', () => {
     // The next level's stone gets ready just before the question comes.
     const next = () => document.querySelector('.stone:nth-child(2) .pt')!
     wait(459)
-    expect(next()).toHaveTextContent('花')
+    expect(next()).toHaveTextContent('心')
     wait(1)
     expect(next()).toHaveClass('ask')
     expect(next()).toHaveTextContent('台風')

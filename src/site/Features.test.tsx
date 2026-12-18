@@ -127,7 +127,7 @@ describe('the pictures of Progress', () => {
 describe('the tiles beside a feature', () => {
   it('shows the passed level of "Start at your level" in gold, as on the stones', () => {
     render(<Features phone={false} joined={false} onJoin={() => {}} />)
-    const marks = [...document.querySelectorAll('.marks')].find((m) => m.textContent === '日花馬')!
+    const marks = [...document.querySelectorAll('.marks')].find((m) => m.textContent === '日心馬')!
     expect([...marks.children].map((tile) => `${tile.className}: ${tile.querySelector('.pt')?.className ?? ''}`)).toEqual(['goldst: pt m', 'pt l: ', 'pt n: '])
   })
 })

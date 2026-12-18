@@ -58,11 +58,11 @@ export const SENTENCES: Sentence[] = [
   sentence('記[き]録[ろく]的[てき]な/豪[ごう]雪[せつ]で/運[うん]転[てん]再[さい]開[かい]の/目[め]処[ど]が/立[た]たず、/本[ほん]日[じつ]は/遅[ち]刻[こく]を/余[よ]儀[ぎ]なく/されております。', 'With record snow and no sign of when trains will run again, I’m forced to be late today.'),
 ]
 
-/** The first 4 kanji of each level in the app, and how many more there are. */
+/** 4 kanji from each level in the app, chosen by the Language Expert, and how many more there are. */
 export const START_KANJI = [
   { level: 'N5', kanji: ['一', '二', '三', '四'], more: 76 },
-  { level: 'N4', kanji: ['力', '口', '夕', '手'], more: 162 },
-  { level: 'N3', kanji: ['王', '耳', '石', '草'], more: 363 },
-  { level: 'N2', kanji: ['竹', '虫', '林', '森'], more: 359 },
-  { level: 'N1', kanji: ['刀', '弓', '汽', '里'], more: 1033 },
+  { level: 'N4', kanji: ['力', '正', '思', '送'], more: 162 },
+  { level: 'N3', kanji: ['加', '信', '助', '流'], more: 363 },
+  { level: 'N2', kanji: ['各', '圧', '刊', '液'], more: 359 },
+  { level: 'N1', kanji: ['伴', '抑', '拠', '挑'], more: 1033 },
 ] as const

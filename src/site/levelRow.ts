@@ -25,7 +25,7 @@ export type Tile = {
 /** one: big, with the word they're asked about in the middle. few: small. all: big, with all 5 levels. */
 export type Row = { size: 'one' | 'few' | 'all'; middle: number; tiles: Tile[] }
 
-const KANJI = ['日', '花', '馬', '森', '豪']
+const KANJI = ['日', '心', '馬', '児', '豪']
 const CENTRE = 2
 
 /** `check` is null on the opening. `gold`: how many levels show gold, as a new one stays white until it lands. `ready`: the stone of the next level is already white, with its first word. */

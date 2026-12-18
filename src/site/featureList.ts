@@ -36,7 +36,7 @@ export const FEATURES: Feature[] = [
     name: 'Find your level',
     title: 'Start at your level',
     text: 'A level check finds your level, and your lessons start there.',
-    tiles: tiles('日:g 花:l 馬:n'),
+    tiles: tiles('日:g 心:l 馬:n'),
     screen: level,
     alt: 'The result of a level check: you know N5 verb forms, and N5 is gold. Your lessons start with N4 verb forms.',
   },
