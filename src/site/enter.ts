@@ -20,6 +20,9 @@ export type Entrance =
   /** The title was gone while the stone hopped. The word is already on its stone. */
   | 'nextWordAfterHop'
   | 'nextQuestion'
+  /** The sign-up: the question about the phone, its parts in turn as on a page. */
+  | 'whichPhone'
+  | 'thanks'
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -57,6 +60,10 @@ export function enter(screen: Element | null, how: Entrance) {
     case 'nextWordAfterHop':
       each('.answer', (el) => void ink(el))
       return each('.qh', (el) => void fade(el))
+    case 'whichPhone':
+      return each('.step2 :is(.ask2, .answer, .btn)', (el, n) => land(el, n * GAP))
+    case 'thanks':
+      return each('.joined', (el) => land(el, 0))
     case 'nextQuestion':
       return each('.qh, .mid > .en, .card > *, .blk, .answer, .under', (el) => void fade(el))
   }

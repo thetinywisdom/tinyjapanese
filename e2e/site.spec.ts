@@ -4,7 +4,9 @@ const SITE = 'http://localhost:4174'
 
 const field = (page: Page, place: 'top' | 'end' = 'top') => page.getByRole('textbox', { name: 'Your email' }).nth(place === 'top' ? 0 : 1)
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
-const THANKS = 'You’re on the waitlist'
+/** Step 2 of the sign-up. They're on the list by then. */
+const ASKED = 'Which phone do you use?'
+const THANKS = 'Thanks for joining'
 /** Waits until this word of step 1 is the question, and a little more: a new question takes no taps for 200 ms. */
 async function word(page: Page, kanji: string) {
   await expect(page.locator('.only[lang=ja]')).toHaveText(kanji)
@@ -17,7 +19,11 @@ async function endpoint(page: Page, ...statuses: number[]) {
   await page.route('**/api/subscribe', async (route) => {
     sent.push(route.request().postDataJSON())
     const status = statuses[sent.length - 1] ?? 200
-    await route.fulfill({ status, json: { ok: status === 200 } })
+    await route.fulfill({ status, json: status === 200 ? { ok: true, pass: 'p.1' } : { ok: false } })
+  })
+  await page.route('**/api/phone', async (route) => {
+    sent.push(route.request().postDataJSON())
+    await route.fulfill({ status: 200, json: { ok: true } })
   })
   return sent
 }
@@ -29,8 +35,8 @@ test('a sign-up sends only the email, and the level check stays where it was', a
   await button(page, 'Skip step 1').click()
   await field(page).fill('learner@example.com')
   await button(page, 'Join the waitlist').first().click()
-  await expect(page.getByRole('heading', { name: THANKS }).first()).toBeFocused()
-  await expect(page.getByRole('heading', { name: THANKS })).toHaveCount(2)
+  await expect(page.locator('.first .ask2')).toBeFocused()
+  await expect(page.getByRole('heading', { name: ASKED })).toHaveCount(2)
   await expect(page.getByText('Step 2 of 3')).toBeVisible()
   expect(sent).toEqual([{ email: 'learner@example.com', website: '' }])
 })
@@ -55,7 +61,7 @@ for (const [width, height, place, status, says] of [
     await expect(message).toBeInViewport({ ratio: 1 })
     await expect(field(page, place)).toHaveValue('learner@example.com')
     await field(page, place).press('Enter')
-    await expect(page.getByRole('heading', { name: THANKS }).nth(place === 'top' ? 0 : 1)).toBeVisible()
+    await expect(page.getByRole('heading', { name: ASKED }).nth(place === 'top' ? 0 : 1)).toBeVisible()
   })
 }
 
@@ -154,7 +160,7 @@ const problems = (page: Page) =>
     // Nothing covers anything else: the buttons at the edge of a part stay clear of what's above them.
     for (const cue of document.querySelectorAll('.cue, .foots')) {
       const { top, bottom, left, right } = cue.getBoundingClientRect()
-      for (const el of document.querySelectorAll('.first .join > *, .lsn .under > *, .lsn .card, .lsn .answers2, .last .bottom')) {
+      for (const el of document.querySelectorAll('.first .join .st > *, .lsn .under > *, .lsn .card, .lsn .answers2, .last .bottom')) {
         const box = el.getBoundingClientRect()
         if (box.height && box.bottom > top + 1 && box.top < bottom && box.right > left && box.left < right) out.push(`${cue.textContent} covers: ${el.textContent}`)
       }
@@ -1139,6 +1145,8 @@ test('no cookies, nothing saved on the device, and nothing from another site (th
   for (const path of ['/privacy/', '/credits/', '/']) await page.goto(SITE + path)
   await field(page).fill('learner@example.com')
   await field(page).press('Enter')
+  await page.locator('.first').getByRole('radio', { name: 'Android' }).click()
+  await button(page, 'Send my answer').first().click()
   await expect(page.getByRole('heading', { name: THANKS }).first()).toBeVisible()
   expect(await context.cookies()).toEqual([])
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0)
@@ -1162,11 +1170,109 @@ test('the image for shared links is on the site, at the address and in the size 
   expect(size).toEqual([await tag('image:width'), await tag('image:height')])
 })
 
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 357.0.0.25.101'
+const ANDROID = 'Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/AP4A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 Instagram 357.0.0.25.101'
+
+for (const [device, userAgent, width, height, own, choose] of [
+  ['an iPhone', IPHONE, 390, 664, 'iPhone', null],
+  ['an iPhone, for someone with Android', IPHONE, 390, 664, 'iPhone', 'Android'],
+  ['an Android phone', ANDROID, 412, 732, 'Android', null],
+  ['a small iPhone', IPHONE, 320, 568, 'iPhone', null],
+  ['a small iPhone, for someone with Android', IPHONE, 320, 568, 'iPhone', 'Android'],
+  ['a MacBook', undefined, 1440, 780, null, 'Android'],
+  ['a narrow window', undefined, 960, 700, null, 'iPhone'],
+  ['the narrowest window for the computer’s layout', undefined, 900, 600, null, 'Android'],
+] as const) {
+  test.describe(`the sign-up on ${device}`, () => {
+    test.use({ viewport: { width, height }, ...(userAgent ? { userAgent } : {}) })
+    for (const place of ['first', 'last'] as const) {
+      test(`saves the email, then asks for the phone at the same place (${place} form)`, async ({ page }) => {
+        const sent = await endpoint(page)
+        await page.goto(SITE)
+        const part = page.locator(`.${place}`)
+        await part.evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+        const at = () =>
+          part.evaluate((el) => {
+            const box = (selector: string) => {
+              const found = [...el.querySelectorAll(selector)].find((x) => getComputedStyle(x).visibility === 'visible')
+              if (!found) return null
+              const { top, bottom } = found.getBoundingClientRect()
+              return [Math.round(top), Math.round(bottom)]
+            }
+            return { scroll: Math.round(scrollY), page: document.documentElement.scrollHeight, title: box('h1, h2'), field: box('.field') ?? box('.answers2'), button: box('.join .btn') }
+          })
+        const before = await at()
+        await part.getByLabel('Your email').fill('learner@example.com')
+        await part.locator('.step1 .btn').click()
+        await expect(part.locator('.ask2')).toBeFocused()
+        await expect(part.locator('.ask2')).toHaveText('You’re on the waitlist. One last question:Which phone do you use?')
+        expect(sent).toEqual([{ email: 'learner@example.com', website: '' }])
+        await page.waitForTimeout(900)
+        const asked = await at()
+        // Two lines take the place of two lines, so the rest of the page doesn't move.
+        expect({ ...asked, field: null, button: null }).toEqual({ ...before, field: null, button: null })
+        if (width < 900) expect([asked.field, asked.button]).toEqual([before.field, before.button])
+        expect(await problems(page)).toEqual([])
+        const chosen = part.getByRole('radio', { checked: true })
+        // The check on either phone stays clear of its word, and the words don't move when they choose.
+        const words = () =>
+          part.locator('.answer').evaluateAll((all) =>
+            all.map((el) => {
+              const range = document.createRange()
+              range.selectNodeContents(el.firstChild!)
+              return { left: Math.round(range.getBoundingClientRect().left), gap: el.querySelector('.check') ? el.querySelector('.check')!.getBoundingClientRect().left - range.getBoundingClientRect().right : 99 }
+            }),
+          )
+        if (own) for (const { gap } of await words()) expect(gap).toBeGreaterThanOrEqual(3)
+        if (own) await expect(chosen).toHaveText(own)
+        else await expect(chosen).toHaveCount(0)
+
+        if (!own) {
+          await part.getByRole('button', { name: 'Send my answer' }).click()
+          const note = part.getByText('Choose iPhone or Android.')
+          await expect(note).toBeInViewport({ ratio: 1 })
+          expect(await problems(page)).toEqual([])
+          expect(sent).toHaveLength(1)
+        }
+        if (choose) {
+          const still = (await words()).map(({ left }) => left)
+          await part.getByRole('radio', { name: choose }).click()
+          await page.waitForTimeout(700)
+          const now = await words()
+          now.forEach(({ left, gap }, n) => {
+            expect(Math.abs(left - still[n])).toBeLessThanOrEqual(1)
+            expect(gap).toBeGreaterThanOrEqual(3)
+          })
+        }
+        await part.getByRole('button', { name: 'Send my answer' }).click()
+        await expect(part.locator('.joined')).toBeFocused()
+        await page.waitForTimeout(600)
+        const phone = choose ?? own
+        await expect(part.locator('.joined')).toContainText(phone === 'Android' ? 'The iPhone app comes first.' : 'when the beta is ready for you')
+        expect(sent.slice(1)).toEqual([{ email: 'learner@example.com', phone: phone!.toLowerCase(), pass: 'p.1' }])
+        expect((await at()).page, 'the page keeps its height').toBe(before.page)
+        expect(await problems(page)).toEqual([])
+      })
+    }
+  })
+}
+
+test('closing the page before the answer sends nothing more, and the next visit starts with the email', async ({ page }) => {
+  const sent = await endpoint(page)
+  await page.goto(SITE)
+  await field(page).fill('learner@example.com')
+  await field(page).press('Enter')
+  await expect(page.locator('.first .ask2')).toBeFocused()
+  await page.reload()
+  await expect(field(page)).toBeVisible()
+  await expect(field(page)).toHaveValue('')
+  expect(sent).toEqual([{ email: 'learner@example.com', website: '' }])
+})
+
 // An iPhone in Instagram's or X's browser. Chrome here has no keyboard, so a stand-in for the visual viewport shrinks by
 // the keyboard's height when asked, as iOS's does.
 test.describe('on an iPhone, the keyboard', () => {
-  const IOS = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 357.0.0.25.101'
-  test.use({ userAgent: IOS, viewport: { width: 390, height: 664 }, hasTouch: true })
+  test.use({ userAgent: IPHONE, viewport: { width: 390, height: 664 }, hasTouch: true })
   const KEYBOARD = 336
   test.beforeEach(async ({ page }) => {
     await page.route('**/api/subscribe', (route) => route.abort())
@@ -1252,6 +1358,43 @@ test.describe('on an iPhone, the keyboard', () => {
       await page.evaluate(() => (window as unknown as { keyboard: (h: number) => void }).keyboard(0))
       await expect(page.locator('html')).toHaveCSS('scroll-snap-type', 'y mandatory')
       expect(await page.evaluate(() => document.body.style.paddingBottom)).toBe('')
+    })
+
+    test(`leaves the question about the phone in view while it closes, and the page doesn’t jump (${place} form)`, async ({ page }) => {
+      await endpoint(page)
+      await page.goto(SITE)
+      const part = page.locator(`.${place}`)
+      await part.evaluate((el) => scrollTo({ top: el.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+      await page.waitForTimeout(300)
+      const start = await page.evaluate(() => Math.round(scrollY))
+      const keyboard = (height: number) => page.evaluate((h) => (window as unknown as { keyboard: (h: number) => void }).keyboard(h), height)
+      await part.getByLabel('Your email').tap()
+      await keyboard(KEYBOARD)
+      await page.keyboard.type('learner@example.com')
+      await page.waitForTimeout(300)
+      const lifted = await page.evaluate(() => Math.round(scrollY))
+      await part.locator('.step1 .btn').tap()
+      await expect(part.locator('.ask2')).toBeFocused()
+      await page.waitForTimeout(800)
+      // The keyboard is still closing: nothing has moved, and all of the question is above it.
+      expect(await page.evaluate(() => Math.round(scrollY))).toBe(lifted)
+      const room = await part.evaluate((el) => {
+        const box = (selector: string) => el.querySelector(selector)!.getBoundingClientRect()
+        return { top: Math.round(box('.ask2').top), under: Math.round(visualViewport!.height - box('.step2 .btn').bottom) }
+      })
+      expect(room.top).toBeGreaterThanOrEqual(0)
+      expect(room.under).toBeGreaterThanOrEqual(8)
+      expect(await typing(page), 'nothing opens the keyboard again').toBe(false)
+      // It has closed: the page snaps to its parts again, at the part they were in.
+      await keyboard(0)
+      await expect(page.locator('html')).toHaveCSS('scroll-snap-type', 'y mandatory')
+      expect(await page.evaluate(() => document.body.style.paddingBottom)).toBe('')
+      await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(start)
+      await part.getByRole('radio', { name: 'Android' }).tap()
+      await part.getByRole('button', { name: 'Send my answer' }).tap()
+      await expect(part.locator('.joined')).toBeFocused()
+      expect(await typing(page)).toBe(false)
+      expect(await page.evaluate(() => Math.round(scrollY))).toBe(start)
     })
   }
 })

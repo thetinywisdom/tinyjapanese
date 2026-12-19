@@ -5,7 +5,7 @@ import { fillPage } from './shell'
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const pages = [
-  ['/', read('./index.html'), 'Komichi: an iPhone app for learning Japanese'],
+  ['/', read('./index.html'), 'Komichi: an iOS and Android app for learning Japanese'],
   ['/privacy/', read('./privacy/index.html'), 'Privacy: Komichi'],
   ['/credits/', read('./credits/index.html'), 'Credits: Komichi'],
 ] as const
@@ -48,7 +48,7 @@ describe('the preview of a shared link', () => {
       'og:url': 'https://getkomichi.com/',
       'og:title': pages[0][2],
       'og:description': home.match(/name="description" content="([^"]+)"/)![1],
-      'og:image': 'https://getkomichi.com/link-preview.png',
+      'og:image': 'https://getkomichi.com/link-preview-2.png',
       'og:image:type': 'image/png',
       'og:image:width': '1200',
       'og:image:height': '630',
@@ -63,7 +63,7 @@ describe('the preview of a shared link', () => {
   })
 
   it('has an image of the size the tags say', () => {
-    const png = readFileSync(new URL('./link-preview.png', import.meta.url))
+    const png = readFileSync(new URL('./link-preview-2.png', import.meta.url))
     expect(png.toString('latin1', 1, 4)).toBe('PNG')
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
   })
@@ -84,7 +84,11 @@ describe('Privacy', () => {
   const html = pages[1][1]
 
   it('says what the waitlist is, what stays in the browser, and what people get', () => {
-    expect(html).toContain('Your email address, when you join the waitlist. The form doesn’t ask for anything else.')
+    expect(html).toContain('Your email address, when you join the waitlist. After that, the form asks which phone you use: iPhone or Android.')
+    expect(html).toContain('This happens in your browser, and your phone choice isn’t sent until you press “Send my answer”. If you don’t answer, you’re still on the waitlist. The form doesn’t ask for anything else.')
+    expect(html).toContain('saves your email address, your phone choice, and the date and time you joined.')
+    expect(html).toContain('Your email address and your phone choice pass through it on the way to Kit.')
+    expect(html).toContain('Kit keeps your email address and your phone choice until I delete them.')
     expect(html).toContain('Your answers in “Find your level” stay in your browser. Nobody else sees them, and they’re gone when you close the page.')
     expect(html).toContain('<h2>What you get on the waitlist</h2>')
     expect(html).toContain('Everyone who joins the waitlist or the beta before paid plans open gets 40% off paid plans.')

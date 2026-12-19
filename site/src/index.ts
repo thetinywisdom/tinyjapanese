@@ -1,21 +1,33 @@
 /**
- * The Komichi site on Cloudflare: the landing page (static files) and its one endpoint,
- * POST /api/subscribe, which adds a sign-up to Kit. The Kit key lives here as a secret,
+ * The Komichi site on Cloudflare: the landing page (static files) and its 2 endpoints. POST /api/subscribe adds a
+ * sign-up to Kit. POST /api/phone then adds a tag for the phone that person uses. The Kit key lives here as a secret,
  * never in the page.
  */
 
 import { cleanEmail } from './email.ts'
+import { givePass, passFits } from './pass.ts'
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> }
   /** Secret: a Kit V4 API key. */
   KIT_API_KEY?: string
-  /** Optional limiter; absent in tests and local runs. */
-  SIGNUP_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> }
+  /** Optional limiters; absent in tests and local runs. Answers have their own, so they never use up sign-ups. */
+  SIGNUP_LIMIT?: Limit
+  PHONE_LIMIT?: Limit
 }
+type Limit = { limit(options: { key: string }): Promise<{ success: boolean }> }
+/** What the Worker may still do after its answer. Cloudflare gives it 30 seconds. */
+type After = { waitUntil(work: Promise<unknown>): void }
 
 const KIT = 'https://api.kit.com/v4'
 const MAX_BODY = 2048
+
+/** The tags in Kit. Don't rename them there: the Worker would make new ones. */
+const TAGS = { iphone: 'iPhone', android: 'Android' } as const
+export type Phone = keyof typeof TAGS
+/** The second and last try for a tag. With 2 calls of at most 4 seconds before and after it, it fits in the 30 seconds. */
+const TRY_AGAIN_AFTER = 10_000
+const KIT_ANSWERS_WITHIN = 4_000
 
 function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -24,8 +36,8 @@ function json(body: unknown, status = 200): Response {
   })
 }
 
-/** Reads and checks the request body. Returns null for anything that isn't a sign-up. Only the email is kept. */
-export function parseSignup(raw: string): { email: string; trap: boolean } | null {
+/** The request body as an object, with its email checked. Null for anything else. */
+function parse(raw: string): { email: string; rest: Record<string, unknown> } | null {
   if (raw.length > MAX_BODY) return null
   let data: unknown
   try {
@@ -34,43 +46,118 @@ export function parseSignup(raw: string): { email: string; trap: boolean } | nul
     return null
   }
   if (typeof data !== 'object' || data === null) return null
-  const { email, website } = data as Record<string, unknown>
-  if (typeof email !== 'string') return null
-  const clean = cleanEmail(email)
-  if (!clean) return null
-  // "website" is a field people never see; only scripts fill it.
-  return { email: clean, trap: typeof website === 'string' && website !== '' }
+  const { email, ...rest } = data as Record<string, unknown>
+  const clean = typeof email === 'string' ? cleanEmail(email) : null
+  return clean ? { email: clean, rest } : null
 }
+
+/** Reads and checks a sign-up. Only the email is kept. */
+export function parseSignup(raw: string): { email: string; trap: boolean } | null {
+  const body = parse(raw)
+  if (!body) return null
+  const { website } = body.rest
+  // "website" is a field people never see; only scripts fill it.
+  return { email: body.email, trap: typeof website === 'string' && website !== '' }
+}
+
+/** Reads and checks the answer to "Which phone do you use?". */
+export function parsePhone(raw: string): { email: string; phone: Phone; pass: string } | null {
+  const body = parse(raw)
+  if (!body) return null
+  const { phone, pass } = body.rest
+  if ((phone !== 'iphone' && phone !== 'android') || typeof pass !== 'string') return null
+  return { email: body.email, phone, pass }
+}
+
+const toKit = (env: Env, path: string, body: unknown, signal?: AbortSignal) =>
+  fetch(`${KIT}${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'X-Kit-Api-Key': env.KIT_API_KEY ?? '' },
+    body: JSON.stringify(body),
+    signal,
+  })
 
 /**
  * Adds the email to Kit. The answer is Kit's status: 429 when it gets more than 120 sign-ups a minute. Nobody is added to a Kit form: a form can send a
  * confirmation email, and the page says a sign-up sends none.
  */
 export async function addToKit(env: Env, email: string): Promise<{ ok: boolean; status: number }> {
-  const created = await fetch(`${KIT}/subscribers`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'X-Kit-Api-Key': env.KIT_API_KEY ?? '' },
-    body: JSON.stringify({ email_address: email }),
-  })
+  const created = await toKit(env, '/subscribers', { email_address: email })
   if (!created.ok) console.error('kit subscribers', created.status)
   return { ok: created.ok, status: created.status }
 }
 
-async function subscribe(request: Request, env: Env): Promise<Response> {
+/** The tags' numbers in Kit, kept for as long as this copy of the Worker runs. */
+const tagIds = new Map<Phone, number>()
+export const forgetTags = () => tagIds.clear()
+
+/** Adds the tag for this phone to someone on the list. Kit answers with the tag that's there when the name exists, and an email that has the tag keeps it. */
+async function addTag(env: Env, email: string, phone: Phone): Promise<void> {
+  const call = async (path: string, body: unknown) => {
+    const res = await toKit(env, path, body, AbortSignal.timeout(KIT_ANSWERS_WITHIN))
+    if (!res.ok) throw new Error(String(res.status))
+    return res
+  }
+  try {
+    let id = tagIds.get(phone)
+    if (id === undefined) {
+      const { tag } = await (await call('/tags', { name: TAGS[phone] })).json() as { tag: { id: number } }
+      tagIds.set(phone, (id = tag.id))
+    }
+    await call(`/tags/${id}/subscribers`, { email_address: email })
+  } catch (error) {
+    // Someone may have deleted the tag in Kit. The next try asks for it again.
+    tagIds.delete(phone)
+    throw error
+  }
+}
+
+async function tagWithOneMoreTry(env: Env, email: string, phone: Phone): Promise<void> {
+  try {
+    await addTag(env, email, phone)
+  } catch {
+    await new Promise((later) => setTimeout(later, TRY_AGAIN_AFTER))
+    // Never the email in the log.
+    await addTag(env, email, phone).catch((error: unknown) => console.error('kit tag', phone, error instanceof Error ? error.message : 'failed'))
+  }
+}
+
+/** Only a POST from the page's own address goes on; anything else is someone else's form. */
+function refuse(request: Request): Response | null {
   if (request.method !== 'POST') return json({ ok: false }, 405)
-  // The page calls this from its own address; anything else is someone else's form.
   const origin = request.headers.get('origin')
-  if (origin && origin !== new URL(request.url).origin) return json({ ok: false }, 403)
+  return origin && origin !== new URL(request.url).origin ? json({ ok: false }, 403) : null
+}
+
+async function tooMany(request: Request, limiter: Limit | undefined): Promise<boolean> {
+  return !!limiter && !(await limiter.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' })).success
+}
+
+/** The answer comes after the sign-up, so it can never cost an email. It's saved after the Worker's own answer: nobody waits for it. */
+async function savePhone(request: Request, env: Env, after: After): Promise<Response> {
+  const refused = refuse(request)
+  if (refused) return refused
+  const answer = parsePhone(await request.text())
+  if (!answer) return json({ ok: false }, 400)
+  if (await tooMany(request, env.PHONE_LIMIT)) return json({ ok: false }, 429)
+  if (!env.KIT_API_KEY) {
+    console.error('KIT_API_KEY is not set')
+    return json({ ok: false }, 503)
+  }
+  if (!(await passFits(env.KIT_API_KEY, answer.email, answer.pass))) return json({ ok: false }, 403)
+  after.waitUntil(tagWithOneMoreTry(env, answer.email, answer.phone))
+  return json({ ok: true })
+}
+
+async function subscribe(request: Request, env: Env): Promise<Response> {
+  const refused = refuse(request)
+  if (refused) return refused
 
   const signup = parseSignup(await request.text())
   if (!signup) return json({ ok: false }, 400)
   if (signup.trap) return json({ ok: true })
 
-  if (env.SIGNUP_LIMIT) {
-    const who = request.headers.get('cf-connecting-ip') ?? 'unknown'
-    const { success } = await env.SIGNUP_LIMIT.limit({ key: who })
-    if (!success) return json({ ok: false }, 429)
-  }
+  if (await tooMany(request, env.SIGNUP_LIMIT)) return json({ ok: false }, 429)
   if (!env.KIT_API_KEY) {
     console.error('KIT_API_KEY is not set')
     return json({ ok: false }, 503)
@@ -78,7 +165,8 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
   try {
     const { ok, status } = await addToKit(env, signup.email)
     // 429 here means the same as our own limit: too many sign-ups at once. The page then says so.
-    return ok ? json({ ok: true }) : json({ ok: false }, status === 429 ? 429 : 502)
+    // The same answer for a new email and one that's on the list already, so nobody can find out who is.
+    return ok ? json({ ok: true, pass: await givePass(env.KIT_API_KEY, signup.email) }) : json({ ok: false }, status === 429 ? 429 : 502)
   } catch {
     console.error('kit unreachable')
     return json({ ok: false }, 502)
@@ -86,9 +174,10 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, after: After = { waitUntil: () => {} }): Promise<Response> {
     const { pathname } = new URL(request.url)
     if (pathname === '/api/subscribe') return subscribe(request, env)
+    if (pathname === '/api/phone') return savePhone(request, env, after)
     if (pathname.startsWith('/api/')) return json({ ok: false }, 404)
     const page = await env.ASSETS.fetch(request)
     // An address the site doesn’t have leads to its first page, never to a dead end.

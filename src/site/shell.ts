@@ -12,7 +12,7 @@ const head = (path: string) => `<meta charset="UTF-8" />
     <link rel="stylesheet" href="/site.css" />`
 
 /** What the preview of a shared link says about its image. */
-const PREVIEW_ALT = 'Learn Japanese at your level. An iPhone app for learning Japanese. Next to the words, a phone shows Komichi’s home screen, with Review, Kana, Kanji and Words.'
+const PREVIEW_ALT = 'Learn Japanese at your level. An app for learning Japanese. Next to the words, a phone shows Komichi’s home screen, with Review, Kana, Kanji and Words.'
 
 /** The preview of a shared link to the home page, in messages and on social sites. Its words are the page's own title and description. */
 const preview = (html: string) => {
@@ -24,7 +24,7 @@ const preview = (html: string) => {
     <meta property="og:url" content="${ORIGIN}/" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
-    <meta property="og:image" content="${ORIGIN}/link-preview.png" />
+    <meta property="og:image" content="${ORIGIN}/link-preview-2.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />

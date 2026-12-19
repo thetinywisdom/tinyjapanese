@@ -121,7 +121,7 @@ export function Home() {
         <section className="first" ref={top} aria-label="Komichi">
           <div className="words">
             <h1>Learn Japanese <span className="nb">at your level</span></h1>
-            <p className="what">{phone ? 'An iPhone app' : 'An iPhone app for learning Japanese'}</p>
+            <p className="what">{phone ? 'An iOS and Android app' : 'An iOS and Android app for learning Japanese'}</p>
             <JoinForm signup={signup} place="top" phone={phone} fieldRef={topField} />
           </div>
           {phone ? <Cue onClick={() => goTo(level.current)}>Find your level</Cue> : levelCheck}
@@ -139,7 +139,7 @@ export function Home() {
           <Logo />
           <div className="bottom">
             <h2 id="beta">Get an invite to the Komichi beta</h2>
-            <p className="sub">{phone ? 'It’s free and needs iOS 18 or\u00a0later.' : 'The beta is free. It’s for iPhones with iOS 18 or\u00a0later.'}</p>
+            <p className="sub">{phone ? 'It’s free. On iPhone, it needs iOS\u00a018 or\u00a0later.' : 'The beta is free. On iPhone, it needs iOS\u00a018 or\u00a0later.'}</p>
             <JoinForm signup={signup} place="end" phone={phone} fieldRef={endField} />
           </div>
           {!phone && (

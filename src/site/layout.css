@@ -338,3 +338,28 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .why .nb{white-space:normal}.samples{flex-wrap:wrap}.res,.last h2,.swaps .say h3{font-size:22px;line-height:28px}.foots{gap:16px}
   .lsn .brow3{display:flex;flex-wrap:wrap;justify-content:center}.lsn .brow3 > :empty{display:none}
 }
+
+/* ---------- The sign-up in 2 steps: the email, then the phone ---------- */
+/* The steps and the thank-you take the same place. The email form stays under the next ones, unseen, so the page keeps its height. */
+.place{display:grid}.st{grid-area:1/1;min-width:0;display:flex;flex-direction:column}.step1[inert]{visibility:hidden}.st [tabindex='-1']{outline:none}
+/* Step 2: the line and the question are as high as the lines they replace, the answers are where the field was, and the button stays. */
+.ask2 p{text-wrap:balance}.ask2 :is(h2,h3){font:var(--type-heading);letter-spacing:0;word-spacing:var(--type-heading-word-space);max-width:none}
+/* The level check's own answers, as high as the button. The chosen one lies flat with a line inside its edge, as in the app. */
+.step2 .answers2{gap:8px}.step2 .answer.short{min-height:56px;padding:12px}
+.step2 .answer[aria-checked=true]:nth-child(n){transform:none;box-shadow:var(--shadow-sticker),inset 0 0 0 3px var(--color-sticker-surface),inset 0 0 0 6px var(--color-ink)}
+/* Its check is the one of a right answer, inside the line and at half the height. It takes no room, so the word stays in the middle and still. */
+.step2 .answers2{container-type:inline-size}.step2 .answer.short .check{top:50%;right:12px;margin-top:-14px}.step2 .answer:has(> .check.set){animation:none}
+/* Two answers in less than 320: a smaller check, or it would touch the word. In the last form of a phone 320 wide, both words stand 4 to the left. */
+@container (max-width:319px){.step2 .answer.short .check{width:20px;height:20px;right:9px;margin-top:-10px}.step2 .answer.short .check .ic{width:12px;height:12px}}
+@container (max-width:259px){.step2 .answer.short{padding-right:20px}}
+.step2 [aria-disabled=true] .answer{cursor:default}
+@media (max-width:899px){.ask2{margin-bottom:16px}.ask2 p{letter-spacing:-.01em}.step2{justify-content:flex-end}}
+@media (min-width:900px){.st{gap:12px}.step2{gap:8px}.step2 .answers2{flex:1;min-width:0}}
+/* 320 wide: the line stays on one line in the opening, so the page doesn't grow. */
+@media (max-width:359px){.ask2 p{font-size:15px}}
+/* The last form is in a white card on phones: the answers get the field's outline, or white on white can't be seen. */
+@media (max-width:899px){.last .step2 .answer[aria-checked=false]{box-shadow:var(--shadow-sticker),inset 0 0 0 1.5px var(--color-progress-not-started-edge)}}
+/* No single word on the last line of the thank-you, and a longer line under the title breaks evenly in a narrow computer window. */
+.joined p{text-wrap:pretty}.what{text-wrap:balance}
+/* In a narrow window that's also short, or on a large phone held sideways, 2 lines would push the headline up to the arrow. As it's set on phones, the line fits on one. */
+@media (min-width:900px) and (max-width:959px) and (max-height:599px){.what{font-size:19px;letter-spacing:-.01em;word-spacing:normal}}

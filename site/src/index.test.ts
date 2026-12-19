@@ -56,11 +56,11 @@ describe('parseSignup', () => {
 })
 
 describe('POST /api/subscribe', () => {
-  it('adds only the email to Kit, and says ok', async () => {
+  it('adds only the email to Kit, and says ok with a pass for the next question', async () => {
     const calls = kitReplies(201)
     const res = await worker.fetch(post({ email: 'a@b.co' }), env())
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ ok: true })
+    expect(await res.json()).toEqual({ ok: true, pass: expect.stringMatching(/^[0-9a-z]+\.[\w-]{43}$/) })
     expect(calls).toHaveLength(1)
     expect(calls[0].url).toBe('https://api.kit.com/v4/subscribers')
     expect(calls[0].headers.get('X-Kit-Api-Key')).toBe('test-key')

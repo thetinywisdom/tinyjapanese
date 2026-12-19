@@ -24,7 +24,7 @@ describe('Home on a computer', () => {
   it('opens with what Komichi is, the sign-up and the level check', () => {
     open(false)
     expect(screen.getByRole('heading', { level: 1, name: 'Learn Japanese at your level' })).toBeVisible()
-    expect(screen.getByText('An iPhone app for learning Japanese')).toBeVisible()
+    expect(screen.getByText('An iOS and Android app for learning Japanese')).toBeVisible()
     expect(check().getByRole('heading', { name: 'Find your level' })).toBeVisible()
     expect(check().getByText('Do you want to know how much Japanese you can read?')).toBeVisible()
     expect(screen.queryByText('Step 1 of 3')).toBeNull()
@@ -91,7 +91,7 @@ describe('Home on a computer', () => {
   it('ends with the beta, what it needs, and a second form', () => {
     open(false)
     const end = within(screen.getByRole('region', { name: 'Get an invite to the Komichi beta' }))
-    expect(end.getByText('The beta is free. It’s for iPhones with iOS 18 or later.')).toBeVisible()
+    expect(end.getByText('The beta is free. On iPhone, it needs iOS 18 or later.')).toBeVisible()
     expect(end.getByRole('textbox', { name: 'Your email' })).toBeVisible()
   })
 
@@ -102,7 +102,7 @@ describe('Home on a computer', () => {
     await userEvent.click(features.getByRole('button', { name: 'Join the waitlist' }))
     expect(fields()[1]).toHaveFocus()
     await userEvent.keyboard('name@example.com{Enter}')
-    expect(await screen.findAllByRole('heading', { name: 'You’re on the waitlist' })).toHaveLength(2)
+    expect(await screen.findAllByRole('heading', { name: 'Which phone do you use?' })).toHaveLength(2)
     expect(features.queryByRole('button', { name: 'Join the waitlist' })).toBeNull()
   })
 
@@ -112,7 +112,7 @@ describe('Home on a computer', () => {
     await userEvent.click(button('Find my level'))
     await userEvent.click(button('Skip step 1'))
     await userEvent.type(fields()[0], 'name@example.com{Enter}')
-    expect(await screen.findAllByRole('heading', { name: 'You’re on the waitlist' })).toHaveLength(2)
+    expect(await screen.findAllByRole('heading', { name: 'Which phone do you use?' })).toHaveLength(2)
     expect(screen.getByText('Step 2 of 3')).toBeVisible()
   })
 
@@ -126,7 +126,7 @@ describe('Home on a computer', () => {
 describe('Home on a phone', () => {
   it('has the level check at its first question from the start, and doesn’t take the focus', () => {
     open(true)
-    expect(screen.getByText('An iPhone app')).toBeVisible()
+    expect(screen.getByText('An iOS and Android app')).toBeVisible()
     expect(screen.getByText('Step 1 of 3')).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Find my level' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Try the level check' })).toBeNull()
@@ -135,7 +135,7 @@ describe('Home on a phone', () => {
 
   it('has the shorter words at the end', () => {
     open(true)
-    expect(screen.getByText('It’s free and needs iOS 18 or later.')).toBeVisible()
+    expect(screen.getByText('It’s free. On iPhone, it needs iOS 18 or later.')).toBeVisible()
     expect(screen.queryByText(/The beta is free/)).toBeNull()
   })
 

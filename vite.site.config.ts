@@ -29,7 +29,8 @@ function publicFiles(): Plugin {
     apply: 'build',
     async closeBundle() {
       await cp(here('./public/icons'), `${OUT}/icons`, { recursive: true })
-      await copyFile(here('./src/site/link-preview.png'), `${OUT}/link-preview.png`)
+      // Posts from before December 19, 2026 point to the first address. A new picture needs a new name, or sites keep showing the old one.
+      for (const name of ['link-preview.png', 'link-preview-2.png']) await copyFile(here('./src/site/link-preview-2.png'), `${OUT}/${name}`)
       await mkdir(`${OUT}/fonts`, { recursive: true })
       for (const file of ['OFL.txt', 'OFL-Allo.txt']) await copyFile(here(`./public/fonts/${file}`), `${OUT}/fonts/${file}`)
     },
