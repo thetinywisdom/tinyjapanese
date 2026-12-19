@@ -29,11 +29,14 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const fade = (el: Element, duration = FADE, delay = 0) => el.animate([{ opacity: 0 }, {}], { duration, delay, fill: 'backwards' })
 const ink = (el: Element) => el.animate([{ color: 'transparent' }, {}], { duration: FADE })
 
+/** The build shortens 630ms to .63s, so the unit counts. */
+const inMs = (time: string) => (parseFloat(time) || 0) * (time.endsWith('ms') ? 1 : 1000)
+
 function land(el: Element, delay: number) {
   if (calm()) return fade(el, CALM_FADE, delay)
   const style = getComputedStyle(el)
   const token = (name: string) => style.getPropertyValue(name).trim()
-  const spring = (name: string) => ({ duration: parseFloat(token(`--spring-${name}-time`)) || 0, easing: token(`--spring-${name}`) || 'ease-out' })
+  const spring = (name: string) => ({ duration: inMs(token(`--spring-${name}-time`)), easing: token(`--spring-${name}`) || 'ease-out' })
   const wait = { delay, fill: 'backwards' } as const
   fade(el, FADE, delay)
   el.animate([{ translate: '0 -12px', scale: '1.04' }, {}], { ...wait, ...spring('settle') })

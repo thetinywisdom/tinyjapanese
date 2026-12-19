@@ -97,6 +97,36 @@ test('a second tap right after the next question came doesn’t answer it', asyn
   expect(await page.locator('.only[lang=ja]').allTextContents()).toEqual(['学校'])
 })
 
+test('what comes in is set down as slowly as the design system says, also once the build has shortened its CSS', async ({ page }) => {
+  await endpoint(page)
+  await page.goto(SITE)
+  // Each part that's set down from a little higher, or turns to its tilt, and for how long. The stones' walk isn't one.
+  await page.evaluate(() => {
+    const animate = Element.prototype.animate
+    const moves: [string, unknown][] = []
+    Object.assign(window, { moves })
+    Element.prototype.animate = function (frames, options) {
+      const from = (frames as Keyframe[])[0]
+      for (const [what, start] of [['translate', '0 -12px'], ['transform', 'rotate(0deg)']]) if (from[what] === start) moves.push([what, (options as KeyframeAnimationOptions).duration])
+      return animate.call(this, frames, options)
+    }
+  })
+  const moves = () => page.evaluate(() => (window as unknown as { moves: [string, unknown][] }).moves.splice(0))
+  const times = (all: [string, unknown][]) => Object.fromEntries(['translate', 'transform'].map((what) => [what, [...new Set(all.filter(([w]) => w === what).map(([, time]) => time))]]))
+
+  await field(page).fill('learner@example.com')
+  await field(page).press('Enter')
+  await expect(page.locator('.first .ask2')).toBeFocused()
+  // The question, 2 answers and the button. The answers also turn to their tilt.
+  const asked = await moves()
+  expect(asked.filter(([what]) => what === 'translate')).toHaveLength(4)
+  expect(times(asked)).toEqual({ translate: [630], transform: [750] })
+
+  await button(page, 'Find my level').click()
+  await word(page, '電車')
+  expect(times(await moves())).toEqual({ translate: [630], transform: [750] })
+})
+
 for (const reducedMotion of ['no-preference', 'reduce'] as const) {
   test(`a passed level turns gold and stays gold, and the stones look right after it (motion: ${reducedMotion})`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion })
