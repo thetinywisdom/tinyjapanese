@@ -22,6 +22,11 @@ type After = { waitUntil(work: Promise<unknown>): void }
 /** The site's address, and the one it had before the name changed. */
 const ADDRESS = 'nobimichi.com'
 const FIRST_ADDRESS = 'getkomichi.com'
+/**
+ * How the first address leads to the new one: for now (302) in the first week, so the site can go back to getkomichi.com.
+ * Browsers remember a 301, and would keep sending people to nobimichi.com. After that week, 301: for good.
+ */
+export const MOVED = 302
 const KIT = 'https://api.kit.com/v4'
 const MAX_BODY = 2048
 
@@ -180,7 +185,7 @@ export default {
   async fetch(request: Request, env: Env, after: After = { waitUntil: () => {} }): Promise<Response> {
     const { hostname, pathname, search } = new URL(request.url)
     // The first address leads to the same page on the new one. Not the endpoints: pages opened there still send their sign-ups there.
-    if (hostname === FIRST_ADDRESS && !pathname.startsWith('/api/')) return Response.redirect(`https://${ADDRESS}${pathname}${search}`, 301)
+    if (hostname === FIRST_ADDRESS && !pathname.startsWith('/api/')) return Response.redirect(`https://${ADDRESS}${pathname}${search}`, MOVED)
     if (pathname === '/api/subscribe') return subscribe(request, env)
     if (pathname === '/api/phone') return savePhone(request, env, after)
     if (pathname.startsWith('/api/')) return json({ ok: false }, 404)

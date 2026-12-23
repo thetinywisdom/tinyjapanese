@@ -168,9 +168,10 @@ describe('getkomichi.com', () => {
     ['https://getkomichi.com/privacy/', 'https://nobimichi.com/privacy/'],
     ['https://getkomichi.com/?ref=x', 'https://nobimichi.com/?ref=x'],
     ['https://getkomichi.com/link-preview.png', 'https://nobimichi.com/link-preview.png'],
-  ])('leads %s to the same page on nobimichi.com, for good', async (from, to) => {
+  // For now not for good (302): browsers remember a 301, and people who came then would stay on nobimichi.com if the site goes back.
+  ])('leads %s to the same page on nobimichi.com, for now', async (from, to) => {
     const res = await worker.fetch(new Request(from), env())
-    expect(res.status).toBe(301)
+    expect(res.status).toBe(302)
     expect(res.headers.get('location')).toBe(to)
     expect(res.headers.has('set-cookie')).toBe(false)
   })
