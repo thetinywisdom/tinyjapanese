@@ -51,7 +51,7 @@ export const FEATURES: Feature[] = [
   {
     name: 'Your answers',
     title: 'See why an answer isn’t right',
-    text: 'Komichi shows your answer, the right one and why.',
+    text: 'Nobimichi shows your answer, the right one and why.',
     tiles: tiles('晴:l'),
     screen: why,
     alt: 'In 快晴, clear weather, 晴 is read せい. You typed かいはれ. The hint: 晴 can be read せい, like 青 in 青年.',

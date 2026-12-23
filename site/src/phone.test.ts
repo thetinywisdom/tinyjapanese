@@ -7,9 +7,9 @@ const assets = { fetch: vi.fn(async () => new Response('page')) }
 const env = (extra: Partial<Env> = {}): Env => ({ ASSETS: assets, KIT_API_KEY: 'test-key', ...extra })
 
 const post = (path: string, body: unknown, headers: Record<string, string> = {}) =>
-  new Request(`https://getkomichi.com${path}`, {
+  new Request(`https://nobimichi.com${path}`, {
     method: 'POST',
-    headers: { 'content-type': 'application/json', origin: 'https://getkomichi.com', ...headers },
+    headers: { 'content-type': 'application/json', origin: 'https://nobimichi.com', ...headers },
     body: JSON.stringify(body),
   })
 
@@ -215,7 +215,7 @@ describe('POST /api/phone refuses', () => {
   it('another site’s form, and anything but POST', async () => {
     pretendKit()
     expect((await send(post('/api/phone', {}, { origin: 'https://example.com' }))).status).toBe(403)
-    expect((await send(new Request('https://getkomichi.com/api/phone'))).status).toBe(405)
+    expect((await send(new Request('https://nobimichi.com/api/phone'))).status).toBe(405)
   })
 
   it('a caller over the limit, and counts answers apart from sign-ups', async () => {

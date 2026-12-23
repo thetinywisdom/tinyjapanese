@@ -19,6 +19,9 @@ type Limit = { limit(options: { key: string }): Promise<{ success: boolean }> }
 /** What the Worker may still do after its answer. Cloudflare gives it 30 seconds. */
 type After = { waitUntil(work: Promise<unknown>): void }
 
+/** The site's address, and the one it had before the name changed. */
+const ADDRESS = 'nobimichi.com'
+const FIRST_ADDRESS = 'getkomichi.com'
 const KIT = 'https://api.kit.com/v4'
 const MAX_BODY = 2048
 
@@ -175,7 +178,9 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
 
 export default {
   async fetch(request: Request, env: Env, after: After = { waitUntil: () => {} }): Promise<Response> {
-    const { pathname } = new URL(request.url)
+    const { hostname, pathname, search } = new URL(request.url)
+    // The first address leads to the same page on the new one. Not the endpoints: pages opened there still send their sign-ups there.
+    if (hostname === FIRST_ADDRESS && !pathname.startsWith('/api/')) return Response.redirect(`https://${ADDRESS}${pathname}${search}`, 301)
     if (pathname === '/api/subscribe') return subscribe(request, env)
     if (pathname === '/api/phone') return savePhone(request, env, after)
     if (pathname.startsWith('/api/')) return json({ ok: false }, 404)

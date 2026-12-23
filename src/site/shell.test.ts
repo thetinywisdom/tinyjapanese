@@ -5,9 +5,9 @@ import { fillPage } from './shell'
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
 const pages = [
-  ['/', read('./index.html'), 'Komichi: an iOS and Android app for learning Japanese'],
-  ['/privacy/', read('./privacy/index.html'), 'Privacy: Komichi'],
-  ['/credits/', read('./credits/index.html'), 'Credits: Komichi'],
+  ['/', read('./index.html'), 'Nobimichi: an iOS and Android app for learning Japanese'],
+  ['/privacy/', read('./privacy/index.html'), 'Privacy: Nobimichi'],
+  ['/credits/', read('./credits/index.html'), 'Credits: Nobimichi'],
 ] as const
 
 describe.each(pages)('the page at %s', (path, source, title) => {
@@ -16,7 +16,7 @@ describe.each(pages)('the page at %s', (path, source, title) => {
   it('has its title, a description and its own address', () => {
     expect(html).toContain(`<title>${title}</title>`)
     expect(html).toMatch(/<meta name="description" content="[^"]{40,155}" \/>/)
-    expect(html).toContain(`<link rel="canonical" href="https://getkomichi.com${path}" />`)
+    expect(html).toContain(`<link rel="canonical" href="https://nobimichi.com${path}" />`)
   })
 
   it('is light only, saves nothing on the device, and fills every marker', () => {
@@ -32,7 +32,7 @@ describe.each(pages)('the page at %s', (path, source, title) => {
 
   it('loads nothing from another site', () => {
     const loaded = [...html.matchAll(/<(?:script|link|img|iframe)[^>]*(?:src|href)="(https?:[^"]+)"/g)].map((m) => m[1])
-    expect(loaded.filter((url) => !url.startsWith('https://getkomichi.com/'))).toEqual([])
+    expect(loaded.filter((url) => !url.startsWith('https://nobimichi.com/'))).toEqual([])
   })
 })
 
@@ -44,11 +44,11 @@ describe('the preview of a shared link', () => {
     const found = tags('/', home)
     expect(found).toEqual({
       'og:type': 'website',
-      'og:site_name': 'Komichi',
-      'og:url': 'https://getkomichi.com/',
+      'og:site_name': 'Nobimichi',
+      'og:url': 'https://nobimichi.com/',
       'og:title': pages[0][2],
       'og:description': home.match(/name="description" content="([^"]+)"/)![1],
-      'og:image': 'https://getkomichi.com/link-preview-2.png',
+      'og:image': 'https://nobimichi.com/link-preview-2.png',
       'og:image:type': 'image/png',
       'og:image:width': '1200',
       'og:image:height': '630',
@@ -72,7 +72,7 @@ describe('the preview of a shared link', () => {
 describe('Privacy and Credits', () => {
   it.each(pages.slice(1))('%s reads without JavaScript, with a way back and both links', (path, source) => {
     const html = fillPage(source, path)
-    expect(html).toContain('<a class="homelink" href="/" aria-label="Komichi home page">')
+    expect(html).toContain('<a class="homelink" href="/" aria-label="Nobimichi home page">')
     expect(html).toContain('aria-label="Komichi"')
     expect(html).toMatch(new RegExp(`<a href="${path}" aria-current="page">`))
     expect(html.match(/<a href="\/(privacy|credits)\/"/g)).toHaveLength(2)

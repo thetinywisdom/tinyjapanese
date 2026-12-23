@@ -42,8 +42,8 @@ test('a sign-up sends only the email, and the level check stays where it was', a
 })
 
 for (const [width, height, place, status, says] of [
-  [1440, 790, 'top', 502, 'Komichi didn’t get your email address'],
-  [390, 664, 'top', 502, 'Komichi didn’t get your email address'],
+  [1440, 790, 'top', 502, 'Nobimichi didn’t get your email address'],
+  [390, 664, 'top', 502, 'Nobimichi didn’t get your email address'],
   [1440, 790, 'top', 429, 'You’re not on the waitlist yet'],
   [390, 664, 'top', 429, 'You’re not on the waitlist yet'],
   [320, 454, 'top', 429, 'You’re not on the waitlist yet'],
@@ -862,13 +862,15 @@ test('the arrow starts the level check, and it isn’t on a phone', async ({ pag
   await expect(arrow).toHaveCount(0)
 })
 
-test('on a computer the headline always has the same two lines', async ({ page }) => {
+test('on a computer the headline and the heading at the end always have two lines', async ({ page }) => {
   for (const [width, height] of [[900, 700], [1024, 600], [1024, 768], [1280, 633], [1366, 768], [1440, 810], [1920, 1000]]) {
     await page.setViewportSize({ width, height })
     await page.goto(SITE)
     await page.evaluate(() => document.fonts.ready)
-    const lines = await page.locator('h1').evaluate((h1) => Math.round(h1.getBoundingClientRect().height / parseFloat(getComputedStyle(h1).lineHeight)))
-    expect.soft(lines, `${width} × ${height}`).toBe(2)
+    for (const heading of ['h1', '.last h2']) {
+      const lines = await page.locator(heading).evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)))
+      expect.soft(lines, `${heading} at ${width} × ${height}`).toBe(2)
+    }
   }
 })
 
@@ -1187,7 +1189,7 @@ test('the image for shared links is on the site, at the address and in the size 
   await page.goto(SITE)
   const tag = (name: string) => page.locator(`meta[property="og:${name}"]`).getAttribute('content')
   const address = new URL((await tag('image'))!)
-  expect(address.origin).toBe('https://getkomichi.com')
+  expect(address.origin).toBe('https://nobimichi.com')
   const answer = await page.request.get(SITE + address.pathname)
   expect(answer.status()).toBe(200)
   expect(answer.headers()['content-type']).toBe(await tag('image:type'))

@@ -9,9 +9,9 @@ function env(extra: Partial<Env> = {}): Env {
 }
 
 function post(body: unknown, headers: Record<string, string> = {}): Request {
-  return new Request('https://getkomichi.com/api/subscribe', {
+  return new Request('https://nobimichi.com/api/subscribe', {
     method: 'POST',
-    headers: { 'content-type': 'application/json', origin: 'https://getkomichi.com', ...headers },
+    headers: { 'content-type': 'application/json', origin: 'https://nobimichi.com', ...headers },
     body: typeof body === 'string' ? body : JSON.stringify(body),
   })
 }
@@ -137,27 +137,65 @@ describe('POST /api/subscribe', () => {
   })
 
   it('only takes POST', async () => {
-    const res = await worker.fetch(new Request('https://getkomichi.com/api/subscribe'), env())
+    const res = await worker.fetch(new Request('https://nobimichi.com/api/subscribe'), env())
     expect(res.status).toBe(405)
   })
 })
 
 describe('everything else', () => {
   it('serves the page', async () => {
-    const res = await worker.fetch(new Request('https://getkomichi.com/'), env())
+    const res = await worker.fetch(new Request('https://nobimichi.com/'), env())
     expect(await res.text()).toBe('page')
   })
 
   it('leads an unknown address back to the page', async () => {
     assets.fetch.mockResolvedValueOnce(new Response('', { status: 404 }))
-    const res = await worker.fetch(new Request('https://getkomichi.com/nope'), env())
+    const res = await worker.fetch(new Request('https://nobimichi.com/nope'), env())
     expect(res.status).toBe(302)
-    expect(res.headers.get('location')).toBe('https://getkomichi.com/')
+    expect(res.headers.get('location')).toBe('https://nobimichi.com/')
   })
 
   it('has no other endpoints', async () => {
-    const res = await worker.fetch(new Request('https://getkomichi.com/api/other'), env())
+    const res = await worker.fetch(new Request('https://nobimichi.com/api/other'), env())
     expect(res.status).toBe(404)
+  })
+})
+
+// The site's first address, from before the name changed. Links to it and pages opened there still reach the site.
+describe('getkomichi.com', () => {
+  it.each([
+    ['https://getkomichi.com/', 'https://nobimichi.com/'],
+    ['https://getkomichi.com/privacy/', 'https://nobimichi.com/privacy/'],
+    ['https://getkomichi.com/?ref=x', 'https://nobimichi.com/?ref=x'],
+    ['https://getkomichi.com/link-preview.png', 'https://nobimichi.com/link-preview.png'],
+  ])('leads %s to the same page on nobimichi.com, for good', async (from, to) => {
+    const res = await worker.fetch(new Request(from), env())
+    expect(res.status).toBe(301)
+    expect(res.headers.get('location')).toBe(to)
+    expect(res.headers.has('set-cookie')).toBe(false)
+  })
+
+  // A redirect would lose them: a browser sends a POST on as a GET, or not at all to another site.
+  it('still takes a sign-up from a page that was opened there', async () => {
+    const calls = kitReplies(201)
+    const res = await worker.fetch(
+      new Request('https://getkomichi.com/api/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', origin: 'https://getkomichi.com' },
+        body: JSON.stringify({ email: 'a@b.co' }),
+      }),
+      env(),
+    )
+    expect(res.status).toBe(200)
+    expect(calls).toHaveLength(1)
+  })
+
+  it('still refuses a sign-up from another site', async () => {
+    const res = await worker.fetch(
+      new Request('https://getkomichi.com/api/subscribe', { method: 'POST', headers: { origin: 'https://nobimichi.com' }, body: '{"email":"a@b.co"}' }),
+      env(),
+    )
+    expect(res.status).toBe(403)
   })
 })
 
@@ -168,9 +206,9 @@ describe('no cookies', () => {
     ['a sign-up', () => { kitReplies(201); return post({ email: 'a@b.co' }) }],
     ['a refused sign-up', () => post('nope')],
     ['another site’s form', () => post({ email: 'a@b.co' }, { origin: 'https://example.com' })],
-    ['a GET on the endpoint', () => new Request('https://getkomichi.com/api/subscribe')],
-    ['an unknown endpoint', () => new Request('https://getkomichi.com/api/nope')],
-    ['the page', () => new Request('https://getkomichi.com/')],
+    ['a GET on the endpoint', () => new Request('https://nobimichi.com/api/subscribe')],
+    ['an unknown endpoint', () => new Request('https://nobimichi.com/api/nope')],
+    ['the page', () => new Request('https://nobimichi.com/')],
   ])('sets none on %s', async (_, request) => {
     const res = await worker.fetch(request(), env())
     expect(res.headers.has('set-cookie')).toBe(false)

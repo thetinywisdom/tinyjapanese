@@ -1,5 +1,5 @@
-/** The Komichi site's other addresses lead to its main one, keeping the path. */
-export const MAIN = 'https://getkomichi.com'
+/** The site's other addresses lead to its main one, keeping the path. */
+export const MAIN = 'https://nobimichi.com'
 
 export default {
   fetch(request: Request): Response {

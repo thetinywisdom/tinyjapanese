@@ -118,7 +118,7 @@ export function Home() {
         <Logo />
       </header>
       <main>
-        <section className="first" ref={top} aria-label="Komichi">
+        <section className="first" ref={top} aria-label="Nobimichi">
           <div className="words">
             <h1>Learn Japanese <span className="nb">at your level</span></h1>
             <p className="what">{phone ? 'An iOS and Android app' : 'An iOS and Android app for learning Japanese'}</p>
@@ -138,7 +138,7 @@ export function Home() {
         <section className="last" ref={end} aria-labelledby="beta">
           <Logo />
           <div className="bottom">
-            <h2 id="beta">Get an invite to the Komichi beta</h2>
+            <h2 id="beta">Get an invite to the Nobimichi beta</h2>
             <p className="sub">{phone ? 'It’s free. On iPhone, it needs iOS\u00a018 or\u00a0later.' : 'The beta is free. On iPhone, it needs iOS\u00a018 or\u00a0later.'}</p>
             <JoinForm signup={signup} place="end" phone={phone} fieldRef={endField} />
           </div>

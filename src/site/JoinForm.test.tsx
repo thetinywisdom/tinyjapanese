@@ -46,7 +46,7 @@ describe('JoinForm', () => {
   it('says which emails people get: under the form on desktop', () => {
     render(<Both />)
     for (const place of ['top', 'end'] as const) {
-      expect(at(place).getByText('You can’t download the app yet. Komichi will email you a beta invite, short updates about the beta, and news about paid plans.')).toBeVisible()
+      expect(at(place).getByText('You can’t download the app yet. Nobimichi will email you a beta invite, short updates about the beta, and news about paid plans.')).toBeVisible()
       expect(at(place).queryByText(/special offer/)).toBeNull()
     }
   })
@@ -54,7 +54,7 @@ describe('JoinForm', () => {
   it('says which emails people get: above the field on a phone, with a shorter button', () => {
     render(<Both phone />)
     for (const place of ['top', 'end'] as const) {
-      const line = at(place).getByText('Komichi will email you a beta invite, short updates and one special offer.')
+      const line = at(place).getByText('Nobimichi will email you a beta invite, short updates and one special offer.')
       expect(line.compareDocumentPosition(field(place)) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
       expect(at(place).getByRole('button', { name: 'Join waitlist' })).toBeVisible()
       expect(at(place).queryByText(/can’t download the app yet/)).toBeNull()
@@ -134,9 +134,9 @@ describe('JoinForm', () => {
     render(<Both />)
     await userEvent.type(field(), 'name@example.com{Enter}')
     answer(new Response('{"ok":false}', { status: 502 }))
-    expect(await at('top').findByText('Komichi didn’t get your email address')).toBeVisible()
-    expect(at('top').getByRole('status')).toHaveTextContent('Check your internet, wait a minute, then try again. If it still doesn’t work, write to support@getkomichi.com.')
-    expect(at('top').getByRole('link', { name: 'support@getkomichi.com' })).toHaveAttribute('href', 'mailto:support@getkomichi.com')
+    expect(await at('top').findByText('Nobimichi didn’t get your email address')).toBeVisible()
+    expect(at('top').getByRole('status')).toHaveTextContent('Check your internet, wait a minute, then try again. If it still doesn’t work, write to support@nobimichi.com.')
+    expect(at('top').getByRole('link', { name: 'support@nobimichi.com' })).toHaveAttribute('href', 'mailto:support@nobimichi.com')
     expect(at('end').getByRole('status')).toBeEmptyDOMElement()
     expect(field()).toHaveValue('name@example.com')
     expect(field()).toBeValid()
@@ -167,8 +167,8 @@ describe('after the email: "Which phone do you use?"', () => {
 
   const phone = (name: 'iPhone' | 'Android', place: 'top' | 'end' = 'top') => at(place).getByRole('radio', { name })
   const send = (place: 'top' | 'end' = 'top') => at(place).getByRole('button', { name: 'Send my answer' })
-  const IPHONE_DONE = 'Komichi will email you an invite when the beta is ready for you. You won’t get an email before then.'
-  const ANDROID_DONE = 'The iPhone app comes first. Komichi will email you when there’s an Android version to try. There’s no date for it yet.'
+  const IPHONE_DONE = 'Nobimichi will email you an invite when the beta is ready for you. You won’t get an email before then.'
+  const ANDROID_DONE = 'The iPhone app comes first. Nobimichi will email you when there’s an Android version to try. There’s no date for it yet.'
   async function joined(place: 'top' | 'end' = 'top') {
     render(<Both />)
     await userEvent.type(field(place), ' name@example.com {Enter}')

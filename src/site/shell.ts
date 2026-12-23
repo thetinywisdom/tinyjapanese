@@ -1,6 +1,6 @@
 import { logo } from './logo-html.ts'
 
-const ORIGIN = 'https://getkomichi.com'
+const ORIGIN = 'https://nobimichi.com'
 
 const head = (path: string) => `<meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -12,7 +12,7 @@ const head = (path: string) => `<meta charset="UTF-8" />
     <link rel="stylesheet" href="/site.css" />`
 
 /** What the preview of a shared link says about its image. */
-const PREVIEW_ALT = 'Learn Japanese at your level. An app for learning Japanese. Next to the words, a phone shows Komichi’s home screen, with Review, Kana, Kanji and Words.'
+const PREVIEW_ALT = 'Learn Japanese at your level. An app for learning Japanese. Next to the words, a phone shows Nobimichi’s home screen, with Review, Kana, Kanji and Words.'
 
 /** The preview of a shared link to the home page, in messages and on social sites. Its words are the page's own title and description. */
 const preview = (html: string) => {
@@ -20,7 +20,7 @@ const preview = (html: string) => {
   const description = /<meta name="description" content="([^"]+)"/.exec(html)![1]
   return `
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Komichi" />
+    <meta property="og:site_name" content="Nobimichi" />
     <meta property="og:url" content="${ORIGIN}/" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${description}" />
@@ -46,7 +46,7 @@ export function fillPage(html: string, path: string): string {
   return html
     .replace('<!--head-->', () => head(path) + (path === '/' ? preview(html) : ''))
     .replace(/<body[^>]*>/, (body) => `${body}\n    <div class="bar"></div>`)
-    .replace('<!--home-->', () => `<a class="homelink" href="/" aria-label="Komichi home page">${logo(20)}</a>`)
+    .replace('<!--home-->', () => `<a class="homelink" href="/" aria-label="Nobimichi home page">${logo(20)}</a>`)
     .replace('<!--foot-->', () => foot(path))
     // Cloudflare hides email addresses behind a script of its own, unless the page asks it not to.
     .replace(/<a href="mailto:[^"]+">[^<]+<\/a>/g, (link) => `<!--email_off-->${link}<!--/email_off-->`)

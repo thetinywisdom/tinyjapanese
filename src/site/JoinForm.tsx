@@ -5,7 +5,7 @@ import { keepAboveKeyboard } from './keyboard'
 import { scrollToMessage } from './scroll'
 import type { Place, Signup } from './useSignup'
 
-const SUPPORT = <a href="mailto:support@getkomichi.com">support@getkomichi.com</a>
+const SUPPORT = <a href="mailto:support@nobimichi.com">support@nobimichi.com</a>
 
 type Props = { signup: Signup; place: Place; phone: boolean; fieldRef?: Ref<HTMLInputElement> }
 
@@ -50,7 +50,7 @@ export function JoinForm({ signup, place, phone, fieldRef }: Props) {
     <section className="join" ref={section} aria-label="Join the waitlist">
       <div className="place">
         <div className="st step1" inert={joined}>
-          {phone && <p className="mails">Komichi will email you a beta invite, short updates and one special offer.</p>}
+          {phone && <p className="mails">Nobimichi will email you a beta invite, short updates and one special offer.</p>}
           <form
             noValidate
             onSubmit={(event: FormEvent<HTMLFormElement>) => {
@@ -94,11 +94,11 @@ export function JoinForm({ signup, place, phone, fieldRef }: Props) {
             )}
             {here && state === 'failed' && (
               <>
-                <b>Komichi didn’t get your email address</b> Check your internet, wait a minute, then try again. If it still doesn’t work, write to {SUPPORT}.
+                <b>Nobimichi didn’t get your email address</b> Check your internet, wait a minute, then try again. If it still doesn’t work, write to {SUPPORT}.
               </>
             )}
           </div>
-          {!phone && <p className="note">You can’t download the app yet. Komichi will email you a beta invite, short updates about the beta, and news about paid plans.</p>}
+          {!phone && <p className="note">You can’t download the app yet. Nobimichi will email you a beta invite, short updates about the beta, and news about paid plans.</p>}
         </div>
         {joined && !done && <WhichPhone signup={signup} place={place} />}
         {done && <Thanks signup={signup} place={place} />}
@@ -172,8 +172,8 @@ function Thanks({ signup: { phone }, place }: Step) {
           <Title place={place}>Thanks for joining</Title>
           <p>
             {phone === 'android'
-              ? 'The iPhone app comes first. Komichi will email you when there’s an Android version to try. There’s no date for it yet.'
-              : 'Komichi will email you an invite when the beta is ready for you. You won’t get an email before then.'}
+              ? 'The iPhone app comes first. Nobimichi will email you when there’s an Android version to try. There’s no date for it yet.'
+              : 'Nobimichi will email you an invite when the beta is ready for you. You won’t get an email before then.'}
           </p>
         </div>
       </div>

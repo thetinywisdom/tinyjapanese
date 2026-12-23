@@ -21,7 +21,7 @@ const fields = () => screen.getAllByRole('textbox', { name: 'Your email' })
 const check = () => within(screen.getByRole('region', { name: 'Find your level' }))
 
 describe('Home on a computer', () => {
-  it('opens with what Komichi is, the sign-up and the level check', () => {
+  it('opens with what Nobimichi is, the sign-up and the level check', () => {
     open(false)
     expect(screen.getByRole('heading', { level: 1, name: 'Learn Japanese at your level' })).toBeVisible()
     expect(screen.getByText('An iOS and Android app for learning Japanese')).toBeVisible()
@@ -90,7 +90,7 @@ describe('Home on a computer', () => {
 
   it('ends with the beta, what it needs, and a second form', () => {
     open(false)
-    const end = within(screen.getByRole('region', { name: 'Get an invite to the Komichi beta' }))
+    const end = within(screen.getByRole('region', { name: 'Get an invite to the Nobimichi beta' }))
     expect(end.getByText('The beta is free. On iPhone, it needs iOS 18 or later.')).toBeVisible()
     expect(end.getByRole('textbox', { name: 'Your email' })).toBeVisible()
   })

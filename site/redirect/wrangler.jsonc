@@ -1,4 +1,4 @@
-// Leads getkomichi.app and the www addresses to getkomichi.com. Deployed by .github/workflows/site.yml.
+// Leads getkomichi.app and the www addresses to nobimichi.com. Deployed by .github/workflows/site.yml.
 {
   "name": "komichi-redirect",
   "main": "index.ts",
@@ -6,6 +6,7 @@
   "routes": [
     { "pattern": "www.getkomichi.com", "custom_domain": true },
     { "pattern": "getkomichi.app", "custom_domain": true },
-    { "pattern": "www.getkomichi.app", "custom_domain": true }
+    { "pattern": "www.getkomichi.app", "custom_domain": true },
+    { "pattern": "www.nobimichi.com", "custom_domain": true }
   ]
 }

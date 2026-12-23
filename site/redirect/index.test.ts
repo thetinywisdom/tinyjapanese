@@ -2,8 +2,8 @@
 import { expect, it } from 'vitest'
 import worker from './index'
 
-it('leads to the main address, keeping the path and query', () => {
-  const res = worker.fetch(new Request('https://getkomichi.app/x?y=1'))
+it.each(['https://getkomichi.app', 'https://www.getkomichi.app', 'https://www.getkomichi.com', 'https://www.nobimichi.com'])('leads %s to the main address, keeping the path and query', (from) => {
+  const res = worker.fetch(new Request(`${from}/x?y=1`))
   expect(res.status).toBe(301)
-  expect(res.headers.get('location')).toBe('https://getkomichi.com/x?y=1')
+  expect(res.headers.get('location')).toBe('https://nobimichi.com/x?y=1')
 })
