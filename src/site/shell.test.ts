@@ -52,7 +52,7 @@ describe('the preview of a shared link', () => {
       'og:image:type': 'image/png',
       'og:image:width': '1200',
       'og:image:height': '630',
-      'og:image:alt': expect.stringMatching(/^.{10,200}$/),
+      'og:image:alt': 'Learn Japanese at your level. An app for learning Japanese. Next to the words, a phone shows Nobimichi’s Learn screen, with Katakana, Kanji, Words and Verb forms.',
       'twitter:card': 'summary_large_image',
       'twitter:image:alt': found['og:image:alt'],
     })
@@ -67,7 +67,15 @@ describe('the preview of a shared link', () => {
     expect(png.toString('latin1', 1, 4)).toBe('PNG')
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630])
   })
+
+  // The Brand Designer’s final picture (Dec 24), from the app at iPhone 70ec150: the Learn screen with the Nobimichi logo.
+  it('has the final Nobimichi picture', async () => {
+    const { createHash } = await import('node:crypto')
+    expect(createHash('sha256').update(readFileSync(new URL('./link-preview-2.png', import.meta.url))).digest('hex')).toBe(SHA)
+  })
 })
+
+const SHA = '1b0dc00a5378c502c8facb1917c11a5ae6780c7b4d6ba1017dd4053564131127'
 
 describe('Privacy and Credits', () => {
   it.each(pages.slice(1))('%s reads without JavaScript, with a way back and both links', (path, source) => {
