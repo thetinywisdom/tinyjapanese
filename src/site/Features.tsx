@@ -174,7 +174,9 @@ function Names({ at, phone, onPick }: { at: number; phone: boolean; onPick: (n: 
     first.current = false
   }, [at, centre])
   return (
-    <nav className="toc" ref={nav} onFocus={(e) => centre(e.target.closest('li')!)} aria-label="What’s in the app" style={{ '--n': at } as CSSProperties}>
+    // Only for the keyboard: after a press or a tap the name comes to the middle once it's picked. Moving the line between
+    // the press and the release made the click land beside the name, with less motion, where the line moves at once.
+    <nav className="toc" ref={nav} onFocus={(e) => e.target.matches(':focus-visible') && centre(e.target.closest('li')!)} aria-label="What’s in the app" style={{ '--n': at } as CSSProperties}>
       <ol>
         {FEATURES.map(({ name }, n) => (
           <li key={name}>

@@ -275,6 +275,23 @@ test('with the keyboard on a phone, each name comes into view whole, clear of th
   }
 })
 
+// With less motion, a name came to the middle at once when it got the focus: between the press and the release.
+// The click then landed beside it, and nothing happened.
+for (const how of ['click', 'tap'] as const) {
+  test(`on a phone with less motion, a ${how} on a name goes to that feature`, async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 664 }, reducedMotion: 'reduce', hasTouch: how === 'tap', isMobile: how === 'tap' })
+    const page = await context.newPage()
+    await page.goto(SITE)
+    await page.locator('[data-step]').first().evaluate((step) => scrollTo({ top: step.getBoundingClientRect().top + scrollY, behavior: 'instant' }))
+    for (const name of ['Kanji', 'Grammar', 'Your answers', 'Kana']) {
+      const button = page.locator('.toc').getByRole('button', { name, exact: true })
+      await (how === 'tap' ? button.tap() : button.click())
+      await expect(page.locator('.toc [aria-current=true]'), name).toHaveText(name)
+    }
+    await context.close()
+  })
+}
+
 test('a tap on a name goes straight to that feature', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 790 })
   await page.goto(SITE)
