@@ -131,3 +131,31 @@ describe('the tiles beside a feature', () => {
     expect([...marks.children].map((tile) => `${tile.className}: ${tile.querySelector('.pt')?.className ?? ''}`)).toEqual(['goldst: pt m', 'pt l: ', 'pt n: '])
   })
 })
+
+// What the app has at iPhone 70ec150 (the Copywriter's lines, Dec 24): a memory line for every kanji, and 31 verb forms with 100 verbs.
+it('says what the app has today about kanji and verb forms', () => {
+  const text = (name: string) => FEATURES.find((feature) => feature.name === name)!.text
+  expect(text('Kanji')).toBe('Every kanji from N5 to N1 has a short text for its meaning, and one for each reading.')
+  expect(text('Verb forms')).toBe('Learn 31 verb forms and practice them with 100 verbs.')
+})
+
+// The app's screens at iPhone 70ec150, with the tabs Learn, Review and Progress.
+it('shows the Review tab for Review and Practice, and the Learn tab beside the last form', async () => {
+  const { LEARN } = await import('./featureList')
+  expect(FEATURES.find((feature) => feature.name === 'Review and Practice')!.screen).toMatch(/\/review\.webp$/)
+  expect(LEARN).toMatch(/\/learn\.webp$/)
+})
+
+it('uses every picture in the screens folder, and nothing else from it', async () => {
+  const { readdirSync } = await import('node:fs')
+  const { LEARN } = await import('./featureList')
+  const used = [LEARN, ...FEATURES.flatMap((feature) => [feature.screen, ...(feature.slides ?? []).map((slide) => slide.screen)])].map((path) => path.split('/').pop())
+  expect(new Set(used)).toEqual(new Set(readdirSync('src/site/screens')))
+})
+
+it('describes the new pictures, not the old ones', () => {
+  const alts = FEATURES.flatMap((feature) => [feature.alt, ...(feature.slides ?? []).map((slide) => slide.alt)]).join('\n')
+  for (const old of [/Today/, /7,961/, /of 16\b/, /N4 verb forms/, /青年/]) expect(alts).not.toMatch(old)
+  expect(alts).toContain('237 of 7,976 learned')
+  expect(alts).toContain('The tabs are Learn, Review and Progress.')
+})

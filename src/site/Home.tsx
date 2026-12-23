@@ -1,6 +1,6 @@
 import { useLayoutEffect, useEffect, useReducer, useRef, useState, type ReactNode } from 'react'
 import { Features } from './Features'
-import { TODAY } from './featureList'
+import { LEARN } from './featureList'
 import { fitReadings, fitTiles } from './fitReadings'
 import { JoinForm } from './JoinForm'
 import { LevelCheck } from './LevelCheck'
@@ -146,7 +146,7 @@ export function Home() {
           </div>
           {!phone && (
             <div className="phone">
-              <img src={TODAY} alt="" width={375} height={812} loading="lazy" decoding="async" />
+              <img src={LEARN} alt="" width={375} height={812} loading="lazy" decoding="async" />
             </div>
           )}
         </section>
