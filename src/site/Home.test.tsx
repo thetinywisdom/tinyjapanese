@@ -23,8 +23,8 @@ const check = () => within(screen.getByRole('region', { name: 'Find your level' 
 describe('Home on a computer', () => {
   it('opens with what Nobimichi is, the sign-up and the level check', () => {
     open(false)
-    expect(screen.getByRole('heading', { level: 1, name: 'Learn Japanese at your level' })).toBeVisible()
-    expect(screen.getByText('An iOS and Android app for learning Japanese')).toBeVisible()
+    expect(screen.getByRole('heading', { level: 1, name: 'Japanese is hard. This makes it easier.' })).toBeVisible()
+    expect(screen.getByText('An iOS and Android app', { exact: false, selector: '.what' })).toHaveTextContent(/^An iOS and Android app for learning Japanese$/)
     expect(check().getByRole('heading', { name: 'Find your level' })).toBeVisible()
     expect(check().getByText('Do you want to know how much Japanese you can read?')).toBeVisible()
     expect(screen.queryByText('Step 1 of 3')).toBeNull()
@@ -137,7 +137,8 @@ describe('Home on a computer', () => {
 describe('Home on a phone', () => {
   it('has the level check at its first question from the start, and doesn’t take the focus', () => {
     open(true)
-    expect(screen.getByText('An iOS and Android app')).toBeVisible()
+    // The line under the headline says in full what this is, on a phone too.
+    expect(screen.getByText('An iOS and Android app', { exact: false, selector: '.what' })).toHaveTextContent(/^An iOS and Android app for learning Japanese$/)
     expect(screen.getByText('Step 1 of 3')).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Find my level' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Try the level check' })).toBeNull()

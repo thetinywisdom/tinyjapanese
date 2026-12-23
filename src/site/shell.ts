@@ -12,7 +12,7 @@ const head = (path: string) => `<meta charset="UTF-8" />
     <link rel="stylesheet" href="/site.css" />`
 
 /** What the preview of a shared link says about its image. */
-const PREVIEW_ALT = 'Learn Japanese at your level. An app for learning Japanese. Next to the words, a phone shows Nobimichi’s Learn screen, with Katakana, Kanji, Words and Verb forms.'
+const PREVIEW_ALT = 'The Nobimichi logo: four tiles with の, び, み and ち, next to the name Nobimichi. Under it: Japanese is hard. This makes it easier.'
 
 /** The preview of a shared link to the home page, in messages and on social sites. Its words are the page's own title and description. */
 const preview = (html: string) => {

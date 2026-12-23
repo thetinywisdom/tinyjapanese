@@ -52,7 +52,7 @@ describe('the preview of a shared link', () => {
       'og:image:type': 'image/png',
       'og:image:width': '1200',
       'og:image:height': '630',
-      'og:image:alt': 'Learn Japanese at your level. An app for learning Japanese. Next to the words, a phone shows Nobimichi’s Learn screen, with Katakana, Kanji, Words and Verb forms.',
+      'og:image:alt': 'The Nobimichi logo: four tiles with の, び, み and ち, next to the name Nobimichi. Under it: Japanese is hard. This makes it easier.',
       'twitter:card': 'summary_large_image',
       'twitter:image:alt': found['og:image:alt'],
     })
@@ -75,7 +75,7 @@ describe('the preview of a shared link', () => {
   })
 })
 
-const SHA = '1b0dc00a5378c502c8facb1917c11a5ae6780c7b4d6ba1017dd4053564131127'
+const SHA = 'd647fb857f79624246140f41ef97188cac48fa2241e55d4fb53e60663301a4d1'
 
 describe('Privacy and Credits', () => {
   it.each(pages.slice(1))('%s reads without JavaScript, with a way back and both links', (path, source) => {

@@ -347,27 +347,38 @@ for (const [width, height] of [[568, 320], [667, 331], [844, 340], [844, 390], [
   })
 }
 
-test('the headline never breaks inside "at your level", also where the browser doesn’t even out the lines', async ({ page }) => {
-  for (const [width, height] of [[160, 284], [320, 568], [375, 553], [390, 664], [430, 739], [844, 390], [1440, 810]]) {
+// The headline (Dec 24): where it takes two lines, it breaks after "hard." and nowhere else.
+// At 200% zoom (160 px) the type keeps its size, so "This makes it easier." may take two lines there.
+test('the headline breaks only after "hard.", also where the browser doesn’t even out the lines', async ({ page }) => {
+  for (const [width, height] of [[160, 284], [320, 568], [340, 640], [360, 640], [375, 553], [390, 664], [430, 739], [844, 390], [1280, 600], [1440, 780], [1440, 810]]) {
     await page.setViewportSize({ width, height })
     await page.goto(SITE)
     await page.addStyleTag({ content: ':root{--even-lines:wrap!important}' })
     await page.evaluate(() => document.fonts.ready)
-    const { tops, over } = await page.evaluate(() => {
+    const { tops, over, spare } = await page.evaluate(() => {
       const h1 = document.querySelector('h1')!
       const walk = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT)
-      const letters: { top: number; right: number }[] = []
+      const letters: { top: number; left: number; right: number }[] = []
       while (walk.nextNode())
         for (let i = 0; i < walk.currentNode.textContent!.length; i++) {
           const range = document.createRange()
           range.setStart(walk.currentNode, i)
           range.setEnd(walk.currentNode, i + 1)
           const box = range.getBoundingClientRect()
-          if (box.width) letters.push({ top: Math.round(box.top), right: box.right })
+          if (box.width && walk.currentNode.textContent![i].trim()) letters.push({ top: Math.round(box.top), left: box.left, right: box.right })
         }
-      return { tops: letters.slice(-'at your level'.length).map((l) => l.top), over: Math.max(...letters.map((l) => l.right)) - innerWidth }
+      const first = 'Japanese is hard.'.replaceAll(' ', '').length // letters only: spaces are left out below
+      const second = letters.slice(first)
+      return {
+        tops: [letters.slice(0, first), second].map((line) => [...new Set(line.map((l) => l.top))]),
+        over: Math.max(...letters.map((l) => l.right)) - innerWidth,
+        // room left beside the longer line, so a small difference in how Safari draws the letters can't bring back a third line
+        spare: h1.clientWidth - (Math.max(...second.map((l) => l.right)) - Math.min(...second.map((l) => l.left))),
+      }
     })
-    expect.soft(new Set(tops).size, `${width} × ${height}`).toBe(1)
+    expect.soft(tops[0].length, `"Japanese is hard." on one line at ${width} × ${height}`).toBe(1)
+    if (width >= 280) expect.soft(tops[1].length, `"This makes it easier." on one line at ${width} × ${height}`).toBe(1)
+    if (width >= 280 && width < 375) expect.soft(spare, `room to spare beside "This makes it easier." at ${width} × ${height}`).toBeGreaterThanOrEqual(6)
     expect.soft(over, `${width} × ${height}`).toBeLessThanOrEqual(0)
   }
 })
@@ -749,7 +760,8 @@ for (const [width, height] of [[667, 331], [844, 390], [932, 390]]) {
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.setViewportSize({ width, height })
     await page.goto(SITE)
-    const top = () => page.locator('.quiz').evaluate((quiz) => Math.round(quiz.getBoundingClientRect().top))
+    // Rounded to the nearest pixel; "+ 0" counts -0 (a part of a pixel above) as 0.
+    const top = () => page.locator('.quiz').evaluate((quiz) => Math.round(quiz.getBoundingClientRect().top) + 0)
     const tapFromBelow = async (name: string) => {
       const next = button(page, name)
       await next.evaluate((el) => scrollTo(0, el.getBoundingClientRect().bottom + scrollY - innerHeight + 40))
@@ -770,7 +782,8 @@ test('on a phone held sideways, a right answer stays where it is until the next 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 667, height: 331 })
   await page.goto(SITE)
-  const top = () => page.locator('.quiz').evaluate((quiz) => Math.round(quiz.getBoundingClientRect().top))
+  // Rounded to the nearest pixel; "+ 0" counts -0 (a part of a pixel above) as 0.
+  const top = () => page.locator('.quiz').evaluate((quiz) => Math.round(quiz.getBoundingClientRect().top) + 0)
   await page.locator('.quiz').evaluate((quiz) => scrollTo(0, quiz.getBoundingClientRect().top + scrollY + 60))
   // Measured in the page right after the tap: the next word is only 300 ms away.
   const after = await button(page, 'でんしゃ').evaluate(async (answer: HTMLElement) => {
@@ -878,6 +891,26 @@ test('the arrow starts the level check, and it isn’t on a phone', async ({ pag
   await page.reload()
   await expect(arrow).toHaveCount(0)
 })
+
+// On phones too, the whole line under the headline says what this is. On phone screens under 560 px high it's the short
+// line, so the sign-up, the notice of the new name and "Find your level" still fit the first screen.
+for (const [width, height] of [[320, 568], [375, 553], [390, 664], [430, 739]] as const) {
+  test(`at ${width} × ${height} the line under the headline is ${height < 560 ? 'the short one' : 'whole'}, and the sign-up fits`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    await page.evaluate(() => document.fonts.ready)
+    const h1 = page.locator('h1')
+    await expect(h1).toHaveText('Japanese is hard. This makes it easier.')
+    expect(await h1.evaluate((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight)))).toBe(2)
+    const what = page.locator('.first .what')
+    await expect(what).toHaveJSProperty('innerText', height < 560 ? 'An iOS and Android app' : 'An iOS and Android app for learning Japanese')
+    for (const part of [h1, what, page.locator('.first .field').first(), page.locator('.first .join .btn').first(), page.locator('.first .renamed'), page.locator('.first .cue')])
+      await expect(part).toBeInViewport({ ratio: 1 })
+    const gap = await page.evaluate(() => document.querySelector('.first .cue')!.getBoundingClientRect().top - document.querySelector('.first .renamed')!.getBoundingClientRect().bottom)
+    expect(gap, 'room between the notice and "Find your level"').toBeGreaterThanOrEqual(8)
+    expect(await problems(page)).toEqual([])
+  })
+}
 
 test('on a computer the headline and the heading at the end always have two lines', async ({ page }) => {
   for (const [width, height] of [[900, 700], [1024, 600], [1024, 768], [1280, 633], [1366, 768], [1440, 810], [1920, 1000]]) {

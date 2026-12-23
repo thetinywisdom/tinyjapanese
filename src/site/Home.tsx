@@ -120,8 +120,9 @@ export function Home() {
       <main>
         <section className="first" ref={top} aria-label="Nobimichi">
           <div className="words">
-            <h1>Learn Japanese <span className="nb">at your level</span></h1>
-            <p className="what">{phone ? 'An iOS and Android app' : 'An iOS and Android app for learning Japanese'}</p>
+            <h1><span className="nb">Japanese is hard.</span> <span className="nb">This makes it easier.</span></h1>
+            {/* Phone screens under 560 px high show only the start, so the sign-up and the notice of the new name fit (layout.css). */}
+            <p className="what">An iOS and Android app<span className="rest"> for learning Japanese</span></p>
             <JoinForm signup={signup} place="top" phone={phone} fieldRef={topField} />
             {/* For the first weeks after the rename. To take it away: this and its block at the end of layout.css. */}
             <p className="renamed"><b>Komichi is now Nobimichi.</b> If you joined the waitlist, you’re still on it.<span className="nm">The name Nobimichi (<span lang="ja">のびみち</span>) is made from two Japanese words: <span lang="ja">のび</span> (nobi), growth, and <span lang="ja">みち</span> (michi), path.</span></p>

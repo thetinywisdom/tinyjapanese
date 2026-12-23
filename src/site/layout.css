@@ -201,7 +201,7 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .first{padding:72px 0 calc(88px + var(--under))}
   .first .join{max-width:460px;margin:20px auto 0}.first .field{padding-inline:20px}
   h1{font-size:min(37px,9.6vw);line-height:1.12}
-  .what{font-size:min(19px,4.9vw);line-height:26px;letter-spacing:-.01em;white-space:nowrap}
+  .what{font-size:min(19px,4.9vw);line-height:26px;letter-spacing:-.01em}
 
   .second{padding:28px 0 calc(88px + var(--under))}
   .quiz{display:grid;width:100%;max-width:400px;min-height:min(652px,100svh - 116px);margin:0 auto}
@@ -375,3 +375,8 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 @media (min-width:900px){.renamed{max-width:560px;text-wrap:pretty}}
 /* Tall computer windows: the name's meaning too. */
 @media (min-width:900px) and (min-height:740px){.renamed .nm{display:block}}
+/* Phone screens under 560 px high: the line under the headline only says "An iOS and Android app", so the sign-up, the notice of the new name and "Find your level" fit the first screen. */
+@media (max-width:899px) and (max-height:559px){.what .rest{display:none}}
+/* Phones 280 to 374 px wide: the headline's type is a little smaller, so "This makes it easier." stays on one line with about 8 px to spare
+   (it is 9.25 times as wide as the type is high). Under 280 px, at 200% zoom, the type keeps its size and the headline takes a third line. */
+@media (min-width:280px) and (max-width:374px){h1{font-size:min(9.6vw,calc((100vw - 2 * var(--side) - 8px) / 9.25))}}
