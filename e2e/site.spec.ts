@@ -1252,8 +1252,9 @@ test('the notice of the new name isn’t there on a phone held sideways', async 
   await expect(page.locator('.first .renamed')).toBeHidden()
 })
 
-// The Nobimichi logo at the Brand Designer's size: 17.6 px stones, 195.9 × 42.5 px, on every screen, with no zoom.
-for (const [width, height] of [[279, 560], [320, 568], [390, 664], [900, 600], [1440, 780]] as const) {
+// The Nobimichi logo at the Brand Designer's size: 17.6 px stones, 195.9 × 42.5 px, with no zoom, from the smallest phone up.
+// Narrower is a phone at 200% zoom: there it's as large as fits at 160 px (0.69), which is still larger on the screen than at 100%.
+for (const [width, height] of [[160, 284], [279, 560], [320, 568], [390, 664], [900, 600], [1440, 780]] as const) {
   test(`at ${width} × ${height} the logo in the top bar is the Brand Designer's size, whole, and in its place`, async ({ page }) => {
     await page.setViewportSize({ width, height })
     await page.goto(SITE)
@@ -1263,13 +1264,22 @@ for (const [width, height] of [[279, 560], [320, 568], [390, 664], [900, 600], [
       const box = el.getBoundingClientRect(), bar = el.closest('.brandbar')!.getBoundingClientRect()
       return { width: box.width, height: box.height, middle: box.left + box.width / 2, left: box.left - bar.left, high: box.top + box.height / 2 - bar.top, bar: bar.height }
     })
-    expect(at.width).toBeCloseTo(195.95, 0)
-    expect(at.height).toBeCloseTo(42.5, 0)
+    const size = width < 280 ? 0.69 : 1
+    expect(at.width).toBeCloseTo(195.95 * size, 0)
+    expect(at.height).toBeCloseTo(42.5 * size, 0)
     if (width < 900) expect(at.middle).toBeCloseTo(width / 2, 0)
     else expect(at.left).toBeCloseTo(0, 0)
     if (width >= 900) expect(at.high).toBeCloseTo(at.bar / 2, 0)
   })
 }
+
+test('on Privacy and Credits the logo fits a phone at 200% zoom', async ({ page }) => {
+  await page.setViewportSize({ width: 160, height: 284 })
+  for (const path of ['/privacy/', '/credits/']) {
+    await page.goto(`${SITE}${path}`)
+    await expect(page.locator('.homelink .klogo'), path).toBeInViewport({ ratio: 1 })
+  }
+})
 
 test('the Privacy page has the logo at the same size', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 })

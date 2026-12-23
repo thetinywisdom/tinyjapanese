@@ -333,7 +333,7 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 /* a small phone at 200% zoom */
 @media (max-width:279px){
   .ltop{flex-wrap:wrap;justify-content:center;gap:0 16px}.answers2{gap:8px}.lsn .card{padding-inline:12px}
-  .page{--side:12px}.what{white-space:normal}.join .btn,.lsn .under > .btn,.cue{white-space:normal}.cue{padding:0 4px;width:max-content;max-width:100%}
+  .page{--side:12px}.what{white-space:normal}.brandbar .klogo,.last .klogo,.homelink .klogo{zoom:.69}.join .btn,.lsn .under > .btn,.cue{white-space:normal}.cue{padding:0 4px;width:max-content;max-width:100%}
   .stair.all{--ts:.65;--step:32px;--rise:6px}.stair.one{--ts:1.1;--step:60px;--rise:8px;--wk:20px;--wr:12px}
   .why .nb{white-space:normal}.samples{flex-wrap:wrap}.res,.last h2,.swaps .say h3{font-size:22px;line-height:28px}.foots{gap:16px}
   .lsn .brow3{display:flex;flex-wrap:wrap;justify-content:center}.lsn .brow3 > :empty{display:none}
