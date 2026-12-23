@@ -46,7 +46,7 @@ export function fillPage(html: string, path: string): string {
   return html
     .replace('<!--head-->', () => head(path) + (path === '/' ? preview(html) : ''))
     .replace(/<body[^>]*>/, (body) => `${body}\n    <div class="bar"></div>`)
-    .replace('<!--home-->', () => `<a class="homelink" href="/" aria-label="Nobimichi home page">${logo(20)}</a>`)
+    .replace('<!--home-->', () => `<a class="homelink" href="/" aria-label="Nobimichi home page">${logo(17.6)}</a>`)
     .replace('<!--foot-->', () => foot(path))
     // Cloudflare hides email addresses behind a script of its own, unless the page asks it not to.
     .replace(/<a href="mailto:[^"]+">[^<]+<\/a>/g, (link) => `<!--email_off-->${link}<!--/email_off-->`)

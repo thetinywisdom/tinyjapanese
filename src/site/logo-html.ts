@@ -1,17 +1,31 @@
-import { KANA, WORDMARK } from '../components/logo-paths.ts'
+import { KANA, NAME } from './logo-nobimichi'
 
-/** The logo as HTML, for the static pages and the app: 3 stones going up, then the name. `size` is one stone's side. */
+/**
+ * The logo of Dec 24 (the second set), in the Brand Designer's measures: px at a 16 px stone,
+ * from the top left of the outline, which holds the stones with their white edges and the name.
+ */
+const AT = 16
+const OUTLINE = { width: 178.1351, height: 38.6397 }
+/** Each stone's middle, back to front, and how far it turns around it. */
+const STONES = [
+  { x: 10.3487, y: 12.437, turn: -6 },
+  { x: 27.7487, y: 10.237, turn: 4 },
+  { x: 23.3487, y: 28.237, turn: 7 },
+  { x: 40.1487, y: 25.037, turn: -5 },
+]
+/** The box of the name's drawing. */
+const NAME_BOX = { left: 58.5306, top: 6.6303, width: 119.617, height: 43.9814 }
+const EDGE = 2
+
+const n = (value: number) => `${Math.round(value * 100) / 100}px`
+
+/** The logo as HTML, for the static pages and the app: four turned stones, ち in front, then the name. `size` is one stone's side. */
 export function logo(size: number): string {
-  const gap = Math.round(size * 0.22)
-  const rise = gap * 2
-  const height = Math.round(size * 1.1)
-  const stones = KANA.map(
-    (kana, i) =>
-      `<span class="kstone k${i}" style="left:${i * (size + gap)}px;top:${(2 - i) * rise}px;width:${size}px;height:${size}px"><svg viewBox="${kana.viewBox}" fill="currentColor"><path d="${kana.d}"/></svg></span>`,
+  const k = size / AT
+  const stones = STONES.map(
+    ({ x, y, turn }, i) =>
+      `<span class="kstone k${i}" style="left:${n(x * k - size / 2)};top:${n(y * k - size / 2)};width:${n(size)};height:${n(size)};rotate:${turn}deg"><svg viewBox="${KANA[i].viewBox}" fill="currentColor"><path d="${KANA[i].d}"/></svg></span>`,
   ).join('')
-  return (
-    `<span class="klogo" style="gap:${Math.round(size * 0.57)}px;--edge:${size * 0.125}px" role="img" aria-label="Komichi">` +
-    `<span class="kstones" style="width:${size * 3 + gap * 2}px;height:${size + rise * 2}px">${stones}</span>` +
-    `<svg viewBox="${WORDMARK.viewBox}" style="height:${height}px;width:${Math.round((height * WORDMARK.width) / WORDMARK.height)}px" fill="currentColor"><path d="${WORDMARK.d}"/></svg></span>`
-  )
+  const name = `<svg viewBox="${NAME.viewBox}" style="left:${n(NAME_BOX.left * k)};top:${n(NAME_BOX.top * k)};width:${n(NAME_BOX.width * k)};height:${n(NAME_BOX.height * k)}" fill="currentColor"><path d="${NAME.d}"/></svg>`
+  return `<span class="klogo" style="width:${n(OUTLINE.width * k)};height:${n(OUTLINE.height * k)};--edge:${n(EDGE * k)}" role="img" aria-label="Nobimichi">${stones}${name}</span>`
 }

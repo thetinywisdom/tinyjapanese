@@ -73,7 +73,7 @@ describe('Privacy and Credits', () => {
   it.each(pages.slice(1))('%s reads without JavaScript, with a way back and both links', (path, source) => {
     const html = fillPage(source, path)
     expect(html).toContain('<a class="homelink" href="/" aria-label="Nobimichi home page">')
-    expect(html).toContain('aria-label="Komichi"')
+    expect(html).toContain('role="img" aria-label="Nobimichi"')
     expect(html).toMatch(new RegExp(`<a href="${path}" aria-current="page">`))
     expect(html.match(/<a href="\/(privacy|credits)\/"/g)).toHaveLength(2)
     expect(html).not.toContain('<script')

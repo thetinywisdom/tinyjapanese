@@ -189,7 +189,7 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 
 /* ---------- A phone: the sign-up, the level check, the features, the sign-up ---------- */
 @media (max-width:899px){
-  .brandbar{height:72px;padding-top:12px;display:grid;place-items:center}.brandbar .klogo{zoom:.8}
+  .brandbar{height:72px;padding-top:12px;display:grid;place-items:center}
   .cue{bottom:calc(12px + var(--under));left:50%;translate:-50% 0;height:56px;padding:0 20px}
   .words,.bottom{display:flex;flex-direction:column;gap:8px;text-align:center}
   .join form{flex-direction:column}.join .btn{width:100%}
@@ -222,7 +222,7 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
   .say h3{font:var(--type-heading);word-spacing:var(--type-heading-word-space)}
   .belt{flex:1;min-height:0;display:grid;place-items:start center;width:100%}.screens{--pw:clamp(120px,calc((100dvh - 96px - var(--words))*.4493),340px)}
 
-  .last{padding:24px 0 calc(72px + var(--under));align-items:center;gap:26px}.last .brand{zoom:.85}
+  .last{padding:24px 0 calc(72px + var(--under));align-items:center;gap:26px}
   .bottom{width:100%;max-width:440px;padding:28px 12px 20px;background:var(--color-sticker-surface);border-radius:var(--radius-sticker);box-shadow:var(--shadow-sticker)}
   .last h2{font-size:28px;line-height:32px}.sub{text-wrap:balance}.last .join{margin-top:12px}
   .foots{position:absolute;inset:auto 0 0;justify-content:center;padding-bottom:calc(28px + var(--under))}
@@ -333,7 +333,7 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 /* a small phone at 200% zoom */
 @media (max-width:279px){
   .ltop{flex-wrap:wrap;justify-content:center;gap:0 16px}.answers2{gap:8px}.lsn .card{padding-inline:12px}
-  .page{--side:12px}.what{white-space:normal}.brandbar .klogo,.last .klogo{zoom:.6}.join .btn,.lsn .under > .btn,.cue{white-space:normal}.cue{padding:0 4px;width:max-content;max-width:100%}
+  .page{--side:12px}.what{white-space:normal}.join .btn,.lsn .under > .btn,.cue{white-space:normal}.cue{padding:0 4px;width:max-content;max-width:100%}
   .stair.all{--ts:.65;--step:32px;--rise:6px}.stair.one{--ts:1.1;--step:60px;--rise:8px;--wk:20px;--wr:12px}
   .why .nb{white-space:normal}.samples{flex-wrap:wrap}.res,.last h2,.swaps .say h3{font-size:22px;line-height:28px}.foots{gap:16px}
   .lsn .brow3{display:flex;flex-wrap:wrap;justify-content:center}.lsn .brow3 > :empty{display:none}

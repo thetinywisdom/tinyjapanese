@@ -1252,6 +1252,33 @@ test('the notice of the new name isn’t there on a phone held sideways', async 
   await expect(page.locator('.first .renamed')).toBeHidden()
 })
 
+// The Nobimichi logo at the Brand Designer's size: 17.6 px stones, 195.9 × 42.5 px, on every screen, with no zoom.
+for (const [width, height] of [[279, 560], [320, 568], [390, 664], [900, 600], [1440, 780]] as const) {
+  test(`at ${width} × ${height} the logo in the top bar is the Brand Designer's size, whole, and in its place`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    const logo = page.locator('.brandbar .klogo')
+    await expect(logo).toBeInViewport({ ratio: 1 })
+    const at = await logo.evaluate((el) => {
+      const box = el.getBoundingClientRect(), bar = el.closest('.brandbar')!.getBoundingClientRect()
+      return { width: box.width, height: box.height, middle: box.left + box.width / 2, left: box.left - bar.left, high: box.top + box.height / 2 - bar.top, bar: bar.height }
+    })
+    expect(at.width).toBeCloseTo(195.95, 0)
+    expect(at.height).toBeCloseTo(42.5, 0)
+    if (width < 900) expect(at.middle).toBeCloseTo(width / 2, 0)
+    else expect(at.left).toBeCloseTo(0, 0)
+    if (width >= 900) expect(at.high).toBeCloseTo(at.bar / 2, 0)
+  })
+}
+
+test('the Privacy page has the logo at the same size', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 })
+  await page.goto(`${SITE}/privacy/`)
+  const box = (await page.locator('.homelink .klogo').boundingBox())!
+  expect(box.width).toBeCloseTo(195.95, 0)
+  expect(box.height).toBeCloseTo(42.5, 0)
+})
+
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 357.0.0.25.101'
 const ANDROID = 'Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/AP4A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 Instagram 357.0.0.25.101'
 
