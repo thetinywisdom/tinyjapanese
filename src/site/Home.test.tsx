@@ -30,6 +30,17 @@ describe('Home on a computer', () => {
     expect(screen.queryByText('Step 1 of 3')).toBeNull()
   })
 
+  // For the first weeks after the rename.
+  it('says under the first sign-up that Komichi is now Nobimichi, and what the name means', () => {
+    open(false)
+    const top = within(screen.getByRole('region', { name: 'Nobimichi' }))
+    const notice = top.getByText('Komichi is now Nobimichi.').closest('p')!
+    expect(notice).toHaveTextContent('Komichi is now Nobimichi. If you joined the waitlist, you’re still on it.The name Nobimichi (のびみち) is made from two Japanese words: のび (nobi), growth, and みち (michi), path.')
+    expect(top.getByText('Komichi is now Nobimichi.').tagName).toBe('B')
+    expect([...notice.querySelectorAll('[lang=ja]')].map((el) => el.textContent)).toEqual(['のびみち', 'のび', 'みち'])
+    expect(notice.previousElementSibling).toHaveClass('join')
+  })
+
   it('starts step 1 on "Find my level"', async () => {
     open(false)
     await userEvent.click(button('Find my level'))

@@ -363,3 +363,15 @@ h1,.last h2{font:var(--type-title);letter-spacing:-.01em;word-spacing:var(--type
 .joined p{text-wrap:pretty}.what{text-wrap:balance}
 /* In a narrow window that's also short, or on a large phone held sideways, 2 lines would push the headline up to the arrow. As it's set on phones, the line fits on one. */
 @media (min-width:900px) and (max-width:959px) and (max-height:599px){.what{font-size:19px;letter-spacing:-.01em;word-spacing:normal}}
+/* For the first weeks after the rename. Take it away: this block and the <p class="renamed"> in Home.tsx. */
+/* Out of the flow, right under the sign-up, so nothing above or around it moves. */
+.first .words{position:relative}
+.renamed{position:absolute;top:100%;inset-inline:0;margin:16px 0 0;font-size:15px;line-height:22px;text-wrap:balance}
+.renamed .nm{display:none}
+/* A message under the form needs the room, and someone who just joined here doesn't need it: then it steps aside. */
+.first:has(.msg:not(:empty), .step2, .joined) .renamed{visibility:hidden}
+/* Phones turned sideways: no room above "Find your level". */
+@media (max-width:899px) and (max-height:539px){.renamed{display:none}}
+@media (min-width:900px){.renamed{max-width:560px;text-wrap:pretty}}
+/* Tall computer windows: the name's meaning too. */
+@media (min-width:900px) and (min-height:740px){.renamed .nm{display:block}}

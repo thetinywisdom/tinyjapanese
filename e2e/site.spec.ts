@@ -1202,6 +1202,56 @@ test('the image for shared links is on the site, at the address and in the size 
   expect(size).toEqual([await tag('image:width'), await tag('image:height')])
 })
 
+// For the first weeks after the rename: a notice under the first sign-up, out of the flow, so nothing on the page moves.
+for (const [width, height, phone, meaning] of [
+  [320, 568, true, false],
+  [375, 553, true, false],
+  [390, 664, true, false],
+  [430, 800, true, false],
+  [900, 600, false, false],
+  [1280, 600, false, false],
+  [1440, 780, false, true],
+  [1920, 1080, false, true],
+] as const) {
+  test(`at ${width} × ${height} the notice of the new name is under the sign-up, in view, and clear of everything`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto(SITE)
+    await page.evaluate(() => document.fonts.ready)
+    const notice = page.locator('.first .renamed')
+    await expect(notice).toBeInViewport({ ratio: 1 })
+    await expect(notice.locator('.nm')).toBeVisible({ visible: meaning })
+    const room = await page.evaluate((phone) => {
+      const box = (selector: string) => document.querySelector(selector)!.getBoundingClientRect()
+      const notice = box('.first .renamed'), join = box('.first .join'), next = box(phone ? '.first .cue' : '.first .toc, .first .cue')
+      return { above: Math.round(notice.top - join.bottom), below: Math.round(next.top - notice.bottom), words: Math.round(box('.first .words').bottom - join.bottom) }
+    }, phone)
+    expect(room.above).toBe(16)
+    expect(room.below, 'room before what comes next').toBeGreaterThanOrEqual(8)
+    expect(room.words, 'it takes no room of its own').toBe(0)
+    expect(await problems(page)).toEqual([])
+  })
+}
+
+test('the notice of the new name steps aside for a message, and after they join', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 })
+  await endpoint(page, 502, 200)
+  await page.goto(SITE)
+  const notice = page.locator('.first .renamed')
+  await field(page).fill('learner@example.com')
+  await field(page).press('Enter')
+  await expect(page.locator('.first').getByRole('status').first()).toContainText('didn’t get your email address')
+  await expect(notice).toBeHidden()
+  await field(page).press('Enter')
+  await expect(page.locator('.first .ask2')).toBeFocused()
+  await expect(notice).toBeHidden()
+})
+
+test('the notice of the new name isn’t there on a phone held sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto(SITE)
+  await expect(page.locator('.first .renamed')).toBeHidden()
+})
+
 const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 357.0.0.25.101'
 const ANDROID = 'Mozilla/5.0 (Linux; Android 15; Pixel 9 Build/AP4A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 Instagram 357.0.0.25.101'
 

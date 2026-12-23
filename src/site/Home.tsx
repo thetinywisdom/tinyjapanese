@@ -123,6 +123,8 @@ export function Home() {
             <h1>Learn Japanese <span className="nb">at your level</span></h1>
             <p className="what">{phone ? 'An iOS and Android app' : 'An iOS and Android app for learning Japanese'}</p>
             <JoinForm signup={signup} place="top" phone={phone} fieldRef={topField} />
+            {/* For the first weeks after the rename. To take it away: this and its block at the end of layout.css. */}
+            <p className="renamed"><b>Komichi is now Nobimichi.</b> If you joined the waitlist, you’re still on it.<span className="nm">The name Nobimichi (<span lang="ja">のびみち</span>) is made from two Japanese words: <span lang="ja">のび</span> (nobi), growth, and <span lang="ja">みち</span> (michi), path.</span></p>
           </div>
           {phone ? <Cue onClick={() => goTo(level.current)}>Find your level</Cue> : levelCheck}
           {waiting && <TryArrow onClick={() => setStarted(true)} />}
