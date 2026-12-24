@@ -105,9 +105,8 @@ describe('Privacy', () => {
   })
 
   // Cloudflare adds its Web Analytics script to the live pages, so the page can't say nobody is tracked.
-  // Only the app is said not to track you: it has no such script.
   it('names Cloudflare’s visitor statistics, and doesn’t claim that nothing is measured', () => {
-    expect(html.replace('The app doesn’t track you or send me anything', '')).not.toMatch(/track you|doesn’t track(?! individual people)/)
+    expect(html).not.toMatch(/track you|doesn’t track(?! individual people)/)
     expect(html).toContain('It runs on Cloudflare, which counts page views.')
     expect(html).toContain('This website runs on <b>Cloudflare</b>, which counts page views.')
     expect(html).toContain('Cloudflare says it doesn’t track individual people across the websites that use it.')

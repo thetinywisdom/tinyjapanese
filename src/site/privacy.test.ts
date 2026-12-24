@@ -34,11 +34,11 @@ it('has the app and the beta first, before the waitlist, and every other part as
   ])
 })
 
-it('says at the top that the app doesn’t track you, and what Apple sends during the beta', () => {
+it('says at the top that the app sends nothing, and what Apple sends during the beta', () => {
   expect(paragraphs.slice(0, 3)).toEqual([
     'Last updated: December 24, 2026',
     expect.stringMatching(/^I use your email address to send you your beta invite/),
-    'The app doesn’t track you or send me anything, and you don’t need an account to learn. During the beta, Apple sends me crash logs and information about how the app is used.',
+    'The app doesn’t send me anything, and you don’t need an account to learn. During the beta, Apple sends me crash logs and information about how the app is used.',
   ])
 })
 
