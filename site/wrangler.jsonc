@@ -10,8 +10,8 @@
     "directory": "../dist-site",
     "binding": "ASSETS",
     // The Worker sees the pages and the endpoints, so it can lead getkomichi.com to nobimichi.com. Pictures, fonts and scripts
-    // are served directly, on both addresses.
-    "run_worker_first": ["/", "/*", "!/assets/*", "!/fonts/*", "!/icons/*"]
+    // are served directly, on both addresses. "/*" covers "/" too; wrangler refuses a rule another one already covers.
+    "run_worker_first": ["/*", "!/assets/*", "!/fonts/*", "!/icons/*"]
   },
   // getkomichi.com stays here and not on the redirect Worker: pages opened there before the switch still send their sign-ups to
   // it, and Cloudflare moves a domain from one Worker to another only when asked to.
