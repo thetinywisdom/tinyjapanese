@@ -53,7 +53,7 @@ it('explains the app: progress on the phone, the lessons from GitHub, and a repo
   expect(app).toContain('<a href="mailto:support@getkomichi.com">support@getkomichi.com</a>')
 })
 
-it('lists what TestFlight sends during the beta on iPhone, with Apple’s own list, and what Google Play shows on Android', () => {
+it('lists what TestFlight sends during the beta on iPhone, with Apple’s own list, and on Android the group, what Google Play shows and feedback', () => {
   const beta = section('The beta')
   expect([...beta.matchAll(/<(p|li)>([\s\S]*?)<\/\1>/g)].map((m) => text(m[2]))).toEqual([
     'On iPhone, the beta runs on TestFlight, Apple’s app for testing iPhone apps before they’re released. While you’re in the beta, Apple sends me information such as:',
@@ -64,7 +64,10 @@ it('lists what TestFlight sends during the beta on iPhone, with Apple’s own li
     'You can’t turn this off in TestFlight. If you send feedback there, I also get your comments, your screenshots and details such as your mobile carrier, time zone, battery level and free space. Apple has the full list of what TestFlight collects.',
     'If you joined TestFlight with a public link, I don’t see your name or email address unless you give them to me. If TestFlight emailed you the invite, I see both.',
     'Apple lets me use this information only to improve the app. I’m not allowed to share it.',
-    'On Android, the beta runs on Google Play. To join, you need a Google account, and I add its email address to my list of testers in Google Play. Google Play shows me how many people installed the app. If your phone shares usage and diagnostics data with Google, it also shows me when the app crashed, with the phone model, Android version and country.',
+    // On Android, for the public test (docs/public-test-words.md, part 4): the group, what Google Play shows, and feedback.
+    'On Android, the beta runs on Google Play, and you need a Google account to join. Most testers join my Google group for testers themselves. In the group, only I can see your email address. A few people I know are on my list of testers in Google Play instead, with their email address.',
+    'Google Play shows me how many people installed the app. If your phone shares usage and diagnostics data with Google, it also shows me when the app crashed, with the phone model, Android version and country.',
+    'If you send me feedback through Google Play, I see your stars and what you write. Nobody else on Google Play can see it. Google says it can also share information about your phone and how you use the app with me.',
   ])
   expect(beta).toContain('<a href="https://www.apple.com/legal/privacy/data/en/test-flight/">the full list of what TestFlight collects</a>')
 })
