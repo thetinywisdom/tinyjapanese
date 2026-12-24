@@ -12,3 +12,7 @@ it('says Nobimichi everywhere, the logo too, and Komichi only in the notice of t
     expect.stringMatching(/^Home\.tsx:\d+: <p className="renamed"><b>Komichi is now Nobimichi\.<\/b>/),
   ])
 })
+
+it('has the Privacy page dated the day the Nobimichi site went live', () => {
+  expect(readFileSync(new URL('privacy/index.html', here), 'utf8')).toContain('<p>Last updated: December 24, 2026</p>')
+})
