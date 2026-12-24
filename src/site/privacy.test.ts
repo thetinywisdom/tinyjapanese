@@ -1,0 +1,93 @@
+// @vitest-environment node
+import { readFileSync } from 'node:fs'
+import { expect, it } from 'vitest'
+
+// The Privacy page with the app and the beta (Copywriter, Dec 24, for build 10), word for word.
+const html = readFileSync(new URL('privacy/index.html', import.meta.url), 'utf8')
+const text = (part: string) => part.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+const paragraphs = [...html.matchAll(/<(p|li)>([\s\S]*?)<\/\1>/g)].map((m) => text(m[2]))
+const section = (title: string) => {
+  const start = html.indexOf(`<h2>${title}</h2>`)
+  expect(start, title).toBeGreaterThan(-1)
+  const end = html.indexOf('<h2>', start + 1)
+  return html.slice(start, end === -1 ? undefined : end)
+}
+
+it('says in its description that it covers the waitlist, the app and the beta', () => {
+  expect(html).toContain('<meta name="description" content="What Nobimichi collects from the waitlist, the app and the beta, who handles it, and how to have it deleted." />')
+})
+
+it('has the app and the beta first, before the waitlist, and every other part as before', () => {
+  expect([...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1])).toEqual([
+    'The app',
+    'The beta',
+    'What I collect',
+    'How I use it',
+    'What you get on the waitlist',
+    'Who handles it',
+    'How long I keep it',
+    'Cookies and visitor statistics',
+    'Your choices',
+    'Children',
+    'Who runs Nobimichi',
+    'Changes to this page',
+  ])
+})
+
+it('says at the top that the app doesn’t track you, and what Apple sends during the beta', () => {
+  expect(paragraphs.slice(0, 3)).toEqual([
+    'Last updated: December 24, 2026',
+    expect.stringMatching(/^I use your email address to send you your beta invite/),
+    'The app doesn’t track you or send me anything, and you don’t need an account to learn. During the beta, Apple sends me crash logs and information about how the app is used.',
+  ])
+})
+
+it('explains the app: progress on the phone, the lessons from GitHub, and a report by email', () => {
+  const app = section('The app')
+  expect([...app.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))).toEqual([
+    'Your progress is saved on your phone, and I never see it. If you back up your phone, for example to iCloud, the backup can include your progress.',
+    'When you choose how to start, the app downloads the lessons from GitHub, a Microsoft company. After that, when you open the app, it asks GitHub if there are newer words and kanji: 30 days after the last download or check, and once after each app update. If you have no internet then, it tries again after a day. Newer words and kanji download only when you tap “Download”. Each time the app asks GitHub for something, GitHub gets your IP address, a number that identifies your internet connection. It gets nothing about you or your learning. I can only see how many times each file was downloaded.',
+    '“Report a mistake” opens an email to support@getkomichi.com in your own mail app. The app version and build number are already in the email. If you report a kanji, a word or another item, the item and its meaning are there too, and so is the lesson page if you were in a lesson. You add your own words, and you choose if you send it. If you do, I get your email address and what’s in the email.',
+  ])
+  // Reports go to the address build 10 writes to; everything else stays support@nobimichi.com.
+  expect(app).toContain('<a href="mailto:support@getkomichi.com">support@getkomichi.com</a>')
+})
+
+it('lists what TestFlight sends during the beta, with Apple’s own list', () => {
+  const beta = section('The beta')
+  expect([...beta.matchAll(/<(p|li)>([\s\S]*?)<\/\1>/g)].map((m) => text(m[2]))).toEqual([
+    'The beta runs on TestFlight, Apple’s app for testing iPhone apps before they’re released. While you’re in the beta, Apple sends me information such as:',
+    'the day you installed the app, and which version you have;',
+    'how many times you opened it, and how many times it crashed (closed by itself because of a problem);',
+    'crash logs, which show what the app was doing when it crashed;',
+    'your iPhone model, a code that identifies your device, your iOS version and your language.',
+    'You can’t turn this off in TestFlight. If you send feedback there, I also get your comments, your screenshots and details such as your mobile carrier, time zone, battery level and free space. Apple has the full list of what TestFlight collects.',
+    'If you joined with a public link, I don’t see your name or email address unless you give them to me. If TestFlight emailed you the invite, I see both.',
+    'Apple lets me use this information only to improve the app. I’m not allowed to share it.',
+  ])
+  expect(beta).toContain('<a href="https://www.apple.com/legal/privacy/data/en/test-flight/">the full list of what TestFlight collects</a>')
+})
+
+it('has the changed lines: the waitlist email, reports, the 40% for the waitlist only, 4 companies, and how long reports stay', () => {
+  expect(paragraphs).toContain('I don’t use the email address you give for the waitlist for anything else, and I don’t sell it.')
+  expect(paragraphs[paragraphs.indexOf('I don’t use the email address you give for the waitlist for anything else, and I don’t sell it.') + 1]).toBe(
+    'If you send a report, I use your email address only to answer it.',
+  )
+  expect(paragraphs).toContain(
+    'Everyone who joins the waitlist before paid plans open gets 40% off paid plans. You’ll see the full price and your price before you pay. I’ll send the 40% off by email, so I can’t send it to you if you’ve left the waitlist.',
+  )
+  const who = section('Who handles it')
+  expect([...who.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1])).toEqual([
+    '<b>Kit</b> keeps the waitlist and sends the emails.',
+    'This website runs on <b>Cloudflare</b>, which counts page views. Your email address and your phone choice pass through it on the way to Kit. Cloudflare’s logs include the IP address of each visitor, for up to 31 days. An IP address is a number that identifies your internet connection.',
+    '<b>Apple</b> runs TestFlight and sends me the information listed in “The beta”.',
+    '<b>GitHub</b> keeps the lessons the app downloads, and gets your IP address each time the app asks for them.',
+  ])
+  expect(text(who)).toContain('All 4 companies are in the United States, so your data may be handled there.')
+  const keep = [...section('How long I keep it').matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))
+  expect(keep.at(-1)).toBe('When you send a report, I delete your email once the mistake is fixed and I’ve answered you, and 12 months after it arrived at the latest.')
+})
+
+it('has no straight apostrophes in its words', () => {
+  expect(paragraphs.filter((p) => p.includes("'"))).toEqual([])
+})

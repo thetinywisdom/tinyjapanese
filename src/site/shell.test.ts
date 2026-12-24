@@ -99,13 +99,15 @@ describe('Privacy', () => {
     expect(html).toContain('Kit keeps your email address and your phone choice until I delete them.')
     expect(html).toContain('Your answers in “Find your level” stay in your browser. Nobody else sees them, and they’re gone when you close the page.')
     expect(html).toContain('<h2>What you get on the waitlist</h2>')
-    expect(html).toContain('Everyone who joins the waitlist or the beta before paid plans open gets 40% off paid plans.')
+    // For the waitlist only: Apple doesn't allow TestFlight in exchange for something (guideline 2.2).
+    expect(html).toContain('Everyone who joins the waitlist before paid plans open gets 40% off paid plans.')
     expect(html).not.toMatch(/beta list|the list\b|[$¥€]/)
   })
 
   // Cloudflare adds its Web Analytics script to the live pages, so the page can't say nobody is tracked.
+  // Only the app is said not to track you: it has no such script.
   it('names Cloudflare’s visitor statistics, and doesn’t claim that nothing is measured', () => {
-    expect(html).not.toMatch(/track you|doesn’t track(?! individual people)/)
+    expect(html.replace('The app doesn’t track you or send me anything', '')).not.toMatch(/track you|doesn’t track(?! individual people)/)
     expect(html).toContain('It runs on Cloudflare, which counts page views.')
     expect(html).toContain('This website runs on <b>Cloudflare</b>, which counts page views.')
     expect(html).toContain('Cloudflare says it doesn’t track individual people across the websites that use it.')

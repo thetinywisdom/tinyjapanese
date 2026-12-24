@@ -10,6 +10,8 @@ const lines = files.flatMap((f) => readFileSync(new URL(f, here), 'utf8').split(
 it('says Nobimichi everywhere, the logo too, and Komichi only in the notice of the rename', () => {
   expect(lines.filter((l) => /komichi/i.test(l))).toEqual([
     expect.stringMatching(/^Home\.tsx:\d+: <p className="renamed"><b>Komichi is now Nobimichi\.<\/b>/),
+    // Build 10 sends "Report a mistake" to this address; the Privacy page names it there and nowhere else.
+    expect.stringMatching(/^privacy\/index\.html:\d+: <p>“Report a mistake” opens an email to <a href="mailto:support@getkomichi\.com">support@getkomichi\.com<\/a>/),
   ])
 })
 
