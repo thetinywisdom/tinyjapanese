@@ -22,7 +22,7 @@ const runsFirst = (rules: string[], path: string) =>
 // without it, on both: that costs nothing, and a page on nobimichi.com never waits for the Worker to load them.
 it('runs the Worker first for the pages and the endpoints, never for the files the pages load', () => {
   const rules: string[] = site.assets.run_worker_first
-  for (const path of ['/', '/privacy/', '/credits/', '/api/subscribe', '/api/phone']) expect(runsFirst(rules, path), path).toBe(true)
+  for (const path of ['/', '/privacy/', '/credits/', '/api/subscribe', '/api/phone', '/api/feedback']) expect(runsFirst(rules, path), path).toBe(true)
   for (const path of ['/assets/index.js', '/fonts/allo.woff2', '/icons/favicon.svg']) expect(runsFirst(rules, path), path).toBe(false)
 })
 
@@ -35,4 +35,15 @@ it('has no rule in run_worker_first that another one already covers, which wrang
   const covered = rules.filter((r) => rules.some((o) => o !== r && kind(o) === kind(r) && covers(bare(o), bare(r))))
   expect(covered).toEqual([])
   expect(redirect.assets).toBeUndefined()
+})
+
+// The feedback form's mail: only from feedback@nobimichi.com, and the inbox's address is a secret, never here.
+it('sends feedback only from its own address, with no inbox address in this file, and limits it', () => {
+  expect(site.send_email).toEqual([{ name: 'FEEDBACK_MAIL', allowed_sender_addresses: ['feedback@nobimichi.com'] }])
+  const text = readFileSync(new URL('./wrangler.jsonc', import.meta.url), 'utf8')
+  expect(text.match(/[^\s"@]+@[^\s"@]+/g)).toEqual(['feedback@nobimichi.com'])
+  const limits = Object.fromEntries(site.ratelimits.map((r: { name: string; simple: unknown }) => [r.name, r.simple]))
+  expect(limits.FEEDBACK_LIMIT).toEqual({ limit: 3, period: 60 })
+  expect(limits.FEEDBACK_ALL_LIMIT).toEqual({ limit: 30, period: 60 })
+  expect(new Set(site.ratelimits.map((r: { namespace_id: string }) => r.namespace_id)).size).toBe(site.ratelimits.length)
 })

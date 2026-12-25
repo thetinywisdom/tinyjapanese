@@ -1,10 +1,11 @@
 /**
- * The Komichi site on Cloudflare: the landing page (static files) and its 2 endpoints. POST /api/subscribe adds a
+ * The Komichi site on Cloudflare: the landing page (static files) and its 3 endpoints. POST /api/subscribe adds a
  * sign-up to Kit. POST /api/phone then adds a tag for the phone that person uses. The Kit key lives here as a secret,
- * never in the page.
+ * never in the page. POST /api/feedback emails a message from the apps' feedback form (feedback.ts).
  */
 
 import { cleanEmail } from './email.ts'
+import { feedbackMail, parseFeedback } from './feedback.ts'
 import { givePass, passFits } from './pass.ts'
 
 export interface Env {
@@ -14,6 +15,13 @@ export interface Env {
   /** Optional limiters; absent in tests and local runs. Answers have their own, so they never use up sign-ups. */
   SIGNUP_LIMIT?: Limit
   PHONE_LIMIT?: Limit
+  /** Feedback from the apps: 3 a minute from one address, and 30 a minute from everyone together. */
+  FEEDBACK_LIMIT?: Limit
+  FEEDBACK_ALL_LIMIT?: Limit
+  /** Cloudflare's email binding. It sends only to verified addresses in the account, for free. */
+  FEEDBACK_MAIL?: { send(message: ReturnType<typeof feedbackMail>): Promise<unknown> }
+  /** Secret: the support inbox's address, a verified destination in Email Routing. Never in this repo. */
+  FEEDBACK_TO?: string
 }
 type Limit = { limit(options: { key: string }): Promise<{ success: boolean }> }
 /** What the Worker may still do after its answer. Cloudflare gives it 30 seconds. */
@@ -181,6 +189,30 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
   }
 }
 
+/** The feedback form in the apps. The apps send no Origin, and a web page always does: one with it is refused. */
+async function feedback(request: Request, env: Env): Promise<Response> {
+  if (request.method !== 'POST') return json({ error: 'invalid' }, 405)
+  if (request.headers.has('origin')) return json({ error: 'invalid' }, 403)
+  if (Number(request.headers.get('content-length') ?? 0) > 8192) return json({ error: 'invalid' }, 400)
+  const parsed = parseFeedback(await request.text())
+  if (!parsed.ok) return json({ error: parsed.error }, 400)
+  if ((await tooMany(request, env.FEEDBACK_LIMIT)) || (env.FEEDBACK_ALL_LIMIT && !(await env.FEEDBACK_ALL_LIMIT.limit({ key: 'all' })).success)) {
+    return json({ error: 'busy' }, 429)
+  }
+  if (!env.FEEDBACK_MAIL || !env.FEEDBACK_TO) {
+    console.error('feedback mail is not set up')
+    return json({ error: 'unavailable' }, 503)
+  }
+  try {
+    await env.FEEDBACK_MAIL.send(feedbackMail(parsed.feedback, env.FEEDBACK_TO))
+    return json({ ok: true })
+  } catch (error) {
+    // Only Cloudflare's code, never the text or an address.
+    console.error('feedback mail', error instanceof Error && 'code' in error ? String(error.code) : 'failed')
+    return json({ error: 'unavailable' }, 503)
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env, after: After = { waitUntil: () => {} }): Promise<Response> {
     const { hostname, pathname, search } = new URL(request.url)
@@ -188,6 +220,7 @@ export default {
     if (hostname === FIRST_ADDRESS && !pathname.startsWith('/api/')) return Response.redirect(`https://${ADDRESS}${pathname}${search}`, MOVED)
     if (pathname === '/api/subscribe') return subscribe(request, env)
     if (pathname === '/api/phone') return savePhone(request, env, after)
+    if (pathname === '/api/feedback') return feedback(request, env)
     if (pathname.startsWith('/api/')) return json({ ok: false }, 404)
     const page = await env.ASSETS.fetch(request)
     // An address the site doesn’t have leads to its first page, never to a dead end.
