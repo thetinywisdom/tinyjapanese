@@ -95,7 +95,7 @@ describe('Privacy', () => {
     expect(html).toContain('Your email address, when you join the waitlist. After that, the form asks which phone you use: iPhone or Android.')
     expect(html).toContain('This happens in your browser, and your phone choice isn’t sent until you press “Send my answer”. If you don’t answer, you’re still on the waitlist. The form doesn’t ask for anything else.')
     expect(html).toContain('saves your email address, your phone choice, and the date and time you joined.')
-    expect(html).toContain('Your email address and your phone choice pass through it on the way to Kit.')
+    expect(html).toContain('Your email address and your phone choice pass through it on the way to Kit,')
     expect(html).toContain('Kit keeps your email address and your phone choice until I delete them.')
     expect(html).toContain('Your answers in “Find your level” stay in your browser. Nobody else sees them, and they’re gone when you close the page.')
     expect(html).toContain('<h2>What you get on the waitlist</h2>')
@@ -108,7 +108,7 @@ describe('Privacy', () => {
   it('names Cloudflare’s visitor statistics, and doesn’t claim that nothing is measured', () => {
     expect(html).not.toMatch(/track you|doesn’t track(?! individual people)/)
     expect(html).toContain('It runs on Cloudflare, which counts page views.')
-    expect(html).toContain('This website runs on <b>Cloudflare</b>, which counts page views.')
+    expect(html).toContain('This website, and the part that receives feedback from the app, run on <b>Cloudflare</b>, which counts page views.')
     expect(html).toContain('Cloudflare says it doesn’t track individual people across the websites that use it.')
     expect(html).toContain('Cloudflare counts page views. For each one, it records which page you opened, the page you came from, your country, your type of device, browser and system, and how fast the page loaded.')
   })

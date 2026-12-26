@@ -34,20 +34,21 @@ it('has the app and the beta first, before the waitlist, and every other part as
   ])
 })
 
-it('says at the top that the app sends nothing, and what Apple and Google show during the beta', () => {
+it('says at the top that the app sends nothing unless you send feedback, and what Apple and Google show during the beta', () => {
   expect(paragraphs.slice(0, 3)).toEqual([
     'Last updated: December 24, 2026',
     expect.stringMatching(/^I use your email address to send you your beta invite/),
-    'The app doesn’t send me anything, and you don’t need an account to learn. During the beta, Apple and Google show me crash reports and some information about how the app is used.',
+    'The app sends me nothing unless you send feedback, and you don’t need an account to learn. During the beta, Apple and Google show me crash reports and some information about how the app is used.',
   ])
 })
 
-it('explains the app: progress on the phone, the lessons from GitHub, and a report by email', () => {
+it('explains the app: progress on the phone, the lessons from GitHub, a report by email, and feedback from Settings', () => {
   const app = section('The app')
   expect([...app.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))).toEqual([
     'Your progress is saved on your phone, and I never see it. If you back up your phone, for example to iCloud or your Google account, the backup can include your progress.',
     'When you choose how to start, the app downloads the lessons from GitHub, a Microsoft company. After that, when you open the app, it asks GitHub if there are newer words and kanji: 30 days after the last download or check, and once after each app update. If you have no internet then, it tries again after a day. Newer words and kanji download only when you tap “Download”. Each time the app asks GitHub for something, GitHub gets your IP address, a number that identifies your internet connection. It gets nothing about you or your learning. I can only see how many times each file was downloaded.',
     '“Report a mistake” opens an email to support@getkomichi.com in your own mail app. The app version, its build number and your kind of phone (iPhone or Android) are already in the email. If you report a kanji, a word or another item, the item and its meaning are there too, and so is the lesson page if you were in a lesson. You add your own words, and you choose if you send it. If you do, I get your email address and what’s in the email.',
+    '“Send feedback” in Settings sends me your text from inside the app. The app version, its build number and your kind of phone (iPhone or Android) go with it, and your email address if you give one. Nothing about your learning is sent. It goes through Cloudflare and arrives in my support mailbox as an email. I use it only to read it and, if you gave your email address, to answer you.',
   ])
   // Reports go to the address build 10 writes to; everything else stays support@nobimichi.com.
   expect(app).toContain('<a href="mailto:support@getkomichi.com">support@getkomichi.com</a>')
@@ -72,10 +73,10 @@ it('lists what TestFlight sends during the beta on iPhone, with Apple’s own li
   expect(beta).toContain('<a href="https://www.apple.com/legal/privacy/data/en/test-flight/">the full list of what TestFlight collects</a>')
 })
 
-it('has the changed lines: the waitlist email, reports, the 40% for the waitlist only, 5 companies, and how long reports stay', () => {
+it('has the changed lines: the waitlist email, reports and feedback, the 40% for the waitlist only, 5 companies, and how long reports and feedback stay', () => {
   expect(paragraphs).toContain('I don’t use the email address you give for the waitlist for anything else, and I don’t sell it.')
   expect(paragraphs[paragraphs.indexOf('I don’t use the email address you give for the waitlist for anything else, and I don’t sell it.') + 1]).toBe(
-    'If you send a report, I use your email address only to answer it.',
+    'If you send a report or feedback, I use your email address only to answer it.',
   )
   expect(paragraphs).toContain(
     'Everyone who joins the waitlist before paid plans open gets 40% off paid plans. You’ll see the full price and your price before you pay. I’ll send the 40% off by email, so I can’t send it to you if you’ve left the waitlist.',
@@ -83,14 +84,14 @@ it('has the changed lines: the waitlist email, reports, the 40% for the waitlist
   const who = section('Who handles it')
   expect([...who.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1])).toEqual([
     '<b>Kit</b> keeps the waitlist and sends the emails.',
-    'This website runs on <b>Cloudflare</b>, which counts page views. Your email address and your phone choice pass through it on the way to Kit. Cloudflare’s logs include the IP address of each visitor, for up to 31 days. An IP address is a number that identifies your internet connection.',
+    'This website, and the part that receives feedback from the app, run on <b>Cloudflare</b>, which counts page views. Your email address and your phone choice pass through it on the way to Kit, and feedback from the app passes through it on the way to my mailbox. Cloudflare’s logs include the IP address of each visitor and of each phone that sends feedback, for up to 31 days. An IP address is a number that identifies your internet connection.',
     '<b>Apple</b> runs TestFlight and sends me the information listed in “The beta”.',
     '<b>Google</b> runs Google Play and shows me the information listed in “The beta”.',
     '<b>GitHub</b> keeps the lessons the app downloads, and gets your IP address each time the app asks for them.',
   ])
   expect(text(who)).toContain('All 5 companies are in the United States, so your data may be handled there.')
   const keep = [...section('How long I keep it').matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))
-  expect(keep.at(-1)).toBe('When you send a report, I delete your email once the mistake is fixed and I’ve answered you, and 12 months after it arrived at the latest.')
+  expect(keep.at(-1)).toBe('When you send a report or feedback, I delete it when I no longer need it to fix something or to answer you, and 12 months after it arrived at the latest.')
 })
 
 it('has no straight apostrophes in its words', () => {
