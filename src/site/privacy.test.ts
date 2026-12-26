@@ -36,7 +36,7 @@ it('has the app and the beta first, before the waitlist, and every other part as
 
 it('says at the top that the app sends nothing unless you send feedback, and what Apple and Google show during the beta', () => {
   expect(paragraphs.slice(0, 3)).toEqual([
-    'Last updated: December 24, 2026',
+    'Last updated: December 26, 2026',
     expect.stringMatching(/^I use your email address to send you your beta invite/),
     'The app sends me nothing unless you send feedback, and you don’t need an account to learn. During the beta, Apple and Google show me crash reports and some information about how the app is used.',
   ])
