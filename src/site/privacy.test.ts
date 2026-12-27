@@ -54,6 +54,8 @@ it('explains the app: progress on the phone, the lessons from GitHub, a report b
     'When you choose how to start, the app downloads the lessons from GitHub, a Microsoft company. After that, when you open the app, it asks GitHub if there are newer words and kanji: 30 days after the last download or check, and once after each app update. If you have no internet then, it tries again after a day. Newer words and kanji download only when you tap “Download”. If you change the language in Settings, the app downloads the lessons in that language once, after you tap “Download”. Each time the app asks GitHub for something, GitHub gets your IP address, a number that identifies your internet connection. It gets nothing about you or your learning. I can only see how many times each file was downloaded.',
     '“Report a mistake” opens an email to support@nobimichi.com in your own mail app. Some test versions of the app write to support@getkomichi.com instead. The app version, its build number and your kind of phone (iPhone or Android) are already in the email. If you report a kanji, a word or another item, the item and its meaning are there too, and so is the lesson page if you were in a lesson. You add your own words, and you choose if you send it. If you do, I get your email address and what’s in the email.',
     '“Send feedback” in Settings sends me your text from inside the app. The app version, its build number and your kind of phone (iPhone or Android) go with it, and your email address if you give one. Nothing about your learning is sent. It goes through Cloudflare and arrives in my support mailbox as an email. I use it only to read it and, if you gave your email address, to answer you.',
+    // Copywriter, Dec 28, change 8: the age group, as the iOS Engineer built it for build 12.
+    'On iPhone, where a law asks for it, the app asks your phone for your age group. It doesn’t ask for your birthday. The groups are usually under 13, 13 to 15, 16 to 17, and 18 or older, but some laws use others. The app never saves the answer or sends it to me: it asks again each time it starts. So the answer isn’t in any backup, not even a backup of your phone. If your phone says you may be under 13, the app doesn’t show “Send feedback” or “Report a mistake”, so I don’t get personal data from a child. If you don’t share your age group, you see both buttons.',
   ])
   // Reports go to support@nobimichi.com from build 12 on; iPhone build 11 and the Android test still write to the old
   // address (Copywriter, Dec 27, change 6). Both are links, so Cloudflare leaves them readable.
@@ -131,4 +133,10 @@ it('no longer speaks as if no email has been sent', () => {
 
 it('has no straight apostrophes in its words', () => {
   expect(paragraphs.filter((p) => p.includes("'"))).toEqual([])
+})
+
+it('says under Children that the app hides feedback and reports on iPhone when the phone says you may be under 13', () => {
+  expect([...section('Children').matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))).toEqual([
+    'Nobimichi isn’t made for children under 13, and I don’t knowingly collect their email addresses. On iPhone, the app hides “Send feedback” and “Report a mistake” if your phone says you may be under 13. If a child has joined the waitlist, write to me and I’ll delete their email address.',
+  ])
 })
