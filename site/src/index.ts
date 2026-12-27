@@ -222,9 +222,7 @@ export default {
     if (pathname === '/api/phone') return savePhone(request, env, after)
     if (pathname === '/api/feedback') return feedback(request, env)
     if (pathname.startsWith('/api/')) return json({ ok: false }, 404)
-    const page = await env.ASSETS.fetch(request)
-    // An address the site doesn’t have leads to its first page, never to a dead end.
-    if (page.status === 404 && request.method === 'GET') return Response.redirect(new URL('/', request.url).href, 302)
-    return page
+    // An address the site doesn’t have gets the not-found page, with the status 404 (not_found_handling in wrangler.jsonc).
+    return env.ASSETS.fetch(request)
   },
 }

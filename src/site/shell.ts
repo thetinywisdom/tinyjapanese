@@ -3,13 +3,15 @@ import { PRIVACY_UPDATED, TERMS_START } from './dates.ts'
 
 const ORIGIN = 'https://nobimichi.com'
 
+/** The page Cloudflare shows at any address the site doesn't have. It has no address of its own. */
+const NOT_FOUND = '/404.html'
+
 const head = (path: string) => `<meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#aee0ff" />
-    <link rel="canonical" href="${ORIGIN}${path}" />
-    <link rel="icon" href="/icons/icon-192.png" />
+${path === NOT_FOUND ? '' : `    <link rel="canonical" href="${ORIGIN}${path}" />\n`}    <link rel="icon" href="/icons/icon-192.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="preload" href="${'../'.repeat(path.split('/').filter(Boolean).length)}../../public/fonts/allo-variable-friendly.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="${'../'.repeat(path.replace(/[^/]*$/, '').split('/').filter(Boolean).length)}../../public/fonts/allo-variable-friendly.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/site.css" />`
 
 /** What the preview of a shared link says about its image. */

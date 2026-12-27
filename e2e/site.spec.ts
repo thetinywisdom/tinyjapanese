@@ -1567,3 +1567,38 @@ test.describe('on an iPhone, the keyboard', () => {
     })
   }
 })
+
+// Every address that people or the apps use today (Dec 27: the posts, the invite email, the apps' links, the link previews,
+// getkomichi.com and the other addresses, which lead to the same path here) is a page or file of the site, so none of them
+// depended on unknown addresses going to the home page. The endpoints answer before any page (site/src/index.test.ts).
+test('every address in use today opens its own page or file, never the not-found page', async ({ page, request }) => {
+  const pages: [string, string][] = [
+    ['/', 'Nobimichi: an iOS and Android app for learning Japanese'],
+    ['/?ref=x', 'Nobimichi: an iOS and Android app for learning Japanese'],
+    ['/privacy/', 'Privacy: Nobimichi'],
+    ['/credits/', 'Credits: Nobimichi'],
+    ['/terms/', 'Terms of use: Nobimichi'],
+    ['/id/terms/', 'Ketentuan penggunaan: Nobimichi'],
+    ['/support/', 'Support: Nobimichi'],
+  ]
+  for (const [path, title] of pages) {
+    const res = await page.goto(SITE + path)
+    expect(res!.status(), path).toBe(200)
+    await expect(page, path).toHaveTitle(title)
+  }
+  for (const [path, type] of [['/link-preview.png', 'image/png'], ['/link-preview-2.png', 'image/png'], ['/icons/icon-192.png', 'image/png'], ['/icons/apple-touch-icon.png', 'image/png']]) {
+    const res = await request.get(SITE + path)
+    expect(res.status(), path).toBe(200)
+    expect(res.headers()['content-type'], path).toContain(type)
+  }
+})
+
+test('the not-found page loads its look from the root, so it works at any address', async ({ page }) => {
+  await page.goto(`${SITE}/404.html`)
+  await expect(page).toHaveTitle('Page not found: Nobimichi')
+  // The logo link's space below comes from the site's stylesheet: without the stylesheet it has none.
+  await expect(page.locator('.homelink')).toHaveCSS('margin-bottom', '20px')
+  const loaded = await page.evaluate(() => [...document.querySelectorAll('link[href], script[src]')].map((e) => e.getAttribute('href') ?? e.getAttribute('src')))
+  expect(loaded.filter((url) => url && !url.startsWith('/') && !url.startsWith('https://'))).toEqual([])
+  await expect(page.getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/')
+})

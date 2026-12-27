@@ -148,11 +148,14 @@ describe('everything else', () => {
     expect(await res.text()).toBe('page')
   })
 
-  it('leads an unknown address back to the page', async () => {
-    assets.fetch.mockResolvedValueOnce(new Response('', { status: 404 }))
+  // Cloudflare answers an address the site doesn't have with its 404.html and the status 404 (not_found_handling in
+  // wrangler.jsonc). The Worker passes that on, so the address doesn't quietly show the home page.
+  it('passes on the not-found page for an unknown address, with its 404', async () => {
+    assets.fetch.mockResolvedValueOnce(new Response('not found page', { status: 404 }))
     const res = await worker.fetch(new Request('https://nobimichi.com/nope'), env())
-    expect(res.status).toBe(302)
-    expect(res.headers.get('location')).toBe('https://nobimichi.com/')
+    expect(res.status).toBe(404)
+    expect(res.headers.get('location')).toBeNull()
+    expect(await res.text()).toBe('not found page')
   })
 
   it('has no other endpoints', async () => {

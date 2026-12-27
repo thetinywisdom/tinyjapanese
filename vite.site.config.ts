@@ -7,7 +7,7 @@ import { previewSignup } from './site/preview-signup.ts'
 import { fillPage } from './src/site/shell.ts'
 
 /**
- * The Komichi site: the landing page at /, and /privacy/, /terms/ (in Indonesian at /id/terms/), /support/ and /credits/. The pages are in src/site/, and site/ has
+ * The Komichi site: the landing page at /, and /privacy/, /terms/ (in Indonesian at /id/terms/), /support/ and /credits/, and 404.html for any other address. The pages are in src/site/, and site/ has
  * the Cloudflare side.
  */
 
@@ -47,6 +47,6 @@ export default defineConfig({
   build: {
     outDir: OUT,
     emptyOutDir: true,
-    rollupOptions: { input: { home: here('./src/site/index.html'), privacy: here('./src/site/privacy/index.html'), terms: here('./src/site/terms/index.html'), 'id-terms': here('./src/site/id/terms/index.html'), support: here('./src/site/support/index.html'), credits: here('./src/site/credits/index.html') } },
+    rollupOptions: { input: { home: here('./src/site/index.html'), privacy: here('./src/site/privacy/index.html'), terms: here('./src/site/terms/index.html'), 'id-terms': here('./src/site/id/terms/index.html'), support: here('./src/site/support/index.html'), notFound: here('./src/site/404.html'), credits: here('./src/site/credits/index.html') } },
   },
 })

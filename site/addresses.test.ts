@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
 
 /** A wrangler.jsonc without its comments. */
@@ -24,6 +24,14 @@ it('runs the Worker first for the pages and the endpoints, never for the files t
   const rules: string[] = site.assets.run_worker_first
   for (const path of ['/', '/privacy/', '/credits/', '/api/subscribe', '/api/phone', '/api/feedback']) expect(runsFirst(rules, path), path).toBe(true)
   for (const path of ['/assets/index.js', '/fonts/allo.woff2', '/icons/favicon.svg']) expect(runsFirst(rules, path), path).toBe(false)
+})
+
+// An address the site doesn't have gets the site's 404.html with the status 404, never the home page. The redirect Worker has no files.
+it('answers an unknown address with the not-found page, which the site build makes', () => {
+  expect(site.assets.not_found_handling).toBe('404-page')
+  // Without the page, Cloudflare would answer with an empty 404.
+  expect(existsSync(new URL('../src/site/404.html', import.meta.url))).toBe(true)
+  expect(readFileSync(new URL('../vite.site.config.ts', import.meta.url), 'utf8')).toContain("here('./src/site/404.html')")
 })
 
 // wrangler refuses to deploy a rule that another rule of the same kind already covers (Dec 24: "'/': rule '/*' makes it
