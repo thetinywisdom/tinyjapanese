@@ -117,6 +117,18 @@ it('has its date at one marker, filled in when it goes online, and stops a relea
   expect(fillPage(source, '/privacy/', { updated: '' })).toContain('<p>Last updated: [date]</p>')
 })
 
+// Copywriter, Dec 27, change 7: the invite went to the whole waitlist on Dec 25, so no sentence speaks as if no email was sent.
+it('no longer speaks as if no email has been sent', () => {
+  for (const line of [
+    'Kit, the service that sends my emails, can record which ones you open and which links you click.',
+    'Kit can also record:',
+    'your invite to the beta;',
+    'You can also write there to leave the waitlist.',
+  ])
+    expect(paragraphs.some((p) => p === line || p.endsWith(' ' + line)), line).toBe(true)
+  expect(text(html)).not.toMatch(/Once I start sending emails|when the beta is ready for you|before the first email/)
+})
+
 it('has no straight apostrophes in its words', () => {
   expect(paragraphs.filter((p) => p.includes("'"))).toEqual([])
 })
