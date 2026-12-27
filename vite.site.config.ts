@@ -7,18 +7,20 @@ import { previewSignup } from './site/preview-signup.ts'
 import { fillPage } from './src/site/shell.ts'
 
 /**
- * The Komichi site: the landing page at /, and /privacy/ and /credits/. The pages are in src/site/, and site/ has
+ * The Komichi site: the landing page at /, and /privacy/, /terms/ (in Indonesian at /id/terms/), /support/ and /credits/. The pages are in src/site/, and site/ has
  * the Cloudflare side.
  */
 
 const here = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 const OUT = here('./dist-site')
 
-/** Fills in what the pages share: the head, the logo and the footer. */
+/** Fills in what the pages share: the head, the logo and the footer. A build is a release: it stops while the Terms have no start date. */
 function pages(): Plugin {
+  let release = false
   return {
     name: 'komichi-site-pages',
-    transformIndexHtml: { order: 'pre', handler: (html, { path }) => fillPage(html, path.replace(/index\.html$/, '')) },
+    configResolved: (config) => void (release = config.command === 'build'),
+    transformIndexHtml: { order: 'pre', handler: (html, { path }) => fillPage(html, path.replace(/index\.html$/, ''), { release }) },
   }
 }
 
@@ -45,6 +47,6 @@ export default defineConfig({
   build: {
     outDir: OUT,
     emptyOutDir: true,
-    rollupOptions: { input: { home: here('./src/site/index.html'), privacy: here('./src/site/privacy/index.html'), credits: here('./src/site/credits/index.html') } },
+    rollupOptions: { input: { home: here('./src/site/index.html'), privacy: here('./src/site/privacy/index.html'), terms: here('./src/site/terms/index.html'), 'id-terms': here('./src/site/id/terms/index.html'), support: here('./src/site/support/index.html'), credits: here('./src/site/credits/index.html') } },
   },
 })

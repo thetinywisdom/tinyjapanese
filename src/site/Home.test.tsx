@@ -127,10 +127,14 @@ describe('Home on a computer', () => {
     expect(screen.getByText('Step 2 of 3')).toBeVisible()
   })
 
-  it('has Privacy and Credits at the end', () => {
+  it('has Privacy, Terms of use, Support and Credits at the end, in that order', () => {
     open(false)
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy/')
+    expect(screen.getByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '/terms/')
+    expect(screen.getByRole('link', { name: 'Support' })).toHaveAttribute('href', '/support/')
     expect(screen.getByRole('link', { name: 'Credits' })).toHaveAttribute('href', '/credits/')
+    const foot = screen.getByRole('link', { name: 'Privacy' }).closest('footer')!
+    expect([...foot.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/privacy/', '/terms/', '/support/', '/credits/'])
   })
 })
 

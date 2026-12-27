@@ -1201,7 +1201,7 @@ test('behind the features the page’s own sky is dark too, and light again befo
 
 test('on a phone, Safari can take the sky’s two colours for its own bars', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 664 })
-  for (const path of ['/', '/privacy/', '/credits/']) {
+  for (const path of ['/', '/privacy/', '/terms/', '/id/terms/', '/support/', '/credits/']) {
     await page.goto(SITE + path)
     // Safari reads the top bar's colour from a fixed element, and only from a real one, not from ::before.
     const bar = page.locator('body > .bar')
@@ -1213,7 +1213,7 @@ test('on a phone, Safari can take the sky’s two colours for its own bars', asy
 
 test('the pages are light, also on a device in dark mode', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' })
-  for (const path of ['/', '/privacy/', '/credits/']) {
+  for (const path of ['/', '/privacy/', '/terms/', '/id/terms/', '/support/', '/credits/']) {
     await page.goto(SITE + path)
     await expect(page.locator('html')).toHaveClass('sky day')
     expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe('light')
@@ -1224,7 +1224,7 @@ test('no cookies, nothing saved on the device, and nothing from another site (th
   const elsewhere: string[] = []
   page.on('request', (r) => void (r.url().startsWith(SITE) || elsewhere.push(r.url())))
   await endpoint(page)
-  for (const path of ['/privacy/', '/credits/', '/']) await page.goto(SITE + path)
+  for (const path of ['/privacy/', '/terms/', '/id/terms/', '/support/', '/credits/', '/']) await page.goto(SITE + path)
   await field(page).fill('learner@example.com')
   await field(page).press('Enter')
   await page.locator('.first').getByRole('radio', { name: 'Android' }).click()
@@ -1323,9 +1323,9 @@ for (const [width, height] of [[160, 284], [279, 560], [320, 568], [390, 664], [
   })
 }
 
-test('on Privacy and Credits the logo fits a phone at 200% zoom', async ({ page }) => {
+test('on Privacy, Terms and Credits the logo fits a phone at 200% zoom', async ({ page }) => {
   await page.setViewportSize({ width: 160, height: 284 })
-  for (const path of ['/privacy/', '/credits/']) {
+  for (const path of ['/privacy/', '/terms/', '/id/terms/', '/support/', '/credits/']) {
     await page.goto(`${SITE}${path}`)
     await expect(page.locator('.homelink .klogo'), path).toBeInViewport({ ratio: 1 })
   }

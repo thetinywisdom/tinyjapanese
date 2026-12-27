@@ -8,6 +8,9 @@ const pages = [
   ['/', read('./index.html'), 'Nobimichi: an iOS and Android app for learning Japanese'],
   ['/privacy/', read('./privacy/index.html'), 'Privacy: Nobimichi'],
   ['/credits/', read('./credits/index.html'), 'Credits: Nobimichi'],
+  ['/terms/', read('./terms/index.html'), 'Terms of use: Nobimichi'],
+  ['/id/terms/', read('./id/terms/index.html'), 'Ketentuan penggunaan: Nobimichi'],
+  ['/support/', read('./support/index.html'), 'Support: Nobimichi'],
 ] as const
 
 describe.each(pages)('the page at %s', (path, source, title) => {
@@ -21,7 +24,7 @@ describe.each(pages)('the page at %s', (path, source, title) => {
 
   it('is light only, saves nothing on the device, and fills every marker', () => {
     expect(html).not.toMatch(/night|dark mode|localStorage/i)
-    expect(html).toContain('<html lang="en" class="sky day">')
+    expect(html).toContain(`<html lang="${path.startsWith('/id/') ? 'id' : 'en'}" class="sky day">`)
     expect(html.replace(/<!--\/?email_off-->/g, '')).not.toContain('<!--')
   })
 

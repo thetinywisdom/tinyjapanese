@@ -154,6 +154,8 @@ export function Home() {
       </main>
       <footer className="foots">
         <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms of use</a>
+        <a href="/support/">Support</a>
         <a href="/credits/">Credits</a>
       </footer>
     </div>

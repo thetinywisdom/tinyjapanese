@@ -1,10 +1,14 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs'
 import { expect, it } from 'vitest'
+import { PRIVACY_UPDATED } from './dates'
+import { fillPage } from './shell'
 
-// The Privacy page with the app and the beta on both phones (Copywriter, Dec 24: build 10, then Android), word for word.
-const html = readFileSync(new URL('privacy/index.html', import.meta.url), 'utf8')
-const text = (part: string) => part.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+// The Privacy page with the app and the beta on both phones (Copywriter, Dec 24: build 10, then Android), word for word, and
+// the App Store (Copywriter, Dec 27: website-support-privacy.md, part 2, changes 1 to 5).
+const source = readFileSync(new URL('privacy/index.html', import.meta.url), 'utf8')
+const html = fillPage(source, '/privacy/', { updated: '2026-12-30' })
+const text = (part: string) => part.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 const paragraphs = [...html.matchAll(/<(p|li)>([\s\S]*?)<\/\1>/g)].map((m) => text(m[2]))
 const section = (title: string) => {
   const start = html.indexOf(`<h2>${title}</h2>`)
@@ -20,6 +24,7 @@ it('says in its description that it covers the waitlist, the app and the beta', 
 it('has the app and the beta first, before the waitlist, and every other part as before', () => {
   expect([...html.matchAll(/<h2>([^<]+)<\/h2>/g)].map((m) => m[1])).toEqual([
     'The app',
+    'The App Store',
     'The beta',
     'What I collect',
     'How I use it',
@@ -36,9 +41,9 @@ it('has the app and the beta first, before the waitlist, and every other part as
 
 it('says at the top that the app sends nothing unless you send feedback, and what Apple and Google show during the beta', () => {
   expect(paragraphs.slice(0, 3)).toEqual([
-    'Last updated: December 26, 2026',
+    'Last updated: December 30, 2026',
     expect.stringMatching(/^I use your email address to send you your beta invite/),
-    'The app sends me nothing unless you send feedback, and you don’t need an account to learn. During the beta, Apple and Google show me crash reports and some information about how the app is used.',
+    'The app sends me nothing unless you send feedback, and you don’t need an account to learn. During the beta, Apple and Google show me crash reports and some information about how the app is used. If you have the app from the App Store, Apple shows me that only if you share analytics with app developers.',
   ])
 })
 
@@ -46,7 +51,7 @@ it('explains the app: progress on the phone, the lessons from GitHub, a report b
   const app = section('The app')
   expect([...app.matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))).toEqual([
     'Your progress is saved on your phone, and I never see it. If you back up your phone, for example to iCloud or your Google account, the backup can include your progress.',
-    'When you choose how to start, the app downloads the lessons from GitHub, a Microsoft company. After that, when you open the app, it asks GitHub if there are newer words and kanji: 30 days after the last download or check, and once after each app update. If you have no internet then, it tries again after a day. Newer words and kanji download only when you tap “Download”. Each time the app asks GitHub for something, GitHub gets your IP address, a number that identifies your internet connection. It gets nothing about you or your learning. I can only see how many times each file was downloaded.',
+    'When you choose how to start, the app downloads the lessons from GitHub, a Microsoft company. After that, when you open the app, it asks GitHub if there are newer words and kanji: 30 days after the last download or check, and once after each app update. If you have no internet then, it tries again after a day. Newer words and kanji download only when you tap “Download”. If you change the language in Settings, the app downloads the lessons in that language once, after you tap “Download”. Each time the app asks GitHub for something, GitHub gets your IP address, a number that identifies your internet connection. It gets nothing about you or your learning. I can only see how many times each file was downloaded.',
     '“Report a mistake” opens an email to support@getkomichi.com in your own mail app. The app version, its build number and your kind of phone (iPhone or Android) are already in the email. If you report a kanji, a word or another item, the item and its meaning are there too, and so is the lesson page if you were in a lesson. You add your own words, and you choose if you send it. If you do, I get your email address and what’s in the email.',
     '“Send feedback” in Settings sends me your text from inside the app. The app version, its build number and your kind of phone (iPhone or Android) go with it, and your email address if you give one. Nothing about your learning is sent. It goes through Cloudflare and arrives in my support mailbox as an email. I use it only to read it and, if you gave your email address, to answer you.',
   ])
@@ -85,13 +90,28 @@ it('has the changed lines: the waitlist email, reports and feedback, the 40% for
   expect([...who.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1])).toEqual([
     '<b>Kit</b> keeps the waitlist and sends the emails.',
     'This website, and the part that receives feedback from the app, run on <b>Cloudflare</b>, which counts page views. Your email address and your phone choice pass through it on the way to Kit, and feedback from the app passes through it on the way to my mailbox. Cloudflare’s logs include the IP address of each visitor and of each phone that sends feedback, for up to 31 days. An IP address is a number that identifies your internet connection.',
-    '<b>Apple</b> runs TestFlight and sends me the information listed in “The beta”.',
+    '<b>Apple</b> runs the App Store and TestFlight, and shows me the information listed in “The App Store” and “The beta”.',
     '<b>Google</b> runs Google Play and shows me the information listed in “The beta”.',
     '<b>GitHub</b> keeps the lessons the app downloads, and gets your IP address each time the app asks for them.',
   ])
   expect(text(who)).toContain('All 5 companies are in the United States, so your data may be handled there.')
   const keep = [...section('How long I keep it').matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))
   expect(keep.at(-1)).toBe('When you send a report or feedback, I delete it when I no longer need it to fix something or to answer you, and 12 months after it arrived at the latest.')
+})
+
+it('says what Apple shows from the App Store, and how to turn it off', () => {
+  expect([...section('The App Store').matchAll(/<p>([\s\S]*?)<\/p>/g)].map((m) => text(m[1]))).toEqual([
+    'When you get Nobimichi from the App Store, Apple shows me how many people saw its page and downloaded it, and from which countries. It doesn’t tell me who they are.',
+    'If you share analytics with app developers, Apple also shows me how often the app is opened, and crash reports with your phone model and iOS version. You can turn this on or off at any time on your phone: Settings, Privacy & Security, Analytics & Improvements, “Share With App Developers”.',
+    'If you rate or review the app on the App Store, I see your stars, what you write and the name you chose for reviews, as everyone can.',
+  ])
+})
+
+it('has its date at one marker, filled in when it goes online, and stops a release without it', () => {
+  expect(source).toContain('<p>Last updated: <!--privacy-updated--></p>')
+  expect(source).not.toMatch(/\b20\d\d\b/)
+  expect(() => fillPage(source, '/privacy/', { release: true, updated: '' })).toThrow(/Privacy page has no date yet/)
+  expect(PRIVACY_UPDATED).toMatch(/^$|^\d{4}-\d{2}-\d{2}$/)
 })
 
 it('has no straight apostrophes in its words', () => {
