@@ -60,11 +60,11 @@ const MONTHS = {
  * A release stops while the date is empty or isn't a real day; a preview on this Mac shows a plain gap instead.
  */
 export function termsStart(date: string, mode: 'release' | 'preview', lang: 'en' | 'id' = 'en'): string {
-  return writtenDate(date, mode, lang, 'The Terms of use have no start date yet: fill in TERMS_START in src/site/dates.ts')
+  return writtenDate(date, mode, lang, '[start date]', 'The Terms of use have no start date yet: fill in TERMS_START in src/site/dates.ts')
 }
 
-function writtenDate(date: string, mode: 'release' | 'preview', lang: 'en' | 'id', missing: string): string {
-  if (!date && mode === 'preview') return '[start date]'
+function writtenDate(date: string, mode: 'release' | 'preview', lang: 'en' | 'id', gap: string, missing: string): string {
+  if (!date && mode === 'preview') return gap
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date)
   const day = m && new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))
   if (!m || !day || day.getUTCMonth() !== +m[2] - 1 || day.getUTCDate() !== +m[3])
@@ -81,7 +81,7 @@ export function fillPage(
 ): string {
   const mode = release ? 'release' : 'preview'
   return html
-    .replace('<!--privacy-updated-->', () => writtenDate(updated, mode, 'en', 'The Privacy page has no date yet: fill in PRIVACY_UPDATED in src/site/dates.ts'))
+    .replace('<!--privacy-updated-->', () => writtenDate(updated, mode, 'en', '[date]', 'The Privacy page has no date yet: fill in PRIVACY_UPDATED in src/site/dates.ts'))
     .replace('<!--terms-start-->', () => termsStart(start, mode, indonesian(path) ? 'id' : 'en'))
     .replace('<!--head-->', () => head(path) + (path === '/' ? preview(html) : ''))
     .replace(/<body[^>]*>/, (body) => `${body}\n    <div class="bar"></div>`)
