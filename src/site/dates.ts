@@ -4,7 +4,7 @@
  */
 
 /** The day the Terms of use start, on /terms/ and /id/terms/. */
-export const TERMS_START = ''
+export const TERMS_START = '2026-12-30'
 
 /** The day the Privacy page was last changed: the day the App Store changes go online. */
-export const PRIVACY_UPDATED = ''
+export const PRIVACY_UPDATED = '2026-12-30'
